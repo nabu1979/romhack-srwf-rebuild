@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "status": "analysis_only_no_playable_build",
+  "trial": {
+    "title": "正調 ミオのじょんがら節",
+    "user_label": 32,
+    "archive_record": null,
+    "sequence_bank_song": null,
+    "identity_verified": false
+  },
+  "inputs": {
+    "ps-f": [
+      {
+        "name": "Super Robot Taisen F (JP).chd",
+        "size": 327228438,
+        "sha256": "4ec1cda36f4ae69394ca8e6a54ac759737bc059dd4d3432524afdc7caeda2937"
+      }
+    ],
+    "ps-f-final": [
+      {
+        "name": "Super Robot Taisen F Kanketsuhen (JP).chd",
+        "size": 340291923,
+        "sha256": "64d755b4c39e3a1bc5263d335d87a00c9392adb69f77bd53be19c66364fac4ec"
+      }
+    ],
+    "ss-f": [
+      {
+        "name": "Super Robot Taisen F (Japan) (Rev B) (21M).chd",
+        "size": 363841443,
+        "sha256": "221f113e260f0ef443184461d2b6f65255dd92f88c809af55ce3423b71f25e6b"
+      }
+    ]
+  },
+  "verification": {
+    "split_zip_crc": "passed_all_three",
+    "chd_raw_and_overall_sha1": "passed_all_three",
+    "disc_inventory": "passed_all_three",
+    "song_identity": "not_verified",
+    "conversion": "not_run",
+    "driver_game_runtime": "not_run"
+  },
+  "output_media": null
+}
