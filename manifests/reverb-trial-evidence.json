@@ -27,7 +27,7 @@
       }
     },
     "runtime_patch_count": 21,
-    "game_execution_tested": false,
+    "game_execution_tested": true,
     "selected_logical_id": 14,
     "selected_archive_entry": 14,
     "requires_8MiB": true,
@@ -38,7 +38,17 @@
     "global_reverb_unchanged": true,
     "pcm_vb_seq_driver_unchanged": true,
     "source_send_binary_approximation": true,
-    "delivery_status": "verified"
+    "delivery_status": "verified",
+    "user_result": {
+      "message": "1793182122.543909",
+      "text": "完全に成立している。このまま続けてね",
+      "artifact_sha256": "21f7ac9efe7885e747b16d592850f87619caed80948dc89fbfe2c0dee0d9b539",
+      "scope": "Overall user confirmation of delivered v006 representative reverb battle trial; not enumerated acceptance of all individual checks",
+      "individual_checklist_all_confirmed": false,
+      "all_song_migration_accepted": false,
+      "f_final_accepted": false,
+      "exact_ss_dsp_fidelity_claimed": false
+    }
   },
   "tone_changes": {
     "changes": [
@@ -519,6 +529,6 @@
     "chd_sha256": "21f7ac9efe7885e747b16d592850f87619caed80948dc89fbfe2c0dee0d9b539",
     "readme_exact": true,
     "all_five_files_private": true,
-    "game_audio_verified": false
+    "game_audio_verified": true
   }
 }

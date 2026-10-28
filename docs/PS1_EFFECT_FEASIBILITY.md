@@ -92,7 +92,7 @@ SEの響きも変わる。SEを勝手にdryへ変更するのも保存要件を�
 - source IMXLの3段階をbinaryへ縮約する近似。SS DSPの再現、原曲と同じ残響とは主張しない。
 - native global profile/depth/work、音量、音程、EG、v004単発9音色終端修正は不変。SEをdryへ強制したりshared workを初期化しない。
 - 90 unit tests（1 skip）、実媒体再抽出、13 loader fault cases、原作命令EON所有権／SE再利用の再検証、独立raw/media audit通過。
-- [正本](../manifests/music-trial.json)／[証拠](../manifests/reverb-trial-evidence.json)。初回partは審査拒否で未実行だったが、ユーザーの明示再承認（1793176438.513599）後に4分割＋READMEを保存。全再取得・ZIP CRC・内包CHD SHA一致、全5file非共有を確認。v006実ゲーム試聴は未確認。
+- [正本](../manifests/music-trial.json)／[証拠](../manifests/reverb-trial-evidence.json)。初回partは審査拒否で未実行だったが、ユーザーの明示再承認（1793176438.513599）後に4分割＋READMEを保存。全再取得・ZIP CRC・内包CHD SHA一致、全5file非共有を確認。ユーザーがv006を「完全に成立している」と確認（1793182122.543909）。代表戦闘の実ゲーム成立を示すが、全項目の個別確認や全曲・F完結編・SS DSP完全一致を意味しない。v006は変更せず基準として保持する。
 
 8MiBでcold bootし、通常メモリーカードsaveまたは序盤進行から同じ戦闘へ進む。旧stateを読まない。v005と響き・厚みを比較し、声／SEの欠落・異音、通常曲復帰も確認する。v005は保存して比較基準にする。
 

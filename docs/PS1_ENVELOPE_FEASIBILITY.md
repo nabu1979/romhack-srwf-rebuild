@@ -19,7 +19,13 @@ gain including TL44 is0.154296875. The native attack shape differs materially;
 a scalar gain close to unity does not correct it. A time-only fit and an
 amplitude-error fit can choose different release parameters.
 
-## Next decision gate
+## Current accepted bank versus this experiment
+
+2026-10-28: v006 was accepted for the representative battle (user1793182122.543909). The generated production `private/native_trial_data/source_tables.json` uses event400/sample12/key60 ADSR **27FF/D02B**, not this document's alternative27FF/CFAA. The143.97ms release metric above must not be attributed to v006. Production timing-fit targets/actual are attack47.53/46.44ms, sustain−20dB5.050/5.700s, release−60dB231.29/251.70ms. Timing-fit scores are not full curve or game-output measurements.
+
+The next read-only diagnostic compares the actual production event at TL44 and the same gate against the original source model. Preserve the accepted bank while measuring attack/release thresholds and curve RMS; do not rewrite it from an obsolete experimental candidate.
+
+## Historical decision gate
 
 A one-event native SPU playback diagnostic can test this explicit approximation,
 then the full representative song must be judged in-game with original SE/voice
