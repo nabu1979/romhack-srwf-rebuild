@@ -1,6 +1,6 @@
 # SS BGM試験の現在地
 
-確認日：2026-10-28。タイトル曲限定の試用CHDを生成・再取得検証済み。実ゲーム再生成功の報告ではない。
+確認日：2026-10-28。v003タイトル曲のゲーム内発音をユーザーが初確認。ただし音域／パートの欠落感を報告しており、音質・ゲーム共存の受入は未了。
 
 ## 確定した入力
 
@@ -107,3 +107,15 @@ PS1側の次の限定試験は、[native SPU envelope の近似境界](PS1_ENVEL
 曲全体のnative接続・host試験・MIPSリンク・承認済み8MiB常駐配置は[統合境界](PS1_NATIVE_TRIAL.md)を参照。タイトル論理ID49→archive entry45だけを差し替えた試用媒体を生成。4分割をDriveから再取得し、ZIP CRCと内側CHD SHA256まで一致確認した。起動・実音・負荷・SE/voice共存はユーザーの実ゲーム確認待ち。
 
 現在の試用版はv003。v001のBIOS読込み単位違反とv002のEXE内BGM索引不一致を[原因別に検証・修正](TITLE_TRIAL_DIAGNOSIS.md)。v003の媒体・配布整合とnative音源ロード/最初のKeyOn命令モデルは検証済みだが、実ゲーム再生は未確認。
+
+## v003の初発音と残る音域／パート欠落感
+
+ユーザー報告（同thread `1793149525.689599`）：
+- Slack `1793167000.502429`：今度は鳴った。同じ曲だが一部が欠損して聞こえる。
+- Slack `1793167106.409499`：特定箇所ではなく、全体的に鳴らない音域のように感じる。
+
+これは初発音の確認であり、音質・全曲移植・SE/ボイス共存の合格ではない。v003を保持し、録音と新stateのvoice/EG、dropped/stolen、clockを照合する。ハードウェア差と決めつけない。
+
+`tools/verify_psf_all_tones.py` では初周1712音を網羅する185種類のprogram/channel/key/sampleを、実際の原作KeyOn命令＋現行allocator observerで検査。全件が単一voiceを返し、実際のshadow sample先頭は期待値と一致した。原作ロード段階のCD/SPU I/Oはstubで、重なり・実SPU出音・音量を証明する検査ではない。
+
+別途原作命令を確認し、KeyOnはpending KOFをpending KONで除去するため、stop→同voice再発音を一般的に潰す競合は認めない。custom stopはEG値を維持し、原allocatorの即free条件はstate0かつEG0。同一60Hz dispatch内にon/offが収まる短音は消え得るが、今回の初周では0件、2周目ではprogram4の2件であり、全体的欠落の説明としては不足する。

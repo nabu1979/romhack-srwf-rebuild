@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "v003_title_trial_after_sector_and_duplicate_index_fixes_game_runtime_unverified",
+  "status": "v003_user_confirms_game_audio_missing_ranges_under_investigation",
   "trial": {
     "title": "正調 ミオのじょんがら節",
     "user_label": 32,
@@ -41,8 +41,8 @@
     "chd_raw_and_overall_sha1": "passed_all_three",
     "disc_inventory": "passed_all_three",
     "song_identity": "user confirmed source-record31 diagnostic preview",
-    "conversion": "identity-gated sample conversion completed; game playback not verified",
-    "driver_game_runtime": "not_run",
+    "conversion": "sample conversion and v003 game audio user-confirmed; missing-range quality issue unresolved",
+    "driver_game_runtime": "user reported first title playback on v003; quality/coexistence not accepted",
     "ss_sequences": "65 structurally parsed; not playback fidelity",
     "ps1_sequences": "60 F + 76 Ffinal structurally parsed",
     "host_unit_tests": "62 unit + 5 PS1 sequence synthetic passed",
@@ -195,7 +195,7 @@
       }
     },
     "runtime_patch_count": 21,
-    "game_execution_tested": false,
+    "game_execution_tested": "user title playback report only; no local game execution",
     "selected_logical_id": 49,
     "selected_archive_entry": 45,
     "requires_8MiB": true,
@@ -205,7 +205,17 @@
     "runtime_serial_verified": false,
     "cold_boot_required": true,
     "original_savestate_must_not_be_loaded": true,
-    "same_boot_name_serial_observed_in_v002_state": "SRWFMODEXE"
+    "same_boot_name_serial_observed_in_v002_state": "SRWFMODEXE",
+    "user_feedback": {
+      "source_messages": [
+        "1793167000.502429",
+        "1793167106.409499"
+      ],
+      "first_audio": true,
+      "missing_ranges_reported": true,
+      "quality_accepted": false,
+      "all_music_accepted": false
+    }
   },
   "delivery_verification": {
     "all_four_drive_parts_sha256_match": true,
@@ -240,5 +250,11 @@
     "native_audio_verified": false,
     "native_first_keyon_with_observer_model_passed": true,
     "first_keyon_mask": 1
+  },
+  "native_tone_coverage": {
+    "unique_program_channel_key_sample_cases": 185,
+    "covers_first_pass_notes": 1712,
+    "all_single_voice_and_sample_addresses_match": true,
+    "scope": "actual original KeyOn + resident allocator observer instruction model; preload CD/SPU I/O stubbed; not audio or overlap evidence"
   }
 }
