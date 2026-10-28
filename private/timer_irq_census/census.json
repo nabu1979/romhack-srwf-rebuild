@@ -1,0 +1,662 @@
+{
+  "scope": "authenticated main executable, conservative straight-line constant candidates only; not reachable CFG or all overlay census",
+  "original_sha256": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d",
+  "mmio_candidates": [
+    {
+      "pc": "0x80102940",
+      "operation": "lw",
+      "address": "0x1f801110",
+      "value": null,
+      "base_origin": "initial-image pointer at 0x8012da70"
+    },
+    {
+      "pc": "0x80102950",
+      "operation": "lw",
+      "address": "0x1f801110",
+      "value": null,
+      "base_origin": "initial-image pointer at 0x8012da70"
+    },
+    {
+      "pc": "0x80102a58",
+      "operation": "lw",
+      "address": "0x1f801110",
+      "value": null,
+      "base_origin": "initial-image pointer at 0x8012da70"
+    },
+    {
+      "pc": "0x80102a6c",
+      "operation": "lw",
+      "address": "0x1f801110",
+      "value": null,
+      "base_origin": "initial-image pointer at 0x8012da70"
+    },
+    {
+      "pc": "0x80102c9c",
+      "operation": "lhu",
+      "address": "0x1f801074",
+      "value": null,
+      "base_origin": "initial-image pointer at 0x8012eb6c"
+    },
+    {
+      "pc": "0x80102cb4",
+      "operation": "lhu",
+      "address": "0x1f801074",
+      "value": null,
+      "base_origin": "initial-image pointer at 0x8012eb6c"
+    },
+    {
+      "pc": "0x80102cbc",
+      "operation": "sh",
+      "address": "0x1f801074",
+      "value": null,
+      "base_origin": "initial-image pointer at 0x8012eb6c"
+    },
+    {
+      "pc": "0x80102cf8",
+      "operation": "sh",
+      "address": "0x1f801074",
+      "value": "0x0",
+      "base_origin": "initial-image pointer at 0x8012eb6c"
+    },
+    {
+      "pc": "0x80102cfc",
+      "operation": "lhu",
+      "address": "0x1f801074",
+      "value": null,
+      "base_origin": "initial-image pointer at 0x8012eb6c"
+    },
+    {
+      "pc": "0x80102d04",
+      "operation": "sh",
+      "address": "0x1f801070",
+      "value": null,
+      "base_origin": "initial-image pointer at 0x8012eb68"
+    },
+    {
+      "pc": "0x80102dd8",
+      "operation": "lhu",
+      "address": "0x1f801070",
+      "value": null,
+      "base_origin": "initial-image pointer at 0x8012eb68"
+    },
+    {
+      "pc": "0x80102e0c",
+      "operation": "lhu",
+      "address": "0x1f801070",
+      "value": null,
+      "base_origin": "initial-image pointer at 0x8012eb68"
+    },
+    {
+      "pc": "0x80102e10",
+      "operation": "lhu",
+      "address": "0x1f801074",
+      "value": null,
+      "base_origin": "initial-image pointer at 0x8012eb6c"
+    },
+    {
+      "pc": "0x80102e58",
+      "operation": "sh",
+      "address": "0x1f801070",
+      "value": null,
+      "base_origin": "initial-image pointer at 0x8012eb68"
+    },
+    {
+      "pc": "0x80102ea0",
+      "operation": "lhu",
+      "address": "0x1f801070",
+      "value": null,
+      "base_origin": "initial-image pointer at 0x8012eb68"
+    },
+    {
+      "pc": "0x80102ea4",
+      "operation": "lhu",
+      "address": "0x1f801074",
+      "value": null,
+      "base_origin": "initial-image pointer at 0x8012eb6c"
+    },
+    {
+      "pc": "0x80102ec8",
+      "operation": "lhu",
+      "address": "0x1f801070",
+      "value": null,
+      "base_origin": "initial-image pointer at 0x8012eb68"
+    },
+    {
+      "pc": "0x80102ecc",
+      "operation": "lhu",
+      "address": "0x1f801074",
+      "value": null,
+      "base_origin": "initial-image pointer at 0x8012eb6c"
+    },
+    {
+      "pc": "0x80102f30",
+      "operation": "sh",
+      "address": "0x1f801070",
+      "value": "0x0",
+      "base_origin": "initial-image pointer at 0x8012eb68"
+    },
+    {
+      "pc": "0x80102fc8",
+      "operation": "lhu",
+      "address": "0x1f801074",
+      "value": null,
+      "base_origin": "initial-image pointer at 0x8012eb6c"
+    },
+    {
+      "pc": "0x80102fcc",
+      "operation": "sh",
+      "address": "0x1f801074",
+      "value": "0x0",
+      "base_origin": "initial-image pointer at 0x8012eb6c"
+    },
+    {
+      "pc": "0x80103088",
+      "operation": "sh",
+      "address": "0x1f801074",
+      "value": null,
+      "base_origin": "initial-image pointer at 0x8012eb6c"
+    },
+    {
+      "pc": "0x801030ec",
+      "operation": "lhu",
+      "address": "0x1f801074",
+      "value": null,
+      "base_origin": "initial-image pointer at 0x8012eb6c"
+    },
+    {
+      "pc": "0x80103108",
+      "operation": "sh",
+      "address": "0x1f801074",
+      "value": "0x0",
+      "base_origin": "initial-image pointer at 0x8012eb6c"
+    },
+    {
+      "pc": "0x8010310c",
+      "operation": "lhu",
+      "address": "0x1f801074",
+      "value": null,
+      "base_origin": "initial-image pointer at 0x8012eb6c"
+    },
+    {
+      "pc": "0x80103114",
+      "operation": "sh",
+      "address": "0x1f801070",
+      "value": null,
+      "base_origin": "initial-image pointer at 0x8012eb68"
+    },
+    {
+      "pc": "0x80103190",
+      "operation": "sh",
+      "address": "0x1f801074",
+      "value": null,
+      "base_origin": "initial-image pointer at 0x8012eb6c"
+    },
+    {
+      "pc": "0x80103208",
+      "operation": "sw",
+      "address": "0x1f801114",
+      "value": "0x100",
+      "base_origin": "initial-image pointer at 0x8012eba8"
+    },
+    {
+      "pc": "0x8010f82c",
+      "operation": "lw",
+      "address": "0x1f801074",
+      "value": null,
+      "base_origin": "initial-image pointer at 0x80145154"
+    },
+    {
+      "pc": "0x8010f83c",
+      "operation": "sw",
+      "address": "0x1f801074",
+      "value": null,
+      "base_origin": "initial-image pointer at 0x80145154"
+    },
+    {
+      "pc": "0x8010f85c",
+      "operation": "lw",
+      "address": "0x1f801074",
+      "value": null,
+      "base_origin": "initial-image pointer at 0x80145154"
+    },
+    {
+      "pc": "0x8010f870",
+      "operation": "sw",
+      "address": "0x1f801074",
+      "value": null,
+      "base_origin": "initial-image pointer at 0x80145154"
+    },
+    {
+      "pc": "0x8010fe24",
+      "operation": "lw",
+      "address": "0x1f801074",
+      "value": null,
+      "base_origin": "initial-image pointer at 0x8014517c"
+    }
+  ],
+  "direct_call_candidates": [
+    {
+      "pc": "0x80067244",
+      "target": "0x8010f810",
+      "label": "root-counter interrupt mask enable",
+      "arguments_before_delay": {
+        "a0": null,
+        "a1": null,
+        "a2": null,
+        "a3": null
+      },
+      "delay_slot_address": "0x80067248",
+      "arguments_after_delay": {
+        "a0": "0x0",
+        "a1": null,
+        "a2": null,
+        "a3": null
+      }
+    },
+    {
+      "pc": "0x80067540",
+      "target": "0x8010f840",
+      "label": "root-counter interrupt mask disable",
+      "arguments_before_delay": {
+        "a0": null,
+        "a1": null,
+        "a2": null,
+        "a3": null
+      },
+      "delay_slot_address": "0x80067544",
+      "arguments_after_delay": {
+        "a0": "0xf2000000",
+        "a1": null,
+        "a2": null,
+        "a3": null
+      }
+    },
+    {
+      "pc": "0x8006754c",
+      "target": "0x8010f840",
+      "label": "root-counter interrupt mask disable",
+      "arguments_before_delay": {
+        "a0": "0xf2000000",
+        "a1": null,
+        "a2": null,
+        "a3": null
+      },
+      "delay_slot_address": "0x80067550",
+      "arguments_after_delay": {
+        "a0": "0xf2000001",
+        "a1": null,
+        "a2": null,
+        "a3": null
+      }
+    },
+    {
+      "pc": "0x80067558",
+      "target": "0x8010f840",
+      "label": "root-counter interrupt mask disable",
+      "arguments_before_delay": {
+        "a0": "0xf2000000",
+        "a1": null,
+        "a2": null,
+        "a3": null
+      },
+      "delay_slot_address": "0x8006755c",
+      "arguments_after_delay": {
+        "a0": "0xf2000002",
+        "a1": null,
+        "a2": null,
+        "a3": null
+      }
+    },
+    {
+      "pc": "0x80067564",
+      "target": "0x8010f840",
+      "label": "root-counter interrupt mask disable",
+      "arguments_before_delay": {
+        "a0": "0xf2000000",
+        "a1": null,
+        "a2": null,
+        "a3": null
+      },
+      "delay_slot_address": "0x80067568",
+      "arguments_after_delay": {
+        "a0": "0xf2000003",
+        "a1": null,
+        "a2": null,
+        "a3": null
+      }
+    },
+    {
+      "pc": "0x8006a274",
+      "target": "0x8010f874",
+      "label": "root-counter count reset",
+      "arguments_before_delay": {
+        "a0": null,
+        "a1": null,
+        "a2": null,
+        "a3": null
+      },
+      "delay_slot_address": "0x8006a278",
+      "arguments_after_delay": {
+        "a0": "0xf2000000",
+        "a1": null,
+        "a2": null,
+        "a3": null
+      }
+    },
+    {
+      "pc": "0x8006a280",
+      "target": "0x8010f874",
+      "label": "root-counter count reset",
+      "arguments_before_delay": {
+        "a0": "0xf2000000",
+        "a1": null,
+        "a2": null,
+        "a3": null
+      },
+      "delay_slot_address": "0x8006a284",
+      "arguments_after_delay": {
+        "a0": "0xf2000001",
+        "a1": null,
+        "a2": null,
+        "a3": null
+      }
+    },
+    {
+      "pc": "0x8006a28c",
+      "target": "0x8010f874",
+      "label": "root-counter count reset",
+      "arguments_before_delay": {
+        "a0": "0xf2000000",
+        "a1": null,
+        "a2": null,
+        "a3": null
+      },
+      "delay_slot_address": "0x8006a290",
+      "arguments_after_delay": {
+        "a0": "0xf2000002",
+        "a1": null,
+        "a2": null,
+        "a3": null
+      }
+    },
+    {
+      "pc": "0x8006a298",
+      "target": "0x8010f874",
+      "label": "root-counter count reset",
+      "arguments_before_delay": {
+        "a0": "0xf2000000",
+        "a1": null,
+        "a2": null,
+        "a3": null
+      },
+      "delay_slot_address": "0x8006a29c",
+      "arguments_after_delay": {
+        "a0": "0xf2000003",
+        "a1": null,
+        "a2": null,
+        "a3": null
+      }
+    },
+    {
+      "pc": "0x800f76e4",
+      "target": "0x80102bbc",
+      "label": "vblank callback wrapper",
+      "arguments_before_delay": {
+        "a0": null,
+        "a1": null,
+        "a2": null,
+        "a3": null
+      },
+      "delay_slot_address": "0x800f76e8",
+      "arguments_after_delay": {
+        "a0": "0x0",
+        "a1": null,
+        "a2": null,
+        "a3": null
+      }
+    },
+    {
+      "pc": "0x800f7708",
+      "target": "0x80102b5c",
+      "label": "generic IRQ table wrapper",
+      "arguments_before_delay": {
+        "a0": null,
+        "a1": null,
+        "a2": null,
+        "a3": null
+      },
+      "delay_slot_address": "0x800f770c",
+      "arguments_after_delay": {
+        "a0": "0x0",
+        "a1": null,
+        "a2": null,
+        "a3": null
+      }
+    },
+    {
+      "pc": "0x800f7718",
+      "target": "0x80102b5c",
+      "label": "generic IRQ table wrapper",
+      "arguments_before_delay": {
+        "a0": null,
+        "a1": null,
+        "a2": null,
+        "a3": null
+      },
+      "delay_slot_address": "0x800f771c",
+      "arguments_after_delay": {
+        "a0": null,
+        "a1": "0x0",
+        "a2": null,
+        "a3": null
+      }
+    },
+    {
+      "pc": "0x800fa7fc",
+      "target": "0x80102bbc",
+      "label": "vblank callback wrapper",
+      "arguments_before_delay": {
+        "a0": null,
+        "a1": null,
+        "a2": null,
+        "a3": null
+      },
+      "delay_slot_address": "0x800fa800",
+      "arguments_after_delay": {
+        "a0": null,
+        "a1": null,
+        "a2": null,
+        "a3": null
+      }
+    },
+    {
+      "pc": "0x800fa814",
+      "target": "0x8010f874",
+      "label": "root-counter count reset",
+      "arguments_before_delay": {
+        "a0": null,
+        "a1": null,
+        "a2": null,
+        "a3": null
+      },
+      "delay_slot_address": "0x800fa818",
+      "arguments_after_delay": {
+        "a0": null,
+        "a1": null,
+        "a2": null,
+        "a3": null
+      }
+    },
+    {
+      "pc": "0x800fa824",
+      "target": "0x8010f73c",
+      "label": "root-counter mode/target configuration",
+      "arguments_before_delay": {
+        "a0": null,
+        "a1": null,
+        "a2": null,
+        "a3": null
+      },
+      "delay_slot_address": "0x800fa828",
+      "arguments_after_delay": {
+        "a0": null,
+        "a1": null,
+        "a2": "0x1000",
+        "a3": null
+      }
+    },
+    {
+      "pc": "0x800fa840",
+      "target": "0x80102b5c",
+      "label": "generic IRQ table wrapper",
+      "arguments_before_delay": {
+        "a0": "0x0",
+        "a1": null,
+        "a2": null,
+        "a3": null
+      },
+      "delay_slot_address": "0x800fa844",
+      "arguments_after_delay": {
+        "a0": "0x0",
+        "a1": "0x0",
+        "a2": null,
+        "a3": null
+      }
+    },
+    {
+      "pc": "0x800fa870",
+      "target": "0x80102b5c",
+      "label": "generic IRQ table wrapper",
+      "arguments_before_delay": {
+        "a0": null,
+        "a1": null,
+        "a2": null,
+        "a3": null
+      },
+      "delay_slot_address": "0x800fa874",
+      "arguments_after_delay": {
+        "a0": null,
+        "a1": null,
+        "a2": null,
+        "a3": null
+      }
+    },
+    {
+      "pc": "0x80103224",
+      "target": "0x80102b5c",
+      "label": "generic IRQ table wrapper",
+      "arguments_before_delay": {
+        "a0": null,
+        "a1": "0x80103244",
+        "a2": null,
+        "a3": null
+      },
+      "delay_slot_address": "0x80103228",
+      "arguments_after_delay": {
+        "a0": "0x0",
+        "a1": "0x80103244",
+        "a2": null,
+        "a3": null
+      }
+    },
+    {
+      "pc": "0x80103338",
+      "target": "0x80102b5c",
+      "label": "generic IRQ table wrapper",
+      "arguments_before_delay": {
+        "a0": "0x3",
+        "a1": "0x80103358",
+        "a2": null,
+        "a3": null
+      },
+      "delay_slot_address": "0x8010333c",
+      "arguments_after_delay": {
+        "a0": "0x3",
+        "a1": "0x80103358",
+        "a2": null,
+        "a3": null
+      }
+    },
+    {
+      "pc": "0x8010501c",
+      "target": "0x80102b5c",
+      "label": "generic IRQ table wrapper",
+      "arguments_before_delay": {
+        "a0": null,
+        "a1": "0x80105574",
+        "a2": null,
+        "a3": null
+      },
+      "delay_slot_address": "0x80105020",
+      "arguments_after_delay": {
+        "a0": "0x2",
+        "a1": "0x80105574",
+        "a2": null,
+        "a3": null
+      }
+    },
+    {
+      "pc": "0x8010509c",
+      "target": "0x80102b5c",
+      "label": "generic IRQ table wrapper",
+      "arguments_before_delay": {
+        "a0": null,
+        "a1": "0x80105574",
+        "a2": null,
+        "a3": null
+      },
+      "delay_slot_address": "0x801050a0",
+      "arguments_after_delay": {
+        "a0": "0x2",
+        "a1": "0x80105574",
+        "a2": null,
+        "a3": null
+      }
+    }
+  ],
+  "initial_hardware_pointer_literals": [
+    {
+      "address": "0x8012da70",
+      "pointer_value": "0x1f801110"
+    },
+    {
+      "address": "0x8012eb68",
+      "pointer_value": "0x1f801070"
+    },
+    {
+      "address": "0x8012eb6c",
+      "pointer_value": "0x1f801074"
+    },
+    {
+      "address": "0x8012eba8",
+      "pointer_value": "0x1f801114"
+    },
+    {
+      "address": "0x8012f0b4",
+      "pointer_value": "0x1f801070"
+    },
+    {
+      "address": "0x8012f0b8",
+      "pointer_value": "0x1f801074"
+    },
+    {
+      "address": "0x80145154",
+      "pointer_value": "0x1f801070"
+    },
+    {
+      "address": "0x80145158",
+      "pointer_value": "0x1f801100"
+    },
+    {
+      "address": "0x8014517c",
+      "pointer_value": "0x1f801070"
+    }
+  ],
+  "limitations": [
+    "Branches/calls reset abstract registers after delay slot; no CFG merge or argument ABI propagation.",
+    "File contains data mixed with code; candidates require local original-instruction review.",
+    "Initial image pointer values can change at runtime.",
+    "Computed, indirect, loaded-overlay and runtime-generated accesses can be missed.",
+    "No hardware registers read or written; no free-resource or runtime safety claim."
+  ]
+}

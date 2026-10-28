@@ -1,0 +1,292 @@
+{
+  "status": "PASS",
+  "scope": "44 authenticated instruction executions in synthetic memory model; no live timer/IRQ use established",
+  "original_sha256": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d",
+  "cases": [
+    {
+      "helper": "configure",
+      "index": 0,
+      "argument_mode": "0x0",
+      "writes": 3,
+      "passed": true
+    },
+    {
+      "helper": "configure",
+      "index": 0,
+      "argument_mode": "0x1",
+      "writes": 3,
+      "passed": true
+    },
+    {
+      "helper": "configure",
+      "index": 0,
+      "argument_mode": "0x10",
+      "writes": 3,
+      "passed": true
+    },
+    {
+      "helper": "configure",
+      "index": 0,
+      "argument_mode": "0x11",
+      "writes": 3,
+      "passed": true
+    },
+    {
+      "helper": "configure",
+      "index": 0,
+      "argument_mode": "0x1000",
+      "writes": 3,
+      "passed": true
+    },
+    {
+      "helper": "configure",
+      "index": 0,
+      "argument_mode": "0x1001",
+      "writes": 3,
+      "passed": true
+    },
+    {
+      "helper": "configure",
+      "index": 0,
+      "argument_mode": "0x1010",
+      "writes": 3,
+      "passed": true
+    },
+    {
+      "helper": "configure",
+      "index": 0,
+      "argument_mode": "0x1011",
+      "writes": 3,
+      "passed": true
+    },
+    {
+      "helper": "configure",
+      "index": 1,
+      "argument_mode": "0x0",
+      "writes": 3,
+      "passed": true
+    },
+    {
+      "helper": "configure",
+      "index": 1,
+      "argument_mode": "0x1",
+      "writes": 3,
+      "passed": true
+    },
+    {
+      "helper": "configure",
+      "index": 1,
+      "argument_mode": "0x10",
+      "writes": 3,
+      "passed": true
+    },
+    {
+      "helper": "configure",
+      "index": 1,
+      "argument_mode": "0x11",
+      "writes": 3,
+      "passed": true
+    },
+    {
+      "helper": "configure",
+      "index": 1,
+      "argument_mode": "0x1000",
+      "writes": 3,
+      "passed": true
+    },
+    {
+      "helper": "configure",
+      "index": 1,
+      "argument_mode": "0x1001",
+      "writes": 3,
+      "passed": true
+    },
+    {
+      "helper": "configure",
+      "index": 1,
+      "argument_mode": "0x1010",
+      "writes": 3,
+      "passed": true
+    },
+    {
+      "helper": "configure",
+      "index": 1,
+      "argument_mode": "0x1011",
+      "writes": 3,
+      "passed": true
+    },
+    {
+      "helper": "configure",
+      "index": 2,
+      "argument_mode": "0x0",
+      "writes": 3,
+      "passed": true
+    },
+    {
+      "helper": "configure",
+      "index": 2,
+      "argument_mode": "0x1",
+      "writes": 3,
+      "passed": true
+    },
+    {
+      "helper": "configure",
+      "index": 2,
+      "argument_mode": "0x10",
+      "writes": 3,
+      "passed": true
+    },
+    {
+      "helper": "configure",
+      "index": 2,
+      "argument_mode": "0x11",
+      "writes": 3,
+      "passed": true
+    },
+    {
+      "helper": "configure",
+      "index": 2,
+      "argument_mode": "0x1000",
+      "writes": 3,
+      "passed": true
+    },
+    {
+      "helper": "configure",
+      "index": 2,
+      "argument_mode": "0x1001",
+      "writes": 3,
+      "passed": true
+    },
+    {
+      "helper": "configure",
+      "index": 2,
+      "argument_mode": "0x1010",
+      "writes": 3,
+      "passed": true
+    },
+    {
+      "helper": "configure",
+      "index": 2,
+      "argument_mode": "0x1011",
+      "writes": 3,
+      "passed": true
+    },
+    {
+      "helper": "configure",
+      "index": 3,
+      "argument_mode": "0x0",
+      "writes": 0,
+      "passed": true
+    },
+    {
+      "helper": "configure",
+      "index": 3,
+      "argument_mode": "0x1",
+      "writes": 0,
+      "passed": true
+    },
+    {
+      "helper": "configure",
+      "index": 3,
+      "argument_mode": "0x10",
+      "writes": 0,
+      "passed": true
+    },
+    {
+      "helper": "configure",
+      "index": 3,
+      "argument_mode": "0x11",
+      "writes": 0,
+      "passed": true
+    },
+    {
+      "helper": "configure",
+      "index": 3,
+      "argument_mode": "0x1000",
+      "writes": 0,
+      "passed": true
+    },
+    {
+      "helper": "configure",
+      "index": 3,
+      "argument_mode": "0x1001",
+      "writes": 0,
+      "passed": true
+    },
+    {
+      "helper": "configure",
+      "index": 3,
+      "argument_mode": "0x1010",
+      "writes": 0,
+      "passed": true
+    },
+    {
+      "helper": "configure",
+      "index": 3,
+      "argument_mode": "0x1011",
+      "writes": 0,
+      "passed": true
+    },
+    {
+      "helper": "reset_count",
+      "index": 0,
+      "passed": true
+    },
+    {
+      "helper": "enable_mask",
+      "index": 0,
+      "passed": true
+    },
+    {
+      "helper": "disable_mask",
+      "index": 0,
+      "passed": true
+    },
+    {
+      "helper": "reset_count",
+      "index": 1,
+      "passed": true
+    },
+    {
+      "helper": "enable_mask",
+      "index": 1,
+      "passed": true
+    },
+    {
+      "helper": "disable_mask",
+      "index": 1,
+      "passed": true
+    },
+    {
+      "helper": "reset_count",
+      "index": 2,
+      "passed": true
+    },
+    {
+      "helper": "enable_mask",
+      "index": 2,
+      "passed": true
+    },
+    {
+      "helper": "disable_mask",
+      "index": 2,
+      "passed": true
+    },
+    {
+      "helper": "reset_count",
+      "index": 3,
+      "passed": true
+    },
+    {
+      "helper": "enable_mask",
+      "index": 3,
+      "passed": true
+    },
+    {
+      "helper": "disable_mask",
+      "index": 3,
+      "passed": true
+    }
+  ],
+  "range_sha256": "fadcadeea31306189c242e8bcbaebb0906318c154a17b5eea9ac29ebd82ffa99"
+}

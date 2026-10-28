@@ -1,0 +1,27 @@
+{
+  "scope": "Unconnected host C owned-commit candidate compared with original F Flush instruction model; synthetic RAM and fake SPU",
+  "live_cases": 128,
+  "trigger_cases": 16,
+  "rejections": [
+    "steal",
+    "cancel",
+    "new_session",
+    "owner_change",
+    "auto30",
+    "auto42",
+    "unknown_dirty",
+    "eon_change",
+    "noise_change"
+  ],
+  "release_cases": 6,
+  "source_executable_sha256": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d",
+  "foreign_state_preserved": true,
+  "next_native_flush_no_own_adsr_kon_repeat": true,
+  "limits": [
+    "No IRQ/timer/game installation",
+    "No new/change EON or noise mode support: rejects until committed mode known equal",
+    "Hardware trigger timing and short-note audibility unproven",
+    "Critical-section exclusion required, not established by host model",
+    "No claimed all-song compatibility"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "status": "synthetic instruction-model only; real original and media not yet authenticated",
+  "cases": 256,
+  "code_bytes": 948,
+  "max_instructions": 158,
+  "max_added_stack_bytes": 180,
+  "minimum_test_sp": "0x8012e9c0",
+  "no_timer_mmio": true,
+  "new_irq": false,
+  "game_runtime_verified": false
+}

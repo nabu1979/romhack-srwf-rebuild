@@ -1,0 +1,163 @@
+{
+  "scope": "LOCAL code-only save candidates; no external save performed; parent must reconcile authorization",
+  "base_commit": "365af1d4b5858eb97eb056c84a66566993a0c7e4",
+  "files": [
+    {
+      "path": "runtime_trace_reconstructed/trace_codegen.py",
+      "bytes": 3507,
+      "sha256": "d76ca331edf60559df9c09e6a4573372d98e73abf95bf9f1e8d5c3e4712c6382"
+    },
+    {
+      "path": "runtime_trace_reconstructed/test_trace.py",
+      "bytes": 2716,
+      "sha256": "d003f35d23ab0426becc4222de3fc20a2444f113fc9f36d560223174722dff89"
+    },
+    {
+      "path": "runtime_trace_reconstructed/synthetic-report.json",
+      "bytes": 308,
+      "sha256": "9fb4d7e8631fc4f8cbbb7ab3e9a0b598ae146ffc5291e45434cccdb0a63dc1ac"
+    },
+    {
+      "path": "runtime_trace_reconstructed/trace_entry_gate_codegen.py",
+      "bytes": 3605,
+      "sha256": "a6bb45e4cd028a5d6e89417cb69b968d64c601b4ca353e3cbf495d52ee7e51be"
+    },
+    {
+      "path": "runtime_trace_reconstructed/test_entry_gate.py",
+      "bytes": 2752,
+      "sha256": "3341a347dd05b24a1ad0f25d55c4898f5bb2df3dd36ff74468861199f2bf4bd5"
+    },
+    {
+      "path": "runtime_trace_reconstructed/entry-gate-synthetic-report.json",
+      "bytes": 308,
+      "sha256": "77fb74554fe19fba6c27438862a93360af7f756c31104814e086ebd238deaa0e"
+    },
+    {
+      "path": "runtime_trace_reconstructed/rebuild_baseline.py",
+      "bytes": 2935,
+      "sha256": "a938e8cb215b40f36eb3e2af4b90e3598030e8ce9290654aa471ce78c9428740"
+    },
+    {
+      "path": "runtime_trace_reconstructed/restore_v007.py",
+      "bytes": 3071,
+      "sha256": "5687de59a12413880592e289ac68952888545946ae0604133d1f14f56a6bc443"
+    },
+    {
+      "path": "runtime_trace_reconstructed/restore_wrapper.py",
+      "bytes": 2326,
+      "sha256": "c1c0ad99d31fb2de055c8f0646d3faba58179bf4cf7720c792d6437e8b17db02"
+    },
+    {
+      "path": "runtime_trace_reconstructed/build_diagnostic.py",
+      "bytes": 1511,
+      "sha256": "250dfe6bfbb428d49fd64b848fc72ededf90f384d23b6970e3112cd95b7413e6"
+    },
+    {
+      "path": "runtime_trace_reconstructed/repack_local.py",
+      "bytes": 2307,
+      "sha256": "83f06dd462f863b2b98669b550362d236dee8b0be1b75775d8349208799e727b"
+    },
+    {
+      "path": "runtime_trace_reconstructed/original-preimage-report.json",
+      "bytes": 2042,
+      "sha256": "c0843aa157b0b50476f27c369ff8ceffd2c6946da1904c5f33ab07b7982885d3"
+    },
+    {
+      "path": "runtime_trace_reconstructed/README.md",
+      "bytes": 3663,
+      "sha256": "917cc53b951a43f254ddf5fca344a91449e4a1916ff71cca7b20e5acc3827f9f"
+    },
+    {
+      "path": "runtime_trace_reconstructed/OBSERVATION_INTERPRETATION.md",
+      "bytes": 2840,
+      "sha256": "a0af6c5644ba9a792bc5685609808ef856ec5e182504c66a3863eb70ee0a1a2a"
+    },
+    {
+      "path": "owned_commit_model/native_flush.py",
+      "bytes": 2600,
+      "sha256": "1cd270a32924066dcc8b10efc443744f5a0cb474baead9e5366eddd588fe40f7"
+    },
+    {
+      "path": "owned_commit_model/owned_commit.h",
+      "bytes": 790,
+      "sha256": "d8c406e524b567c3ec35b3243196972f6b526f9f9c1a55d00544cf66a5b00e5d"
+    },
+    {
+      "path": "owned_commit_model/owned_commit.c",
+      "bytes": 1860,
+      "sha256": "a43c91de34aa2e93b449d3e806b503a6452a6ea651d4c52d8f748bbdd6ffc75e"
+    },
+    {
+      "path": "owned_commit_model/probe.c",
+      "bytes": 1763,
+      "sha256": "f3dab6ed0d023ce2eaa15fc427693ec21322613e2ab314a692f8107712ac6c6c"
+    },
+    {
+      "path": "owned_commit_model/test_commit.py",
+      "bytes": 5122,
+      "sha256": "f999c23f919e8bfc518f4e443b00f04b3fe725b87e9036213ce76130c34022de"
+    },
+    {
+      "path": "owned_commit_model/result.json",
+      "bytes": 888,
+      "sha256": "945895f77a73c0ac62ec16c7d7b6cea7e23efd09133f7fc68886968cf4ba6cf5"
+    },
+    {
+      "path": "owned_commit_model/run_tests.sh",
+      "bytes": 404,
+      "sha256": "4aa10ea73f9626b27c483e539415410c0e0f68583e3c129ae41558b7b10f9037"
+    },
+    {
+      "path": "owned_commit_model/README.md",
+      "bytes": 2754,
+      "sha256": "867dbfc60752ddf8bb772eedfd9ce59863e9c52c565e6d5d5a1266d321ac98e6"
+    },
+    {
+      "path": "timer_irq_census/census.py",
+      "bytes": 4405,
+      "sha256": "f7f291141b9c2aca8e2d61a20df1947d4689f496af7ce15cb03b7ce36c8d51a0"
+    },
+    {
+      "path": "timer_irq_census/inspect_original.py",
+      "bytes": 1402,
+      "sha256": "10258e6e82551ecd29589354170fae199f8d348b20ab63cc84c9317da8ec57ae"
+    },
+    {
+      "path": "timer_irq_census/test_counter_helpers.py",
+      "bytes": 2488,
+      "sha256": "2cea84cc12627dfbf4201f949fe5dfe5f9a3ecdf23c1b24765b6f8302e1deda6"
+    },
+    {
+      "path": "timer_irq_census/census.json",
+      "bytes": 15895,
+      "sha256": "9649f2fe7202dd2df5dad770676567c3564ab0a93a2d5b49975070f121cac777"
+    },
+    {
+      "path": "timer_irq_census/helper-tests.json",
+      "bytes": 5546,
+      "sha256": "024a0ea6dc8f6da110eabcfab2b4de38b2b5adb923d7e3ff27c17bb86bada9db"
+    },
+    {
+      "path": "timer_irq_census/REPORT.md",
+      "bytes": 6958,
+      "sha256": "ae1277943588c42e7ffd5774b2286a45fc392e1c87e754602ce30149df7656d9"
+    },
+    {
+      "path": "timer_irq_census/MANIFEST.json",
+      "bytes": 535,
+      "sha256": "f31e736c45af925ea628daeb2b3d42a88e31041b2ab15c04b52843b34d2ae597"
+    }
+  ],
+  "excluded": [
+    "original game/media/BIOS/scores/sample data",
+    "compiled binaries and caches",
+    "runtime RAM snapshots",
+    "private extracted data C",
+    "credentials"
+  ],
+  "dependencies": [
+    "Existing repository tools and driver at base commit",
+    "User-held hash-verified original/v006 when rebuilding media; never part of source-only archive",
+    "Existing Zig0.16.0 and approved local official chdman0.276"
+  ]
+}
