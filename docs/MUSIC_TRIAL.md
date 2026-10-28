@@ -93,3 +93,11 @@ python tools/ps1_analysis_tests.py
 試聴差の切り分け・補間修正・DSP未再現の根拠は[試聴差分監査](SS_AUDITION_GAP_AUDIT.md)に集約。原PCM対比は同一host合成条件の比較であり、原版実機の再現性を証明するものではない。
 
 承認済み固定版の headless SSF core で原本の68Kドライバー・音源・DSPを動かした60秒の隔離参照音を生成。開始前にCOEF64語・MADRS32語・MPRO512語が原本と完全一致し、再生中のDSP出力も確認。これは完全なゲーム状態やPS1変換後の再生確認ではない。[原版参照の契約](SS_SOURCE_REFERENCE_CONTRACT.md)を参照。
+
+原版音声コアとの照合で、従来host試聴の遅いattack初期音量とkey-rate計算に差を確認した。`ss_envelope_plan.py` の従来MAME参照近似は原版コア一致の根拠にせず、既存SPU ADSR fitも暫定扱いとする。現在は同一原版コアで定量比較して修正中。完成・ゲーム内受入の状態は変更しない。
+
+## 補正版の比較試聴（ゲーム外）
+
+`ss_native_model_audition.py` は変換済みADPCMを使った別の診断版。原版コアに対応するEG曲線とkey-rate、TL/pan、定常88サンプルの整数テンポを反映した。代表音の合成定数波probeでは新EGの誤差RMS0.118 PCM（旧近似3205）、timer周期は2,496区間で一致。これは全音色・実機SPUの検証ではない。
+
+`ss_audition_pair.py` は原版ドライバー参照と補正版を共通gain・共通末尾fadeで比較用2本にする。個別正規化・time warpなし。DSP戻り音、発音枠の制限、正確なLFO位相、実SPU ADSR等は未対応のまま。以前に配信した音声は変更せず、補正版の聴感評価を待つ。原版コアの出力段の既存飽和は保持するが、比較用gainで新しいclippingは生じない。

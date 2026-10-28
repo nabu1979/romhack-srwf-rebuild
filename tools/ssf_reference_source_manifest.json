@@ -1,0 +1,703 @@
+{
+  "source": "https://github.com/niekvlessert/ssfplay_tools",
+  "commit": "a28e0d7e14a3dc04a486ea26f30bc52edad3dc4d",
+  "tree": "29b1d9509cedbf0306442a2b17926bb9962615b2",
+  "blobs": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "mode": "100644",
+      "sha": "c490bbde2bea4b56cc2505b5fc599cbd5d2df8dc"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "sha": "47a3da462466d07b6416d715e917df46fa162338"
+    },
+    {
+      "path": "CMakeLists.txt",
+      "mode": "100644",
+      "sha": "7e9319902470f08626e477a6f11b32a7fe92888e"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "sha": "a0e4afac1f48934b9589e17edd89942b1739be2f"
+    },
+    {
+      "path": "cmake/config.h.in",
+      "mode": "100644",
+      "sha": "36a54349cddffbb792698ebc8d1e5faf0b1c1074"
+    },
+    {
+      "path": "cmake/ssfplayConfig.cmake.in",
+      "mode": "100644",
+      "sha": "b972d3ad05f5aec9f9372f3d2ac3adff78b28510"
+    },
+    {
+      "path": "components/foobar2000/CMakeLists.txt",
+      "mode": "100644",
+      "sha": "6638ca61e484c52178d552638427bb3ab5ebc010"
+    },
+    {
+      "path": "components/foobar2000/README.md",
+      "mode": "100644",
+      "sha": "62ff70016fe11e46e9048f4be6d5fe18929e55c7"
+    },
+    {
+      "path": "components/foobar2000/foo_ssfplay.cpp",
+      "mode": "100644",
+      "sha": "c71372960bfd774a24aa29136b1e404629032cd5"
+    },
+    {
+      "path": "convert_all_ssf.sh",
+      "mode": "100755",
+      "sha": "f31112136969893697e9d68f19d6f3b190aec0d3"
+    },
+    {
+      "path": "include/ssfplay/ssfplay.h",
+      "mode": "100644",
+      "sha": "81e289a4f6499cc7445e388564216ae0e3bf7424"
+    },
+    {
+      "path": "mednafen/COPYING",
+      "mode": "100644",
+      "sha": "d159169d1050894d3ea3b98e1c965c4058208fe1"
+    },
+    {
+      "path": "mednafen/include/mednafen",
+      "mode": "120000",
+      "sha": "5cd551cf2693e4b4f65d7954ec621454c2b20326"
+    },
+    {
+      "path": "mednafen/src/AtomicFIFO.h",
+      "mode": "100644",
+      "sha": "ce319ffe90203d8f0570ebf6ebfbfd95b8cb1686"
+    },
+    {
+      "path": "mednafen/src/ExtMemStream.h",
+      "mode": "100644",
+      "sha": "51072130842b5dadd21ede6aee74b751cc0cadc6"
+    },
+    {
+      "path": "mednafen/src/FileStream.cpp",
+      "mode": "100644",
+      "sha": "f3e0fc4144c35b814eb400f5d506b4b3d9b249a9"
+    },
+    {
+      "path": "mednafen/src/FileStream.h",
+      "mode": "100644",
+      "sha": "48bbed3dd58fcd3f53cbcbb2516bc32b05ec0b00"
+    },
+    {
+      "path": "mednafen/src/IPSPatcher.h",
+      "mode": "100644",
+      "sha": "83bb5787876d20c920a106180038051e934244c0"
+    },
+    {
+      "path": "mednafen/src/MTStreamReader.h",
+      "mode": "100644",
+      "sha": "a65a28bc50445c27df2cebfba121c780cf2cfa09"
+    },
+    {
+      "path": "mednafen/src/MThreading.h",
+      "mode": "100644",
+      "sha": "b90fbbe3b5a9911408fa015310e9e4ec81675603"
+    },
+    {
+      "path": "mednafen/src/MemoryStream.cpp",
+      "mode": "100644",
+      "sha": "b4285b03251c56cc6103e47f957b3f39ad172f07"
+    },
+    {
+      "path": "mednafen/src/MemoryStream.h",
+      "mode": "100644",
+      "sha": "c3c7030f68c83ad8713b0be20aeeaab5d8212df6"
+    },
+    {
+      "path": "mednafen/src/NativeVFS.h",
+      "mode": "100644",
+      "sha": "3722114d8970708beede0d87a803b1cf09d1bf5c"
+    },
+    {
+      "path": "mednafen/src/PSFLoader.cpp",
+      "mode": "100644",
+      "sha": "7f10fd7fb140f182851369f321224a45eb1b9fbe"
+    },
+    {
+      "path": "mednafen/src/PSFLoader.h",
+      "mode": "100644",
+      "sha": "63d2f355e051bee74de16730d8aa87b9efc7af4a"
+    },
+    {
+      "path": "mednafen/src/SNSFLoader.h",
+      "mode": "100644",
+      "sha": "6d968fdcfbf82fe44206870f54e6454dad68624a"
+    },
+    {
+      "path": "mednafen/src/SPCReader.h",
+      "mode": "100644",
+      "sha": "1985c2e145995bc33fa6de2925840154287f2f1b"
+    },
+    {
+      "path": "mednafen/src/SSFLoader.cpp",
+      "mode": "100644",
+      "sha": "e9c5370c900aa02cd6a56ffb9817689c04b11cba"
+    },
+    {
+      "path": "mednafen/src/SSFLoader.h",
+      "mode": "100644",
+      "sha": "5c9c327be6409426b336acf5a115399d3b9077c8"
+    },
+    {
+      "path": "mednafen/src/SimpleBitset.h",
+      "mode": "100644",
+      "sha": "1895eaf71571c5228caa4ce57e263e796e9c8f6b"
+    },
+    {
+      "path": "mednafen/src/Stream.cpp",
+      "mode": "100644",
+      "sha": "99fe8d069ac349babc8f92e49efc0c62ef3147b5"
+    },
+    {
+      "path": "mednafen/src/Stream.h",
+      "mode": "100644",
+      "sha": "9c5cdf4551a28bc0cbe9b534d5bee432119b434a"
+    },
+    {
+      "path": "mednafen/src/Time.h",
+      "mode": "100644",
+      "sha": "a19643a89f5f5f3919fad5aa1903a4118c2312ed"
+    },
+    {
+      "path": "mednafen/src/VirtualFS.cpp",
+      "mode": "100644",
+      "sha": "d86c728cc8fe44bf5ed5def549428a91f05b1555"
+    },
+    {
+      "path": "mednafen/src/VirtualFS.h",
+      "mode": "100644",
+      "sha": "bdbe55eca5ddb211fbe97947b04219fd5cd11c92"
+    },
+    {
+      "path": "mednafen/src/compress/DecompressFilter.cpp",
+      "mode": "100644",
+      "sha": "b28faa6fa939848e10fafaf23ac11b8189d2f5de"
+    },
+    {
+      "path": "mednafen/src/compress/DecompressFilter.h",
+      "mode": "100644",
+      "sha": "b39d398f4a0e1e7911ccb485b7d0f4794db079dc"
+    },
+    {
+      "path": "mednafen/src/compress/ZLInflateFilter.cpp",
+      "mode": "100644",
+      "sha": "a4c71a3cf8007264166d9f42a87b72e1811aac34"
+    },
+    {
+      "path": "mednafen/src/compress/ZLInflateFilter.h",
+      "mode": "100644",
+      "sha": "bbd3a8eafcbce325d6023db5fed29d6849f9d8e0"
+    },
+    {
+      "path": "mednafen/src/debug.h",
+      "mode": "100644",
+      "sha": "e5e04be22c01485f96dbcfa791d41ed86830d49a"
+    },
+    {
+      "path": "mednafen/src/driver.h",
+      "mode": "100644",
+      "sha": "09c2bab4d90ed12c1ac344fad7c04b65fc11c067"
+    },
+    {
+      "path": "mednafen/src/endian.h",
+      "mode": "100644",
+      "sha": "444ef689a02b21ccab283186b2dd1baf6a00a51e"
+    },
+    {
+      "path": "mednafen/src/error.cpp",
+      "mode": "100644",
+      "sha": "09e86086459718a3328006fb216465db4b3c6df7"
+    },
+    {
+      "path": "mednafen/src/error.h",
+      "mode": "100644",
+      "sha": "9d9373f6a936845205afcddfcbf056f7f072d5b2"
+    },
+    {
+      "path": "mednafen/src/file.h",
+      "mode": "100644",
+      "sha": "911f1dff163550644ca9560fbbdb158cb839c95f"
+    },
+    {
+      "path": "mednafen/src/general.h",
+      "mode": "100644",
+      "sha": "f6b121b97f0a36167ba399bf5e3df7bfcb613f16"
+    },
+    {
+      "path": "mednafen/src/gettext.h",
+      "mode": "100644",
+      "sha": "b896fc66246e18b28c4ce8192ec879846bebf633"
+    },
+    {
+      "path": "mednafen/src/git.h",
+      "mode": "100644",
+      "sha": "d43032592dc9ef51bce8e762ab8125136407148e"
+    },
+    {
+      "path": "mednafen/src/hw_cpu/m68k/m68k.cpp",
+      "mode": "100644",
+      "sha": "75722b3aca39d0b632ff284f9f19d65c8da2f73f"
+    },
+    {
+      "path": "mednafen/src/hw_cpu/m68k/m68k.h",
+      "mode": "100644",
+      "sha": "c24ef195341b1ce9ba68ea72ff67ae941b42160a"
+    },
+    {
+      "path": "mednafen/src/hw_cpu/m68k/m68k_instr.inc",
+      "mode": "100644",
+      "sha": "23a1d51940e6ef70f3ab542fb0f54043710a33fc"
+    },
+    {
+      "path": "mednafen/src/jump.h",
+      "mode": "100644",
+      "sha": "41238cdede35a51062cf395db2fbb57c58ec4197"
+    },
+    {
+      "path": "mednafen/src/lepacker.h",
+      "mode": "100644",
+      "sha": "23c8e69d12de0d9d613fe7cb79ada28010f3b4c5"
+    },
+    {
+      "path": "mednafen/src/math_ops.h",
+      "mode": "100644",
+      "sha": "8ea37768f713c5cf793e977088f569cd920c87d2"
+    },
+    {
+      "path": "mednafen/src/mednafen-driver.h",
+      "mode": "100644",
+      "sha": "e3b6afa14ab8941afc7e430e1a20ea5af62f546e"
+    },
+    {
+      "path": "mednafen/src/mednafen.h",
+      "mode": "100644",
+      "sha": "9ce3a8e0172137f55339bafde850c51005ed8c4b"
+    },
+    {
+      "path": "mednafen/src/memory.h",
+      "mode": "100644",
+      "sha": "e197ed59f3147578b5f48be2ff159d645ec0b7de"
+    },
+    {
+      "path": "mednafen/src/mempatcher-driver.h",
+      "mode": "100644",
+      "sha": "00fd16d26a870257f20b1103039d621b23e8c83d"
+    },
+    {
+      "path": "mednafen/src/mempatcher.h",
+      "mode": "100644",
+      "sha": "f8097b7ef5e9f1b86e41666d50e17682d412acc4"
+    },
+    {
+      "path": "mednafen/src/movie-driver.h",
+      "mode": "100644",
+      "sha": "79b515480ad32eb92093e872c2dc8007a63edada"
+    },
+    {
+      "path": "mednafen/src/movie.h",
+      "mode": "100644",
+      "sha": "16a73563ac4d5d752648f28df0c83d5bcbc217a7"
+    },
+    {
+      "path": "mednafen/src/netplay-driver.h",
+      "mode": "100644",
+      "sha": "9e1f753200e29e4c9b631528df0083a1337acec0"
+    },
+    {
+      "path": "mednafen/src/netplay.h",
+      "mode": "100644",
+      "sha": "666e11617a72406ce2e457a2846beebda05ba4cd"
+    },
+    {
+      "path": "mednafen/src/player.h",
+      "mode": "100644",
+      "sha": "f4c98b2c6d03f4a5726757a366b1e4f25ce7a9ff"
+    },
+    {
+      "path": "mednafen/src/qtrecord.h",
+      "mode": "100644",
+      "sha": "d0da33c2ff2ffca9535858e45393f94b54685b79"
+    },
+    {
+      "path": "mednafen/src/resampler/arch.h",
+      "mode": "100644",
+      "sha": "d38c36ce7ccaa0bdb03fe7e832f510d0a0142220"
+    },
+    {
+      "path": "mednafen/src/resampler/fixed_generic.h",
+      "mode": "100644",
+      "sha": "3fb096ed90fafc92c7c85f7f6ebce5409f9bd79c"
+    },
+    {
+      "path": "mednafen/src/resampler/resample.c",
+      "mode": "100644",
+      "sha": "c47fef5d0dfb16cd740e2b95ade7b5e78520b357"
+    },
+    {
+      "path": "mednafen/src/resampler/resample_sse.h",
+      "mode": "100644",
+      "sha": "4bd35a2d03edc9e8593b0b42a1c026718ed007d6"
+    },
+    {
+      "path": "mednafen/src/resampler/resampler.h",
+      "mode": "100644",
+      "sha": "c33b57b6c5ca254defc9b30918a4a12dfb1e4d78"
+    },
+    {
+      "path": "mednafen/src/resampler/stack_alloc.h",
+      "mode": "100644",
+      "sha": "5264e666b04bca98172e38eff938483dbacc56ca"
+    },
+    {
+      "path": "mednafen/src/settings-common.h",
+      "mode": "100644",
+      "sha": "48ecd5fe5e824e597bde3e52728b9e540b75d312"
+    },
+    {
+      "path": "mednafen/src/settings.h",
+      "mode": "100644",
+      "sha": "058b75130b5de047c6a9c238ddd5e40a7e55e01e"
+    },
+    {
+      "path": "mednafen/src/ss/scsp.h",
+      "mode": "100644",
+      "sha": "473693930fcc0f2d46e12c4862ff61f3999df5ed"
+    },
+    {
+      "path": "mednafen/src/ss/scsp.inc",
+      "mode": "100644",
+      "sha": "874d938e2a471a33a90f3cf71a24fc9d87a096bf"
+    },
+    {
+      "path": "mednafen/src/ss/sound.cpp",
+      "mode": "100644",
+      "sha": "0d261e317b187c80546dba6df589daaf27602f99"
+    },
+    {
+      "path": "mednafen/src/state-common.h",
+      "mode": "100644",
+      "sha": "f85e4adacca5f45d8d3a241ed62d7474794d8141"
+    },
+    {
+      "path": "mednafen/src/state-driver.h",
+      "mode": "100644",
+      "sha": "a11dffd5e24745d642b6c7250eba0ebc50e35097"
+    },
+    {
+      "path": "mednafen/src/state.h",
+      "mode": "100644",
+      "sha": "0fc299aa27e79bdf8c0bb33abdb4512cb4677cb3"
+    },
+    {
+      "path": "mednafen/src/state_rewind.h",
+      "mode": "100644",
+      "sha": "c865d33eaddba1453dc855a45e2f85eb0c295135"
+    },
+    {
+      "path": "mednafen/src/string/string.cpp",
+      "mode": "100644",
+      "sha": "53fa1abe625bb8c32167b16568a1b3c30fab7845"
+    },
+    {
+      "path": "mednafen/src/string/string.h",
+      "mode": "100644",
+      "sha": "81dcd06c1f7d5099fda8400066f4c3ec6d733ac7"
+    },
+    {
+      "path": "mednafen/src/tests.h",
+      "mode": "100644",
+      "sha": "1210a97c47930f10268c6412cccfdefa16016ed6"
+    },
+    {
+      "path": "mednafen/src/testsexp.h",
+      "mode": "100644",
+      "sha": "e8f8b449dbadcc52ade7d6f5dc8a37316fafb6ab"
+    },
+    {
+      "path": "mednafen/src/trio/trio.c",
+      "mode": "100644",
+      "sha": "9919b8f3b6ee72da68d89a4515eb1215a48304bd"
+    },
+    {
+      "path": "mednafen/src/trio/trio.h",
+      "mode": "100644",
+      "sha": "d48e6f969f46aa4baa763f00fdbaa1e29d14c4fa"
+    },
+    {
+      "path": "mednafen/src/trio/triodef.h",
+      "mode": "100644",
+      "sha": "0ec7c3cc350c97edf37e49cffd4921407c8372a9"
+    },
+    {
+      "path": "mednafen/src/trio/trionan.c",
+      "mode": "100644",
+      "sha": "6b0f62e1a58cb327386fa39779dc36288780b391"
+    },
+    {
+      "path": "mednafen/src/trio/trionan.h",
+      "mode": "100644",
+      "sha": "a38b1cc26ff5450eed13463b14635c8bfb7480b6"
+    },
+    {
+      "path": "mednafen/src/trio/triop.h",
+      "mode": "100644",
+      "sha": "86d29940efd04d6c795b93398905726511244f07"
+    },
+    {
+      "path": "mednafen/src/trio/triostr.c",
+      "mode": "100644",
+      "sha": "0c0bddc9e1abbae2deae2a9cb31db24021422eac"
+    },
+    {
+      "path": "mednafen/src/trio/triostr.h",
+      "mode": "100644",
+      "sha": "847fb7232f73f1d3864875895e3281784a48e7cd"
+    },
+    {
+      "path": "mednafen/src/types.h",
+      "mode": "100644",
+      "sha": "6c769cb3c178035d9c0edff60e3896760aa091b5"
+    },
+    {
+      "path": "mednafen/src/video-driver.h",
+      "mode": "100644",
+      "sha": "b9fff851e0b433652baf77841c033fbd8f217bbd"
+    },
+    {
+      "path": "mednafen/src/video.h",
+      "mode": "100644",
+      "sha": "c699670a65873892d6d8da260bf6c744c9a1a1b9"
+    },
+    {
+      "path": "mednafen/src/video/Deinterlacer.h",
+      "mode": "100644",
+      "sha": "06d52ff0266f73216e0d5bab5e6c44b6a6ff655f"
+    },
+    {
+      "path": "mednafen/src/video/Deinterlacer_Blend.h",
+      "mode": "100644",
+      "sha": "603b1ed83832ab16b5cefe5f477750d5a57b8b51"
+    },
+    {
+      "path": "mednafen/src/video/Deinterlacer_Simple.h",
+      "mode": "100644",
+      "sha": "9f45879c12817a35c9301ddb6d58f99a74d55a1a"
+    },
+    {
+      "path": "mednafen/src/video/convert.h",
+      "mode": "100644",
+      "sha": "d29b28fae798c27c83427e02ae2f3fe1004fc86f"
+    },
+    {
+      "path": "mednafen/src/video/font-data.h",
+      "mode": "100644",
+      "sha": "b6e8a26b3582d9763c1e20c76ab6fa346fa8ef83"
+    },
+    {
+      "path": "mednafen/src/video/font12x13ja.h",
+      "mode": "100644",
+      "sha": "7db9b2b0b192f19583a0ab6cb161733c0acf51cd"
+    },
+    {
+      "path": "mednafen/src/video/font18x18ko.h",
+      "mode": "100644",
+      "sha": "065dbdcf7bdda8afb39d10f5966315b5022a8a8a"
+    },
+    {
+      "path": "mednafen/src/video/font5x7.h",
+      "mode": "100644",
+      "sha": "6cc9c31ab249ecb26ca20646c8137a3f7a5f14ce"
+    },
+    {
+      "path": "mednafen/src/video/font6x12.h",
+      "mode": "100644",
+      "sha": "aa0878baa36564bac1c7f85c5eee6627801289bb"
+    },
+    {
+      "path": "mednafen/src/video/font6x13.h",
+      "mode": "100644",
+      "sha": "e591c5a7c43572af12487dfbcc0d43343e025424"
+    },
+    {
+      "path": "mednafen/src/video/font6x9.h",
+      "mode": "100644",
+      "sha": "5e7f4b0cb5eead671b31e63b42e0b83b1ae3c973"
+    },
+    {
+      "path": "mednafen/src/video/font9x18.h",
+      "mode": "100644",
+      "sha": "5283b0df87ae2d0c64f808593b4819e1b73d8f89"
+    },
+    {
+      "path": "mednafen/src/video/png.h",
+      "mode": "100644",
+      "sha": "0a3d8f832d7d465f46c82bc0ee689688c6e579fc"
+    },
+    {
+      "path": "mednafen/src/video/primitives.h",
+      "mode": "100644",
+      "sha": "9dd55880e4596ec592f914b87388438e89775d0e"
+    },
+    {
+      "path": "mednafen/src/video/resize.h",
+      "mode": "100644",
+      "sha": "85ebb30cfb2770d305833983de8fe5d6b9e73f28"
+    },
+    {
+      "path": "mednafen/src/video/surface.h",
+      "mode": "100644",
+      "sha": "35c7097422cc10484aab1adc4c5a63254e868e11"
+    },
+    {
+      "path": "mednafen/src/video/tblur.h",
+      "mode": "100644",
+      "sha": "79549d5b3a2b7b64ca007120e2d0b22cc9174d5e"
+    },
+    {
+      "path": "mednafen/src/video/text.h",
+      "mode": "100644",
+      "sha": "93fff727962d2df67cd05d49e87cdc455fa34925"
+    },
+    {
+      "path": "mednafen/src/video/video-common.h",
+      "mode": "100644",
+      "sha": "f440d3dccdf24cae6596ae6a0c79ed6c3fd3a743"
+    },
+    {
+      "path": "mednafen/src/win32-common.cpp",
+      "mode": "100644",
+      "sha": "1f317e630329a1c6e04132ae959c0332b7073b79"
+    },
+    {
+      "path": "mednafen/src/win32-common.h",
+      "mode": "100644",
+      "sha": "5318edee79ec189a1bdd5ab9fa19a7650d2c7556"
+    },
+    {
+      "path": "scripts/__pycache__/make_nights_vgmrips_pack.cpython-314.pyc",
+      "mode": "100644",
+      "sha": "e6f29641f61dd55e3c27e947a6a22e960727c8d2"
+    },
+    {
+      "path": "scripts/make_vgmrips_pack.py",
+      "mode": "100755",
+      "sha": "4c70aaf0c79f3e53d9bb48a31bf9e954b29c94e8"
+    },
+    {
+      "path": "src/mednafen_compat.cpp",
+      "mode": "100644",
+      "sha": "356a35a24554effda382141f40483e14503f6d1a"
+    },
+    {
+      "path": "src/ssfplay.cpp",
+      "mode": "100644",
+      "sha": "cffec126fb955e73e7397a495c9ae3ca2f9bffc8"
+    },
+    {
+      "path": "src/ssfplay_capture.h",
+      "mode": "100644",
+      "sha": "891e04184ed6a746535799ac80382f9b5b55ef01"
+    },
+    {
+      "path": "src/wasm/ssfplay_wasm.cpp",
+      "mode": "100644",
+      "sha": "a5ede0a3fe9142436a14fa95d2421270081bfd4f"
+    },
+    {
+      "path": "tests/check_wav.cmake",
+      "mode": "100644",
+      "sha": "8c5173411751a02fb4179edcf7818ea85edf65fc"
+    },
+    {
+      "path": "tests/convert_all_ssf.cmake",
+      "mode": "100644",
+      "sha": "f13218abc14f4c5b5e5ae37c7924fe2cbb2ebdb1"
+    },
+    {
+      "path": "tests/ssfplay_tests.c",
+      "mode": "100644",
+      "sha": "30be6cfe87b221a6ce5713ce1c0053acf96083d7"
+    },
+    {
+      "path": "tests/vgm_replay_tests.cpp",
+      "mode": "100644",
+      "sha": "4d87bc247a636cdc0fafadd9ffbb28952db63020"
+    },
+    {
+      "path": "tools/compare_slot_wavs.cpp",
+      "mode": "100644",
+      "sha": "9e536cac3a8224ac12c1339a63bfa50ed2509184"
+    },
+    {
+      "path": "tools/libvgm_ab_player.cpp",
+      "mode": "100644",
+      "sha": "0da5f1387ad52a0a87e3d5dedaf4b38e3f4f32b2"
+    },
+    {
+      "path": "tools/libvgm_ab_slot_callback.h",
+      "mode": "100644",
+      "sha": "e3a917e9cfba2174a6fbba6a2939c056476482ec"
+    },
+    {
+      "path": "tools/libvgm_ab_worker.cpp",
+      "mode": "100644",
+      "sha": "40f25e46f0a688d8a4ab21bf975b8779f8d59385"
+    },
+    {
+      "path": "tools/mednafen_scsp_slot_dump.cpp",
+      "mode": "100644",
+      "sha": "0c6e335431c9e3250e1d4a10dcf2d31ec9dab91a"
+    },
+    {
+      "path": "tools/scsp_dsp_trace.cpp",
+      "mode": "100644",
+      "sha": "0c7d5768701011d0efa8a15dc9e5faa0bab35b70"
+    },
+    {
+      "path": "tools/scsp_slot_trace_summary.cpp",
+      "mode": "100644",
+      "sha": "29822abe2a58dbb862998873e6a490d53b57e8f9"
+    },
+    {
+      "path": "tools/ssf2vgm.cpp",
+      "mode": "100644",
+      "sha": "01ba340d15c75cce8bab09a8b4629df6bea8a6cd"
+    },
+    {
+      "path": "tools/ssf2wav.c",
+      "mode": "100644",
+      "sha": "a1e357a0f4b987049b8909944042e5a1b8a6b39c"
+    },
+    {
+      "path": "tools/ssf_sample_dump.cpp",
+      "mode": "100644",
+      "sha": "a959d32bff32434b0bc4ec5c26a82548f416b1b7"
+    },
+    {
+      "path": "tools/ssf_vgm_ab_player.cpp",
+      "mode": "100644",
+      "sha": "d90182b1b5319333b2d75acb9cd52cd9764a594e"
+    },
+    {
+      "path": "tools/ssfplay_cli.cpp",
+      "mode": "100644",
+      "sha": "487b83e13ef9ee50dc6a1326b5b9a24eca924f78"
+    },
+    {
+      "path": "vcpkg.json",
+      "mode": "100644",
+      "sha": "e826ee3ecfd7723f1e984aa31e785e2117ab5fa4"
+    }
+  ]
+}
+

@@ -99,5 +99,8 @@ effect outputs0/1 are nonzero while music plays. This establishes executed
 source-driver/DSP initialization, not full-game equivalence. One-second slot-state
 snapshots reach32 nonzero states and13 gate flags; the latter is not a continuous
 polyphony peak. The earlier independent51-tail model is therefore not an actual
-source-game voice requirement. First-note slot-register verification is being
-checked separately.
+source-game voice requirement. First-note slot-register verification now passes for both opening notes: SA,
+LSA, LEA, pitch, TL, EG1/EG2, LFO, DSP input and direct output fields match
+static expectations exactly at the60ms snapshot. See private
+`source_reference/host_comparison.json` and `tools/ss_reference_compare.py`.
+This does not yet validate later notes, voice reuse or envelope internals.

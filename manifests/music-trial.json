@@ -45,7 +45,7 @@
     "driver_game_runtime": "not_run",
     "ss_sequences": "65 structurally parsed; not playback fidelity",
     "ps1_sequences": "60 F + 76 Ffinal structurally parsed",
-    "host_unit_tests": "54 unit + 5 PS1 sequence synthetic passed",
+    "host_unit_tests": "62 unit + 5 PS1 sequence synthetic passed",
     "driver_host_core": "ownership/timing/bounds and fake-MMIO adapter passed; actual MMIO/game integration absent",
     "mips_object": "MIPS-I R3000 little endian core 3064 + adapter 1624 text bytes; no unresolved external symbols; not executed"
   },
@@ -72,7 +72,8 @@
       "sha256": "9a7e45a4da085ac6f500e4c904a533e9a02ccf393c31e0b1de608f99413750e4",
       "status": "transport full-field roundtrip only; no game runtime"
     },
-    "program_channel_pairs": 26
+    "program_channel_pairs": 26,
+    "adsr_fit_status": "provisional: source-envelope model mismatch identified; must refit against verified reference"
   },
   "audition": {
     "status": "converted ADPCM host approximation, NOT game recording",
@@ -86,7 +87,7 @@
       "SPU ADSR hardware playback",
       "24 voice allocation/stealing"
     ],
-    "envelope": "SCSP reference-rate approximation; not hardware-certified",
+    "envelope": "Older MAME-rate host approximation; original-core attack/key-rate mismatch identified, correction pending. NOT SPU playback.",
     "feedback": {
       "status": "direction positively evaluated; sound noticeably different; fidelity not accepted",
       "source_message_ids": [
@@ -120,5 +121,25 @@
       "ef"
     ],
     "private_assets_only": true
+  },
+  "corrected_diagnostic": {
+    "status": "host approximation, not PS1 game; user listening pending",
+    "renderer": "tools/ss_native_model_audition.py",
+    "envelope_validation": "one actual-region constant-sample probe: first3000 sample RMSE0.118 PCM versus prior3205",
+    "source_timer": "2496 measured intervals exactly88 native samples; Q8 increments742/651",
+    "loop_end_s": 44.848282790881576,
+    "loop_return_s": 8.69327967340314,
+    "notes_in_60s": 2297,
+    "source_reference_common_gain_sha256": "53baf07843457171fd213415be4bba5160d76852f65a32d4d9459901f0f9b292",
+    "corrected_common_gain_sha256": "51aeed963141979c937c0d1b031f4f263ebcb46c17d3813d995a402828332460",
+    "common_gain": 0.7263612903917532,
+    "omissions": [
+      "DSP/effect returns",
+      "voice limit and stealing",
+      "exact LFO phase",
+      "SPU Gaussian interpolation",
+      "actual SPU ADSR playback",
+      "exact dispatch/tempo-boundary phase"
+    ]
   }
 }

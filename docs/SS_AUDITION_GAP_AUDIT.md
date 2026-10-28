@@ -55,12 +55,13 @@ byte unchanged: the trial's range2 instruments do not receive bends.
   clear. PEG/PLFO are disabled. Thus no overlooked direct-envelope bypass or FM
   carrier path explains this trial's difference.
 - Velocity/TL uses the statically traced actual 2.20 integer law and documented
-  bit-weight attenuation. Sequence volume128 is still a declared trial profile,
-  not a captured game command. It can materially affect absolute level.
-- Source DSP sends exist for 15 regions. The tone mixer specifies six active
-  returns with distinct hard-left/right pans; all are absent from this dry host
-  audition. This is concrete routing evidence, not proof of a particular reverb
-  response. Another bounded task is examining DSP topology.
+  bit-weight attenuation. Sequence volume128 is initialized by the original map-change path; subsequent
+  full-game fade commands remain outside this isolated reference.
+- Source DSP sends exist for 15 regions. The original game issues command88 overrides, so raw tone mixer pans are NOT
+  the runtime mixer. The verified bank0 reference has return bytes E0×5/EF.
+  DSP-only return muting changes RMS from7085.15 to6244.92 PCM units, difference
+  RMS2419.02 and wet/dry correlation0.94185; this measures DSP contribution
+  for this isolated profile, not the full game scene.
 - The envelope is an explicitly approximate reference model, not measured SCSP
   behavior or the fitted native-SPU ADSR proposal. Release ownership is uncapped;
   original slot reuse can remove tails and change texture.
@@ -70,3 +71,43 @@ byte unchanged: the trial's range2 instruments do not receive bends.
 No further audition was uploaded. Next changes should target these concrete
 remaining paths and preserve a controlled comparison, rather than attributing
 all differences to codec loss or adding arbitrary reverb/voice stealing.
+
+## Executed source-register and timing comparison
+
+`tools/ss_reference_compare.py` asserts both first-note tuples against the
+original-driver execution: sample address/loop bounds, pitch, TL, both EG words,
+LFO, DSP input and direct pan/level all match the static converter expectations.
+First active snapshot is60ms output (snapshot timing includes core buffering).
+Native dry audio starts25.102ms later than host audio. This is an alignment
+measurement, not evidence that the parser should add25ms to each note.
+
+After initial alignment, coarse10ms RMS-envelope matching suggests progressive
+host lag of10/30/50/70/100ms around5/15/25/35/50 seconds. Original-driver arithmetic
+is independently proven to use `floor(512000 / floor(tempo_us / PPQN))` Q8 ticks
+per scheduler update, rather than ideal floating-point tempo. Trial increments
+are742 and651. TimerB reload is01D4. A timestamped original-driver capture
+now verifies2496 consecutive88-native-sample intervals after startup. The
+approved core directly copies native frames for44100Hz output. Thus steady-state
+speed is+0.3114% then+0.1865% versus nominal tempo, consistent with the drift.
+`tools/ss_timing_analysis.py` exposes `native_microseconds` for diagnostic
+mean-rate timing: first traversal44.848283s instead of44.935027s. Tempo-boundary
+accumulator carry, startup stalls and serial same-tick dispatch remain
+approximate; nominal source score metadata is unchanged.
+
+The two isolated opening notes have no LFO and D2R0, so their waveform comparison
+cannot establish slow-envelope accuracy. All trial regions have D1R0 and DL0;
+there is no omitted nonzero first-decay segment in the current host topology.
+The approved core nevertheless uses a different attack/rate model from the
+MAME-derived host approximation; that is a separate bounded audit. Later raw
+waveform correlation is confounded by timing/phase and must not be presented as
+an envelope-error measurement. Private results: `source_reference/host_comparison.json`
+and `source_reference/timing_analysis.json`.
+
+The isolated opening source-PCM comparison permits a bounded ±30-frame diagnostic
+alignment per channel: left correlation0.999461 at1107-frame native lag, right
+0.999958 at1089-frame lag. Fitted overall gains are1.3344/1.3403 against the
+independently normalized host file. The18-frame stereo alignment difference agrees exactly with captured first
+KEYON writes at native samples47883 and47901, confirming source serial dispatch
+for these two notes. These results
+argue against a major opening sample/tuning error; independent channel alignment
+is not permission to time-warp later music or declare overall fidelity.

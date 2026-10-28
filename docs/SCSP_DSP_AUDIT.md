@@ -84,3 +84,119 @@ This reference runs the original sound driver in isolation, not the full Saturn
 game or physical hardware. Its source-map loaded flags and omitted SFX banks are
 documented in the private image contract. Do not equate it with a verified full
 game capture or a PS1 playback result.
+
+### Causal return-mute diagnostic
+
+Harness plan kind 6 is deliberately narrow: no payload, only the sixteen SCSP
+return words `0x100016 + 32*i` are accepted, and only EFSDL bits `[7:5]` are cleared
+by read/modify/write. Pan and every other register bit are retained; DSP execution
+itself continues. Snapshot plans can include a 40-ms first-note observation.
+
+The settled 60-s isolated reference was repeated with this mute applied before the
+same start command. Before-start snapshots differed only in six nonzero return
+levels: five `E0→00` and one `EF→0F`. All COEF/MADRS/MPRO words remained identical.
+The harness checked all sixteen return level fields after each 441-output-frame
+quantum: no re-enable was observed during 60 s. This is sampled verification, not
+proof of absence of a transient write between host observations.
+
+The aligned output difference RMS was 2419 PCM units (full reference RMS 7085,
+muted reference RMS 6245; correlation 0.94185). This establishes a measurable
+contribution from effect returns in this isolated reference. It does not establish
+that DSP omission explains every perceived difference from the converted preview,
+nor does it validate PS1 effect equivalence. Original assets were unchanged.
+Private WAVs, snapshots, hashes, and comparison details remain outside Git.
+
+### Reproduction and positive initialization barrier
+
+`tools/ssf_reference_plan.py` now derives private expected COEF/MADRS/MPRO words
+from the private source RAM image and contract. Plan kind 7 waits for a read16
+address to equal its two-byte BE payload (bounded five seconds per failed check).
+All 608 DSP words and six original mixer words must positively match before the
+start command. The explicit one-second pre-roll is retained but is **not** the
+success criterion. Failure exits before creating the output WAV. Plan files
+contain original register values and must not be committed.
+
+From repository root, using the existing approved fixed object build only:
+
+```sh
+B=private/toolchain/ssfplay-a28e0d7
+c++ -std=c++11 -O2 -Wall -Wextra -Werror \
+  -I"$B/niekvlessert-ssfplay_tools-a28e0d7/include" \
+  -I"$B/niekvlessert-ssfplay_tools-a28e0d7/src" \
+  tools/ssf_reference_harness.cpp \
+  $(printf "$B/build/%s.o " $(seq 0 16)) -lz -lm \
+  -o "$B/build/ssf_reference_harness"
+R="$PWD/private/source_reference"
+python tools/ssf_reference_plan.py "$R" "$R/positive_full.bin" --probe
+python tools/ssf_reference_plan.py "$R" "$R/positive_dry.bin" --probe --dry
+"$B/build/ssf_reference_harness" "$R/mio31_initial_batches.ssf" \
+  "$R/positive_full.bin" "$R/positive_full.wav" "$R/positive_full.json" 60
+"$B/build/ssf_reference_harness" "$R/mio31_initial_batches.ssf" \
+  "$R/positive_dry.bin" "$R/positive_dry.wav" "$R/positive_dry.json" 60
+python tools/ssf_reference_compare.py "$R" "$R/positive_comparison.json" \
+  --full positive_full --dry positive_dry
+```
+
+The comparison script verifies identical pre-roll, equal-format/length PCM,
+exactly the six intended before-start register changes, preserved non-EFSDL bits,
+and zero sampled mute re-enable observations. It writes hashes and aligned PCM
+metrics. `--probe` includes all 32 slot register tuples and source driver slot
+fields; snapshots cover each 10 ms of the first 200 ms, then once per second.
+These are read-only snapshots, not added game logic or an audio transformation.
+
+The approved fixed external source tree is identified by
+`tools/ssf_reference_source_manifest.json` (139 public Git blob hashes). The
+authored build script checks all listed source blobs immediately before compiling
+and requires Linux LP64. Reusing the existing approved object build above does not
+download or alter third-party source.
+
+
+### Native-reference envelope fidelity
+
+`tools/ss_reference_envelope.py` is a small authored trial-only EG model, with
+eight synthetic tests in `tools/test_ss_reference_envelope.py`. It implements
+only the currently used D1R=DL=HOLD=LPSLNK=0 topology. It is not a full SCSP
+emulator and is not evidence about physical hardware accuracy.
+
+Evidence in the approved pinned source `mednafen/src/ss/scsp.inc`:
+- Lines 1006–1065: attenuation-state attack recurrence, global-clock gating,
+  decay/release updates and phase transitions.
+- Lines 1470–1503: key scaling clamps KRS + signed octave to 0..15; negative
+  octaves do not reduce rate below the raw rate. Initial attenuation is 640
+  unless AR + key scale reaches the immediate-attack threshold 32.
+- Lines 1641–1659: envelope, TL*4 and ALFO share one attenuation domain; output
+  uses a piecewise integer gain rather than independent exponential gains.
+- Lines 328–347: pan attenuation alternates shifts and a 3/4 multiplier.
+- Lines 1623–1629: sample interpolation uses 6 fractional bits. The host's
+  floating-point interpolation is higher precision, not bit-identical.
+
+The previous host audition began noninstant attacks at amplitude 383/1023
+(0.3744). This core begins at attenuation 640, gain 127/131072 (0.000969), and
+reduces attenuation exponentially. There are 622 trial notes using AR16/20/25.
+The old rate-index law can also turn program7 D2R2 with negative octave into an
+indefinite hold, whereas the approved core continues decay. Pan5 uses 0.1875 in
+the core versus 0.1778 in the exponential host approximation; this is a smaller,
+but concrete, level difference. These are reference-model differences, not
+claims that every audible discrepancy has been explained.
+
+A single isolated synthetic constant-loop probe (`tools/ssf_envelope_probe.cpp`)
+uses actual program6 event400 EG/pitch registers (AR16/D2R6/RR18/KRS0,
+pitch0x68c1), but no original waveform/driver, DSP or LFO. Against its first3000
+output samples, the new model has RMSE 0.118 PCM units with zero latency offset;
+the previous host formula has RMSE 3205. Native first samples are13, and peak13716
+occurs at sample2096. The core's final 27/32 scaling is included in the comparison.
+This validates this representative attack curve only; no full musical fidelity
+or PS1 playback approval follows. Key-off is injected at a buffered host boundary,
+so it is not used as a precise release-timing measurement.
+
+Optional final harness argument exports built-in sample-stamped register-write
+CSV. Capture begins immediately after opening (before initialization/pre-roll),
+not after setup, because that API resets the core. A five-second run produced PCM
+identical to the first five seconds of the uncaptured reference. RAM-write events
+are not exported. Timing analysis must retain the pre-roll and decoder buffering.
+
+`release_bound_frames(env, pitch)` supplies a cached conservative finite tail bound
+from the maximum EG clock spacing and minimum positive release increment, through
+attenuation1023. Zero RR refuses a finite bound. Tests cover all current trial RR
+codes from zero attenuation at an offset global clock phase. This avoids truncating
+new-model tails using the older model's release times.
