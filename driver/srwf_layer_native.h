@@ -13,22 +13,32 @@ struct sln_values {
  int (*note)(void *,const struct sfl_event *,struct svs_values *);
  int (*control)(void *,const struct sfl_event *);
 };
-struct sln_note {uint32_t id;struct sfl_event event;uint8_t live;};
-struct sln_tail {struct srt_token token;struct sfl_event event;};
+struct sln_note {uint32_t id;struct sfl_event event;uint8_t live,wheel_gate;};
+struct sln_tail {struct srt_token token;struct sfl_event event;uint8_t wheel_gate;};
+/* Optional state-aware calculation, preserving per-voice CC1 reception. */
+typedef int (*sln_state_fn)(void *,const struct sfl_event *,uint32_t id,unsigned wheel_gate,uint32_t phase,struct svs_values *);
 struct sln_adapter {
  struct snv_binding *native;const struct sln_region *regions;uint32_t region_count,generation,last_id;
- struct sln_values values;struct sln_note notes[24];struct sln_tail tails[24];uint32_t dropped,stolen;uint8_t bound,fault,retain_tails;
+ struct sln_values values;sln_state_fn state_values;uint32_t phase;struct sln_note notes[24];struct sln_tail tails[24];uint32_t dropped,stolen;uint8_t bound,fault,retain_tails,unresolved;
 };
 /* Fresh object only. Rebind requires all owned notes already canceled. */
 void sln_init(struct sln_adapter *);
 int sln_bind(struct sln_adapter *,struct snv_binding *,const struct sln_region *,uint32_t,
              struct sln_values,uint32_t generation);
 /* Opt-in only after proving srt bounded allocator/KON assumptions. Fresh/idle. */
+/* Set only while idle. wheel_gate starts at zero for each new voice; the
+ * calculator decides whether its region is wheel-gated. phase is an explicit
+ * Q0.32 cycle supplied by the verified timing owner, not wall-clock guessed here. */
+int sln_state_values(struct sln_adapter *,sln_state_fn);
+int sln_refresh(struct sln_adapter *,uint32_t generation,uint32_t phase);
 int sln_tail_mode(struct sln_adapter *,int enabled);
 int sln_on(void *,uint32_t,uint32_t,const struct sfl_event *);
 void sln_off(void *,uint32_t,uint32_t);
 int sln_control(void *,uint32_t,const struct sfl_event *);
 void sln_cancel(void *,uint32_t);
 /* Default gate-off is established retirement. Opt-in tails never write ADSR
- * and are discarded on any ownership uncertainty. Keep sample memory alive. */
+ * and are discarded on any ownership uncertainty. Keep sample memory alive.
+ * unresolved latches uncertain native side effects: even successful known-token
+ * retirement does not permit unbinding/rebind/unload. External verified engine
+ * reset/lifetime reconciliation is required; never clear it as a retry shortcut. */
 #endif

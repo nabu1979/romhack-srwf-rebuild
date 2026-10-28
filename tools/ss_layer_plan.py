@@ -29,7 +29,7 @@ def plan(seq,bank,initial_programs=None):
    geometry=(r['sample_relative_offset'],r['pcm_bits'],r['pcm_frames'],r['loop_start_frames'],r['loop_mode'])
    if geometry not in sample_ids:sample_ids[geometry]=len(samples);samples.append({'sample_id':len(samples),'source_geometry':list(geometry)})
    row=copy.deepcopy(r);row.update(region_id=len(region_rows),sample_id=sample_ids[geometry],source_program=ins['program'],lane=lane_map[r['region_offset']]);region_rows.append(row);by_offset[ins['program'],r['region_offset']]=row
- notes=[];diagnostics=[];controls=[]
+ notes=[];diagnostics=[];controls=[];silent_notes=[]
  timeline=sorted([(e['event_order'],False,e)for e in seq['events']]+[(n['event_order'],True,n)for n in seq['notes']])
  for _,is_note,x in timeline:
   ch=x.get('channel',0)
@@ -49,7 +49,7 @@ def plan(seq,bank,initial_programs=None):
   if ins['pitchbend_range']&0x70:raise ValueError('source rejects instrument mode')
   rr=[r for r in ins['regions']if r['key_low']<=x['key']<=r['key_high']]
   if len(rr)>32:raise ValueError('native layer collection overflow')
-  if not rr:diagnostics.append({'event_order':x['event_order'],'kind':'source_no_matching_region_no_voice'});continue
+  if not rr:diagnostics.append({'event_order':x['event_order'],'kind':'source_no_matching_region_no_voice'});silent_notes.append(copy.deepcopy(x));continue
   if rr[0]['unity_key']&128:raise ValueError('FM layer allocation unsupported')
   for layer,r in enumerate(rr):
    if not r['valid'] or not r['sample_in_bounds']:raise ValueError('unsupported source region')
@@ -62,7 +62,7 @@ def plan(seq,bank,initial_programs=None):
    if idx>=128:raise ValueError('native program capacity exceeded')
    lookup[p,ch,lane]=idx;native.append({'native_program':idx,'source_program':p,'channel':ch,'lane':lane,'region_ids':[by_offset[p,r['region_offset']]['region_id']for r in regions]})
  for n in notes:n['native_program']=lookup[n['program'],n['channel'],n['lane']]
- return {'notes':notes,'controls_and_flow':controls,'regions':region_rows,'samples':samples,'native_programs':native,'diagnostics':diagnostics,'controls_preserved_raw':True,'raw_controls_executable_without_resolution':False,'instrument_parameters':[{k:i[k]for k in ['program','pitchbend_range','portamento','volume_bias']if k in i}for i in bank['instruments']],'final_program_state':programs,'scope':'one traversal variable source plan; use plan_loop_carry for following-loop program mapping; no SFSC v2, VAB, PCM, or runtime emission'}
+ return {'notes':notes,'silent_notes':silent_notes,'controls_and_flow':controls,'regions':region_rows,'samples':samples,'native_programs':native,'diagnostics':diagnostics,'controls_preserved_raw':True,'raw_controls_executable_without_resolution':False,'instrument_parameters':[{k:i[k]for k in ['program','pitchbend_range','portamento','volume_bias']if k in i}for i in bank['instruments']],'final_program_state':programs,'scope':'one traversal variable source plan; use plan_loop_carry for following-loop program mapping; no SFSC v2, VAB, PCM, or runtime emission'}
 
 
 def plan_loop_carry(seq,bank):

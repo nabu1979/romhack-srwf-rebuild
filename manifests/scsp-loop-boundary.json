@@ -1,0 +1,5 @@
+{
+  "scope": "address boundary only; extracted local emulator core not hardware proof; no FM/shortwave/EG",
+  "core_sha256": "18cde759943a765a3466bac6724a363d4b225551e158df4200b5ff775615a243",
+  "cases_exact": 20000
+}

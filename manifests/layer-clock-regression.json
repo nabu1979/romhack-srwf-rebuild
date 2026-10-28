@@ -3,6 +3,16 @@
   "records": [
     {
       "record": 31,
+      "grouped": false,
+      "eligible_calls": 60000,
+      "issue_callbacks": 5355,
+      "gate_off_callbacks": 4773,
+      "note_loops": 3,
+      "all_issue_fields_and_gate_states_match": true
+    },
+    {
+      "record": 31,
+      "grouped": true,
       "eligible_calls": 60000,
       "issue_callbacks": 5355,
       "gate_off_callbacks": 4773,
@@ -11,6 +21,16 @@
     },
     {
       "record": 26,
+      "grouped": false,
+      "eligible_calls": 60000,
+      "issue_callbacks": 6716,
+      "gate_off_callbacks": 4968,
+      "note_loops": 1,
+      "all_issue_fields_and_gate_states_match": true
+    },
+    {
+      "record": 26,
+      "grouped": true,
       "eligible_calls": 60000,
       "issue_callbacks": 6716,
       "gate_off_callbacks": 4968,

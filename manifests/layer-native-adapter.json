@@ -1,11 +1,11 @@
 {
   "scope": "New paired-clock and layer-native adapter MIPS executed through original PS1 KeyOn/observer/Flush; authored instruction model with fake MMIO",
   "init": {
-    "steps": 32902,
+    "steps": 37065,
     "result": 0
   },
   "first_step": {
-    "steps": 13017,
+    "steps": 13184,
     "result": 0
   },
   "flush": {
@@ -17,15 +17,23 @@
     "result": 1
   },
   "second_step": {
-    "steps": 13872,
+    "steps": 14553,
+    "result": 0
+  },
+  "per_voice_wheel": {
+    "steps": 2807,
+    "result": 0
+  },
+  "explicit_phase_refresh": {
+    "steps": 1735,
     "result": 0
   },
   "stop": {
-    "steps": 2780,
+    "steps": 2791,
     "result": 0
   },
   "late_control_rejected": {
-    "steps": 154,
+    "steps": 146,
     "result": -1
   },
   "original_keyon_reached": true,

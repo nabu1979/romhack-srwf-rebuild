@@ -1,0 +1,1738 @@
+{
+  "source_sha256": "97730ba414106bc115bc431be096371562e403b5214b3334d44b2acd424b7131",
+  "scope": "first+steady audible-region metadata coverage only; no source/target sound equivalence",
+  "existing_feature_subset_records": [
+    0,
+    27,
+    30,
+    31,
+    37,
+    38,
+    39,
+    48,
+    64
+  ],
+  "region_reason_counts": {
+    "envelope_topology_not_in_existing_timing_fit": 39,
+    "lfo_not_in_existing_approximation": 87,
+    "velocity_curve_not_in_existing_decoder": 99
+  },
+  "records": [
+    {
+      "record": 0,
+      "used_regions": 19,
+      "blocked_regions": [],
+      "existing_feature_subset": true
+    },
+    {
+      "record": 1,
+      "used_regions": 17,
+      "blocked_regions": [
+        {
+          "region": 4,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit"
+          ]
+        },
+        {
+          "region": 14,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 2,
+      "used_regions": 25,
+      "blocked_regions": [
+        {
+          "region": 8,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 23,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 3,
+      "used_regions": 14,
+      "blocked_regions": [
+        {
+          "region": 4,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 13,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 4,
+      "used_regions": 15,
+      "blocked_regions": [
+        {
+          "region": 1,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit"
+          ]
+        },
+        {
+          "region": 3,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 5,
+      "used_regions": 19,
+      "blocked_regions": [
+        {
+          "region": 12,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 13,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 14,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 16,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 18,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 6,
+      "used_regions": 19,
+      "blocked_regions": [
+        {
+          "region": 0,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 1,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 2,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 3,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 4,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit",
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 5,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit",
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 6,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 7,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit",
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 8,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit",
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 9,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 10,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit",
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 11,
+          "reasons": [
+            "lfo_not_in_existing_approximation",
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 12,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 13,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 14,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit",
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 15,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 16,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit",
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 17,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit",
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 18,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 7,
+      "used_regions": 21,
+      "blocked_regions": [
+        {
+          "region": 3,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 8,
+      "used_regions": 21,
+      "blocked_regions": [
+        {
+          "region": 8,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 9,
+      "used_regions": 25,
+      "blocked_regions": [
+        {
+          "region": 0,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 1,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 2,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 3,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 4,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 5,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 6,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 7,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 8,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 9,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 10,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 11,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 12,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 13,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 14,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit",
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 15,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 16,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 17,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 18,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 19,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 20,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 21,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 22,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 23,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 24,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 10,
+      "used_regions": 23,
+      "blocked_regions": [
+        {
+          "region": 11,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 12,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 15,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 22,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 11,
+      "used_regions": 21,
+      "blocked_regions": [
+        {
+          "region": 14,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 15,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit"
+          ]
+        },
+        {
+          "region": 18,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 12,
+      "used_regions": 18,
+      "blocked_regions": [
+        {
+          "region": 8,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 9,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 14,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 15,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 13,
+      "used_regions": 18,
+      "blocked_regions": [
+        {
+          "region": 7,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 13,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 16,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 14,
+      "used_regions": 17,
+      "blocked_regions": [
+        {
+          "region": 12,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 13,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 14,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 15,
+      "used_regions": 19,
+      "blocked_regions": [
+        {
+          "region": 10,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 11,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 14,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 16,
+      "used_regions": 23,
+      "blocked_regions": [
+        {
+          "region": 14,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 17,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 17,
+      "used_regions": 26,
+      "blocked_regions": [
+        {
+          "region": 0,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 1,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 3,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 4,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 5,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 6,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 7,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 8,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 9,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 10,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 11,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 13,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 14,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 15,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 16,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 17,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 18,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 19,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 20,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 21,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 22,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 23,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 24,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 25,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 26,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 27,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 18,
+      "used_regions": 24,
+      "blocked_regions": [
+        {
+          "region": 0,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 1,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 2,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 3,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 4,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 5,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 6,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 7,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 8,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 9,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 10,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 11,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 12,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 13,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 14,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 15,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 16,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 17,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 18,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 19,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 20,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 21,
+          "reasons": [
+            "lfo_not_in_existing_approximation",
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 22,
+          "reasons": [
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 23,
+          "reasons": [
+            "lfo_not_in_existing_approximation",
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 19,
+      "used_regions": 27,
+      "blocked_regions": [
+        {
+          "region": 12,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 14,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 19,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 20,
+      "used_regions": 20,
+      "blocked_regions": [
+        {
+          "region": 20,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 21,
+      "used_regions": 19,
+      "blocked_regions": [
+        {
+          "region": 11,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 15,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 18,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 22,
+      "used_regions": 15,
+      "blocked_regions": [
+        {
+          "region": 6,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 23,
+      "used_regions": 19,
+      "blocked_regions": [
+        {
+          "region": 6,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit"
+          ]
+        },
+        {
+          "region": 18,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 24,
+      "used_regions": 30,
+      "blocked_regions": [
+        {
+          "region": 8,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit"
+          ]
+        },
+        {
+          "region": 22,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 27,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 29,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 25,
+      "used_regions": 22,
+      "blocked_regions": [
+        {
+          "region": 13,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 17,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 20,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 26,
+      "used_regions": 21,
+      "blocked_regions": [
+        {
+          "region": 16,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 27,
+      "used_regions": 16,
+      "blocked_regions": [],
+      "existing_feature_subset": true
+    },
+    {
+      "record": 28,
+      "used_regions": 18,
+      "blocked_regions": [
+        {
+          "region": 13,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 15,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 29,
+      "used_regions": 20,
+      "blocked_regions": [
+        {
+          "region": 12,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 16,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 30,
+      "used_regions": 18,
+      "blocked_regions": [],
+      "existing_feature_subset": true
+    },
+    {
+      "record": 31,
+      "used_regions": 21,
+      "blocked_regions": [],
+      "existing_feature_subset": true
+    },
+    {
+      "record": 32,
+      "used_regions": 17,
+      "blocked_regions": [
+        {
+          "region": 10,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 11,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 33,
+      "used_regions": 17,
+      "blocked_regions": [
+        {
+          "region": 11,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 34,
+      "used_regions": 19,
+      "blocked_regions": [
+        {
+          "region": 14,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 35,
+      "used_regions": 17,
+      "blocked_regions": [
+        {
+          "region": 11,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 14,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 36,
+      "used_regions": 12,
+      "blocked_regions": [
+        {
+          "region": 13,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 37,
+      "used_regions": 24,
+      "blocked_regions": [],
+      "existing_feature_subset": true
+    },
+    {
+      "record": 38,
+      "used_regions": 16,
+      "blocked_regions": [],
+      "existing_feature_subset": true
+    },
+    {
+      "record": 39,
+      "used_regions": 20,
+      "blocked_regions": [],
+      "existing_feature_subset": true
+    },
+    {
+      "record": 40,
+      "used_regions": 20,
+      "blocked_regions": [
+        {
+          "region": 17,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 41,
+      "used_regions": 19,
+      "blocked_regions": [
+        {
+          "region": 8,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 15,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit"
+          ]
+        },
+        {
+          "region": 16,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 42,
+      "used_regions": 21,
+      "blocked_regions": [
+        {
+          "region": 11,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 16,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 43,
+      "used_regions": 17,
+      "blocked_regions": [
+        {
+          "region": 12,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 44,
+      "used_regions": 17,
+      "blocked_regions": [
+        {
+          "region": 7,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 8,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 45,
+      "used_regions": 15,
+      "blocked_regions": [
+        {
+          "region": 14,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 46,
+      "used_regions": 13,
+      "blocked_regions": [
+        {
+          "region": 10,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 47,
+      "used_regions": 13,
+      "blocked_regions": [
+        {
+          "region": 1,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 48,
+      "used_regions": 12,
+      "blocked_regions": [],
+      "existing_feature_subset": true
+    },
+    {
+      "record": 49,
+      "used_regions": 20,
+      "blocked_regions": [
+        {
+          "region": 14,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 19,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 50,
+      "used_regions": 10,
+      "blocked_regions": [
+        {
+          "region": 5,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 6,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 7,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 51,
+      "used_regions": 18,
+      "blocked_regions": [
+        {
+          "region": 8,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit"
+          ]
+        },
+        {
+          "region": 12,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 13,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 52,
+      "used_regions": 18,
+      "blocked_regions": [
+        {
+          "region": 8,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 12,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 53,
+      "used_regions": 23,
+      "blocked_regions": [
+        {
+          "region": 7,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit"
+          ]
+        },
+        {
+          "region": 16,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 19,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 54,
+      "used_regions": 16,
+      "blocked_regions": [
+        {
+          "region": 7,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 55,
+      "used_regions": 19,
+      "blocked_regions": [
+        {
+          "region": 12,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 13,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 56,
+      "used_regions": 8,
+      "blocked_regions": [
+        {
+          "region": 2,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 3,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 7,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 57,
+      "used_regions": 16,
+      "blocked_regions": [
+        {
+          "region": 15,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 58,
+      "used_regions": 14,
+      "blocked_regions": [
+        {
+          "region": 12,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit"
+          ]
+        },
+        {
+          "region": 14,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 59,
+      "used_regions": 20,
+      "blocked_regions": [
+        {
+          "region": 15,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 17,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        },
+        {
+          "region": 19,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit"
+          ]
+        },
+        {
+          "region": 20,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 60,
+      "used_regions": 17,
+      "blocked_regions": [
+        {
+          "region": 11,
+          "reasons": [
+            "lfo_not_in_existing_approximation"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 61,
+      "used_regions": 5,
+      "blocked_regions": [
+        {
+          "region": 0,
+          "reasons": [
+            "lfo_not_in_existing_approximation",
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 1,
+          "reasons": [
+            "lfo_not_in_existing_approximation",
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 2,
+          "reasons": [
+            "lfo_not_in_existing_approximation",
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 3,
+          "reasons": [
+            "lfo_not_in_existing_approximation",
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        },
+        {
+          "region": 4,
+          "reasons": [
+            "lfo_not_in_existing_approximation",
+            "velocity_curve_not_in_existing_decoder"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 62,
+      "used_regions": 18,
+      "blocked_regions": [
+        {
+          "region": 11,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit"
+          ]
+        },
+        {
+          "region": 12,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit"
+          ]
+        },
+        {
+          "region": 13,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 63,
+      "used_regions": 14,
+      "blocked_regions": [
+        {
+          "region": 7,
+          "reasons": [
+            "envelope_topology_not_in_existing_timing_fit"
+          ]
+        }
+      ],
+      "existing_feature_subset": false
+    },
+    {
+      "record": 64,
+      "used_regions": 15,
+      "blocked_regions": [],
+      "existing_feature_subset": true
+    }
+  ],
+  "limits": [
+    "Passing means only no listed unsupported feature. Per-key fitting, source pitch, sample conversion, scheduler cadence, source effects, resources and actual audio still need validation.",
+    "No fallback or approximation was added, and no additional title quality was accepted.",
+    "Loop/pitch blockers are evaluated separately and can block a feature-subset record."
+  ]
+}

@@ -35,7 +35,7 @@ def main():
         first=decode(pair['first'],profile=pair['profile'])[1]
         if first!=[r for r in old if r['type']!='tempo']:raise ValueError('first note/control regression')
         row=dict(record=record,first_note_control_exact=True,first_bytes=len(pair['first']),steady_bytes=len(pair['steady']),
-                 first_events=len(first),steady_events=len(decode(pair['steady'],profile=pair['profile'])[1]),embedded_tempo_events=0)
+                 first_events=len(first),steady_events=len(decode(pair['steady'],profile=pair['profile'])[1]),embedded_tempo_events=0,first_source_groups=sum(x>0 for x in pair['first_groups']),steady_source_groups=sum(x>0 for x in pair['steady_groups']),first_silent_timers=len(pair['first_silent']),steady_silent_timers=len(pair['steady_silent']))
         reports.append(row)
     result=dict(scope='Separate first/steady SFSC v2 streams, no embedded tempo; codec only, not a player',records=reports)
     (ROOT/'manifests/layer-note-streams.json').write_text(json.dumps(result,indent=2)+'\n')

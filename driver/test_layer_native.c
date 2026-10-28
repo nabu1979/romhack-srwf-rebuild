@@ -11,10 +11,15 @@ static void wr(uint8_t*p,unsigned x){p[0]=(uint8_t)x;p[1]=(uint8_t)(x>>8);}
 static int32_t on(void*p,uint16_t owner,uint16_t vab,uint16_t program,uint16_t key,uint16_t velocity,uint16_t pan){
  uint8_t*r=records+54*voice;(void)p;calls++;program_seen=program;assert(velocity==127&&pan==64);
  if(mode==1)return -1;
- srwf_native_alloc_observe(voice);r[29]=1;wr(r+16,owner);wr(r+24,vab);wr(r+20,program);wr(r+14,key);return (int32_t)(1u<<voice);
+ srwf_native_alloc_observe(voice);r[29]=1;wr(r+16,owner);wr(r+24,vab);wr(r+20,program);wr(r+14,key);if(mode==2)wr(r+30,1);return (int32_t)(1u<<voice);
 }
 static int values(void*p,const struct sfl_event*e,struct svs_values*v){(void)p;v->left=(uint16_t)level;v->right=200;v->pitch=e->pitch;v->adsr1=0x27ff;v->adsr2=0xcfaa;return 0;}
 static int control(void*p,const struct sfl_event*e){(void)p;controls++;level=e->value;return 0;}
+static uint32_t state_ids[32];static unsigned state_wheels[32],state_count;
+static int state_values(void*p,const struct sfl_event*e,uint32_t id,unsigned wheel,uint32_t phase,struct svs_values*v){
+ (void)p;assert(state_count<32);state_ids[state_count]=id;state_wheels[state_count++]=wheel;
+ v->left=(uint16_t)(wheel*100+(phase>>24));v->right=200;v->pitch=e->pitch;v->adsr1=0x27ff;v->adsr2=0xcfaa;return 0;
+}
 int main(void){
  struct sov_masks masks;struct snv_api api={0,enter,exit_,on};struct sln_adapter a;
  struct sln_values val={0,values,control};struct sln_region regions[2];struct sfl_event e,c;unsigned i;uint8_t before[384],rb[1296];
@@ -44,6 +49,21 @@ int main(void){
  c.value=30;assert(!sln_control(&a,3,&c));assert(shadow[4*16]==30&&dirty[4]==5);assert(!memcmp(before+4*16+8,shadow+4*16+8,4));
  srwf_native_alloc_observe(4);memcpy(before,shadow,sizeof before);memcpy(rb,records,sizeof rb);c.value=20;assert(!sln_control(&a,3,&c));assert(!memcmp(before,shadow,sizeof before)&&!memcmp(rb,records,sizeof rb));
  sln_cancel(&a,3);
+ { /* Identical events are different voices: CC1 is not a channel default. */
+  unsigned k;assert(!sln_bind(&a,&native,regions,2,val,4));assert(!sln_state_values(&a,state_values));
+  c.controller=1;c.value=64;assert(!sln_control(&a,4,&c)); /* No existing voice. */
+  voice=6;assert(!sln_on(&a,4,6,&e));assert(state_wheels[state_count-1]==0);
+  assert(!sln_control(&a,4,&c));assert(state_wheels[state_count-1]==1);
+  voice=7;assert(!sln_on(&a,4,7,&e));assert(state_wheels[state_count-1]==0);
+  assert(sln_state_values(&a,0)==-1);state_count=0;assert(!sln_refresh(&a,4,0x02000000));
+  assert(state_count==2&&state_ids[0]==6&&state_ids[1]==7&&state_wheels[0]==1&&state_wheels[1]==0);
+  assert(shadow[6*16]==102&&shadow[7*16]==2);
+  sln_off(&a,4,6);assert(a.tails[6].token.valid&&a.tails[6].wheel_gate==1);
+  c.value=0;assert(!sln_control(&a,4,&c));assert(!a.tails[6].wheel_gate);
+  srwf_native_alloc_observe(6);memcpy(before,shadow,sizeof before);k=state_count;
+  assert(!sln_refresh(&a,4,0x03000000));assert(state_count==k+1&&!memcmp(before+6*16,shadow+6*16,16));
+  sln_cancel(&a,4);assert(sln_refresh(&a,4,0)==-1);
+ }
  { /* Actual v2 decoder -> source clock -> adapter -> guarded native path. */
   struct sln_adapter linked;struct slc_player clock;struct slc_io io;
   struct sfl_stream first,steady;struct sfl_region profile[2]={{0,0},{0,0}};
@@ -60,6 +80,17 @@ int main(void){
   voice=5;assert(!slc_step(&clock,gen,100,0));assert(program_seen==5);
   assert(!memcmp(rb+4*54,records+4*54,54)&&!memcmp(before+4*16,shadow+4*16,16));
   assert(!slc_stop(&clock,gen));assert(!memcmp(rb+4*54,records+4*54,54));
+ }
+ { /* Native allocation succeeded, post-claim apply failed: do not forget. */
+  struct sln_adapter failed;uint32_t id=native.last_note+1;
+  sln_init(&failed);assert(!sln_bind(&failed,&native,regions,2,val,99));
+  voice=8;mode=2;assert(sln_on(&failed,99,id,&e)==-1);
+  assert(failed.fault&&failed.unresolved&&failed.notes[0].live&&native.valid[8]);
+  sln_cancel(&failed,99);assert(failed.bound&&failed.notes[0].live&&native.valid[8]);
+  wr(records+8*54+30,0);sln_cancel(&failed,99);
+  assert(!failed.notes[0].live&&!native.valid[8]&&failed.bound&&failed.unresolved);
+  assert(sln_bind(&failed,&native,regions,2,val,100)==-1);
+  mode=0;native.fault=0; /* Test fixture only: all known tokens were retired. */
  }
  puts("layer/native adapter: region mapping, current leases, foreign ABA, drops and generations passed");return 0;
 }

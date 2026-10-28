@@ -12,8 +12,9 @@ Colab change or quality decision is introduced.
   key range and channel to the staged native VAB program. One native call must
   select exactly one normal tone. Missing mappings reject without allocation.
 - Volume/pitch/ADSR computation is an explicit verified callback. There are no
-  guessed per-region envelopes or fallback pitches. Dynamic all-song sound
-  profiles are a separate prerequisite, not claimed implemented by this bridge.
+  guessed per-region envelopes or fallback pitches. The explicit dynamic profile bridge is described in LAYER_PROFILE.md;
+  accepted Mio arithmetic is reusable, but unapproved envelope/LFO policies for
+  other regions are not filled by fallback.
 - Generations and increasing IDs guard callback lifetime. Cancellation closes
   the binding once all tracked voices retire; delayed same-generation callbacks
   cannot reopen it. A failed stop keeps native/local tracking, sets fault and
@@ -77,8 +78,41 @@ No script installs software, uploads private media, or patches a playable image.
 ## Before any user-facing integrated build
 
 Still required: proved runtime timer/queue binding and interrupt coverage,
-validated dynamic per-region sound/envelope profiles, non-loop song termination,
-original grouped-gate capacity semantics and special source loop/pitch cases.
+validated all-song sound/envelope profiles and special source loop/pitch
+conversion. Non-loop drain and explicit source-group/silent-timer scheduling
+are now implemented in LAYER_CLOCK.md; this does not close the actual commit
+cadence or native resource-lifetime gate.
 Song mapping and quality tradeoffs remain user requirements, not defaults to
 infer. Preserve the accepted representative until a separately reviewed build
 lists exactly what changes and which user checks remain necessary.
+
+## Per-voice modulation integration
+
+The optional `sln_state_values` calculator receives event, immutable note ID,
+individual wheel-gate state and explicit Q0.32 phase. New notes start wheel-gate
+zero; CC1 bit6 updates only already-existing notes/tails in that channel. The
+profile decides whether a region uses wheel gating or always-on modulation.
+Thus identical event bytes across loops do not accidentally share note-local
+state. `sln_refresh` takes a verified timing owner's phase; it does not assume
+60Hz or construct a new timer. Cancellation and stale generation reject refresh.
+The legacy values callback remains supported and unchanged.
+
+Host checks cover two identical events with different CC1 reception histories,
+new-note non-inheritance, inherited release-tail state, explicit phase refresh,
+foreign reuse and closure. The MIPS probe additionally executes state-aware CC1
+and phase refresh through original Flush, confirms changed own pitch MMIO and
+unchanged foreign SE record/shadow/dirty. This is instruction-model evidence,
+not proof that the full-game timer is connected.
+
+The source-clock pending-window audit in LAYER_IRQ_BOUNDARY.md prevents enabling
+an incorrect direct 60Hz bridge. High-pitch options in HIGH_PITCH_OPTIONS.md are
+unselected diagnostic candidates, not newly accepted quality defaults.
+
+A fault-injection review found a post-allocation boundary: native claim/lease
+commit may succeed before the first value application fails. The adapter now
+retains such a known token for owned-only recovery. Any native-uncertain failure
+also latches `unresolved`; cancel may retire the known token but cannot claim a
+clean unbound state or permit rebinding. Unknown side effects are never rolled
+back. Test-only removal of the conflicting native auto-update field proves known
+retirement while the unresolved latch stays closed; this is not an automatic
+production recovery or permission to unload sample memory.

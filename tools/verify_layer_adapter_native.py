@@ -77,11 +77,17 @@ m.put(0x8012d4fc,0xfffffd);m.put(0x80150a90+54+29,0,1);m.put(0x80150a90+54+6,0,2
 second=execute(sy['probe_step'],[]);assert second['result']==0
 assert before==(bytes(m.mem[R:R+54]),bytes(m.mem[S:S+16]),m.mem[D])
 assert m.get(0x80150a90+54+29,1)==1 and m.get(0x80150fc0+16,2)==100
+wheel=execute(sy['probe_wheel'],[]);assert wheel['result']==0
+phase=execute(sy['probe_phase'],[]);assert phase['result']==0
+assert m.get(0x80150fc4+16,2)==611 and m.get(0x80150fc0+16,2)==66
+assert before==(bytes(m.mem[R:R+54]),bytes(m.mem[S:S+16]),m.mem[D])
+env.writes.clear();execute(0x800fdcc8,[])
+assert any(int(a,16)==0x1f801c14 and v==611 for a,s,v in env.writes)
 stop=execute(sy['probe_stop'],[]);assert stop['result']==0
 assert before==(bytes(m.mem[R:R+54]),bytes(m.mem[S:S+16]),m.mem[D])
 late=execute(sy['probe_control'],[]);assert late['result']==-1
 report=dict(scope='New paired-clock and layer-native adapter MIPS executed through original PS1 KeyOn/observer/Flush; authored instruction model with fake MMIO',
- init=init,first_step=first,flush=flush,foreign_se_assignment=foreign,second_step=second,stop=stop,late_control_rejected=late,
+ init=init,first_step=first,flush=flush,foreign_se_assignment=foreign,second_step=second,per_voice_wheel=wheel,explicit_phase_refresh=phase,stop=stop,late_control_rejected=late,
  original_keyon_reached=True,own_pitch_mmio_verified=True,foreign_se_record_shadow_dirty_unchanged=True,
  limitations=['Not game installation or audible test','Serialized critical section stub; native interrupt coverage excluded',
  'Private allocator mask narrows selected voice','Synthetic one-region note stream; no quality/profile approval'])

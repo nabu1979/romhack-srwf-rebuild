@@ -82,3 +82,10 @@ The new callback clock and guarded native integration are described in
 They are isolated from the accepted player. Source FIFO issue-to-KON timing is
 measured separately in [SOURCE_QUEUE_TIMING.md](SOURCE_QUEUE_TIMING.md); it is not
 replaced by an invented constant delay.
+
+The next isolated integration includes dynamic region values with note-local CC1,
+source-group/silent timers and non-loop drain. See LAYER_PROFILE.md and
+LAYER_CLOCK.md. LAYER_PENDING_WINDOWS.md quantifies why directly batching the
+source scheduler into the existing 60Hz commit is not a general solution.
+SOURCE_SPECIAL_LOOPS.md establishes source address behavior; HIGH_PITCH_OPTIONS.md
+contains unselected diagnostic alternatives, not applied quality defaults.

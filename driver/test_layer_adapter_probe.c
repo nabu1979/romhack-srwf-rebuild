@@ -12,6 +12,9 @@ static int32_t keyon(void*p,uint16_t owner,uint16_t vab,uint16_t program,uint16_
  typedef int32_t(*fn)(uint16_t,uint16_t,uint16_t,uint16_t,uint16_t,uint16_t);(void)p;return ((fn)0x800fea48)(owner,vab,program,key,velocity,pan);
 }
 static int values(void*p,const struct sfl_event*e,struct svs_values*v){(void)p;v->left=(uint16_t)level;v->right=200;v->pitch=e->pitch;v->adsr1=0x27ff;v->adsr2=0xcfaa;return 0;}
+static int state_values(void*p,const struct sfl_event*e,uint32_t id,unsigned wheel,uint32_t phase,struct svs_values*v){
+ int r=values(p,e,v);(void)id;v->pitch=(uint16_t)(v->pitch+wheel);v->left=(uint16_t)(v->left+(phase>>24));return r;
+}
 static int control(void*p,const struct sfl_event*e){(void)p;level=e->value;return 0;}
 int probe_init(void){
  struct sov_masks masks;struct snv_api api={0,enter,leave,keyon};struct sln_values v={0,values,control};
@@ -26,8 +29,11 @@ int probe_init(void){
  if(sfl_open(&s,stream,sizeof stream,1,1,&profile,1)||srwf_source_tempo_init(&t,&segment,1,480,0,0,25600))return -1;
  io.context=&pa;io.on=sln_on;io.off=sln_off;io.control=sln_control;io.cancel=sln_cancel;
  if(slc_start(&pc,&s,&s,&t,0,0,io,&generation))return -1;
- return sln_bind(&pa,&pn,&region,1,v,generation);
+ if(sln_bind(&pa,&pn,&region,1,v,generation))return -1;return sln_state_values(&pa,state_values);
 }
 int probe_step(void){return slc_step(&pc,generation,100,0);}
 int probe_stop(void){return slc_stop(&pc,generation);}
 int probe_control(void){struct sfl_event e={0};e.kind=SFL_CONTROLLER;e.controller=7;e.value=90;return sln_control(&pa,generation,&e);}
+
+int probe_wheel(void){struct sfl_event e={0};e.kind=SFL_CONTROLLER;e.controller=1;e.value=64;return sln_control(&pa,generation,&e);}
+int probe_phase(void){return sln_refresh(&pa,generation,0x02000000u);}

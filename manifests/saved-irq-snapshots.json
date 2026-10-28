@@ -1,0 +1,98 @@
+{
+  "scope": "Two previously decoded private save RAM snapshots, not new emulator execution; no media output",
+  "snapshots": {
+    "title": {
+      "ram_sha256": "664d91afcf320e34a5f2b3c1dd4eb9ac097c8e7fa8560b1faabd8747b30fe746",
+      "ram_bytes": 8388608,
+      "sound_callback": "0x800fa978",
+      "secondary_callback": "0x0",
+      "mode_flag": 1,
+      "nominal_tick_rate": 60,
+      "busy": 0,
+      "registration_table": "0x8012eb44",
+      "registration_function": "0x801032b0",
+      "irq_registration_function": "0x80102f68",
+      "callback_slots": [
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x800fa978",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "dispatch_counter": 1814,
+      "native_irq_callbacks": [
+        "0x80103244",
+        "0x0",
+        "0x80105574",
+        "0x80103358",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "hardware_register_pointers": {
+        "0x8012eb6c": "0x1f801074",
+        "0x8012eb70": "0x1f8010f0",
+        "0x8012eba8": "0x1f801114"
+      }
+    },
+    "battle_mazinger_koji_v004": {
+      "ram_sha256": "02dbaea08ab4c45a3f2ea65231f86d6cc240d0e34dea3857bb5a1552db5dd2b0",
+      "ram_bytes": 8388608,
+      "sound_callback": "0x800fa978",
+      "secondary_callback": "0x0",
+      "mode_flag": 1,
+      "nominal_tick_rate": 60,
+      "busy": 0,
+      "registration_table": "0x8012eb44",
+      "registration_function": "0x801032b0",
+      "irq_registration_function": "0x80102f68",
+      "callback_slots": [
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x800fa978",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "dispatch_counter": 24003,
+      "native_irq_callbacks": [
+        "0x80103244",
+        "0x0",
+        "0x80105574",
+        "0x80103358",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "hardware_register_pointers": {
+        "0x8012eb6c": "0x1f801074",
+        "0x8012eb70": "0x1f8010f0",
+        "0x8012eba8": "0x1f801114"
+      }
+    }
+  },
+  "facts": [
+    "Both snapshots retain native sound callback in eight-slot dispatcher index4; other seven slots empty.",
+    "Dispatcher 0x80103244 iterates nonzero entries using jalr at0x80103284; registrar0x801032b0 writes callback slot by index.",
+    "Initializer0x801031ec registers dispatcher using generic IRQ registrar with argument0 at0x80103224/28."
+  ],
+  "limitations": [
+    "Snapshot names identify prior capture context, not proof of concurrent voice/SE active at exact instant.",
+    "Serialized I_STAT/I_MASK/timer/CP0 layout not inferred; no such fields reported.",
+    "No high-rate spare IRQ or safe owned-mask Flush split demonstrated.",
+    "No live callback period, reentrancy, worst-case cost, transition or battle-voice coverage established."
+  ]
+}

@@ -77,5 +77,48 @@ int main(void){
  /* Drop is not a fatal callback; off remains harmless backend contract. */
  memset(&l,0,sizeof l);slc_init(&p);l.drop=1;
  assert(!slc_start(&p,&first,&steady,&t,512,0,io(&l),&g));assert(!slc_step(&p,g,20,0)&&p.running);
+ /* Group metadata derives identity, never same-tick heuristic. 33 layer events
+  * arranged as 32+1 consume two logical timers rather than 33. */
+ {uint8_t groups[33]={32},sg[1]={1};unsigned active=0;groups[32]=1;
+  memset(&l,0,sizeof l);slc_init(&p);first=stream(a,0,100,0,33);steady=stream(b,1,100,0,1);
+  assert(!slc_start_grouped(&p,&first,&steady,groups,33,sg,1,&t,512,0,io(&l),&g));
+  assert(!slc_step(&p,g,100,0));
+  for(n=0;n<SLC_GATES;n++)active+=p.gates[n].active;
+  assert(active==2&&p.gates[0].layers==32&&p.gates[1].layers==1&&l.n==33);
+  before=p;groups[0]=33;
+  assert(slc_start_grouped(&p,&first,&steady,groups,33,sg,1,&t,512,p.id,io(&l),&g)==SLC_INVALID);
+  assert(memcmp(&p,&before,sizeof p)==0);groups[0]=32;
+  assert(!slc_stop(&p,g));
+ }
+ /* Nonloop end drains gates. Same owner/ch/key off affects later same-key
+  * owned IDs but does not prematurely free their source timer. No cancel at end. */
+ {uint8_t groups[2]={1,1};unsigned prior;
+  memset(&l,0,sizeof l);slc_init(&p);first=stream(a,0,1,0,2);
+  a[49]=3;put32(a+12,UINT32_MAX);put32(a+16,2);
+  assert(!sfl_open(&first,a,50,2,1,regions,2));
+  assert(!slc_start_grouped(&p,&first,0,groups,2,0,0,&t,512,0,io(&l),&g));
+  assert(!slc_step(&p,g,100,0)&&p.ended&&p.running&&l.n==2);
+  assert(!slc_step(&p,g,100,0)&&p.running&&l.n==4);
+  assert(l.rows[2].kind=='o'&&l.rows[2].id==1&&l.rows[3].kind=='o'&&l.rows[3].id==2);
+  assert(p.gates[1].active&&p.gates[1].released);prior=p.tempo.remaining_q8;
+  assert(!slc_step(&p,g,100,0)&&!p.running&&l.n==4);
+  assert(p.tempo.remaining_q8==prior); /* final gate scan stops before tempo */
+  assert(!slc_stop(&p,g)&&l.n==5&&l.rows[4].kind=='x');
+  assert(!slc_stop(&p,g)&&l.n==5);
+ }
+ /* Silent source note creates no voice/ID, but its key-off can release an
+  * existing owned same-key voice and its timer participates in end drain. */
+ {uint8_t groups[1]={1};struct slc_silent silent={1,2,1,0,60};
+  memset(&l,0,sizeof l);slc_init(&p);first=stream(a,0,4,0,1);
+  put32(a+12,UINT32_MAX);put32(a+16,2);assert(!sfl_open(&first,a,39,2,1,regions,2));
+  assert(!slc_start_source(&p,&first,0,groups,1,0,0,&silent,1,0,0,&t,512,0,io(&l),&g));
+  assert(!slc_step(&p,g,100,0)&&l.n==1&&p.id==1&&p.ended&&p.running);
+  assert(!slc_step(&p,g,100,0)&&l.n==2&&l.rows[1].kind=='o'&&l.rows[1].id==1&&p.running);
+  assert(!slc_step(&p,g,100,0)&&!p.running&&l.n==2);
+  assert(!slc_stop(&p,g)&&l.n==3&&l.rows[2].kind=='x');
+  silent.before_event_index=0;silent.tick=3;before=p;
+  assert(slc_start_source(&p,&first,0,groups,1,0,0,&silent,1,0,0,&t,512,p.id,io(&l),&g)==SLC_INVALID);
+  assert(memcmp(&p,&before,sizeof p)==0);
+ }
  puts("layer clock tests passed");return 0;
 }

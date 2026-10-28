@@ -1,0 +1,128 @@
+{
+  "source_sha256": "97730ba414106bc115bc431be096371562e403b5214b3334d44b2acd424b7131",
+  "record": 7,
+  "title_identity": "unconfirmed",
+  "source_program": 10,
+  "region": 13,
+  "sample": 13,
+  "affected_note_onsets": 4,
+  "affected_key": 100,
+  "all_region_note_onsets": 40,
+  "other_36_notes_must_remain_original": true,
+  "ideal_pitch_register": 20642.546481477602,
+  "spu_max_register": 16383,
+  "source_spectral_energy_fraction_above_cutoff": {
+    "0.25": 0.0861576727339203,
+    "0.375": 0.0482162122426822
+  },
+  "candidates": [
+    {
+      "ratio": [
+        3,
+        4
+      ],
+      "method": "linear",
+      "source_frames": 7359,
+      "derived_frames": 5520,
+      "extra_adpcm_bytes": 3184,
+      "pitch_register": 15482,
+      "pitch_error_cents": 0.010079574532270064,
+      "derived_nyquist_fraction_source_rate": 0.375,
+      "source_cutoff_hz_if_44100": 16537.5,
+      "adpcm_error_vs_derived": {
+        "rmse": 701.3132784232405,
+        "peak": 5023.0,
+        "snr_db": 23.623540498774922
+      },
+      "linear_reference_comparison": {
+        "rmse": 2091.6764126019993,
+        "peak": 12165.927816042793,
+        "snr_db": 14.022257565891017
+      },
+      "derived_adpcm_sha256": "943644da997dcd60a4a493a70e302b258c4bb4472517dce3ff13833b273ed210"
+    },
+    {
+      "ratio": [
+        3,
+        4
+      ],
+      "method": "polyphase",
+      "source_frames": 7359,
+      "derived_frames": 5520,
+      "extra_adpcm_bytes": 3184,
+      "pitch_register": 15482,
+      "pitch_error_cents": 0.010079574532270064,
+      "derived_nyquist_fraction_source_rate": 0.375,
+      "source_cutoff_hz_if_44100": 16537.5,
+      "adpcm_error_vs_derived": {
+        "rmse": 705.9103484924241,
+        "peak": 3856.0,
+        "snr_db": 23.645040404342236
+      },
+      "linear_reference_comparison": {
+        "rmse": 1824.3165960532392,
+        "peak": 9664.003499636543,
+        "snr_db": 15.210143365886054
+      },
+      "derived_adpcm_sha256": "67ce2b422a13f863a6f388fe36f4c606f5bfe6069f374b0b2656119242338c43"
+    },
+    {
+      "ratio": [
+        1,
+        2
+      ],
+      "method": "linear",
+      "source_frames": 7359,
+      "derived_frames": 3680,
+      "extra_adpcm_bytes": 2128,
+      "pitch_register": 10321,
+      "pitch_error_cents": -0.04583251709891839,
+      "derived_nyquist_fraction_source_rate": 0.25,
+      "source_cutoff_hz_if_44100": 11025.0,
+      "adpcm_error_vs_derived": {
+        "rmse": 819.6457685302629,
+        "peak": 4315.0,
+        "snr_db": 22.546273386106623
+      },
+      "linear_reference_comparison": {
+        "rmse": 3533.9871557045844,
+        "peak": 17010.40086885904,
+        "snr_db": 9.466848211038009
+      },
+      "derived_adpcm_sha256": "9a5b1d22a9f11e02f2e9009efba88350ed041d1cc77df4cc83e6a62c2a24289d"
+    },
+    {
+      "ratio": [
+        1,
+        2
+      ],
+      "method": "polyphase",
+      "source_frames": 7359,
+      "derived_frames": 3680,
+      "extra_adpcm_bytes": 2128,
+      "pitch_register": 10321,
+      "pitch_error_cents": -0.04583251709891839,
+      "derived_nyquist_fraction_source_rate": 0.25,
+      "source_cutoff_hz_if_44100": 11025.0,
+      "adpcm_error_vs_derived": {
+        "rmse": 647.2187814695711,
+        "peak": 3778.0,
+        "snr_db": 24.106494792813933
+      },
+      "linear_reference_comparison": {
+        "rmse": 2771.3051064571355,
+        "peak": 11581.620321434806,
+        "snr_db": 11.578460705475436
+      },
+      "derived_adpcm_sha256": "d8f162cba09a9d780f9321c557c9daefd7deb7b23ed08fcc913794d38aac751f"
+    }
+  ],
+  "decision": "pending user quality choice; no candidate selected or integrated",
+  "limits": [
+    "Linear reference omits SCSP interpolation, envelope, LFO, DSP and SPU Gaussian interpolation. SNR is diagnostic, not listening-quality ranking.",
+    "Polyphase anti-alias filtering changes spectral content; linear resampling can alias. Neither is exact hardware equivalence.",
+    "Derived sample must be limited to affected high-key region; other 36 onsets remain byte-identical by integration requirement, not by an integrated build test.",
+    "Extra bytes exclude native tone/key-range split and bank placement. No source sample is replaced.",
+    "All numeric candidates are local investigation only. No media/audio upload or user audition request."
+  ]
+}

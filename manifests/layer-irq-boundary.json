@@ -1,0 +1,41 @@
+{
+  "scope": "static original/native-tail boundary and mathematical batching counterexample; no IRQ safety or playback acceptance",
+  "executable_sha256": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d",
+  "region_sha256": {
+    "start_registration": "947367cbfe8e10422a18bc0ceae07811185b150959a3443ebd04ff409a73775d",
+    "tick_mode": "28ccc939f1abf681aedb7594683e3fbb799864f1cd00530a8a1b2a392f07fec6",
+    "native_tick": "bcd50b6c665432885e7f1c8d8874adb2e7eba4de0c8f93a7bba7790b5beb95dd",
+    "flush": "df2a58bd6ade400eb52fdde95caa3ff602beff72fc930e73d063608b66a61f2c",
+    "tick_callback_wrappers": "bb7fd6e26af07dbadda9cabcad9bcc5a7383b6325951b1df142dff7c701f8208"
+  },
+  "verified": {
+    "game_tick_mode": 1,
+    "nominal_ntsc_tick_rate": 60,
+    "callback_initial": "0x800fa978",
+    "tail": "0x800fabb0",
+    "normal_flush_precedes_tail": true,
+    "busy_reentrant_branch_skips_tail": true,
+    "empty_slot_branch_reaches_tail": true,
+    "current_start_uses_registration": "0x80102bbc via internal mode5 flag1",
+    "alternative_root_counter_setup_not_current_start": true,
+    "registration_dispatch_is_indirect": true
+  },
+  "explicit_scenario": {
+    "source_rate_numerator": 44100,
+    "source_period_samples": 88,
+    "assumed_tail_hz": 60,
+    "source_calls_per_tail_min": 8,
+    "source_calls_per_tail_max": 9,
+    "source_calls_per_60_tails": 501,
+    "residual_numerator": 720,
+    "unflushed_owned_kon_can_be_cancelled": true,
+    "foreign_masks_preserved_in_counterexample": true
+  },
+  "not_established": [
+    "Actual successful tail cadence and skip frequency during game transitions.",
+    "IRQ state at every indirect callback entry and exhaustive external VM caller coverage.",
+    "Worst-case bounded layer/native work in the existing audio callback.",
+    "Audible short-note policy across multiple source updates before next native Flush."
+  ],
+  "implementation_decision": "Do not enable a new IRQ, add global Flush, or bind multi-step source clock to production based on this audit alone."
+}
