@@ -1,0 +1,18 @@
+{
+  "method": "Compiled unchanged production scheduler/ownership-mask routines; fake first-free allocator and tick-entry Flush mask reset, not native audio emulation.",
+  "source_hashes": {
+    "tools/short_gate_dispatch_test.c": "32bc8bb663824e00eff88c3dee836cc660366624531fa0c34bdfde19f3e093c4",
+    "driver/srwf_stream_player.c": "90cff5d03334ee1ff15a47f47a79777becc8dd09f4b596b8ffedc93170f9584a",
+    "driver/srwf_score_stream.c": "d66b1fa1523be82626a84b31f78e66c1f7c005215a77880c54762bde7b1d4b13",
+    "driver/srwf_owned_voice.c": "1a660140eab777e84a4e13b11f0d67e6b5357ce1b3d30f5c73313c85ce83ef8e",
+    "driver/srwf_voice_lease.c": "67d8ad40255edbe9f9e2b0a8bd99857cf29bf2b8cac7b815996c3b8c10f5e23b",
+    "driver/srwf_voice_shadow.c": "5ae86b7c7bac8cf977d8c483a3cd202a939f967fd35133e2a93bd8abe67db574"
+  },
+  "score_sha256": "03e60db391cb628aa8545c55c3e0e56daf78a9a2ffb2caa4c75b3ff2c2521a9d",
+  "result": "SUMMARY dispatches=9199 on=6175 off=6169 pairs=4 per_loop=0,2,1,1",
+  "limits": [
+    "No game-score bytes embedded in diagnostic source or report.",
+    "No original CPU Flush emulation in this harness; original hook ordering is audited separately.",
+    "One-second clock assumes60 calls; actual game callback cadence has not been measured here."
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "scope": "Representative record31, current production tables, static/model audit; no new media or audible-improvement claim",
+  "source_driver_sha256": "59301df626b9d2ed95f6dfe2ea7a9241f3602338cda00012bda6b8b397a76da8",
+  "production_table_sha256": "d54be7227ed72535fc446fd3826ea12d9f7884ade9f2251ad7bddff581f85b8b",
+  "notes": 1712,
+  "unresolved_note_snapshots": 0,
+  "timing": {
+    "mean_native_rate_correction_already_applied": true,
+    "maximum_onset_rounding_error_frames": 0.49995652551952,
+    "remaining": "PS scheduling granularity, source ISR phase and serialized dispatch; not nominal-tempo correction again"
+  },
+  "onset_pitch_cents": {
+    "mean_abs_cents": 0.49597127002682984,
+    "max_abs_cents": 1.8326358785797137
+  },
+  "codec_snr_db_range": [
+    19.31983119010893,
+    44.37192296236216
+  ],
+  "static_eg": {
+    "source_pitch_scale_comparisons": 1804,
+    "onset_notes_with_bend_scale_mismatch": 0,
+    "held_notes_with_bend_scale_mismatch": 0,
+    "fit_threshold_errors": {
+      "attack": {
+        "unique_key_fits": 125,
+        "error_seconds": {
+          "count": 125,
+          "mean_absolute": 0.00022621315192743787,
+          "maximum_absolute": 0.0010884353741496613
+        },
+        "error_percent": {
+          "count": 125,
+          "mean_absolute": 4.479831839805284,
+          "maximum_absolute": 5.55555555555555
+        }
+      },
+      "sustain": {
+        "unique_key_fits": 111,
+        "error_seconds": {
+          "count": 111,
+          "mean_absolute": 0.6154726154726156,
+          "maximum_absolute": 2.6006349206349206
+        },
+        "error_percent": {
+          "count": 111,
+          "mean_absolute": 11.294268406337375,
+          "maximum_absolute": 12.873563218390805
+        }
+      },
+      "release": {
+        "unique_key_fits": 125,
+        "error_seconds": {
+          "count": 125,
+          "mean_absolute": 0.0756168707482993,
+          "maximum_absolute": 0.45351473922902485
+        },
+        "error_percent": {
+          "count": 125,
+          "mean_absolute": 9.684117647058821,
+          "maximum_absolute": 28.750000000000004
+        }
+      }
+    },
+    "limits": "Reference-core key scale only; no hardware envelope capture; fixed threshold matches do not prove full-curve equivalence"
+  },
+  "lfo": {
+    "notes_in_lfo_capable_regions": 622,
+    "common_phase_runtime": true,
+    "runtime_frequency_hz": 6.150221452116966,
+    "source_declared_hz": 6.15,
+    "limits": "Capability count not enabled-note count; CC1 gating and release tails differ from simple event count; 60Hz updates and common phase remain approximation"
+  },
+  "decision": "Conversion improvement remains possible: multi-stage envelope shape and LFO/dispatch fidelity remain distinct from already-corrected rate and small onset tuning error. Do not retune accepted media from aggregate metrics alone."
+}

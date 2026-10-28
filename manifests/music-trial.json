@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "v007_comparison_no_perceived_difference_catalog_feasibility_in_progress",
+  "status": "v007_no_perceived_difference_representative_conversion_fidelity_review",
   "trial": {
     "title": "正調 ミオのじょんがら節",
     "user_label": 32,
@@ -518,6 +518,13 @@
     "degradation_inferred": false,
     "all_battle_conditions_verified": false,
     "code_effect": "Same-value ADSR MMIO suppression remains separately model-verified; not proof of audible benefit.",
-    "decision": "Stop repeated audition and tuning of this isolated difference; proceed to catalog-wide feasibility gates."
+    "decision": "Stop repeated audition of the isolated ADSR-write change; prioritize representative conversion fidelity review per user1793191613.297039 before all-track implementation."
+  },
+  "fidelity_review": {
+    "document": "docs/TRIAL_FIDELITY_REVIEW.md",
+    "metadata": "manifests/trial-fidelity-review.json",
+    "source_message": "1793191613.297039",
+    "media_changed": false,
+    "all_tracks_complete": false
   }
 }
