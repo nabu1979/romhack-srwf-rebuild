@@ -154,6 +154,14 @@
     "retained_vh_bytes": 15904,
     "total_before_bootstrap_stack": 55856,
     "placement_proven": false,
-    "expanded_ram_enabled": false
+    "expanded_ram_enabled": false,
+    "resident_proposal": "docs/PS1_RESIDENT_PROPOSAL.md",
+    "expanded_ram_approval": "pending",
+    "regression_tests": {
+      "python": 69,
+      "python_skipped": 1,
+      "ps1_seq": 5,
+      "native_ownership_sanitizer_suites": 3
+    }
   }
 }

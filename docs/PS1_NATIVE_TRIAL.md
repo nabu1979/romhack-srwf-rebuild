@@ -55,3 +55,5 @@ not solve persistent bootstrap/hook residence; it is not the selected deployment
 Next gate: establish resident allocation and loader start/stop lifecycle, then
 produce a bounded in-game trial. Actual concurrent SE/voice, loops, transitions,
 CPU timing, SPU RAM retirement and sound quality remain unverified.
+
+Resident mapping prerequisites are recorded in [the unactivated proposal](PS1_RESIDENT_PROPOSAL.md). Expanded-RAM approval remains pending. Full recheck:69 Python tests (one private-input test skipped by working-directory guard),5 PS1SEQ tests, and three ownership/native C sanitizer suites passed.
