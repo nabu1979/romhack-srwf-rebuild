@@ -66,7 +66,7 @@ python -Werror::ResourceWarning -m unittest discover -s tools -p 'test*.py' -v
 python tools/ps1_analysis_tests.py
 # Cコアのbuild/testはdriver/README.md
 ```
-48件のunit test、5件のPS1SEQ synthetic、Cコアhost試験は成功。SS全65件とPS1 F60/F完結編76件の構造解析成功とは区別する。ゲーム内の受入項目は依然未実行。変換器 `ss_convert_trial.py` は同定gateを通し、元control/ADSR/DSP情報を捨てずに未対応事項として保持する。
+54件のunit test、5件のPS1SEQ synthetic、Cコアhost試験は成功。SS全65件とPS1 F60/F完結編76件の構造解析成功とは区別する。ゲーム内の受入項目は依然未実行。変換器 `ss_convert_trial.py` は同定gateを通し、元control/ADSR/DSP情報を捨てずに未対応事項として保持する。
 
 ## ゲーム統合前のscore・所有境界
 
@@ -83,3 +83,13 @@ python tools/ps1_analysis_tests.py
 `ss_adpcm_audition.py` による60秒のhost試聴を生成。以前の同定previewではなく、変換済みPS1 ADPCM 21音源をdecodeして使用する。現時点のvelocity/TL・live音量/pan/bend・CC1と近似LFO、参照モデルのenvelopeを反映。44.935秒で8.713秒地点へ周回する。これは**ゲーム録音ではなく、SPU ADSRの実再生でもない**。DSP/reverb、SPU Gaussian補間、24voice制限/stealingは未反映。peak正規化と末尾1秒fadeを加えた。聴感判断とゲーム内受入は別に扱う。
 
 独自stream schedulerはhostで実曲2周のnote/control/carryを検証。新規voice-shadow adapterもfake RAM上の所有権・世代・範囲検査までで、ゲームhookはまだ無い。原本側の呼出契約と未実測事項はPS1音声境界、SS2.20のcontrol・envelope制約は[SS音源の意味](SS_SOUND_SEMANTICS.md)を参照。
+
+### 試聴評価と次の判断
+
+ユーザー評価（Slack1793154769.063599、2026-10-28）：「かなり良いけど、聞こえ方は相当違うね」。旋律の同定に続く肯定的評価だが、**音質再現の受入ではない**。現在の実装方針を設計チャットへ引き継ぎ、作業は継続する指示。次は同一rendererで原PCMと変換ADPCMを比較しcodec差を分離したうえで、control/envelope/LFO・routing・DSP・補間・発音枠の未再現と実装誤りを区別する。原因未確定のまま残響だけの問題と断定せず、試験媒体を急いで完成扱いにしない。
+
+同じユーザーの補足（Slack1793154875.511429）：「全く別の曲になってるPS1版より遥かに良いんだけどね。並べて聴くから違いが気になるよね」。方向性への肯定と原版との差への指摘を両方保持する。方針の棄却・ゲーム内音質の受入と読み替えない。
+
+試聴差の切り分け・補間修正・DSP未再現の根拠は[試聴差分監査](SS_AUDITION_GAP_AUDIT.md)に集約。原PCM対比は同一host合成条件の比較であり、原版実機の再現性を証明するものではない。
+
+承認済み固定版の headless SSF core で原本の68Kドライバー・音源・DSPを動かした60秒の隔離参照音を生成。開始前にCOEF64語・MADRS32語・MPRO512語が原本と完全一致し、再生中のDSP出力も確認。これは完全なゲーム状態やPS1変換後の再生確認ではない。[原版参照の契約](SS_SOURCE_REFERENCE_CONTRACT.md)を参照。
