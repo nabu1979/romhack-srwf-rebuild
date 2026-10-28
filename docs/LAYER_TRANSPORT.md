@@ -48,3 +48,12 @@ execution or game integration.
 After the shared-profile fixture, the host suite passes 139 tests (1 skipped).
 The additional seven tests include traversal-local ID collision, bank mismatch,
 missing coverage, wrong identity, duplicates, no-loop behavior and union overflow.
+
+## Runtime connection preparation
+
+See [source-tick continuation](LAYER_CONTINUATION.md),
+[independent source tempo state](SOURCE_TEMPO_STATE.md), and
+[source bend-word state](SOURCE_BEND_STATE.md). These isolate loop membership,
+absolute gate deadlines, tempo Q8 phase and converted channel bend state without
+changing the accepted production player. Source static evidence and bounded
+host fixtures are distinguished from actual original-game execution.

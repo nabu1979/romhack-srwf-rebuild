@@ -1,0 +1,1214 @@
+{
+  "scope": "Static bend-word mismatch census; two traversals, gates only, no audible/slot/fidelity claim",
+  "driver_sha256": "59301df626b9d2ed95f6dfe2ea7a9241f3602338cda00012bda6b8b397a76da8",
+  "bgm_sha256": "97730ba414106bc115bc431be096371562e403b5214b3334d44b2acd424b7131",
+  "records": [
+    {
+      "record": 0,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 1396,
+          "onset_word_differences": 0,
+          "active_gate_checks": 587,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 1396,
+          "onset_word_differences": 0,
+          "active_gate_checks": 587,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 1,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 3253,
+          "onset_word_differences": 0,
+          "active_gate_checks": 293,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 3253,
+          "onset_word_differences": 0,
+          "active_gate_checks": 293,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 2,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 2475,
+          "onset_word_differences": 0,
+          "active_gate_checks": 827,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 2472,
+          "onset_word_differences": 0,
+          "active_gate_checks": 807,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 3,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 1962,
+          "onset_word_differences": 0,
+          "active_gate_checks": 13,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 1838,
+          "onset_word_differences": 0,
+          "active_gate_checks": 13,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 4,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 2277,
+          "onset_word_differences": 0,
+          "active_gate_checks": 0,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 2277,
+          "onset_word_differences": 0,
+          "active_gate_checks": 0,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 5,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 1741,
+          "onset_word_differences": 0,
+          "active_gate_checks": 624,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 1622,
+          "onset_word_differences": 0,
+          "active_gate_checks": 624,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 6,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 3287,
+          "onset_word_differences": 0,
+          "active_gate_checks": 689,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 2608,
+          "onset_word_differences": 0,
+          "active_gate_checks": 479,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 7,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 1891,
+          "onset_word_differences": 0,
+          "active_gate_checks": 374,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 1446,
+          "onset_word_differences": 0,
+          "active_gate_checks": 374,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 8,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 1942,
+          "onset_word_differences": 0,
+          "active_gate_checks": 0,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 1942,
+          "onset_word_differences": 0,
+          "active_gate_checks": 0,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 9,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 2875,
+          "onset_word_differences": 0,
+          "active_gate_checks": 279,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 2831,
+          "onset_word_differences": 0,
+          "active_gate_checks": 279,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 10,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 1939,
+          "onset_word_differences": 0,
+          "active_gate_checks": 1129,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 1904,
+          "onset_word_differences": 0,
+          "active_gate_checks": 1129,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 11,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 1912,
+          "onset_word_differences": 0,
+          "active_gate_checks": 787,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 1707,
+          "onset_word_differences": 0,
+          "active_gate_checks": 787,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 12,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 2414,
+          "onset_word_differences": 0,
+          "active_gate_checks": 489,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 2130,
+          "onset_word_differences": 0,
+          "active_gate_checks": 226,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 13,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 2773,
+          "onset_word_differences": 0,
+          "active_gate_checks": 5,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 2766,
+          "onset_word_differences": 0,
+          "active_gate_checks": 5,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 14,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 2709,
+          "onset_word_differences": 0,
+          "active_gate_checks": 180,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 2708,
+          "onset_word_differences": 0,
+          "active_gate_checks": 180,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 15,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 4678,
+          "onset_word_differences": 0,
+          "active_gate_checks": 17,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 3492,
+          "onset_word_differences": 0,
+          "active_gate_checks": 1,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 16,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 2304,
+          "onset_word_differences": 0,
+          "active_gate_checks": 331,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 2219,
+          "onset_word_differences": 0,
+          "active_gate_checks": 331,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 17,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 3904,
+          "onset_word_differences": 0,
+          "active_gate_checks": 152,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 3328,
+          "onset_word_differences": 0,
+          "active_gate_checks": 152,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 18,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 1892,
+          "onset_word_differences": 0,
+          "active_gate_checks": 1319,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 1316,
+          "onset_word_differences": 0,
+          "active_gate_checks": 772,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 19,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 1373,
+          "onset_word_differences": 0,
+          "active_gate_checks": 576,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 1287,
+          "onset_word_differences": 0,
+          "active_gate_checks": 450,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 20,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 2297,
+          "onset_word_differences": 0,
+          "active_gate_checks": 265,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 2074,
+          "onset_word_differences": 0,
+          "active_gate_checks": 185,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 21,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 2557,
+          "onset_word_differences": 0,
+          "active_gate_checks": 291,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 2546,
+          "onset_word_differences": 0,
+          "active_gate_checks": 291,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 22,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 1962,
+          "onset_word_differences": 0,
+          "active_gate_checks": 44,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 1685,
+          "onset_word_differences": 0,
+          "active_gate_checks": 44,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 23,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 1051,
+          "onset_word_differences": 0,
+          "active_gate_checks": 27,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 903,
+          "onset_word_differences": 0,
+          "active_gate_checks": 27,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 24,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 3939,
+          "onset_word_differences": 0,
+          "active_gate_checks": 584,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 3926,
+          "onset_word_differences": 0,
+          "active_gate_checks": 584,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 25,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 3583,
+          "onset_word_differences": 0,
+          "active_gate_checks": 359,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 3500,
+          "onset_word_differences": 0,
+          "active_gate_checks": 359,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 26,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 2730,
+          "onset_word_differences": 0,
+          "active_gate_checks": 75,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 2695,
+          "onset_word_differences": 0,
+          "active_gate_checks": 75,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 27,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 2630,
+          "onset_word_differences": 0,
+          "active_gate_checks": 86,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 2626,
+          "onset_word_differences": 0,
+          "active_gate_checks": 86,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 28,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 2603,
+          "onset_word_differences": 0,
+          "active_gate_checks": 64,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 2495,
+          "onset_word_differences": 0,
+          "active_gate_checks": 64,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 29,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 2719,
+          "onset_word_differences": 0,
+          "active_gate_checks": 98,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 2712,
+          "onset_word_differences": 0,
+          "active_gate_checks": 98,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 30,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 1952,
+          "onset_word_differences": 0,
+          "active_gate_checks": 56,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 1731,
+          "onset_word_differences": 0,
+          "active_gate_checks": 21,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 31,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 1712,
+          "onset_word_differences": 0,
+          "active_gate_checks": 92,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 1486,
+          "onset_word_differences": 0,
+          "active_gate_checks": 58,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 32,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 1569,
+          "onset_word_differences": 0,
+          "active_gate_checks": 57,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 1569,
+          "onset_word_differences": 0,
+          "active_gate_checks": 57,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 33,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 2423,
+          "onset_word_differences": 0,
+          "active_gate_checks": 178,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 2414,
+          "onset_word_differences": 0,
+          "active_gate_checks": 166,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 34,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 2347,
+          "onset_word_differences": 0,
+          "active_gate_checks": 218,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 2347,
+          "onset_word_differences": 0,
+          "active_gate_checks": 218,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 35,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 1851,
+          "onset_word_differences": 0,
+          "active_gate_checks": 321,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 1554,
+          "onset_word_differences": 0,
+          "active_gate_checks": 7,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 36,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 5981,
+          "onset_word_differences": 0,
+          "active_gate_checks": 0,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 5359,
+          "onset_word_differences": 0,
+          "active_gate_checks": 0,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 37,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 3542,
+          "onset_word_differences": 0,
+          "active_gate_checks": 0,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 3542,
+          "onset_word_differences": 0,
+          "active_gate_checks": 0,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 38,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 1946,
+          "onset_word_differences": 0,
+          "active_gate_checks": 139,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 1924,
+          "onset_word_differences": 0,
+          "active_gate_checks": 139,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 39,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 2415,
+          "onset_word_differences": 0,
+          "active_gate_checks": 197,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 2415,
+          "onset_word_differences": 0,
+          "active_gate_checks": 197,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 40,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 3028,
+          "onset_word_differences": 0,
+          "active_gate_checks": 29,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 2912,
+          "onset_word_differences": 0,
+          "active_gate_checks": 29,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 41,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 2284,
+          "onset_word_differences": 0,
+          "active_gate_checks": 19,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 2278,
+          "onset_word_differences": 0,
+          "active_gate_checks": 19,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 42,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 2731,
+          "onset_word_differences": 0,
+          "active_gate_checks": 174,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 2420,
+          "onset_word_differences": 0,
+          "active_gate_checks": 158,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 43,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 2403,
+          "onset_word_differences": 0,
+          "active_gate_checks": 206,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 2303,
+          "onset_word_differences": 0,
+          "active_gate_checks": 206,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 44,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 1310,
+          "onset_word_differences": 0,
+          "active_gate_checks": 154,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 1194,
+          "onset_word_differences": 0,
+          "active_gate_checks": 135,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 45,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 2353,
+          "onset_word_differences": 0,
+          "active_gate_checks": 40,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 2291,
+          "onset_word_differences": 0,
+          "active_gate_checks": 40,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 46,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 511,
+          "onset_word_differences": 0,
+          "active_gate_checks": 0,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 47,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 786,
+          "onset_word_differences": 0,
+          "active_gate_checks": 0,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 786,
+          "onset_word_differences": 0,
+          "active_gate_checks": 0,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 48,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 141,
+          "onset_word_differences": 0,
+          "active_gate_checks": 7,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 49,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 3258,
+          "onset_word_differences": 0,
+          "active_gate_checks": 1091,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 3258,
+          "onset_word_differences": 0,
+          "active_gate_checks": 1091,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 50,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 567,
+          "onset_word_differences": 0,
+          "active_gate_checks": 8,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 520,
+          "onset_word_differences": 0,
+          "active_gate_checks": 8,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 51,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 820,
+          "onset_word_differences": 0,
+          "active_gate_checks": 434,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 802,
+          "onset_word_differences": 0,
+          "active_gate_checks": 434,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 52,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 1859,
+          "onset_word_differences": 0,
+          "active_gate_checks": 38,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 1746,
+          "onset_word_differences": 0,
+          "active_gate_checks": 38,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 53,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 1134,
+          "onset_word_differences": 0,
+          "active_gate_checks": 45,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 1113,
+          "onset_word_differences": 0,
+          "active_gate_checks": 45,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 54,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 685,
+          "onset_word_differences": 0,
+          "active_gate_checks": 0,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 591,
+          "onset_word_differences": 0,
+          "active_gate_checks": 0,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 55,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 608,
+          "onset_word_differences": 0,
+          "active_gate_checks": 0,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 597,
+          "onset_word_differences": 0,
+          "active_gate_checks": 0,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 56,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 130,
+          "onset_word_differences": 0,
+          "active_gate_checks": 0,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 57,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 895,
+          "onset_word_differences": 0,
+          "active_gate_checks": 25,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 774,
+          "onset_word_differences": 0,
+          "active_gate_checks": 25,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 58,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 1072,
+          "onset_word_differences": 0,
+          "active_gate_checks": 0,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 1001,
+          "onset_word_differences": 0,
+          "active_gate_checks": 0,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 59,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 1323,
+          "onset_word_differences": 0,
+          "active_gate_checks": 348,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 1319,
+          "onset_word_differences": 0,
+          "active_gate_checks": 348,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 60,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 2423,
+          "onset_word_differences": 0,
+          "active_gate_checks": 178,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 2414,
+          "onset_word_differences": 0,
+          "active_gate_checks": 166,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 61,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 32,
+          "onset_word_differences": 0,
+          "active_gate_checks": 0,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 62,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 3719,
+          "onset_word_differences": 0,
+          "active_gate_checks": 4,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 3395,
+          "onset_word_differences": 0,
+          "active_gate_checks": 4,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 63,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 628,
+          "onset_word_differences": 0,
+          "active_gate_checks": 0,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 628,
+          "onset_word_differences": 0,
+          "active_gate_checks": 0,
+          "active_gate_word_differences": 0
+        }
+      ]
+    },
+    {
+      "record": 64,
+      "passes": [
+        {
+          "traversal": 0,
+          "source_notes": 1171,
+          "onset_word_differences": 0,
+          "active_gate_checks": 0,
+          "active_gate_word_differences": 0
+        },
+        {
+          "traversal": 1,
+          "source_notes": 1166,
+          "onset_word_differences": 0,
+          "active_gate_checks": 0,
+          "active_gate_word_differences": 0
+        }
+      ]
+    }
+  ]
+}
