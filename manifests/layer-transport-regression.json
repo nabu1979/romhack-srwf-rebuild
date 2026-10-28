@@ -1,0 +1,22 @@
+{
+  "scope": "first-pass codec and staging VAB only; no runtime/audio or loop-carry transport acceptance",
+  "records": [
+    {
+      "record": 31,
+      "events": 1997,
+      "notes": 1712,
+      "regions": 21,
+      "score_bytes": 20910,
+      "roundtrip_exact": true,
+      "legacy_vab_exact": true
+    },
+    {
+      "record": 26,
+      "events": 4373,
+      "notes": 3133,
+      "regions": 21,
+      "score_bytes": 41250,
+      "roundtrip_exact": true
+    }
+  ]
+}

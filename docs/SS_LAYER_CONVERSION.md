@@ -31,3 +31,5 @@
 4. SPUのSE/voice/reverb予約、native優先度、releaseを含むvoice需要、曲切替。nominal gate重複最大30を実測同時発音数と混同しない。
 
 効果の小さい4短音修正は本人方針で見送りを維持。新たな試聴は細かく要求せず、意味ある変更群と必要な実ゲーム確認をまとめる。未決要件は推測で埋めない。
+
+可変regionの[輸送形式・VAB staging検証](LAYER_TRANSPORT.md)を追加。既存runtimeとの接続は未完了。
