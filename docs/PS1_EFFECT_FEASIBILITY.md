@@ -1,6 +1,6 @@
 # PS1 F: original reverb coexistence and fx2 trial feasibility
 
-確認日: 2026-10-28。**静的監査・設計候補のみ。媒体変更／PS1実行検証なし。**
+確認日: 2026-10-28。**静的監査と原作命令モデル検査。実ゲームの残響A/Bは未実施・後回し。**
 原本識別・RAM/raw offset規則は [PS1_SOUND_CONTRACT](PS1_SOUND_CONTRACT.md)、
 SS側の実測は [SCSP_DSP_AUDIT](SCSP_DSP_AUDIT.md) を参照。
 
@@ -83,3 +83,13 @@ SEの響きも変わる。SEを勝手にdryへ変更するのも保存要件を�
 維持したまま、単一所有voiceのmode0/0x04切替を観測する。EON shadow、SE foreign bits、
 work範囲、音声停止・復帰を確認する。これはfx2再現試験ではなく、native経路の安全性
 確認。通過後に初めてprofile近似を評価する。現時点で実装・媒体生成は行わない。
+
+## 原作命令モデルの限定結果と優先順位
+
+2026-10-28: `tools/verify_psf_reverb_contract.py`／[結果](../manifests/reverb-contract.json)。原版KeyOnのmode04/00は選択voiceのEONのみset/clearし、2種類のforeign sentinel maskを保持した。FlushはEONをMMIOへ反映し、profile/depth/work/masterを書き換えない。原版Stop→FlushはKOFを発行するがEONは残し、native tailを即切断しない。未変更の原作SE bank0/program0/owner0x21が同voiceを再利用すると自身のdry EONへ戻り、foreign bitsを保持した。MMIOは明示模擬bank、CD/SPU transferはstubなので実際のSE／戦闘ボイスとの同時再生の証明ではない。
+
+`trial_reverb_ab.py`はsource send非zeroに対応する35toneのmode byteだけ04にする候補生成器。3段階sendを二値へ縮約する近似で、PCM/VB、global profile/depth/workを変更しない。5つのguard／局所変更テストを追加した。ただしユーザー（Slack1793173806.804269）が戦闘で声／SEとの共存確認を優先したため、残響媒体は**圧縮途中で停止・未公開**。v004 dryを基準とし、次の試用版にはこの変更を含めない。
+
+次は実際の戦闘cueを戦闘前stateから識別する。resident driverはID49固定ではなく厳密SEQ markerで判定するため、特定できた戦闘entryへ同じdry曲を限定配置する。現builderのentry45限定とEXE内重複索引は対象実測後に一緒に見直す。置換record119476Bに対し既存80entry中54は格納可能だが、対象未同定のため選択しない。
+
+診断stateは新媒体の実行開始に流用しない（RAM内EXE/index/hookを旧版に戻すため）。受入はcold boot→ゲーム内通常saveロード、または序盤を進行し同じ機体・武器で実施する。BGMと実ボイス／SEの同時再生、戦闘終了時の通常曲復帰、連続戦闘を確認する。必要入力は戦闘直前stateと機体・武器、通常ロードする場合はメモリーカードsave。現時点ではタイトルstateしか保有していない。

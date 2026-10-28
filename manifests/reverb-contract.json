@@ -1,0 +1,276 @@
+{
+  "tone_address": "0x801a3644",
+  "cases": [
+    {
+      "mode": 0,
+      "before_eon": "0x555555",
+      "after_eon": "0x555554",
+      "result": {
+        "steps": 1430,
+        "result": 1
+      },
+      "changed_ranges_count": 11,
+      "foreign_eon_preserved": true
+    },
+    {
+      "mode": 4,
+      "before_eon": "0xaaaaaa",
+      "after_eon": "0xaaaaab",
+      "result": {
+        "steps": 1429,
+        "result": 1
+      },
+      "changed_ranges_count": 12,
+      "foreign_eon_preserved": true
+    },
+    {
+      "mode": 4,
+      "before_eon": "0x555555",
+      "after_eon": "0x555555",
+      "result": {
+        "steps": 1429,
+        "result": 1
+      },
+      "changed_ranges_count": 11,
+      "foreign_eon_preserved": true
+    },
+    {
+      "mode": 0,
+      "before_eon": "0xaaaaab",
+      "after_eon": "0xaaaaaa",
+      "result": {
+        "steps": 1430,
+        "result": 1
+      },
+      "changed_ranges_count": 11,
+      "foreign_eon_preserved": true
+    }
+  ],
+  "reuse_same_voice": {
+    "mode4": "0xaaab",
+    "mode0": "0xaaaa",
+    "foreign_preserved": true
+  },
+  "limitations": [
+    "Original CPU instructions; CD/SPU transfer hardware stubbed",
+    "Flush SPU MMIO fake bank reads0 and logs writes; not hardware audio or tail-decay proof",
+    "Restricted voice candidate mask only for controlled test, not game change"
+  ],
+  "flush": {
+    "steps": 3313,
+    "result": 0,
+    "writes": [
+      [
+        "0x1f801c04",
+        2,
+        912
+      ],
+      [
+        "0x1f801c00",
+        2,
+        7865
+      ],
+      [
+        "0x1f801c02",
+        2,
+        7865
+      ],
+      [
+        "0x1f801c06",
+        2,
+        22460
+      ],
+      [
+        "0x1f801c08",
+        2,
+        34559
+      ],
+      [
+        "0x1f801c0a",
+        2,
+        24547
+      ],
+      [
+        "0x1f801d8c",
+        2,
+        0
+      ],
+      [
+        "0x1f801d8e",
+        2,
+        0
+      ],
+      [
+        "0x1f801d88",
+        2,
+        1
+      ],
+      [
+        "0x1f801d8a",
+        2,
+        0
+      ],
+      [
+        "0x1f801d98",
+        2,
+        43690
+      ],
+      [
+        "0x1f801d9a",
+        2,
+        170
+      ],
+      [
+        "0x1f801d94",
+        2,
+        0
+      ],
+      [
+        "0x1f801d96",
+        2,
+        0
+      ]
+    ],
+    "read_count": 28,
+    "eon_shadow": "0xaaaaaa"
+  },
+  "wet_flush": {
+    "steps": 3313,
+    "result": 0,
+    "writes": [
+      [
+        "0x1f801c04",
+        2,
+        912
+      ],
+      [
+        "0x1f801c00",
+        2,
+        7865
+      ],
+      [
+        "0x1f801c02",
+        2,
+        7865
+      ],
+      [
+        "0x1f801c06",
+        2,
+        22460
+      ],
+      [
+        "0x1f801c08",
+        2,
+        34559
+      ],
+      [
+        "0x1f801c0a",
+        2,
+        24547
+      ],
+      [
+        "0x1f801d8c",
+        2,
+        0
+      ],
+      [
+        "0x1f801d8e",
+        2,
+        0
+      ],
+      [
+        "0x1f801d88",
+        2,
+        1
+      ],
+      [
+        "0x1f801d8a",
+        2,
+        0
+      ],
+      [
+        "0x1f801d98",
+        2,
+        43691
+      ],
+      [
+        "0x1f801d9a",
+        2,
+        170
+      ],
+      [
+        "0x1f801d94",
+        2,
+        0
+      ],
+      [
+        "0x1f801d96",
+        2,
+        0
+      ]
+    ],
+    "eon": "0xaaaaab"
+  },
+  "stop": {
+    "steps": 621,
+    "result": 127,
+    "eon_after_stop": "0xaaaaab",
+    "flush": {
+      "steps": 2833,
+      "result": 0
+    },
+    "writes": [
+      [
+        "0x1f801d8c",
+        2,
+        1
+      ],
+      [
+        "0x1f801d8e",
+        2,
+        0
+      ],
+      [
+        "0x1f801d88",
+        2,
+        0
+      ],
+      [
+        "0x1f801d8a",
+        2,
+        0
+      ],
+      [
+        "0x1f801d98",
+        2,
+        43691
+      ],
+      [
+        "0x1f801d9a",
+        2,
+        170
+      ],
+      [
+        "0x1f801d94",
+        2,
+        0
+      ],
+      [
+        "0x1f801d96",
+        2,
+        0
+      ]
+    ]
+  },
+  "original_se_reuse": {
+    "steps": 1348,
+    "result": 1,
+    "tone": "0x801ae574",
+    "mode": 0,
+    "key": 60,
+    "before": "0xaaaaab",
+    "after": "0xaaaaaa",
+    "owner": 33,
+    "vab": 0
+  }
+}
