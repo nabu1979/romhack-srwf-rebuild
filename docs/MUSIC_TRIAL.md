@@ -66,4 +66,14 @@ python -Werror::ResourceWarning -m unittest discover -s tools -p 'test*.py' -v
 python tools/ps1_analysis_tests.py
 # Cコアのbuild/testはdriver/README.md
 ```
-28件のunit test、5件のPS1SEQ synthetic、Cコアhost試験は成功。SS全65件とPS1 F60/F完結編76件の構造解析成功とは区別する。ゲーム内の受入項目は依然未実行。変換器 `ss_convert_trial.py` は同定gateを通し、元control/ADSR/DSP情報を捨てずに未対応事項として保持する。
+44件のunit test、5件のPS1SEQ synthetic、Cコアhost試験は成功。SS全65件とPS1 F60/F完結編76件の構造解析成功とは区別する。ゲーム内の受入項目は依然未実行。変換器 `ss_convert_trial.py` は同定gateを通し、元control/ADSR/DSP情報を捨てずに未対応事項として保持する。
+
+## ゲーム統合前のscore・所有境界
+
+`compact_trial_score.py` は展開済み音符のdurationと全controller/program/bend、tempoを順序付きの独自streamへ格納する。試験曲は17,486B・1,997イベントとなり、全イベントのencode/decode一致を確認。元duration-extension/reference/restは既に反映済みの時刻とdurationへ正規化する。ループ開始/終了はheaderへ保持するが、これは**transport検証であってループ再生の実装・成功ではない**。展開固定表82KB案は採用しない。
+
+原本の次のSE bank bufferは0x801ac000、BGM基点0x801a0000から48KiB先。ディスク上の全BGMサイズをRAM容量と誤認しない。全寿命排他は未実測で、最終配置にはcode・state・VHを含む境界検査が必要。
+
+`trial_voice_audit.py` で最初の1周のgate区間を照合すると、同program/keyの重複99組はすべて別channel、bend33件に別channelの同program発音が存在する。元APIのprogram単位KeyOff/bendをそのまま流用せず、実使用26組の(source program, channel)を別VAB programへ分離する設計が必要。release tail・同tick厳密順序・周回carryはこの検査の範囲外。
+
+原本SEQ再生を使う方式へ変更したのではない。独自schedulerを、原本の正規VAB/SEQ所有context・voice allocatorと接続する候補を調査している。元の全voice停止・Stop直後の再発音・未確認RAMへのhookは有効化していない。詳細は[PS1音声境界](PS1_SOUND_CONTRACT.md)。
