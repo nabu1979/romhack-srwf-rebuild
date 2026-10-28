@@ -1,0 +1,60 @@
+{
+  "event_order": 400,
+  "sample": 12,
+  "program": 6,
+  "key": 60,
+  "adsr1": "0x27ff",
+  "adsr2": "0xd02b",
+  "gate_s": 0.5571428571428572,
+  "source_tl": 44,
+  "source_pitch_register": 26817,
+  "source_peak_gain": 0.154296875,
+  "normalization": "Both envelope shapes divided by same source peak; no fitted scalar gain, time shift, optimization, or waveform mixing. SPU shape multiplied by same peak for absolute error.",
+  "source_attack_thresholds_s": {
+    "0.001": 0.00036281179138321996,
+    "0.01": 0.00471655328798186,
+    "0.1": 0.012698412698412698,
+    "0.5": 0.024308390022675735,
+    "0.9": 0.04244897959183674
+  },
+  "production_spu_attack_thresholds_s": {
+    "0.001": 6.802721088435374e-05,
+    "0.01": 0.0004761904761904762,
+    "0.1": 0.0046485260770975055,
+    "0.5": 0.023219954648526078,
+    "0.9": 0.0418140589569161
+  },
+  "source_release_thresholds_s": {
+    "0.001": 0.23142857142857143,
+    "0.01": 0.15523809523809523,
+    "0.1": 0.07868480725623583,
+    "0.5": 0.023174603174603174,
+    "0.9": 0.004671201814058957
+  },
+  "production_spu_release_thresholds_s": {
+    "0.001": 0.2358503401360544,
+    "0.01": 0.2302721088435374,
+    "0.1": 0.1745124716553288,
+    "0.5": 0.05839002267573696,
+    "0.9": 0.008866213151927437
+  },
+  "whole_peak_relative_rmse": 0.07709523549369605,
+  "attack_peak_relative_rmse": 0.08515137883065184,
+  "attack_peak_relative_max_abs": 0.17327400444952143,
+  "sustain_peak_relative_rmse": 0.05272524066895712,
+  "release_peak_relative_rmse": 0.0865663349533801,
+  "absolute_gain_rmse": 0.011895553914066385,
+  "source_sha256": {
+    "private/native_trial_data/source_tables.json": "d54be7227ed72535fc446fd3826ea12d9f7884ade9f2251ad7bddff581f85b8b",
+    "private/native_trial_data/srwf_trial_data.c": "5e8c24af67e0c0eecb4438cdddb8cb90106e03ffb981b88904dd955e1559525c",
+    "tools/ss_spu_event400_fit.py": "58612e3763ae1dfafffed1e0edd3fa8d4da0c6ace037cf8203dc296fff920449",
+    "tools/ss_reference_envelope.py": "554a40e26169fed755787b0f65cc9400def917b275c4266b1297d915b0f32ba7"
+  },
+  "limits": [
+    "No target SPU capture: existing parameter model only, not measured console envelope",
+    "Source global EG phase0; native mean-rate gate; phase quantization remains",
+    "Existing transparent SL15/decay15 approximation:16-frame transition/8-unit decrement",
+    "No sample/Gaussian interpolation, live controls, source LFO, reverb, voice allocation or sound loudness comparison",
+    "Production 27FF/D02B, not experimental27FF/CFAA; no search or parameter edits"
+  ]
+}

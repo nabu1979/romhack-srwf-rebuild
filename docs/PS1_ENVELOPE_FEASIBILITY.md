@@ -33,3 +33,19 @@ ownership. Neither offline fit nor the corrected host audition proves native
 SPU reproduction. Do not replace the current entire bank's ADSR from this one
 case, silently introduce a software SCSP emulator, or declare all-music viability.
 No8MiB requirement or hardware expansion is inferred from this result.
+
+## Production parameter diagnostic (no rewrite)
+
+`tools/diagnose_production_event400.py` reproduces [metadata](../manifests/production-envelope-diagnostic.json) using private source inputs. Same TL44, gate557.14ms; no fitting, time warp, parameter search or media changes.
+
+| Threshold | Source model | Production SPU model |
+|---|---:|---:|
+| Attack10% | 12.70ms | 4.65ms |
+| Release−20dB | 78.68ms | 174.51ms |
+| Release−60dB | 231.43ms | 235.85ms |
+
+Thresholds are relative to each actual key-off level, unlike the planning fit's initial-level targets. Peak-relative curve RMS: attack0.08515, release0.08657. Matching the quiet endpoint does not imply matching the mid-release shape. A constant gain does not correct this discrepancy. This identifies a bounded fidelity candidate, not a proved audible defect in accepted v006. The source model's global EG phase and the existing SPU phase/decay approximation remain limitations; no real SPU capture is claimed.
+
+Recommendation: preserve v006 and compare one alternative envelope separately only if pursuing fidelity improvement. First verify the parameter model against native envelope behavior; do not change the entire bank, pitch, gain or shared reverb at once. Other remaining approximations are common-phase60Hz LFO and static bend-zero key-rate EG. Current source-derived onset tuning audit does not show a major root-pitch error, and old v003 recording drift must not be treated as a new v006 defect.
+
+Compatibility is a separate gate: sustained loop/return/load, CPU and SPU budget beyond this representative battle, controls outside the fixed12program/21sample/125key-fit trial, and F-final native contracts remain unproven. Full-song migration is not automatically accepted by the v006 confirmation.
