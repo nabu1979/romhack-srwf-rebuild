@@ -1,0 +1,43 @@
+{
+  "scope": "one-second isolated original-driver queue timing observation; not full-game or all-song bound",
+  "sample_rate": 44100,
+  "preroll_frames": 45423,
+  "measured_frames": 44100,
+  "consumed_events": 82,
+  "note_on_events": 2,
+  "pending_complete_events": 0,
+  "incomplete_producer": false,
+  "queue_wait_samples_min": 47,
+  "queue_wait_samples_max": 1128,
+  "note_timing_metrics": [
+    {
+      "enqueue_complete_sample": 47687,
+      "consumer_start_sample": 47835,
+      "first_keyon_candidate_sample": 47883,
+      "queue_wait_samples": 148,
+      "consumer_to_keyon_samples": 48,
+      "enqueue_to_keyon_samples": 196,
+      "keyon_candidate_write_count": 2
+    },
+    {
+      "enqueue_complete_sample": 47696,
+      "consumer_start_sample": 47884,
+      "first_keyon_candidate_sample": 47901,
+      "queue_wait_samples": 188,
+      "consumer_to_keyon_samples": 17,
+      "enqueue_to_keyon_samples": 205,
+      "keyon_candidate_write_count": 2
+    }
+  ],
+  "limits": [
+    "Candidate writes include the final slot0 commit; counts are not independent note counts.",
+    "Pairing uses CSV bus order and consumer boundaries; timestamps are sample-quantized.",
+    "Only startup one-second observation; no maximum-latency guarantee.",
+    "Source event issue time is not actual hardware KON time.",
+    "No raw CSV, event payload, RAM image, or audio is included in this manifest."
+  ],
+  "driver_sha256": "59301df626b9d2ed95f6dfe2ea7a9241f3602338cda00012bda6b8b397a76da8",
+  "emulator_source_commit": "a28e0d7e14a3dc04a486ea26f30bc52edad3dc4d",
+  "trace_sha256": "1f83150a2f5899d8ba0f63132dcef371ecdc5db5483617152f41ed39eaa6dfc5",
+  "evidence_kind": "existing approved core with authored private host; original driver unchanged"
+}

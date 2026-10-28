@@ -76,3 +76,9 @@ The source note/gate Q8 issue-order boundary is separately documented in
 census above: source issue timing has overshoot and distinct gate/tempo/note
 update order, so the census is not itself an ISR implementation. With the added
 component tests the host suite passes 165 tests (1 skipped).
+
+The new callback clock and guarded native integration are described in
+[LAYER_CLOCK.md](LAYER_CLOCK.md) and [LAYER_NATIVE_ADAPTER.md](LAYER_NATIVE_ADAPTER.md).
+They are isolated from the accepted player. Source FIFO issue-to-KON timing is
+measured separately in [SOURCE_QUEUE_TIMING.md](SOURCE_QUEUE_TIMING.md); it is not
+replaced by an invented constant delay.

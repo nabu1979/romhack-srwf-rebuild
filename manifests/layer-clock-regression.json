@@ -1,0 +1,21 @@
+{
+  "scope": "isolated C issue clock vs Python model, explicit synthetic startup, no audio/key-on latency claim",
+  "records": [
+    {
+      "record": 31,
+      "eligible_calls": 60000,
+      "issue_callbacks": 5355,
+      "gate_off_callbacks": 4773,
+      "note_loops": 3,
+      "all_issue_fields_and_gate_states_match": true
+    },
+    {
+      "record": 26,
+      "eligible_calls": 60000,
+      "issue_callbacks": 6716,
+      "gate_off_callbacks": 4968,
+      "note_loops": 1,
+      "all_issue_fields_and_gate_states_match": true
+    }
+  ]
+}

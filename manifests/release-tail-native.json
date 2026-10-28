@@ -1,0 +1,55 @@
+{
+  "scope": "Actual MIPS release-tail extension + original allocator observer/Flush in authored instruction model; fake SPU MMIO",
+  "keyon": {
+    "steps": 1429,
+    "result": 1
+  },
+  "stop_capture": {
+    "steps": 1776,
+    "result": 0
+  },
+  "tail_apply": {
+    "steps": 734,
+    "result": 0
+  },
+  "flush": {
+    "steps": 3251,
+    "result": 0
+  },
+  "voice0_mmio": [
+    [
+      "0x1f801c04",
+      2,
+      610
+    ],
+    [
+      "0x1f801c00",
+      2,
+      100
+    ],
+    [
+      "0x1f801c02",
+      2,
+      200
+    ]
+  ],
+  "stale_after_same_tuple_allocation": {
+    "steps": 159,
+    "result": -1
+  },
+  "foreign_se_reallocation": {
+    "steps": 1579,
+    "result": 1
+  },
+  "stale_after_foreign_se": {
+    "steps": 159,
+    "result": -1
+  },
+  "foreign_shadow_dirty_record_masks_unchanged": true,
+  "limitations": [
+    "Not installed in game",
+    "Fake MMIO does not establish audible tail",
+    "Serialized harness does not establish native interrupt coverage",
+    "Allocator candidate mask narrowed only in private fixture"
+  ]
+}

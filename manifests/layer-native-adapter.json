@@ -1,0 +1,40 @@
+{
+  "scope": "New paired-clock and layer-native adapter MIPS executed through original PS1 KeyOn/observer/Flush; authored instruction model with fake MMIO",
+  "init": {
+    "steps": 32902,
+    "result": 0
+  },
+  "first_step": {
+    "steps": 13017,
+    "result": 0
+  },
+  "flush": {
+    "steps": 3313,
+    "result": 0
+  },
+  "foreign_se_assignment": {
+    "steps": 1579,
+    "result": 1
+  },
+  "second_step": {
+    "steps": 13872,
+    "result": 0
+  },
+  "stop": {
+    "steps": 2780,
+    "result": 0
+  },
+  "late_control_rejected": {
+    "steps": 154,
+    "result": -1
+  },
+  "original_keyon_reached": true,
+  "own_pitch_mmio_verified": true,
+  "foreign_se_record_shadow_dirty_unchanged": true,
+  "limitations": [
+    "Not game installation or audible test",
+    "Serialized critical section stub; native interrupt coverage excluded",
+    "Private allocator mask narrows selected voice",
+    "Synthetic one-region note stream; no quality/profile approval"
+  ]
+}
