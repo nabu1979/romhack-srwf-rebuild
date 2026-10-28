@@ -44,16 +44,16 @@ before publication. An already interrupt-disabled caller is not forcibly enabled
 ## Candidate and verification
 
 Authoritative private records: `private/resident_candidate/build.json` and
-`private/title_trial_v002/verified_manifest.json`. The verified candidate is:
+`private/title_trial_v003/verified_manifest.json`. The verified candidate is:
 
 | Item | Bytes | SHA256 |
 | --- | ---: | --- |
 | FCORE.BIN | 45,056 | `eae3ae608af8be25a9eacc98123a0868d35cd75f9965481a8ed3a70142dda6cc` |
-| SRWFMOD.EXE | 38,912 | `32b752a4c6da14726780857870cdfc901c00a557e69c76bbc1decffe67641451` |
-| Trial CHD | 327,354,233 | `a3f096e9d3234aa0cbe5773d152f013ca74b970246973a9af2d3df2504f586d0` |
+| SRWFMOD.EXE | 38,912 | `f704d81b46f48780885175e3fd12dd6b59a4761d5878a7c12ed8d9ffd92c5962` |
+| Trial CHD | 327,354,248 | `e9077c363ff25c4d4486e95577d72e2ebd6ae635e65d48be11d2071b189bb9dd` |
 
-The bootstrap contract contains 20 guarded instruction patches (including hook
-words and SetMem argument); this is not 20 independent functional hook sites.
+The bootstrap contract contains21 guarded word patches:20 instruction words (hooks/SetMem)
+and one EXE duplicate-index data word. These are not21 independent hook sites.
 CHD verify/extract succeeded. Decoded raw SHA256
 `78c845788980f5dec1d72af735b14324605a00af3553508bf832c0a21601ea3a`
 exactly matches the authored raw image. Re-extracted FCORE/SRWFMOD match the table;
@@ -88,3 +88,5 @@ source DSP/reverb is not reproduced. These limitations are not presumed unavoida
 hardware differences. User runtime evidence is required before native acceptance.
 
 The v001 BIOS-sector defect and source of its silent fallback are documented in [diagnosis](TITLE_TRIAL_DIAGNOSIS.md). v002 pads the file itself and ISO length to45,056 B; every read offset/length is sector-aligned. Actual final extracted wrapper/core pass the strict13-case BIOS-boundary model. Core CRC instructions run over all45,056 bytes in946,185 synthetic MIPS steps; this is not a gameplay or cycle-budget measurement.
+
+The additional v003 patch updates EXE duplicate-index word80110138 to the selected archive end. Native select/load bytecode, VAB parsing/allocation and Partly transfer are exercised with explicit CD/SPU hardware stubs; corrected loading reaches bank-ready1/load-state2 and transfers the exact converted VB. Audible playback remains unverified.

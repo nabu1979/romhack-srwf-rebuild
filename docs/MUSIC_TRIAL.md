@@ -106,4 +106,4 @@ PS1側の次の限定試験は、[native SPU envelope の近似境界](PS1_ENVEL
 
 曲全体のnative接続・host試験・MIPSリンク・承認済み8MiB常駐配置は[統合境界](PS1_NATIVE_TRIAL.md)を参照。タイトル論理ID49→archive entry45だけを差し替えた試用媒体を生成。4分割をDriveから再取得し、ZIP CRCと内側CHD SHA256まで一致確認した。起動・実音・負荷・SE/voice共存はユーザーの実ゲーム確認待ち。
 
-現在の試用版はv002。v001の無音は[BIOS読込み単位の不具合](TITLE_TRIAL_DIAGNOSIS.md)と特定し修正。v002の媒体・配布整合は検証済みだが実ゲーム再生は未確認。
+現在の試用版はv003。v001のBIOS読込み単位違反とv002のEXE内BGM索引不一致を[原因別に検証・修正](TITLE_TRIAL_DIAGNOSIS.md)。v003の媒体・配布整合とnative音源ロード/最初のKeyOn命令モデルは検証済みだが、実ゲーム再生は未確認。

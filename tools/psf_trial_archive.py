@@ -22,6 +22,20 @@ def build(original,entry,vh,vb):
  assert out[:pos+4]==original[:pos+4] and out[pos+8:start]==original[pos+8:start] and out[start+len(new):]==original[start+len(new):]
  return bytes(out),{'entry':entry,'old_extent':[start,end],'new_extent':[start,start+len(new)],'seq_bytes':len(seq),'vh_bytes':len(vh),'vb_bytes':len(vb),'record_sha256':hashlib.sha256(new).hexdigest(),'archive_sha256':hashlib.sha256(out).hexdigest()}
 
+def embedded_index_patch(target, original, trial, entry=45):
+ """The game indexes EXE's duplicate table, not the archive header at runtime."""
+ if hashlib.sha256(original).hexdigest()!=SHA:raise ValueError('exact original BGM')
+ if hashlib.sha256(target).hexdigest()!='8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d':raise ValueError('exact original executable')
+ table_size=struct.unpack_from('<I',original)[0]
+ if table_size!=640 or entry!=45 or len(trial)!=len(original):raise ValueError('bounded identified title archive')
+ table_address=0x8010ffcc;offset=table_address-0x80010000+2048
+ if target[offset:offset+table_size]!=original[:table_size]:raise ValueError('EXE/archive duplicate table mismatch')
+ word_offset=entry*8+4
+ if trial[:word_offset]!=original[:word_offset] or trial[word_offset+4:table_size]!=original[word_offset+4:table_size]:raise ValueError('only selected end word may change')
+ old=struct.unpack_from('<I',original,word_offset)[0];new=struct.unpack_from('<I',trial,word_offset)[0]
+ if not struct.unpack_from('<I',trial,entry*8)[0]<new<old:raise ValueError('bounded shorter title record')
+ return (table_address+word_offset,old,new)
+
 def main():
  p=argparse.ArgumentParser();p.add_argument('--entry',type=int,required=True);p.add_argument('--identity-evidence',required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args()
  if not a.identity_evidence.strip():raise ValueError('positive cue evidence required')

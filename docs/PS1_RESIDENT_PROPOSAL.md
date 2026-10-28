@@ -21,7 +21,7 @@ The selected title cue is logical49 → archive entry45, identified from the use
 save-state by complete SEQ and immutable VH matching, not by soundtrack numbering.
 See [native trial and verified media identity](PS1_NATIVE_TRIAL.md). The resident
 manifest is `private/resident_candidate/build.json`; decoded media readback is
-`private/title_trial_v002/verified_manifest.json`.
+`private/title_trial_v003/verified_manifest.json`.
 
 ## F-specific geometry and reset point
 
@@ -56,7 +56,7 @@ SLPS_017.27 and FCORE.BIN using bounded chunks, verifies target geometry and CRC
 and performs a reversible uncached four-bank alias probe with two patterns and
 reverse-order restoration. CRC detects corruption, not adversarial replacement.
 
-All 20 instruction patch preimages are checked before publication. Copied resident
+All 21 instruction patch preimages are checked before publication. Copied resident
 bytes are verified; cache is flushed before initialization. Initialization must
 return1 before hooks/SetMem8 are published, followed by another cache flush and
 handoff to the original entry. Initializer touches only resident state and does
@@ -85,3 +85,5 @@ CHD verify and decoded byte-for-byte readback succeeded; neither substitutes for
 those tests. No further memory premise or unrelated game modification is selected.
 
 The v001 BIOS-sector defect and source of its silent fallback are documented in [diagnosis](TITLE_TRIAL_DIAGNOSIS.md). v002 pads the file itself and ISO length to45,056 B; every read offset/length is sector-aligned. Actual final extracted wrapper/core pass the strict13-case BIOS-boundary model. Core CRC instructions run over all45,056 bytes in946,185 synthetic MIPS steps; this is not a gameplay or cycle-budget measurement.
+
+The additional v003 patch updates EXE duplicate-index word80110138 to the selected archive end. Native select/load bytecode, VAB parsing/allocation and Partly transfer are exercised with explicit CD/SPU hardware stubs; corrected loading reaches bank-ready1/load-state2 and transfers the exact converted VB. Audible playback remains unverified.

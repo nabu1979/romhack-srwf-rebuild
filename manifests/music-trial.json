@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "v002_title_trial_ready_after_confirmed_v001_loader_failure_game_runtime_unverified",
+  "status": "v003_title_trial_after_sector_and_duplicate_index_fixes_game_runtime_unverified",
   "trial": {
     "title": "正調 ミオのじょんがら節",
     "user_label": 32,
@@ -158,24 +158,24 @@
     "resident_proposal": "docs/PS1_RESIDENT_PROPOSAL.md",
     "expanded_ram_approval": "approved by user1793161429.884039; implemented in trial",
     "regression_tests": {
-      "python": 77,
+      "python": 80,
       "python_skipped": 1,
       "ps1_seq": 5,
       "native_ownership_sanitizer_suites": 3
     },
     "resident_payload_bytes": 45056,
     "bootstrap_bytes": 38912,
-    "runtime_patch_count": 20
+    "runtime_patch_count": 21
   },
   "title_trial": {
-    "chd_sha256": "a3f096e9d3234aa0cbe5773d152f013ca74b970246973a9af2d3df2504f586d0",
-    "chd_bytes": 327354233,
-    "decoded_raw_sha256": "3ba6e21621a6c13aaf5fd15ac9f299360c31bf14ab83d3993d33aa5dafd26bcb",
+    "chd_sha256": "e9077c363ff25c4d4486e95577d72e2ebd6ae635e65d48be11d2071b189bb9dd",
+    "chd_bytes": 327354248,
+    "decoded_raw_sha256": "efe13ac422d8424d7a59380656bab5f102956e0cc6e537b3955b7366297dff1b",
     "decoded_matches_authored_raw": true,
     "extracted_files": {
       "SRWFMOD.EXE;1": {
         "bytes": 38912,
-        "sha256": "32b752a4c6da14726780857870cdfc901c00a557e69c76bbc1decffe67641451"
+        "sha256": "f704d81b46f48780885175e3fd12dd6b59a4761d5878a7c12ed8d9ffd92c5962"
       },
       "FCORE.BIN;1": {
         "bytes": 45056,
@@ -194,23 +194,24 @@
         "sha256": "13576df0207b4dd9e4a96278b28ca2664eca2c304138aeb38e31a14db26eb870"
       }
     },
-    "runtime_patch_count": 20,
+    "runtime_patch_count": 21,
     "game_execution_tested": false,
     "selected_logical_id": 49,
     "selected_archive_entry": 45,
     "requires_8MiB": true,
-    "filename": "SRW_F_MIO_TRIAL_v002.chd",
+    "filename": "SRW_F_MIO_TRIAL_v003.chd",
     "boot_file": "SRWFMOD.EXE;1",
     "expected_serial": "SRWFMODEXE",
     "runtime_serial_verified": false,
     "cold_boot_required": true,
-    "original_savestate_must_not_be_loaded": true
+    "original_savestate_must_not_be_loaded": true,
+    "same_boot_name_serial_observed_in_v002_state": "SRWFMODEXE"
   },
   "delivery_verification": {
     "all_four_drive_parts_sha256_match": true,
-    "reassembled_zip_sha256": "18516c16b86177c10bae11a7e89513be86bcf6365f7426f1e77fa99d46c097de",
+    "reassembled_zip_sha256": "723e9a5368add70d42bf51619e0434cea06816b07eae546fd489cc509b271a9a",
     "zip_crc_passed": true,
-    "inner_chd_sha256": "a3f096e9d3234aa0cbe5773d152f013ca74b970246973a9af2d3df2504f586d0",
+    "inner_chd_sha256": "e9077c363ff25c4d4486e95577d72e2ebd6ae635e65d48be11d2071b189bb9dd",
     "game_runtime_verified": false
   },
   "loader_correction": {
@@ -224,5 +225,20 @@
     "all_core_crc_instructions_executed": 946185,
     "independently_reviewed": true,
     "game_runtime_verified": false
+  },
+  "duplicate_index_correction": {
+    "document": "docs/TITLE_TRIAL_DIAGNOSIS.md",
+    "v002_failure_state_sha256": "54ca21d8370a471aeb97c39049b083a402db38786641c63df629285e3d70f943",
+    "address": "0x80110138",
+    "old": "0x00ac7f3c",
+    "new": "0x00aa3f78",
+    "native_load_bytecode_model_passed": true,
+    "hardware_stubs": [
+      "CD read/copy/poll",
+      "SPU IO"
+    ],
+    "native_audio_verified": false,
+    "native_first_keyon_with_observer_model_passed": true,
+    "first_keyon_mask": 1
   }
 }
