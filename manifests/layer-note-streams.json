@@ -1,0 +1,23 @@
+{
+  "scope": "Separate first/steady SFSC v2 streams, no embedded tempo; codec only, not a player",
+  "records": [
+    {
+      "record": 31,
+      "first_note_control_exact": true,
+      "first_bytes": 20892,
+      "steady_bytes": 17738,
+      "first_events": 1994,
+      "steady_events": 1625,
+      "embedded_tempo_events": 0
+    },
+    {
+      "record": 26,
+      "first_note_control_exact": true,
+      "first_bytes": 41226,
+      "steady_bytes": 40401,
+      "first_events": 4369,
+      "steady_events": 4230,
+      "embedded_tempo_events": 0
+    }
+  ]
+}

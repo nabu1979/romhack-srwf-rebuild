@@ -54,3 +54,25 @@ accepted player remains unchanged; audible impact is not asserted.
 Verification on 2026-10-28: the host test suite passes 155 tests (1 skipped).
 The source-tick census identifies 35 looped records with first-pass gate
 deadlines beyond the loop end. This does not count release envelopes.
+
+## Separate note streams
+
+`layer_note_stream.pack` encodes first and steady source-resolved notes/controls
+as separate SFSC v2 streams. It deliberately inserts no tempo events; the
+independent tempo machine owns those transitions. Converted pitches must be
+explicit per (region,key), with no fallback or clamping. Header loop state must
+agree with presence of a steady profile. Source program remains source program,
+not native lane ID. These streams keep original source ticks; a future adapter
+must use explicit first/steady progression rather than infer membership from a
+tick-only cursor in the first stream.
+
+The private record31/26 regression checks the first note/control rows exactly
+against the prior v2 stream with only tempo events removed. First/steady sizes
+are 20892/17738 B and 41226/40401 B respectively. No sample conversion, production
+payload replacement or playable build is performed.
+
+The source note/gate Q8 issue-order boundary is separately documented in
+[SOURCE_NOTE_CLOCK.md](SOURCE_NOTE_CLOCK.md). This refines the absolute-tick
+census above: source issue timing has overshoot and distinct gate/tempo/note
+update order, so the census is not itself an ISR implementation. With the added
+component tests the host suite passes 165 tests (1 skipped).

@@ -47,3 +47,20 @@
 `PYTHONPATH=tools python -m unittest test_source_tempo_state -v`
 
 strict borrow、残0境界、duration0、残差discard、新旧increment順、独立pointer wrap、note loop非干渉、整数除算順、明示snapshotと範囲拒否を検証。これは小さな状態モデルの検証であり、原作全schedulerの再現・演奏品質・統合成立の判定ではない。
+
+## C connection component
+
+`driver/srwf_source_tempo.c/.h` provides the same isolated normal-mode transition
+with a caller-owned immutable segment table and explicit snapshot. Invalid input
+leaves state/output unchanged. It has no playback, note-loop or hardware API.
+`tools/test_source_tempo.c` passes strict host compilation and sanitizer checks;
+the existing Zig toolchain also compiles it for MIPS-I. No production link is
+changed. Reproducible asset-free differential verification:
+
+```
+python tools/verify_source_tempo_c.py
+```
+
+Four explicit initial states, 40,000 eligible calls total, match Python in every
+result field. This is a deterministic component check, not clock or game
+execution validation.
