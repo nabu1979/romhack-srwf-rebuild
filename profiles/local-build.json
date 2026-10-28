@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "psf-mio-battle-v007",
+  "status": "representative trial; not all-track coverage",
+  "target_entry": 14,
+  "identity": {
+    "trial": {
+      "title": "正調 ミオのじょんがら節",
+      "user_label": 32,
+      "archive_record": 31,
+      "sequence_bank_song": 0,
+      "identity_verified": true,
+      "source_archive_sha256": "97730ba414106bc115bc431be096371562e403b5214b3334d44b2acd424b7131",
+      "identity_evidence": [
+        "User Slack D0CB4KXATJS thread1793149525.689599 message1793151573.089169 confirmed candidate_ss31_preview.wav: この曲で合ってる"
+      ]
+    }
+  },
+  "inputs": {
+    "ps": {
+      "raw_sha256": "4cba0996b97c40d0602019dfb1730697b0461388946d2270603c4efd2e385b25",
+      "chd_sha256": "4ec1cda36f4ae69394ca8e6a54ac759737bc059dd4d3432524afdc7caeda2937",
+      "files": {
+        "BGM.BIN": "300343dea35f96a1787fcd37d2880bd4553698b0cdb33307e7087cef7581b5fb",
+        "SLPS_017.27": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d"
+      }
+    },
+    "ss": {
+      "raw_sha256": "c198a93007d46161abe769b6f579f01cae89e23737c0a2ff38ec314d43b3adf8",
+      "chd_sha256": "221f113e260f0ef443184461d2b6f65255dd92f88c809af55ce3423b71f25e6b",
+      "files": {
+        "BGM.BIN": "97730ba414106bc115bc431be096371562e403b5214b3334d44b2acd424b7131",
+        "SDDRVS.TSK": "59301df626b9d2ed95f6dfe2ea7a9241f3602338cda00012bda6b8b397a76da8"
+      }
+    }
+  },
+  "expected_raw_sha256": "08f1d612f09923b62d5af3730b1dd7cee7221736db3e3659a67e530786377fb9",
+  "requirements": {
+    "ram_mib": 8,
+    "zig": "0.16.0"
+  },
+  "limits": [
+    "Only the positively identified representative song is supported by the current backend.",
+    "Future tracks require reviewed identity, format, resource budget and lifecycle profiles; changing an ordinal is not sufficient.",
+    "No claim of exact SCSP DSP or complete SS fidelity."
+  ]
+}
