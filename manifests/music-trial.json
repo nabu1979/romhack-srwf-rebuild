@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "v006_accepted_v007_refresh_fix_verified_delivery_blocked",
+  "status": "v006_accepted_v007_colab_output_user_reported_audition_pending",
   "trial": {
     "title": "正調 ミオのじょんがら節",
     "user_label": 32,
@@ -499,5 +499,15 @@
     "unchanged_tone_parameters": true,
     "delivery_status": "blocked_before_first_upload",
     "change": "Only suppress identical ADSR writes; new claim and either-word change still dirty paired ADSR"
+  },
+  "local_colab_generation": {
+    "source": "Slack1793189977.153839",
+    "user_quote": "Colabで出力できた。これは何を見ればいいのかな",
+    "confirmed_scope": "User reports output generation succeeded in Android Colab using direct original paths.",
+    "independently_retrieved_user_output": false,
+    "v007_audio_acceptance": false,
+    "v007_battle_retest": false,
+    "all_tracks_complete": false,
+    "next_verification": "Cold boot v007 with 8MiB, normal game save; representative Mazinger Z battle decay, dropouts, voice/SE coexistence. Instructions are not an observed test result."
   }
 }

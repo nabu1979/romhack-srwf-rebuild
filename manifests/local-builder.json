@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "source_bundle_fresh_original_raw_rebuild_verified",
+  "status": "android_colab_output_user_reported_v007_game_audition_pending",
   "profile": "psf-mio-battle-v007",
   "fresh_generated_from_originals": true,
   "reused_generated_assets": false,
@@ -28,8 +28,8 @@
     "game_assets_included": false
   },
   "limits": [
-    "Original CHD extraction, conversion and CHD output+verify completed locally; Colab environment/UI not executed.",
-    "Colab execution not tested; environment preparation remains separate.",
+    "Original CHD extraction, conversion and CHD output+verify completed locally; Android Colab output success user-reported; resulting user artifact not independently retrieved.",
+    "Android Colab output success user-reported; v007 game testing remains pending.",
     "Current reviewed backend supports representative song only; all-track target remains ongoing.",
     "No v007 game audition yet; accepted v006 retained."
   ],
@@ -67,8 +67,18 @@
       "numpy": "2.3.5",
       "zig": "0.16.0"
     },
-    "live_android_colab_complete": false,
+    "live_android_colab_complete": "user_reported_output_success_not_independent_artifact_readback",
     "drive_notebook_same_id_updated": true,
     "library_version": 2
+  },
+  "user_colab_result": {
+    "source": "Slack1793189977.153839",
+    "user_quote": "Colabで出力できた。これは何を見ればいいのかな",
+    "confirmed_scope": "User reports output generation succeeded in Android Colab using direct original paths.",
+    "independently_retrieved_user_output": false,
+    "v007_audio_acceptance": false,
+    "v007_battle_retest": false,
+    "all_tracks_complete": false,
+    "next_verification": "Cold boot v007 with 8MiB, normal game save; representative Mazinger Z battle decay, dropouts, voice/SE coexistence. Instructions are not an observed test result."
   }
 }
