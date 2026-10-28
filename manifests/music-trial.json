@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "v006_reverb_ab_verified_locally_delivery_blocked",
+  "status": "v006_reverb_ab_delivered_verified_awaiting_audition",
   "trial": {
     "title": "正調 ミオのじょんがら節",
     "user_label": 32,
@@ -414,10 +414,41 @@
     "global_reverb_unchanged": true,
     "pcm_vb_seq_driver_unchanged": true,
     "source_send_binary_approximation": true,
-    "delivery_status": "blocked_before_first_part_upload"
+    "delivery_status": "verified"
   },
   "converter_fidelity_revisitable": {
     "message": "1793176059.084489",
     "scope": "User may revisit initial conversion after audition; no converter rewrite in v006"
+  },
+  "reverb_delivery": {
+    "status": "verified",
+    "folder_name": "mio-battle-reverb-v006-20261028",
+    "parts": [
+      {
+        "name": "SRW_F_MIO_BATTLE_REVERB_v006.zip.001",
+        "bytes": 104857600,
+        "sha256": "a67015a70df42b62a0876a59ce622cc41ff834728cc3d03a5d4453dd80411c10"
+      },
+      {
+        "name": "SRW_F_MIO_BATTLE_REVERB_v006.zip.002",
+        "bytes": 104857600,
+        "sha256": "ce5835b2b4f4c505571b1f25160f83420ec9fb03e26721afacf7bf001dc03621"
+      },
+      {
+        "name": "SRW_F_MIO_BATTLE_REVERB_v006.zip.003",
+        "bytes": 104857600,
+        "sha256": "dbed4e06aabbd649ac010ce4745cda9fb3dc5e6e2f3e0d94f34311fd69d483b3"
+      },
+      {
+        "name": "SRW_F_MIO_BATTLE_REVERB_v006.zip.004",
+        "bytes": 12775812,
+        "sha256": "4fd856758bfa57d360eaa09d2b62802809f438b4927c263c7bb44838ee584521"
+      }
+    ],
+    "zip_crc_pass": true,
+    "chd_sha256": "21f7ac9efe7885e747b16d592850f87619caed80948dc89fbfe2c0dee0d9b539",
+    "readme_exact": true,
+    "all_five_files_private": true,
+    "game_audio_verified": false
   }
 }

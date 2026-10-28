@@ -92,8 +92,10 @@ SEの響きも変わる。SEを勝手にdryへ変更するのも保存要件を�
 - source IMXLの3段階をbinaryへ縮約する近似。SS DSPの再現、原曲と同じ残響とは主張しない。
 - native global profile/depth/work、音量、音程、EG、v004単発9音色終端修正は不変。SEをdryへ強制したりshared workを初期化しない。
 - 90 unit tests（1 skip）、実媒体再抽出、13 loader fault cases、原作命令EON所有権／SE再利用の再検証、独立raw/media audit通過。
-- [正本](../manifests/music-trial.json)／[証拠](../manifests/reverb-trial-evidence.json)。Driveへの最初のpartは審査拒否で未実行。v006実ゲーム試聴は未確認。
+- [正本](../manifests/music-trial.json)／[証拠](../manifests/reverb-trial-evidence.json)。初回partは審査拒否で未実行だったが、ユーザーの明示再承認（1793176438.513599）後に4分割＋READMEを保存。全再取得・ZIP CRC・内包CHD SHA一致、全5file非共有を確認。v006実ゲーム試聴は未確認。
 
 8MiBでcold bootし、通常メモリーカードsaveまたは序盤進行から同じ戦闘へ進む。旧stateを読まない。v005と響き・厚みを比較し、声／SEの欠落・異音、通常曲復帰も確認する。v005は保存して比較基準にする。
 
 ユーザー1793176059.084489は初期コンバータにも改善余地を考えており、今回の試聴後に戻る可能性を明示した。現在は予定通り残響比較に限定し、変換・EG・音程などを同時改修しない。ハード差を未検証の相違の免責理由にしない。
+
+再現検証: `python tools/verify_psf_battle_trial.py --candidate private/battle_reverb_v006 --vh private/battle_reverb_v006/trial.vh`。引数なしのv005 dry監査も再通過。private入力はGitへ含めない。
