@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "v004_oneshot_retirement_delivered_user_audition_pending",
+  "status": "v004_user_confirms_substantial_improvement_representative_trial_continues",
   "trial": {
     "title": "\u6b63\u8abf \u30df\u30aa\u306e\u3058\u3087\u3093\u304c\u3089\u7bc0",
     "user_label": 32,
@@ -229,7 +229,7 @@
     "chd_sha256": "fdde9065bbd7fdbe3be85ee171d4289cf036a043f44ca0ecdda70bc591ce484a",
     "readme_exact": true,
     "all_five_files_private": true,
-    "game_audio_verified": false,
+    "game_audio_verified": true,
     "folder_name": "mio-title-trial-v004-20261028",
     "previous_v003_preserved": true
   },
@@ -284,6 +284,11 @@
     "legacy_repair": "tools/retire_oneshot_tails.py",
     "changed_flag_bytes": 9,
     "pcm_equal": true,
-    "game_audio_verified": false
+    "game_audio_verified": true,
+    "user_feedback": {
+      "message": "1793173576.553709",
+      "text": "\u304b\u306a\u308a\u89e3\u6d88\u3055\u308c\u305f\u3002\u5b9f\u9a13\u3068\u3057\u3066\u306f\u3088\u304f\u51fa\u6765\u3066\u308b\u3002\u4f5c\u696d\u7d9a\u3051\u3066\u306d",
+      "scope": "substantial reduction in perceived missing audio; not perfect/full migration acceptance"
+    }
   }
 }
