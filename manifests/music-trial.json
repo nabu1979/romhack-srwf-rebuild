@@ -123,7 +123,7 @@
     "private_assets_only": true
   },
   "corrected_diagnostic": {
-    "status": "host approximation, not PS1 game; user listening pending",
+    "status": "host approximation positively evaluated by user; not PS1 game acceptance",
     "renderer": "tools/ss_native_model_audition.py",
     "envelope_validation": "one actual-region constant-sample probe: first3000 sample RMSE0.118 PCM versus prior3205",
     "source_timer": "2496 measured intervals exactly88 native samples; Q8 increments742/651",
@@ -140,6 +140,20 @@
       "SPU Gaussian interpolation",
       "actual SPU ADSR playback",
       "exact dispatch/tempo-boundary phase"
-    ]
+    ],
+    "feedback_message_id": "1793158363.497709"
+  },
+  "native_prototype": {
+    "status": "whole-score host integration and MIPS link only; not installed",
+    "document": "docs/PS1_NATIVE_TRIAL.md",
+    "host_notes_60s": 2297,
+    "host_dropped": 0,
+    "host_stolen": 0,
+    "aligned_link_span_bytes": 19920,
+    "retimed_score_bytes": 20032,
+    "retained_vh_bytes": 15904,
+    "total_before_bootstrap_stack": 55856,
+    "placement_proven": false,
+    "expanded_ram_enabled": false
   }
 }

@@ -100,6 +100,8 @@ python tools/ps1_analysis_tests.py
 
 `ss_native_model_audition.py` は変換済みADPCMを使った別の診断版。原版コアに対応するEG曲線とkey-rate、TL/pan、定常88サンプルの整数テンポを反映した。代表音の合成定数波probeでは新EGの誤差RMS0.118 PCM（旧近似3205）、timer周期は2,496区間で一致。これは全音色・実機SPUの検証ではない。
 
-`ss_audition_pair.py` は原版ドライバー参照と補正版を共通gain・共通末尾fadeで比較用2本にする。個別正規化・time warpなし。DSP戻り音、発音枠の制限、正確なLFO位相、実SPU ADSR等は未対応のまま。以前に配信した音声は変更せず、補正版の聴感評価を待つ。原版コアの出力段の既存飽和は保持するが、比較用gainで新しいclippingは生じない。
+`ss_audition_pair.py` は原版ドライバー参照と補正版を共通gain・共通末尾fadeで比較用2本にする。個別正規化・time warpなし。DSP戻り音、発音枠の制限、正確なLFO位相、実SPU ADSR等は未対応のまま。以前に配信した音声は変更せず、補正版はユーザーが肯定的に評価した（Slack1793158363.497709）。ゲーム内受入とは区別する。原版コアの出力段の既存飽和は保持するが、比較用gainで新しいclippingは生じない。
 
 PS1側の次の限定試験は、[native SPU envelope の近似境界](PS1_ENVELOPE_FEASIBILITY.md)と[共用reverbの接続・安全条件](PS1_EFFECT_FEASIBILITY.md)に基づく。まず元のprofileを維持した単一所有voiceの再生・停止・他のvoiceの保全を確認し、その後に曲全体・SE/voice共存へ進む。host試聴の改善を実機SPUの成功と読み替えない。
+
+曲全体のnative接続試作・host試験・MIPSリンク・未解決の常駐配置は[統合境界](PS1_NATIVE_TRIAL.md)を参照。実ゲーム用媒体は未生成。
