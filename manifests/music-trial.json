@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "v005_representative_battle_user_reports_no_breakdown",
+  "status": "v006_reverb_ab_verified_locally_delivery_blocked",
   "trial": {
     "title": "正調 ミオのじょんがら節",
     "user_label": 32,
@@ -374,5 +374,50 @@
     "readme_exact": true,
     "all_five_files_private": true,
     "game_audio_verified": true
+  },
+  "reverb_trial": {
+    "chd_sha256": "21f7ac9efe7885e747b16d592850f87619caed80948dc89fbfe2c0dee0d9b539",
+    "chd_bytes": 327348450,
+    "decoded_raw_sha256": "ab412f68442feb1f5483ab60a940b4c3669c4b1eb3f37d116bc9fcef3f7cd5f6",
+    "decoded_matches_authored_raw": true,
+    "extracted_files": {
+      "SRWFMOD.EXE;1": {
+        "bytes": 38912,
+        "sha256": "fe84623d896424139b84697485ef9b57c904e04c7084833224f81e6b85e84103"
+      },
+      "FCORE.BIN;1": {
+        "bytes": 45056,
+        "sha256": "eae3ae608af8be25a9eacc98123a0868d35cd75f9965481a8ed3a70142dda6cc"
+      },
+      "SLPS_017.27;1": {
+        "bytes": 1269760,
+        "sha256": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d"
+      },
+      "BGM.BIN;1": {
+        "bytes": 13831376,
+        "sha256": "f435cc09cc6637578010813159b27dfefdc5fd8ddddf52979bf195a70cff6d5e"
+      },
+      "SYSTEM.CNF;1": {
+        "bytes": 60,
+        "sha256": "13576df0207b4dd9e4a96278b28ca2664eca2c304138aeb38e31a14db26eb870"
+      }
+    },
+    "runtime_patch_count": 21,
+    "game_execution_tested": false,
+    "selected_logical_id": 14,
+    "selected_archive_entry": 14,
+    "requires_8MiB": true,
+    "filename": "SRW_F_MIO_BATTLE_REVERB_v006.chd",
+    "baseline": "v005",
+    "baseline_chd_sha256": "512e1de957a5840683af56a6168bf6401d0bfbddf69734815751b1b40a78c09d",
+    "tone_mode_changes": 35,
+    "global_reverb_unchanged": true,
+    "pcm_vb_seq_driver_unchanged": true,
+    "source_send_binary_approximation": true,
+    "delivery_status": "blocked_before_first_part_upload"
+  },
+  "converter_fidelity_revisitable": {
+    "message": "1793176059.084489",
+    "scope": "User may revisit initial conversion after audition; no converter rewrite in v006"
   }
 }

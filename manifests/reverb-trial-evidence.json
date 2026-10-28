@@ -1,0 +1,493 @@
+{
+  "media": {
+    "chd_sha256": "21f7ac9efe7885e747b16d592850f87619caed80948dc89fbfe2c0dee0d9b539",
+    "chd_bytes": 327348450,
+    "decoded_raw_sha256": "ab412f68442feb1f5483ab60a940b4c3669c4b1eb3f37d116bc9fcef3f7cd5f6",
+    "decoded_matches_authored_raw": true,
+    "extracted_files": {
+      "SRWFMOD.EXE;1": {
+        "bytes": 38912,
+        "sha256": "fe84623d896424139b84697485ef9b57c904e04c7084833224f81e6b85e84103"
+      },
+      "FCORE.BIN;1": {
+        "bytes": 45056,
+        "sha256": "eae3ae608af8be25a9eacc98123a0868d35cd75f9965481a8ed3a70142dda6cc"
+      },
+      "SLPS_017.27;1": {
+        "bytes": 1269760,
+        "sha256": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d"
+      },
+      "BGM.BIN;1": {
+        "bytes": 13831376,
+        "sha256": "f435cc09cc6637578010813159b27dfefdc5fd8ddddf52979bf195a70cff6d5e"
+      },
+      "SYSTEM.CNF;1": {
+        "bytes": 60,
+        "sha256": "13576df0207b4dd9e4a96278b28ca2664eca2c304138aeb38e31a14db26eb870"
+      }
+    },
+    "runtime_patch_count": 21,
+    "game_execution_tested": false,
+    "selected_logical_id": 14,
+    "selected_archive_entry": 14,
+    "requires_8MiB": true,
+    "filename": "SRW_F_MIO_BATTLE_REVERB_v006.chd",
+    "baseline": "v005",
+    "baseline_chd_sha256": "512e1de957a5840683af56a6168bf6401d0bfbddf69734815751b1b40a78c09d",
+    "tone_mode_changes": 35,
+    "global_reverb_unchanged": true,
+    "pcm_vb_seq_driver_unchanged": true,
+    "source_send_binary_approximation": true,
+    "delivery_status": "blocked_before_first_part_upload"
+  },
+  "tone_changes": {
+    "changes": [
+      {
+        "offset": 2177,
+        "vab_program": 0,
+        "tone": 3,
+        "sample_id": 3,
+        "source_imxl": 5,
+        "old": 0,
+        "new": 4
+      },
+      {
+        "offset": 2209,
+        "vab_program": 0,
+        "tone": 4,
+        "sample_id": 4,
+        "source_imxl": 5,
+        "old": 0,
+        "new": 4
+      },
+      {
+        "offset": 2689,
+        "vab_program": 1,
+        "tone": 3,
+        "sample_id": 3,
+        "source_imxl": 5,
+        "old": 0,
+        "new": 4
+      },
+      {
+        "offset": 2721,
+        "vab_program": 1,
+        "tone": 4,
+        "sample_id": 4,
+        "source_imxl": 5,
+        "old": 0,
+        "new": 4
+      },
+      {
+        "offset": 3201,
+        "vab_program": 2,
+        "tone": 3,
+        "sample_id": 3,
+        "source_imxl": 5,
+        "old": 0,
+        "new": 4
+      },
+      {
+        "offset": 3233,
+        "vab_program": 2,
+        "tone": 4,
+        "sample_id": 4,
+        "source_imxl": 5,
+        "old": 0,
+        "new": 4
+      },
+      {
+        "offset": 3713,
+        "vab_program": 3,
+        "tone": 3,
+        "sample_id": 3,
+        "source_imxl": 5,
+        "old": 0,
+        "new": 4
+      },
+      {
+        "offset": 3745,
+        "vab_program": 3,
+        "tone": 4,
+        "sample_id": 4,
+        "source_imxl": 5,
+        "old": 0,
+        "new": 4
+      },
+      {
+        "offset": 4193,
+        "vab_program": 4,
+        "tone": 2,
+        "sample_id": 7,
+        "source_imxl": 5,
+        "old": 0,
+        "new": 4
+      },
+      {
+        "offset": 4641,
+        "vab_program": 5,
+        "tone": 0,
+        "sample_id": 8,
+        "source_imxl": 2,
+        "old": 0,
+        "new": 4
+      },
+      {
+        "offset": 5153,
+        "vab_program": 6,
+        "tone": 0,
+        "sample_id": 8,
+        "source_imxl": 2,
+        "old": 0,
+        "new": 4
+      },
+      {
+        "offset": 5665,
+        "vab_program": 7,
+        "tone": 0,
+        "sample_id": 9,
+        "source_imxl": 6,
+        "old": 0,
+        "new": 4
+      },
+      {
+        "offset": 6177,
+        "vab_program": 8,
+        "tone": 0,
+        "sample_id": 9,
+        "source_imxl": 6,
+        "old": 0,
+        "new": 4
+      },
+      {
+        "offset": 7201,
+        "vab_program": 10,
+        "tone": 0,
+        "sample_id": 11,
+        "source_imxl": 5,
+        "old": 0,
+        "new": 4
+      },
+      {
+        "offset": 7713,
+        "vab_program": 11,
+        "tone": 0,
+        "sample_id": 11,
+        "source_imxl": 5,
+        "old": 0,
+        "new": 4
+      },
+      {
+        "offset": 8225,
+        "vab_program": 12,
+        "tone": 0,
+        "sample_id": 11,
+        "source_imxl": 5,
+        "old": 0,
+        "new": 4
+      },
+      {
+        "offset": 8737,
+        "vab_program": 13,
+        "tone": 0,
+        "sample_id": 12,
+        "source_imxl": 6,
+        "old": 0,
+        "new": 4
+      },
+      {
+        "offset": 9249,
+        "vab_program": 14,
+        "tone": 0,
+        "sample_id": 12,
+        "source_imxl": 6,
+        "old": 0,
+        "new": 4
+      },
+      {
+        "offset": 9761,
+        "vab_program": 15,
+        "tone": 0,
+        "sample_id": 13,
+        "source_imxl": 6,
+        "old": 0,
+        "new": 4
+      },
+      {
+        "offset": 10273,
+        "vab_program": 16,
+        "tone": 0,
+        "sample_id": 13,
+        "source_imxl": 6,
+        "old": 0,
+        "new": 4
+      },
+      {
+        "offset": 10785,
+        "vab_program": 17,
+        "tone": 0,
+        "sample_id": 13,
+        "source_imxl": 6,
+        "old": 0,
+        "new": 4
+      },
+      {
+        "offset": 11297,
+        "vab_program": 18,
+        "tone": 0,
+        "sample_id": 14,
+        "source_imxl": 5,
+        "old": 0,
+        "new": 4
+      },
+      {
+        "offset": 11329,
+        "vab_program": 18,
+        "tone": 1,
+        "sample_id": 15,
+        "source_imxl": 5,
+        "old": 0,
+        "new": 4
+      },
+      {
+        "offset": 11361,
+        "vab_program": 18,
+        "tone": 2,
+        "sample_id": 16,
+        "source_imxl": 5,
+        "old": 0,
+        "new": 4
+      },
+      {
+        "offset": 11393,
+        "vab_program": 18,
+        "tone": 3,
+        "sample_id": 17,
+        "source_imxl": 5,
+        "old": 0,
+        "new": 4
+      },
+      {
+        "offset": 11809,
+        "vab_program": 19,
+        "tone": 0,
+        "sample_id": 14,
+        "source_imxl": 5,
+        "old": 0,
+        "new": 4
+      },
+      {
+        "offset": 11841,
+        "vab_program": 19,
+        "tone": 1,
+        "sample_id": 15,
+        "source_imxl": 5,
+        "old": 0,
+        "new": 4
+      },
+      {
+        "offset": 11873,
+        "vab_program": 19,
+        "tone": 2,
+        "sample_id": 16,
+        "source_imxl": 5,
+        "old": 0,
+        "new": 4
+      },
+      {
+        "offset": 11905,
+        "vab_program": 19,
+        "tone": 3,
+        "sample_id": 17,
+        "source_imxl": 5,
+        "old": 0,
+        "new": 4
+      },
+      {
+        "offset": 12321,
+        "vab_program": 20,
+        "tone": 0,
+        "sample_id": 18,
+        "source_imxl": 6,
+        "old": 0,
+        "new": 4
+      },
+      {
+        "offset": 12833,
+        "vab_program": 21,
+        "tone": 0,
+        "sample_id": 18,
+        "source_imxl": 6,
+        "old": 0,
+        "new": 4
+      },
+      {
+        "offset": 13345,
+        "vab_program": 22,
+        "tone": 0,
+        "sample_id": 18,
+        "source_imxl": 6,
+        "old": 0,
+        "new": 4
+      },
+      {
+        "offset": 13857,
+        "vab_program": 23,
+        "tone": 0,
+        "sample_id": 19,
+        "source_imxl": 6,
+        "old": 0,
+        "new": 4
+      },
+      {
+        "offset": 14369,
+        "vab_program": 24,
+        "tone": 0,
+        "sample_id": 19,
+        "source_imxl": 6,
+        "old": 0,
+        "new": 4
+      },
+      {
+        "offset": 14881,
+        "vab_program": 25,
+        "tone": 0,
+        "sample_id": 20,
+        "source_imxl": 6,
+        "old": 0,
+        "new": 4
+      }
+    ],
+    "input_sha256": "a159f3863206f8a46720fc4a81acec9fc25e678d1ba55d9830a25097220fa186",
+    "output_sha256": "260591558786764a75837c9aeb11f559aa7aab2af6b4a272f85fd72945bdc4cf",
+    "global_reverb_unchanged": true,
+    "source_send_levels_collapsed_to_binary": true
+  },
+  "independent": {
+    "patch": [
+      2148597824,
+      3951716,
+      3794692
+    ],
+    "archive": [
+      {
+        "entry": 14,
+        "start": 3675332,
+        "old_end": 3951832,
+        "new_end": 3794808,
+        "vh": 3675368,
+        "vb": 3691272,
+        "vb_length": 103536
+      }
+    ],
+    "other_79_records_identical": true,
+    "core_identical_to_v004": true,
+    "native_load": {
+      "fixed": true,
+      "select_steps": 126,
+      "cd": [
+        {
+          "off": 3674112,
+          "length": 120696,
+          "dst": "0x801c0000"
+        }
+      ],
+      "copies": [
+        {
+          "src": "0x1c04c4",
+          "dst": "0x1a0000",
+          "length": 15940
+        }
+      ],
+      "transfers": [
+        {
+          "src": "0x1c4308",
+          "length": 103536,
+          "sha256": "b73d20bb1afccd331a5872a9e48896c86856430b3757dea4508d98c487d92451"
+        }
+      ],
+      "native_calls": [
+        {
+          "pc": "0x80101b38",
+          "args": [
+            2149187620,
+            4294967295,
+            2149319876
+          ]
+        },
+        {
+          "pc": "0x801022f8",
+          "args": [
+            2149335816,
+            103552,
+            1
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "command": "0x1000000",
+          "steps": 74,
+          "load_state": 1,
+          "queue": 1,
+          "pending": 0,
+          "bank1": 0
+        },
+        {
+          "command": "0x1010000",
+          "steps": 4580,
+          "load_state": 2,
+          "queue": 0,
+          "pending": 103536,
+          "bank1": 1
+        }
+      ],
+      "load_state": 2,
+      "pending": 103536,
+      "bank1": 1,
+      "vab_size": 103536,
+      "load_hazards": [],
+      "allocation": "0x173f0",
+      "stubbed": [
+        "CDread synchronous exact bytes",
+        "RAMcopy synchronous exact bytes",
+        "CDcopy polls immediate success",
+        "SPU address/DMA/completed hardware"
+      ]
+    },
+    "limits": "Original CPU instructions; CD copy/polls and SPU DMA stubs. Not battle game playback.",
+    "disc_bin_payload_readback": {
+      "BGM.BIN;1": {
+        "bytes": 13831376,
+        "sha256": "f435cc09cc6637578010813159b27dfefdc5fd8ddddf52979bf195a70cff6d5e",
+        "lba": 1330
+      },
+      "FCORE.BIN;1": {
+        "bytes": 45056,
+        "sha256": "eae3ae608af8be25a9eacc98123a0868d35cd75f9965481a8ed3a70142dda6cc",
+        "lba": 214283
+      },
+      "SRWFMOD.EXE;1": {
+        "bytes": 38912,
+        "sha256": "fe84623d896424139b84697485ef9b57c904e04c7084833224f81e6b85e84103",
+        "lba": 214264
+      },
+      "SLPS_017.27;1": {
+        "bytes": 1269760,
+        "sha256": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d",
+        "lba": 74441
+      }
+    },
+    "final_chd_readback": {
+      "exact_raw_equal": true,
+      "bytes": 536406528,
+      "sha256": "ab412f68442feb1f5483ab60a940b4c3669c4b1eb3f37d116bc9fcef3f7cd5f6"
+    }
+  },
+  "tests": {
+    "unit_pass": 90,
+    "skipped": 1,
+    "strict_loader_cases": 13,
+    "eon_contract": "manifests/reverb-contract.json"
+  }
+}

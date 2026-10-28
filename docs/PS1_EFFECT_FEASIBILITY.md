@@ -79,17 +79,21 @@ SEの響きも変わる。SEを勝手にdryへ変更するのも保存要件を�
 5. dry統合で音程、EG、同時発音、SE/voice共存が成立した後、同一条件でnative近似を
    A/B確認。元SS referenceとの相違を記録し、CPU/RAM/声数の実測を伴わせる。
 
-**次の最小実験**: BGM音源を元allocatorへ統合した段階で、変更前のtype4 profileを
-維持したまま、単一所有voiceのmode0/0x04切替を観測する。EON shadow、SE foreign bits、
-work範囲、音声停止・復帰を確認する。これはfx2再現試験ではなく、native経路の安全性
-確認。通過後に初めてprofile近似を評価する。現時点で実装・媒体生成は行わない。
+## native経路の検証と現在の比較版
 
-## 原作命令モデルの限定結果と優先順位
+`tools/verify_psf_reverb_contract.py`／[結果](../manifests/reverb-contract.json)。原版KeyOnのmode04/00は選択voiceのEONのみset/clearし、foreign sentinel maskを保持。FlushはEONを反映するがprofile/depth/work/masterを書き換えない。Stop→FlushはKOFを発行しEON tailを維持。原作SE bank0/program0/owner0x21が再利用すると自身のdry EONへ戻る。MMIO/CD/SPU転送は明示模擬であり実ゲームの聴感証明ではない。
 
-2026-10-28: `tools/verify_psf_reverb_contract.py`／[結果](../manifests/reverb-contract.json)。原版KeyOnのmode04/00は選択voiceのEONのみset/clearし、2種類のforeign sentinel maskを保持した。FlushはEONをMMIOへ反映し、profile/depth/work/masterを書き換えない。原版Stop→FlushはKOFを発行するがEONは残し、native tailを即切断しない。未変更の原作SE bank0/program0/owner0x21が同voiceを再利用すると自身のdry EONへ戻り、foreign bitsを保持した。MMIOは明示模擬bank、CD/SPU transferはstubなので実際のSE／戦闘ボイスとの同時再生の証明ではない。
+戦闘共存を優先して一度停止した残響候補は未公開のまま保持する。ユーザーがdry v005のマジンガーZ／甲児／ロケットパンチについて「破綻なく動作」と報告（1793175809.658839）した後、音の完成度へ戻る指示（1793175944.355589）に従い別名v006を作成した。
 
-`trial_reverb_ab.py`はsource send非zeroに対応する35toneのmode byteだけ04にする候補生成器。3段階sendを二値へ縮約する近似で、PCM/VB、global profile/depth/workを変更しない。5つのguard／局所変更テストを追加した。ただしユーザー（Slack1793173806.804269）が戦闘で声／SEとの共存確認を優先したため、残響媒体は**圧縮途中で停止・未公開**。v004 dryを基準とし、次の試用版にはこの変更を含めない。
+### v006：同じ戦闘でdry/wetを比較
 
-次は実際の戦闘cueを戦闘前stateから識別する。resident driverはID49固定ではなく厳密SEQ markerで判定するため、特定できた戦闘entryへ同じdry曲を限定配置する。現builderのentry45限定とEXE内重複索引は対象実測後に一緒に見直す。置換record119476Bに対し既存80entry中54は格納可能だが、対象未同定のため選択しない。
+- cue14/entry14、他79曲、SEQ、VB、resident core、wrapperはv005と同一。
+- `trial_reverb_ab.py`で元SSのeffect send非zeroに対応する35toneのmode byteだけ0→04。15toneはdry維持。
+- source IMXLの3段階をbinaryへ縮約する近似。SS DSPの再現、原曲と同じ残響とは主張しない。
+- native global profile/depth/work、音量、音程、EG、v004単発9音色終端修正は不変。SEをdryへ強制したりshared workを初期化しない。
+- 90 unit tests（1 skip）、実媒体再抽出、13 loader fault cases、原作命令EON所有権／SE再利用の再検証、独立raw/media audit通過。
+- [正本](../manifests/music-trial.json)／[証拠](../manifests/reverb-trial-evidence.json)。Driveへの最初のpartは審査拒否で未実行。v006実ゲーム試聴は未確認。
 
-診断stateは新媒体の実行開始に流用しない（RAM内EXE/index/hookを旧版に戻すため）。受入はcold boot→ゲーム内通常saveロード、または序盤を進行し同じ機体・武器で実施する。BGMと実ボイス／SEの同時再生、戦闘終了時の通常曲復帰、連続戦闘を確認する。必要入力は戦闘直前stateと機体・武器、通常ロードする場合はメモリーカードsave。現時点ではタイトルstateしか保有していない。
+8MiBでcold bootし、通常メモリーカードsaveまたは序盤進行から同じ戦闘へ進む。旧stateを読まない。v005と響き・厚みを比較し、声／SEの欠落・異音、通常曲復帰も確認する。v005は保存して比較基準にする。
+
+ユーザー1793176059.084489は初期コンバータにも改善余地を考えており、今回の試聴後に戻る可能性を明示した。現在は予定通り残響比較に限定し、変換・EG・音程などを同時改修しない。ハード差を未検証の相違の免責理由にしない。
