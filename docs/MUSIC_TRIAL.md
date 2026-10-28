@@ -24,7 +24,7 @@ SS sequenceの自作fingerprint parserでは65件を認識済み終端まで解�
 
 ## 試験曲の識別ゲート
 
-指定は「正調 ミオのじょんがら節」、提示番号32。archive ordinal、bank、bank内songを別々に扱う。**曲名とレコードの対応は未確定**。32→31/32の決め打ちは禁止。文字列検索不一致は曲が存在しない証拠ではない（独自符号化・圧縮・画像の可能性）。原版の曲名付き選択とロード先、または確実な曲名付き参照と音符/試聴の対応を確立してmanifestのidentityを更新するまで、対象曲変換成功と称さない。
+指定は「正調 ミオのじょんがら節」、提示番号32。archive ordinal、bank、bank内songを別々に扱う。**曲名とSS archive record31の対応をユーザー試聴で確認済み**（Slack1793151573.089169、同thread1793149525.689599）。bank内song=0。32→31/32の決め打ちは禁止。文字列検索不一致は曲が存在しない証拠ではない（独自符号化・圧縮・画像の可能性）。原版の曲名付き選択とロード先、または確実な曲名付き参照と音符/試聴の対応を確立してmanifestのidentityを更新するまで、対象曲変換成功と称さない。
 
 ## 実行方法（原本は別途非公開で用意）
 
@@ -47,3 +47,23 @@ disc_inventoryのsynthetic試験はMODE1/MODE2、両endian値不一致、PVD欠�
 5. 両作品への展開可能性を示した後に全曲移植の採否。現時点では全曲移植確定でも技術的不成立でもない。
 
 戦闘スキップはREADMEの確定要件のまま。先行作から引き継ぐのは表示資源の退役と結果確定の境界、実媒体整合、全入力経路の受入であり、他作アドレスの無検証移植ではない。
+
+## 現在の独立試作と容量制約
+
+[PS1音声境界](PS1_SOUND_CONTRACT.md)にBGM固有呼出の静的根拠を集約。[Cコア](../driver/README.md)は所有voice・世代・tempo/loopのhost試験用で、SPU backendもゲームpatchも未接続。既存ZigでMIPS-I R3000 little-endian objectを生成し、外部未解決symbolなしを確認したが、命令実行・負荷の検証ではない。
+
+SSレコード31を候補として、原本PCMとnote/tempoを使う25秒の**同定専用近似preview**を作成。ADSR/DSP等を近似しており、原版SCSP再現やPS1移植の成果ではない。ユーザーがこのpreviewの旋律を指定曲として確認したため、同定を確定。音質再現性の承認ではない。PS版との8音断片比較は候補抽出に使い、曲名の証明にしていない。
+
+同候補の12ループはいずれもPS1の28sample単位へそのまま合わせられない。単純変換見積103,328Bに対し、無音追加・pitch変更なく周期を反復展開する厳密な案は498,384B（capture領域を除く残り21,808B）となり、SE/reverb共存には厳しい。
+
+代案 `spu_loop_resample.py` は原本周期を28の倍数へ一様リサンプルし、SPU pitchへ逆の時間補償を組み込む。候補の計画値は103,536B、1,712音のroot pitchが全て範囲内、pitch register丸め誤差の最大絶対値1.882cent。ユーザー同定後に実PCM21サンプルを変換し、103,536BのADPCMを非公開領域へ生成。1,712音のevent順序、12loopの反復decode一致、9oneshotの終端無音、全出力hashを検証済み。 音色補間・ADPCM・SPU Gaussian、bend/LFO・ADSR/DSP・実聴品質を検証するまで採用確定としない。音質を犠牲にして「再現済み」とは扱わない。
+
+自作 `spu_adpcm.py` はcodecと予算上限付きloop planner。syntheticでnibble順、飽和、無音、sine、impulse、loop位相、predictor履歴、境界・予算拒否を検査。原PCM同一ではなく非可逆圧縮である。`trial_identity.py` は曲名・明示record・bank内song・archive SHA・正の識別根拠を必須とし、番号32からのfallbackを持たない。
+
+追加チェック：
+```sh
+python -Werror::ResourceWarning -m unittest discover -s tools -p 'test*.py' -v
+python tools/ps1_analysis_tests.py
+# Cコアのbuild/testはdriver/README.md
+```
+28件のunit test、5件のPS1SEQ synthetic、Cコアhost試験は成功。SS全65件とPS1 F60/F完結編76件の構造解析成功とは区別する。ゲーム内の受入項目は依然未実行。変換器 `ss_convert_trial.py` は同定gateを通し、元control/ADSR/DSP情報を捨てずに未対応事項として保持する。

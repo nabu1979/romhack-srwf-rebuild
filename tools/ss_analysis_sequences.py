@@ -28,7 +28,7 @@ def parse_stream(data, start=0, end=None, budget=1000000):
     key,vel,duration,delta=read(4)
     if key>127 or vel>127:raise ParseError('note data exceeds 7 bits')
     duration+=((s&0x40)<<2)+dur_extra;dur_extra=0;tick+=delta|((s&0x20)<<3)
-    note=dict(offset=off,tick=tick,channel=ch,key=key,velocity=vel,duration=duration,program=programs[ch],bank=banks[ch]);notes.append(note);typ='note'
+    note=dict(event_order=_,offset=off,tick=tick,channel=ch,key=key,velocity=vel,duration=duration,program=programs[ch],bank=banks[ch]);notes.append(note);typ='note'
    elif s&0xf0==0xb0:
     ctl,value,delta=read(3)
     if ctl>127:raise ParseError('controller exceeds 7 bits')
@@ -52,7 +52,7 @@ def parse_stream(data, start=0, end=None, budget=1000000):
     if remaining:raise ParseError('forever-loop marker inside counted reference')
     if forever is None:forever=pos;forever_tick=tick;typ='loop_start'
     else:
-     events.append(dict(offset=off,tick=tick,type='loop_end',target=forever))
+     events.append(dict(event_order=_,offset=off,tick=tick,type='loop_end',target=forever))
      return dict(status='validated_first_loop',notes=notes,events=events,opcode_counts=dict(counts),end_tick=tick,loop_start_tick=forever_tick,loop_start_offset=forever,terminal_offset=off)
    elif s==0x83:
     if remaining or dur_extra:raise ParseError('end with pending reference/duration')
@@ -62,7 +62,7 @@ def parse_stream(data, start=0, end=None, budget=1000000):
    elif s in (0x8c,0x8d,0x8e,0x8f):
     tick+={0x8c:256,0x8d:512,0x8e:2048,0x8f:4096}[s];typ='rest'
    else:raise ParseError(f'unsupported opcode 0x{s:02x}')
-   if typ!='note':events.append(dict(offset=off,tick=tick,type=typ,**extra))
+   if typ!='note':events.append(dict(event_order=_,offset=off,tick=tick,type=typ,**extra))
    if s&0xf0!=0x80 and remaining:
     remaining-=1
     if not remaining:pos=ret;ret=None

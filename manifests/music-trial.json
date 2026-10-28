@@ -4,9 +4,14 @@
   "trial": {
     "title": "正調 ミオのじょんがら節",
     "user_label": 32,
-    "archive_record": null,
-    "sequence_bank_song": null,
-    "identity_verified": false
+    "archive_record": 31,
+    "sequence_bank_song": 0,
+    "identity_verified": true,
+    "source_archive_sha256": "97730ba414106bc115bc431be096371562e403b5214b3334d44b2acd424b7131",
+    "candidate_archive_record": 31,
+    "identity_evidence": [
+      "User Slack D0CB4KXATJS thread1793149525.689599 message1793151573.089169 confirmed candidate_ss31_preview.wav: この曲で合ってる"
+    ]
   },
   "inputs": {
     "ps-f": [
@@ -35,9 +40,31 @@
     "split_zip_crc": "passed_all_three",
     "chd_raw_and_overall_sha1": "passed_all_three",
     "disc_inventory": "passed_all_three",
-    "song_identity": "not_verified",
-    "conversion": "not_run",
-    "driver_game_runtime": "not_run"
+    "song_identity": "user confirmed source-record31 diagnostic preview",
+    "conversion": "identity-gated sample conversion completed; game playback not verified",
+    "driver_game_runtime": "not_run",
+    "ss_sequences": "65 structurally parsed; not playback fidelity",
+    "ps1_sequences": "60 F + 76 Ffinal structurally parsed",
+    "host_unit_tests": "28 unit + 5 PS1 sequence synthetic passed",
+    "driver_host_core": "ownership/timing/bounds and fake-MMIO adapter passed; actual MMIO/game integration absent",
+    "mips_object": "MIPS-I R3000 little endian core 3064 + adapter 1624 text bytes; no unresolved external symbols; not executed"
   },
-  "output_media": null
+  "output_media": null,
+  "conversion": {
+    "samples_bytes": 103536,
+    "samples_sha256": "9c695a40a989a9caf24639817748b8ac32d8bd87bc6ad8adf424cf658330903d",
+    "private_build_manifest_sha256": "56f6a8847ccf0d505d35f523eb1a854a73272bd9b8f6cd0345dc97aea38e0f78",
+    "notes": 1712,
+    "samples": 21,
+    "max_root_pitch_error_cents": 1.88194,
+    "fidelity_gates": [
+      "SCSP ADSR",
+      "DSP/reverb",
+      "controllers/bend/LFO",
+      "game SPU allocation",
+      "SE/voice coexistence",
+      "tempo/loop runtime"
+    ],
+    "runtime_verified": false
+  }
 }
