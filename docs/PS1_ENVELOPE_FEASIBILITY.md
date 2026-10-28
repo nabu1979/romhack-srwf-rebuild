@@ -49,3 +49,18 @@ Thresholds are relative to each actual key-off level, unlike the planning fit's 
 Recommendation: preserve v006 and compare one alternative envelope separately only if pursuing fidelity improvement. First verify the parameter model against native envelope behavior; do not change the entire bank, pitch, gain or shared reverb at once. Other remaining approximations are common-phase60Hz LFO and static bend-zero key-rate EG. Current source-derived onset tuning audit does not show a major root-pitch error, and old v003 recording drift must not be treated as a new v006 defect.
 
 Compatibility is a separate gate: sustained loop/return/load, CPU and SPU budget beyond this representative battle, controls outside the fixed12program/21sample/125key-fit trial, and F-final native contracts remain unproven. Full-song migration is not automatically accepted by the v006 confirmation.
+
+## Finite release-only comparison
+
+`tools/fit_production_event400_release.py` enumerates54 shift0..26 × linear/exponential release shapes while holding production attack/sustain, gate, TL and gain fixed. [Results](../manifests/production-release-search.json). It compares complete curves without independent normalization; no media changes.
+
+| ADSR2 | Release curve RMS | −20dB | −60dB |
+|---|---:|---:|---:|
+| Current D02B | 0.08657 | 174.51ms | 235.85ms |
+| Minimum amplitude-error D029 | 0.02478 | 50.07ms | 89.46ms |
+| Adjacent D02A | 0.02492 | 94.60ms | 148.19ms |
+| Source | — | 78.68ms | 231.43ms |
+
+No enumerated release setting improves the curve while keeping endpoint error no worse than current4.42ms (+one sample tolerance). The lower-RMS candidates shorten the source tail substantially. Therefore a new audible A/B media is **not yet warranted solely by this score**, and D029 is not adopted. This is a release-only finite result, not proof that no joint envelope/control approach could improve fidelity. Attack and held sustain remain byte-for-byte/model-curve identical in this comparison.
+
+Separate integration risk: current `svs_apply` marks ADSR dirty even if values are unchanged, and the player refreshes held notes every tick. The target SPU's response to repeated writes must be checked before interpreting held-stage curves as actual playback. This is not evidence that acceptedv006 audibly fails. Released notes are no longer refreshed, so the isolated release comparison is still a useful conditional model diagnostic. Do not combine an integration correction and an envelope retune in one trial.
