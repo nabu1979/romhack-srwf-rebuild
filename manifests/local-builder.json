@@ -21,17 +21,35 @@
     ]
   },
   "source_bundle": {
-    "name": "SRWF_local_builder_v1.zip",
-    "bytes": 96027,
-    "sha256": "92b688b8efab88292b854d1eda8681c6930e04cc4d75a06f1c4e964ba6c23313",
+    "name": "SRWF_local_builder_v1_2.zip",
+    "bytes": 96110,
+    "sha256": "0079b4feadbaace7ca761b5c8f47158fd4ecb6dc5db4894f94fb3c414ac4ce6c",
     "source_file_count": 53,
     "game_assets_included": false
   },
   "limits": [
-    "CHD input/output wrapper uses existing chdman; fresh bundle test used raw BIN inputs and BIN/CUE output.",
+    "Original CHD extraction, conversion and CHD output+verify completed locally; Colab environment/UI not executed.",
     "Colab execution not tested; environment preparation remains separate.",
     "Current reviewed backend supports representative song only; all-track target remains ongoing.",
     "No v007 game audition yet; accepted v006 retained."
   ],
-  "authority": "User ChatGPT requested reusable original-input patch/application workflow and rejected v006-only updater."
+  "authority": "User ChatGPT requested reusable original-input patch/application workflow and rejected v006-only updater.",
+  "chd_original_rebuild_verified": true,
+  "chd_receipt": {
+    "profile": "psf-mio-battle-v007",
+    "source_hashes": {
+      "ps": "4ec1cda36f4ae69394ca8e6a54ac759737bc059dd4d3432524afdc7caeda2937",
+      "ss": "221f113e260f0ef443184461d2b6f65255dd92f88c809af55ce3423b71f25e6b"
+    },
+    "output_raw_sha256": "08f1d612f09923b62d5af3730b1dd7cee7221736db3e3659a67e530786377fb9",
+    "originals_untouched": true,
+    "runtime_verified": false,
+    "limits": [
+      "Only the positively identified representative song is supported by the current backend.",
+      "Future tracks require reviewed identity, format, resource budget and lifecycle profiles; changing an ordinal is not sufficient.",
+      "No claim of exact SCSP DSP or complete SS fidelity."
+    ],
+    "chd_sha256": "18845d95114a53714cf3b40cc7c58602de07a79a1ee198810369d632e37c8763"
+  },
+  "notebook": "notebooks/SRWF_local_build.ipynb"
 }
