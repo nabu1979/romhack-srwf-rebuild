@@ -23,6 +23,9 @@ int main(int argc,char**argv){FILE*f;long size;uint8_t*score,foreign_record[54],
  assert(!stp_start(&player,&native,score,(uint32_t)size));assert(player.generation>old_generation);
  for(frame=0;frame<23;frame++)assert(records[54*frame+29]==0);
  assert(stp_advance_us(&player,500000,512)==SFP_OK);assert(native.last_note>old_id&&ons>before);
+ {uint32_t tick=player.clock.tick;uint64_t budget=player.clock.budget;unsigned count=ons;
+ assert(!stp_pause(&player,1));assert(stp_advance_us(&player,1000000,512)==SFP_OK);assert(player.clock.tick==tick&&ons==count);
+ assert(!stp_pause(&player,0));assert(stp_advance_us(&player,100000,512)==SFP_OK);assert(player.clock.tick>tick||player.clock.budget>budget);}
  assert(!stp_tick_bind(&player));srwf_native_tick_dispatch();assert(!stp_tick_bind(0));
  for(frame=0;frame<23;frame++)assert(records[54*frame+29]==0);
  assert(!memcmp(foreign_record,records+54*23,54));assert(!memcmp(foreign_shadow,shadow+16*23,16));

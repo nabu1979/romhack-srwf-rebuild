@@ -1,6 +1,6 @@
 # SS BGM試験の現在地
 
-確認日：2026-10-28。これは解析checkpointであり、改修媒体・再生成功報告ではない。
+確認日：2026-10-28。タイトル曲限定の試用CHDを生成・再取得検証済み。実ゲーム再生成功の報告ではない。
 
 ## 確定した入力
 
@@ -50,7 +50,7 @@ disc_inventoryのsynthetic試験はMODE1/MODE2、両endian値不一致、PVD欠�
 
 ## 現在の独立試作と容量制約
 
-[PS1音声境界](PS1_SOUND_CONTRACT.md)にBGM固有呼出の静的根拠を集約。[Cコア](../driver/README.md)は所有voice・世代・tempo/loopのhost試験用で、SPU backendもゲームpatchも未接続。既存ZigでMIPS-I R3000 little-endian objectを生成し、外部未解決symbolなしを確認したが、命令実行・負荷の検証ではない。
+[PS1音声境界](PS1_SOUND_CONTRACT.md)にBGM固有呼出の静的根拠を集約。[Cコア](../driver/README.md)は所有voice・世代・tempo/loopのhost試験に加え、native SPU接続と限定媒体patchを実装済み。既存ZigでMIPS-I R3000 little-endian objectを生成し、外部未解決symbolなしを確認したが、命令実行・負荷の検証ではない。
 
 SSレコード31を候補として、原本PCMとnote/tempoを使う25秒の**同定専用近似preview**を作成。ADSR/DSP等を近似しており、原版SCSP再現やPS1移植の成果ではない。ユーザーがこのpreviewの旋律を指定曲として確認したため、同定を確定。音質再現性の承認ではない。PS版との8音断片比較は候補抽出に使い、曲名の証明にしていない。
 
@@ -104,4 +104,4 @@ python tools/ps1_analysis_tests.py
 
 PS1側の次の限定試験は、[native SPU envelope の近似境界](PS1_ENVELOPE_FEASIBILITY.md)と[共用reverbの接続・安全条件](PS1_EFFECT_FEASIBILITY.md)に基づく。まず元のprofileを維持した単一所有voiceの再生・停止・他のvoiceの保全を確認し、その後に曲全体・SE/voice共存へ進む。host試聴の改善を実機SPUの成功と読み替えない。
 
-曲全体のnative接続試作・host試験・MIPSリンク・未解決の常駐配置は[統合境界](PS1_NATIVE_TRIAL.md)を参照。実ゲーム用媒体は未生成。
+曲全体のnative接続・host試験・MIPSリンク・承認済み8MiB常駐配置は[統合境界](PS1_NATIVE_TRIAL.md)を参照。タイトル論理ID49→archive entry45だけを差し替えた試用媒体を生成。4分割をDriveから再取得し、ZIP CRCと内側CHD SHA256まで一致確認した。起動・実音・負荷・SE/voice共存はユーザーの実ゲーム確認待ち。

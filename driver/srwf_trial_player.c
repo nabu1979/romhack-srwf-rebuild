@@ -25,7 +25,7 @@ static int values(struct stp_player *p,const struct stp_note *n,struct svs_value
  pan=c->pan==255?r->pan:c->pan;if(pan>31)return -1;
  quiet=raw>>((pan&15)/2);if(pan&1)quiet-=quiet>>2;if((pan&15)==15)quiet=0;
  left=(pan&16)?raw:quiet;right=(pan&16)?quiet:raw;if(left>0x3fff)left=0x3fff;if(right>0x3fff)right=0x3fff;
- v->left=(uint16_t)left;v->right=(uint16_t)right;v->pitch=(uint16_t)pitch;v->adsr1=k->adsr1;v->adsr2=k->adsr2;return 0;
+ left=left*p->master_left/127;right=right*p->master_right/127;v->left=(uint16_t)left;v->right=(uint16_t)right;v->pitch=(uint16_t)pitch;v->adsr1=k->adsr1;v->adsr2=k->adsr2;return 0;
 }
 static int on(void *ctx,uint32_t g,uint32_t id,const struct sfsc_event *e){
  struct stp_player*p=ctx;struct stp_note n;struct svs_values v;unsigned i,program;int rc;(void)g;
@@ -57,12 +57,14 @@ int stp_start(struct stp_player*p,struct snv_binding*n,const uint8_t*score,uint3
  struct sfsc_stream s;struct sfp_io io;unsigned i;uint32_t prior_id;int rc;
  if(!p||p->magic!=0x53545031u||!n||n->fault||sfsc_open(&s,score,size,12,21)||s.ppqn!=44100||p->clock.generation==UINT32_MAX)return -1;
  stp_stop(p);if(p->fault)return -1;prior_id=p->clock.id;if(n->last_note>prior_id)prior_id=n->last_note;if(prior_id==UINT32_MAX)return -1;
- p->native=n;p->phase=0;for(i=0;i<24;i++)p->notes[i].live=0;
+ p->native=n;p->phase=0;p->paused=0;p->master_left=p->master_right=127;for(i=0;i<24;i++)p->notes[i].live=0;
  for(i=0;i<16;i++){p->channels[i].volume=127;p->channels[i].expression=127;p->channels[i].combined=127;p->channels[i].pan=255;p->channels[i].bend=64;}
  io.context=p;io.on=on;io.off=off;io.control=control;io.cancel=cancel;
  rc=sfp_start(&p->clock,&s,1000000,io,&p->generation);if(rc==0)p->clock.id=prior_id;return rc;
 }
-int stp_advance_us(struct stp_player*p,uint32_t us,unsigned steps){int r;if(!p||p->magic!=0x53545031u||p->fault)return -1;p->phase+=us*26415u;r=sfp_advance(&p->clock,p->generation,us,steps);if(r<0)return r;if(p->fault||refresh(p,16)){sfp_stop(&p->clock,p->generation);return -1;}return r;}
+int stp_advance_us(struct stp_player*p,uint32_t us,unsigned steps){int r;if(!p||p->magic!=0x53545031u||p->fault)return -1;if(p->paused)return SFP_OK;p->phase+=us*26415u;r=sfp_advance(&p->clock,p->generation,us,steps);if(r<0)return r;if(p->fault||refresh(p,16)){sfp_stop(&p->clock,p->generation);return -1;}return r;}
+int stp_pause(struct stp_player*p,int pause){if(!p||p->magic!=0x53545031u||p->fault)return -1;if(pause&&!p->paused)cancel(p,p->generation);p->paused=(uint8_t)(pause!=0);return p->fault?-1:0;}
+int stp_master(struct stp_player*p,unsigned l,unsigned r){if(!p||p->magic!=0x53545031u||l>127||r>127)return -1;p->master_left=(uint16_t)l;p->master_right=(uint16_t)r;return refresh(p,16);}
 void stp_stop(struct stp_player*p){if(p&&p->magic==0x53545031u){sfp_stop(&p->clock,p->generation);cancel(p,p->generation);}}
 int stp_tick_bind(struct stp_player*p){if(p&&(p->magic!=0x53545031u||p->fault))return -1;if(bound&&bound!=p){stp_stop(bound);if(bound->fault)return -1;}bound=p;tick_fraction=0;return 0;}
 void srwf_native_tick_dispatch(void){unsigned us;if(!bound)return;tick_fraction+=1000000;us=tick_fraction/60;tick_fraction%=60;(void)stp_advance_us(bound,us,512);}

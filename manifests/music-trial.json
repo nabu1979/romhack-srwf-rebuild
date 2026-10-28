@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "analysis_only_no_playable_build",
+  "status": "title_trial_ready_game_runtime_unverified",
   "trial": {
     "title": "正調 ミオのじょんがら節",
     "user_label": 32,
@@ -144,7 +144,7 @@
     "feedback_message_id": "1793158363.497709"
   },
   "native_prototype": {
-    "status": "whole-score host integration and MIPS link only; not installed",
+    "status": "linked resident installed in verified private trial media; game runtime unverified",
     "document": "docs/PS1_NATIVE_TRIAL.md",
     "host_notes_60s": 2297,
     "host_dropped": 0,
@@ -153,15 +153,60 @@
     "retimed_score_bytes": 20032,
     "retained_vh_bytes": 15904,
     "total_before_bootstrap_stack": 55856,
-    "placement_proven": false,
-    "expanded_ram_enabled": false,
+    "placement_proven": "static link and synthetic CPU model only",
+    "expanded_ram_enabled": true,
     "resident_proposal": "docs/PS1_RESIDENT_PROPOSAL.md",
-    "expanded_ram_approval": "pending",
+    "expanded_ram_approval": "approved by user1793161429.884039; implemented in trial",
     "regression_tests": {
-      "python": 69,
+      "python": 75,
       "python_skipped": 1,
       "ps1_seq": 5,
       "native_ownership_sanitizer_suites": 3
-    }
+    },
+    "resident_payload_bytes": 43088,
+    "bootstrap_bytes": 38912,
+    "runtime_patch_count": 20
+  },
+  "title_trial": {
+    "chd_sha256": "5b4235dab2e240fb1d6bbb0ab2b70228874e5cb3b4c649fd09dce882f3805f84",
+    "chd_bytes": 327354239,
+    "decoded_raw_sha256": "78c845788980f5dec1d72af735b14324605a00af3553508bf832c0a21601ea3a",
+    "decoded_matches_authored_raw": true,
+    "extracted_files": {
+      "FBOOT.EXE;1": {
+        "bytes": 38912,
+        "sha256": "c65df24f87fcf1e626e0e64c16c41d7ce4fd1141c5e14a659f8879515c2e118d"
+      },
+      "FCORE.BIN;1": {
+        "bytes": 43088,
+        "sha256": "b0978fc80d780b4bcbb478c0c9acb3af8a2bbd0407e8f54e26c36f4bc38942c0"
+      },
+      "SLPS_017.27;1": {
+        "bytes": 1269760,
+        "sha256": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d"
+      },
+      "BGM.BIN;1": {
+        "bytes": 13831376,
+        "sha256": "e0f07c227848a01d9505ff33c35a5f6d39f3dc463e03a5e2c9f9058d31b6c384"
+      }
+    },
+    "runtime_patch_count": 20,
+    "game_execution_tested": false,
+    "selected_logical_id": 49,
+    "selected_archive_entry": 45,
+    "requires_8MiB": true,
+    "filename": "SRW_F_MIO_TRIAL_v001.chd",
+    "boot_file": "FBOOT.EXE;1",
+    "cold_boot_required": true,
+    "original_savestate_must_not_be_loaded": true,
+    "user_title_state_message": "1793162394.253339"
+  },
+  "delivery_verification": {
+    "all_four_drive_parts_sha256_match": true,
+    "reassembled_zip_sha256": "15d40cf15c13311b226da8aef8e1f9cd0e52586f99c9cacf63770da9f124234b",
+    "zip_crc_passed": true,
+    "inner_chd_sha256": "5b4235dab2e240fb1d6bbb0ab2b70228874e5cb3b4c649fd09dce882f3805f84",
+    "game_runtime_verified": false,
+    "drive_manifest_uploaded": false
   }
 }

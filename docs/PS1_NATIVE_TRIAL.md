@@ -1,59 +1,88 @@
-# Native whole-song prototype: current boundary
+# Native whole-song trial: current boundary
 
-Checked 2026-10-28. These sources are not installed in the game. No playable
-media or PS1 execution is claimed. The corrected host audition was positively
-evaluated by the user (Slack1793158363.497709); this is not whole-game acceptance
-or evidence that all remaining differences are inherent hardware differences.
+Checked 2026-10-28. A private title-cue trial CHD has been built and decoded back
+for byte verification. **It has not been executed in the game or heard through
+its PS1 SPU.** The user's positive evaluation of the corrected host audition
+(Slack1793158363.497709) is not acceptance of this native candidate.
 
-## Implemented composition
+The user approved the 8 MiB premise (Slack1793161429) and private media upload
+(Slack1793163010). Four split parts and a README have been uploaded; download verification passed: all four hashes, ZIP CRC and inner CHD SHA256. The metadata-manifest upload was denied and was not retried. This
+document does not claim verified delivery, a changed user emulator/OS setting,
+or successful game playback.
 
-`srwf_trial_player` consumes source-native-retimed SFSC, sends note-on through
-`srwf_native_voice`, and composes epoch leases with original record/shadow checks.
+## Selected cue and composition
+
+The user's title save-state (Slack1793162394.253339) identifies game logical BGM
+49 as archive entry45: the complete 12,720-byte SEQ and immutable VH fields match
+the original. This is a loader identity, not the soundtrack's track number32.
+Only that archive record is replaced for the trial of the positively identified
+「正調 ミオのじょんがら節」. Other archive records retain their content.
+
+`srwf_trial_player` consumes source-native-retimed SFSC and sends notes through
+`srwf_native_voice`, composing epoch leases with original record/shadow checks.
 Own stop queues only that voice's KOF and clears its pending KON. Native allocation
-can legitimately steal an original voice; preserving arbitrary SE tails is not
-proven. VAB/SEQ initialization and retirement remain caller obligations.
+can legitimately steal an original voice; preservation of arbitrary SE tails is
+not proven. Original VAB loading and owner-wide Stop/Close remain in use.
 
-`ss_prepare_native_trial.py` creates private 20,032 B SFSC and 2,514 B constant
-tables. The nominal converted package remains unchanged. All 1,997 events and
-1,712 notes retain order; 44.1kHz timestamp rounding error is below half a frame.
-Source TL/pan equations are tested independently. The source-derived ADSR timing
-fit has not been heard through a PS1 SPU. LFO is a bounded approximation; release
-voices cease receiving custom CC/LFO updates. Reverb is not added by this dry
-prototype. These limitations differ from the corrected host renderer.
+The score is 20,032 B: all 1,997 events and 1,712 notes retain order; 44.1 kHz
+retiming rounding error is below half a frame. The selected record contains a
+28 B END-only SEQ plus marker, a retained 15,904 B VH, and 103,536 B VB. It does
+not ask the original SEQ interpreter to perform the custom song.
 
-The tick-tail trampoline runs after original sequence processing, before the
-original busy unlock. Original Flush occurs at tick entry, so custom events flush
-on the following tick, without a second global Flush. The prototype dispatch uses
-nominal 60Hz, not a measured game clock. The allocator-exit observer must be
-installed and reside safely throughout playback. Neither trampoline is activated.
+The resident at 0x80200000 contains code, tables, score and explicit zeroed BSS;
+VH remains in the original loader's buffer because the native library retains
+and mutates its pointers. The original 2 MiB heap/stack are not enlarged. See
+[resident contract](PS1_RESIDENT_PROPOSAL.md) for guarded bootstrap and fallback.
 
-## Executed checks
+The tick-tail trampoline runs after native sequence processing, before busy
+unlock. Original Flush occurs at tick entry, so custom events flush on the next
+tick without an additional global Flush. Dispatch assumes nominal 60 Hz, not a
+measured game clock. Whole-score validation runs with the custom tick unbound
+and outside the newly acquired interrupt critical section; context is rechecked
+before publication. An already interrupt-disabled caller is not forcibly enabled.
 
-- Whole-score 60-second fake-native integration: 2,297 note-ons, no drops or
-  steals in this fixture, unrelated voice23 record/shadow untouched.
-- Active restart retires old voices; generation and note IDs remain monotonic.
-  Tick unbind stops the old player. ASAN/UBSAN pass; LeakSanitizer unavailable.
-- MIPS-I freestanding link: no undefined symbols after self-contained compiler
-  memcpy/memset helpers. Compiler calls MIPS-I support experimental. Linkability
-  is not CPU execution, cycle/stack budget or ABI hook verification.
+## Candidate and verification
 
-## Placement gate
+Authoritative private records: `private/resident_candidate/build.json` and
+`private/title_trial_v001/verified_manifest.json`. The verified candidate is:
 
-`tools/build_native_sizing.sh` links at a hypothetical 0x801a0000 solely to measure
-size. It is **not a placement recommendation or installer**. Initial result:
-text/constants17,466 B, data8 B, BSS2,432 B; aligned occupied span19,920 B.
-Adding score20,032 and staging VH15,904 totals55,856 B, exceeding the observed
-48 KiB BGM buffer by6,704 B before bootstrap/stack. This is a local buffer limit,
-not the PS1's total RAM limit. No expanded-RAM premise has been enabled.
+| Item | Bytes | SHA256 |
+| --- | ---: | --- |
+| FCORE.BIN | 43,088 | `b0978fc80d780b4bcbb478c0c9acb3af8a2bbd0407e8f54e26c36f4bc38942c0` |
+| FBOOT.EXE | 38,912 | `c65df24f87fcf1e626e0e64c16c41d7ce4fd1141c5e14a659f8879515c2e118d` |
+| Trial CHD | 327,354,239 | `5b4235dab2e240fb1d6bbb0ab2b70228874e5cb3b4c649fd09dce882f3805f84` |
 
-The original VAB loader retains VH/program/tone pointers (stores8010203c,
-801020e0,80102144; later reads80101688/694/6a0) and mutates that header. VH cannot
-be freed after sample upload. Collapsing channel-duplicated programs might save
-7,168 B now that exact voice controls exist, but leaves only464 B and still does
-not solve persistent bootstrap/hook residence; it is not the selected deployment.
+The bootstrap contract contains 20 guarded instruction patches (including hook
+words and SetMem argument); this is not 20 independent functional hook sites.
+CHD verify/extract succeeded. Decoded raw SHA256
+`78c845788980f5dec1d72af735b14324605a00af3553508bf832c0a21601ea3a`
+exactly matches the authored raw image. Re-extracted FCORE/FBOOT match the table;
+SLPS_017.27 remains byte-identical to original SHA256
+`8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d`.
+Extracted BGM.BIN is 13,831,376 B, SHA256
+`e0f07c227848a01d9505ff33c35a5f6d39f3dc463e03a5e2c9f9058d31b6c384`.
+These are container/content checks, not emulator or gameplay checks.
 
-Next gate: establish resident allocation and loader start/stop lifecycle, then
-produce a bounded in-game trial. Actual concurrent SE/voice, loops, transitions,
-CPU timing, SPU RAM retirement and sound quality remain unverified.
+## Executed source and linked checks
 
-Resident mapping prerequisites are recorded in [the unactivated proposal](PS1_RESIDENT_PROPOSAL.md). Expanded-RAM approval remains pending. Full recheck:69 Python tests (one private-input test skipped by working-directory guard),5 PS1SEQ tests, and three ownership/native C sanitizer suites passed.
+- Whole-score 60-second fake-native fixture: 2,297 note-ons, no fixture drops or
+  steals; unrelated voice23 record/shadow unchanged. Restart, pause/resume and
+  generation handling have host checks, including sanitizer suites.
+- Current FCORE executes in the self-authored synthetic MIPS model: initializer
+  returns1, clears its 2,448 B BSS, leaves original voice RAM unchanged, preserves
+  callee-saved registers/GP, and has no modeled load-delay hazards.
+- Actual linked play → tick → allocator observer → stop reaches two note-ons;
+  O32 velocity/pan stack arguments, leases and unrelated record/shadow preservation
+  are checked. Original BIOS/sound APIs are explicitly stubbed. This is not PS1
+  hardware execution or proof of native allocation/interrupt behavior.
+- Freestanding MIPS link has no unresolved symbols or final relocations. This
+  establishes linkability, not runtime cycle/stack budget.
+
+## Remaining acceptance gates
+
+Game boot/playback, actual CPU load and tick cadence, concurrent SE/voice,
+loops and transitions, and safe SPU/VAB retirement before reuse remain unverified.
+Source-derived ADSR fit has not been heard through this game. LFO is approximate;
+release voices cease receiving custom CC/LFO updates. This first trial is dry:
+source DSP/reverb is not reproduced. These limitations are not presumed unavoidable
+hardware differences. User runtime evidence is required before native acceptance.

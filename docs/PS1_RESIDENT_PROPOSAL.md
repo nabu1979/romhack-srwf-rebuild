@@ -1,56 +1,85 @@
-# Resident allocation proposal — approval pending
+# Resident bootstrap — approved private candidate
 
-2026-10-28. Read-only findings for PS1 F, exact original executable SHA
+Checked 2026-10-28. The user approved the 8 MiB runtime premise in
+Slack1793161429. The F-specific bootstrap and private trial image are now built;
+actual emulator/game execution and user-side configuration are not validated.
+Private upload is authorized by Slack1793163010. Four split parts and a README
+have been uploaded; download verification passed: all four hashes, ZIP CRC and inner CHD SHA256. The metadata
+manifest upload was denied without retry. Game runtime remains unverified.
+This document itself grants no additional permission.
+
+## Selected placement and lifetime
+
+FCORE.BIN resides at 0x80200000 and occupies 43,088 B including explicit BSS,
+SHA256 `b0978fc80d780b4bcbb478c0c9acb3af8a2bbd0407e8f54e26c36f4bc38942c0`.
+The original 2 MiB heap/stack and native 512 KiB SPU allocation discipline remain.
+Original VAB header pointers are retained by SsVabOpenHead, so the selected VH
+stays in its original loader buffer rather than being reused after sample upload.
+High RAM holds custom code/tables/score, not a replacement global game heap.
+
+The selected title cue is logical49 → archive entry45, identified from the user's
+save-state by complete SEQ and immutable VH matching, not by soundtrack numbering.
+See [native trial and verified media identity](PS1_NATIVE_TRIAL.md). The resident
+manifest is `private/resident_candidate/build.json`; decoded media readback is
+`private/title_trial_v001/verified_manifest.json`.
+
+## F-specific geometry and reset point
+
+Target SLPS_017.27 SHA256:
 `8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d`.
-No expanded-memory setting, executable byte, boot media or game hook has changed.
-
-The native whole-song prototype exceeds the observed BGM buffer; see
-[measured integration boundary](PS1_NATIVE_TRIAL.md). Use a separately resident
-expanded-RAM area only if the user approves that runtime premise. Keep the
-original standard2MiB heap/stack and original SPU512KiB allocation discipline.
-
-## F-specific verified geometry and reset point
-
 Original entry800530e4, load80010000, load size135800(hex), stack801ffff0.
-CRT clears low BSS80145308..80159728, derives original2MiB stack from80053194,
-and calls heap initializer8010f57c at80053170. These are not candidates for
-blind expansion.
+CRT clears low BSS80145308..80159728, derives original 2 MiB stack from80053194,
+and calls heap initializer8010f57c at80053170. Those bounds remain unchanged.
 
 Later main calls BIOS A0/9F SetMem at800671ac→8010f5cc. Its delay instruction
-800671b0 is `addiu a0,zero,2`, raw file offset579b0(hex). A successful approved
-resident bootstrap would have to publish an argument8 change here as part of the
-complete verified patch set; otherwise the game remaps back to2MiB after boot.
-Failure must leave the original2 instruction and no high-RAM hooks.
+800671b0 is `addiu a0,zero,2`, raw file offset579b0(hex). Only a successful
+bootstrap publishes argument8 with the verified patch set. Otherwise the original
+argument2 remains and no high-RAM hook is published. The original executable file
+in the candidate image itself remains byte-identical; changes are runtime patches.
 
 Guards:
 - Call+delay800671ac..800671b4, raw579ac, length8:
-  SHA256`7f7df772b0b50d58800d1e1beef696c89062d4c3d02f642a6ed3e07ccb0bb831`.
+  SHA256 `7f7df772b0b50d58800d1e1beef696c89062d4c3d02f642a6ed3e07ccb0bb831`.
 - SetMem stub8010f5cc, rawffdcc, length16:
-  SHA256`c16082fd9f90383d74f80701e9d3cf4f03609b3e6ac569e517ac1aef4b66611a`.
+  SHA256 `c16082fd9f90383d74f80701e9d3cf4f03609b3e6ac569e517ac1aef4b66611a`.
 
-Only one direct call/literal pointer to this stub was found in this EXE. No
-literal store with offset1060(hex) was found for RAM-control MMIO. Neither scan
-excludes computed writes, overlays or indirect calls.
+One direct call/literal pointer to this stub was found in this EXE. No literal
+store with offset1060(hex) was found for RAM-control MMIO. Neither scan excludes
+computed writes, overlays or indirect calls.
 
-## Predecessor lessons, not address transplantation
+## Implemented bootstrap contract
 
-Reviewed self-authored NEW `tools/resident_loader.py`,
-`tools/test_resident_loader.py`, `docs/DIAGNOSTIC_V001.md`.
-The reusable sequence is: authenticate target geometry/hash; reversible uncached
-four-bank alias probe with two patterns and reverse-order restore; bounded low-RAM
-staging reads with size/CRC; copy and verify resident; check every hook preimage;
-flush cache before resident init; publish all hooks only after init success;
-flush again; hand off to original entry. The wrapper is boot-only, not safe to
-invoke from an arbitrary sound tick. CRC is corruption detection, not adversarial
-authentication.
+`tools/psf_resident_loader.py` adapts the self-authored NEW loader's structure,
+not its game addresses. FBOOT.EXE is 38,912 B. Boot-only low staging is
+0x801e0000..0x801e8000; wrapper is 0x801e8000..0x801e9000. It loads
+SLPS_017.27 and FCORE.BIN using bounded chunks, verifies target geometry and CRC,
+and performs a reversible uncached four-bank alias probe with two patterns and
+reverse-order restoration. CRC detects corruption, not adversarial replacement.
 
-NEW's fallback does not explicitly restore SetMem2 and its target was already
-SetMem8-patched. Therefore its fallback cannot be copied as an exact2MiB restoration
-proof. F's original argument2 must remain on failed publication, and bootstrap
-mapping state must be deliberately restored before fallback if temporarily changed.
-The probe's evidence is scoped to the documented emulator2/8MiB mapping, not
-arbitrary real hardware.
+All 20 instruction patch preimages are checked before publication. Copied resident
+bytes are verified; cache is flushed before initialization. Initialization must
+return1 before hooks/SetMem8 are published, followed by another cache flush and
+handoff to the original entry. Initializer touches only resident state and does
+not invoke the game sound APIs before original CRT initialization.
 
-Pending: user's runtime-premise approval; F-specific low-RAM staging ownership
-and bootstrap implementation; selected cue/loader lifecycle; actual emulator/game
-execution. This document authorizes none of those changes by itself.
+On supported 2 MiB alias detection or a recoverable helper-load failure, F's
+bootstrap explicitly restores BIOS SetMem2 and continues the unpatched original.
+Unknown target/preimage mismatch halts rather than running an unverified patch.
+This corrects the predecessor's lack of an explicit SetMem2 fallback. Probe
+coverage concerns the documented emulator 2/8 MiB mapping, not arbitrary physical
+hardware. No global OS/emulator setting change is implied by building the image.
+
+## Evidence and unresolved gates
+
+Self-authored bootstrap CPU-model tests cover emitted instructions, fault paths,
+CRC and 2/8 MiB synthetic mapping. Current linked FCORE initialization and bounded
+play/tick/stop execute in that model, with native BIOS/sound calls stubbed. They
+check BSS ownership, O32 arguments and unrelated voice-memory preservation, not
+native sound hardware or game execution.
+
+Whole-score preparation now runs while custom tick is unbound, outside a newly
+acquired critical section, then revalidates context before binding. It does not
+force-enable an already-disabled caller. Actual game CPU cost, interrupt behavior,
+VAB/SPU retirement, SE/voice coexistence and transitions remain runtime gates.
+CHD verify and decoded byte-for-byte readback succeeded; neither substitutes for
+those tests. No further memory premise or unrelated game modification is selected.
