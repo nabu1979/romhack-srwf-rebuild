@@ -51,5 +51,22 @@
     ],
     "chd_sha256": "18845d95114a53714cf3b40cc7c58602de07a79a1ee198810369d632e37c8763"
   },
-  "notebook": "notebooks/SRWF_local_build.ipynb"
+  "notebook": "notebooks/SRWF_local_build.ipynb",
+  "colab_validation": {
+    "mode": "mocked cells, no live Colab",
+    "tests": [
+      "syntax and source payload hashes",
+      "Unicode/spaces folder navigation and both file selection",
+      "root traversal bound",
+      "new output copy and completion marker",
+      "destination collision refuses overwrite",
+      "low capacity and identical originals stop before build"
+    ],
+    "runtime_dependencies": {
+      "numpy": "2.3.5",
+      "ipywidgets_if_missing": "8.1.7",
+      "zig": "0.16.0"
+    },
+    "live_android_colab_verified": false
+  }
 }
