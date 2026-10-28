@@ -133,14 +133,24 @@ def words(blob, address):
 
 
 model=types.SimpleNamespace(Machine=Machine)
-def run_cases(aux_length=65536, only_success=False, initial_irq=1):
+def run_cases(aux_length=65536, only_success=False, initial_irq=1, strict_cd=True, candidate_dir=None):
     body=bytes((i*17+3)&255 for i in range(2048));aux=bytes((i*13+7)&255 for i in range(aux_length))
     target=l.exe(body,0x80010000,0x80010000)
     c=dict(chunks=[dict(offset=i,size=len(aux[i:i+0x8000]),crc=zlib.crc32(aux[i:i+0x8000])) for i in range(0,len(aux),0x8000)],entry=0x80010000,gp=0,load=0x80010000,size=len(body),header_crc=zlib.crc32(target[:2048]),
            body_crc=zlib.crc32(body),aux_crc=zlib.crc32(aux),aux_size=len(aux),aux_base=0x80200000,
            header_fields=[l.word(target,o) for o in range(0x10,0x38,4)],
            patches=[(0x80010040,l.word(body,0x40),0x12345678),(0x80010044,l.word(body,0x44),0x87654321)],init_entry=0x80200000)
-    g=l.generate(c);rows=g['rows'];results=[]
+    if candidate_dir is not None:
+        root=Path(candidate_dir);c=json.loads((root/'build.json').read_text())['contract'];aux=(root/'FCORE.BIN').read_bytes();aux_length=len(aux)
+        target=(Path(__file__).resolve().parent.parent/'private/inputs/ps-f/files/SLPS_017.27').read_bytes();body=target[2048:]
+    if candidate_dir is not None and (Path(candidate_dir)/'historical_layout.json').exists():
+        g=json.loads((Path(candidate_dir)/'historical_layout.json').read_text());saved=(Path(candidate_dir)/'FBOOT.EXE').read_bytes()
+        for row in g['rows']:assert struct.unpack_from('<I',saved,2048+row['pc']-l.word(saved,0x18))[0]==row['word']
+        g['exe']=saved
+    else:
+        g=l.generate(c)
+        if candidate_dir is not None:assert g['exe']==(Path(candidate_dir)/'SRWFMOD.EXE').read_bytes()
+    rows=g['rows'];results=[]
     for fault in (('none',) if only_success else ('none','missing_aux','short_aux','corrupt_aux','short_body','bad_header','last_preimage','two_mib','copy_corruption','second_corrupt','first_short','init_failure','corrupt_body')):
         class ProbeMachine(model.Machine):
             def canonical(self,address):
@@ -166,7 +176,7 @@ def run_cases(aux_length=65536, only_success=False, initial_irq=1):
         if fault=='short_body':files['cdrom:\\SLPS_017.27;1']=target[:-1]
         if fault=='bad_header':files['cdrom:\\SLPS_017.27;1']=b'X'+target[1:]
         if fault=='corrupt_body':files['cdrom:\\SLPS_017.27;1']=target[:2048]+b'X'+target[2049:]
-        fd={};nfd=3;irq=initial_irq;flush=0;setmem=[];init_calls=0;mutated=False;steps=0
+        reads=[];fd={};nfd=3;irq=initial_irq;flush=0;setmem=[];init_calls=0;mutated=False;steps=0
         while m.pc not in (c['entry'],g['labels']['diagnostic_stop']):
             steps+=1;assert steps<400000
             if fault=='copy_corruption' and m.pc==g['labels']['copied_crc_begin'] and not mutated:
@@ -202,10 +212,13 @@ def run_cases(aux_length=65536, only_success=False, initial_irq=1):
                     elif n==0x34:
                         assert args[1]+args[2]<=0x80200000, 'BIOS read must stay in low RAM'
                         name,pos=fd[args[0]]
+                        reads.append(dict(name=name,offset=pos,bytes=args[2],sector_aligned=pos%2048==args[2]%2048==0))
                         if 'FCORE' in name:assert args[1]==l.STAGING and args[2]<=32768
-                        chunk=files[name][pos:pos+args[2]]
-                        for i,b in enumerate(chunk):m.put(args[1]+i,b,1)
-                        fd[args[0]][1]+=len(chunk);result=len(chunk)
+                        if strict_cd and (pos%2048 or args[2]%2048):result=-1
+                        else:
+                            chunk=files[name][pos:pos+args[2]]
+                            for i,b in enumerate(chunk):m.put(args[1]+i,b,1)
+                            fd[args[0]][1]+=len(chunk);result=len(chunk)
                     elif n==0x36:del fd[args[0]]
                     else:raise AssertionError('BIOS selector')
                 for r in [1,*range(2,16),24,25]:m.r[r]=0xcafe0000+r
@@ -220,7 +233,7 @@ def run_cases(aux_length=65536, only_success=False, initial_irq=1):
                 if m.pc==g['labels']['probe_write_first']:assert setmem==[8]
                 m.step()
         stores=[x for x in m.writes if x[0] in {p[0] for p in c['patches']}]
-        success=fault=='none'
+        success=fault=='none' and (not strict_cd or aux_length%2048==0)
         assert len(stores)==(len(c['patches']) if success else 0)
         assert not m.load_hazards and not fd
         assert all(m.get(x['pc'])==x['word'] for x in rows if x['pc']!=g['labels']['probe_word']), 'Header/staging cannot overwrite code/data'
@@ -234,16 +247,22 @@ def run_cases(aux_length=65536, only_success=False, initial_irq=1):
         assert init_calls==(1 if success or fault=='init_failure' else 0)
         if entered:assert setmem==([8] if success else [8,2])
         if success:assert flush==2 and all(m.get(p[0])==p[2] for p in c['patches'])
-        results.append(dict(fault=fault,target_entered=entered,patch_stores=len(stores),flushes=flush,probe_words_restored=True,aux_opened=any('FCORE' in n for n in opened)))
+        results.append(dict(fault=fault,target_entered=entered,patch_stores=len(stores),flushes=flush,probe_words_restored=True,aux_opened=any('FCORE' in n for n in opened),reads=reads))
     return dict(aux_length=aux_length,schema='resident-chunk-loader-focused-v1',status='PASS',cases=results,runtime_validated=False,crc_stubbed=True,bios_high_ram_reads=0)
 
 class LoaderTests(unittest.TestCase):
+ def test_v001_nonsector_read_reproduces_fallback(self):
+  p=Path(__file__).resolve().parent.parent/'private/silent_v001/resident'
+  if not p.exists():self.skipTest('private historical artifact absent')
+  r=run_cases(only_success=True,candidate_dir=p);self.assertEqual(r['cases'][0]['patch_stores'],0);self.assertTrue(r['cases'][0]['target_entered'])
+ def test_sector_padded_payload_publishes(self):
+  r=run_cases(45056,True);self.assertEqual(r['cases'][0]['patch_stores'],2)
  def test_fault_matrix(self):self.assertEqual(run_cases()['status'],'PASS')
  def test_disabled_entry(self):self.assertEqual(run_cases(initial_irq=0)['status'],'PASS')
  def test_128k_four_chunks(self):self.assertEqual(run_cases(131072,True)['status'],'PASS')
  def test_actual_emitted_crc(self):
   target=l.exe(bytes(2048),0x80010000,0x80010000)
-  c=dict(chunks=[dict(offset=0,size=4,crc=0)],aux_size=4,aux_base=0x80200000,load=0x80010000,size=2048,header_crc=0,body_crc=0,aux_crc=0,header_fields=[l.word(target,o)for o in range(0x10,0x38,4)],patches=[(0x80010000,0,0)],entry=0x80010000,init_entry=None)
+  c=dict(chunks=[dict(offset=0,size=2048,crc=0)],aux_size=2048,aux_base=0x80200000,load=0x80010000,size=2048,header_crc=0,body_crc=0,aux_crc=0,header_fields=[l.word(target,o)for o in range(0x10,0x38,4)],patches=[(0x80010000,0,0)],entry=0x80010000,init_entry=None)
   g=l.generate(c)
   for length in (0,1,15,16,257,2048):
    data=bytes((i*73+31)&255 for i in range(length));m=Machine({r['pc']:r['word']for r in g['rows']},g['labels']['crc32'])
@@ -258,12 +277,12 @@ class LoaderTests(unittest.TestCase):
  def test_real_original_contract(self):
   p=Path(__file__).resolve().parent.parent/'private/inputs/ps-f/files/SLPS_017.27'
   if not p.exists():self.skipTest('private original absent')
-  target=p.read_bytes();aux=bytes(16)
+  target=p.read_bytes();aux=bytes(2048)
   c=l.make_contract(target,aux,[],init_entry=0x80200000,code_ranges=[(0x80200000,0x80200008)],zero_ranges=[(0x80200008,0x80200010)])
   self.assertEqual(c['patches'],[(0x800671b0,0x24040002,0x24040008)])
   self.assertEqual(c['header_fields'][8],0x801ffff0)
   g=l.generate(c);self.assertLessEqual(g['code_data_bytes'],4096)
-  self.assertEqual(g['helper_name'],'FCORE.BIN;1');self.assertEqual(g['wrapper_name'],'FBOOT.EXE;1')
+  self.assertEqual(g['helper_name'],'FCORE.BIN;1');self.assertEqual(g['wrapper_name'],'SRWFMOD.EXE;1')
   self.assertEqual(l.sha(target),l.ORIGINAL_SHA)
   with self.assertRaises(ValueError):l.make_contract(target,bytes(131076),[],init_entry=0x80200000,code_ranges=[(0x80200000,0x80200004)])
   with self.assertRaises(ValueError):l.make_contract(target,b'X'*16,[],init_entry=0x80200000,code_ranges=[(0x80200000,0x80200008)],zero_ranges=[(0x80200008,0x80200010)])

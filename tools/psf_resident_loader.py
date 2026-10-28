@@ -11,7 +11,7 @@ import struct
 import zlib
 
 ORIGINAL_SHA = '8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d'
-WRAPPER_NAME, TARGET_NAME, HELPER_NAME = 'FBOOT.EXE;1', 'SLPS_017.27;1', 'FCORE.BIN;1'
+WRAPPER_NAME, TARGET_NAME, HELPER_NAME = 'SRWFMOD.EXE;1', 'SLPS_017.27;1', 'FCORE.BIN;1'
 STAGING, BASE, SCRATCH = 0x801e0000, 0x801e8000, 0x801e0000
 REG='zero at v0 v1 a0 a1 a2 a3 t0 t1 t2 t3 t4 t5 t6 t7 s0 s1 s2 s3 s4 s5 s6 s7 t8 t9 k0 k1 gp sp fp ra'.split()
 R={r:i for i,r in enumerate(REG)}
@@ -80,7 +80,7 @@ def make_contract(target, aux, patches, *, init_entry, code_ranges, zero_ranges=
     need((entry,gp,load,size)==(0x800530e4,0,0x80010000,0x135800),'F load geometry')
     need(len(target)==size+2048 and load+size<=STAGING,'Target/staging nonalias')
     need(fields[4:8]==[0,0,0,0] and fields[8:]==[0x801ffff0,0],'F BSS/stack header')
-    need(0<len(aux)<=0x20000 and len(aux)%4==0,'Contiguous highRAM image <=128KiB')
+    need(0<len(aux)<=0x20000 and len(aux)%2048==0,'Sector-aligned highRAM image <=128KiB')
     spans=[]
     for kind,ranges in [('code',code_ranges),('zero',zero_ranges)]:
         for lo,hi in ranges:
@@ -108,7 +108,7 @@ def generate(c, target_name=TARGET_NAME, guard_mode='full'):
     need(1<=len(chunks)<=4 and sum(x['size'] for x in chunks)==c['aux_size'],'Bounded chunk total')
     offset=0
     for x in chunks:
-        need(x['offset']==offset and 0<x['size']<=0x8000 and x['size']%4==0 and 0<=x['crc']<=0xffffffff,'Contiguous aligned chunk')
+        need(x['offset']==offset and 0<x['size']<=0x8000 and x['size']%2048==0 and x['offset']%2048==0 and 0<=x['crc']<=0xffffffff,'Contiguous aligned chunk')
         offset+=x['size']
     need(c['aux_base']==0x80200000 and offset<=0x20000,'Core file bound')
     a=Asm(BASE);a.label('entry');a.add('sp','sp',-FRAME)

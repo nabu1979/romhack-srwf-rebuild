@@ -105,3 +105,5 @@ python tools/ps1_analysis_tests.py
 PS1側の次の限定試験は、[native SPU envelope の近似境界](PS1_ENVELOPE_FEASIBILITY.md)と[共用reverbの接続・安全条件](PS1_EFFECT_FEASIBILITY.md)に基づく。まず元のprofileを維持した単一所有voiceの再生・停止・他のvoiceの保全を確認し、その後に曲全体・SE/voice共存へ進む。host試聴の改善を実機SPUの成功と読み替えない。
 
 曲全体のnative接続・host試験・MIPSリンク・承認済み8MiB常駐配置は[統合境界](PS1_NATIVE_TRIAL.md)を参照。タイトル論理ID49→archive entry45だけを差し替えた試用媒体を生成。4分割をDriveから再取得し、ZIP CRCと内側CHD SHA256まで一致確認した。起動・実音・負荷・SE/voice共存はユーザーの実ゲーム確認待ち。
+
+現在の試用版はv002。v001の無音は[BIOS読込み単位の不具合](TITLE_TRIAL_DIAGNOSIS.md)と特定し修正。v002の媒体・配布整合は検証済みだが実ゲーム再生は未確認。

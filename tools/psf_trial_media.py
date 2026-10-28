@@ -34,7 +34,7 @@ def plan(original,archive,wrapper,core):
  pvd=xa.validate_sector(sec(16),16)
  if pvd[40:72].rstrip()!=b'SLPS_01727' or both(pvd,80)!=TOTAL or both(pvd,158)!=22 or both(pvd,166)!=2048:raise ValueError('F geometry')
  root=bytearray(xa.validate_sector(sec(22),22));rows,used=records(root);by={n:(p,r)for p,r,n in rows}
- if b'FBOOT.EXE;1'in by or b'FCORE.BIN;1'in by:raise ValueError('existing resident names')
+ if b'SRWFMOD.EXE;1'in by or b'FCORE.BIN;1'in by:raise ValueError('existing resident names')
  owners=[]
  for _,r,n in rows:
   if n in [b'\0',b'\1']:continue
@@ -57,21 +57,21 @@ def plan(original,archive,wrapper,core):
    data=bytearray(sec(lo+i)[24:2072]);chunk=payload[i*2048:(i+1)*2048];data[:len(chunk)]=chunk
    if data!=sec(lo+i)[24:2072]:put(lo+i,bytes(data))
  _,tr=by[b'SLPS_017.27;1'];next_lba=FREE[0];added=[]
- for name,payload in [(b'FBOOT.EXE;1',wrapper),(b'FCORE.BIN;1',core)]:
+ for name,payload in [(b'SRWFMOD.EXE;1',wrapper),(b'FCORE.BIN;1',core)]:
   count=(len(payload)+2047)//2048
   if next_lba+count>FREE[1]:raise ValueError('tail capacity')
   for i in range(count):put(next_lba+i,payload[i*2048:(i+1)*2048].ljust(2048,b'\0'),True,i==count-1)
   r=new_record(tr,name,next_lba,len(payload))
   if used+len(r)>2048:raise ValueError('root capacity')
   root[used:used+len(r)]=r;used+=len(r);added.append({'name':name.decode(),'lba':next_lba,'bytes':len(payload),'sha256':sha(payload)});next_lba+=count
- pos,r=by[b'SYSTEM.CNF;1'];lo=both(r,2);size=both(r,10);data=bytearray(xa.validate_sector(sec(lo),lo));old=data[:size];new=old.replace(b'SLPS_017.27;1',b'FBOOT.EXE;1')
+ pos,r=by[b'SYSTEM.CNF;1'];lo=both(r,2);size=both(r,10);data=bytearray(xa.validate_sector(sec(lo),lo));old=data[:size];new=old.replace(b'SLPS_017.27;1',b'SRWFMOD.EXE;1')
  if old==new:raise ValueError('boot text')
  data[:size]=new.ljust(size,b'\0');put(lo,bytes(data));root[pos+10:pos+18]=bi(len(new));put(22,bytes(root))
  report={'source_sha256':SHA,'archive_sha256':sha(archive),'added':added,'changed_sectors':sorted(patch),'unchanged_original_exe':True,'unchanged_audio_from_lba':214414,'preserved_final_gap_sector':214413,'status':'sector plan, not runtime validation'}
  return patch,report
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--archive',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();root=Path('private');source=root/'inputs/ps-f/disc.bin';original=source.read_bytes();patch,r=plan(original,a.archive.read_bytes(),(root/'resident_candidate/FBOOT.EXE').read_bytes(),(root/'resident_candidate/FCORE.BIN').read_bytes())
+ p=argparse.ArgumentParser();p.add_argument('--archive',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();root=Path('private');source=root/'inputs/ps-f/disc.bin';original=source.read_bytes();patch,r=plan(original,a.archive.read_bytes(),(root/'resident_candidate/SRWFMOD.EXE').read_bytes(),(root/'resident_candidate/FCORE.BIN').read_bytes())
  with a.out.open('xb')as f:
   for l in range(TOTAL):f.write(patch.get(l,original[l*RAW:(l+1)*RAW]))
  # Full exact reread, not only the intended patch buffers.

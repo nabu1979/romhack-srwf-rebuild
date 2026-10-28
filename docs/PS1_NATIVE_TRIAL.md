@@ -44,19 +44,19 @@ before publication. An already interrupt-disabled caller is not forcibly enabled
 ## Candidate and verification
 
 Authoritative private records: `private/resident_candidate/build.json` and
-`private/title_trial_v001/verified_manifest.json`. The verified candidate is:
+`private/title_trial_v002/verified_manifest.json`. The verified candidate is:
 
 | Item | Bytes | SHA256 |
 | --- | ---: | --- |
-| FCORE.BIN | 43,088 | `b0978fc80d780b4bcbb478c0c9acb3af8a2bbd0407e8f54e26c36f4bc38942c0` |
-| FBOOT.EXE | 38,912 | `c65df24f87fcf1e626e0e64c16c41d7ce4fd1141c5e14a659f8879515c2e118d` |
-| Trial CHD | 327,354,239 | `5b4235dab2e240fb1d6bbb0ab2b70228874e5cb3b4c649fd09dce882f3805f84` |
+| FCORE.BIN | 45,056 | `eae3ae608af8be25a9eacc98123a0868d35cd75f9965481a8ed3a70142dda6cc` |
+| SRWFMOD.EXE | 38,912 | `32b752a4c6da14726780857870cdfc901c00a557e69c76bbc1decffe67641451` |
+| Trial CHD | 327,354,233 | `a3f096e9d3234aa0cbe5773d152f013ca74b970246973a9af2d3df2504f586d0` |
 
 The bootstrap contract contains 20 guarded instruction patches (including hook
 words and SetMem argument); this is not 20 independent functional hook sites.
 CHD verify/extract succeeded. Decoded raw SHA256
 `78c845788980f5dec1d72af735b14324605a00af3553508bf832c0a21601ea3a`
-exactly matches the authored raw image. Re-extracted FCORE/FBOOT match the table;
+exactly matches the authored raw image. Re-extracted FCORE/SRWFMOD match the table;
 SLPS_017.27 remains byte-identical to original SHA256
 `8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d`.
 Extracted BGM.BIN is 13,831,376 B, SHA256
@@ -86,3 +86,5 @@ Source-derived ADSR fit has not been heard through this game. LFO is approximate
 release voices cease receiving custom CC/LFO updates. This first trial is dry:
 source DSP/reverb is not reproduced. These limitations are not presumed unavoidable
 hardware differences. User runtime evidence is required before native acceptance.
+
+The v001 BIOS-sector defect and source of its silent fallback are documented in [diagnosis](TITLE_TRIAL_DIAGNOSIS.md). v002 pads the file itself and ISO length to45,056 B; every read offset/length is sector-aligned. Actual final extracted wrapper/core pass the strict13-case BIOS-boundary model. Core CRC instructions run over all45,056 bytes in946,185 synthetic MIPS steps; this is not a gameplay or cycle-budget measurement.

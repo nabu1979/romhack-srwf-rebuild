@@ -15,7 +15,7 @@ def elf_image(data):
   name=names[r[0]:].split(b'\0')[0].decode();sections[name]=r
  alloc=[r for r in rows if r[2]&2 and r[5]];base=min(r[3]for r in alloc);end=max(r[3]+r[5]for r in alloc)
  if base!=0x80200000 or end>base+0x20000:raise ValueError('resident range')
- out=bytearray((end-base+15)&~15)
+ out=bytearray((end-base+2047)&~2047)
  for r in alloc:
   if r[1]==1:out[r[3]-base:r[3]-base+r[5]]=data[r[4]:r[4]+r[5]]
   elif r[1]!=8:raise ValueError('unsupported allocated section')
@@ -40,6 +40,6 @@ def main():
  for addr,dest in [(0x800fabb0,'srwf_native_tick_tail'),(0x800ff4c0,'srwf_native_alloc_exit')]:
   patch(addr,dest,False);patches.append((addr+4,struct.unpack_from('<I',target,addr+4-0x80010000+0x800)[0],0))
  t=sections['.text'];c=make_contract(target,image,patches,init_entry=symbols['srwf_psf_init'],code_ranges=[(t[3],t[3]+t[5])],zero_ranges=[(symbols['__bss_start'],symbols['__bss_end'])])
- g=generate(c);wrapper=g['exe'];(out/'FCORE.BIN').write_bytes(image);(out/'FBOOT.EXE').write_bytes(wrapper)
+ g=generate(c);wrapper=g['exe'];(out/'FCORE.BIN').write_bytes(image);(out/'SRWFMOD.EXE').write_bytes(wrapper)
  report={'status':'private candidate only; not installed or game-tested','contract':c,'symbols':symbols,'wrapper_sha256':hashlib.sha256(wrapper).hexdigest(),'wrapper_bytes':len(wrapper)};(out/'build.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps({'image_bytes':len(image),'wrapper_bytes':len(wrapper),'patches':len(c['patches']),'status':report['status']}))
 if __name__=='__main__':main()

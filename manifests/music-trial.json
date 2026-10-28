@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "title_trial_ready_game_runtime_unverified",
+  "status": "v002_title_trial_ready_after_confirmed_v001_loader_failure_game_runtime_unverified",
   "trial": {
     "title": "正調 ミオのじょんがら節",
     "user_label": 32,
@@ -158,28 +158,28 @@
     "resident_proposal": "docs/PS1_RESIDENT_PROPOSAL.md",
     "expanded_ram_approval": "approved by user1793161429.884039; implemented in trial",
     "regression_tests": {
-      "python": 75,
+      "python": 77,
       "python_skipped": 1,
       "ps1_seq": 5,
       "native_ownership_sanitizer_suites": 3
     },
-    "resident_payload_bytes": 43088,
+    "resident_payload_bytes": 45056,
     "bootstrap_bytes": 38912,
     "runtime_patch_count": 20
   },
   "title_trial": {
-    "chd_sha256": "5b4235dab2e240fb1d6bbb0ab2b70228874e5cb3b4c649fd09dce882f3805f84",
-    "chd_bytes": 327354239,
-    "decoded_raw_sha256": "78c845788980f5dec1d72af735b14324605a00af3553508bf832c0a21601ea3a",
+    "chd_sha256": "a3f096e9d3234aa0cbe5773d152f013ca74b970246973a9af2d3df2504f586d0",
+    "chd_bytes": 327354233,
+    "decoded_raw_sha256": "3ba6e21621a6c13aaf5fd15ac9f299360c31bf14ab83d3993d33aa5dafd26bcb",
     "decoded_matches_authored_raw": true,
     "extracted_files": {
-      "FBOOT.EXE;1": {
+      "SRWFMOD.EXE;1": {
         "bytes": 38912,
-        "sha256": "c65df24f87fcf1e626e0e64c16c41d7ce4fd1141c5e14a659f8879515c2e118d"
+        "sha256": "32b752a4c6da14726780857870cdfc901c00a557e69c76bbc1decffe67641451"
       },
       "FCORE.BIN;1": {
-        "bytes": 43088,
-        "sha256": "b0978fc80d780b4bcbb478c0c9acb3af8a2bbd0407e8f54e26c36f4bc38942c0"
+        "bytes": 45056,
+        "sha256": "eae3ae608af8be25a9eacc98123a0868d35cd75f9965481a8ed3a70142dda6cc"
       },
       "SLPS_017.27;1": {
         "bytes": 1269760,
@@ -188,6 +188,10 @@
       "BGM.BIN;1": {
         "bytes": 13831376,
         "sha256": "e0f07c227848a01d9505ff33c35a5f6d39f3dc463e03a5e2c9f9058d31b6c384"
+      },
+      "SYSTEM.CNF;1": {
+        "bytes": 60,
+        "sha256": "13576df0207b4dd9e4a96278b28ca2664eca2c304138aeb38e31a14db26eb870"
       }
     },
     "runtime_patch_count": 20,
@@ -195,18 +199,30 @@
     "selected_logical_id": 49,
     "selected_archive_entry": 45,
     "requires_8MiB": true,
-    "filename": "SRW_F_MIO_TRIAL_v001.chd",
-    "boot_file": "FBOOT.EXE;1",
+    "filename": "SRW_F_MIO_TRIAL_v002.chd",
+    "boot_file": "SRWFMOD.EXE;1",
+    "expected_serial": "SRWFMODEXE",
+    "runtime_serial_verified": false,
     "cold_boot_required": true,
-    "original_savestate_must_not_be_loaded": true,
-    "user_title_state_message": "1793162394.253339"
+    "original_savestate_must_not_be_loaded": true
   },
   "delivery_verification": {
     "all_four_drive_parts_sha256_match": true,
-    "reassembled_zip_sha256": "15d40cf15c13311b226da8aef8e1f9cd0e52586f99c9cacf63770da9f124234b",
+    "reassembled_zip_sha256": "18516c16b86177c10bae11a7e89513be86bcf6365f7426f1e77fa99d46c097de",
     "zip_crc_passed": true,
-    "inner_chd_sha256": "5b4235dab2e240fb1d6bbb0ab2b70228874e5cb3b4c649fd09dce882f3805f84",
-    "game_runtime_verified": false,
-    "drive_manifest_uploaded": false
+    "inner_chd_sha256": "a3f096e9d3234aa0cbe5773d152f013ca74b970246973a9af2d3df2504f586d0",
+    "game_runtime_verified": false
+  },
+  "loader_correction": {
+    "document": "docs/TITLE_TRIAL_DIAGNOSIS.md",
+    "v001_failure_state_sha256": "305c335803ab733ce321635f381816516229deb3640d0dacb9d20859a07a25cb",
+    "chunk_sizes": [
+      32768,
+      12288
+    ],
+    "strict_actual_artifact_cases": 13,
+    "all_core_crc_instructions_executed": 946185,
+    "independently_reviewed": true,
+    "game_runtime_verified": false
   }
 }

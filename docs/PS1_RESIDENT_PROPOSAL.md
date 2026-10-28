@@ -10,8 +10,8 @@ This document itself grants no additional permission.
 
 ## Selected placement and lifetime
 
-FCORE.BIN resides at 0x80200000 and occupies 43,088 B including explicit BSS,
-SHA256 `b0978fc80d780b4bcbb478c0c9acb3af8a2bbd0407e8f54e26c36f4bc38942c0`.
+FCORE.BIN resides at 0x80200000 and occupies 45,056 B including explicit BSS,
+SHA256 `eae3ae608af8be25a9eacc98123a0868d35cd75f9965481a8ed3a70142dda6cc`.
 The original 2 MiB heap/stack and native 512 KiB SPU allocation discipline remain.
 Original VAB header pointers are retained by SsVabOpenHead, so the selected VH
 stays in its original loader buffer rather than being reused after sample upload.
@@ -21,7 +21,7 @@ The selected title cue is logical49 → archive entry45, identified from the use
 save-state by complete SEQ and immutable VH matching, not by soundtrack numbering.
 See [native trial and verified media identity](PS1_NATIVE_TRIAL.md). The resident
 manifest is `private/resident_candidate/build.json`; decoded media readback is
-`private/title_trial_v001/verified_manifest.json`.
+`private/title_trial_v002/verified_manifest.json`.
 
 ## F-specific geometry and reset point
 
@@ -50,7 +50,7 @@ computed writes, overlays or indirect calls.
 ## Implemented bootstrap contract
 
 `tools/psf_resident_loader.py` adapts the self-authored NEW loader's structure,
-not its game addresses. FBOOT.EXE is 38,912 B. Boot-only low staging is
+not its game addresses. SRWFMOD.EXE is 38,912 B. Boot-only low staging is
 0x801e0000..0x801e8000; wrapper is 0x801e8000..0x801e9000. It loads
 SLPS_017.27 and FCORE.BIN using bounded chunks, verifies target geometry and CRC,
 and performs a reversible uncached four-bank alias probe with two patterns and
@@ -63,7 +63,7 @@ handoff to the original entry. Initializer touches only resident state and does
 not invoke the game sound APIs before original CRT initialization.
 
 On supported 2 MiB alias detection or a recoverable helper-load failure, F's
-bootstrap explicitly restores BIOS SetMem2 and continues the unpatched original.
+bootstrap explicitly restores BIOS SetMem2 and continues the unpatched original executable. The replaced END-only title SEQ is still silent; this does not restore original music.
 Unknown target/preimage mismatch halts rather than running an unverified patch.
 This corrects the predecessor's lack of an explicit SetMem2 fallback. Probe
 coverage concerns the documented emulator 2/8 MiB mapping, not arbitrary physical
@@ -83,3 +83,5 @@ force-enable an already-disabled caller. Actual game CPU cost, interrupt behavio
 VAB/SPU retirement, SE/voice coexistence and transitions remain runtime gates.
 CHD verify and decoded byte-for-byte readback succeeded; neither substitutes for
 those tests. No further memory premise or unrelated game modification is selected.
+
+The v001 BIOS-sector defect and source of its silent fallback are documented in [diagnosis](TITLE_TRIAL_DIAGNOSIS.md). v002 pads the file itself and ISO length to45,056 B; every read offset/length is sector-aligned. Actual final extracted wrapper/core pass the strict13-case BIOS-boundary model. Core CRC instructions run over all45,056 bytes in946,185 synthetic MIPS steps; this is not a gameplay or cycle-budget measurement.
