@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "v004_improved_dry_battle_coexistence_priority_waiting_cue_evidence",
+  "status": "dry_battle_v005_delivered_actual_coexistence_pending",
   "trial": {
     "title": "\u6b63\u8abf \u30df\u30aa\u306e\u3058\u3087\u3093\u304c\u3089\u7bc0",
     "user_label": 32,
@@ -292,10 +292,78 @@
     }
   },
   "next_gate": {
-    "user_message": "1793173806.804269",
-    "priority": "actual battle voice and SE coexistence before reverb",
-    "required_evidence": "battle-before diagnostic state and unit/weapon; regular memory-card save if used for cold-boot trial",
+    "priority": "actual battle music/voice/SE coexistence, return and next battle",
+    "observed_cue": 14,
+    "archive_entry": 14,
+    "weapon": "\u30ed\u30b1\u30c3\u30c8\u30d1\u30f3\u30c1",
     "old_state_on_new_media": false,
-    "reverb_media": "interrupted and unpublished; excluded from next trial"
+    "reverb_media": "paused, excluded"
+  },
+  "battle_trial": {
+    "chd_sha256": "512e1de957a5840683af56a6168bf6401d0bfbddf69734815751b1b40a78c09d",
+    "chd_bytes": 327348440,
+    "decoded_raw_sha256": "c116b0ed19fdefa1e8115aaa3ba9c53befd71fcbf839e2bb5d62b6d3021458bb",
+    "decoded_matches_authored_raw": true,
+    "extracted_files": {
+      "SRWFMOD.EXE;1": {
+        "bytes": 38912,
+        "sha256": "fe84623d896424139b84697485ef9b57c904e04c7084833224f81e6b85e84103"
+      },
+      "FCORE.BIN;1": {
+        "bytes": 45056,
+        "sha256": "eae3ae608af8be25a9eacc98123a0868d35cd75f9965481a8ed3a70142dda6cc"
+      },
+      "SLPS_017.27;1": {
+        "bytes": 1269760,
+        "sha256": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d"
+      },
+      "BGM.BIN;1": {
+        "bytes": 13831376,
+        "sha256": "3260fe5c28d789222bcad211566ccff292efd9f98be3e9585e15e997962b2906"
+      },
+      "SYSTEM.CNF;1": {
+        "bytes": 60,
+        "sha256": "13576df0207b4dd9e4a96278b28ca2664eca2c304138aeb38e31a14db26eb870"
+      }
+    },
+    "runtime_patch_count": 21,
+    "game_execution_tested": false,
+    "selected_logical_id": 14,
+    "selected_archive_entry": 14,
+    "requires_8MiB": true,
+    "filename": "SRW_F_MIO_BATTLE_v005.chd",
+    "evidence": "manifests/battle-trial-evidence.json",
+    "reverb_change": false
+  },
+  "battle_delivery": {
+    "status": "verified",
+    "folder_name": "mio-battle-trial-v005-20261028",
+    "parts": [
+      {
+        "name": "SRW_F_MIO_BATTLE_v005.zip.001",
+        "bytes": 104857600,
+        "sha256": "5d52257928b7f879b94b3cf3d755981f52aa03dcf06d527a4895c310fde695d0"
+      },
+      {
+        "name": "SRW_F_MIO_BATTLE_v005.zip.002",
+        "bytes": 104857600,
+        "sha256": "5aceebd1b03a92e0146ee26bcb0759a56514cefd7bca6d290c0e8d9782a882bc"
+      },
+      {
+        "name": "SRW_F_MIO_BATTLE_v005.zip.003",
+        "bytes": 104857600,
+        "sha256": "6ee1cfcdd6d214af44e58d72ba3e6261537a34976ad777771af6048101e5e9ba"
+      },
+      {
+        "name": "SRW_F_MIO_BATTLE_v005.zip.004",
+        "bytes": 12775788,
+        "sha256": "a8d0a65003c2a694b81d24b248bdd0d6f7fbd0dce5eca4a5dafba61c6966e977"
+      }
+    ],
+    "zip_crc_pass": true,
+    "chd_sha256": "512e1de957a5840683af56a6168bf6401d0bfbddf69734815751b1b40a78c09d",
+    "readme_exact": true,
+    "all_five_files_private": true,
+    "game_audio_verified": false
   }
 }

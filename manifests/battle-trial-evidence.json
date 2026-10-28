@@ -1,0 +1,172 @@
+{
+  "identity": {
+    "logical_cue": 14,
+    "archive_entry": 14,
+    "record_bytes": 276500,
+    "extent": [
+      3675332,
+      3951832
+    ],
+    "sequence_bytes": 23420,
+    "vh_bytes": 9248,
+    "vb_bytes": 243824,
+    "seq_sha256": "e7cae9656075894fd99c7dd15dd950eaebf950d8a5894a26ebd3b62845cf57ce",
+    "runtime_seq_exact": true,
+    "runtime_vh_only_native_reserved_fields": true,
+    "replacement_bytes": 119476,
+    "replacement_fits": true,
+    "weapon": "\u30ed\u30b1\u30c3\u30c8\u30d1\u30f3\u30c1",
+    "unit": "\u30de\u30b8\u30f3\u30ac\u30fcZ",
+    "pilot": "\u515c\u7532\u5150",
+    "state_sha256": "1f8b7743a290eb4849950ef283e20b1cf9d6032bb6d3a27f4d1c09cffee1c571"
+  },
+  "audit": {
+    "patch": [
+      2148597824,
+      3951716,
+      3794692
+    ],
+    "archive": [
+      {
+        "entry": 14,
+        "start": 3675332,
+        "old_end": 3951832,
+        "new_end": 3794808,
+        "vh": 3675368,
+        "vb": 3691272,
+        "vb_length": 103536
+      }
+    ],
+    "other_79_records_identical": true,
+    "core_identical_to_v004": true,
+    "native_load": {
+      "fixed": true,
+      "select_steps": 126,
+      "cd": [
+        {
+          "off": 3674112,
+          "length": 120696,
+          "dst": "0x801c0000"
+        }
+      ],
+      "copies": [
+        {
+          "src": "0x1c04c4",
+          "dst": "0x1a0000",
+          "length": 15940
+        }
+      ],
+      "transfers": [
+        {
+          "src": "0x1c4308",
+          "length": 103536,
+          "sha256": "b73d20bb1afccd331a5872a9e48896c86856430b3757dea4508d98c487d92451"
+        }
+      ],
+      "native_calls": [
+        {
+          "pc": "0x80101b38",
+          "args": [
+            2149187620,
+            4294967295,
+            2149319876
+          ]
+        },
+        {
+          "pc": "0x801022f8",
+          "args": [
+            2149335816,
+            103552,
+            1
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "command": "0x1000000",
+          "steps": 74,
+          "load_state": 1,
+          "queue": 1,
+          "pending": 0,
+          "bank1": 0
+        },
+        {
+          "command": "0x1010000",
+          "steps": 4580,
+          "load_state": 2,
+          "queue": 0,
+          "pending": 103536,
+          "bank1": 1
+        }
+      ],
+      "load_state": 2,
+      "pending": 103536,
+      "bank1": 1,
+      "vab_size": 103536,
+      "load_hazards": [],
+      "allocation": "0x173f0",
+      "stubbed": [
+        "CDread synchronous exact bytes",
+        "RAMcopy synchronous exact bytes",
+        "CDcopy polls immediate success",
+        "SPU address/DMA/completed hardware"
+      ]
+    },
+    "limits": "Original CPU instructions; CD copy/polls and SPU DMA stubs. Not battle game playback.",
+    "disc_bin_payload_readback": {
+      "BGM.BIN;1": {
+        "bytes": 13831376,
+        "sha256": "3260fe5c28d789222bcad211566ccff292efd9f98be3e9585e15e997962b2906",
+        "lba": 1330
+      },
+      "FCORE.BIN;1": {
+        "bytes": 45056,
+        "sha256": "eae3ae608af8be25a9eacc98123a0868d35cd75f9965481a8ed3a70142dda6cc",
+        "lba": 214283
+      },
+      "SRWFMOD.EXE;1": {
+        "bytes": 38912,
+        "sha256": "fe84623d896424139b84697485ef9b57c904e04c7084833224f81e6b85e84103",
+        "lba": 214264
+      },
+      "SLPS_017.27;1": {
+        "bytes": 1269760,
+        "sha256": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d",
+        "lba": 74441
+      }
+    }
+  },
+  "media": {
+    "chd_sha256": "512e1de957a5840683af56a6168bf6401d0bfbddf69734815751b1b40a78c09d",
+    "chd_bytes": 327348440,
+    "decoded_raw_sha256": "c116b0ed19fdefa1e8115aaa3ba9c53befd71fcbf839e2bb5d62b6d3021458bb",
+    "decoded_matches_authored_raw": true,
+    "extracted_files": {
+      "SRWFMOD.EXE;1": {
+        "bytes": 38912,
+        "sha256": "fe84623d896424139b84697485ef9b57c904e04c7084833224f81e6b85e84103"
+      },
+      "FCORE.BIN;1": {
+        "bytes": 45056,
+        "sha256": "eae3ae608af8be25a9eacc98123a0868d35cd75f9965481a8ed3a70142dda6cc"
+      },
+      "SLPS_017.27;1": {
+        "bytes": 1269760,
+        "sha256": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d"
+      },
+      "BGM.BIN;1": {
+        "bytes": 13831376,
+        "sha256": "3260fe5c28d789222bcad211566ccff292efd9f98be3e9585e15e997962b2906"
+      },
+      "SYSTEM.CNF;1": {
+        "bytes": 60,
+        "sha256": "13576df0207b4dd9e4a96278b28ca2664eca2c304138aeb38e31a14db26eb870"
+      }
+    },
+    "runtime_patch_count": 21,
+    "game_execution_tested": false,
+    "selected_logical_id": 14,
+    "selected_archive_entry": 14,
+    "requires_8MiB": true
+  }
+}

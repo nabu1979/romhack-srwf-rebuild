@@ -23,7 +23,7 @@ def elf_image(data):
  return bytes(out),sections
 
 def main():
- a=argparse.ArgumentParser();a.add_argument('--zig',required=True);a.add_argument('--archive',type=Path,required=True);a=a.parse_args();root=Path.cwd();out=root/'private/resident_candidate';out.mkdir(exist_ok=True)
+ a=argparse.ArgumentParser();a.add_argument('--zig',required=True);a.add_argument('--archive',type=Path,required=True);a.add_argument('--entry',type=int,default=45);a.add_argument('--out',type=Path,default=Path('private/resident_candidate'));a=a.parse_args();root=Path.cwd();out=a.out.resolve();out.mkdir(exist_ok=True)
  env=dict(os.environ,ZIG_LOCAL_CACHE_DIR=str(root/'private/zig-cache'),ZIG_GLOBAL_CACHE_DIR=str(root/'private/zig-global-cache'))
  flags=['-target','mipsel-freestanding','-mcpu=mips1','-msoft-float','-ffreestanding','-fno-builtin','-fno-stack-protector','-Os','-G0','-mno-abicalls','-fno-pic','-fno-unwind-tables','-fno-asynchronous-unwind-tables','-Idriver']
  score=(root/'private/native_trial_data/score.sfsc').read_bytes();src=out/'score.c';src.write_text('const unsigned char srwf_resident_score[]={'+','.join(map(str,score))+'};\nconst unsigned srwf_resident_score_size='+str(len(score))+';\n')
@@ -40,7 +40,7 @@ def main():
  for addr,dest in [(0x80054b2c,'srwf_psf_play'),(0x80054afc,'srwf_psf_all_key_off'),(0x80054cc0,'srwf_psf_pause'),(0x80054ca8,'srwf_psf_resume')]+[(x,'srwf_psf_volume')for x in [0x80054184,0x800545c0,0x80054af4,0x80054bd0,0x80054dc8]]+[(x,'srwf_psf_stop')for x in [0x80054190,0x800545cc,0x80054dd4]]+[(x,'srwf_psf_close')for x in [0x8005419c,0x800545d8,0x80054de0]]:patch(addr,dest,True)
  for addr,dest in [(0x800fabb0,'srwf_native_tick_tail'),(0x800ff4c0,'srwf_native_alloc_exit')]:
   patch(addr,dest,False);patches.append((addr+4,struct.unpack_from('<I',target,addr+4-0x80010000+0x800)[0],0))
- patches.append(embedded_index_patch(target,(root/'private/inputs/ps-f/files/BGM.BIN').read_bytes(),a.archive.read_bytes()))
+ patches.append(embedded_index_patch(target,(root/'private/inputs/ps-f/files/BGM.BIN').read_bytes(),a.archive.read_bytes(),entry=a.entry))
  t=sections['.text'];c=make_contract(target,image,patches,init_entry=symbols['srwf_psf_init'],code_ranges=[(t[3],t[3]+t[5])],zero_ranges=[(symbols['__bss_start'],symbols['__bss_end'])])
  g=generate(c);wrapper=g['exe'];(out/'FCORE.BIN').write_bytes(image);(out/'SRWFMOD.EXE').write_bytes(wrapper)
  report={'status':'private candidate only; not installed or game-tested','contract':c,'symbols':symbols,'wrapper_sha256':hashlib.sha256(wrapper).hexdigest(),'wrapper_bytes':len(wrapper)};(out/'build.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps({'image_bytes':len(image),'wrapper_bytes':len(wrapper),'patches':len(c['patches']),'status':report['status']}))

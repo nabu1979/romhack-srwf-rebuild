@@ -27,7 +27,7 @@ def embedded_index_patch(target, original, trial, entry=45):
  if hashlib.sha256(original).hexdigest()!=SHA:raise ValueError('exact original BGM')
  if hashlib.sha256(target).hexdigest()!='8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d':raise ValueError('exact original executable')
  table_size=struct.unpack_from('<I',original)[0]
- if table_size!=640 or entry!=45 or len(trial)!=len(original):raise ValueError('bounded identified title archive')
+ if table_size!=640 or not 0<=entry<80 or len(trial)!=len(original):raise ValueError('bounded identified title archive')
  table_address=0x8010ffcc;offset=table_address-0x80010000+2048
  if target[offset:offset+table_size]!=original[:table_size]:raise ValueError('EXE/archive duplicate table mismatch')
  word_offset=entry*8+4

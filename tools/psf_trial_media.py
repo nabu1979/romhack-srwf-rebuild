@@ -71,7 +71,7 @@ def plan(original,archive,wrapper,core):
  return patch,report
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--archive',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();root=Path('private');source=root/'inputs/ps-f/disc.bin';original=source.read_bytes();patch,r=plan(original,a.archive.read_bytes(),(root/'resident_candidate/SRWFMOD.EXE').read_bytes(),(root/'resident_candidate/FCORE.BIN').read_bytes())
+ p=argparse.ArgumentParser();p.add_argument('--archive',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--resident',type=Path,default=Path('private/resident_candidate'));a=p.parse_args();root=Path('private');source=root/'inputs/ps-f/disc.bin';original=source.read_bytes();patch,r=plan(original,a.archive.read_bytes(),(a.resident/'SRWFMOD.EXE').read_bytes(),(a.resident/'FCORE.BIN').read_bytes())
  with a.out.open('xb')as f:
   for l in range(TOTAL):f.write(patch.get(l,original[l*RAW:(l+1)*RAW]))
  # Full exact reread, not only the intended patch buffers.
