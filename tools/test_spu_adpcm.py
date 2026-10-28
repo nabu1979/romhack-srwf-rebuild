@@ -34,4 +34,11 @@ class CodecTests(unittest.TestCase):
   with self.assertRaises(ValueError):loop_plan(10000,1,9998,10)
  def test_oneshot_silence(self):
   data,p=encode_oneshot([10000]*29,100);out=decode_playback(data,280);self.assertEqual(out[56:],[0]*224)
+ def test_oneshot_retires_instead_of_silent_loop(self):
+  data,p=encode_oneshot([10000]*29,100)
+  self.assertEqual(data[-16:],bytes([0,1])+bytes(14))
+  self.assertTrue(p['natural_stop']);self.assertEqual(p['terminal_flags'],1)
+  old=data[:-15]+bytes([7])+data[-14:]
+  self.assertEqual(decode_playback(old,280),decode_playback(data,280))
+  self.assertFalse(data[-15]&2);self.assertTrue(old[-15]&2)
 if __name__=='__main__':unittest.main(verbosity=2)

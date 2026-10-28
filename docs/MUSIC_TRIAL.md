@@ -106,7 +106,7 @@ PS1側の次の限定試験は、[native SPU envelope の近似境界](PS1_ENVEL
 
 曲全体のnative接続・host試験・MIPSリンク・承認済み8MiB常駐配置は[統合境界](PS1_NATIVE_TRIAL.md)を参照。タイトル論理ID49→archive entry45だけを差し替えた試用媒体を生成。4分割をDriveから再取得し、ZIP CRCと内側CHD SHA256まで一致確認した。起動・実音・負荷・SE/voice共存はユーザーの実ゲーム確認待ち。
 
-現在の試用版はv003。v001のBIOS読込み単位違反とv002のEXE内BGM索引不一致を[原因別に検証・修正](TITLE_TRIAL_DIAGNOSIS.md)。v003の媒体・配布整合とnative音源ロード/最初のKeyOn命令モデルは検証済みだが、実ゲーム再生は未確認。
+初発音を確認した試用版はv003。v001のBIOS読込み単位違反とv002のEXE内BGM索引不一致を[原因別に検証・修正](TITLE_TRIAL_DIAGNOSIS.md)。v003の媒体・配布整合とnative音源ロード/最初のKeyOn命令モデルは検証済みだが、v003の実ゲーム初発音は後述のユーザー報告で確認済み。
 
 ## v003の初発音と残る音域／パート欠落感
 
@@ -134,4 +134,16 @@ PS1側の次の限定試験は、[native SPU envelope の近似境界](PS1_ENVEL
 
 原版との差の主な説明は、現行ドライバで未実装のDSP戻り成分であることを対照が支持する。**録音から全note／楽器が完全と証明したわけではない。** 包絡変化cosineはhost0.738、原版full0.514。最良affine合わせは参照時刻≒録音時刻×0.996＋0.4秒、早期／後期の独立shift fitにも約0.38%の緩いdriftがある。AAC/mono録音、参照の近似、60Hz仮定を含むため、テンポ完全一致・ハード由来と断定しない。
 
-次は再生中stateのdrop/steal/EGとnative reverb depth/EONを確認する。[既存効果監査](PS1_EFFECT_FEASIBILITY.md)の最小候補は、元profile/depth/work領域を変えず、所有する試験BGM toneのnative EONだけを使う比較。ただしdepth0では無効で、二値sendはSSの3段階sendとfx2そのものを再現しない。SE/ボイスの共有回路を勝手に変更せず、state確認前に新媒体は作らない。
+再生中stateのdrop/steal/EGとnative reverb depth/EONを確認した（下記）。[既存効果監査](PS1_EFFECT_FEASIBILITY.md)の最小候補は、元profile/depth/work領域を変えず、所有する試験BGM toneのnative EONだけを使う比較。ただしdepth0では無効で、二値sendはSSの3段階sendとfx2そのものを再現しない。SE/ボイスの共有回路を勝手に変更せず、残響比較は下記の発音枠欠陥を修正した後に分離して扱う。
+
+## v004: 単発音の無音ループと発音枠占有を修正
+
+ユーザー提供の再生state（Slack1793170919.360289、SRWFMODEXE_1.sav、SHA256 `c8eb8c87bd0aec23a9e603b42409b958a8c154ded25d346128ab87c678470d80`）を解析。21hookとVB全体がv003に一致。予定gate11に対し有効voice7、3音は発音118–141ms後でgateが44–67ms残るのに再割当済みだった。累積stolen1828は自然退役も含むため欠損音数とは解釈しない。
+
+**直接確認した欠陥**：one-shot末尾がflag7（end/repeat/loop-start）の無音blockで、鳴り終わってもEGと発音枠を保持した。終端addressに12voiceあり、EG>0は11voice（残る1voiceはEG0/Offなので除外）。原作allocator実命令の対照で、active voice13と無音release voice2だけを候補にするとactive13を奪う。release2のEGだけ0にするとfree2を選択する。priority変更ではなく、単発音を自然停止させる最小修正を選ぶ。
+
+[DuckStation SPU実装](https://github.com/stenzek/duckstation/blob/master/src/core/spu.cpp)のSampleVoice/ForceOffでは、通常ADPCMのendかつ非repeatでEG0/Offになる。v004では**9サンプルの終端flag7→1だけ**変更。全decoded PCM一致、forward-loop音色、VH、score、resident code、priority、reverb profile/depth/EONは不変。新規変換も`encode_oneshot`を修正し、既存変換物用`retire_oneshot_tails.py`は全sample hash・geometry・末尾構造を照合してから9byteだけを変更する。
+
+検証：Python85件pass（1skip）、実媒体CHD検証・再抽出raw全一致・抽出21hook/13faultcases、全PCM一致、同voice再割当後の旧gate-offが世代照合で拒否され他音のrecord/shadow/KON/KOFを変更しないC検査（ASAN/UBSAN、LSanは環境制約で無効）。原作allocator検査は実命令モデルであり、修正版の実SPU出音を実行した証拠ではない。
+
+再現：`python tools/verify_psf_allocator_tails.py --ram <private playing RAM>`。修正metadataは[one-shot修正](../manifests/oneshot-retirement.json)。v004は8MiB・CHDからcold boot、旧stateを読まずタイトル曲を比較する。v003は保全。実ゲーム改善、全曲展開、SE/voice共存の受入は未確認。残響差も今回の修正では解消しない。

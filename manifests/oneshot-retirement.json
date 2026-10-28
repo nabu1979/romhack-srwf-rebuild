@@ -1,0 +1,243 @@
+{
+  "input_sha256": "9c695a40a989a9caf24639817748b8ac32d8bd87bc6ad8adf424cf658330903d",
+  "output_sha256": "b73d20bb1afccd331a5872a9e48896c86856430b3757dea4508d98c487d92451",
+  "bytes": 103536,
+  "changes": [
+    {
+      "sample_id": 0,
+      "offset": 4209,
+      "old": 7,
+      "new": 1,
+      "decoded_pcm_equal": true,
+      "sample_sha256": "555b26a2769ba8e566f199649ad3e49ab0e143a15661c6039d771fd0ae7109b5"
+    },
+    {
+      "sample_id": 1,
+      "offset": 11361,
+      "old": 7,
+      "new": 1,
+      "decoded_pcm_equal": true,
+      "sample_sha256": "98dc76bf6215269082a63756ad0b04d235e64c3a788c7ea4d27153fe043170bb"
+    },
+    {
+      "sample_id": 2,
+      "offset": 13249,
+      "old": 7,
+      "new": 1,
+      "decoded_pcm_equal": true,
+      "sample_sha256": "a3eac073a8be7207b054727dd789c16d8a0528e72319ae56d3c8ea8cbd8f83e4"
+    },
+    {
+      "sample_id": 3,
+      "offset": 14353,
+      "old": 7,
+      "new": 1,
+      "decoded_pcm_equal": true,
+      "sample_sha256": "04e9421f3926d4ec68d0490e4a0d1594dfa537a7e105034386aedb8fae975203"
+    },
+    {
+      "sample_id": 5,
+      "offset": 19921,
+      "old": 7,
+      "new": 1,
+      "decoded_pcm_equal": true,
+      "sample_sha256": "e44766d0656b21957f53d46150bcee0ae6ee10e421c70020ba43c153ad28f29a"
+    },
+    {
+      "sample_id": 6,
+      "offset": 27985,
+      "old": 7,
+      "new": 1,
+      "decoded_pcm_equal": true,
+      "sample_sha256": "52978d94946265f2c4738da2106c3f221b619b5c36654722b9f2d62e25fd7f05"
+    },
+    {
+      "sample_id": 7,
+      "offset": 34625,
+      "old": 7,
+      "new": 1,
+      "decoded_pcm_equal": true,
+      "sample_sha256": "c7fb1806f926c36c59a5507ea738e69adf6a8e8fc0e3de0e3e6f30c31e8d6961"
+    },
+    {
+      "sample_id": 11,
+      "offset": 63569,
+      "old": 7,
+      "new": 1,
+      "decoded_pcm_equal": true,
+      "sample_sha256": "f58db7cc0ee0acca0541ab2ded87e13ff68cba072d0912a6d6da7c2a001f313d"
+    },
+    {
+      "sample_id": 19,
+      "offset": 99905,
+      "old": 7,
+      "new": 1,
+      "decoded_pcm_equal": true,
+      "sample_sha256": "b79ff548cbbcb9887a887a8c2bcdd11e368c91e5a2af6a79cd6aaad730395641"
+    }
+  ],
+  "scope": "one-shot end flags only; forward loops and every decoded PCM sample unchanged; hardware occupancy requires game test",
+  "playing_state_sha256": "c8eb8c87bd0aec23a9e603b42409b958a8c154ded25d346128ab87c678470d80",
+  "allocator_instruction_model": [
+    {
+      "release_zero": false,
+      "pair_only": false,
+      "priority_split": false,
+      "selected": 20,
+      "before": {
+        "voice": 20,
+        "state": 0,
+        "eg": 0,
+        "priority": 0
+      },
+      "steps": 1597,
+      "load_hazards": []
+    },
+    {
+      "release_zero": false,
+      "pair_only": true,
+      "priority_split": false,
+      "selected": 13,
+      "before": {
+        "voice": 13,
+        "state": 1,
+        "eg": 21480,
+        "priority": 0
+      },
+      "steps": 605,
+      "load_hazards": []
+    },
+    {
+      "release_zero": false,
+      "pair_only": true,
+      "priority_split": true,
+      "selected": 2,
+      "before": {
+        "voice": 2,
+        "state": 0,
+        "eg": 32143,
+        "priority": 0
+      },
+      "steps": 585,
+      "load_hazards": []
+    },
+    {
+      "release_zero": true,
+      "pair_only": true,
+      "priority_split": false,
+      "selected": 2,
+      "before": {
+        "voice": 2,
+        "state": 0,
+        "eg": 0,
+        "priority": 0
+      },
+      "steps": 339,
+      "load_hazards": []
+    }
+  ],
+  "silent_terminal_voices": [
+    {
+      "v": 2,
+      "sample": 0,
+      "eg": 32143,
+      "phase": 4
+    },
+    {
+      "v": 3,
+      "sample": 1,
+      "eg": 11276,
+      "phase": 4
+    },
+    {
+      "v": 4,
+      "sample": 1,
+      "eg": 24264,
+      "phase": 4
+    },
+    {
+      "v": 7,
+      "sample": 0,
+      "eg": 1184,
+      "phase": 4
+    },
+    {
+      "v": 9,
+      "sample": 1,
+      "eg": 5824,
+      "phase": 4
+    },
+    {
+      "v": 11,
+      "sample": 0,
+      "eg": 4540,
+      "phase": 4
+    },
+    {
+      "v": 12,
+      "sample": 0,
+      "eg": 21234,
+      "phase": 4
+    },
+    {
+      "v": 14,
+      "sample": 1,
+      "eg": 1643,
+      "phase": 4
+    },
+    {
+      "v": 17,
+      "sample": 1,
+      "eg": 6562,
+      "phase": 4
+    },
+    {
+      "v": 18,
+      "sample": 1,
+      "eg": 3716,
+      "phase": 4
+    },
+    {
+      "v": 19,
+      "sample": 0,
+      "eg": 6566,
+      "phase": 4
+    }
+  ],
+  "local_media": {
+    "chd_sha256": "fdde9065bbd7fdbe3be85ee171d4289cf036a043f44ca0ecdda70bc591ce484a",
+    "chd_bytes": 327354270,
+    "decoded_raw_sha256": "68d7fbeba5964227daf9ed5bf3ea7d4dc3c8c4a9cb60accbce8cfbd1a07db34a",
+    "decoded_matches_authored_raw": true,
+    "extracted_files": {
+      "SRWFMOD.EXE;1": {
+        "bytes": 38912,
+        "sha256": "f704d81b46f48780885175e3fd12dd6b59a4761d5878a7c12ed8d9ffd92c5962"
+      },
+      "FCORE.BIN;1": {
+        "bytes": 45056,
+        "sha256": "eae3ae608af8be25a9eacc98123a0868d35cd75f9965481a8ed3a70142dda6cc"
+      },
+      "SLPS_017.27;1": {
+        "bytes": 1269760,
+        "sha256": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d"
+      },
+      "BGM.BIN;1": {
+        "bytes": 13831376,
+        "sha256": "371638f083ec2101eb4f2da512d31bb3ffa16c623dcd5f32207f884c46aa4eb7"
+      },
+      "SYSTEM.CNF;1": {
+        "bytes": 60,
+        "sha256": "13576df0207b4dd9e4a96278b28ca2664eca2c304138aeb38e31a14db26eb870"
+      }
+    },
+    "runtime_patch_count": 21,
+    "game_execution_tested": false,
+    "selected_logical_id": 49,
+    "selected_archive_entry": 45,
+    "requires_8MiB": true
+  },
+  "test_count": 85,
+  "test_skipped": 1,
+  "game_audio_verified": false
+}

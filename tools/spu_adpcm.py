@@ -71,9 +71,10 @@ def encode_oneshot(pcm,max_adpcm_bytes):
  history=(0,0);out=bytearray()
  for i in range(len(frames)//28):
   b,history,_=encode_block(frames[i*28:(i+1)*28],history,filters=(0,) if i==0 else range(5));out+=b
- # Filter0 zero block, flags7: silence forever; avoids reading following allocation.
- out+=bytes([0,7])+bytes(14)
- return bytes(out),dict(original_frames=len(pcm),padded_frames=len(frames),silent_terminal_block=True,adpcm_bytes=size)
+ # Filter0 zero block, end without repeat: stop EG/voice after the sample.
+ # A silent repeating tail is not equivalent: it retains allocator occupancy.
+ out+=bytes([0,1])+bytes(14)
+ return bytes(out),dict(original_frames=len(pcm),padded_frames=len(frames),silent_terminal_block=True,terminal_flags=1,natural_stop=True,adpcm_bytes=size)
 
 def decode_playback(data,max_frames):
  """Bounded block/flag decoder for tests; outputs frames before interpolation."""

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "status": "v003_user_confirms_game_audio_missing_ranges_under_investigation",
+  "status": "v004_oneshot_retirement_media_verified_delivery_pending",
   "trial": {
-    "title": "正調 ミオのじょんがら節",
+    "title": "\u6b63\u8abf \u30df\u30aa\u306e\u3058\u3087\u3093\u304c\u3089\u7bc0",
     "user_label": 32,
     "archive_record": 31,
     "sequence_bank_song": 0,
@@ -10,7 +10,7 @@
     "source_archive_sha256": "97730ba414106bc115bc431be096371562e403b5214b3334d44b2acd424b7131",
     "candidate_archive_record": 31,
     "identity_evidence": [
-      "User Slack D0CB4KXATJS thread1793149525.689599 message1793151573.089169 confirmed candidate_ss31_preview.wav: この曲で合ってる"
+      "User Slack D0CB4KXATJS thread1793149525.689599 message1793151573.089169 confirmed candidate_ss31_preview.wav: \u3053\u306e\u66f2\u3067\u5408\u3063\u3066\u308b"
     ]
   },
   "inputs": {
@@ -168,9 +168,9 @@
     "runtime_patch_count": 21
   },
   "title_trial": {
-    "chd_sha256": "e9077c363ff25c4d4486e95577d72e2ebd6ae635e65d48be11d2071b189bb9dd",
-    "chd_bytes": 327354248,
-    "decoded_raw_sha256": "efe13ac422d8424d7a59380656bab5f102956e0cc6e537b3955b7366297dff1b",
+    "chd_sha256": "fdde9065bbd7fdbe3be85ee171d4289cf036a043f44ca0ecdda70bc591ce484a",
+    "chd_bytes": 327354270,
+    "decoded_raw_sha256": "68d7fbeba5964227daf9ed5bf3ea7d4dc3c8c4a9cb60accbce8cfbd1a07db34a",
     "decoded_matches_authored_raw": true,
     "extracted_files": {
       "SRWFMOD.EXE;1": {
@@ -187,7 +187,7 @@
       },
       "BGM.BIN;1": {
         "bytes": 13831376,
-        "sha256": "e0f07c227848a01d9505ff33c35a5f6d39f3dc463e03a5e2c9f9058d31b6c384"
+        "sha256": "371638f083ec2101eb4f2da512d31bb3ffa16c623dcd5f32207f884c46aa4eb7"
       },
       "SYSTEM.CNF;1": {
         "bytes": 60,
@@ -195,34 +195,15 @@
       }
     },
     "runtime_patch_count": 21,
-    "game_execution_tested": "user title playback report only; no local game execution",
+    "game_execution_tested": false,
     "selected_logical_id": 49,
     "selected_archive_entry": 45,
     "requires_8MiB": true,
-    "filename": "SRW_F_MIO_TRIAL_v003.chd",
-    "boot_file": "SRWFMOD.EXE;1",
-    "expected_serial": "SRWFMODEXE",
-    "runtime_serial_verified": false,
-    "cold_boot_required": true,
-    "original_savestate_must_not_be_loaded": true,
-    "same_boot_name_serial_observed_in_v002_state": "SRWFMODEXE",
-    "user_feedback": {
-      "source_messages": [
-        "1793167000.502429",
-        "1793167106.409499"
-      ],
-      "first_audio": true,
-      "missing_ranges_reported": true,
-      "quality_accepted": false,
-      "all_music_accepted": false
-    }
+    "filename": "SRW_F_MIO_TRIAL_v004.chd"
   },
   "delivery_verification": {
-    "all_four_drive_parts_sha256_match": true,
-    "reassembled_zip_sha256": "723e9a5368add70d42bf51619e0434cea06816b07eae546fd489cc509b271a9a",
-    "zip_crc_passed": true,
-    "inner_chd_sha256": "e9077c363ff25c4d4486e95577d72e2ebd6ae635e65d48be11d2071b189bb9dd",
-    "game_runtime_verified": false
+    "status": "v004_upload_denied_not_delivered",
+    "previous_v003_preserved": true
   },
   "loader_correction": {
     "document": "docs/TITLE_TRIAL_DIAGNOSIS.md",
@@ -267,6 +248,14 @@
       "cause of drift",
       "game SE/voice coexistence"
     ],
-    "next_gate": "playing state for EG/drop/steal and native reverb settings; no media change before evidence"
+    "next_gate": "v004 cold-boot user audition; reverb change deferred and isolated"
+  },
+  "oneshot_retirement": {
+    "metadata": "manifests/oneshot-retirement.json",
+    "source": "tools/spu_adpcm.py",
+    "legacy_repair": "tools/retire_oneshot_tails.py",
+    "changed_flag_bytes": 9,
+    "pcm_equal": true,
+    "game_audio_verified": false
   }
 }
