@@ -103,3 +103,68 @@ Acceptance still requires source-song identity, converted instruments/events,
 actual game allocator agreement, SPU register backend, MIPS integration, SE/voice
 coexistence and timing/performance measurements. Host tests establish none of
 those game-runtime properties.
+
+## SFSC compact transport decoder
+
+`srwf_score_stream.{h,c}` decodes SFSC v1 produced by `tools/compact_trial_score.py`.
+It validates the entire stream on open, then yields notes (duration retained),
+controllers, programs, signed bend values and tempo in wire order. It has no
+scheduler, game hook or hardware effects. A pointer-free cursor may be copied
+for loop entry; use it only with the same immutable validated stream/generation.
+Restoring the cursor does not restore tempo/controllers or retire held notes.
+Pitch is restricted to 1..0x3fff (the transport encoder previously accepted
+0x4000; that value is not a valid 14-bit SPU register). Bend values are transported
+as signed 16-bit values without claiming a conversion to PS1 bend semantics.
+
+Host test: `gcc -std=c99 -Wall -Wextra -Werror -pedantic
+ driver/srwf_score_stream.c driver/test_score_stream.c -o <private-test>`.
+Run with an optional private SFSC path to validate a whole converted stream.
+The 17,486-byte / 1,997-event trial decoded successfully; an independent host
+ctypes comparison against Python decode matched every musical field and order.
+Synthetic malformed inputs, ASan/UBSan (LSAN disabled as above), and MIPS-I
+freestanding compilation passed. MIPS object text is 2,460 bytes and has no
+named undefined symbols. This is transport validation, not playback validation.
+
+## SFSC stream scheduler (host callback integration only)
+
+`srwf_stream_player.{h,c}` connects the validated stream to on/off/control/cancel
+callbacks. It uses no allocation or floating point. A fixed 24-entry gate queue
+holds generation-scoped, monotonically assigned opaque note IDs. Full queues or
+callback failure stop this track rather than overwriting a gate. The cancel
+callback must also retire any partial note-on allocation of this generation;
+it must not globally stop other sound. Callbacks must not re-enter the player.
+
+Elapsed time is integer microseconds×PPQN with exact remainder carry. `MORE`
+retains the budget; resume with zero additional elapsed time. The host chooses
+a bounded action budget. Gate-offs precede events at the same tick, events keep
+wire order, and loop rewind retains held gates and controller/tempo state.
+The backend must interpret controls; successful callbacks do not prove audible
+controller semantics. Non-loop end cancels remaining track-owned gates.
+
+`test_stream_player.c` checks queue exhaustion, generation cancellation,
+callback failure, overflow, budget resume and equivalence of one second to
+60 integer-time steps (16666/16667 us). The private trial's first traversal plus
+one loop traversal gives 3,198 note-ons and 425 control/tempo callbacks, two
+notes carried across the second loop boundary, maximum 16 active gates. All
+note IDs are eventually retired exactly once. GCC and ASan/UBSan pass; MIPS-I
+object text is 4,388 bytes with only the three SFSC decoder symbols unresolved.
+Decoder+player text totals 6,848 bytes before game adapter/linking. No audio,
+IRQ scheduling, allocator coexistence or game-memory execution is tested here.
+
+## Original voice-shadow layout adapter (fake RAM only)
+
+`srwf_voice_shadow.{h,c}` receives caller-provided byte spans, not fixed game
+addresses. Software generation/opaque-note leases plus original owner, VAB,
+program, key and active-state checks gate writes. It writes only that voice's
+volume/pitch/ADSR shadow, corresponding pitch base and dirty bits (OR 0x35,
+matching original ADSR 0x30 convention). Start address and other voices remain
+untouched. Active original auto-update fields reject the operation.
+
+`test_voice_shadow.c` covers foreign/released/reassigned ownership, stale
+IDs/generations, pitch bounds, auto-update conflict and untouched neighboring
+voices. GCC ASan/UBSan passes; MIPS-I object text 2,064B, no undefined symbols.
+This does not acquire real ownership, establish an interrupt critical section,
+call the allocator, retire audio, or discover ABA reuse invisible to supplied
+memory. The caller must observe every relevant allocation/reassignment and
+retire a generation before replacement. Game-side volume/fade interactions
+remain untested. There is no hardware sink or game hook.

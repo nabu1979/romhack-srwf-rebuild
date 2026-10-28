@@ -104,6 +104,16 @@ F は `0x80053fa8` で `SsSetTickMode(1)`、`0x80053fe4` で `SsStart2`。mode1�
 
 ゲームpatchへ進む前に、有効なSEQ context確保、bankの完全転送、tick同期、同音重複note-off、voice steal/priority、SE・voice共存、pause/resume、停止/退役/VAB解放順序を確認する。関数識別のみで媒体patchを有効化しない。
 
+### VAB toneとvoice shadowの候補境界（まだgame adapter未実装）
+
+`_SsVmKeyOn` は選択toneのcenter/shiftを読み、`note2pitch → SsPitchFromNote` (`0x800ff734`) を使う。`tools/ps1_analysis_pitch.py` は原本のsemitone/fine lookupをprivateに読み、非負fine shiftの命令式を再現して試験21regionのcenter/shift候補を探索する。試験曲の既存量子化pitch targetとの差は最大約1.885 cents。これは静的近似の比較で、音質保証ではない。
+
+ADSR1/2はKeyOn呼出中 `0x800ff61c/0x800ff634` にtone+0x10/+0x12からvoice shadowへ同期コピーされる。ただしADSR2のrelease rate下位5bitにはglobal `0x80151228` が加算され、31にclampされる。toneを一時更新してKeyOn後復元する案はaudio critical sectionと自bankの限定が必要で、元bit列が無加工で送られるとはいえない。
+
+別案として元KeyOnでowner/allocator/sampleを確保後、**返却maskが単一voiceで現在も自owner/VAB/program/keyであることを確認してから**、同critical sectionでshadowへ明示値を設定する境界がある。Fのvoice shadowは `0x80150fc0+16*voice`、L/R volume +0/+2、pitch +4、sample start +6、ADSR1/2 +8/+10。dirty byteは `0x80150fa0+voice`、volume=0x01、pitch=0x04、ADSRは元KeyOn同様0x30を既存bitsにORする。Flush自体は0x10の検査でADSR1/2を両方転送し、0x20独立branchはない。sample/KON/KOF等の既存dirtyを消さない。KeyOnNowはpitchをvoice管理 `0x80150a94+54*voice` にも保存するため、基準pitchとの整合を無視しない。
+
+Flushの `0x800fdf4c–0x800fe040` はshadowをSpuSetVoiceAttrへ渡すが、その直前にvoice管理 `0x80150aae+54*voice` / `0x80150aba+54*voice` が非zeroならauto-update callbacksを実行する。新割当時には `_SsVmAlloc` の `0x800ff49c/0x800ff4a8` が両fieldを0にする。それでも後の元controller、SsSeqSetVol、fade/pauseがshadowを再計算する可能性は残る。独自発音で一度overrideすれば以後不変、とは扱わない。元BGM音量操作との接続・退役時の所有確認・IRQ競合を含めruntime確認が必要。
+
 ## 試作コアの境界
 
 `driver/srwf_bgm_core.*` は自作のhost試験用scheduler/所有voice管理コア。ハードウェア書込みはcallbackへ隔離し、coreは予約されたvoice以外をcallbackへ渡さない。bank範囲・順序・tempo・loop先を開始前に検査し、世代不一致の操作は拒否。停止時は自分が鳴らしたvoiceのみ解放する。

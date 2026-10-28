@@ -45,7 +45,7 @@
     "driver_game_runtime": "not_run",
     "ss_sequences": "65 structurally parsed; not playback fidelity",
     "ps1_sequences": "60 F + 76 Ffinal structurally parsed",
-    "host_unit_tests": "44 unit + 5 PS1 sequence synthetic passed",
+    "host_unit_tests": "48 unit + 5 PS1 sequence synthetic passed",
     "driver_host_core": "ownership/timing/bounds and fake-MMIO adapter passed; actual MMIO/game integration absent",
     "mips_object": "MIPS-I R3000 little endian core 3064 + adapter 1624 text bytes; no unresolved external symbols; not executed"
   },
@@ -73,5 +73,19 @@
       "status": "transport full-field roundtrip only; no game runtime"
     },
     "program_channel_pairs": 26
+  },
+  "audition": {
+    "status": "converted ADPCM host approximation, NOT game recording",
+    "seconds": 60,
+    "sha256": "5450255830f2cabd5cde61c5b169ca40aecf43b700dedf90368eb521c090eeef",
+    "file_name": "converted_mio_adpcm_audition_60s.wav",
+    "bytes": 10584044,
+    "omissions": [
+      "DSP/reverb",
+      "SPU Gaussian interpolation",
+      "SPU ADSR hardware playback",
+      "24 voice allocation/stealing"
+    ],
+    "envelope": "SCSP reference-rate approximation; not hardware-certified"
   }
 }
