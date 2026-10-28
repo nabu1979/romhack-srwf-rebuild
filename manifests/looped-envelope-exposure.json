@@ -1,0 +1,155 @@
+{
+  "scope": "Median gate per looping sample, actual production ADSR versus source-core scalar model; no sample waveform, pan, DSP, concurrent controls, voice limits, or native SPU capture. Not whole-song loudness/perceptual ranking.",
+  "rows": [
+    {
+      "sample_id": 4,
+      "program": 0,
+      "notes_using_sample": 9,
+      "probe_event_order": 214,
+      "gate_s": 0.2785487528344671,
+      "source_tl": 40,
+      "held_curve_peak_relative_rmse": 0.0702401489965225,
+      "tail1s_peak_relative_rmse": 0.1928535569489918,
+      "source_gate_end_relative": 0.5842105263157895,
+      "spu_gate_end_relative": 0.6705526902066103
+    },
+    {
+      "sample_id": 8,
+      "program": 2,
+      "notes_using_sample": 9,
+      "probe_event_order": 1686,
+      "gate_s": 1.5066213151927437,
+      "source_tl": 25,
+      "held_curve_peak_relative_rmse": 0.028023009300524992,
+      "tail1s_peak_relative_rmse": 0.006089700308750289,
+      "source_gate_end_relative": 0.01459478021978022,
+      "spu_gate_end_relative": 0.0
+    },
+    {
+      "sample_id": 9,
+      "program": 3,
+      "notes_using_sample": 67,
+      "probe_event_order": 496,
+      "gate_s": 0.37351473922902495,
+      "source_tl": 50,
+      "held_curve_peak_relative_rmse": 0.008172535690387374,
+      "tail1s_peak_relative_rmse": 0.23790298482416555,
+      "source_gate_end_relative": 0.865546218487395,
+      "spu_gate_end_relative": 0.8745689260536516
+    },
+    {
+      "sample_id": 10,
+      "program": 4,
+      "notes_using_sample": 245,
+      "probe_event_order": 830,
+      "gate_s": 0.08632653061224489,
+      "source_tl": 15,
+      "held_curve_peak_relative_rmse": 0.03536671886464938,
+      "tail1s_peak_relative_rmse": 0.09837743771370082,
+      "source_gate_end_relative": 0.9552238805970149,
+      "spu_gate_end_relative": 0.97796563615833
+    },
+    {
+      "sample_id": 12,
+      "program": 6,
+      "notes_using_sample": 244,
+      "probe_event_order": 1103,
+      "gate_s": 0.36882086167800454,
+      "source_tl": 44,
+      "held_curve_peak_relative_rmse": 0.04763879051749704,
+      "tail1s_peak_relative_rmse": 0.09233718505666773,
+      "source_gate_end_relative": 0.8227848101265823,
+      "spu_gate_end_relative": 0.891598254341258
+    },
+    {
+      "sample_id": 13,
+      "program": 7,
+      "notes_using_sample": 133,
+      "probe_event_order": 1372,
+      "gate_s": 0.1828344671201814,
+      "source_tl": 44,
+      "held_curve_peak_relative_rmse": 0.026307482103574892,
+      "tail1s_peak_relative_rmse": 0.10146851886244065,
+      "source_gate_end_relative": 0.9746835443037974,
+      "spu_gate_end_relative": 0.9846186712240974
+    },
+    {
+      "sample_id": 14,
+      "program": 8,
+      "notes_using_sample": 25,
+      "probe_event_order": 124,
+      "gate_s": 0.18047619047619048,
+      "source_tl": 19,
+      "held_curve_peak_relative_rmse": 0.05835752342137696,
+      "tail1s_peak_relative_rmse": 0.06223550411782742,
+      "source_gate_end_relative": 0.508695652173913,
+      "spu_gate_end_relative": 0.5942869350260933
+    },
+    {
+      "sample_id": 15,
+      "program": 8,
+      "notes_using_sample": 28,
+      "probe_event_order": 347,
+      "gate_s": 0.08632653061224489,
+      "source_tl": 25,
+      "held_curve_peak_relative_rmse": 0.060505212176107506,
+      "tail1s_peak_relative_rmse": 0.08282020445423634,
+      "source_gate_end_relative": 0.6868131868131868,
+      "spu_gate_end_relative": 0.7829218420972319
+    },
+    {
+      "sample_id": 16,
+      "program": 8,
+      "notes_using_sample": 108,
+      "probe_event_order": 2146,
+      "gate_s": 0.08632653061224489,
+      "source_tl": 13,
+      "held_curve_peak_relative_rmse": 0.05143782287826898,
+      "tail1s_peak_relative_rmse": 0.0816258929162327,
+      "source_gate_end_relative": 0.7266666666666667,
+      "spu_gate_end_relative": 0.7829218420972319
+    },
+    {
+      "sample_id": 17,
+      "program": 8,
+      "notes_using_sample": 63,
+      "probe_event_order": 2173,
+      "gate_s": 0.08632653061224489,
+      "source_tl": 25,
+      "held_curve_peak_relative_rmse": 0.060505212176107506,
+      "tail1s_peak_relative_rmse": 0.08282020445423634,
+      "source_gate_end_relative": 0.6868131868131868,
+      "spu_gate_end_relative": 0.7829218420972319
+    },
+    {
+      "sample_id": 18,
+      "program": 9,
+      "notes_using_sample": 32,
+      "probe_event_order": 309,
+      "gate_s": 0.37664399092970524,
+      "source_tl": 57,
+      "held_curve_peak_relative_rmse": 0.061986128686899254,
+      "tail1s_peak_relative_rmse": 0.21620278709688281,
+      "source_gate_end_relative": 0.6758241758241759,
+      "spu_gate_end_relative": 0.7630542924283578
+    },
+    {
+      "sample_id": 20,
+      "program": 11,
+      "notes_using_sample": 89,
+      "probe_event_order": 194,
+      "gate_s": 0.18047619047619048,
+      "source_tl": 40,
+      "held_curve_peak_relative_rmse": 0.07441207765482188,
+      "tail1s_peak_relative_rmse": 0.06344979994569477,
+      "source_gate_end_relative": 0.5105263157894737,
+      "spu_gate_end_relative": 0.5942869350260933
+    }
+  ],
+  "source_hashes": {
+    "native_trial_data/source_tables.json": "d54be7227ed72535fc446fd3826ea12d9f7884ade9f2251ad7bddff581f85b8b",
+    "native_trial_data/retimed_events.json": "f6669461c4687031c1c2a0a820e83ced12921d2379967f23473a67fc5b4cc6d3",
+    "ss_control_semantics.json": "e80aeabf1a5235683330bc110277fae79a7fb510c85344823bda99a1bee3678e"
+  },
+  "no_media_changes": true
+}

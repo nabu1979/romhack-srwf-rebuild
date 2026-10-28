@@ -24,8 +24,22 @@
 
 一音のrelease54設定比較では、中間形状の誤差を下げる候補は末尾を大きく短縮した。現在値より全条件がよい設定を得たとは言えず、単に別ADSR値へ置換しない。[既存の比較](PS1_ENVELOPE_FEASIBILITY.md)を参照。
 
-## 次の局所検証
+## 短音の局所修正は採用しない
 
-現在のscoreを反復すると、約15.69msの短音の開始・終了が同じ60Hz処理へ入る候補がある。`tools/verify_short_gate_dispatch.py`で、production schedulerと所有mask処理を変更せずコンパイルし、4巡・9,199 dispatch・6,175 note-onを実行。4音（巡別0/2/1/1）が同一処理で開始・終了し、実`sov_stop_locked`がpending KONを消すことを再現した。[結果](../manifests/short-gate-dispatch.json)。ASAN/UBSAN成功。allocatorとtick先頭Flushは明示的stubで、原版Flush CPUそのものの実行ではない。実録音の欠け原因が確定したという意味ではない。次は未反映の自然gate-offだけを延期する案を所有権／stop／pause／stolenとの境界で評価する。最短1tickへの延長を伴う近似で、原作ゲート厳密再現ではない。この時間粒度の問題を局所修正し、テンポ全体やADSRを同時に変えない。
+`tools/verify_short_gate_dispatch.py`でproduction schedulerと所有mask処理をコンパイルし、4巡・9,199 dispatch・6,175 note-on中4音（巡別0/2/1/1）の未反映KON取消を再現した。[結果](../manifests/short-gate-dispatch.json)。allocator／Flushは明示的stubで、実ゲームの可聴差は未確認。ローカル候補では自然gate-offだけを保留し4音をFlushへ到達させたが、最短1tickへの延長を伴う。
+
+ユーザーの「効果が期待できないのであれば不要だよ」（Slack1793192363.185369）を受け、この局所修正は見送る。試作はprivateへ隔離し、productionソースを73a2f725の本文へ復元。新媒体・Colabには混入させていない。反復試聴や追加境界試験は行わない。
+
+## 曲全体に関係する候補の評価
+
+`tools/audit_looped_envelope_exposure.py`で12ループ音色ごとに、この曲で使われた中央値gateの一音を比較した。[集計](../manifests/looped-envelope-exposure.json)。実際のproduction ADSR・source TLを用い、同じピーク基準・gateで比較。単発音はサンプル自然終端があるため対象外。
+
+- held部のpeak-relative RMS差は0.008–0.074、note-off後1秒では0.006–0.238。複数音色に包絡形状差があり、単一event400だけの現象ではない。
+- これは包絡モデル値で、同時演奏・パン・残響・release中の再割当を含まない。曲全体の音量差や「24%悪い」とは解釈できない。
+- 全1,712音のうちsource sustain−20dB時間までgateが続くものは15音。従来の最大sustain時間差2.60秒だけを大きな可聴問題の根拠にしてはならない。
+- LFO振幅の変換式は参照coreと同じ0..254を深度で右シフトする単位で、単純な倍率欠落は見当たらない。周波数6.15022対6.15Hzも主要原因を示さない。位相・波形細部・更新頻度は近似として残る。
+- codecの局所改善余地は否定しないが、既存の同一mix対照は全体balance差が小さく、エンコーダを置き換えれば聴感が大幅改善するという根拠はない。
+
+**現時点の推奨**：音色・ADSRの定数を変更するだけで、大きな改善を安全に期待できる候補は確認できなかった。包絡のsoftware制御やSS固有DSP再現は大きな設計変更で、CPU／音声共存／release所有権まで再評価が必要。いま無条件には着手しない。受入済みの代表曲を実用基準として保持し、既知の近似を明示したうえで全曲適合性の調査へ進む判断が妥当。これは完全再現や全曲正式受入を意味せず、将来明確な可聴問題が出た場合は再評価する。
 
 受入済みv006と比較v007、Colab配布物は変更していない。新たな再試聴依頼は行わない。
