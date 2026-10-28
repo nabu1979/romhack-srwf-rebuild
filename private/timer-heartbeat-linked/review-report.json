@@ -1,0 +1,7 @@
+{
+  "abi_clobber_and_late_callback_cases": 8,
+  "status": "PASS",
+  "registration_failure_original_timer_preserved": true,
+  "runtime_tested": false,
+  "foreign_pending_mask_cases": 1024
+}

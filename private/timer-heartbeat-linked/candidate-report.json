@@ -1,0 +1,14 @@
+{
+  "accepted_prefix_sha256": "0c182d5388d6539936c2f2fa05346c69beab8acf1e4450cc2d6325c420f86cc1",
+  "candidate_resident_sha256": "a4b14c88ac7efe8b24e66afbe753e2a0cf1669c7e371d8e4484c5f4d47f8e7d6",
+  "candidate_loader_sha256": "11958d6cbeb7eaa479964c7ca971bd52ee31d5f4ddd5e2bf6f639ed6e4cf23d5",
+  "append_bytes": 8192,
+  "code_bytes": 4756,
+  "code_end": "0x8020c294",
+  "state_start": "0x8020c800",
+  "resident_end": "0x8020d000",
+  "patch_count": 36,
+  "wrapper_code_data_bytes": 2284,
+  "accepted_patches_retained": true,
+  "runtime_executed": false
+}

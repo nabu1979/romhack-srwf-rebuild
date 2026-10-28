@@ -1,0 +1,11 @@
+{
+  "cases": 100,
+  "code_bytes": 4756,
+  "max_instructions": 272,
+  "base": "0x8020b000",
+  "state": "0x8020c800",
+  "end": "0x8020d000",
+  "native_and_bios_calls": "stubbed; original hook replay executed",
+  "runtime_tested": false,
+  "irq_enabled": false
+}

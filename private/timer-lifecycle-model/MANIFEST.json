@@ -1,0 +1,24 @@
+{
+  "scope": "F only; code-only model; no hardware connection",
+  "tests": {
+    "test_methods": 8,
+    "result": "PASS"
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 1621,
+      "sha256": "10f4c7092b16bbcce420a957af085835b088e70509b3782eae2dbbb2e292da1e"
+    },
+    {
+      "path": "lifecycle.py",
+      "bytes": 2653,
+      "sha256": "12d751f45a90ad45544c03e8c9c3fd505ce40cb28ad041ba17b7bf4f5d6972d3"
+    },
+    {
+      "path": "test_lifecycle.py",
+      "bytes": 2696,
+      "sha256": "1b4ca64d1eed30fdaa86b8de1f53a62e5fe58df5b6de1faf2a9f94628c2bf889"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "cases": 192,
+  "code_bytes": 160,
+  "max_instructions": 40,
+  "extra_stack_bytes": 16,
+  "no_mmio": true,
+  "no_spu": true,
+  "registers_hi_lo_preserved": true,
+  "installed": false,
+  "runtime_tested": false
+}

@@ -1,0 +1,25 @@
+{
+  "scope": "code-only, unlinked F heartbeat prototype",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3132,
+      "sha256": "c7419473ec9a650645078293a633482870c519ced74ae15a4bff4db692e77870"
+    },
+    {
+      "path": "heartbeat_codegen.py",
+      "bytes": 1287,
+      "sha256": "eda282b8f2620c01fa5a756ea237e8d575180892c3abc43e2d54003824db320e"
+    },
+    {
+      "path": "report.json",
+      "bytes": 216,
+      "sha256": "b6551c0a36d4cb6a613c3016eab5e771b8b4c2270c319675a3b8088f7f20f56d"
+    },
+    {
+      "path": "test_heartbeat.py",
+      "bytes": 1738,
+      "sha256": "4bac87578413f6baa2a1e23e1360cba8d311fca7a25b697743864d9f6d082ebe"
+    }
+  ]
+}

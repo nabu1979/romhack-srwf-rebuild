@@ -1,0 +1,57 @@
+{
+  "status": "bounded_heartbeat_route_pass_baseline_restored",
+  "scope": "isolated local heartbeat only; not music scheduler",
+  "scalar_snapshots": [
+    {
+      "ticks": 42440,
+      "vblank": 5277,
+      "pc": "80102ABC"
+    },
+    {
+      "ticks": 59765,
+      "vblank": 7345,
+      "pc": "80102B04"
+    }
+  ],
+  "ticks_per_vblank": 8.377659574468085,
+  "capture_nominal_frame_rate": 59.8173,
+  "inferred_hz": 501.1289760638298,
+  "design_hz": 501.1363636363636,
+  "mode_read": false,
+  "ram_export": false,
+  "external_media_upload": false,
+  "captures": [
+    {
+      "local_path": "/workspace/shared/SRWF_heartbeat_trial.mp4",
+      "bytes": 17437137,
+      "sha256": "784040c686b5af4981c89e517b8ae8ecb1779809100a3cbb55569f87f83f3118"
+    },
+    {
+      "local_path": "/workspace/shared/SRWF_heartbeat_route2.mp4",
+      "bytes": 14579904,
+      "sha256": "4f60b0f236df2222c21b9c0eef560b4d96f7c3020d938778f07e941f0bde7b51"
+    },
+    {
+      "local_path": "/workspace/shared/SRWF_heartbeat_route3.mp4",
+      "bytes": 18683998,
+      "sha256": "28d71eabcfae577a79a4158872f5dccf461a0e18366d47691c8faa51ffe3db6e"
+    },
+    {
+      "local_path": "/workspace/shared/SRWF_heartbeat_route4.mp4",
+      "bytes": 30168044,
+      "sha256": "d5873e29e82e1e270b46c46a51599c24341a301349c83211dc3bad5b5f37f579"
+    },
+    {
+      "local_path": "/workspace/shared/SRWF_heartbeat_return.mp4",
+      "bytes": 2408256,
+      "sha256": "6687bcee24a50557bc9523ff5bd84567d673168f2b6aeccda8cd9f7797a00d7f"
+    }
+  ],
+  "return_method": "normal Start cancellation; not natural full-sequence completion",
+  "final_ticks": 206656,
+  "terminal_stop_runtime_tested": false,
+  "baseline_disc_sha256": "08f1d612f09923b62d5af3730b1dd7cee7221736db3e3659a67e530786377fb9",
+  "baseline_restore_visual_verified": true,
+  "baseline_left_paused": true,
+  "baseline_restore_capture": "/workspace/shared/SRWF_baseline_restored.mp4"
+}

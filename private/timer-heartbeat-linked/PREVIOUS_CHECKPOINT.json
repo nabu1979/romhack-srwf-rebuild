@@ -1,0 +1,80 @@
+{
+  "scope": "code and analysis only; no media or BIOS bytes",
+  "files": [
+    {
+      "path": "srwf-recovery/private/timer-lifecycle-followup/GUI_OBSERVATIONS.md",
+      "bytes": 4229,
+      "sha256": "e08ac525a6a8d9f85d8ddc5b51b38d8579336a9d626cf75c02fe8e5f122da4ce"
+    },
+    {
+      "path": "srwf-recovery/private/timer-lifecycle-followup/ACQUIRE_RELEASE_CONTRACT.md",
+      "bytes": 2925,
+      "sha256": "67b45f611cf46c70382c624b4adfd87c1ae361546e1f5b5f66c2bc7d925127e1"
+    },
+    {
+      "path": "srwf-recovery/private/timer-lifecycle-followup/FINDINGS.md",
+      "bytes": 3427,
+      "sha256": "e4ed5e809b544534108b73fff83a6d465439cbefdd2eff7ecac2e0dd1bb6b832"
+    },
+    {
+      "path": "srwf-recovery/private/timer-lifecycle-followup/BOUNDED_IRQ_EXPERIMENT_CANDIDATE.md",
+      "bytes": 7624,
+      "sha256": "e88280ffa7b258ab8b0ecd100ee91530398b433b949f6c6dc0df5bcf90169693"
+    },
+    {
+      "path": "srwf-recovery/private/timer-lifecycle-followup/HEARTBEAT_CONNECTION_GATE.md",
+      "bytes": 6485,
+      "sha256": "468b19ae3954a581c71342ded39da9eda39e88d6cd76c32a20c5a272e4e6905e"
+    },
+    {
+      "path": "srwf-recovery/private/timer-lifecycle-followup/IRQ_REGISTRAR_STATIC.md",
+      "bytes": 12014,
+      "sha256": "e9443c8222e7b4bcf43ce4d0bfb7295aa32dd165b13236d907cb26f12158ac99"
+    },
+    {
+      "path": "srwf-recovery/private/timer-lifecycle-model/README.md",
+      "bytes": 1621,
+      "sha256": "10f4c7092b16bbcce420a957af085835b088e70509b3782eae2dbbb2e292da1e"
+    },
+    {
+      "path": "srwf-recovery/private/timer-lifecycle-model/lifecycle.py",
+      "bytes": 2653,
+      "sha256": "12d751f45a90ad45544c03e8c9c3fd505ce40cb28ad041ba17b7bf4f5d6972d3"
+    },
+    {
+      "path": "srwf-recovery/private/timer-lifecycle-model/test_lifecycle.py",
+      "bytes": 2696,
+      "sha256": "1b4ca64d1eed30fdaa86b8de1f53a62e5fe58df5b6de1faf2a9f94628c2bf889"
+    },
+    {
+      "path": "srwf-recovery/private/timer-lifecycle-model/MANIFEST.json",
+      "bytes": 587,
+      "sha256": "619286f199230db6299226c909bac3949d0b298d30ff96ee7419918bef08dc66"
+    },
+    {
+      "path": "srwf-recovery/private/timer-heartbeat-prototype/README.md",
+      "bytes": 3132,
+      "sha256": "c7419473ec9a650645078293a633482870c519ced74ae15a4bff4db692e77870"
+    },
+    {
+      "path": "srwf-recovery/private/timer-heartbeat-prototype/heartbeat_codegen.py",
+      "bytes": 1287,
+      "sha256": "eda282b8f2620c01fa5a756ea237e8d575180892c3abc43e2d54003824db320e"
+    },
+    {
+      "path": "srwf-recovery/private/timer-heartbeat-prototype/test_heartbeat.py",
+      "bytes": 1738,
+      "sha256": "4bac87578413f6baa2a1e23e1360cba8d311fca7a25b697743864d9f6d082ebe"
+    },
+    {
+      "path": "srwf-recovery/private/timer-heartbeat-prototype/report.json",
+      "bytes": 216,
+      "sha256": "b6551c0a36d4cb6a613c3016eab5e771b8b4c2270c319675a3b8088f7f20f56d"
+    },
+    {
+      "path": "srwf-recovery/private/timer-heartbeat-prototype/MANIFEST.json",
+      "bytes": 672,
+      "sha256": "75605b00aff76687c18f0db5d999c24bb45b17580790069814ea4a3e79b621f0"
+    }
+  ]
+}
