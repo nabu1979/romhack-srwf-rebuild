@@ -19,18 +19,23 @@ int svs_claim(struct svs_adapter *a,uint32_t g,unsigned v,uint32_t note,uint16_t
  if(!match(a,v,&l))return -1;
  for(i=0;i<24;i++)if(a->leases[i].valid&&a->leases[i].note==note)return -1;
  if(a->leases[v].valid&&note<=a->leases[v].note)return -1;
- a->leases[v]=l;return 0;
+ a->leases[v]=l;
+ /* A new owned note must initialize both envelope registers, even if equal. */
+ a->dirty[v]|=0x30;return 0;
 }
 int svs_owned(const struct svs_adapter *a,uint32_t g,unsigned v,uint32_t note){
  return a&&g&&g==a->generation&&v<24&&a->leases[v].valid&&a->leases[v].note==note&&match(a,v,&a->leases[v]);
 }
 int svs_apply(struct svs_adapter *a,uint32_t g,unsigned v,uint32_t note,struct svs_values x){
- uint8_t *r,*s;
+ uint8_t *r,*s,changed;
  if(!svs_owned(a,g,v,note)||x.left>0x3fff||x.right>0x3fff||!x.pitch||x.pitch>0x3fff)return -1;
  r=a->records+54*v;s=a->shadow+16*v;
  /* Original Flush executes auto callbacks before consuming shadow. */
  if(rd(r+30)||rd(r+42))return -1;
+ /* Original Flush gates the paired ADSR write on bit0x10. */
+ changed=(uint8_t)((rd(s+8)!=x.adsr1||rd(s+10)!=x.adsr2)?0x30:0);
  wr(s,x.left);wr(s+2,x.right);wr(s+4,x.pitch);wr(s+8,x.adsr1);wr(s+10,x.adsr2);wr(r+4,x.pitch);
- a->dirty[v]|=0x35; /* preserve sample/start and all other pending dirty bits */
+ /* Identical ADSR MMIO writes reset the SPU envelope counter. */
+ a->dirty[v]|=(uint8_t)(0x05|changed); /* preserve sample/start and all other pending dirty bits */
  return 0;
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "v006_representative_reverb_battle_user_confirmed",
+  "status": "v006_accepted_v007_refresh_fix_verified_delivery_blocked",
   "trial": {
     "title": "正調 ミオのじょんがら節",
     "user_label": 32,
@@ -460,5 +460,44 @@
     "readme_exact": true,
     "all_five_files_private": true,
     "game_audio_verified": true
+  },
+  "adsr_refresh_trial": {
+    "chd_sha256": "18845d95114a53714cf3b40cc7c58602de07a79a1ee198810369d632e37c8763",
+    "chd_bytes": 327348568,
+    "decoded_raw_sha256": "08f1d612f09923b62d5af3730b1dd7cee7221736db3e3659a67e530786377fb9",
+    "decoded_matches_authored_raw": true,
+    "extracted_files": {
+      "SRWFMOD.EXE;1": {
+        "bytes": 38912,
+        "sha256": "a2e1d335100cc9e9e699bab910d0954e30d76d4fa5f1b5566d957c8150705bb2"
+      },
+      "FCORE.BIN;1": {
+        "bytes": 45056,
+        "sha256": "0c182d5388d6539936c2f2fa05346c69beab8acf1e4450cc2d6325c420f86cc1"
+      },
+      "SLPS_017.27;1": {
+        "bytes": 1269760,
+        "sha256": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d"
+      },
+      "BGM.BIN;1": {
+        "bytes": 13831376,
+        "sha256": "f435cc09cc6637578010813159b27dfefdc5fd8ddddf52979bf195a70cff6d5e"
+      },
+      "SYSTEM.CNF;1": {
+        "bytes": 60,
+        "sha256": "13576df0207b4dd9e4a96278b28ca2664eca2c304138aeb38e31a14db26eb870"
+      }
+    },
+    "runtime_patch_count": 21,
+    "game_execution_tested": false,
+    "selected_logical_id": 14,
+    "selected_archive_entry": 14,
+    "requires_8MiB": true,
+    "filename": "SRW_F_MIO_BATTLE_EG_v007.chd",
+    "baseline": "v006",
+    "unchanged_archive": true,
+    "unchanged_tone_parameters": true,
+    "delivery_status": "blocked_before_first_upload",
+    "change": "Only suppress identical ADSR writes; new claim and either-word change still dirty paired ADSR"
   }
 }
