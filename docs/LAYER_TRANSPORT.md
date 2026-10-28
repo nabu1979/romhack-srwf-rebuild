@@ -21,3 +21,30 @@
 ## 未完了
 
 この形式は初巡用で、初巡と定常巡のprogram差をruntimeへ接続していない。特殊loop、pitch上限、region別包絡/LFO、SE/voice共存、実発音数、両作品ABIと曲対応も別途検証が必要。音質のトレードオフと置換範囲はユーザー判断を求め、未確認要件を推測で埋めない。ホスト試験をゲーム再生成功と扱わない。
+
+## First/steady profile boundary
+
+`layer_loop_profile.unify` merges native program identities by
+`(source_program, channel, lane)`, not traversal-local numeric IDs. It checks the
+shared region/sample tables, definition conflicts, note coverage and union
+capacity, then remaps copied notes without changing source program, duration,
+controls or layer order. The private 65-record regression passes, with a maximum
+of 37 shared native programs. The previously observed 470 changed source-note
+mappings across records 19/22/37/42/55/58 are retained.
+
+This is not a two-pass player. In particular, the first-pass `canonical()` tempo
+construction must not be reused directly for steady traversal: source tempo loop
+position is separate from note loop position. Controller, bend, tempo and active
+voice continuation remain runtime work. No duration truncation or state reset is
+introduced here.
+
+The isolated C decoder also compiles with the existing Zig 0.16.0 toolchain for
+MIPS1, soft-float, freestanding. Decoder `.text` is 2112 B, `.rodata` 40 B,
+data/bss zero; its only undefined symbols are memcpy/memset, supplied by the
+existing freestanding helper. An isolated size-probe link has text 2240 B,
+data 8 B and no undefined symbols. This is compile/link evidence, not PS1
+execution or game integration.
+
+After the shared-profile fixture, the host suite passes 139 tests (1 skipped).
+The additional seven tests include traversal-local ID collision, bank mismatch,
+missing coverage, wrong identity, duplicates, no-loop behavior and union overflow.

@@ -3,392 +3,459 @@
   "native_static_handler": "SDDRVS.TSK 0x5546..0x5566 holds channel state",
   "records": [
     {
+      "shared_native_programs": 21,
       "record": 0,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 19,
       "record": 1,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 22,
       "record": 2,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 19,
       "record": 3,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 24,
       "record": 4,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 21,
       "record": 5,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 20,
       "record": 6,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 27,
       "record": 7,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 27,
       "record": 8,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 20,
       "record": 9,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 22,
       "record": 10,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 21,
       "record": 11,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 26,
       "record": 12,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 18,
       "record": 13,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 17,
       "record": 14,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 17,
       "record": 15,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 22,
       "record": 16,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 17,
       "record": 17,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 22,
       "record": 18,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 20,
       "record": 19,
       "has_loop": true,
       "different_source_note_mappings": 20,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 17,
       "record": 20,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 22,
       "record": 21,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 21,
       "record": 22,
       "has_loop": true,
       "different_source_note_mappings": 68,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 23,
       "record": 23,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 26,
       "record": 24,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 23,
       "record": 25,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 21,
       "record": 26,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 18,
       "record": 27,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 23,
       "record": 28,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 37,
       "record": 29,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 22,
       "record": 30,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 26,
       "record": 31,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 19,
       "record": 32,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 18,
       "record": 33,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 21,
       "record": 34,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 21,
       "record": 35,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 19,
       "record": 36,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 16,
       "record": 37,
       "has_loop": true,
       "different_source_note_mappings": 306,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 18,
       "record": 38,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 20,
       "record": 39,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 17,
       "record": 40,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 23,
       "record": 41,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 23,
       "record": 42,
       "has_loop": true,
       "different_source_note_mappings": 42,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 16,
       "record": 43,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 19,
       "record": 44,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 18,
       "record": 45,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 16,
       "record": 46,
       "has_loop": false,
       "different_source_note_mappings": 0
     },
     {
+      "shared_native_programs": 21,
       "record": 47,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 12,
       "record": 48,
       "has_loop": false,
       "different_source_note_mappings": 0
     },
     {
+      "shared_native_programs": 19,
       "record": 49,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 12,
       "record": 50,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 21,
       "record": 51,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 20,
       "record": 52,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 17,
       "record": 53,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 19,
       "record": 54,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 17,
       "record": 55,
       "has_loop": true,
       "different_source_note_mappings": 1,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 12,
       "record": 56,
       "has_loop": false,
       "different_source_note_mappings": 0
     },
     {
+      "shared_native_programs": 17,
       "record": 57,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 20,
       "record": 58,
       "has_loop": true,
       "different_source_note_mappings": 33,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 18,
       "record": 59,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 18,
       "record": 60,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 5,
       "record": 61,
       "has_loop": false,
       "different_source_note_mappings": 0
     },
     {
+      "shared_native_programs": 23,
       "record": 62,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 14,
       "record": 63,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     },
     {
+      "shared_native_programs": 11,
       "record": 64,
       "has_loop": true,
       "different_source_note_mappings": 0,
       "steady_program_fixed_point_verified": true
     }
   ],
+  "shared_program_max": 37,
+  "shared_profile_verified": true,
   "changed_notes": 470,
   "changed_records": [
     19,
