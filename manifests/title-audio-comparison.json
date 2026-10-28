@@ -1,0 +1,194 @@
+{
+  "host": {
+    "alignment_envelope_cosine": 0.7379670515712092,
+    "reference_seconds_per_user_second": 0.996,
+    "reference_start_seconds": 0.4000000000005741,
+    "band_share_difference_db": [
+      -0.19170904014683465,
+      0.41871613203121333,
+      0.40006151796007994,
+      -0.41532484101092026,
+      -0.040937807544208546,
+      -0.0670905419684817,
+      -0.9902970007309928
+    ],
+    "bands_hz": [
+      55,
+      110,
+      220,
+      440,
+      880,
+      1760,
+      3520,
+      5513
+    ],
+    "independent_window_alignment": [
+      {
+        "user_window_seconds": [
+          2,
+          17
+        ],
+        "shift_only_correlation_lag": [
+          0.81102799174575,
+          0.3550000000000004
+        ]
+      },
+      {
+        "user_window_seconds": [
+          32,
+          47
+        ],
+        "shift_only_correlation_lag": [
+          0.5811588735004992,
+          0.2400000000000003
+        ]
+      }
+    ]
+  },
+  "source": {
+    "alignment_envelope_cosine": 0.5141360004301101,
+    "reference_seconds_per_user_second": 0.996,
+    "reference_start_seconds": 0.4000000000005741,
+    "band_share_difference_db": [
+      1.6066831720505492,
+      1.307026536122008,
+      -2.6181884585514665,
+      -6.15929865016818,
+      -5.44572990789364,
+      -4.139247156358412,
+      -2.485962685454065
+    ],
+    "bands_hz": [
+      55,
+      110,
+      220,
+      440,
+      880,
+      1760,
+      3520,
+      5513
+    ],
+    "independent_window_alignment": [
+      {
+        "user_window_seconds": [
+          2,
+          17
+        ],
+        "shift_only_correlation_lag": [
+          0.7126643840954578,
+          0.37500000000000044
+        ]
+      },
+      {
+        "user_window_seconds": [
+          32,
+          47
+        ],
+        "shift_only_correlation_lag": [
+          0.5198576999611506,
+          0.27500000000000036
+        ]
+      }
+    ]
+  },
+  "source_dry": {
+    "alignment_envelope_cosine": 0.5823294174464287,
+    "reference_seconds_per_user_second": 0.996,
+    "reference_start_seconds": 0.4000000000005741,
+    "band_share_difference_db": [
+      0.0918376463114324,
+      -0.03579229146551155,
+      0.41240397557426123,
+      -0.6187656112688945,
+      -0.20257964550692495,
+      -0.6038751280480856,
+      -1.5260660470520038
+    ],
+    "bands_hz": [
+      55,
+      110,
+      220,
+      440,
+      880,
+      1760,
+      3520,
+      5513
+    ],
+    "independent_window_alignment": [
+      {
+        "user_window_seconds": [
+          2,
+          17
+        ],
+        "shift_only_correlation_lag": [
+          0.7849770325426079,
+          0.37500000000000044
+        ]
+      },
+      {
+        "user_window_seconds": [
+          32,
+          47
+        ],
+        "shift_only_correlation_lag": [
+          0.5859834650415721,
+          0.27500000000000036
+        ]
+      }
+    ]
+  },
+  "protocol": {
+    "sample_rate": 11025,
+    "mono": "stereo arithmetic mean; captured already mono",
+    "stft_samples": 2048,
+    "hop_samples": 551,
+    "alignment": "max cosine of clipped frame-to-frame log-band-power changes; affine reference_time = speed * captured_time + offset",
+    "spectral_normalization": "each file band energy divided by sum of seven band energies across aligned overlap; no independent per-band gains",
+    "bands_hz": [
+      55,
+      110,
+      220,
+      440,
+      880,
+      1760,
+      3520,
+      5513
+    ],
+    "limits": "band shares are not instrument-identification or missing-note proof; mono stereo cancellation possible"
+  },
+  "source_full_vs_dry": {
+    "band_share_full_minus_dry_db": [
+      -1.525889974822886,
+      -1.3477917075019918,
+      3.178500807163208,
+      5.380077101150617,
+      5.178554571741072,
+      3.4589749717522746,
+      0.8660639003153364
+    ]
+  },
+  "inputs": {
+    "user_audio_v003/captured.wav": {
+      "sha256": "096c2deaa3683d631ece3f0bcb5d41b26f14cb57436c705c0b7bb0e1b86fd94b",
+      "bytes": 4522062
+    },
+    "converted_mio_native_model_60s.wav": {
+      "sha256": "99e2218eac8d26a0982b88271d1459decbf6e0852325eaacb1668e5bdc23bfff",
+      "bytes": 10584044
+    },
+    "listening_comparison/01_SS_original_driver_reference.wav": {
+      "sha256": "53baf07843457171fd213415be4bba5160d76852f65a32d4d9459901f0f9b292",
+      "bytes": 10584044
+    },
+    "source_reference/dry60_v2.wav": {
+      "sha256": "c526cd4c1bb5ca917928aac40f2b7859a396ae1187f006b0a0097b980c28e732",
+      "bytes": 10584044
+    }
+  },
+  "recording": {
+    "filename": "screen-20261028-150407-1793167396267.mp4~2.mp4",
+    "sha256": "b21afad75a7ce093002e5bfacf8c6202182ef58508ff1adc56d2ef9bee897b0e",
+    "audio": "mono AAC 44100Hz, 51.269660 seconds",
+    "source": "Slack F0CCQ46P59U; user supplied video"
+  }
+}

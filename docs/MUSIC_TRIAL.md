@@ -119,3 +119,19 @@ PS1側の次の限定試験は、[native SPU envelope の近似境界](PS1_ENVEL
 `tools/verify_psf_all_tones.py` では初周1712音を網羅する185種類のprogram/channel/key/sampleを、実際の原作KeyOn命令＋現行allocator observerで検査。全件が単一voiceを返し、実際のshadow sample先頭は期待値と一致した。原作ロード段階のCD/SPU I/Oはstubで、重なり・実SPU出音・音量を証明する検査ではない。
 
 別途原作命令を確認し、KeyOnはpending KOFをpending KONで除去するため、stop→同voice再発音を一般的に潰す競合は認めない。custom stopはEG値を維持し、原allocatorの即free条件はstate0かつEG0。同一60Hz dispatch内にon/offが収まる短音は消え得るが、今回の初周では0件、2周目ではprogram4の2件であり、全体的欠落の説明としては不足する。
+
+## v003録音の対照比較
+
+ユーザー提供の51.27秒動画（Slack `F0CCQ46P59U`）から44.1kHz mono AAC音声をPCMへ抽出。タイトル画面を画像でも確認。変換host試聴、同じSS原driverのfull出力、およびDSP returnだけmuteしたdry出力を比較した。[比較metadata](../manifests/title-audio-comparison.json)／再現script `tools/compare_title_audio.py`。音声・映像bytesはprivateのみ。
+
+7帯域55–5513Hzの**合計エネルギーに対する帯域構成比**を比較し、帯域ごとのゲイン補正は行っていない。下記は絶対音量差ではない。
+
+|録音との差（dB）|440–880Hz|880–1760Hz|1760–3520Hz|
+|---|---:|---:|---:|
+|SS原driver fullに対して|−6.16|−5.45|−4.14|
+|SS原driver dryに対して|−0.62|−0.20|−0.60|
+|変換host試聴に対して|−0.42|−0.04|−0.07|
+
+原版との差の主な説明は、現行ドライバで未実装のDSP戻り成分であることを対照が支持する。**録音から全note／楽器が完全と証明したわけではない。** 包絡変化cosineはhost0.738、原版full0.514。最良affine合わせは参照時刻≒録音時刻×0.996＋0.4秒、早期／後期の独立shift fitにも約0.38%の緩いdriftがある。AAC/mono録音、参照の近似、60Hz仮定を含むため、テンポ完全一致・ハード由来と断定しない。
+
+次は再生中stateのdrop/steal/EGとnative reverb depth/EONを確認する。[既存効果監査](PS1_EFFECT_FEASIBILITY.md)の最小候補は、元profile/depth/work領域を変えず、所有する試験BGM toneのnative EONだけを使う比較。ただしdepth0では無効で、二値sendはSSの3段階sendとfx2そのものを再現しない。SE/ボイスの共有回路を勝手に変更せず、state確認前に新媒体は作らない。

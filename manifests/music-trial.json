@@ -256,5 +256,17 @@
     "covers_first_pass_notes": 1712,
     "all_single_voice_and_sample_addresses_match": true,
     "scope": "actual original KeyOn + resident allocator observer instruction model; preload CD/SPU I/O stubbed; not audio or overlap evidence"
+  },
+  "recorded_audio_comparison": {
+    "metadata": "manifests/title-audio-comparison.json",
+    "reproducer": "tools/compare_title_audio.py",
+    "result": "recording spectral composition close to converted host and original-driver dry; full-reference midrange difference consistent with absent DSP return",
+    "not_proven": [
+      "all note/instrument completeness",
+      "exact tempo",
+      "cause of drift",
+      "game SE/voice coexistence"
+    ],
+    "next_gate": "playing state for EG/drop/steal and native reverb settings; no media change before evidence"
   }
 }
