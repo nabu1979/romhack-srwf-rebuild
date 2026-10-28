@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "status": "dry_battle_v005_delivered_actual_coexistence_pending",
+  "status": "v005_representative_battle_user_reports_no_breakdown",
   "trial": {
-    "title": "\u6b63\u8abf \u30df\u30aa\u306e\u3058\u3087\u3093\u304c\u3089\u7bc0",
+    "title": "正調 ミオのじょんがら節",
     "user_label": 32,
     "archive_record": 31,
     "sequence_bank_song": 0,
@@ -10,7 +10,7 @@
     "source_archive_sha256": "97730ba414106bc115bc431be096371562e403b5214b3334d44b2acd424b7131",
     "candidate_archive_record": 31,
     "identity_evidence": [
-      "User Slack D0CB4KXATJS thread1793149525.689599 message1793151573.089169 confirmed candidate_ss31_preview.wav: \u3053\u306e\u66f2\u3067\u5408\u3063\u3066\u308b"
+      "User Slack D0CB4KXATJS thread1793149525.689599 message1793151573.089169 confirmed candidate_ss31_preview.wav: この曲で合ってる"
     ]
   },
   "inputs": {
@@ -41,8 +41,8 @@
     "chd_raw_and_overall_sha1": "passed_all_three",
     "disc_inventory": "passed_all_three",
     "song_identity": "user confirmed source-record31 diagnostic preview",
-    "conversion": "sample conversion and v003 game audio user-confirmed; missing-range quality issue unresolved",
-    "driver_game_runtime": "user reported first title playback on v003; quality/coexistence not accepted",
+    "conversion": "representative song plays in title and battle trials; source fidelity and broader coexistence coverage remain incomplete",
+    "driver_game_runtime": "v004 title sound substantially improved; user reports no breakdown in v005 representative battle. Individual transitions/loops/performance checklist not separately confirmed",
     "ss_sequences": "65 structurally parsed; not playback fidelity",
     "ps1_sequences": "60 F + 76 Ffinal structurally parsed",
     "host_unit_tests": "62 unit + 5 PS1 sequence synthetic passed",
@@ -144,7 +144,7 @@
     "feedback_message_id": "1793158363.497709"
   },
   "native_prototype": {
-    "status": "linked resident installed in verified private trial media; game runtime unverified",
+    "status": "verified private media; representative title and battle user reports positive, not all-game coverage",
     "document": "docs/PS1_NATIVE_TRIAL.md",
     "host_notes_60s": 2297,
     "host_dropped": 0,
@@ -287,17 +287,17 @@
     "game_audio_verified": true,
     "user_feedback": {
       "message": "1793173576.553709",
-      "text": "\u304b\u306a\u308a\u89e3\u6d88\u3055\u308c\u305f\u3002\u5b9f\u9a13\u3068\u3057\u3066\u306f\u3088\u304f\u51fa\u6765\u3066\u308b\u3002\u4f5c\u696d\u7d9a\u3051\u3066\u306d",
+      "text": "かなり解消された。実験としてはよく出来てる。作業続けてね",
       "scope": "substantial reduction in perceived missing audio; not perfect/full migration acceptance"
     }
   },
   "next_gate": {
-    "priority": "actual battle music/voice/SE coexistence, return and next battle",
+    "priority": "recommend same-build sustained/loop and repeated transition coverage plus performance/voice evidence before broader migration",
     "observed_cue": 14,
     "archive_entry": 14,
-    "weapon": "\u30ed\u30b1\u30c3\u30c8\u30d1\u30f3\u30c1",
+    "weapon": "ロケットパンチ",
     "old_state_on_new_media": false,
-    "reverb_media": "paused, excluded"
+    "reverb_media": "paused; optional approximation not prerequisite to representative coexistence"
   },
   "battle_trial": {
     "chd_sha256": "512e1de957a5840683af56a6168bf6401d0bfbddf69734815751b1b40a78c09d",
@@ -327,13 +327,22 @@
       }
     },
     "runtime_patch_count": 21,
-    "game_execution_tested": false,
+    "game_execution_tested": true,
     "selected_logical_id": 14,
     "selected_archive_entry": 14,
     "requires_8MiB": true,
     "filename": "SRW_F_MIO_BATTLE_v005.chd",
     "evidence": "manifests/battle-trial-evidence.json",
-    "reverb_change": false
+    "reverb_change": false,
+    "user_result": {
+      "message": "1793175809.658839",
+      "text": "試した！破綻なく動作してる！すごい！！",
+      "artifact_sha256": "512e1de957a5840683af56a6168bf6401d0bfbddf69734815751b1b40a78c09d",
+      "scope": "Overall user-reported no observed breakdown for delivered v005 representative Mazinger Z / Koji / Rocket Punch trial; individual checklist items not separately enumerated",
+      "individual_checklist_all_confirmed": false,
+      "all_song_migration_accepted": false,
+      "f_final_accepted": false
+    }
   },
   "battle_delivery": {
     "status": "verified",
@@ -364,6 +373,6 @@
     "chd_sha256": "512e1de957a5840683af56a6168bf6401d0bfbddf69734815751b1b40a78c09d",
     "readme_exact": true,
     "all_five_files_private": true,
-    "game_audio_verified": false
+    "game_audio_verified": true
   }
 }
