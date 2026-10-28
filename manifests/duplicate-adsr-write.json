@@ -1,0 +1,44 @@
+{
+  "native_flush": [
+    {
+      "pass": 1,
+      "adsr": [
+        [
+          "0x1f801c08",
+          2,
+          10239
+        ],
+        [
+          "0x1f801c0a",
+          2,
+          53291
+        ]
+      ],
+      "steps": 3313
+    },
+    {
+      "pass": 2,
+      "adsr": [
+        [
+          "0x1f801c08",
+          2,
+          10239
+        ],
+        [
+          "0x1f801c0a",
+          2,
+          53291
+        ]
+      ],
+      "steps": 3271
+    }
+  ],
+  "source_url": "https://github.com/stenzek/duckstation/blob/dd4a0eb77/src/core/spu.cpp",
+  "source_sha256": "275e0971a5d5ce6bd04da98ef77eba5329be914a3d70a7605903edb8ebe8006d",
+  "source_blob": "3a1ef2f5be859941da1479a638f3565f497c5a99",
+  "limits": [
+    "Original CPU instruction model with explicit MMIO/CD/SPU transfer mocks, not real audio capture",
+    "Driver refresh calls svs_apply with unconditional dirty0x35; source verifies same-value ADSR writes reset EG counter",
+    "Accepted v006 retained; no code/media correction yet"
+  ]
+}
