@@ -53,20 +53,22 @@
   },
   "notebook": "notebooks/SRWF_local_build.ipynb",
   "colab_validation": {
-    "mode": "mocked cells, no live Colab",
+    "mode": "mocked direct-path cells; live previous notebook failed at asynchronous selection",
+    "cause": "Run-all can reach generation before widget callbacks, and rerunning selection reset state. User operation omission not established.",
+    "fix": "Verified MyDrive/Projects/romhack-srwf-rebuild/game-images original paths directly specified; no widget, prompt or transient selection state.",
     "tests": [
-      "syntax and source payload hashes",
-      "Unicode/spaces folder navigation and both file selection",
-      "root traversal bound",
-      "new output copy and completion marker",
-      "destination collision refuses overwrite",
-      "low capacity and identical originals stop before build"
+      "direct paths and expected sizes",
+      "missing original stops",
+      "generation works without prior selected variable",
+      "output copies/hash checks/completion marker",
+      "source bundle integrity and code syntax"
     ],
     "runtime_dependencies": {
       "numpy": "2.3.5",
-      "ipywidgets_if_missing": "8.1.7",
       "zig": "0.16.0"
     },
-    "live_android_colab_verified": false
+    "live_android_colab_complete": false,
+    "drive_notebook_same_id_updated": true,
+    "library_version": 2
   }
 }
