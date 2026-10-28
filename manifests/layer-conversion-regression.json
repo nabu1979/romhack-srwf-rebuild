@@ -1,0 +1,31 @@
+{
+  "scope": "Private diagnostic first-traversal conversion, not runtime or full-song acceptance",
+  "source_sha256": "97730ba414106bc115bc431be096371562e403b5214b3334d44b2acd424b7131",
+  "mio": {
+    "record": 31,
+    "notes": 1712,
+    "sample_bytes": 103536,
+    "sample_sha256": "b73d20bb1afccd331a5872a9e48896c86856430b3757dea4508d98c487d92451",
+    "samples_instruments_note_fields_controls_score_unchanged": true,
+    "accepted_v007_battle_archive_vb_exact": true
+  },
+  "multilayer": {
+    "record": 26,
+    "source_notes": 2733,
+    "layer_notes": 3133,
+    "two_layer_source_notes": 403,
+    "source_no_matching_region": 3,
+    "regions": 21,
+    "native_programs": 21,
+    "samples": 21,
+    "sample_bytes": 96016,
+    "sample_sha256": "59a037f0a4c6aba1ac302c9d84cb189278207aba1f3df053c292824f72f4db7c",
+    "title_identity_confirmed": false
+  },
+  "limits": [
+    "Loop carry not integrated in this converter; first traversal only.",
+    "No VAB table/runtime integration for layered score.",
+    "Analysis PCM budget is not SPU reservation.",
+    "No media or Colab changes."
+  ]
+}
