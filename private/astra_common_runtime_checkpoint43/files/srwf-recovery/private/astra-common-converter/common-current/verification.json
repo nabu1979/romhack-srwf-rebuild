@@ -1,0 +1,217 @@
+{
+  "status": "PASS_BASELINE_CURRENT_RUNTIME_SOURCE_LOCK",
+  "source_lock_sha256": "8fedc8c664b1b175b41cbfa9afadd6726a90cc290f64b442833d817143342080",
+  "host": {
+    "status": "PASS_INDEPENDENT_CURRENT_SOURCE_LOCK_HOST",
+    "scenarios": [
+      {
+        "scenario": 0,
+        "returncode": 0,
+        "stdout": "common-v2 scenario 0 PASS calls=12 reentry=12 generation=2\n",
+        "stderr": ""
+      },
+      {
+        "scenario": 1,
+        "returncode": 0,
+        "stdout": "common-v2 scenario 1 PASS calls=1 reentry=0 generation=1\n",
+        "stderr": ""
+      },
+      {
+        "scenario": 2,
+        "returncode": 0,
+        "stdout": "common-v2 scenario 2 PASS calls=1 reentry=0 generation=1\n",
+        "stderr": ""
+      },
+      {
+        "scenario": 3,
+        "returncode": 0,
+        "stdout": "common-v2 scenario 3 PASS calls=1 reentry=0 generation=1\n",
+        "stderr": ""
+      },
+      {
+        "scenario": 4,
+        "returncode": 0,
+        "stdout": "common-v2 scenario 4 PASS calls=1 reentry=0 generation=1\n",
+        "stderr": ""
+      }
+    ],
+    "production_and_fixture_body_unchanged": true,
+    "limits": [
+      "New source-lock orchestration; not success of historical full-manifest diagnostic entry.",
+      "ASan/UBSan; LeakSanitizer disabled for existing ptrace limitation.",
+      "No game, hardware timer, IRQ, SE contention or audio acceptance."
+    ]
+  },
+  "catalog": {
+    "status": "PASS_INDEPENDENT_CURRENT_SOURCE_LOCK_ALL65",
+    "summary": {
+      "status": "PASS",
+      "registrations": 65,
+      "starts_and_closes": 65,
+      "native_onsets": 204,
+      "source_steps": 14580,
+      "immutable_host_section_bytes": 3931220
+    },
+    "rows_canonical_sha256": "70e5bd1b2ccb785fae8dd11b0b4e298baa6d99452647173dcdf394b827a4178b",
+    "descriptor_proof": {
+      "status": "PASS_CURRENT_DESCRIPTOR_CANONICAL_EQUIVALENCE",
+      "descriptors": [
+        {
+          "name": "all65_assets.c",
+          "bytes": 132675,
+          "sha256": "cfb9b5b2157992cb53e704c1d4f2053efa767daad3f9a9d62b3cb7853338c7af",
+          "canonical_sha256": "cfb9b5b2157992cb53e704c1d4f2053efa767daad3f9a9d62b3cb7853338c7af"
+        },
+        {
+          "name": "streams.S",
+          "bytes": 79605,
+          "sha256": "fb595d543ea889d11f83bdf1bff33e59a50d477e7ab5909e2890d7e60c27406e",
+          "canonical_sha256": "445925ddd4cedfbdf75f06511a6e0b3dfe685bacdcd3086e5f80dfc93a1972ab"
+        }
+      ],
+      "cache_records_checked": 65,
+      "source_metadata_cases": 65,
+      "old_compiled_objects_or_game_binaries_used": false
+    },
+    "limits": [
+      "Same source-profile-v2 production/probe; new source-lock orchestrator only.",
+      "First onset/start/close per65 registrations with explicit88samples/step synthetic fixture; not full musical playback.",
+      "No PS media/BIOS/SSF core/oldFCORE/oldobjects, native SE contention, real Close/IRQ/timing or audio acceptance."
+    ]
+  },
+  "mips": {
+    "status": "PASS_INDEPENDENT_CURRENT_SOURCE_LOCK_MIPS_I",
+    "text": 59791,
+    "data": 0,
+    "bss": 14733,
+    "abi_bytes": {
+      "base_player": 4872,
+      "base_workspace": 4872,
+      "bridge": 448,
+      "player": 5328,
+      "pool": 968,
+      "workspace": 5344
+    },
+    "remaining_external_symbols": [],
+    "executable_words": 14596,
+    "nonfunction_alignment_trap_words": 0,
+    "limits": [
+      "Same production C; new source-lock orchestrator, not historical full-manifest entry success.",
+      "Object opcode/size/closure checks only; no final game hook/link, delay-slot flow, cycle budget, IRQ or audio acceptance."
+    ]
+  },
+  "contract": {
+    "status": "PASS_CURRENT_LOCK_AND_OUTPUT_CONTRACT",
+    "checks": [
+      "relative-path escape/type rejection",
+      "whole-record content/file-set and symlink guard",
+      "freshout refusal before private input/compile",
+      "production source mutation rejected before output allocation",
+      "lock identity mutation rejected before parsing/output allocation",
+      "two relocated workspace normalizations and three nonpath mutations"
+    ],
+    "private_inputs_copied": false,
+    "external_operations": false,
+    "limits": [
+      "Source lock is a trusted package identity, not security against an attacker rewriting both code and trust anchor.",
+      "Static read/compile fixture validation, not actual hardware/media/audio acceptance."
+    ]
+  },
+  "minimal_restore": {
+    "status": "PASS",
+    "source_files": 72,
+    "source_lock_sha256": "8fedc8c664b1b175b41cbfa9afadd6726a90cc290f64b442833d817143342080",
+    "host_status": "PASS_INDEPENDENT_CURRENT_SOURCE_LOCK_HOST",
+    "catalog_status": "PASS_INDEPENDENT_CURRENT_SOURCE_LOCK_ALL65",
+    "private_original_files": 2,
+    "private_v4_cache_files": 1186,
+    "private_inputs_consumed_read_only": true,
+    "no_chmod": true,
+    "absent_paths": [
+      "srwf-recovery/private/ps-original-recovery",
+      "srwf-code-recovery/private/inputs/ps-f",
+      "srwf-recovery/private/rebuild-baseline",
+      "srwf-recovery/private/toolchain",
+      "sfc-live-contract-20261009/toolchain",
+      "srwf-recovery/private/timer-multi-profile-candidate/obj",
+      "srwf-recovery/private/astra-common-converter/common-player-v2/MANIFEST.json",
+      "srwf-recovery/private/astra-common-converter/common-player-v2/frozen.py",
+      "srwf-recovery/private/astra-common-converter/runtime_lfo_player/MANIFEST.json",
+      "srwf-recovery/private/astra-common-converter/runtime_lfo_native/MANIFEST.json",
+      "srwf-recovery/private/astra-common-converter/all65-disc-layout/MANIFEST.json",
+      "srwf-recovery/private/astra-common-converter/all65-disc-layout/full65-measurement.json",
+      "srwf-recovery/private/astra-common-converter/effects-ps-approx/INPUTS.json"
+    ],
+    "original_and_cache_hashes_rechecked_after": true
+  },
+  "historical_fixed_payloads_rechecked": [
+    {
+      "stage": "runtime_lfo",
+      "manifest_sha256": "03afa199efa7f8df74985605481b704efd030c9bc43bc75a251d144fb71f07b8",
+      "payload_files": 13
+    },
+    {
+      "stage": "runtime_lfo_bridge",
+      "manifest_sha256": "64e97dd10c55b25ad8dbd9210653c47c72f9bfe828086590696dd1eb017dfee1",
+      "payload_files": 9
+    },
+    {
+      "stage": "runtime_profile",
+      "manifest_sha256": "f8c5e2f739198daa1bf405f29527db27f472b2eb89c80f015be5e064bbe5f0af",
+      "payload_files": 15
+    },
+    {
+      "stage": "runtime_lfo_native",
+      "manifest_sha256": "5a085c88dacc82ef9d9e233eb6a8055da9975528362de06fac871a20c7f99884",
+      "payload_files": 11
+    },
+    {
+      "stage": "runtime_lfo_player",
+      "manifest_sha256": "5c26605c5ddac0dc2b930d868b1443d6240ec9357a87e01db7e4da34eb6f7130",
+      "payload_files": 19
+    },
+    {
+      "stage": "immutable-bank-runtime",
+      "manifest_sha256": "fce04a426c447ae968ddc0c71f01a55601d441a6a47d989b22a200f60778b385",
+      "payload_files": 16
+    },
+    {
+      "stage": "common-player-v2",
+      "manifest_sha256": "c7b259b9fa04522fa70174366338613026d9934b0c426974d5c39c4361362cc6",
+      "payload_files": 15
+    },
+    {
+      "stage": "common-player-v2-recovery",
+      "manifest_sha256": "d619358637b387d2c81fbb2633b5ae1e24a0d07a6f4411c9c6fec62610207853",
+      "payload_files": 6
+    },
+    {
+      "stage": "all65-package",
+      "manifest_sha256": "37b0dd35830e9e38291566a10788b2a87818b207a6420c08dcb521e148251eb2",
+      "payload_files": 9
+    },
+    {
+      "stage": "all65-disc-layout",
+      "manifest_sha256": "57594ec76fb7e77467a039b210161d5a99cfc23c4e874a793d9466f3ca8f96cb",
+      "payload_files": 12
+    },
+    {
+      "stage": "effects-ps-approx",
+      "manifest_sha256": "87e7863507ce0a978ad1f3c64e2e456972357886c2884fb2a064de77898b8892",
+      "payload_files": 11
+    },
+    {
+      "stage": "common-batch-v4",
+      "manifest_sha256": "2f1852dfd324d526822df7b2d74aad24579ba0c86a4fff6a95f2466433e1600d",
+      "payload_files": 9
+    }
+  ],
+  "route_path_correction": {
+    "production_c_unchanged": true,
+    "c_sha256": "d0f907fb2c40dbed207237f3ffe83dc33d5d1001c68918134cfc6fde873ec539",
+    "header_sha256": "233008177aeabcffd5de6a62ab85b1770fa5e9708034290c1b03366de444d50d",
+    "old_orchestration_lock_superseded": "cecdb5133339dcf7dd7776228acc87e84d153cc65142ad29c42afa940d7d142d",
+    "reason": "Use already authenticated byte-identical route copy, eliminating undeclared legacy path dependency"
+  },
+  "scope": "Independent current runtime suite only; excludes complete v4 converter recovery, fade/newentry, original/game/media content and audio/timing acceptance"
+}

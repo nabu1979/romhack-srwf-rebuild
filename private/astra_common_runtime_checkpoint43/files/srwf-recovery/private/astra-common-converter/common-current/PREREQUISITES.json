@@ -1,0 +1,41 @@
+{
+  "scope": "Runtime rebuild/test with existing exact private v4 cache, NOT complete converter or game recovery",
+  "required_software": {
+    "python": "3.x; tested 3.12.14",
+    "host_cc": "cc with ASan and UBSan; tested Debian 14.2.0-19",
+    "binutils": "nm, size",
+    "mips_zig_sha256": "2317bbb91798556d9d0f38aabdac23db83f0979b25f767259ae474546724087c"
+  },
+  "private_originals": {
+    "BGM.BIN": {
+      "path": "srwf-recovery/private/ss-recovered/inputs/ss-f/files/BGM.BIN",
+      "sha256": "97730ba414106bc115bc431be096371562e403b5214b3334d44b2acd424b7131",
+      "embedded": false
+    },
+    "SDDRVS.TSK": {
+      "path": "srwf-recovery/private/ss-recovered/inputs/ss-f/files/SDDRVS.TSK",
+      "sha256": "59301df626b9d2ed95f6dfe2ea7a9241f3602338cda00012bda6b8b397a76da8",
+      "embedded": false
+    }
+  },
+  "private_v4_cache": {
+    "path": "srwf-recovery/private/astra-common-converter/common-candidate-batch-v4/record-{0..64}",
+    "embedded": false,
+    "identity": "SOURCE_LOCK.json v4_cache_roots: all regular names, sizes and SHA256 per record",
+    "rebuild_from_originals": "Separate common-batch-v4, RR0-profile-candidate, RR0-gate-lowering and certificate source closure; NOT included as complete compiler recovery by this runtime checkpoint"
+  },
+  "not_needed_for_host_catalog": [
+    "PS original or BIOS",
+    "SSF core/compiled core",
+    "Zig/MIPS toolchain",
+    "v007 FCORE or other old game binaries",
+    "old MIPS objects",
+    "old stage manifests and historical report payloads"
+  ],
+  "separate_work_excluded": [
+    "runtime_lfo_native_fade",
+    "common-entry-v2",
+    "game/IRQ/media integration"
+  ],
+  "publication": "No external save, commit, upload or media output performed by this package preparation"
+}

@@ -1,0 +1,67 @@
+{
+  "scope": "Positive source-only baseline current runtime entry and finite owned evidence. Excludes generated/, local preparation and all private inputs/assets.",
+  "payload_count": 12,
+  "payload_bytes": 91586,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 5453,
+      "sha256": "7221686359089973629fee45549752e3589ea36f508e8f5f5f3b1fcdf3dad4da"
+    },
+    {
+      "path": "PREREQUISITES.json",
+      "bytes": 1753,
+      "sha256": "9ba691bc38678a8037315bf2731eecccd3efe3c41d1bcb604b3bf242dc849b5f"
+    },
+    {
+      "path": "RESTORE_SOURCE_MAP.json",
+      "bytes": 23333,
+      "sha256": "f5a5b8d198823eddfd52b5675f246e79b5eb83ff6693b1c3834c5860d6135888"
+    },
+    {
+      "path": "verification.json",
+      "bytes": 8499,
+      "sha256": "6fd9b9926e11603ace498c9a775b0c02e651c509b0a5ea8eb3cf580922842ce7"
+    },
+    {
+      "path": "SOURCE_LOCK.json",
+      "bytes": 30570,
+      "sha256": "8fedc8c664b1b175b41cbfa9afadd6726a90cc290f64b442833d817143342080"
+    },
+    {
+      "path": "lock_id.py",
+      "bytes": 86,
+      "sha256": "b33e7a6eb18970ee0dd6d918c7e8bedabdc0116aed9b9d07c8f82c02f581fbb0"
+    },
+    {
+      "path": "run.py",
+      "bytes": 1377,
+      "sha256": "3bf338465d3deb591c05b43b43d6279bce8088290bb48516c0f876549893924f"
+    },
+    {
+      "path": "suite.py",
+      "bytes": 5261,
+      "sha256": "43cb05e8de2e3978eb49af7c4613fa5e709308f2b668c835377a5726816c8156"
+    },
+    {
+      "path": "descriptors.py",
+      "bytes": 3551,
+      "sha256": "a0618be55e6b1faa5cd8466220363693726ff70ddb5fd8f56b268eb1d6fbdec5"
+    },
+    {
+      "path": "catalog.py",
+      "bytes": 2898,
+      "sha256": "1f1dbc4d0950f0828b0a7101dc1992fa327bd7411b7cce1bc45cd517aeaca5b5"
+    },
+    {
+      "path": "mips.py",
+      "bytes": 4675,
+      "sha256": "e168fdc977c2923eee1f0ee0355792f51ae844f4ca7e8e941822ddd9fa573dd0"
+    },
+    {
+      "path": "test_contract.py",
+      "bytes": 4130,
+      "sha256": "b5c1f9c004c6597d3c3b73bcfdb217d83f9df1f055243b0accdca48c1fa2178f"
+    }
+  ]
+}

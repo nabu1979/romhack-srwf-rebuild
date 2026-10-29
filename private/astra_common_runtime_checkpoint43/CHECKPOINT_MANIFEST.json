@@ -1,0 +1,279 @@
+{
+  "schema": "srwf-source-only-current-runtime-checkpoint-v2",
+  "scope": "Independent current runtime suite only; excludes complete v4 converter recovery, fade/newentry, original/game/media content and audio/timing acceptance",
+  "base_repository": "nabu1979/romhack-srwf-rebuild",
+  "base_main": "e06d8c2b613224ae79419c00b52451f5f2c46b0e",
+  "base_tree": "9d56c6d30cdd28187f25b1d5ab412d3808ab67e4",
+  "source_lock_sha256": "8fedc8c664b1b175b41cbfa9afadd6726a90cc290f64b442833d817143342080",
+  "source_stage_manifest_sha256": "1741dbaa70c337143eda1f9fa105168784d6a25da6e7e5bebf420214718072e2",
+  "payload_count": 42,
+  "payload_bytes": 258785,
+  "manifest_itself_not_in_payload_count": true,
+  "existing_repo_source_references": 35,
+  "restore_source_map": "srwf-recovery/private/astra-common-converter/common-current/RESTORE_SOURCE_MAP.json",
+  "files": [
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/all65-disc-layout/disc_layout.py",
+      "restore_path": "srwf-recovery/private/astra-common-converter/all65-disc-layout/disc_layout.py",
+      "bytes": 14501,
+      "sha256": "356f0b49d34125b82c1dc1c93c3e2911c08f8e6e6e3161fd46a210efd79f5ade"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/all65-package/archive.py",
+      "restore_path": "srwf-recovery/private/astra-common-converter/all65-package/archive.py",
+      "bytes": 7578,
+      "sha256": "46f88c40d7e541ad0c2a609d6153d2a09a84b7752444feaf8e0528f0fdef4d38"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/all65-package/loader_index.py",
+      "restore_path": "srwf-recovery/private/astra-common-converter/all65-package/loader_index.py",
+      "bytes": 22110,
+      "sha256": "0a26c8a58ba5f37705b0aebc756a48118fd1457e74fb24660a09640479a12c0f"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/all65-resident-audit/measure.py",
+      "restore_path": "srwf-recovery/private/astra-common-converter/all65-resident-audit/measure.py",
+      "bytes": 13757,
+      "sha256": "ab9987613bd75c1b48a664e09db6a4d7235b9fd7a2d659582e12908c1e925a07"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/common-current/MANIFEST.json",
+      "restore_path": "srwf-recovery/private/astra-common-converter/common-current/MANIFEST.json",
+      "bytes": 2006,
+      "sha256": "1741dbaa70c337143eda1f9fa105168784d6a25da6e7e5bebf420214718072e2"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/common-current/PREREQUISITES.json",
+      "restore_path": "srwf-recovery/private/astra-common-converter/common-current/PREREQUISITES.json",
+      "bytes": 1753,
+      "sha256": "9ba691bc38678a8037315bf2731eecccd3efe3c41d1bcb604b3bf242dc849b5f"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/common-current/README.md",
+      "restore_path": "srwf-recovery/private/astra-common-converter/common-current/README.md",
+      "bytes": 5453,
+      "sha256": "7221686359089973629fee45549752e3589ea36f508e8f5f5f3b1fcdf3dad4da"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/common-current/RESTORE_SOURCE_MAP.json",
+      "restore_path": "srwf-recovery/private/astra-common-converter/common-current/RESTORE_SOURCE_MAP.json",
+      "bytes": 23333,
+      "sha256": "f5a5b8d198823eddfd52b5675f246e79b5eb83ff6693b1c3834c5860d6135888"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/common-current/SOURCE_LOCK.json",
+      "restore_path": "srwf-recovery/private/astra-common-converter/common-current/SOURCE_LOCK.json",
+      "bytes": 30570,
+      "sha256": "8fedc8c664b1b175b41cbfa9afadd6726a90cc290f64b442833d817143342080"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/common-current/catalog.py",
+      "restore_path": "srwf-recovery/private/astra-common-converter/common-current/catalog.py",
+      "bytes": 2898,
+      "sha256": "1f1dbc4d0950f0828b0a7101dc1992fa327bd7411b7cce1bc45cd517aeaca5b5"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/common-current/descriptors.py",
+      "restore_path": "srwf-recovery/private/astra-common-converter/common-current/descriptors.py",
+      "bytes": 3551,
+      "sha256": "a0618be55e6b1faa5cd8466220363693726ff70ddb5fd8f56b268eb1d6fbdec5"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/common-current/lock_id.py",
+      "restore_path": "srwf-recovery/private/astra-common-converter/common-current/lock_id.py",
+      "bytes": 86,
+      "sha256": "b33e7a6eb18970ee0dd6d918c7e8bedabdc0116aed9b9d07c8f82c02f581fbb0"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/common-current/mips.py",
+      "restore_path": "srwf-recovery/private/astra-common-converter/common-current/mips.py",
+      "bytes": 4675,
+      "sha256": "e168fdc977c2923eee1f0ee0355792f51ae844f4ca7e8e941822ddd9fa573dd0"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/common-current/run.py",
+      "restore_path": "srwf-recovery/private/astra-common-converter/common-current/run.py",
+      "bytes": 1377,
+      "sha256": "3bf338465d3deb591c05b43b43d6279bce8088290bb48516c0f876549893924f"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/common-current/suite.py",
+      "restore_path": "srwf-recovery/private/astra-common-converter/common-current/suite.py",
+      "bytes": 5261,
+      "sha256": "43cb05e8de2e3978eb49af7c4613fa5e709308f2b668c835377a5726816c8156"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/common-current/test_contract.py",
+      "restore_path": "srwf-recovery/private/astra-common-converter/common-current/test_contract.py",
+      "bytes": 4130,
+      "sha256": "b5c1f9c004c6597d3c3b73bcfdb217d83f9df1f055243b0accdca48c1fa2178f"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/common-current/verification.json",
+      "restore_path": "srwf-recovery/private/astra-common-converter/common-current/verification.json",
+      "bytes": 8499,
+      "sha256": "6fd9b9926e11603ace498c9a775b0c02e651c509b0a5ea8eb3cf580922842ce7"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/common-player-v2/catalog_probe.c",
+      "restore_path": "srwf-recovery/private/astra-common-converter/common-player-v2/catalog_probe.c",
+      "bytes": 3970,
+      "sha256": "db0d96783e6a7eced415501585963b11aadaf91bc799216203e49019ccaf51a6"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/common-player-v2/common_player_v2.c",
+      "restore_path": "srwf-recovery/private/astra-common-converter/common-player-v2/common_player_v2.c",
+      "bytes": 4844,
+      "sha256": "3ae2e800307615ce78e9ac2679b9a09c428ee9e87580616113f52530707b7a19"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/common-player-v2/common_player_v2.h",
+      "restore_path": "srwf-recovery/private/astra-common-converter/common-player-v2/common_player_v2.h",
+      "bytes": 2247,
+      "sha256": "32638ae1775d774391796f024f30ec3aa9f22be8c445269d5016c7e517d421fc"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/common-player-v2/test_common_player.c",
+      "restore_path": "srwf-recovery/private/astra-common-converter/common-player-v2/test_common_player.c",
+      "bytes": 7767,
+      "sha256": "e0b4f6951beb74f44998a9b6bcf873f8876273e8a38a6645b046e658cc0d4024"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/immutable-bank-runtime/layer_player.c",
+      "restore_path": "srwf-recovery/private/astra-common-converter/immutable-bank-runtime/layer_player.c",
+      "bytes": 5312,
+      "sha256": "8e6752f9491746a48e3133ca55f490b18eecbbc03e995aae38582e5e5c3ac920"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/immutable-bank-runtime/layer_player.h",
+      "restore_path": "srwf-recovery/private/astra-common-converter/immutable-bank-runtime/layer_player.h",
+      "bytes": 3655,
+      "sha256": "a063f2f9da2c75e6b1105375068623d91a1cc36c6215203ab5527a9074af8c08"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/immutable-bank-runtime/resident_bank.c",
+      "restore_path": "srwf-recovery/private/astra-common-converter/immutable-bank-runtime/resident_bank.c",
+      "bytes": 13577,
+      "sha256": "5a3d84370a8e487b4a5f055647685fad3e92410514a6a0f1c86cd2bb716ced40"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/immutable-bank-runtime/resident_bank.h",
+      "restore_path": "srwf-recovery/private/astra-common-converter/immutable-bank-runtime/resident_bank.h",
+      "bytes": 3349,
+      "sha256": "3bac3460d2d976dfadd8c51e430295eb29515ae42bf00b1146847d5397f440b4"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/immutable-bank-runtime/resident_bank_internal.h",
+      "restore_path": "srwf-recovery/private/astra-common-converter/immutable-bank-runtime/resident_bank_internal.h",
+      "bytes": 516,
+      "sha256": "2014e069549aeb39709e7dbe3cfcd13c0c6e175b09b6abf02007289d68c3c8bc"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/runtime_lfo/lfo_runtime.c",
+      "restore_path": "srwf-recovery/private/astra-common-converter/runtime_lfo/lfo_runtime.c",
+      "bytes": 4093,
+      "sha256": "25cbe5193823ff272ceadf5b7fe99fc6615ba04f66275047cf37f56462bb9938"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/runtime_lfo/lfo_runtime.h",
+      "restore_path": "srwf-recovery/private/astra-common-converter/runtime_lfo/lfo_runtime.h",
+      "bytes": 2236,
+      "sha256": "e5cc8e2a2f49ab5f3ef1e5f79bf9ca98cfb3f0795a52f3a0035b92cf38697b6d"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/runtime_lfo/source_pitch.c",
+      "restore_path": "srwf-recovery/private/astra-common-converter/runtime_lfo/source_pitch.c",
+      "bytes": 911,
+      "sha256": "2a82906ee22257f505dcfbbc461da389f0b46898c8b39004b4050f04f62a08d0"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/runtime_lfo/source_pitch.h",
+      "restore_path": "srwf-recovery/private/astra-common-converter/runtime_lfo/source_pitch.h",
+      "bytes": 647,
+      "sha256": "795eed3104350a69f5961dc3b873a934972876f08ca2ae17a0fa2132fc400308"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/runtime_lfo_bridge/metadata.py",
+      "restore_path": "srwf-recovery/private/astra-common-converter/runtime_lfo_bridge/metadata.py",
+      "bytes": 3239,
+      "sha256": "6ef04a368324a6f2b1d27006f26d90ec4095b7ab739f3713d98a045044df8a24"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/runtime_lfo_bridge/source_metadata.c",
+      "restore_path": "srwf-recovery/private/astra-common-converter/runtime_lfo_bridge/source_metadata.c",
+      "bytes": 1682,
+      "sha256": "a228d99e6b68cdb15d2f0e4299ede837cbfc32f87a425a08b881203b645cdbc5"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/runtime_lfo_bridge/source_metadata.h",
+      "restore_path": "srwf-recovery/private/astra-common-converter/runtime_lfo_bridge/source_metadata.h",
+      "bytes": 1258,
+      "sha256": "5b6fd3df5f86a0bc8e306509c643386f18578d0924851cd95ad999fe386bad99"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/runtime_lfo_native/srwf_native_voice.c",
+      "restore_path": "srwf-recovery/private/astra-common-converter/runtime_lfo_native/srwf_native_voice.c",
+      "bytes": 7395,
+      "sha256": "54df9a52ef699cc3bb9268982c125b466917dcdd89879a2c3bb2c1cd527bb354"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/runtime_lfo_native/srwf_native_voice.h",
+      "restore_path": "srwf-recovery/private/astra-common-converter/runtime_lfo_native/srwf_native_voice.h",
+      "bytes": 2902,
+      "sha256": "30dd3bb6192ca23bb44c2745928f9c4a74d08986a1175ebb20d5eb6d1db06ae3"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/runtime_lfo_player/lfo_player.c",
+      "restore_path": "srwf-recovery/private/astra-common-converter/runtime_lfo_player/lfo_player.c",
+      "bytes": 6319,
+      "sha256": "3d5f8317c9cc891786a21f6cace25c4462a68535043c094fedf8ce39933d9c26"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/runtime_lfo_player/lfo_player.h",
+      "restore_path": "srwf-recovery/private/astra-common-converter/runtime_lfo_player/lfo_player.h",
+      "bytes": 2078,
+      "sha256": "30a3bfb75e24bb5e160a4a22f415a5058ba306b9c634bec5b43ffc9b15c0baba"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/runtime_lfo_player/srwf_layer_native.c",
+      "restore_path": "srwf-recovery/private/astra-common-converter/runtime_lfo_player/srwf_layer_native.c",
+      "bytes": 8810,
+      "sha256": "c7914865cc2c0640b52818ebb1e121f2756c7a48f920e9b86d707822468e673d"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/runtime_lfo_player/srwf_layer_native.h",
+      "restore_path": "srwf-recovery/private/astra-common-converter/runtime_lfo_player/srwf_layer_native.h",
+      "bytes": 3732,
+      "sha256": "0c534de6bfa50b2d1c78cebce358d1a18869086ce54f2af26a59060ae742beac"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/runtime_lfo_player/test_player.c",
+      "restore_path": "srwf-recovery/private/astra-common-converter/runtime_lfo_player/test_player.c",
+      "bytes": 10002,
+      "sha256": "af690948008879e74c02f678d4f530566c1b38c4f22c3968380537083b6c34e0"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/runtime_profile/layer_profile_v2.c",
+      "restore_path": "srwf-recovery/private/astra-common-converter/runtime_profile/layer_profile_v2.c",
+      "bytes": 5346,
+      "sha256": "2a5fd99eba1f5dd7e4565433c300a8557d23908103272bcc005797cf1381b11d"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/runtime_profile/layer_profile_v2.h",
+      "restore_path": "srwf-recovery/private/astra-common-converter/runtime_profile/layer_profile_v2.h",
+      "bytes": 1360,
+      "sha256": "141ff08d61c9ced5ef793b07429d98df460192933073cea6b1f78b79cfc59760"
+    }
+  ],
+  "excluded": [
+    "original ROM/BIOS",
+    "private v4 cache",
+    "generated musical arrays/C/profile/streams/ADPCM/VH/SFSC/PCM/WAV",
+    "compiled objects/core/EXE/media",
+    "images",
+    "historical diagnostic payloads",
+    "fade and new game entry",
+    "complete converter/RR0 source closure"
+  ],
+  "external_operations_performed": false
+}
