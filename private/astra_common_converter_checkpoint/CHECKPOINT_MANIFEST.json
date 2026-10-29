@@ -1,0 +1,594 @@
+{
+  "scope": "Frozen local code/evidence recovery closure; not an external-publication authorization",
+  "base_repository": "nabu1979/romhack-srwf-rebuild",
+  "base_main": "7daa5e76b01210c6d666d414beec0aed031074bc",
+  "content_files": 94,
+  "total_files_including_manifest": 95,
+  "content_bytes": 728616,
+  "stage_files": 66,
+  "unchanged_source_prerequisites": 28,
+  "files": [
+    {
+      "path": "files/srwf-code-recovery/driver/srwf_layer_profile.c",
+      "bytes": 5476,
+      "sha256": "fe903714a8b290704de10cc7b097be8e45bd0a1ef9c5c6e076ef0f5d2befa8bf",
+      "kind": "unchanged_source_prerequisite"
+    },
+    {
+      "path": "files/srwf-code-recovery/driver/srwf_layer_profile.h",
+      "bytes": 1847,
+      "sha256": "a85b35b035fe4c88ee16bb3ea8146c6757c57d5dbcb96a1d8def184c486d88e3",
+      "kind": "unchanged_source_prerequisite"
+    },
+    {
+      "path": "files/srwf-code-recovery/driver/srwf_layer_stream.c",
+      "bytes": 3715,
+      "sha256": "8ee443d316b0b0a2f18553daaba93a6f01bd40902dbcce7b74ccf527d5a2c6ed",
+      "kind": "unchanged_source_prerequisite"
+    },
+    {
+      "path": "files/srwf-code-recovery/driver/srwf_layer_stream.h",
+      "bytes": 1898,
+      "sha256": "002d57f614810cffee21b4b0502dc1c685e9b3e881d4eecc6244fac80dde8681",
+      "kind": "unchanged_source_prerequisite"
+    },
+    {
+      "path": "files/srwf-code-recovery/driver/srwf_voice_shadow.h",
+      "bytes": 1423,
+      "sha256": "561a025efd1c152d01e571daf1ff9b669744f24601a5b22c11238cbc1c73157d",
+      "kind": "unchanged_source_prerequisite"
+    },
+    {
+      "path": "files/srwf-code-recovery/tools/audit_layer_profile_coverage.py",
+      "bytes": 3597,
+      "sha256": "23a2846359e3168244407276bccc796e166f3d43213b23bfcb9b641aa11c4139",
+      "kind": "unchanged_source_prerequisite"
+    },
+    {
+      "path": "files/srwf-code-recovery/tools/layer_loop_profile.py",
+      "bytes": 2526,
+      "sha256": "cbe5183dc49c1ad524776a0d3acc17f335e557fb20123723db2b47f78ade37dc",
+      "kind": "unchanged_source_prerequisite"
+    },
+    {
+      "path": "files/srwf-code-recovery/tools/layer_note_stream.py",
+      "bytes": 4704,
+      "sha256": "6c73a91204cc4d0c5bf9e03accab9cc31459f0a47bde57a25efc2f1ea132e2d8",
+      "kind": "unchanged_source_prerequisite"
+    },
+    {
+      "path": "files/srwf-code-recovery/tools/layer_score.py",
+      "bytes": 7216,
+      "sha256": "2d367bb6d7eb7534a5827270bd0d3184a053a280912dfaf3c595e2454dbd6f4e",
+      "kind": "unchanged_source_prerequisite"
+    },
+    {
+      "path": "files/srwf-code-recovery/tools/layer_vab.py",
+      "bytes": 3590,
+      "sha256": "0a3260ed4a1466076d3e7105df217fd2940cdf5f71ab949fe828f61abe8c2428",
+      "kind": "unchanged_source_prerequisite"
+    },
+    {
+      "path": "files/srwf-code-recovery/tools/pack_trial_score.py",
+      "bytes": 7755,
+      "sha256": "8eaf358ddeb716bf9748d095701a89089c5513fdb8e3933a9cd32ab425abc1be",
+      "kind": "unchanged_source_prerequisite"
+    },
+    {
+      "path": "files/srwf-code-recovery/tools/ps1_analysis_scsp_dsp.py",
+      "bytes": 2160,
+      "sha256": "cd98799f07c64fbc43f26cb8526a8eab61bd8731d449cbf77ac2c698d2680359",
+      "kind": "unchanged_source_prerequisite"
+    },
+    {
+      "path": "files/srwf-code-recovery/tools/scsp_loop_boundary.py",
+      "bytes": 1690,
+      "sha256": "e5f29ae048fb927b0ef89c6e63d3987e97dab07ea7c3e43a3b8b3c60c0909ddc",
+      "kind": "unchanged_source_prerequisite"
+    },
+    {
+      "path": "files/srwf-code-recovery/tools/source_bend_state.py",
+      "bytes": 7172,
+      "sha256": "74f28ece88ff12ee7e2315bf379589b7c3adc1a005f6ffe4790ecbf700c1cc6d",
+      "kind": "unchanged_source_prerequisite"
+    },
+    {
+      "path": "files/srwf-code-recovery/tools/source_tempo_state.py",
+      "bytes": 2884,
+      "sha256": "586dde81258ce6818a908fc79de3ccf9e087e973b2217e365b9288e7b41daf62",
+      "kind": "unchanged_source_prerequisite"
+    },
+    {
+      "path": "files/srwf-code-recovery/tools/spu_adpcm.py",
+      "bytes": 5074,
+      "sha256": "d820e8a5af02aa4bb296764893175e421a33413868bde339d35fd4d3788e2f24",
+      "kind": "unchanged_source_prerequisite"
+    },
+    {
+      "path": "files/srwf-code-recovery/tools/spu_loop_resample.py",
+      "bytes": 3185,
+      "sha256": "6e5e64cf3223da168c215ee42a20706ba2b9d576532519bfed5a8f3cbaa91b8e",
+      "kind": "unchanged_source_prerequisite"
+    },
+    {
+      "path": "files/srwf-code-recovery/tools/ss_analysis_sequences.py",
+      "bytes": 6049,
+      "sha256": "0d7d627f1e60a16f2b89a043b70752f7d8feb6c5b54d53402e606a4e960ece78",
+      "kind": "unchanged_source_prerequisite"
+    },
+    {
+      "path": "files/srwf-code-recovery/tools/ss_analysis_tones.py",
+      "bytes": 5938,
+      "sha256": "ef511280f513a7b4893ff90bdec244e346dc2b48dc30e9e30b19e3dae0de07fb",
+      "kind": "unchanged_source_prerequisite"
+    },
+    {
+      "path": "files/srwf-code-recovery/tools/ss_control_analysis.py",
+      "bytes": 14578,
+      "sha256": "254861f12e0d885dd17e74759017dff6301e62c4d5f39999b3e47547e7e627ff",
+      "kind": "unchanged_source_prerequisite"
+    },
+    {
+      "path": "files/srwf-code-recovery/tools/ss_convert_layers.py",
+      "bytes": 5781,
+      "sha256": "23a7f92b1baf890a65e7b96c3ba41fb38746e32100ad452bd69b8e4d00490402",
+      "kind": "unchanged_source_prerequisite"
+    },
+    {
+      "path": "files/srwf-code-recovery/tools/ss_envelope_plan.py",
+      "bytes": 10321,
+      "sha256": "c8ba0aaa6d857f731876eb98a13b1c491cd816181e33f7a8166e7dce3aa5bbe4",
+      "kind": "unchanged_source_prerequisite"
+    },
+    {
+      "path": "files/srwf-code-recovery/tools/ss_layer_plan.py",
+      "bytes": 6105,
+      "sha256": "c79510a073142ece710035989f38d260ad4ed474649b030c81839013c44c28d1",
+      "kind": "unchanged_source_prerequisite"
+    },
+    {
+      "path": "files/srwf-code-recovery/tools/ss_native_timing_fit.py",
+      "bytes": 1799,
+      "sha256": "83c63a10e04f7814287079eef3d8422973f277c3be9ae04f405322793c0356ae",
+      "kind": "unchanged_source_prerequisite"
+    },
+    {
+      "path": "files/srwf-code-recovery/tools/ss_reference_envelope.py",
+      "bytes": 3685,
+      "sha256": "554a40e26169fed755787b0f65cc9400def917b275c4266b1297d915b0f32ba7",
+      "kind": "unchanged_source_prerequisite"
+    },
+    {
+      "path": "files/srwf-code-recovery/tools/ssf_reference_harness.cpp",
+      "bytes": 7275,
+      "sha256": "7a08c97297641497c0cb311b1b96580b62525ad43b2244da757a16db924efe93",
+      "kind": "unchanged_source_prerequisite"
+    },
+    {
+      "path": "files/srwf-code-recovery/tools/trial_identity.py",
+      "bytes": 1532,
+      "sha256": "f34ca7976822294b86acc8480a721e97b4b0b232d6df81782204395b0b3888db",
+      "kind": "unchanged_source_prerequisite"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/RECOVERY.md",
+      "bytes": 2867,
+      "sha256": "88e8214b545fc28ba304f88c130c3673dfa4814b0ce930c0891aa7e30083b47e",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/REVIEW.md",
+      "bytes": 10179,
+      "sha256": "6199fd06279740281e569459e6e63f08b27517fa0b57dc1643e4500028b05fe0",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/all65-candidate-verification.json",
+      "bytes": 23025,
+      "sha256": "d73842cacb99a4c3c342716e0921f69aa4d53a2efa87f7aa3c0f29c50ccd492b",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/common-candidate-batch-v3/batch-report.json",
+      "bytes": 63295,
+      "sha256": "7f7205606405eed258f32821870e55dda962c8149da9ce6eff831050ddbc81c4",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/common-exact-batch-v2/batch-report.json",
+      "bytes": 152899,
+      "sha256": "d2f2c2510e9d7c2bcd3c06026491b963c0a99d423e779ad49bfc485f80391420",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/common_pipeline.py",
+      "bytes": 20058,
+      "sha256": "6dffbb4bd17a446eaa6a70cae651d83a47ed6c3a7f7ac82412658d6b076a4e38",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/effects/README.md",
+      "bytes": 6470,
+      "sha256": "3b46cd9f715b63b1e8cbb9f8778e0a66b4e297c19ed3812533f96e48a67d9a3d",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/effects/effect_routing.py",
+      "bytes": 2483,
+      "sha256": "f371d9f4de9f0d680524c41f83c2e92090d7ee5a8f6de04f196ee869b2872840",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/effects/effects.py",
+      "bytes": 1439,
+      "sha256": "ad2a11cb798c5d9227975f505469afb2eac1b334363e63c25b4d7bb081234df2",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/effects/inventory.py",
+      "bytes": 4451,
+      "sha256": "910f5fc5c9ec092efde95d729d1f2c100a765babe3cb430bbea0d836e660c51f",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/effects/reference-mixer-check.json",
+      "bytes": 912,
+      "sha256": "5c581a63c144d6134e20c43511fb57e658add7224ec0e2bd07c4c8c315bed585",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/effects/reference_mixer.py",
+      "bytes": 1845,
+      "sha256": "a4497e0e4414dfb64fd937fd32779cd6757a5706c3a975e7a1127e3db97391ff",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/effects/test_effect_routing.py",
+      "bytes": 1643,
+      "sha256": "59ea6a8ea569170299687ad31a857c68170214d1071af4e41b5328448a483515",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/envelope/README.md",
+      "bytes": 5965,
+      "sha256": "5976cb9ab4efeca686495a3674e59bca2d405a19e349538829f1d62e8f11f9be",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/envelope/RR0_RUNTIME_DESIGN.md",
+      "bytes": 16519,
+      "sha256": "c4a2706697d74c3e927a1ca6c21a402f85ee970bbd00fed7eccbfe0add9be6c2",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/envelope/common_envelope.py",
+      "bytes": 10833,
+      "sha256": "eeba6d569bc186931091aee206c1b703436e11759c915921265f4e59a27c7f13",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/envelope/gate_phase_proof.py",
+      "bytes": 9297,
+      "sha256": "ff92351c73e2e1ee1ed12ba0f372d1287cbbbd28477e3388d13b9703bb23cc4a",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/envelope/summary.json",
+      "bytes": 3644,
+      "sha256": "e2a497bbaae1bb36dc9d4643b78a57aae76bb62f12037ed2248783299e2146a8",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/envelope/test_common_envelope.py",
+      "bytes": 10013,
+      "sha256": "53b0b360622e6aa849281d904a75ede69c4a037efc0bfe056454ee185d78f2b2",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/envelope/test_gate_phase_proof.py",
+      "bytes": 1919,
+      "sha256": "1e26b59903e41bad2c2271dfc2731894f8fce5ce9f41eb7e3eaa2b2f89b23f77",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/high_pitch/README.md",
+      "bytes": 7450,
+      "sha256": "2e0c711af387aa7bb7036f3ae65106bbd7fad3cdb6249cb0328f2e1d43e8d9cd",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/high_pitch/high_pitch.py",
+      "bytes": 6223,
+      "sha256": "214e608cd5f4056ca95daf91c94d7349a30458a6e258a0a93517ffcc9d9a7121",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/high_pitch/integrate_candidate.py",
+      "bytes": 8328,
+      "sha256": "74223ef3d123a00dcbc918ba2abcd0ffede5753824f2890bcd6546f5aecbe5f3",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/high_pitch/integration-result.json",
+      "bytes": 1949,
+      "sha256": "4e243070c166cada9bfecc9f0416fa641d6a5efe3f8c448804a47200f4bd0a56",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/high_pitch/result.json",
+      "bytes": 4517,
+      "sha256": "e6889edfb04db44abaa5d36bd651c028fbd0fc2695f9b2e156742904e5f5e7ed",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/high_pitch/test_high_pitch.py",
+      "bytes": 8760,
+      "sha256": "140d22cbf011524dc1c20b95d92d92896c6c9a02eae554395008993808e27552",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/high_pitch/test_integration.py",
+      "bytes": 6498,
+      "sha256": "06bb8e5ce6d375146641b83652adfbabca083f68cc9f3d30864c52fdc26246b8",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/legacy-layer-tests.log",
+      "bytes": 130,
+      "sha256": "e6217f820ab2e42d497f4d3b8d81532f47a36e8aee5f49aae86e6ed937a47c4a",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/lfo/README.md",
+      "bytes": 7354,
+      "sha256": "e443ef5cba6d268625f91a57fc89a5d4bab0800eb1fd893df23b3109559bf2b5",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/lfo/check_mips.py",
+      "bytes": 1203,
+      "sha256": "99ad680fee4da19141493371071a5b897bb6403a3df98c6d3441ccb7221e1efe",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/lfo/inventory.py",
+      "bytes": 5497,
+      "sha256": "604f1f322cd484387538a65878d262dbfa623c07f90624267c6ed9f9be859526",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/lfo/lfo_usage.py",
+      "bytes": 2167,
+      "sha256": "9eb6c4ee2e36704268a37d5364450e8de64ecc2edfa4e1f77f77cf8db8fbbe76",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/lfo/mips-check.json",
+      "bytes": 316,
+      "sha256": "734de125bb2041b878bd69c8c03c842aac781a5d6aaebfc708ba6ecde937c04f",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/lfo/scsp_lfo.c",
+      "bytes": 3252,
+      "sha256": "0a1526f24c624bde65422dc675ca7133bdd036dabeeaf670f04fd2be8606f8de",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/lfo/scsp_lfo.h",
+      "bytes": 2155,
+      "sha256": "8c32f38a197ce708114a584d137c56ccb73147326ff8dff0465f8ece138480c3",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/lfo/scsp_lfo.py",
+      "bytes": 3920,
+      "sha256": "4ef1e7986ef61ce7721c6f75c00f58172210c194e708c7afac9ee600a5dc1d68",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/lfo/test_lfo_usage.py",
+      "bytes": 1975,
+      "sha256": "12a0d602fde92f54820f92567ab6179d112c00bc784212e4df27824c9523f50f",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/lfo/verification.json",
+      "bytes": 1122,
+      "sha256": "9f943492271f71e98defb6669e816979e4fe9da087f23f7ff610e45d3d8de390",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/lfo/verify.py",
+      "bytes": 7410,
+      "sha256": "12bc59ef53d1c87ccb2764877a5ce458f0ab3a0080e4db29f177b5bc1337fe98",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/make_checkpoint.py",
+      "bytes": 5944,
+      "sha256": "2bf8bbcc80a143943cd88f6d79ff346c03a312cc6e63d8d9f14c6dcb623076ce",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/native-profile-verification.json",
+      "bytes": 2554,
+      "sha256": "83d9949c4b313bc5744479c1dbf715b237fbb9e98a2d662b39c101d5bac71f62",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/native-record61-verification.json",
+      "bytes": 464,
+      "sha256": "c214bff784310e09ea98f07b7cab26f0465faab3b45fb37a0b5d638bde25390a",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/pingpong/README.md",
+      "bytes": 1453,
+      "sha256": "7dffdaf11d30173cb32ef13c008fc6422c1ff3d89b3d3cedb47e1c3dec52c922",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/pingpong/compare_variants.py",
+      "bytes": 3556,
+      "sha256": "fef69792c00d0ffd2313b5808f94c199f0b756090444d554226674d4529462b6",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/pingpong/pingpong_candidate.py",
+      "bytes": 6593,
+      "sha256": "78cd7c440ec57b0047e129c40592afd6995ac76c16b6fd9b7aaf4f70d35c9dea",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/pingpong/report.json",
+      "bytes": 14624,
+      "sha256": "f66532fde030551f617da27a09a77ead2e9ccdc1bf1188e1635c06f40aa99548",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/pingpong/variants.json",
+      "bytes": 62442,
+      "sha256": "5600262a0d80e5b1b2fc5677c2e2b5c6dc7f9ec52c6d8a2482d051a7d36e8b3a",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/pipeline-regression.json",
+      "bytes": 2661,
+      "sha256": "538582db0f931dc6249506f7848ad1a58af9521d1e8ef7252939419a4165dcd1",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/record8-reference/README.md",
+      "bytes": 2991,
+      "sha256": "939e4790c9dfbfd87fa1a73e034f3323c29959d2fe4367fc4752e600ad38922a",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/record8-reference/analyze_target.py",
+      "bytes": 4158,
+      "sha256": "782bac908f53c167d1d5d332ff86f8645de03d68e36ec9156c7ec17f3b3afe75",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/record8-reference/build_reference8.py",
+      "bytes": 5692,
+      "sha256": "821caa66c141c9346cf94bfff3ba84b299b999fe8b0684422a32f62c1905e5c0",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/record8-reference/execution.json",
+      "bytes": 926,
+      "sha256": "f35611ecf99dac6c365a06dd9bc94862d0641c75664bee35fbf5384b8b5be12f",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/record8-reference/provenance.json",
+      "bytes": 2713,
+      "sha256": "8bd06618deeefeb2a31b75e08ed6b37aa19b81e38cb0a0ee2e29e8cfd33bcc73",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/record8-reference/run_capture.py",
+      "bytes": 1118,
+      "sha256": "b32293c1fdf9c24030b2536cda66be97e1a681c99480d30f1de411f0cf2aca69",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/record8-reference/static-bound.json",
+      "bytes": 2022,
+      "sha256": "d0a512d035641d9974bf98ab476f502f90d1ccb5e6a0a776065eebbcacc6a534",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/record8-reference/target-gates.json",
+      "bytes": 5002,
+      "sha256": "5d5f43db40f703985df48b66e4439796c09d5f6f18eef79a0b0249feb86eae80",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/run_batch.py",
+      "bytes": 3276,
+      "sha256": "f66940f9dd69d26dfeeb2b0dfdf22dac887702b767f81fd46619872b17e990b3",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/special_samples.py",
+      "bytes": 6458,
+      "sha256": "42685c209e2ad75379960cd1538da168b5af631d901929dd4eea7fef91551cf7",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/test_pipeline.py",
+      "bytes": 2134,
+      "sha256": "490ee33ebbeb1457e5f00473bcf790cbbf28325f44efb6619ea8f834fc749262",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/velocity/README.md",
+      "bytes": 4631,
+      "sha256": "40ef77fa29b550d1f5c5d8cf7bc7b4f67e110dadcc7c2edce402799599a152b7",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/velocity/result.json",
+      "bytes": 6483,
+      "sha256": "9c0ba6fbea73d0682c20247034707bab4078a04a4277e073eb0b1e314fea5b51",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/velocity/test_velocity.py",
+      "bytes": 6084,
+      "sha256": "c167aed40ad7134d695476b9ea42bd3459e8738fbffb38108738bfe73cdf44b4",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/velocity/velocity.py",
+      "bytes": 2392,
+      "sha256": "aedfd19409afa68abdbbe9b9e30eb47aaed512951ced02677c3bcf1803a7ed6c",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/velocity/velocity_oracle.cpp",
+      "bytes": 2803,
+      "sha256": "a56d4920ec03ecb0541ebeabcc98410dd7a54976c37e1f86a8d289129202fb9b",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/verify_candidate_assets.py",
+      "bytes": 4099,
+      "sha256": "036d424fcfd6759c411ce70b5f8ce5b2e2acd09f2fc8748d7f20306b50043a54",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/astra-common-converter/verify_profiles.py",
+      "bytes": 3720,
+      "sha256": "a37e106fb274970435991ecdbcd7592fe2f67a1d80d9ff22cf92d93c3cfff979",
+      "kind": "stage_source_or_evidence"
+    },
+    {
+      "path": "files/srwf-recovery/private/audio-comparison/build_plan.py",
+      "bytes": 2666,
+      "sha256": "0eb65e5edb47ba33f6715ee35f03cb18b3f8f8a0bd6dd7e3eca0dded09163e4b",
+      "kind": "unchanged_source_prerequisite"
+    }
+  ],
+  "excluded": [
+    "Original user media/BIOS/extracted input bytes",
+    "All source/target waveform, ADPCM, generated profile/VAB/SFSC/SSF/plan/register CSV",
+    "Core/toolchain/executable compiler outputs",
+    "Large per-key/per-event inventory reports regenerable from code",
+    "Ongoing runtime_rr0/runtime_lfo/record61-native-trial"
+  ],
+  "private_input_requirements": [
+    "BGM.BIN SHA256 97730ba414106bc115bc431be096371562e403b5214b3334d44b2acd424b7131",
+    "SDDRVS.TSK SHA256 59301df626b9d2ed95f6dfe2ea7a9241f3602338cda00012bda6b8b397a76da8",
+    "Source-reference reconstruction additionally needs original SS executable0; actual PS playback uses original PS media/BIOS"
+  ],
+  "external_source_prerequisite": "Approved ssfplay_tools commit a28e0d7e14a3dc04a486ea26f30bc52edad3dc4d, existing139-blob verification; harness build binary not embedded",
+  "limits": [
+    "Candidate generation counts are not game/audio acceptance.",
+    "Source-only local snapshot; no push/upload performed.",
+    "Restore files under original workspace-relative locations before running scripts."
+  ]
+}

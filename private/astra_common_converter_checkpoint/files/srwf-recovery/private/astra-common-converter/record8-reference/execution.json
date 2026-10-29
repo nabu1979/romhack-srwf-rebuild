@@ -1,0 +1,18 @@
+[
+  {
+    "record": 8,
+    "exit_code": 0,
+    "elapsed_seconds": 20.523511432002124,
+    "child_max_rss_kib_cumulative": 529228,
+    "command": [
+      "/workspace/scratch/879b949cdddc/srwf-recovery/private/toolchain/ssfplay-a28e0d7/build/ssf_reference_harness",
+      "/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/record8-reference/initial_batches.ssf",
+      "/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/record8-reference/reference-plan.bin",
+      "/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/record8-reference/record8.wav",
+      "/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/record8-reference/record8.json",
+      "120",
+      "/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/record8-reference/record8-registers.csv"
+    ],
+    "vm_cap_bytes": 2147483648
+  }
+]

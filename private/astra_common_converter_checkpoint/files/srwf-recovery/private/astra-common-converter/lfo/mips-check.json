@@ -1,0 +1,9 @@
+{
+  "target": "mipsel-freestanding mips1 soft-float",
+  "text_bytes": 2004,
+  "data_bytes": 0,
+  "bss_bytes": 0,
+  "undefined_symbols": [],
+  "object_sha256": "34c9fba7f186e33e35e20ee9eafc98d55f24df3ca80f06def6a2fe4f8ba9c8a3",
+  "scope": "Cross-compilation only, not linked game timing/ABI or measured cycle cost"
+}

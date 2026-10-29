@@ -1,0 +1,7 @@
+# Explicit pingpong sample expansion candidates
+
+`pingpong_candidate.py` unfolds LSA0 source pingpong using actual guard data and complementary reverse fraction63-f. It matches the independently original-core-validated state model at3,091,173 actual used-key output positions. The formula's vectorized implementation has10,000 additional exact comparisons. It is not a claim that finite-rate expanded PCM, ADPCM and PS Gaussian interpolation are lossless.
+
+`compare_variants.py` measures scale1/2/4/8 without making an SNR-based acceptance rule. Their ADPCM sizes are18,656 /37,328 /74,640 /149,296bytes. Maximum absolute pitch error falls from1.48170 to0.02651cent. The8x candidate's matched-phase linear-target SNR minimum is35.9485dB; actual-pitch first-second minimum is15.5354dB. These distinct numbers separate waveform interpolation/codec difference from accumulated pitch quantization phase drift. The matched-phase diagnostic is not a normalized audible comparison and is not used to conceal the unaligned result.
+
+The source record61 has16 used region-key pairs, no pitch-bend or CC1 ON event on its used channels, and gated LFO depths remain disabled. An explicit8x candidate is now used for internal real-SPU verification, not an accepted converter default. Total record61 bank is156,624B; reverb/SE/native allocation remains a separate game-integration question. Source/derived ADPCM files are private and excluded from source checkpoints.

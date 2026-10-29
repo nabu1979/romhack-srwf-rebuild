@@ -1,0 +1,23 @@
+{
+  "pitch_cases": 16777216,
+  "amp_cases": 8192,
+  "advance_cases": 32768,
+  "source_sample_cases": 200000,
+  "mismatches": 0,
+  "python_c_cases": 20000,
+  "rational_pitch_cases": 100000,
+  "core_sha256": "18cde759943a765a3466bac6724a363d4b225551e158df4200b5ff775615a243",
+  "core_commit": "a28e0d7e14a3dc04a486ea26f30bc52edad3dc4d",
+  "source_files": {
+    "scsp_lfo.c": "0a1526f24c624bde65422dc675ca7133bdd036dabeeaf670f04fd2be8606f8de",
+    "scsp_lfo.h": "8c32f38a197ce708114a584d137c56ccb73147326ff8dff0465f8ece138480c3",
+    "scsp_lfo.py": "4ef1e7986ef61ce7721c6f75c00f58172210c194e708c7afac9ee600a5dc1d68",
+    "verify.py": "12bc59ef53d1c87ccb2764877a5ce458f0ab3a0080e4db29f177b5bc1337fe98"
+  },
+  "scope": "Exact arithmetic/state agreement with pinned emulator LFO functions, not hardware measurements or PS audio acceptance",
+  "limitations": [
+    "Oscillator initial/slot state is caller-supplied, never inferred from note-on.",
+    "Target cadence, interpolation, ADPCM, voice allocation and DSP are not covered.",
+    "Noise arithmetic takes explicit global LFSR; no runtime noise history is inferred."
+  ]
+}

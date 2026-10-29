@@ -1,0 +1,1321 @@
+{
+  "mode": "candidate",
+  "records": [
+    {
+      "record": 0,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 90784,
+      "regions": 19,
+      "seconds": 1.453
+    },
+    {
+      "record": 1,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 105808,
+      "regions": 17,
+      "seconds": 0.666
+    },
+    {
+      "record": 2,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 106768,
+      "regions": 25,
+      "seconds": 0.569
+    },
+    {
+      "record": 3,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 101664,
+      "regions": 14,
+      "seconds": 0.377
+    },
+    {
+      "record": 4,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 105008,
+      "regions": 15,
+      "seconds": 1.831
+    },
+    {
+      "record": 5,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 103376,
+      "regions": 19,
+      "seconds": 0.474
+    },
+    {
+      "record": 6,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 96768,
+      "regions": 19,
+      "seconds": 3.602
+    },
+    {
+      "record": 7,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "sample_variant_transform",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "converted_current_run",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 108304,
+      "regions": 22,
+      "seconds": 12.398
+    },
+    {
+      "record": 8,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "sample_variant_transform",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "converted_current_run",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 111968,
+      "regions": 21,
+      "seconds": 12.384
+    },
+    {
+      "record": 9,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "infinite attack/release unsupported",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 35, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**local)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 275, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 164, in profile\n    times, fit = envelope(decoded[rid]['envelope'], pitch)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/envelope/common_envelope.py\", line 189, in timing_plan\n    return legacy_timing_plan(env, pitch)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_native_timing_fit.py\", line 25, in native_timing_plan\n    return times,plan(times)\n                 ^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_envelope_plan.py\", line 82, in plan\n    a=fit(times['attack_complete_s'],'attack');s=fit(times['decay_minus20db_s'],'sustain');r=fit(times['release_minus60db_s'],'release')\n                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_envelope_plan.py\", line 71, in fit\n    raise ValueError('infinite attack/release unsupported')\nValueError: infinite attack/release unsupported\n"
+      },
+      "seconds": 0.488
+    },
+    {
+      "record": 10,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "staged_vab",
+      "status": "blocked",
+      "failure": {
+        "stage": "staged_vab",
+        "type": "ValueError",
+        "reason": "unreviewed effect bus",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 35, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**local)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 281, in build_record\n    vh,report=stage_vab(plans,samples,adpcm,prof['keyfits'],src['tone'],disabled_effect_inputs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 216, in stage_vab\n    if d['effect_input_select']!=1: raise ValueError('unreviewed effect bus')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unreviewed effect bus\n"
+      },
+      "seconds": 0.393
+    },
+    {
+      "record": 11,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 108912,
+      "regions": 21,
+      "seconds": 0.459
+    },
+    {
+      "record": 12,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 104256,
+      "regions": 18,
+      "seconds": 0.415
+    },
+    {
+      "record": 13,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 88768,
+      "regions": 18,
+      "seconds": 0.451
+    },
+    {
+      "record": 14,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 95088,
+      "regions": 17,
+      "seconds": 0.433
+    },
+    {
+      "record": 15,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 107328,
+      "regions": 19,
+      "seconds": 0.735
+    },
+    {
+      "record": 16,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 105664,
+      "regions": 23,
+      "seconds": 0.404
+    },
+    {
+      "record": 17,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 94448,
+      "regions": 26,
+      "seconds": 0.552
+    },
+    {
+      "record": 18,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "staged_vab",
+      "status": "blocked",
+      "failure": {
+        "stage": "staged_vab",
+        "type": "ValueError",
+        "reason": "unreviewed effect bus",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 35, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**local)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 281, in build_record\n    vh,report=stage_vab(plans,samples,adpcm,prof['keyfits'],src['tone'],disabled_effect_inputs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 216, in stage_vab\n    if d['effect_input_select']!=1: raise ValueError('unreviewed effect bus')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unreviewed effect bus\n"
+      },
+      "seconds": 0.365
+    },
+    {
+      "record": 19,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 107232,
+      "regions": 27,
+      "seconds": 0.327
+    },
+    {
+      "record": 20,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 104720,
+      "regions": 20,
+      "seconds": 0.343
+    },
+    {
+      "record": 21,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 106496,
+      "regions": 19,
+      "seconds": 0.419
+    },
+    {
+      "record": 22,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 81024,
+      "regions": 15,
+      "seconds": 0.334
+    },
+    {
+      "record": 23,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "staged_vab",
+      "status": "blocked",
+      "failure": {
+        "stage": "staged_vab",
+        "type": "ValueError",
+        "reason": "unreviewed effect bus",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 35, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**local)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 281, in build_record\n    vh,report=stage_vab(plans,samples,adpcm,prof['keyfits'],src['tone'],disabled_effect_inputs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 216, in stage_vab\n    if d['effect_input_select']!=1: raise ValueError('unreviewed effect bus')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unreviewed effect bus\n"
+      },
+      "seconds": 0.229
+    },
+    {
+      "record": 24,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 109808,
+      "regions": 30,
+      "seconds": 0.659
+    },
+    {
+      "record": 25,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 110816,
+      "regions": 22,
+      "seconds": 0.601
+    },
+    {
+      "record": 26,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 96016,
+      "regions": 21,
+      "seconds": 0.547
+    },
+    {
+      "record": 27,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 107088,
+      "regions": 16,
+      "seconds": 0.402
+    },
+    {
+      "record": 28,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 110192,
+      "regions": 18,
+      "seconds": 0.407
+    },
+    {
+      "record": 29,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 109840,
+      "regions": 20,
+      "seconds": 0.435
+    },
+    {
+      "record": 30,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 108016,
+      "regions": 18,
+      "seconds": 0.3
+    },
+    {
+      "record": 31,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 103536,
+      "regions": 21,
+      "seconds": 0.262
+    },
+    {
+      "record": 32,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "staged_vab",
+      "status": "blocked",
+      "failure": {
+        "stage": "staged_vab",
+        "type": "ValueError",
+        "reason": "unreviewed effect bus",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 35, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**local)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 281, in build_record\n    vh,report=stage_vab(plans,samples,adpcm,prof['keyfits'],src['tone'],disabled_effect_inputs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 216, in stage_vab\n    if d['effect_input_select']!=1: raise ValueError('unreviewed effect bus')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unreviewed effect bus\n"
+      },
+      "seconds": 0.237
+    },
+    {
+      "record": 33,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 108400,
+      "regions": 17,
+      "seconds": 0.37
+    },
+    {
+      "record": 34,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 101632,
+      "regions": 19,
+      "seconds": 0.367
+    },
+    {
+      "record": 35,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "staged_vab",
+      "status": "blocked",
+      "failure": {
+        "stage": "staged_vab",
+        "type": "ValueError",
+        "reason": "unreviewed effect bus",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 35, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**local)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 281, in build_record\n    vh,report=stage_vab(plans,samples,adpcm,prof['keyfits'],src['tone'],disabled_effect_inputs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 216, in stage_vab\n    if d['effect_input_select']!=1: raise ValueError('unreviewed effect bus')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unreviewed effect bus\n"
+      },
+      "seconds": 0.319
+    },
+    {
+      "record": 36,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 102928,
+      "regions": 12,
+      "seconds": 0.88
+    },
+    {
+      "record": 37,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 104784,
+      "regions": 24,
+      "seconds": 0.512
+    },
+    {
+      "record": 38,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 108400,
+      "regions": 16,
+      "seconds": 0.329
+    },
+    {
+      "record": 39,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 108400,
+      "regions": 20,
+      "seconds": 0.453
+    },
+    {
+      "record": 40,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "staged_vab",
+      "status": "blocked",
+      "failure": {
+        "stage": "staged_vab",
+        "type": "ValueError",
+        "reason": "unreviewed effect bus",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 35, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**local)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 281, in build_record\n    vh,report=stage_vab(plans,samples,adpcm,prof['keyfits'],src['tone'],disabled_effect_inputs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 216, in stage_vab\n    if d['effect_input_select']!=1: raise ValueError('unreviewed effect bus')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unreviewed effect bus\n"
+      },
+      "seconds": 0.463
+    },
+    {
+      "record": 41,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "staged_vab",
+      "status": "blocked",
+      "failure": {
+        "stage": "staged_vab",
+        "type": "ValueError",
+        "reason": "unreviewed effect bus",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 35, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**local)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 281, in build_record\n    vh,report=stage_vab(plans,samples,adpcm,prof['keyfits'],src['tone'],disabled_effect_inputs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 216, in stage_vab\n    if d['effect_input_select']!=1: raise ValueError('unreviewed effect bus')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unreviewed effect bus\n"
+      },
+      "seconds": 0.343
+    },
+    {
+      "record": 42,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 110400,
+      "regions": 21,
+      "seconds": 0.43
+    },
+    {
+      "record": 43,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 101680,
+      "regions": 17,
+      "seconds": 0.356
+    },
+    {
+      "record": 44,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 103888,
+      "regions": 17,
+      "seconds": 0.224
+    },
+    {
+      "record": 45,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "staged_vab",
+      "status": "blocked",
+      "failure": {
+        "stage": "staged_vab",
+        "type": "ValueError",
+        "reason": "unreviewed effect bus",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 35, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**local)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 281, in build_record\n    vh,report=stage_vab(plans,samples,adpcm,prof['keyfits'],src['tone'],disabled_effect_inputs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 216, in stage_vab\n    if d['effect_input_select']!=1: raise ValueError('unreviewed effect bus')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unreviewed effect bus\n"
+      },
+      "seconds": 0.357
+    },
+    {
+      "record": 46,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "staged_vab",
+      "status": "blocked",
+      "failure": {
+        "stage": "staged_vab",
+        "type": "ValueError",
+        "reason": "unreviewed effect bus",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 35, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**local)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 281, in build_record\n    vh,report=stage_vab(plans,samples,adpcm,prof['keyfits'],src['tone'],disabled_effect_inputs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 216, in stage_vab\n    if d['effect_input_select']!=1: raise ValueError('unreviewed effect bus')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unreviewed effect bus\n"
+      },
+      "seconds": 0.062
+    },
+    {
+      "record": 47,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 106800,
+      "regions": 13,
+      "seconds": 0.185
+    },
+    {
+      "record": 48,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 75488,
+      "regions": 12,
+      "seconds": 0.048
+    },
+    {
+      "record": 49,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "staged_vab",
+      "status": "blocked",
+      "failure": {
+        "stage": "staged_vab",
+        "type": "ValueError",
+        "reason": "unreviewed effect bus",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 35, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**local)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 281, in build_record\n    vh,report=stage_vab(plans,samples,adpcm,prof['keyfits'],src['tone'],disabled_effect_inputs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 216, in stage_vab\n    if d['effect_input_select']!=1: raise ValueError('unreviewed effect bus')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unreviewed effect bus\n"
+      },
+      "seconds": 0.512
+    },
+    {
+      "record": 50,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 108784,
+      "regions": 10,
+      "seconds": 0.143
+    },
+    {
+      "record": 51,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 102592,
+      "regions": 18,
+      "seconds": 0.195
+    },
+    {
+      "record": 52,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "staged_vab",
+      "status": "blocked",
+      "failure": {
+        "stage": "staged_vab",
+        "type": "ValueError",
+        "reason": "unreviewed effect bus",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 35, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**local)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 281, in build_record\n    vh,report=stage_vab(plans,samples,adpcm,prof['keyfits'],src['tone'],disabled_effect_inputs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 216, in stage_vab\n    if d['effect_input_select']!=1: raise ValueError('unreviewed effect bus')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unreviewed effect bus\n"
+      },
+      "seconds": 0.28
+    },
+    {
+      "record": 53,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "staged_vab",
+      "status": "blocked",
+      "failure": {
+        "stage": "staged_vab",
+        "type": "ValueError",
+        "reason": "unreviewed effect bus",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 35, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**local)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 281, in build_record\n    vh,report=stage_vab(plans,samples,adpcm,prof['keyfits'],src['tone'],disabled_effect_inputs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 216, in stage_vab\n    if d['effect_input_select']!=1: raise ValueError('unreviewed effect bus')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unreviewed effect bus\n"
+      },
+      "seconds": 0.191
+    },
+    {
+      "record": 54,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "staged_vab",
+      "status": "blocked",
+      "failure": {
+        "stage": "staged_vab",
+        "type": "ValueError",
+        "reason": "unreviewed effect bus",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 35, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**local)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 281, in build_record\n    vh,report=stage_vab(plans,samples,adpcm,prof['keyfits'],src['tone'],disabled_effect_inputs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 216, in stage_vab\n    if d['effect_input_select']!=1: raise ValueError('unreviewed effect bus')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unreviewed effect bus\n"
+      },
+      "seconds": 0.128
+    },
+    {
+      "record": 55,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 106880,
+      "regions": 19,
+      "seconds": 0.125
+    },
+    {
+      "record": 56,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 86976,
+      "regions": 8,
+      "seconds": 0.054
+    },
+    {
+      "record": 57,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 98624,
+      "regions": 16,
+      "seconds": 0.172
+    },
+    {
+      "record": 58,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 101760,
+      "regions": 14,
+      "seconds": 0.205
+    },
+    {
+      "record": 59,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 110432,
+      "regions": 20,
+      "seconds": 0.24
+    },
+    {
+      "record": 60,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 108400,
+      "regions": 17,
+      "seconds": 0.383
+    },
+    {
+      "record": 61,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "sample_variant_transform",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "converted_current_run",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 156624,
+      "regions": 5,
+      "seconds": 226.89
+    },
+    {
+      "record": 62,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "staged_vab",
+      "status": "blocked",
+      "failure": {
+        "stage": "staged_vab",
+        "type": "ValueError",
+        "reason": "unreviewed effect bus",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 35, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**local)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 281, in build_record\n    vh,report=stage_vab(plans,samples,adpcm,prof['keyfits'],src['tone'],disabled_effect_inputs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 216, in stage_vab\n    if d['effect_input_select']!=1: raise ValueError('unreviewed effect bus')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unreviewed effect bus\n"
+      },
+      "seconds": 1.937
+    },
+    {
+      "record": 63,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 81824,
+      "regions": 14,
+      "seconds": 0.194
+    },
+    {
+      "record": 64,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 70784,
+      "regions": 15,
+      "seconds": 0.193
+    }
+  ],
+  "completed_registrations": 65,
+  "asset_candidates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    21,
+    22,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    33,
+    34,
+    36,
+    37,
+    38,
+    39,
+    42,
+    43,
+    44,
+    47,
+    48,
+    50,
+    51,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    63,
+    64
+  ],
+  "failures": [
+    {
+      "record": 9,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "infinite attack/release unsupported",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 35, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**local)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 275, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 164, in profile\n    times, fit = envelope(decoded[rid]['envelope'], pitch)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/envelope/common_envelope.py\", line 189, in timing_plan\n    return legacy_timing_plan(env, pitch)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_native_timing_fit.py\", line 25, in native_timing_plan\n    return times,plan(times)\n                 ^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_envelope_plan.py\", line 82, in plan\n    a=fit(times['attack_complete_s'],'attack');s=fit(times['decay_minus20db_s'],'sustain');r=fit(times['release_minus60db_s'],'release')\n                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_envelope_plan.py\", line 71, in fit\n    raise ValueError('infinite attack/release unsupported')\nValueError: infinite attack/release unsupported\n"
+    },
+    {
+      "record": 10,
+      "stage": "staged_vab",
+      "type": "ValueError",
+      "reason": "unreviewed effect bus",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 35, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**local)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 281, in build_record\n    vh,report=stage_vab(plans,samples,adpcm,prof['keyfits'],src['tone'],disabled_effect_inputs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 216, in stage_vab\n    if d['effect_input_select']!=1: raise ValueError('unreviewed effect bus')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unreviewed effect bus\n"
+    },
+    {
+      "record": 18,
+      "stage": "staged_vab",
+      "type": "ValueError",
+      "reason": "unreviewed effect bus",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 35, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**local)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 281, in build_record\n    vh,report=stage_vab(plans,samples,adpcm,prof['keyfits'],src['tone'],disabled_effect_inputs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 216, in stage_vab\n    if d['effect_input_select']!=1: raise ValueError('unreviewed effect bus')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unreviewed effect bus\n"
+    },
+    {
+      "record": 23,
+      "stage": "staged_vab",
+      "type": "ValueError",
+      "reason": "unreviewed effect bus",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 35, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**local)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 281, in build_record\n    vh,report=stage_vab(plans,samples,adpcm,prof['keyfits'],src['tone'],disabled_effect_inputs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 216, in stage_vab\n    if d['effect_input_select']!=1: raise ValueError('unreviewed effect bus')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unreviewed effect bus\n"
+    },
+    {
+      "record": 32,
+      "stage": "staged_vab",
+      "type": "ValueError",
+      "reason": "unreviewed effect bus",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 35, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**local)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 281, in build_record\n    vh,report=stage_vab(plans,samples,adpcm,prof['keyfits'],src['tone'],disabled_effect_inputs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 216, in stage_vab\n    if d['effect_input_select']!=1: raise ValueError('unreviewed effect bus')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unreviewed effect bus\n"
+    },
+    {
+      "record": 35,
+      "stage": "staged_vab",
+      "type": "ValueError",
+      "reason": "unreviewed effect bus",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 35, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**local)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 281, in build_record\n    vh,report=stage_vab(plans,samples,adpcm,prof['keyfits'],src['tone'],disabled_effect_inputs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 216, in stage_vab\n    if d['effect_input_select']!=1: raise ValueError('unreviewed effect bus')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unreviewed effect bus\n"
+    },
+    {
+      "record": 40,
+      "stage": "staged_vab",
+      "type": "ValueError",
+      "reason": "unreviewed effect bus",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 35, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**local)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 281, in build_record\n    vh,report=stage_vab(plans,samples,adpcm,prof['keyfits'],src['tone'],disabled_effect_inputs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 216, in stage_vab\n    if d['effect_input_select']!=1: raise ValueError('unreviewed effect bus')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unreviewed effect bus\n"
+    },
+    {
+      "record": 41,
+      "stage": "staged_vab",
+      "type": "ValueError",
+      "reason": "unreviewed effect bus",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 35, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**local)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 281, in build_record\n    vh,report=stage_vab(plans,samples,adpcm,prof['keyfits'],src['tone'],disabled_effect_inputs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 216, in stage_vab\n    if d['effect_input_select']!=1: raise ValueError('unreviewed effect bus')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unreviewed effect bus\n"
+    },
+    {
+      "record": 45,
+      "stage": "staged_vab",
+      "type": "ValueError",
+      "reason": "unreviewed effect bus",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 35, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**local)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 281, in build_record\n    vh,report=stage_vab(plans,samples,adpcm,prof['keyfits'],src['tone'],disabled_effect_inputs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 216, in stage_vab\n    if d['effect_input_select']!=1: raise ValueError('unreviewed effect bus')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unreviewed effect bus\n"
+    },
+    {
+      "record": 46,
+      "stage": "staged_vab",
+      "type": "ValueError",
+      "reason": "unreviewed effect bus",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 35, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**local)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 281, in build_record\n    vh,report=stage_vab(plans,samples,adpcm,prof['keyfits'],src['tone'],disabled_effect_inputs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 216, in stage_vab\n    if d['effect_input_select']!=1: raise ValueError('unreviewed effect bus')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unreviewed effect bus\n"
+    },
+    {
+      "record": 49,
+      "stage": "staged_vab",
+      "type": "ValueError",
+      "reason": "unreviewed effect bus",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 35, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**local)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 281, in build_record\n    vh,report=stage_vab(plans,samples,adpcm,prof['keyfits'],src['tone'],disabled_effect_inputs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 216, in stage_vab\n    if d['effect_input_select']!=1: raise ValueError('unreviewed effect bus')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unreviewed effect bus\n"
+    },
+    {
+      "record": 52,
+      "stage": "staged_vab",
+      "type": "ValueError",
+      "reason": "unreviewed effect bus",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 35, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**local)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 281, in build_record\n    vh,report=stage_vab(plans,samples,adpcm,prof['keyfits'],src['tone'],disabled_effect_inputs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 216, in stage_vab\n    if d['effect_input_select']!=1: raise ValueError('unreviewed effect bus')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unreviewed effect bus\n"
+    },
+    {
+      "record": 53,
+      "stage": "staged_vab",
+      "type": "ValueError",
+      "reason": "unreviewed effect bus",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 35, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**local)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 281, in build_record\n    vh,report=stage_vab(plans,samples,adpcm,prof['keyfits'],src['tone'],disabled_effect_inputs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 216, in stage_vab\n    if d['effect_input_select']!=1: raise ValueError('unreviewed effect bus')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unreviewed effect bus\n"
+    },
+    {
+      "record": 54,
+      "stage": "staged_vab",
+      "type": "ValueError",
+      "reason": "unreviewed effect bus",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 35, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**local)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 281, in build_record\n    vh,report=stage_vab(plans,samples,adpcm,prof['keyfits'],src['tone'],disabled_effect_inputs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 216, in stage_vab\n    if d['effect_input_select']!=1: raise ValueError('unreviewed effect bus')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unreviewed effect bus\n"
+    },
+    {
+      "record": 62,
+      "stage": "staged_vab",
+      "type": "ValueError",
+      "reason": "unreviewed effect bus",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 35, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**local)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 281, in build_record\n    vh,report=stage_vab(plans,samples,adpcm,prof['keyfits'],src['tone'],disabled_effect_inputs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 216, in stage_vab\n    if d['effect_input_select']!=1: raise ValueError('unreviewed effect bus')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unreviewed effect bus\n"
+    }
+  ],
+  "limits": [
+    "Asset generation is not sound-quality acceptance or completed game replacement.",
+    "Candidate mode requires common LFO runtime and structural envelope warnings review."
+  ]
+}

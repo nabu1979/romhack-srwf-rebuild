@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "legacy_byte_parity": [
+    {
+      "record": 0,
+      "profile_c_sha256": "85154970f5c050ab9d5bbeaa1bcf8bb4bf098e25e9601115aa8d593af3910bb9",
+      "staged_vh_sha256": "90aacb49a2dc15d9c043be13c39a99f292f02ea9ef20276f5c8f8e209d35aa87",
+      "keyfits": 100,
+      "byte_identical": true
+    },
+    {
+      "record": 27,
+      "profile_c_sha256": "43503dd949106fd85a68d11b316bd0be4682ebff1ce1c92ad761515a9aea00e4",
+      "staged_vh_sha256": "28602148ffbe566236b49d0a84b2c006e1acb63c740241bec12d2877f4ba57c1",
+      "keyfits": 181,
+      "byte_identical": true
+    },
+    {
+      "record": 30,
+      "profile_c_sha256": "58f7ed9f1cd7a432d562a68a62b8ede2c908fe203e2147b365a017d8c144294f",
+      "staged_vh_sha256": "03ed50e164f737d13a381c53ec9f8885206ebea1e74dd8860eb8c1964a8a7a89",
+      "keyfits": 167,
+      "byte_identical": true
+    },
+    {
+      "record": 31,
+      "profile_c_sha256": "c1d43b555ef2d82244e38219d8c093cd3bb1c3664ca6c8ec4e0cc0bb560fc94a",
+      "staged_vh_sha256": "457a6197888f00db926640198f4051bb0d6bb6d8b5f640f4bc2eff519cd1ea4c",
+      "keyfits": 125,
+      "byte_identical": true
+    },
+    {
+      "record": 37,
+      "profile_c_sha256": "6f1c1c7d1f32f590d93fbbe5f83e6a1dc5e9cc0e6f0a8d7c1e12a43925d5ab1a",
+      "staged_vh_sha256": "de9ece3c0a16ed98ba0f1a3b584091338dfee4996338c93da79747b7bb338503",
+      "keyfits": 177,
+      "byte_identical": true
+    },
+    {
+      "record": 38,
+      "profile_c_sha256": "fc6fbc4639cce3a9a3102c1ad1d0dce0949e1545ef2b80bd2050f9f127deb40c",
+      "staged_vh_sha256": "d798be6d7f1b9fb8801d233940e681581e271ac46212faddb197a3292314c340",
+      "keyfits": 205,
+      "byte_identical": true
+    },
+    {
+      "record": 39,
+      "profile_c_sha256": "8c213434a6007b1f5a508ee9f593d3dc47e810eeea04de2f8f6d5ac1e1728040",
+      "staged_vh_sha256": "75ffb67a7c377b40cb64c6f004cc24940ed4cf60546c2d22858a828d23f821d5",
+      "keyfits": 175,
+      "byte_identical": true
+    },
+    {
+      "record": 48,
+      "profile_c_sha256": "71023ace8932730c9ba07e8abbdccbe85b524d995c8bf602d9673d2a9beffac8",
+      "staged_vh_sha256": "ad11d018039e92d25f87ef941b9eba65b6507b37897e9952c81445b777b1234a",
+      "keyfits": 41,
+      "byte_identical": true
+    },
+    {
+      "record": 64,
+      "profile_c_sha256": "72ed4ee2391a357c48817676f9159df92a5339ce407b2486c364da54ad535a09",
+      "staged_vh_sha256": "248631e0fa97c0181f030143dbbb77697bbdb7096f70d5e1a4dc9cec86ae4e5a",
+      "keyfits": 95,
+      "byte_identical": true
+    }
+  ],
+  "reachable_all_registration_checks": 65,
+  "limits": [
+    "No media or audio-quality acceptance.",
+    "Sample encoding itself reused existing converter."
+  ]
+}

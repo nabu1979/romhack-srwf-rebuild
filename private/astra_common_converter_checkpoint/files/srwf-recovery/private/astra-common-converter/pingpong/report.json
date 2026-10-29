@@ -1,0 +1,515 @@
+{
+  "record": 61,
+  "status": "OPT_IN_SAMPLE_CANDIDATE_NOT_AUDIO_ACCEPTED",
+  "sample_id": 1,
+  "used_region_keys": 16,
+  "source_formula_vs_boundary_model_exact_samples": 3091173,
+  "adpcm_sha256": "a257f95fe1eb7220516db09ad6be438067c3a9a6781c46b5e9705a940383a809",
+  "resample_plan": {
+    "original_frames": 32658,
+    "original_loop_start": 0,
+    "original_loop_end": 32658,
+    "original_period_frames": 32658,
+    "ratio_numerator": 16324,
+    "ratio_denominator": 16329,
+    "resampled_loop_start": 0,
+    "resampled_loop_frames": 32648,
+    "total_frames": 32648,
+    "adpcm_bytes": 18656,
+    "pitch_compensation_ratio": 0.9996937963133076,
+    "resampling_required": true,
+    "leading_silence_frames": 0,
+    "decoder_loop_entry_filter_required": 0
+  },
+  "encoding_plan": {
+    "original_loop_start": 0,
+    "original_loop_end": 32648,
+    "original_period_frames": 32648,
+    "loop_start_frame": 0,
+    "loop_frames": 32648,
+    "total_frames": 32648,
+    "adpcm_bytes": 18656,
+    "loop_start_block": 0,
+    "loop_repetitions": 1,
+    "leading_silence_frames": 0,
+    "pitch_ratio": 1.0,
+    "encoding_squared_error": 5067917609,
+    "loop_entry_filter": 0
+  },
+  "expanded_frames": 32648,
+  "adpcm_size": 18656,
+  "decoder_loop_repeat_verified": true,
+  "source_waveform_interpretation": "unfolded pingpong; reverse fraction63-f; actual LEA guard",
+  "metrics": [
+    {
+      "region": 1,
+      "key": 32,
+      "source_pitch": 27225,
+      "source_step_q14": 3250,
+      "spu_pitch": 812,
+      "pitch_error_cents": -0.5355113158241201,
+      "frames": 164657,
+      "before_adpcm_linear_model": {
+        "rmse": 5443.24067888481,
+        "peak": 36576.6015625,
+        "snr_db": -1.4424880748166626
+      },
+      "after_adpcm_linear_model": {
+        "rmse": 5439.846678044803,
+        "peak": 36511.173828125,
+        "snr_db": -1.43707050961358
+      },
+      "first_44100_frames_actual_pitch": {
+        "rmse": 3662.0037447564837,
+        "peak": 21981.46875,
+        "snr_db": 1.390001188860043
+      },
+      "matched_phase_quantization_removed": {
+        "rmse": 1159.3336170399814,
+        "peak": 14072.0,
+        "snr_db": 11.992009545391408
+      }
+    },
+    {
+      "region": 1,
+      "key": 33,
+      "source_pitch": 27322,
+      "source_step_q14": 3444,
+      "spu_pitch": 861,
+      "pitch_error_cents": 0.5301914257794328,
+      "frames": 155383,
+      "before_adpcm_linear_model": {
+        "rmse": 5438.155071441086,
+        "peak": 35250.9375,
+        "snr_db": -1.4341766222840013
+      },
+      "after_adpcm_linear_model": {
+        "rmse": 5430.375566038549,
+        "peak": 35071.35595703125,
+        "snr_db": -1.4217422023685442
+      },
+      "first_44100_frames_actual_pitch": {
+        "rmse": 3817.4083057831276,
+        "peak": 23887.5,
+        "snr_db": 1.251494005440631
+      },
+      "matched_phase_quantization_removed": {
+        "rmse": 1158.970964397154,
+        "peak": 13734.0,
+        "snr_db": 11.992074664122947
+      }
+    },
+    {
+      "region": 1,
+      "key": 34,
+      "source_pitch": 27424,
+      "source_step_q14": 3648,
+      "spu_pitch": 912,
+      "pitch_error_cents": 0.5301914257794328,
+      "frames": 146695,
+      "before_adpcm_linear_model": {
+        "rmse": 5437.932827176455,
+        "peak": 35034.0,
+        "snr_db": -1.4337699921633127
+      },
+      "after_adpcm_linear_model": {
+        "rmse": 5430.2182140288805,
+        "peak": 34868.359375,
+        "snr_db": -1.4214388625349894
+      },
+      "first_44100_frames_actual_pitch": {
+        "rmse": 3920.4152198265933,
+        "peak": 24624.0,
+        "snr_db": 1.0843153593916757
+      },
+      "matched_phase_quantization_removed": {
+        "rmse": 1159.1472115886131,
+        "peak": 15104.0,
+        "snr_db": 11.99089101407365
+      }
+    },
+    {
+      "region": 1,
+      "key": 37,
+      "source_pitch": 28732,
+      "source_step_q14": 4336,
+      "spu_pitch": 1084,
+      "pitch_error_cents": 0.5301914257794328,
+      "frames": 123422,
+      "before_adpcm_linear_model": {
+        "rmse": 5437.756259133123,
+        "peak": 34871.75,
+        "snr_db": -1.4339478593382904
+      },
+      "after_adpcm_linear_model": {
+        "rmse": 5430.043858311739,
+        "peak": 34713.3125,
+        "snr_db": -1.4216198678587577
+      },
+      "first_44100_frames_actual_pitch": {
+        "rmse": 4320.031155023666,
+        "peak": 23494.0,
+        "snr_db": 0.49871091112345245
+      },
+      "matched_phase_quantization_removed": {
+        "rmse": 1159.2371375683392,
+        "peak": 13340.0,
+        "snr_db": 11.989889805767975
+      }
+    },
+    {
+      "region": 1,
+      "key": 39,
+      "source_pitch": 28865,
+      "source_step_q14": 4868,
+      "spu_pitch": 1217,
+      "pitch_error_cents": 0.5301914257794328,
+      "frames": 109936,
+      "before_adpcm_linear_model": {
+        "rmse": 5438.228151489925,
+        "peak": 35658.75,
+        "snr_db": -1.4343140273877353
+      },
+      "after_adpcm_linear_model": {
+        "rmse": 5430.5432470108035,
+        "peak": 35458.931640625,
+        "snr_db": -1.4220310855793186
+      },
+      "first_44100_frames_actual_pitch": {
+        "rmse": 4698.50401814348,
+        "peak": 25376.5,
+        "snr_db": -0.074999351948102
+      },
+      "matched_phase_quantization_removed": {
+        "rmse": 1159.6661221813415,
+        "peak": 14726.0,
+        "snr_db": 11.987440021202493
+      }
+    },
+    {
+      "region": 2,
+      "key": 32,
+      "source_pitch": 27048,
+      "source_step_q14": 2896,
+      "spu_pitch": 724,
+      "pitch_error_cents": 0.5301914257794328,
+      "frames": 184782,
+      "before_adpcm_linear_model": {
+        "rmse": 5437.901454433114,
+        "peak": 35726.25,
+        "snr_db": -1.4336439420972051
+      },
+      "after_adpcm_linear_model": {
+        "rmse": 5430.167321339564,
+        "peak": 35520.435546875,
+        "snr_db": -1.4212815179677774
+      },
+      "first_44100_frames_actual_pitch": {
+        "rmse": 3412.329627194558,
+        "peak": 21195.8271484375,
+        "snr_db": 1.6517804796845248
+      },
+      "matched_phase_quantization_removed": {
+        "rmse": 1159.2108636550627,
+        "peak": 14748.0,
+        "snr_db": 11.989892237357466
+      }
+    },
+    {
+      "region": 2,
+      "key": 33,
+      "source_pitch": 27134,
+      "source_step_q14": 3068,
+      "spu_pitch": 767,
+      "pitch_error_cents": 0.5301914257794328,
+      "frames": 174424,
+      "before_adpcm_linear_model": {
+        "rmse": 5438.112370611338,
+        "peak": 35492.4375,
+        "snr_db": -1.4339915863607808
+      },
+      "after_adpcm_linear_model": {
+        "rmse": 5430.399259081343,
+        "peak": 35302.06298828125,
+        "snr_db": -1.4216632659714974
+      },
+      "first_44100_frames_actual_pitch": {
+        "rmse": 3560.843119987809,
+        "peak": 20670.5,
+        "snr_db": 1.5609000424683774
+      },
+      "matched_phase_quantization_removed": {
+        "rmse": 1159.2440134126925,
+        "peak": 14745.0,
+        "snr_db": 11.989967826303987
+      }
+    },
+    {
+      "region": 2,
+      "key": 34,
+      "source_pitch": 27225,
+      "source_step_q14": 3250,
+      "spu_pitch": 812,
+      "pitch_error_cents": -0.5355113158241201,
+      "frames": 164657,
+      "before_adpcm_linear_model": {
+        "rmse": 5443.24067888481,
+        "peak": 36576.6015625,
+        "snr_db": -1.4424880748166626
+      },
+      "after_adpcm_linear_model": {
+        "rmse": 5439.846678044803,
+        "peak": 36511.173828125,
+        "snr_db": -1.43707050961358
+      },
+      "first_44100_frames_actual_pitch": {
+        "rmse": 3662.0037447564837,
+        "peak": 21981.46875,
+        "snr_db": 1.390001188860043
+      },
+      "matched_phase_quantization_removed": {
+        "rmse": 1159.3336170399814,
+        "peak": 14072.0,
+        "snr_db": 11.992009545391408
+      }
+    },
+    {
+      "region": 2,
+      "key": 37,
+      "source_pitch": 27533,
+      "source_step_q14": 3866,
+      "spu_pitch": 966,
+      "pitch_error_cents": -0.36566062477563144,
+      "frames": 138424,
+      "before_adpcm_linear_model": {
+        "rmse": 5242.261745966324,
+        "peak": 32674.15625,
+        "snr_db": -1.1158107505968176
+      },
+      "after_adpcm_linear_model": {
+        "rmse": 5236.524570963153,
+        "peak": 32240.169921875,
+        "snr_db": -1.106299635018371
+      },
+      "first_44100_frames_actual_pitch": {
+        "rmse": 3895.074583768847,
+        "peak": 27025.0,
+        "snr_db": 1.1703410465272093
+      },
+      "matched_phase_quantization_removed": {
+        "rmse": 1159.5925401623163,
+        "peak": 12326.0,
+        "snr_db": 11.989983884612679
+      }
+    },
+    {
+      "region": 2,
+      "key": 39,
+      "source_pitch": 28732,
+      "source_step_q14": 4336,
+      "spu_pitch": 1084,
+      "pitch_error_cents": 0.5301914257794328,
+      "frames": 123422,
+      "before_adpcm_linear_model": {
+        "rmse": 5437.756259133123,
+        "peak": 34871.75,
+        "snr_db": -1.4339478593382904
+      },
+      "after_adpcm_linear_model": {
+        "rmse": 5430.043858311739,
+        "peak": 34713.3125,
+        "snr_db": -1.4216198678587577
+      },
+      "first_44100_frames_actual_pitch": {
+        "rmse": 4320.031155023666,
+        "peak": 23494.0,
+        "snr_db": 0.49871091112345245
+      },
+      "matched_phase_quantization_removed": {
+        "rmse": 1159.2371375683392,
+        "peak": 13340.0,
+        "snr_db": 11.989889805767975
+      }
+    },
+    {
+      "region": 3,
+      "key": 23,
+      "source_pitch": 25485,
+      "source_step_q14": 1933,
+      "spu_pitch": 483,
+      "pitch_error_cents": -0.36566062477563144,
+      "frames": 276828,
+      "before_adpcm_linear_model": {
+        "rmse": 5242.526185770777,
+        "peak": 32674.15625,
+        "snr_db": -1.115667862056431
+      },
+      "after_adpcm_linear_model": {
+        "rmse": 5236.771136016848,
+        "peak": 32425.217041015625,
+        "snr_db": -1.1061275788647826
+      },
+      "first_44100_frames_actual_pitch": {
+        "rmse": 1889.8657844527588,
+        "peak": 13429.372802734375,
+        "snr_db": 4.754821824410947
+      },
+      "matched_phase_quantization_removed": {
+        "rmse": 1159.5535053568326,
+        "peak": 15107.0,
+        "snr_db": 11.990263652625785
+      }
+    },
+    {
+      "region": 3,
+      "key": 25,
+      "source_pitch": 26684,
+      "source_step_q14": 2168,
+      "spu_pitch": 542,
+      "pitch_error_cents": 0.5301914257794328,
+      "frames": 246823,
+      "before_adpcm_linear_model": {
+        "rmse": 5438.022941134609,
+        "peak": 35836.875,
+        "snr_db": -1.4340579741124537
+      },
+      "after_adpcm_linear_model": {
+        "rmse": 5430.292197126152,
+        "peak": 35626.5634765625,
+        "snr_db": -1.421701247288063
+      },
+      "first_44100_frames_actual_pitch": {
+        "rmse": 2581.811259139082,
+        "peak": 16062.5,
+        "snr_db": 2.2563351942849916
+      },
+      "matched_phase_quantization_removed": {
+        "rmse": 1159.1867751153106,
+        "peak": 14390.0,
+        "snr_db": 11.990556415406333
+      }
+    },
+    {
+      "region": 3,
+      "key": 26,
+      "source_pitch": 26749,
+      "source_step_q14": 2298,
+      "spu_pitch": 574,
+      "pitch_error_cents": -0.9771957387311304,
+      "frames": 232862,
+      "before_adpcm_linear_model": {
+        "rmse": 5520.604141772705,
+        "peak": 35857.61328125,
+        "snr_db": -1.5650669894090894
+      },
+      "after_adpcm_linear_model": {
+        "rmse": 5517.958936361929,
+        "peak": 35781.99951171875,
+        "snr_db": -1.560904135504071
+      },
+      "first_44100_frames_actual_pitch": {
+        "rmse": 3239.3906602374814,
+        "peak": 17010.1171875,
+        "snr_db": 0.5371637990595747
+      },
+      "matched_phase_quantization_removed": {
+        "rmse": 1159.7971424187083,
+        "peak": 15072.0,
+        "snr_db": 11.989912012506856
+      }
+    },
+    {
+      "region": 4,
+      "key": 23,
+      "source_pitch": 25274,
+      "source_step_q14": 1722,
+      "spu_pitch": 430,
+      "pitch_error_cents": -1.481701943080862,
+      "frames": 310746,
+      "before_adpcm_linear_model": {
+        "rmse": 5731.454608861697,
+        "peak": 34506.17578125,
+        "snr_db": -1.8901432084478154
+      },
+      "after_adpcm_linear_model": {
+        "rmse": 5725.186024322466,
+        "peak": 34033.115234375,
+        "snr_db": -1.8806381116796542
+      },
+      "first_44100_frames_actual_pitch": {
+        "rmse": 3137.5112226887295,
+        "peak": 21099.7041015625,
+        "snr_db": -0.16943423828938178
+      },
+      "matched_phase_quantization_removed": {
+        "rmse": 1159.944297357616,
+        "peak": 14750.0,
+        "snr_db": 11.989912651335606
+      }
+    },
+    {
+      "region": 4,
+      "key": 25,
+      "source_pitch": 25485,
+      "source_step_q14": 1933,
+      "spu_pitch": 483,
+      "pitch_error_cents": -0.36566062477563144,
+      "frames": 276828,
+      "before_adpcm_linear_model": {
+        "rmse": 5242.526185770777,
+        "peak": 32674.15625,
+        "snr_db": -1.115667862056431
+      },
+      "after_adpcm_linear_model": {
+        "rmse": 5236.771136016848,
+        "peak": 32425.217041015625,
+        "snr_db": -1.1061275788647826
+      },
+      "first_44100_frames_actual_pitch": {
+        "rmse": 1889.8657844527588,
+        "peak": 13429.372802734375,
+        "snr_db": 4.754821824410947
+      },
+      "matched_phase_quantization_removed": {
+        "rmse": 1159.5535053568326,
+        "peak": 15107.0,
+        "snr_db": 11.990263652625785
+      }
+    },
+    {
+      "region": 4,
+      "key": 26,
+      "source_pitch": 26624,
+      "source_step_q14": 2048,
+      "spu_pitch": 512,
+      "pitch_error_cents": 0.5301914257794328,
+      "frames": 261284,
+      "before_adpcm_linear_model": {
+        "rmse": 5446.887708166049,
+        "peak": 35976.0,
+        "snr_db": -1.4354088501137756
+      },
+      "after_adpcm_linear_model": {
+        "rmse": 5439.143107548566,
+        "peak": 35748.0,
+        "snr_db": -1.4230501201520573
+      },
+      "first_44100_frames_actual_pitch": {
+        "rmse": 2439.1881553432795,
+        "peak": 16640.0,
+        "snr_db": 2.6373358284716675
+      },
+      "matched_phase_quantization_removed": {
+        "rmse": 1159.0201041864063,
+        "peak": 13728.0,
+        "snr_db": 11.992046888826406
+      }
+    }
+  ],
+  "limits": [
+    "No native PS Gaussian or full source DSP/EG output comparison.",
+    "Forward expansion is approximate after finite-rate sampling, target pitch quantization, ADPCM and interpolation.",
+    "No default converter or media changed.",
+    "Source gated LFO has no CC1 ON anywhere and is proven disabled separately."
+  ]
+}

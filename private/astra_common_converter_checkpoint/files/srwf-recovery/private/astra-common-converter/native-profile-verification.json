@@ -1,0 +1,131 @@
+{
+  "status": "PASS",
+  "records": [
+    {
+      "record": 0,
+      "returncode": 0,
+      "stderr": "",
+      "notes": 4188,
+      "controls": 1785,
+      "phase_values": 67008
+    },
+    {
+      "record": 17,
+      "returncode": 0,
+      "stderr": "",
+      "notes": 10560,
+      "controls": 489,
+      "phase_values": 168960
+    },
+    {
+      "record": 27,
+      "returncode": 0,
+      "stderr": "",
+      "notes": 7882,
+      "controls": 481,
+      "phase_values": 126112
+    },
+    {
+      "record": 30,
+      "returncode": 0,
+      "stderr": "",
+      "notes": 5414,
+      "controls": 469,
+      "phase_values": 86624
+    },
+    {
+      "record": 31,
+      "returncode": 0,
+      "stderr": "",
+      "notes": 4684,
+      "controls": 560,
+      "phase_values": 74944
+    },
+    {
+      "record": 33,
+      "returncode": 0,
+      "stderr": "",
+      "notes": 7302,
+      "controls": 974,
+      "phase_values": 116832
+    },
+    {
+      "record": 37,
+      "returncode": 0,
+      "stderr": "",
+      "notes": 10626,
+      "controls": 105,
+      "phase_values": 170016
+    },
+    {
+      "record": 38,
+      "returncode": 0,
+      "stderr": "",
+      "notes": 5794,
+      "controls": 492,
+      "phase_values": 92704
+    },
+    {
+      "record": 39,
+      "returncode": 0,
+      "stderr": "",
+      "notes": 7245,
+      "controls": 993,
+      "phase_values": 115920
+    },
+    {
+      "record": 43,
+      "returncode": 0,
+      "stderr": "",
+      "notes": 7009,
+      "controls": 1018,
+      "phase_values": 112144
+    },
+    {
+      "record": 44,
+      "returncode": 0,
+      "stderr": "",
+      "notes": 3698,
+      "controls": 852,
+      "phase_values": 59168
+    },
+    {
+      "record": 48,
+      "returncode": 0,
+      "stderr": "",
+      "notes": 141,
+      "controls": 63,
+      "phase_values": 2256
+    },
+    {
+      "record": 55,
+      "returncode": 0,
+      "stderr": "",
+      "notes": 1802,
+      "controls": 98,
+      "phase_values": 28832
+    },
+    {
+      "record": 60,
+      "returncode": 0,
+      "stderr": "",
+      "notes": 7302,
+      "controls": 974,
+      "phase_values": 116832
+    },
+    {
+      "record": 64,
+      "returncode": 0,
+      "stderr": "",
+      "notes": 3503,
+      "controls": 139,
+      "phase_values": 56048
+    }
+  ],
+  "notes": 87150,
+  "phase_values": 1394400,
+  "limits": [
+    "Original C profile init and SFSC decode; first plus two steady traversals with controller state carry.",
+    "16 onset LFO phase values per note. Not live-tail/LFO CC1 state or hardware/voice-competition validation."
+  ]
+}

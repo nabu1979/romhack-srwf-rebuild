@@ -1,0 +1,66 @@
+{
+  "applied": true,
+  "status": "PASS: candidate compile transform only",
+  "record": 7,
+  "source_region_id": 13,
+  "new_region_id": 21,
+  "source_sample_id": 13,
+  "new_sample_id": 21,
+  "remapped_first_notes": 4,
+  "remapped_steady_notes": 0,
+  "unchanged_other_region_notes": {
+    "first": 36,
+    "steady": 12
+  },
+  "input_note_event_counts": [
+    1898,
+    1453
+  ],
+  "existing_samples": 21,
+  "added_adpcm_bytes": 864,
+  "bank_bytes": 108304,
+  "original_bank_prefix_sha256": "df5b726ebce0e5e027498afb83f342fe8a9bcb2f4bc986524d9914396c58a5c8",
+  "original_bank_prefix_preserved": true,
+  "old_samples_metadata_exact": true,
+  "non_remapped_note_dicts_exact": true,
+  "controls_flow_and_silent_notes_exact": true,
+  "source_unity_fine_envelope_unchanged": true,
+  "pitch_overrides": [
+    {
+      "region": 21,
+      "key": 100,
+      "register": 4096
+    }
+  ],
+  "source_geometry_kept_for_provenance": true,
+  "limits": [
+    "Candidate only. The source waveform path is validated; PS Gaussian/EG/audio acceptance remains separate.",
+    "Original region is restricted to 0..99 only because all current first/steady noncandidate keys are below100; other future keys must be re-audited.",
+    "New sample requires explicit fixed pitch override, not generic mathematical pitch compensation."
+  ],
+  "unmodified_note_pitch_comparisons": 3347,
+  "packed_event_comparisons": 4973,
+  "packed_changed_events": 4,
+  "group_bytes": {
+    "first": 2825,
+    "steady": 2148
+  },
+  "groups_and_silent_lists_exact": true,
+  "vab_exact_key_to_sample_checks": 3351,
+  "source_keyfit_identity_keys": [
+    54,
+    61,
+    66,
+    76,
+    78,
+    83,
+    88,
+    90,
+    95,
+    100
+  ],
+  "mio_nonmatching_tone_noop": true,
+  "double_application_refused": true,
+  "vab_test_adsr": "Explicit zero syntax-only, not playable ADSR",
+  "structural_baseline_highpitch": "4096 surrogate used only to compare stream fields; not original playable conversion"
+}

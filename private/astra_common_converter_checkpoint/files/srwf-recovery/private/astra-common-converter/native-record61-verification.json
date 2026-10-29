@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "records": [
+    {
+      "record": 61,
+      "returncode": 0,
+      "stderr": "",
+      "notes": 62,
+      "controls": 12,
+      "phase_values": 992
+    }
+  ],
+  "notes": 62,
+  "phase_values": 992,
+  "limits": [
+    "Original C profile init and SFSC decode; first plus two steady traversals with controller state carry.",
+    "16 onset LFO phase values per note. Not live-tail/LFO CC1 state or hardware/voice-competition validation."
+  ]
+}

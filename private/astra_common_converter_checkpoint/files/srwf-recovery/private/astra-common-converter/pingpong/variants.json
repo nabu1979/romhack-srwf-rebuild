@@ -1,0 +1,1970 @@
+{
+  "record": 61,
+  "status": "UNSELECTED_CANDIDATES",
+  "source_interpolation_formula_checked": 3091173,
+  "vectorization_exact_checks": 10000,
+  "candidates": [
+    {
+      "scale": 1,
+      "resample_plan": {
+        "original_frames": 32658,
+        "original_loop_start": 0,
+        "original_loop_end": 32658,
+        "original_period_frames": 32658,
+        "ratio_numerator": 16324,
+        "ratio_denominator": 16329,
+        "resampled_loop_start": 0,
+        "resampled_loop_frames": 32648,
+        "total_frames": 32648,
+        "adpcm_bytes": 18656,
+        "pitch_compensation_ratio": 0.9996937963133076,
+        "resampling_required": true,
+        "leading_silence_frames": 0,
+        "decoder_loop_entry_filter_required": 0
+      },
+      "encoding_plan": {
+        "original_loop_start": 0,
+        "original_loop_end": 32648,
+        "original_period_frames": 32648,
+        "loop_start_frame": 0,
+        "loop_frames": 32648,
+        "total_frames": 32648,
+        "adpcm_bytes": 18656,
+        "loop_start_block": 0,
+        "loop_repetitions": 1,
+        "leading_silence_frames": 0,
+        "pitch_ratio": 1.0,
+        "encoding_squared_error": 5067917609,
+        "loop_entry_filter": 0
+      },
+      "expanded_frames": 32648,
+      "adpcm_size": 18656,
+      "decoder_loop_repeat_verified": true,
+      "source_waveform_interpretation": "unfolded pingpong; reverse fraction63-f; actual LEA guard",
+      "adpcm_sha256": "a257f95fe1eb7220516db09ad6be438067c3a9a6781c46b5e9705a940383a809",
+      "metrics": [
+        {
+          "region": 1,
+          "key": 32,
+          "source_pitch": 27225,
+          "source_step_q14": 3250,
+          "spu_pitch": 812,
+          "pitch_error_cents": -0.5355113158241201,
+          "actual_pitch_full_period": {
+            "rmse": 5439.846678044803,
+            "peak": 36511.173828125,
+            "snr_db": -1.43707050961358
+          },
+          "actual_pitch_first_second": {
+            "rmse": 3662.0037447564837,
+            "peak": 21981.46875,
+            "snr_db": 1.390001188860043
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 1104.0639699122964,
+            "peak": 13837.5,
+            "snr_db": 12.416293383504911
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 1159.3336170399814,
+            "peak": 14072.0,
+            "snr_db": 11.992009545391408
+          }
+        },
+        {
+          "region": 1,
+          "key": 33,
+          "source_pitch": 27322,
+          "source_step_q14": 3444,
+          "spu_pitch": 861,
+          "pitch_error_cents": 0.5301914257794328,
+          "actual_pitch_full_period": {
+            "rmse": 5430.375566038549,
+            "peak": 35071.35595703125,
+            "snr_db": -1.4217422023685442
+          },
+          "actual_pitch_first_second": {
+            "rmse": 3817.4083057831276,
+            "peak": 23887.5,
+            "snr_db": 1.251494005440631
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 1103.7374742643099,
+            "peak": 13591.5703125,
+            "snr_db": 12.416210018570704
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 1158.970964397154,
+            "peak": 13734.0,
+            "snr_db": 11.992074664122947
+          }
+        },
+        {
+          "region": 1,
+          "key": 34,
+          "source_pitch": 27424,
+          "source_step_q14": 3648,
+          "spu_pitch": 912,
+          "pitch_error_cents": 0.5301914257794328,
+          "actual_pitch_full_period": {
+            "rmse": 5430.2182140288805,
+            "peak": 34868.359375,
+            "snr_db": -1.4214388625349894
+          },
+          "actual_pitch_first_second": {
+            "rmse": 3920.4152198265933,
+            "peak": 24624.0,
+            "snr_db": 1.0843153593916757
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 1103.829522650623,
+            "peak": 14850.0,
+            "snr_db": 12.415622803024519
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 1159.1472115886131,
+            "peak": 15104.0,
+            "snr_db": 11.99089101407365
+          }
+        },
+        {
+          "region": 1,
+          "key": 37,
+          "source_pitch": 28732,
+          "source_step_q14": 4336,
+          "spu_pitch": 1084,
+          "pitch_error_cents": 0.5301914257794328,
+          "actual_pitch_full_period": {
+            "rmse": 5430.043858311739,
+            "peak": 34713.3125,
+            "snr_db": -1.4216198678587577
+          },
+          "actual_pitch_first_second": {
+            "rmse": 4320.031155023666,
+            "peak": 23494.0,
+            "snr_db": 0.49871091112345245
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 1103.9013683624166,
+            "peak": 13497.40625,
+            "snr_db": 12.414730088868492
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 1159.2371375683392,
+            "peak": 13340.0,
+            "snr_db": 11.989889805767975
+          }
+        },
+        {
+          "region": 1,
+          "key": 39,
+          "source_pitch": 28865,
+          "source_step_q14": 4868,
+          "spu_pitch": 1217,
+          "pitch_error_cents": 0.5301914257794328,
+          "actual_pitch_full_period": {
+            "rmse": 5430.5432470108035,
+            "peak": 35458.931640625,
+            "snr_db": -1.4220310855793186
+          },
+          "actual_pitch_first_second": {
+            "rmse": 4698.50401814348,
+            "peak": 25376.5,
+            "snr_db": -0.074999351948102
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 1104.2750337636187,
+            "peak": 14475.046875,
+            "snr_db": 12.412554354803609
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 1159.6661221813415,
+            "peak": 14726.0,
+            "snr_db": 11.987440021202493
+          }
+        },
+        {
+          "region": 2,
+          "key": 32,
+          "source_pitch": 27048,
+          "source_step_q14": 2896,
+          "spu_pitch": 724,
+          "pitch_error_cents": 0.5301914257794328,
+          "actual_pitch_full_period": {
+            "rmse": 5430.167321339564,
+            "peak": 35520.435546875,
+            "snr_db": -1.4212815179677774
+          },
+          "actual_pitch_first_second": {
+            "rmse": 3412.329627194558,
+            "peak": 21195.8271484375,
+            "snr_db": 1.6517804796845248
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 1103.9176540845872,
+            "peak": 14499.28125,
+            "snr_db": 12.414407513085674
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 1159.2108636550627,
+            "peak": 14748.0,
+            "snr_db": 11.989892237357466
+          }
+        },
+        {
+          "region": 2,
+          "key": 33,
+          "source_pitch": 27134,
+          "source_step_q14": 3068,
+          "spu_pitch": 767,
+          "pitch_error_cents": 0.5301914257794328,
+          "actual_pitch_full_period": {
+            "rmse": 5430.399259081343,
+            "peak": 35302.06298828125,
+            "snr_db": -1.4216632659714974
+          },
+          "actual_pitch_first_second": {
+            "rmse": 3560.843119987809,
+            "peak": 20670.5,
+            "snr_db": 1.5609000424683774
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 1103.9194492769325,
+            "peak": 14495.9765625,
+            "snr_db": 12.414717362408567
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 1159.2440134126925,
+            "peak": 14745.0,
+            "snr_db": 11.989967826303987
+          }
+        },
+        {
+          "region": 2,
+          "key": 34,
+          "source_pitch": 27225,
+          "source_step_q14": 3250,
+          "spu_pitch": 812,
+          "pitch_error_cents": -0.5355113158241201,
+          "actual_pitch_full_period": {
+            "rmse": 5439.846678044803,
+            "peak": 36511.173828125,
+            "snr_db": -1.43707050961358
+          },
+          "actual_pitch_first_second": {
+            "rmse": 3662.0037447564837,
+            "peak": 21981.46875,
+            "snr_db": 1.390001188860043
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 1104.0639699122964,
+            "peak": 13837.5,
+            "snr_db": 12.416293383504911
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 1159.3336170399814,
+            "peak": 14072.0,
+            "snr_db": 11.992009545391408
+          }
+        },
+        {
+          "region": 2,
+          "key": 37,
+          "source_pitch": 27533,
+          "source_step_q14": 3866,
+          "spu_pitch": 966,
+          "pitch_error_cents": -0.36566062477563144,
+          "actual_pitch_full_period": {
+            "rmse": 5236.524570963153,
+            "peak": 32240.169921875,
+            "snr_db": -1.106299635018371
+          },
+          "actual_pitch_first_second": {
+            "rmse": 3895.074583768847,
+            "peak": 27025.0,
+            "snr_db": 1.1703410465272093
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 1104.158968342438,
+            "peak": 12121.359375,
+            "snr_db": 12.415460055097274
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 1159.5925401623163,
+            "peak": 12326.0,
+            "snr_db": 11.989983884612679
+          }
+        },
+        {
+          "region": 2,
+          "key": 39,
+          "source_pitch": 28732,
+          "source_step_q14": 4336,
+          "spu_pitch": 1084,
+          "pitch_error_cents": 0.5301914257794328,
+          "actual_pitch_full_period": {
+            "rmse": 5430.043858311739,
+            "peak": 34713.3125,
+            "snr_db": -1.4216198678587577
+          },
+          "actual_pitch_first_second": {
+            "rmse": 4320.031155023666,
+            "peak": 23494.0,
+            "snr_db": 0.49871091112345245
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 1103.9013683624166,
+            "peak": 13497.40625,
+            "snr_db": 12.414730088868492
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 1159.2371375683392,
+            "peak": 13340.0,
+            "snr_db": 11.989889805767975
+          }
+        },
+        {
+          "region": 3,
+          "key": 23,
+          "source_pitch": 25485,
+          "source_step_q14": 1933,
+          "spu_pitch": 483,
+          "pitch_error_cents": -0.36566062477563144,
+          "actual_pitch_full_period": {
+            "rmse": 5236.771136016848,
+            "peak": 32425.217041015625,
+            "snr_db": -1.1061275788647826
+          },
+          "actual_pitch_first_second": {
+            "rmse": 1889.8657844527588,
+            "peak": 13429.372802734375,
+            "snr_db": 4.754821824410947
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 1104.211683110613,
+            "peak": 14853.3046875,
+            "snr_db": 12.415032757338476
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 1159.5535053568326,
+            "peak": 15107.0,
+            "snr_db": 11.990263652625785
+          }
+        },
+        {
+          "region": 3,
+          "key": 25,
+          "source_pitch": 26684,
+          "source_step_q14": 2168,
+          "spu_pitch": 542,
+          "pitch_error_cents": 0.5301914257794328,
+          "actual_pitch_full_period": {
+            "rmse": 5430.292197126152,
+            "peak": 35626.5634765625,
+            "snr_db": -1.421701247288063
+          },
+          "actual_pitch_first_second": {
+            "rmse": 2581.811259139082,
+            "peak": 16062.5,
+            "snr_db": 2.2563351942849916
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 1103.8817558013122,
+            "peak": 14146.359375,
+            "snr_db": 12.415173656358885
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 1159.1867751153106,
+            "peak": 14390.0,
+            "snr_db": 11.990556415406333
+          }
+        },
+        {
+          "region": 3,
+          "key": 26,
+          "source_pitch": 26749,
+          "source_step_q14": 2298,
+          "spu_pitch": 574,
+          "pitch_error_cents": -0.9771957387311304,
+          "actual_pitch_full_period": {
+            "rmse": 5517.958936361929,
+            "peak": 35781.99951171875,
+            "snr_db": -1.560904135504071
+          },
+          "actual_pitch_first_second": {
+            "rmse": 3239.3906602374814,
+            "peak": 17010.1171875,
+            "snr_db": 0.5371637990595747
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 1104.536692910175,
+            "peak": 14814.75,
+            "snr_db": 12.413949744156628
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 1159.7971424187083,
+            "peak": 15072.0,
+            "snr_db": 11.989912012506856
+          }
+        },
+        {
+          "region": 4,
+          "key": 23,
+          "source_pitch": 25274,
+          "source_step_q14": 1722,
+          "spu_pitch": 430,
+          "pitch_error_cents": -1.481701943080862,
+          "actual_pitch_full_period": {
+            "rmse": 5725.186024322466,
+            "peak": 34033.115234375,
+            "snr_db": -1.8806381116796542
+          },
+          "actual_pitch_first_second": {
+            "rmse": 3137.5112226887295,
+            "peak": 21099.7041015625,
+            "snr_db": -0.16943423828938178
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 1104.5845607884871,
+            "peak": 14501.484375,
+            "snr_db": 12.41467596109786
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 1159.944297357616,
+            "peak": 14750.0,
+            "snr_db": 11.989912651335606
+          }
+        },
+        {
+          "region": 4,
+          "key": 25,
+          "source_pitch": 25485,
+          "source_step_q14": 1933,
+          "spu_pitch": 483,
+          "pitch_error_cents": -0.36566062477563144,
+          "actual_pitch_full_period": {
+            "rmse": 5236.771136016848,
+            "peak": 32425.217041015625,
+            "snr_db": -1.1061275788647826
+          },
+          "actual_pitch_first_second": {
+            "rmse": 1889.8657844527588,
+            "peak": 13429.372802734375,
+            "snr_db": 4.754821824410947
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 1104.211683110613,
+            "peak": 14853.3046875,
+            "snr_db": 12.415032757338476
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 1159.5535053568326,
+            "peak": 15107.0,
+            "snr_db": 11.990263652625785
+          }
+        },
+        {
+          "region": 4,
+          "key": 26,
+          "source_pitch": 26624,
+          "source_step_q14": 2048,
+          "spu_pitch": 512,
+          "pitch_error_cents": 0.5301914257794328,
+          "actual_pitch_full_period": {
+            "rmse": 5439.143107548566,
+            "peak": 35748.0,
+            "snr_db": -1.4230501201520573
+          },
+          "actual_pitch_first_second": {
+            "rmse": 2439.1881553432795,
+            "peak": 16640.0,
+            "snr_db": 2.6373358284716675
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 1103.5798985560823,
+            "peak": 13500.0,
+            "snr_db": 12.417790647343914
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 1159.0201041864063,
+            "peak": 13728.0,
+            "snr_db": 11.992046888826406
+          }
+        }
+      ]
+    },
+    {
+      "scale": 2,
+      "resample_plan": {
+        "original_frames": 32658,
+        "original_loop_start": 0,
+        "original_loop_end": 32658,
+        "original_period_frames": 32658,
+        "ratio_numerator": 32662,
+        "ratio_denominator": 16329,
+        "resampled_loop_start": 0,
+        "resampled_loop_frames": 65324,
+        "total_frames": 65324,
+        "adpcm_bytes": 37328,
+        "pitch_compensation_ratio": 2.000244962949354,
+        "resampling_required": true,
+        "leading_silence_frames": 0,
+        "decoder_loop_entry_filter_required": 0
+      },
+      "encoding_plan": {
+        "original_loop_start": 0,
+        "original_loop_end": 65324,
+        "original_period_frames": 65324,
+        "loop_start_frame": 0,
+        "loop_frames": 65324,
+        "total_frames": 65324,
+        "adpcm_bytes": 37328,
+        "loop_start_block": 0,
+        "loop_repetitions": 1,
+        "leading_silence_frames": 0,
+        "pitch_ratio": 1.0,
+        "encoding_squared_error": 4041354907,
+        "loop_entry_filter": 0
+      },
+      "expanded_frames": 65324,
+      "adpcm_size": 37328,
+      "decoder_loop_repeat_verified": true,
+      "source_waveform_interpretation": "unfolded pingpong; reverse fraction63-f; actual LEA guard",
+      "adpcm_sha256": "c21dea94e81c74fd7f0a08b607f9c03562ec700c388d0300d5f493a7fdbb0994",
+      "metrics": [
+        {
+          "region": 1,
+          "key": 32,
+          "source_pitch": 27225,
+          "source_step_q14": 3250,
+          "spu_pitch": 1625,
+          "pitch_error_cents": -0.21203111466389687,
+          "actual_pitch_full_period": {
+            "rmse": 4640.135959901603,
+            "peak": 36475.0,
+            "snr_db": -0.055951442529172495
+          },
+          "actual_pitch_first_second": {
+            "rmse": 3064.5490796273953,
+            "peak": 24007.5,
+            "snr_db": 2.937045248472687
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 375.12650445200717,
+            "peak": 5373.28125,
+            "snr_db": 21.791650771019718
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 432.7935956691735,
+            "peak": 6119.0,
+            "snr_db": 20.54958926256123
+          }
+        },
+        {
+          "region": 1,
+          "key": 33,
+          "source_pitch": 27322,
+          "source_step_q14": 3444,
+          "spu_pitch": 1722,
+          "pitch_error_cents": -0.21203111466389687,
+          "actual_pitch_full_period": {
+            "rmse": 4640.008537436334,
+            "peak": 36472.0,
+            "snr_db": -0.055520464481437715
+          },
+          "actual_pitch_first_second": {
+            "rmse": 3319.5422438317005,
+            "peak": 36472.0,
+            "snr_db": 2.465302292029415
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 374.9771476777545,
+            "peak": 5597.609375,
+            "snr_db": 21.795031530829302
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 432.4673910796253,
+            "peak": 5712.0703125,
+            "snr_db": 20.556060228285272
+          }
+        },
+        {
+          "region": 1,
+          "key": 34,
+          "source_pitch": 27424,
+          "source_step_q14": 3648,
+          "spu_pitch": 1824,
+          "pitch_error_cents": -0.21203111466389687,
+          "actual_pitch_full_period": {
+            "rmse": 4642.264408971938,
+            "peak": 38560.0,
+            "snr_db": -0.059690677935649805
+          },
+          "actual_pitch_first_second": {
+            "rmse": 3489.350768362937,
+            "peak": 38560.0,
+            "snr_db": 2.0960641049227626
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 374.97180406364953,
+            "peak": 5190.0,
+            "snr_db": 21.79517057966971
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 432.5058399369934,
+            "peak": 5218.265625,
+            "snr_db": 20.55530330632006
+          }
+        },
+        {
+          "region": 1,
+          "key": 37,
+          "source_pitch": 28732,
+          "source_step_q14": 4336,
+          "spu_pitch": 2168,
+          "pitch_error_cents": -0.2120311146640891,
+          "actual_pitch_full_period": {
+            "rmse": 4640.361338322729,
+            "peak": 35832.0,
+            "snr_db": -0.056589115388988184
+          },
+          "actual_pitch_first_second": {
+            "rmse": 3761.5005553026654,
+            "peak": 35832.0,
+            "snr_db": 1.701225882806129
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 375.153794055105,
+            "peak": 4794.640625,
+            "snr_db": 21.79119176991704
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 432.69514297182644,
+            "peak": 5192.0,
+            "snr_db": 20.551738224471194
+          }
+        },
+        {
+          "region": 1,
+          "key": 39,
+          "source_pitch": 28865,
+          "source_step_q14": 4868,
+          "spu_pitch": 2434,
+          "pitch_error_cents": -0.21203111466389687,
+          "actual_pitch_full_period": {
+            "rmse": 4640.48070862316,
+            "peak": 40392.0,
+            "snr_db": -0.0564249844915151
+          },
+          "actual_pitch_first_second": {
+            "rmse": 4018.8972984874695,
+            "peak": 40392.0,
+            "snr_db": 1.2820545382135526
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 374.0473929112003,
+            "peak": 4755.8203125,
+            "snr_db": 21.815996333434555
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 431.7197864525634,
+            "peak": 5182.8466796875,
+            "snr_db": 20.57048990372919
+          }
+        },
+        {
+          "region": 2,
+          "key": 32,
+          "source_pitch": 27048,
+          "source_step_q14": 2896,
+          "spu_pitch": 1448,
+          "pitch_error_cents": -0.21203111466389687,
+          "actual_pitch_full_period": {
+            "rmse": 4640.842832252835,
+            "peak": 41160.0,
+            "snr_db": -0.05695449641949304
+          },
+          "actual_pitch_first_second": {
+            "rmse": 2587.6233494163407,
+            "peak": 22952.8984375,
+            "snr_db": 4.0547787904301025
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 374.52291080608956,
+            "peak": 5955.0,
+            "snr_db": 21.80623385620111
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 432.1759422798002,
+            "peak": 6360.0,
+            "snr_db": 20.56258990641801
+          }
+        },
+        {
+          "region": 2,
+          "key": 33,
+          "source_pitch": 27134,
+          "source_step_q14": 3068,
+          "spu_pitch": 1534,
+          "pitch_error_cents": -0.2120311146640891,
+          "actual_pitch_full_period": {
+            "rmse": 4640.2843470297485,
+            "peak": 38482.0,
+            "snr_db": -0.0559199190771171
+          },
+          "actual_pitch_first_second": {
+            "rmse": 2877.074534533195,
+            "peak": 25224.9375,
+            "snr_db": 3.4129345897538577
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 374.8825181173478,
+            "peak": 5652.1875,
+            "snr_db": 21.797562008431797
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 432.61486780099693,
+            "peak": 5530.0,
+            "snr_db": 20.553436959848696
+          }
+        },
+        {
+          "region": 2,
+          "key": 34,
+          "source_pitch": 27225,
+          "source_step_q14": 3250,
+          "spu_pitch": 1625,
+          "pitch_error_cents": -0.21203111466389687,
+          "actual_pitch_full_period": {
+            "rmse": 4640.135959901603,
+            "peak": 36475.0,
+            "snr_db": -0.055951442529172495
+          },
+          "actual_pitch_first_second": {
+            "rmse": 3064.5490796273953,
+            "peak": 24007.5,
+            "snr_db": 2.937045248472687
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 375.12650445200717,
+            "peak": 5373.28125,
+            "snr_db": 21.791650771019718
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 432.7935956691735,
+            "peak": 6119.0,
+            "snr_db": 20.54958926256123
+          }
+        },
+        {
+          "region": 2,
+          "key": 37,
+          "source_pitch": 27533,
+          "source_step_q14": 3866,
+          "spu_pitch": 1933,
+          "pitch_error_cents": -0.21203111466389687,
+          "actual_pitch_full_period": {
+            "rmse": 4639.855682882424,
+            "peak": 35664.0,
+            "snr_db": -0.05552617253064211
+          },
+          "actual_pitch_first_second": {
+            "rmse": 3544.418653550114,
+            "peak": 35664.0,
+            "snr_db": 1.9897563377922503
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 374.610686456882,
+            "peak": 5749.21875,
+            "snr_db": 21.80352631781443
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 432.0451309660349,
+            "peak": 5603.8564453125,
+            "snr_db": 20.564547260759053
+          }
+        },
+        {
+          "region": 2,
+          "key": 39,
+          "source_pitch": 28732,
+          "source_step_q14": 4336,
+          "spu_pitch": 2168,
+          "pitch_error_cents": -0.2120311146640891,
+          "actual_pitch_full_period": {
+            "rmse": 4640.361338322729,
+            "peak": 35832.0,
+            "snr_db": -0.056589115388988184
+          },
+          "actual_pitch_first_second": {
+            "rmse": 3761.5005553026654,
+            "peak": 35832.0,
+            "snr_db": 1.701225882806129
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 375.153794055105,
+            "peak": 4794.640625,
+            "snr_db": 21.79119176991704
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 432.69514297182644,
+            "peak": 5192.0,
+            "snr_db": 20.551738224471194
+          }
+        },
+        {
+          "region": 3,
+          "key": 23,
+          "source_pitch": 25485,
+          "source_step_q14": 1933,
+          "spu_pitch": 967,
+          "pitch_error_cents": 0.6833576040625337,
+          "actual_pitch_full_period": {
+            "rmse": 5681.183150708853,
+            "peak": 34246.822021484375,
+            "snr_db": -1.8136315011342043
+          },
+          "actual_pitch_first_second": {
+            "rmse": 2788.0478323126345,
+            "peak": 15950.218017578125,
+            "snr_db": 1.3774366637241662
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 375.11256865722976,
+            "peak": 5715.46875,
+            "snr_db": 21.790215225778056
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 432.68580471923707,
+            "peak": 5853.649658203125,
+            "snr_db": 20.54999459871984
+          }
+        },
+        {
+          "region": 3,
+          "key": 25,
+          "source_pitch": 26684,
+          "source_step_q14": 2168,
+          "spu_pitch": 1084,
+          "pitch_error_cents": -0.2120311146640891,
+          "actual_pitch_full_period": {
+            "rmse": 4640.3787176952665,
+            "peak": 40756.0,
+            "snr_db": -0.05630579240194167
+          },
+          "actual_pitch_first_second": {
+            "rmse": 1683.2036356226781,
+            "peak": 14324.0,
+            "snr_db": 5.972091791872565
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 374.8988369883912,
+            "peak": 4977.40625,
+            "snr_db": 21.797240452770414
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 432.4986958426958,
+            "peak": 5455.939453125,
+            "snr_db": 20.555826271256528
+          }
+        },
+        {
+          "region": 3,
+          "key": 26,
+          "source_pitch": 26749,
+          "source_step_q14": 2298,
+          "spu_pitch": 1149,
+          "pitch_error_cents": -0.21203111466389687,
+          "actual_pitch_full_period": {
+            "rmse": 4640.167410457142,
+            "peak": 42412.0,
+            "snr_db": -0.05600784214923002
+          },
+          "actual_pitch_first_second": {
+            "rmse": 1821.9942185434745,
+            "peak": 14233.609375,
+            "snr_db": 5.535490421993069
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 374.8966626854021,
+            "peak": 5546.2431640625,
+            "snr_db": 21.797698441973527
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 432.4845490282291,
+            "peak": 5837.0,
+            "snr_db": 20.556518000429506
+          }
+        },
+        {
+          "region": 4,
+          "key": 23,
+          "source_pitch": 25274,
+          "source_step_q14": 1722,
+          "spu_pitch": 861,
+          "pitch_error_cents": -0.21203111466389687,
+          "actual_pitch_full_period": {
+            "rmse": 4640.376882307674,
+            "peak": 42364.0,
+            "snr_db": -0.05591115320030961
+          },
+          "actual_pitch_first_second": {
+            "rmse": 1232.073235077913,
+            "peak": 10398.970703125,
+            "snr_db": 7.949541054713243
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 374.99742893399696,
+            "peak": 5597.609375,
+            "snr_db": 21.794949959268763
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 432.5791554396328,
+            "peak": 5712.0703125,
+            "snr_db": 20.554203993811228
+          }
+        },
+        {
+          "region": 4,
+          "key": 25,
+          "source_pitch": 25485,
+          "source_step_q14": 1933,
+          "spu_pitch": 967,
+          "pitch_error_cents": 0.6833576040625337,
+          "actual_pitch_full_period": {
+            "rmse": 5681.183150708853,
+            "peak": 34246.822021484375,
+            "snr_db": -1.8136315011342043
+          },
+          "actual_pitch_first_second": {
+            "rmse": 2788.0478323126345,
+            "peak": 15950.218017578125,
+            "snr_db": 1.3774366637241662
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 375.11256865722976,
+            "peak": 5715.46875,
+            "snr_db": 21.790215225778056
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 432.68580471923707,
+            "peak": 5853.649658203125,
+            "snr_db": 20.54999459871984
+          }
+        },
+        {
+          "region": 4,
+          "key": 26,
+          "source_pitch": 26624,
+          "source_step_q14": 2048,
+          "spu_pitch": 1024,
+          "pitch_error_cents": -0.21203111466389687,
+          "actual_pitch_full_period": {
+            "rmse": 4663.61516099669,
+            "peak": 42496.0,
+            "snr_db": -0.08689451885844938
+          },
+          "actual_pitch_first_second": {
+            "rmse": 1547.2999061931127,
+            "peak": 11678.0,
+            "snr_db": 6.590751893033671
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 372.7431272463464,
+            "peak": 4860.0,
+            "snr_db": 21.847395267800408
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 431.5890097831171,
+            "peak": 5840.0,
+            "snr_db": 20.574180617820524
+          }
+        }
+      ]
+    },
+    {
+      "scale": 4,
+      "resample_plan": {
+        "original_frames": 32658,
+        "original_loop_start": 0,
+        "original_loop_end": 32658,
+        "original_period_frames": 32658,
+        "ratio_numerator": 21770,
+        "ratio_denominator": 5443,
+        "resampled_loop_start": 0,
+        "resampled_loop_frames": 130620,
+        "total_frames": 130620,
+        "adpcm_bytes": 74640,
+        "pitch_compensation_ratio": 3.9996325555759693,
+        "resampling_required": true,
+        "leading_silence_frames": 0,
+        "decoder_loop_entry_filter_required": 0
+      },
+      "encoding_plan": {
+        "original_loop_start": 0,
+        "original_loop_end": 130620,
+        "original_period_frames": 130620,
+        "loop_start_frame": 0,
+        "loop_frames": 130620,
+        "total_frames": 130620,
+        "adpcm_bytes": 74640,
+        "loop_start_block": 0,
+        "loop_repetitions": 1,
+        "leading_silence_frames": 0,
+        "pitch_ratio": 1.0,
+        "encoding_squared_error": 1481022803,
+        "loop_entry_filter": 0
+      },
+      "expanded_frames": 130620,
+      "adpcm_size": 74640,
+      "decoder_loop_repeat_verified": true,
+      "source_waveform_interpretation": "unfolded pingpong; reverse fraction63-f; actual LEA guard",
+      "adpcm_sha256": "68e4e5029412b45d26570419eb4ebad886b12a970fed8519ccf7c2a39f9a2475",
+      "metrics": [
+        {
+          "region": 1,
+          "key": 32,
+          "source_pitch": 27225,
+          "source_step_q14": 3250,
+          "spu_pitch": 3250,
+          "pitch_error_cents": 0.1590403794297323,
+          "actual_pitch_full_period": {
+            "rmse": 4381.462123965788,
+            "peak": 32744.35986328125,
+            "snr_db": 0.442281441422632
+          },
+          "actual_pitch_first_second": {
+            "rmse": 2593.711955992253,
+            "peak": 21279.21923828125,
+            "snr_db": 4.385941991047374
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 140.60459717372697,
+            "peak": 2738.8671875,
+            "snr_db": 30.314198063946634
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 166.0136651003157,
+            "peak": 2854.6787109375,
+            "snr_db": 28.871311721223982
+          }
+        },
+        {
+          "region": 1,
+          "key": 33,
+          "source_pitch": 27322,
+          "source_step_q14": 3444,
+          "spu_pitch": 3444,
+          "pitch_error_cents": 0.1590403794297323,
+          "actual_pitch_full_period": {
+            "rmse": 4381.305741340249,
+            "peak": 34018.458984375,
+            "snr_db": 0.44278391483067525
+          },
+          "actual_pitch_first_second": {
+            "rmse": 2837.7581774356668,
+            "peak": 34018.458984375,
+            "snr_db": 3.827358610595526
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 141.06021723527513,
+            "peak": 3161.25,
+            "snr_db": 30.286346174775694
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 166.14249125343537,
+            "peak": 3331.5205078125,
+            "snr_db": 28.86482277569055
+          }
+        },
+        {
+          "region": 1,
+          "key": 34,
+          "source_pitch": 27424,
+          "source_step_q14": 3648,
+          "spu_pitch": 3648,
+          "pitch_error_cents": 0.15904037943011665,
+          "actual_pitch_full_period": {
+            "rmse": 4379.416644634356,
+            "peak": 32399.34375,
+            "snr_db": 0.44658148708544837
+          },
+          "actual_pitch_first_second": {
+            "rmse": 2994.7618913628758,
+            "peak": 32399.34375,
+            "snr_db": 3.4237107292278095
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 141.31981753545543,
+            "peak": 2984.625,
+            "snr_db": 30.270218293494832
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 166.41390087785808,
+            "peak": 2907.796875,
+            "snr_db": 28.85048763529587
+          }
+        },
+        {
+          "region": 1,
+          "key": 37,
+          "source_pitch": 28732,
+          "source_step_q14": 4336,
+          "spu_pitch": 4336,
+          "pitch_error_cents": 0.1590403794297323,
+          "actual_pitch_full_period": {
+            "rmse": 4381.988687778785,
+            "peak": 34003.37109375,
+            "snr_db": 0.4410218382223372
+          },
+          "actual_pitch_first_second": {
+            "rmse": 3304.1079881771457,
+            "peak": 34003.37109375,
+            "snr_db": 2.82736382961202
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 140.28920349488047,
+            "peak": 2982.0,
+            "snr_db": 30.333237033296925
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 165.5018876532413,
+            "peak": 3139.078125,
+            "snr_db": 28.897662992087568
+          }
+        },
+        {
+          "region": 1,
+          "key": 39,
+          "source_pitch": 28865,
+          "source_step_q14": 4868,
+          "spu_pitch": 4868,
+          "pitch_error_cents": 0.1590403794297323,
+          "actual_pitch_full_period": {
+            "rmse": 4381.737744800184,
+            "peak": 32762.630859375,
+            "snr_db": 0.4419068335073309
+          },
+          "actual_pitch_first_second": {
+            "rmse": 3563.0432436114597,
+            "peak": 32762.630859375,
+            "snr_db": 2.327770834266941
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 140.88122351755737,
+            "peak": 2578.375,
+            "snr_db": 30.29720611118179
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 165.9029143963079,
+            "peak": 2486.693359375,
+            "snr_db": 28.87718809964012
+          }
+        },
+        {
+          "region": 2,
+          "key": 32,
+          "source_pitch": 27048,
+          "source_step_q14": 2896,
+          "spu_pitch": 2896,
+          "pitch_error_cents": 0.1590403794297323,
+          "actual_pitch_full_period": {
+            "rmse": 4381.210568766452,
+            "peak": 32657.015625,
+            "snr_db": 0.4431001859108705
+          },
+          "actual_pitch_first_second": {
+            "rmse": 2173.3053203408535,
+            "peak": 19975.046875,
+            "snr_db": 5.570385153769399
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 141.6263080581699,
+            "peak": 2760.0,
+            "snr_db": 30.251830464106575
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 166.72411807982687,
+            "peak": 2894.15625,
+            "snr_db": 28.834740568429478
+          }
+        },
+        {
+          "region": 2,
+          "key": 33,
+          "source_pitch": 27134,
+          "source_step_q14": 3068,
+          "spu_pitch": 3068,
+          "pitch_error_cents": 0.15904037943011665,
+          "actual_pitch_full_period": {
+            "rmse": 4381.694010759882,
+            "peak": 34540.7578125,
+            "snr_db": 0.44213104250650953
+          },
+          "actual_pitch_first_second": {
+            "rmse": 2422.904612004305,
+            "peak": 21244.3447265625,
+            "snr_db": 4.90523051796117
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 141.23142735784307,
+            "peak": 2815.8984375,
+            "snr_db": 30.27629598842754
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 166.36725210325636,
+            "peak": 2681.0361328125,
+            "snr_db": 28.853566087117052
+          }
+        },
+        {
+          "region": 2,
+          "key": 34,
+          "source_pitch": 27225,
+          "source_step_q14": 3250,
+          "spu_pitch": 3250,
+          "pitch_error_cents": 0.1590403794297323,
+          "actual_pitch_full_period": {
+            "rmse": 4381.462123965788,
+            "peak": 32744.35986328125,
+            "snr_db": 0.442281441422632
+          },
+          "actual_pitch_first_second": {
+            "rmse": 2593.711955992253,
+            "peak": 21279.21923828125,
+            "snr_db": 4.385941991047374
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 140.60459717372697,
+            "peak": 2738.8671875,
+            "snr_db": 30.314198063946634
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 166.0136651003157,
+            "peak": 2854.6787109375,
+            "snr_db": 28.871311721223982
+          }
+        },
+        {
+          "region": 2,
+          "key": 37,
+          "source_pitch": 27533,
+          "source_step_q14": 3866,
+          "spu_pitch": 3866,
+          "pitch_error_cents": 0.1590403794297323,
+          "actual_pitch_full_period": {
+            "rmse": 4381.748315545857,
+            "peak": 32331.4482421875,
+            "snr_db": 0.44161471103928085
+          },
+          "actual_pitch_first_second": {
+            "rmse": 3072.691448531643,
+            "peak": 32331.4482421875,
+            "snr_db": 3.230277572590852
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 140.5317218611797,
+            "peak": 2730.7734375,
+            "snr_db": 30.31893521052078
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 165.87758898429112,
+            "peak": 2612.5517578125,
+            "snr_db": 28.878668273868065
+          }
+        },
+        {
+          "region": 2,
+          "key": 39,
+          "source_pitch": 28732,
+          "source_step_q14": 4336,
+          "spu_pitch": 4336,
+          "pitch_error_cents": 0.1590403794297323,
+          "actual_pitch_full_period": {
+            "rmse": 4381.988687778785,
+            "peak": 34003.37109375,
+            "snr_db": 0.4410218382223372
+          },
+          "actual_pitch_first_second": {
+            "rmse": 3304.1079881771457,
+            "peak": 34003.37109375,
+            "snr_db": 2.82736382961202
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 140.28920349488047,
+            "peak": 2982.0,
+            "snr_db": 30.333237033296925
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 165.5018876532413,
+            "peak": 3139.078125,
+            "snr_db": 28.897662992087568
+          }
+        },
+        {
+          "region": 3,
+          "key": 23,
+          "source_pitch": 25485,
+          "source_step_q14": 1933,
+          "spu_pitch": 1933,
+          "pitch_error_cents": 0.1590403794297323,
+          "actual_pitch_full_period": {
+            "rmse": 4381.731619379955,
+            "peak": 34061.836669921875,
+            "snr_db": 0.44222883482449593
+          },
+          "actual_pitch_first_second": {
+            "rmse": 1125.462561459729,
+            "peak": 9106.0546875,
+            "snr_db": 9.256820015201452
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 141.22725140948606,
+            "peak": 2730.7734375,
+            "snr_db": 30.276469247321245
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 166.39064907624103,
+            "peak": 2969.751953125,
+            "snr_db": 28.852261067014247
+          }
+        },
+        {
+          "region": 3,
+          "key": 25,
+          "source_pitch": 26684,
+          "source_step_q14": 2168,
+          "spu_pitch": 2168,
+          "pitch_error_cents": 0.1590403794297323,
+          "actual_pitch_full_period": {
+            "rmse": 4381.479749418589,
+            "peak": 34003.37109375,
+            "snr_db": 0.4423465580327434
+          },
+          "actual_pitch_first_second": {
+            "rmse": 1383.822590705491,
+            "peak": 11273.58203125,
+            "snr_db": 7.673216679975327
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 141.15156295095733,
+            "peak": 2982.0,
+            "snr_db": 30.280810530837478
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 166.41955154565673,
+            "peak": 3139.078125,
+            "snr_db": 28.85043741117748
+          }
+        },
+        {
+          "region": 3,
+          "key": 26,
+          "source_pitch": 26749,
+          "source_step_q14": 2298,
+          "spu_pitch": 2298,
+          "pitch_error_cents": 0.1590403794297323,
+          "actual_pitch_full_period": {
+            "rmse": 4381.405880708415,
+            "peak": 34208.2353515625,
+            "snr_db": 0.4423954123923983
+          },
+          "actual_pitch_first_second": {
+            "rmse": 1515.1292410388073,
+            "peak": 11308.4541015625,
+            "snr_db": 7.137436715462709
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 141.14414900961083,
+            "peak": 2796.25,
+            "snr_db": 30.281411154413288
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 166.41146769391204,
+            "peak": 3204.330078125,
+            "snr_db": 28.85100372764291
+          }
+        },
+        {
+          "region": 4,
+          "key": 23,
+          "source_pitch": 25274,
+          "source_step_q14": 1722,
+          "spu_pitch": 1722,
+          "pitch_error_cents": 0.1590403794297323,
+          "actual_pitch_full_period": {
+            "rmse": 4381.64151981302,
+            "peak": 34018.458984375,
+            "snr_db": 0.4424170724027298
+          },
+          "actual_pitch_first_second": {
+            "rmse": 951.2190442399245,
+            "peak": 8265.84375,
+            "snr_db": 10.196660787366694
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 140.91476226053217,
+            "peak": 3161.25,
+            "snr_db": 30.295543499785758
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 166.08439628496873,
+            "peak": 3331.5205078125,
+            "snr_db": 28.868096701758517
+          }
+        },
+        {
+          "region": 4,
+          "key": 25,
+          "source_pitch": 25485,
+          "source_step_q14": 1933,
+          "spu_pitch": 1933,
+          "pitch_error_cents": 0.1590403794297323,
+          "actual_pitch_full_period": {
+            "rmse": 4381.731619379955,
+            "peak": 34061.836669921875,
+            "snr_db": 0.44222883482449593
+          },
+          "actual_pitch_first_second": {
+            "rmse": 1125.462561459729,
+            "peak": 9106.0546875,
+            "snr_db": 9.256820015201452
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 141.22725140948606,
+            "peak": 2730.7734375,
+            "snr_db": 30.276469247321245
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 166.39064907624103,
+            "peak": 2969.751953125,
+            "snr_db": 28.852261067014247
+          }
+        },
+        {
+          "region": 4,
+          "key": 26,
+          "source_pitch": 26624,
+          "source_step_q14": 2048,
+          "spu_pitch": 2048,
+          "pitch_error_cents": 0.1590403794297323,
+          "actual_pitch_full_period": {
+            "rmse": 4390.632348887033,
+            "peak": 34239.0,
+            "snr_db": 0.43701813423764535
+          },
+          "actual_pitch_first_second": {
+            "rmse": 1208.133813757584,
+            "peak": 8985.0,
+            "snr_db": 8.739941082907976
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 131.6957214457092,
+            "peak": 3200.0,
+            "snr_db": 30.883089902755295
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 160.98845729807834,
+            "peak": 3570.0,
+            "snr_db": 29.138628443957508
+          }
+        }
+      ]
+    },
+    {
+      "scale": 8,
+      "resample_plan": {
+        "original_frames": 32658,
+        "original_loop_start": 0,
+        "original_loop_end": 32658,
+        "original_period_frames": 32658,
+        "ratio_numerator": 130634,
+        "ratio_denominator": 16329,
+        "resampled_loop_start": 0,
+        "resampled_loop_frames": 261268,
+        "total_frames": 261268,
+        "adpcm_bytes": 149296,
+        "pitch_compensation_ratio": 8.000122481474676,
+        "resampling_required": true,
+        "leading_silence_frames": 0,
+        "decoder_loop_entry_filter_required": 0
+      },
+      "encoding_plan": {
+        "original_loop_start": 0,
+        "original_loop_end": 261268,
+        "original_period_frames": 261268,
+        "loop_start_frame": 0,
+        "loop_frames": 261268,
+        "total_frames": 261268,
+        "adpcm_bytes": 149296,
+        "loop_start_block": 0,
+        "loop_repetitions": 1,
+        "leading_silence_frames": 0,
+        "pitch_ratio": 1.0,
+        "encoding_squared_error": 673789620,
+        "loop_entry_filter": 0
+      },
+      "expanded_frames": 261268,
+      "adpcm_size": 149296,
+      "decoder_loop_repeat_verified": true,
+      "source_waveform_interpretation": "unfolded pingpong; reverse fraction63-f; actual LEA guard",
+      "adpcm_sha256": "a25692868b83442f12a37bc170dca34f4c58a8680553cff63536e1859b409d93",
+      "metrics": [
+        {
+          "region": 1,
+          "key": 32,
+          "source_pitch": 27225,
+          "source_step_q14": 3250,
+          "spu_pitch": 6500,
+          "pitch_error_cents": -0.026505309517543176,
+          "actual_pitch_full_period": {
+            "rmse": 1506.4601392356085,
+            "peak": 16332.453125,
+            "snr_db": 9.715509780624007
+          },
+          "actual_pitch_first_second": {
+            "rmse": 526.0923802690116,
+            "peak": 3952.228515625,
+            "snr_db": 18.24313663676568
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 59.80978457030659,
+            "peak": 997.78125,
+            "snr_db": 37.73974548835385
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 72.80772098749185,
+            "peak": 1071.47265625,
+            "snr_db": 36.031641509493674
+          }
+        },
+        {
+          "region": 1,
+          "key": 33,
+          "source_pitch": 27322,
+          "source_step_q14": 3444,
+          "spu_pitch": 6888,
+          "pitch_error_cents": -0.026505309517543176,
+          "actual_pitch_full_period": {
+            "rmse": 1506.5000447465227,
+            "peak": 16294.720703125,
+            "snr_db": 9.715472150153575
+          },
+          "actual_pitch_first_second": {
+            "rmse": 580.1072861991861,
+            "peak": 6037.767578125,
+            "snr_db": 17.616699881703937
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 60.29447302894327,
+            "peak": 1356.84375,
+            "snr_db": 37.66929738582548
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 73.20940892033569,
+            "peak": 1277.09765625,
+            "snr_db": 35.98350945274833
+          }
+        },
+        {
+          "region": 1,
+          "key": 34,
+          "source_pitch": 27424,
+          "source_step_q14": 3648,
+          "spu_pitch": 7296,
+          "pitch_error_cents": -0.026505309517543176,
+          "actual_pitch_full_period": {
+            "rmse": 1515.0861339385608,
+            "peak": 16565.0,
+            "snr_db": 9.666160308830538
+          },
+          "actual_pitch_first_second": {
+            "rmse": 630.4413572057407,
+            "peak": 5954.75,
+            "snr_db": 16.958062784096146
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 59.359368963817985,
+            "peak": 1064.875,
+            "snr_db": 37.80518257613261
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 72.07093796679115,
+            "peak": 1037.65625,
+            "snr_db": 36.11976459990857
+          }
+        },
+        {
+          "region": 1,
+          "key": 37,
+          "source_pitch": 28732,
+          "source_step_q14": 4336,
+          "spu_pitch": 8672,
+          "pitch_error_cents": -0.02650530951735097,
+          "actual_pitch_full_period": {
+            "rmse": 1507.8631264971718,
+            "peak": 16056.6875,
+            "snr_db": 9.707208459091687
+          },
+          "actual_pitch_first_second": {
+            "rmse": 700.5810824624448,
+            "peak": 5780.5,
+            "snr_db": 16.29928036732654
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 59.427358454615906,
+            "peak": 1115.0,
+            "snr_db": 37.7948425372282
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 72.3927754414059,
+            "peak": 1368.296875,
+            "snr_db": 36.08066651903024
+          }
+        },
+        {
+          "region": 1,
+          "key": 39,
+          "source_pitch": 28865,
+          "source_step_q14": 4868,
+          "spu_pitch": 9736,
+          "pitch_error_cents": -0.02650530951735097,
+          "actual_pitch_full_period": {
+            "rmse": 1506.7136911120172,
+            "peak": 15923.84375,
+            "snr_db": 9.71421975464904
+          },
+          "actual_pitch_first_second": {
+            "rmse": 778.8240247475047,
+            "peak": 5910.5,
+            "snr_db": 15.535405901246996
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 60.230155505731254,
+            "peak": 1295.8125,
+            "snr_db": 37.67887944326426
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 73.1092075641588,
+            "peak": 1345.140625,
+            "snr_db": 35.99571760081224
+          }
+        },
+        {
+          "region": 2,
+          "key": 32,
+          "source_pitch": 27048,
+          "source_step_q14": 2896,
+          "spu_pitch": 5792,
+          "pitch_error_cents": -0.02650530951735097,
+          "actual_pitch_full_period": {
+            "rmse": 1508.2481098232838,
+            "peak": 16330.5,
+            "snr_db": 9.705526924412297
+          },
+          "actual_pitch_first_second": {
+            "rmse": 436.22919258215967,
+            "peak": 3402.125,
+            "snr_db": 19.51850551074899
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 60.099753880816806,
+            "peak": 1235.0,
+            "snr_db": 37.69776030424897
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 73.18443140138427,
+            "peak": 1284.8125,
+            "snr_db": 35.98684011458325
+          }
+        },
+        {
+          "region": 2,
+          "key": 33,
+          "source_pitch": 27134,
+          "source_step_q14": 3068,
+          "spu_pitch": 6136,
+          "pitch_error_cents": -0.026505309517543176,
+          "actual_pitch_full_period": {
+            "rmse": 1506.6851166134857,
+            "peak": 16353.1484375,
+            "snr_db": 9.714521997093964
+          },
+          "actual_pitch_first_second": {
+            "rmse": 486.952290500994,
+            "peak": 4061.220703125,
+            "snr_db": 18.842228590544646
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 59.861378300062036,
+            "peak": 1432.40625,
+            "snr_db": 37.73177651507837
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 72.71833572862732,
+            "peak": 1343.62109375,
+            "snr_db": 36.04183214232751
+          }
+        },
+        {
+          "region": 2,
+          "key": 34,
+          "source_pitch": 27225,
+          "source_step_q14": 3250,
+          "spu_pitch": 6500,
+          "pitch_error_cents": -0.026505309517543176,
+          "actual_pitch_full_period": {
+            "rmse": 1506.4601392356085,
+            "peak": 16332.453125,
+            "snr_db": 9.715509780624007
+          },
+          "actual_pitch_first_second": {
+            "rmse": 526.0923802690116,
+            "peak": 3952.228515625,
+            "snr_db": 18.24313663676568
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 59.80978457030659,
+            "peak": 997.78125,
+            "snr_db": 37.73974548835385
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 72.80772098749185,
+            "peak": 1071.47265625,
+            "snr_db": 36.031641509493674
+          }
+        },
+        {
+          "region": 2,
+          "key": 37,
+          "source_pitch": 27533,
+          "source_step_q14": 3866,
+          "spu_pitch": 7732,
+          "pitch_error_cents": -0.026505309517543176,
+          "actual_pitch_full_period": {
+            "rmse": 1506.0482201298646,
+            "peak": 16394.484375,
+            "snr_db": 9.717785735092855
+          },
+          "actual_pitch_first_second": {
+            "rmse": 637.8234522916642,
+            "peak": 5645.03515625,
+            "snr_db": 16.886646929988892
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 60.45191105176529,
+            "peak": 1474.8125,
+            "snr_db": 37.64687097601438
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 73.50685295250616,
+            "peak": 1630.654296875,
+            "snr_db": 35.94851507511162
+          }
+        },
+        {
+          "region": 2,
+          "key": 39,
+          "source_pitch": 28732,
+          "source_step_q14": 4336,
+          "spu_pitch": 8672,
+          "pitch_error_cents": -0.02650530951735097,
+          "actual_pitch_full_period": {
+            "rmse": 1507.8631264971718,
+            "peak": 16056.6875,
+            "snr_db": 9.707208459091687
+          },
+          "actual_pitch_first_second": {
+            "rmse": 700.5810824624448,
+            "peak": 5780.5,
+            "snr_db": 16.29928036732654
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 59.427358454615906,
+            "peak": 1115.0,
+            "snr_db": 37.7948425372282
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 72.3927754414059,
+            "peak": 1368.296875,
+            "snr_db": 36.08066651903024
+          }
+        },
+        {
+          "region": 3,
+          "key": 23,
+          "source_pitch": 25485,
+          "source_step_q14": 1933,
+          "spu_pitch": 3866,
+          "pitch_error_cents": -0.026505309517543176,
+          "actual_pitch_full_period": {
+            "rmse": 1506.2684424827814,
+            "peak": 16394.484375,
+            "snr_db": 9.717096758228394
+          },
+          "actual_pitch_first_second": {
+            "rmse": 210.00498355120618,
+            "peak": 1560.21875,
+            "snr_db": 23.838849051617732
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 59.96665926825742,
+            "peak": 1474.8125,
+            "snr_db": 37.71687741259192
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 72.92032654184113,
+            "peak": 1630.654296875,
+            "snr_db": 36.01810241777501
+          }
+        },
+        {
+          "region": 3,
+          "key": 25,
+          "source_pitch": 26684,
+          "source_step_q14": 2168,
+          "spu_pitch": 4336,
+          "pitch_error_cents": -0.02650530951735097,
+          "actual_pitch_full_period": {
+            "rmse": 1507.2293627195536,
+            "peak": 16365.9375,
+            "snr_db": 9.71117581109813
+          },
+          "actual_pitch_first_second": {
+            "rmse": 263.3713336277188,
+            "peak": 2011.125,
+            "snr_db": 22.08345494482941
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 59.85728261167817,
+            "peak": 1423.6875,
+            "snr_db": 37.73282472672726
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 72.74367055304985,
+            "peak": 1368.296875,
+            "snr_db": 36.03926044120074
+          }
+        },
+        {
+          "region": 3,
+          "key": 26,
+          "source_pitch": 26749,
+          "source_step_q14": 2298,
+          "spu_pitch": 4596,
+          "pitch_error_cents": -0.026505309517543176,
+          "actual_pitch_full_period": {
+            "rmse": 1506.3239195704782,
+            "peak": 16228.02734375,
+            "snr_db": 9.716297698820606
+          },
+          "actual_pitch_first_second": {
+            "rmse": 286.27546210049985,
+            "peak": 2023.0078125,
+            "snr_db": 21.610747825738805
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 59.71584645051505,
+            "peak": 1174.96875,
+            "snr_db": 37.75308926337422
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 72.6288783531436,
+            "peak": 1135.609375,
+            "snr_db": 36.05269437298962
+          }
+        },
+        {
+          "region": 4,
+          "key": 23,
+          "source_pitch": 25274,
+          "source_step_q14": 1722,
+          "spu_pitch": 3444,
+          "pitch_error_cents": -0.026505309517543176,
+          "actual_pitch_full_period": {
+            "rmse": 1506.4043091979347,
+            "peak": 16294.720703125,
+            "snr_db": 9.716322950529008
+          },
+          "actual_pitch_first_second": {
+            "rmse": 179.17168086078507,
+            "peak": 1556.0390625,
+            "snr_db": 24.696884161451912
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 59.930652685300934,
+            "peak": 1356.84375,
+            "snr_db": 37.72205363844809
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 72.88091274304885,
+            "peak": 1277.09765625,
+            "snr_db": 36.022757728123906
+          }
+        },
+        {
+          "region": 4,
+          "key": 25,
+          "source_pitch": 25485,
+          "source_step_q14": 1933,
+          "spu_pitch": 3866,
+          "pitch_error_cents": -0.026505309517543176,
+          "actual_pitch_full_period": {
+            "rmse": 1506.2684424827814,
+            "peak": 16394.484375,
+            "snr_db": 9.717096758228394
+          },
+          "actual_pitch_first_second": {
+            "rmse": 210.00498355120618,
+            "peak": 1560.21875,
+            "snr_db": 23.838849051617732
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 59.96665926825742,
+            "peak": 1474.8125,
+            "snr_db": 37.71687741259192
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 72.92032654184113,
+            "peak": 1630.654296875,
+            "snr_db": 36.01810241777501
+          }
+        },
+        {
+          "region": 4,
+          "key": 26,
+          "source_pitch": 26624,
+          "source_step_q14": 2048,
+          "spu_pitch": 4096,
+          "pitch_error_cents": -0.02650530951735097,
+          "actual_pitch_full_period": {
+            "rmse": 1557.3680126187273,
+            "peak": 16607.0,
+            "snr_db": 9.439734584609347
+          },
+          "actual_pitch_first_second": {
+            "rmse": 264.9084110754194,
+            "peak": 1639.0,
+            "snr_db": 21.920326922215693
+          },
+          "matched_phase_before_adpcm": {
+            "rmse": 0.0,
+            "peak": 0.0,
+            "snr_db": null
+          },
+          "matched_phase_after_adpcm": {
+            "rmse": 50.78152631146615,
+            "peak": 1111.0,
+            "snr_db": 39.1621852166354
+          }
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Matched-phase metric removes quantified target pitch drift only for diagnosis; actual-pitch metrics retained separately.",
+    "All target renders use linear interpolation, not PS Gaussian; no listening acceptance.",
+    "Memory totals exclude the other samples, VAB and SE/reverb reservation.",
+    "No conversion default is selected by an invented SNR threshold."
+  ]
+}

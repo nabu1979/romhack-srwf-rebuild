@@ -1,0 +1,1581 @@
+{
+  "mode": "velocity",
+  "records": [
+    {
+      "record": 0,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 90784,
+      "regions": 19,
+      "seconds": 1.627
+    },
+    {
+      "record": 1,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "region 14: lfo_not_in_existing_approximation",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 14: lfo_not_in_existing_approximation\n"
+      },
+      "seconds": 0.901
+    },
+    {
+      "record": 2,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "region 8: lfo_not_in_existing_approximation",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 8: lfo_not_in_existing_approximation\n"
+      },
+      "seconds": 0.974
+    },
+    {
+      "record": 3,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "region 4: lfo_not_in_existing_approximation",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 4: lfo_not_in_existing_approximation\n"
+      },
+      "seconds": 0.626
+    },
+    {
+      "record": 4,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "region 3: lfo_not_in_existing_approximation",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 3: lfo_not_in_existing_approximation\n"
+      },
+      "seconds": 0.761
+    },
+    {
+      "record": 5,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "region 12: lfo_not_in_existing_approximation",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 12: lfo_not_in_existing_approximation\n"
+      },
+      "seconds": 0.611
+    },
+    {
+      "record": 6,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "region 11: lfo_not_in_existing_approximation",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 11: lfo_not_in_existing_approximation\n"
+      },
+      "seconds": 1.698
+    },
+    {
+      "record": 7,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams"
+      ],
+      "sample_origin": "converted_current_run",
+      "stage": "pitch_and_streams",
+      "status": "blocked",
+      "failure": {
+        "stage": "pitch_and_streams",
+        "type": "ValueError",
+        "reason": "corrected pitch outside supported nonzero SPU range",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 256, in build_record\n    pitches[n['region_id'],n['key']]=corrected_pitch(s['resample_plan'],n['key'],r['unity_key'],r['fine_tune_cents'])['register']\n                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/spu_loop_resample.py\", line 23, in corrected_pitch\n    if not 1<=ideal_register<=16384:raise ValueError('corrected pitch outside supported nonzero SPU range')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: corrected pitch outside supported nonzero SPU range\n"
+      },
+      "seconds": 18.865
+    },
+    {
+      "record": 8,
+      "stages": [
+        "parse_plan",
+        "sample_conversion"
+      ],
+      "sample_origin": "converted_current_run",
+      "stage": "sample_conversion",
+      "status": "blocked",
+      "failure": {
+        "stage": "sample_conversion",
+        "type": "ValueError",
+        "reason": "invalid loop geometry",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 247, in build_record\n    converted,samples,adpcm=sample_converter(src['bank'],src['tone'],400000)\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_convert_layers.py\", line 25, in convert_bank\n    plan=plan_loop(n,r['loop_start_frames'],n,max_bank_bytes)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/spu_loop_resample.py\", line 11, in plan_loop\n    if not all(isinstance(x,int) for x in (frame_count,start,end,max_bytes)) or not 0<=start<end<=frame_count:raise ValueError('invalid loop geometry')\n                                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: invalid loop geometry\n"
+      },
+      "seconds": 12.072
+    },
+    {
+      "record": 9,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "infinite attack/release unsupported",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 164, in profile\n    times, fit = envelope(decoded[rid]['envelope'], pitch)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_native_timing_fit.py\", line 25, in native_timing_plan\n    return times,plan(times)\n                 ^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_envelope_plan.py\", line 82, in plan\n    a=fit(times['attack_complete_s'],'attack');s=fit(times['decay_minus20db_s'],'sustain');r=fit(times['release_minus60db_s'],'release')\n                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_envelope_plan.py\", line 71, in fit\n    raise ValueError('infinite attack/release unsupported')\nValueError: infinite attack/release unsupported\n"
+      },
+      "seconds": 0.389
+    },
+    {
+      "record": 10,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "region 11: lfo_not_in_existing_approximation",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 11: lfo_not_in_existing_approximation\n"
+      },
+      "seconds": 0.358
+    },
+    {
+      "record": 11,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "region 14: lfo_not_in_existing_approximation",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 14: lfo_not_in_existing_approximation\n"
+      },
+      "seconds": 0.35
+    },
+    {
+      "record": 12,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "region 15: lfo_not_in_existing_approximation",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 15: lfo_not_in_existing_approximation\n"
+      },
+      "seconds": 0.335
+    },
+    {
+      "record": 13,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "region 7: lfo_not_in_existing_approximation",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 7: lfo_not_in_existing_approximation\n"
+      },
+      "seconds": 0.369
+    },
+    {
+      "record": 14,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "region 12: lfo_not_in_existing_approximation",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 12: lfo_not_in_existing_approximation\n"
+      },
+      "seconds": 0.36
+    },
+    {
+      "record": 15,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "region 10: lfo_not_in_existing_approximation",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 10: lfo_not_in_existing_approximation\n"
+      },
+      "seconds": 0.552
+    },
+    {
+      "record": 16,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "region 14: lfo_not_in_existing_approximation",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 14: lfo_not_in_existing_approximation\n"
+      },
+      "seconds": 0.352
+    },
+    {
+      "record": 17,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 94448,
+      "regions": 26,
+      "seconds": 0.543
+    },
+    {
+      "record": 18,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "region 21: lfo_not_in_existing_approximation",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 21: lfo_not_in_existing_approximation\n"
+      },
+      "seconds": 0.374
+    },
+    {
+      "record": 19,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "region 14: lfo_not_in_existing_approximation",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 14: lfo_not_in_existing_approximation\n"
+      },
+      "seconds": 0.243
+    },
+    {
+      "record": 20,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "region 19: lfo_not_in_existing_approximation",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 19: lfo_not_in_existing_approximation\n"
+      },
+      "seconds": 0.329
+    },
+    {
+      "record": 21,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "region 11: lfo_not_in_existing_approximation",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 11: lfo_not_in_existing_approximation\n"
+      },
+      "seconds": 0.375
+    },
+    {
+      "record": 22,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "unsupportedtopology",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 164, in profile\n    times, fit = envelope(decoded[rid]['envelope'], pitch)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_native_timing_fit.py\", line 23, in native_timing_plan\n    if env['decay1'] or env['decay_level'] or env['hold'] or env['loop_start_link']:raise ValueError('unsupportedtopology')\n                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unsupportedtopology\n"
+      },
+      "seconds": 0.312
+    },
+    {
+      "record": 23,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "unsupportedtopology",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 164, in profile\n    times, fit = envelope(decoded[rid]['envelope'], pitch)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_native_timing_fit.py\", line 23, in native_timing_plan\n    if env['decay1'] or env['decay_level'] or env['hold'] or env['loop_start_link']:raise ValueError('unsupportedtopology')\n                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unsupportedtopology\n"
+      },
+      "seconds": 0.218
+    },
+    {
+      "record": 24,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "region 22: lfo_not_in_existing_approximation",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 22: lfo_not_in_existing_approximation\n"
+      },
+      "seconds": 0.742
+    },
+    {
+      "record": 25,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "region 13: lfo_not_in_existing_approximation",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 13: lfo_not_in_existing_approximation\n"
+      },
+      "seconds": 0.639
+    },
+    {
+      "record": 26,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "unsupportedtopology",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 164, in profile\n    times, fit = envelope(decoded[rid]['envelope'], pitch)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_native_timing_fit.py\", line 23, in native_timing_plan\n    if env['decay1'] or env['decay_level'] or env['hold'] or env['loop_start_link']:raise ValueError('unsupportedtopology')\n                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unsupportedtopology\n"
+      },
+      "seconds": 0.551
+    },
+    {
+      "record": 27,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 107088,
+      "regions": 16,
+      "seconds": 0.42
+    },
+    {
+      "record": 28,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "region 13: lfo_not_in_existing_approximation",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 13: lfo_not_in_existing_approximation\n"
+      },
+      "seconds": 0.456
+    },
+    {
+      "record": 29,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "region 12: lfo_not_in_existing_approximation",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 12: lfo_not_in_existing_approximation\n"
+      },
+      "seconds": 0.484
+    },
+    {
+      "record": 30,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 108016,
+      "regions": 18,
+      "seconds": 0.388
+    },
+    {
+      "record": 31,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 103536,
+      "regions": 21,
+      "seconds": 0.366
+    },
+    {
+      "record": 32,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "staged_vab",
+      "status": "blocked",
+      "failure": {
+        "stage": "staged_vab",
+        "type": "ValueError",
+        "reason": "unreviewed effect bus",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 270, in build_record\n    stage('staged_vab'); vh,report=stage_vab(plans,samples,adpcm,prof['keyfits'],src['tone'])\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 213, in stage_vab\n    if d['effect_input_select']!=1: raise ValueError('unreviewed effect bus')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unreviewed effect bus\n"
+      },
+      "seconds": 0.355
+    },
+    {
+      "record": 33,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 108400,
+      "regions": 17,
+      "seconds": 0.392
+    },
+    {
+      "record": 34,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "region 14: lfo_not_in_existing_approximation",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 14: lfo_not_in_existing_approximation\n"
+      },
+      "seconds": 0.368
+    },
+    {
+      "record": 35,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "unsupportedtopology",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 164, in profile\n    times, fit = envelope(decoded[rid]['envelope'], pitch)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_native_timing_fit.py\", line 23, in native_timing_plan\n    if env['decay1'] or env['decay_level'] or env['hold'] or env['loop_start_link']:raise ValueError('unsupportedtopology')\n                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unsupportedtopology\n"
+      },
+      "seconds": 0.254
+    },
+    {
+      "record": 36,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "unsupportedtopology",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 164, in profile\n    times, fit = envelope(decoded[rid]['envelope'], pitch)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_native_timing_fit.py\", line 23, in native_timing_plan\n    if env['decay1'] or env['decay_level'] or env['hold'] or env['loop_start_link']:raise ValueError('unsupportedtopology')\n                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unsupportedtopology\n"
+      },
+      "seconds": 0.891
+    },
+    {
+      "record": 37,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 104784,
+      "regions": 24,
+      "seconds": 1.149
+    },
+    {
+      "record": 38,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 108400,
+      "regions": 16,
+      "seconds": 0.955
+    },
+    {
+      "record": 39,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 108400,
+      "regions": 20,
+      "seconds": 0.473
+    },
+    {
+      "record": 40,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "staged_vab",
+      "status": "blocked",
+      "failure": {
+        "stage": "staged_vab",
+        "type": "ValueError",
+        "reason": "unreviewed effect bus",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 270, in build_record\n    stage('staged_vab'); vh,report=stage_vab(plans,samples,adpcm,prof['keyfits'],src['tone'])\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 213, in stage_vab\n    if d['effect_input_select']!=1: raise ValueError('unreviewed effect bus')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unreviewed effect bus\n"
+      },
+      "seconds": 0.52
+    },
+    {
+      "record": 41,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "region 8: lfo_not_in_existing_approximation",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 8: lfo_not_in_existing_approximation\n"
+      },
+      "seconds": 0.424
+    },
+    {
+      "record": 42,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "region 16: lfo_not_in_existing_approximation",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 16: lfo_not_in_existing_approximation\n"
+      },
+      "seconds": 0.509
+    },
+    {
+      "record": 43,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 101680,
+      "regions": 17,
+      "seconds": 0.495
+    },
+    {
+      "record": 44,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 103888,
+      "regions": 17,
+      "seconds": 0.393
+    },
+    {
+      "record": 45,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "unsupportedtopology",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 164, in profile\n    times, fit = envelope(decoded[rid]['envelope'], pitch)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_native_timing_fit.py\", line 23, in native_timing_plan\n    if env['decay1'] or env['decay_level'] or env['hold'] or env['loop_start_link']:raise ValueError('unsupportedtopology')\n                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unsupportedtopology\n"
+      },
+      "seconds": 1.063
+    },
+    {
+      "record": 46,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "unsupportedtopology",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 164, in profile\n    times, fit = envelope(decoded[rid]['envelope'], pitch)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_native_timing_fit.py\", line 23, in native_timing_plan\n    if env['decay1'] or env['decay_level'] or env['hold'] or env['loop_start_link']:raise ValueError('unsupportedtopology')\n                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unsupportedtopology\n"
+      },
+      "seconds": 0.056
+    },
+    {
+      "record": 47,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "unsupportedtopology",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 164, in profile\n    times, fit = envelope(decoded[rid]['envelope'], pitch)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_native_timing_fit.py\", line 23, in native_timing_plan\n    if env['decay1'] or env['decay_level'] or env['hold'] or env['loop_start_link']:raise ValueError('unsupportedtopology')\n                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unsupportedtopology\n"
+      },
+      "seconds": 0.249
+    },
+    {
+      "record": 48,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 75488,
+      "regions": 12,
+      "seconds": 0.056
+    },
+    {
+      "record": 49,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "region 19: lfo_not_in_existing_approximation",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 19: lfo_not_in_existing_approximation\n"
+      },
+      "seconds": 0.662
+    },
+    {
+      "record": 50,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "region 6: lfo_not_in_existing_approximation",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 6: lfo_not_in_existing_approximation\n"
+      },
+      "seconds": 0.16
+    },
+    {
+      "record": 51,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "unsupportedtopology",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 164, in profile\n    times, fit = envelope(decoded[rid]['envelope'], pitch)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_native_timing_fit.py\", line 23, in native_timing_plan\n    if env['decay1'] or env['decay_level'] or env['hold'] or env['loop_start_link']:raise ValueError('unsupportedtopology')\n                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unsupportedtopology\n"
+      },
+      "seconds": 0.211
+    },
+    {
+      "record": 52,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "unsupportedtopology",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 164, in profile\n    times, fit = envelope(decoded[rid]['envelope'], pitch)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_native_timing_fit.py\", line 23, in native_timing_plan\n    if env['decay1'] or env['decay_level'] or env['hold'] or env['loop_start_link']:raise ValueError('unsupportedtopology')\n                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unsupportedtopology\n"
+      },
+      "seconds": 0.307
+    },
+    {
+      "record": 53,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "unsupportedtopology",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 164, in profile\n    times, fit = envelope(decoded[rid]['envelope'], pitch)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_native_timing_fit.py\", line 23, in native_timing_plan\n    if env['decay1'] or env['decay_level'] or env['hold'] or env['loop_start_link']:raise ValueError('unsupportedtopology')\n                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unsupportedtopology\n"
+      },
+      "seconds": 0.204
+    },
+    {
+      "record": 54,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "unsupportedtopology",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 164, in profile\n    times, fit = envelope(decoded[rid]['envelope'], pitch)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_native_timing_fit.py\", line 23, in native_timing_plan\n    if env['decay1'] or env['decay_level'] or env['hold'] or env['loop_start_link']:raise ValueError('unsupportedtopology')\n                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unsupportedtopology\n"
+      },
+      "seconds": 0.181
+    },
+    {
+      "record": 55,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 106880,
+      "regions": 19,
+      "seconds": 0.14
+    },
+    {
+      "record": 56,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "unsupportedtopology",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 164, in profile\n    times, fit = envelope(decoded[rid]['envelope'], pitch)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_native_timing_fit.py\", line 23, in native_timing_plan\n    if env['decay1'] or env['decay_level'] or env['hold'] or env['loop_start_link']:raise ValueError('unsupportedtopology')\n                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unsupportedtopology\n"
+      },
+      "seconds": 0.097
+    },
+    {
+      "record": 57,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "region 15: lfo_not_in_existing_approximation",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 15: lfo_not_in_existing_approximation\n"
+      },
+      "seconds": 0.336
+    },
+    {
+      "record": 58,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "unsupportedtopology",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 164, in profile\n    times, fit = envelope(decoded[rid]['envelope'], pitch)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_native_timing_fit.py\", line 23, in native_timing_plan\n    if env['decay1'] or env['decay_level'] or env['hold'] or env['loop_start_link']:raise ValueError('unsupportedtopology')\n                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unsupportedtopology\n"
+      },
+      "seconds": 0.334
+    },
+    {
+      "record": 59,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "region 14: lfo_not_in_existing_approximation",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 14: lfo_not_in_existing_approximation\n"
+      },
+      "seconds": 0.293
+    },
+    {
+      "record": 60,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 108400,
+      "regions": 17,
+      "seconds": 0.538
+    },
+    {
+      "record": 61,
+      "stages": [
+        "parse_plan",
+        "sample_conversion"
+      ],
+      "sample_origin": "converted_current_run",
+      "stage": "sample_conversion",
+      "status": "blocked",
+      "failure": {
+        "stage": "sample_conversion",
+        "type": "ValueError",
+        "reason": "unsupported sample loop type",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 247, in build_record\n    converted,samples,adpcm=sample_converter(src['bank'],src['tone'],400000)\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_convert_layers.py\", line 35, in convert_bank\n    else:raise ValueError('unsupported sample loop type')\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unsupported sample loop type\n"
+      },
+      "seconds": 0.923
+    },
+    {
+      "record": 62,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "unsupportedtopology",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 164, in profile\n    times, fit = envelope(decoded[rid]['envelope'], pitch)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_native_timing_fit.py\", line 23, in native_timing_plan\n    if env['decay1'] or env['decay_level'] or env['hold'] or env['loop_start_link']:raise ValueError('unsupportedtopology')\n                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unsupportedtopology\n"
+      },
+      "seconds": 0.531
+    },
+    {
+      "record": 63,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "profile_fit",
+      "status": "blocked",
+      "failure": {
+        "stage": "profile_fit",
+        "type": "ValueError",
+        "reason": "unsupportedtopology",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 164, in profile\n    times, fit = envelope(decoded[rid]['envelope'], pitch)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_native_timing_fit.py\", line 23, in native_timing_plan\n    if env['decay1'] or env['decay_level'] or env['hold'] or env['loop_start_link']:raise ValueError('unsupportedtopology')\n                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unsupportedtopology\n"
+      },
+      "seconds": 0.133
+    },
+    {
+      "record": 64,
+      "stages": [
+        "parse_plan",
+        "sample_conversion",
+        "pitch_and_streams",
+        "profile_fit",
+        "staged_vab",
+        "complete"
+      ],
+      "sample_origin": "verified_unchanged_sample_converter_cache",
+      "stage": "complete",
+      "status": "candidate_assets_generated",
+      "sample_bytes": 70784,
+      "regions": 15,
+      "seconds": 0.245
+    }
+  ],
+  "completed_registrations": 65,
+  "asset_candidates": [
+    0,
+    17,
+    27,
+    30,
+    31,
+    33,
+    37,
+    38,
+    39,
+    43,
+    44,
+    48,
+    55,
+    60,
+    64
+  ],
+  "failures": [
+    {
+      "record": 1,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "region 14: lfo_not_in_existing_approximation",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 14: lfo_not_in_existing_approximation\n"
+    },
+    {
+      "record": 2,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "region 8: lfo_not_in_existing_approximation",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 8: lfo_not_in_existing_approximation\n"
+    },
+    {
+      "record": 3,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "region 4: lfo_not_in_existing_approximation",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 4: lfo_not_in_existing_approximation\n"
+    },
+    {
+      "record": 4,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "region 3: lfo_not_in_existing_approximation",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 3: lfo_not_in_existing_approximation\n"
+    },
+    {
+      "record": 5,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "region 12: lfo_not_in_existing_approximation",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 12: lfo_not_in_existing_approximation\n"
+    },
+    {
+      "record": 6,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "region 11: lfo_not_in_existing_approximation",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 11: lfo_not_in_existing_approximation\n"
+    },
+    {
+      "record": 7,
+      "stage": "pitch_and_streams",
+      "type": "ValueError",
+      "reason": "corrected pitch outside supported nonzero SPU range",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 256, in build_record\n    pitches[n['region_id'],n['key']]=corrected_pitch(s['resample_plan'],n['key'],r['unity_key'],r['fine_tune_cents'])['register']\n                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/spu_loop_resample.py\", line 23, in corrected_pitch\n    if not 1<=ideal_register<=16384:raise ValueError('corrected pitch outside supported nonzero SPU range')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: corrected pitch outside supported nonzero SPU range\n"
+    },
+    {
+      "record": 8,
+      "stage": "sample_conversion",
+      "type": "ValueError",
+      "reason": "invalid loop geometry",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 247, in build_record\n    converted,samples,adpcm=sample_converter(src['bank'],src['tone'],400000)\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_convert_layers.py\", line 25, in convert_bank\n    plan=plan_loop(n,r['loop_start_frames'],n,max_bank_bytes)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/spu_loop_resample.py\", line 11, in plan_loop\n    if not all(isinstance(x,int) for x in (frame_count,start,end,max_bytes)) or not 0<=start<end<=frame_count:raise ValueError('invalid loop geometry')\n                                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: invalid loop geometry\n"
+    },
+    {
+      "record": 9,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "infinite attack/release unsupported",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 164, in profile\n    times, fit = envelope(decoded[rid]['envelope'], pitch)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_native_timing_fit.py\", line 25, in native_timing_plan\n    return times,plan(times)\n                 ^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_envelope_plan.py\", line 82, in plan\n    a=fit(times['attack_complete_s'],'attack');s=fit(times['decay_minus20db_s'],'sustain');r=fit(times['release_minus60db_s'],'release')\n                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_envelope_plan.py\", line 71, in fit\n    raise ValueError('infinite attack/release unsupported')\nValueError: infinite attack/release unsupported\n"
+    },
+    {
+      "record": 10,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "region 11: lfo_not_in_existing_approximation",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 11: lfo_not_in_existing_approximation\n"
+    },
+    {
+      "record": 11,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "region 14: lfo_not_in_existing_approximation",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 14: lfo_not_in_existing_approximation\n"
+    },
+    {
+      "record": 12,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "region 15: lfo_not_in_existing_approximation",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 15: lfo_not_in_existing_approximation\n"
+    },
+    {
+      "record": 13,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "region 7: lfo_not_in_existing_approximation",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 7: lfo_not_in_existing_approximation\n"
+    },
+    {
+      "record": 14,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "region 12: lfo_not_in_existing_approximation",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 12: lfo_not_in_existing_approximation\n"
+    },
+    {
+      "record": 15,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "region 10: lfo_not_in_existing_approximation",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 10: lfo_not_in_existing_approximation\n"
+    },
+    {
+      "record": 16,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "region 14: lfo_not_in_existing_approximation",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 14: lfo_not_in_existing_approximation\n"
+    },
+    {
+      "record": 18,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "region 21: lfo_not_in_existing_approximation",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 21: lfo_not_in_existing_approximation\n"
+    },
+    {
+      "record": 19,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "region 14: lfo_not_in_existing_approximation",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 14: lfo_not_in_existing_approximation\n"
+    },
+    {
+      "record": 20,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "region 19: lfo_not_in_existing_approximation",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 19: lfo_not_in_existing_approximation\n"
+    },
+    {
+      "record": 21,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "region 11: lfo_not_in_existing_approximation",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 11: lfo_not_in_existing_approximation\n"
+    },
+    {
+      "record": 22,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "unsupportedtopology",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 164, in profile\n    times, fit = envelope(decoded[rid]['envelope'], pitch)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_native_timing_fit.py\", line 23, in native_timing_plan\n    if env['decay1'] or env['decay_level'] or env['hold'] or env['loop_start_link']:raise ValueError('unsupportedtopology')\n                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unsupportedtopology\n"
+    },
+    {
+      "record": 23,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "unsupportedtopology",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 164, in profile\n    times, fit = envelope(decoded[rid]['envelope'], pitch)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_native_timing_fit.py\", line 23, in native_timing_plan\n    if env['decay1'] or env['decay_level'] or env['hold'] or env['loop_start_link']:raise ValueError('unsupportedtopology')\n                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unsupportedtopology\n"
+    },
+    {
+      "record": 24,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "region 22: lfo_not_in_existing_approximation",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 22: lfo_not_in_existing_approximation\n"
+    },
+    {
+      "record": 25,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "region 13: lfo_not_in_existing_approximation",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 13: lfo_not_in_existing_approximation\n"
+    },
+    {
+      "record": 26,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "unsupportedtopology",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 164, in profile\n    times, fit = envelope(decoded[rid]['envelope'], pitch)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_native_timing_fit.py\", line 23, in native_timing_plan\n    if env['decay1'] or env['decay_level'] or env['hold'] or env['loop_start_link']:raise ValueError('unsupportedtopology')\n                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unsupportedtopology\n"
+    },
+    {
+      "record": 28,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "region 13: lfo_not_in_existing_approximation",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 13: lfo_not_in_existing_approximation\n"
+    },
+    {
+      "record": 29,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "region 12: lfo_not_in_existing_approximation",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 12: lfo_not_in_existing_approximation\n"
+    },
+    {
+      "record": 32,
+      "stage": "staged_vab",
+      "type": "ValueError",
+      "reason": "unreviewed effect bus",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 270, in build_record\n    stage('staged_vab'); vh,report=stage_vab(plans,samples,adpcm,prof['keyfits'],src['tone'])\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 213, in stage_vab\n    if d['effect_input_select']!=1: raise ValueError('unreviewed effect bus')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unreviewed effect bus\n"
+    },
+    {
+      "record": 34,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "region 14: lfo_not_in_existing_approximation",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 14: lfo_not_in_existing_approximation\n"
+    },
+    {
+      "record": 35,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "unsupportedtopology",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 164, in profile\n    times, fit = envelope(decoded[rid]['envelope'], pitch)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_native_timing_fit.py\", line 23, in native_timing_plan\n    if env['decay1'] or env['decay_level'] or env['hold'] or env['loop_start_link']:raise ValueError('unsupportedtopology')\n                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unsupportedtopology\n"
+    },
+    {
+      "record": 36,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "unsupportedtopology",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 164, in profile\n    times, fit = envelope(decoded[rid]['envelope'], pitch)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_native_timing_fit.py\", line 23, in native_timing_plan\n    if env['decay1'] or env['decay_level'] or env['hold'] or env['loop_start_link']:raise ValueError('unsupportedtopology')\n                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unsupportedtopology\n"
+    },
+    {
+      "record": 40,
+      "stage": "staged_vab",
+      "type": "ValueError",
+      "reason": "unreviewed effect bus",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 270, in build_record\n    stage('staged_vab'); vh,report=stage_vab(plans,samples,adpcm,prof['keyfits'],src['tone'])\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 213, in stage_vab\n    if d['effect_input_select']!=1: raise ValueError('unreviewed effect bus')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unreviewed effect bus\n"
+    },
+    {
+      "record": 41,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "region 8: lfo_not_in_existing_approximation",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 8: lfo_not_in_existing_approximation\n"
+    },
+    {
+      "record": 42,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "region 16: lfo_not_in_existing_approximation",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 16: lfo_not_in_existing_approximation\n"
+    },
+    {
+      "record": 45,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "unsupportedtopology",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 164, in profile\n    times, fit = envelope(decoded[rid]['envelope'], pitch)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_native_timing_fit.py\", line 23, in native_timing_plan\n    if env['decay1'] or env['decay_level'] or env['hold'] or env['loop_start_link']:raise ValueError('unsupportedtopology')\n                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unsupportedtopology\n"
+    },
+    {
+      "record": 46,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "unsupportedtopology",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 164, in profile\n    times, fit = envelope(decoded[rid]['envelope'], pitch)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_native_timing_fit.py\", line 23, in native_timing_plan\n    if env['decay1'] or env['decay_level'] or env['hold'] or env['loop_start_link']:raise ValueError('unsupportedtopology')\n                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unsupportedtopology\n"
+    },
+    {
+      "record": 47,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "unsupportedtopology",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 164, in profile\n    times, fit = envelope(decoded[rid]['envelope'], pitch)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_native_timing_fit.py\", line 23, in native_timing_plan\n    if env['decay1'] or env['decay_level'] or env['hold'] or env['loop_start_link']:raise ValueError('unsupportedtopology')\n                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unsupportedtopology\n"
+    },
+    {
+      "record": 49,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "region 19: lfo_not_in_existing_approximation",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 19: lfo_not_in_existing_approximation\n"
+    },
+    {
+      "record": 50,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "region 6: lfo_not_in_existing_approximation",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 6: lfo_not_in_existing_approximation\n"
+    },
+    {
+      "record": 51,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "unsupportedtopology",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 164, in profile\n    times, fit = envelope(decoded[rid]['envelope'], pitch)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_native_timing_fit.py\", line 23, in native_timing_plan\n    if env['decay1'] or env['decay_level'] or env['hold'] or env['loop_start_link']:raise ValueError('unsupportedtopology')\n                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unsupportedtopology\n"
+    },
+    {
+      "record": 52,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "unsupportedtopology",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 164, in profile\n    times, fit = envelope(decoded[rid]['envelope'], pitch)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_native_timing_fit.py\", line 23, in native_timing_plan\n    if env['decay1'] or env['decay_level'] or env['hold'] or env['loop_start_link']:raise ValueError('unsupportedtopology')\n                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unsupportedtopology\n"
+    },
+    {
+      "record": 53,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "unsupportedtopology",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 164, in profile\n    times, fit = envelope(decoded[rid]['envelope'], pitch)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_native_timing_fit.py\", line 23, in native_timing_plan\n    if env['decay1'] or env['decay_level'] or env['hold'] or env['loop_start_link']:raise ValueError('unsupportedtopology')\n                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unsupportedtopology\n"
+    },
+    {
+      "record": 54,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "unsupportedtopology",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 164, in profile\n    times, fit = envelope(decoded[rid]['envelope'], pitch)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_native_timing_fit.py\", line 23, in native_timing_plan\n    if env['decay1'] or env['decay_level'] or env['hold'] or env['loop_start_link']:raise ValueError('unsupportedtopology')\n                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unsupportedtopology\n"
+    },
+    {
+      "record": 56,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "unsupportedtopology",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 164, in profile\n    times, fit = envelope(decoded[rid]['envelope'], pitch)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_native_timing_fit.py\", line 23, in native_timing_plan\n    if env['decay1'] or env['decay_level'] or env['hold'] or env['loop_start_link']:raise ValueError('unsupportedtopology')\n                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unsupportedtopology\n"
+    },
+    {
+      "record": 57,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "region 15: lfo_not_in_existing_approximation",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 15: lfo_not_in_existing_approximation\n"
+    },
+    {
+      "record": 58,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "unsupportedtopology",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 164, in profile\n    times, fit = envelope(decoded[rid]['envelope'], pitch)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_native_timing_fit.py\", line 23, in native_timing_plan\n    if env['decay1'] or env['decay_level'] or env['hold'] or env['loop_start_link']:raise ValueError('unsupportedtopology')\n                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unsupportedtopology\n"
+    },
+    {
+      "record": 59,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "region 14: lfo_not_in_existing_approximation",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 148, in profile\n    if bad: raise ValueError('region %d: %s' % (rid, ','.join(bad)))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: region 14: lfo_not_in_existing_approximation\n"
+    },
+    {
+      "record": 61,
+      "stage": "sample_conversion",
+      "type": "ValueError",
+      "reason": "unsupported sample loop type",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 247, in build_record\n    converted,samples,adpcm=sample_converter(src['bank'],src['tone'],400000)\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_convert_layers.py\", line 35, in convert_bank\n    else:raise ValueError('unsupported sample loop type')\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unsupported sample loop type\n"
+    },
+    {
+      "record": 62,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "unsupportedtopology",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 164, in profile\n    times, fit = envelope(decoded[rid]['envelope'], pitch)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_native_timing_fit.py\", line 23, in native_timing_plan\n    if env['decay1'] or env['decay_level'] or env['hold'] or env['loop_start_link']:raise ValueError('unsupportedtopology')\n                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unsupportedtopology\n"
+    },
+    {
+      "record": 63,
+      "stage": "profile_fit",
+      "type": "ValueError",
+      "reason": "unsupportedtopology",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/run_batch.py\", line 24, in <module>\n    result=build_record(raw,driver,record,a.out/f'record-{record}',progress=progress,**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 266, in build_record\n    prof=profile(record,src['tone'],src['bank'],driver,plans,velocity=velocity,envelope=envelope,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/common_pipeline.py\", line 164, in profile\n    times, fit = envelope(decoded[rid]['envelope'], pitch)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/879b949cdddc/srwf-code-recovery/tools/ss_native_timing_fit.py\", line 23, in native_timing_plan\n    if env['decay1'] or env['decay_level'] or env['hold'] or env['loop_start_link']:raise ValueError('unsupportedtopology')\n                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: unsupportedtopology\n"
+    }
+  ],
+  "limits": [
+    "Asset generation is not sound-quality acceptance or completed game replacement.",
+    "Candidate mode requires common LFO runtime and structural envelope warnings review."
+  ]
+}

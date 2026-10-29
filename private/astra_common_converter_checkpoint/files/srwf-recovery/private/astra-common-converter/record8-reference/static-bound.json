@@ -1,0 +1,84 @@
+{
+  "region": {
+    "region_offset": 698,
+    "key_low": 0,
+    "key_high": 60,
+    "valid": true,
+    "sample_relative_offset": 178320,
+    "pcm_bits": 8,
+    "pcm_frames": 0,
+    "pcm_bytes": 0,
+    "loop_start_frames": 0,
+    "loop_mode": "forward",
+    "sample_in_bounds": true,
+    "loop_geometry_valid": true,
+    "estimated_adpcm_bytes": 0,
+    "loop_start_aligned28": true,
+    "loop_end_aligned28": true,
+    "unity_key": 84,
+    "fine_tune_cents": 0.0,
+    "adsr": {
+      "attack": 31,
+      "decay1": 0,
+      "decay2": 0,
+      "release": 18,
+      "decay_level": 0,
+      "key_rate_scale_reference": 0
+    },
+    "enable_peg": false,
+    "enable_plfo": false,
+    "modulation_flags": 0,
+    "total_level": 0,
+    "lfo_frequency": 0,
+    "pitch_lfo_depth": 0,
+    "amp_lfo_depth": 0,
+    "effect_send_byte": 14,
+    "direct_level": 7,
+    "direct_pan": 0,
+    "velocity_table": 0,
+    "peg_table": 0,
+    "plfo_table": 0
+  },
+  "decoded": {
+    "hardware_lfo": {
+      "reset_on_key_on": false,
+      "frequency_code": 0,
+      "frequency_hz": 0.17,
+      "pitch_wave": "sawtooth",
+      "pitch_depth_code": 0,
+      "pitch_depth_cents": 0,
+      "amp_wave": "sawtooth",
+      "amp_depth_code": 0,
+      "amp_depth_db": 0
+    },
+    "driver_flags": {
+      "hardware_lfo_modulation_wheel_gate": false,
+      "software_peg_enabled": false,
+      "software_plfo_enabled": false
+    },
+    "envelope": {
+      "attack": 31,
+      "hold": false,
+      "decay1": 0,
+      "decay2": 0,
+      "release": 18,
+      "decay_level": 0,
+      "key_rate_scale": 0,
+      "loop_start_link": false,
+      "time_seconds_status": "unresolved: requires pitch-dependent hardware rate law; no raw-bit copy to SPU"
+    },
+    "routing": {
+      "effect_input_select": 1,
+      "effect_input_mix_level": 6,
+      "direct_level": 7,
+      "direct_pan": 0
+    },
+    "total_level": 0,
+    "velocity_table_index": 0
+  },
+  "pitch": 28672,
+  "scale": 0,
+  "release_frames": 16370,
+  "available_bytes": 11520,
+  "physical_sa": 223376
+}

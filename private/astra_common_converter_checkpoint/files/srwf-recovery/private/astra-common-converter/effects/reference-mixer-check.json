@@ -1,0 +1,61 @@
+{
+  "existing_reference_regressions": [
+    {
+      "record": 0,
+      "expected_first6_match_existing_barrier": true,
+      "all18_expected_words": [
+        224,
+        224,
+        224,
+        224,
+        224,
+        239,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "selected_bank_and_table": [
+        0,
+        0
+      ]
+    },
+    {
+      "record": 37,
+      "expected_first6_match_existing_barrier": true,
+      "all18_expected_words": [
+        224,
+        224,
+        224,
+        224,
+        224,
+        239,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "selected_bank_and_table": [
+        0,
+        0
+      ]
+    }
+  ],
+  "scope": "Read-only derivation; no new original-driver render"
+}

@@ -1,0 +1,66 @@
+{
+  "source_bgm": {
+    "path": "srwf-recovery/private/ss-recovered/inputs/ss-f/files/BGM.BIN",
+    "sha256": "97730ba414106bc115bc431be096371562e403b5214b3334d44b2acd424b7131"
+  },
+  "source_driver": {
+    "path": "srwf-recovery/private/ss-recovered/inputs/ss-f/files/SDDRVS.TSK",
+    "sha256": "59301df626b9d2ed95f6dfe2ea7a9241f3602338cda00012bda6b8b397a76da8"
+  },
+  "source_executable": {
+    "path": "srwf-recovery/private/ss-recovered/inputs/ss-f/files/0",
+    "sha256": "a7e9a648641d728dcf6f60a778d6a1e5ccfebc77c92a0d3fd64cbcd5f19db409"
+  },
+  "scsp_core": {
+    "path": "srwf-recovery/private/toolchain/ssfplay-a28e0d7/niekvlessert-ssfplay_tools-a28e0d7/mednafen/src/ss/scsp.inc",
+    "sha256": "18cde759943a765a3466bac6724a363d4b225551e158df4200b5ff775615a243"
+  },
+  "harness_source": {
+    "path": "srwf-code-recovery/tools/ssf_reference_harness.cpp",
+    "sha256": "7a08c97297641497c0cb311b1b96580b62525ad43b2244da757a16db924efe93"
+  },
+  "harness_binary": {
+    "path": "srwf-recovery/private/toolchain/ssfplay-a28e0d7/build/ssf_reference_harness",
+    "sha256": "00d9ef09d0a546406e080533f5a2ed1536f5075e0d1ab2af1a32bc67ef7c161e"
+  },
+  "plan_builder": {
+    "path": "srwf-recovery/private/audio-comparison/build_plan.py",
+    "sha256": "0eb65e5edb47ba33f6715ee35f03cb18b3f8f8a0bd6dd7e3eca0dded09163e4b"
+  },
+  "reference_builder_base": {
+    "path": "srwf-recovery/private/audio-comparison/build_reference.py",
+    "sha256": "0eccd42e8d612b0f9994985d7d633cee55d0e7f2703064b10f1d661670f9678b"
+  },
+  "release_helper": {
+    "path": "srwf-code-recovery/tools/ss_reference_envelope.py",
+    "sha256": "554a40e26169fed755787b0f65cc9400def917b275c4266b1297d915b0f32ba7"
+  },
+  "source_pitch_helper": {
+    "path": "srwf-code-recovery/tools/ss_envelope_plan.py",
+    "sha256": "c8ba0aaa6d857f731876eb98a13b1c491cd816181e33f7a8166e7dce3aa5bbe4"
+  },
+  "builder_only_diff": "accepted record choices [0,37] -> [8]",
+  "core_commit": "a28e0d7e14a3dc04a486ea26f30bc52edad3dc4d",
+  "private_outputs": {
+    "record8.wav": {
+      "bytes": 21168044,
+      "sha256": "4547881b4464f8e15974058126753e4c3cb00e9ab466a5a6c65981cc684c21ff"
+    },
+    "record8-registers.csv": {
+      "bytes": 8750546,
+      "sha256": "d50757ba67f05065bb8f600f31c2cfccbdf2758505b6090d627f53fbfd4a594d"
+    },
+    "initial_batches.ssf": {
+      "bytes": 171181,
+      "sha256": "4f474de637658db512e5e0f00bb974d6d005a27d303f6226acf2b183067e14ba"
+    },
+    "initial_image.bin": {
+      "bytes": 524288,
+      "sha256": "1fb82c4a8018aeebbe62989106d37855474a9934da65568a15b10bbb72c993a0"
+    },
+    "reference-plan.bin": {
+      "bytes": 17216,
+      "sha256": "2d85b3fa3eb4dd547b8ccef4a6d55f3f776bfaf82f4140099317d0efc8ca8957"
+    }
+  }
+}

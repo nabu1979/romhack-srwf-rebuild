@@ -1,0 +1,351 @@
+{
+  "status": "PASS: model equals unchanged pinned M68K execution of original driver",
+  "driver_sha256": "59301df626b9d2ed95f6dfe2ea7a9241f3602338cda00012bda6b8b397a76da8",
+  "bgm_sha256": "97730ba414106bc115bc431be096371562e403b5214b3334d44b2acd424b7131",
+  "entry_pc": "0x3554",
+  "stop_pc": "0x35fc",
+  "unique_source_tables": 5,
+  "source_record_table_instances": 65,
+  "source_cases": 1280,
+  "synthetic_cases": 314912,
+  "total_cases": 316192,
+  "mismatches": 0,
+  "legacy_128_values_unchanged": true,
+  "source_tables": [
+    {
+      "table_sha256": "e3d2d7772fecde1f3587929811f7044d8fdad32e07431eb516073d6a475c199d",
+      "record_table_refs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          11,
+          0
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          13,
+          0
+        ],
+        [
+          14,
+          0
+        ],
+        [
+          15,
+          0
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          19,
+          0
+        ],
+        [
+          20,
+          0
+        ],
+        [
+          21,
+          0
+        ],
+        [
+          22,
+          0
+        ],
+        [
+          23,
+          0
+        ],
+        [
+          24,
+          0
+        ],
+        [
+          25,
+          0
+        ],
+        [
+          26,
+          0
+        ],
+        [
+          27,
+          0
+        ],
+        [
+          28,
+          0
+        ],
+        [
+          29,
+          0
+        ],
+        [
+          30,
+          0
+        ],
+        [
+          31,
+          0
+        ],
+        [
+          32,
+          0
+        ],
+        [
+          33,
+          0
+        ],
+        [
+          34,
+          0
+        ],
+        [
+          35,
+          0
+        ],
+        [
+          36,
+          0
+        ],
+        [
+          37,
+          0
+        ],
+        [
+          38,
+          0
+        ],
+        [
+          39,
+          0
+        ],
+        [
+          40,
+          0
+        ],
+        [
+          41,
+          0
+        ],
+        [
+          42,
+          0
+        ],
+        [
+          43,
+          0
+        ],
+        [
+          44,
+          0
+        ],
+        [
+          45,
+          0
+        ],
+        [
+          46,
+          0
+        ],
+        [
+          47,
+          0
+        ],
+        [
+          48,
+          0
+        ],
+        [
+          49,
+          0
+        ],
+        [
+          50,
+          0
+        ],
+        [
+          51,
+          0
+        ],
+        [
+          52,
+          0
+        ],
+        [
+          53,
+          0
+        ],
+        [
+          54,
+          0
+        ],
+        [
+          55,
+          0
+        ],
+        [
+          56,
+          0
+        ],
+        [
+          57,
+          0
+        ],
+        [
+          58,
+          0
+        ],
+        [
+          59,
+          0
+        ],
+        [
+          60,
+          0
+        ],
+        [
+          62,
+          0
+        ],
+        [
+          63,
+          0
+        ],
+        [
+          64,
+          0
+        ]
+      ],
+      "cases": 256
+    },
+    {
+      "table_sha256": "cb6e305fb5c5ec2c9cfefc72bab459be6cb80da1d977ad1bcdf2fd1690b5d2f6",
+      "record_table_refs": [
+        [
+          6,
+          0
+        ],
+        [
+          9,
+          0
+        ]
+      ],
+      "cases": 256
+    },
+    {
+      "table_sha256": "e56b839673baf273f4c628ef9d5b4a51a59475048452a3cccd094ae007b19d77",
+      "record_table_refs": [
+        [
+          17,
+          0
+        ]
+      ],
+      "cases": 256
+    },
+    {
+      "table_sha256": "9adf6df73a08061f721c95510d07d977590719986be690cda639fa43322ac214",
+      "record_table_refs": [
+        [
+          18,
+          0
+        ]
+      ],
+      "cases": 256
+    },
+    {
+      "table_sha256": "42668cd50f6286d3f4b6d4242ae6d5a640389d338bf82872d3038e1c0d4ac8cf",
+      "record_table_refs": [
+        [
+          61,
+          0
+        ]
+      ],
+      "cases": 256
+    }
+  ],
+  "build": {
+    "approved_source_commit": "a28e0d7e14a3dc04a486ea26f30bc52edad3dc4d",
+    "verified_source_blobs": 139,
+    "commands": [
+      [
+        "c++",
+        "-std=c++11",
+        "-O1",
+        "-fsigned-char",
+        "-fwrapv",
+        "-fno-fast-math",
+        "-DHAVE_CONFIG_H=1",
+        "-DMDFN_DISABLE_PICPIE_ERRWARN=1",
+        "-DMDFN_DISABLE_NO_OPT_ERRWARN=1",
+        "-I/workspace/scratch/879b949cdddc/srwf-recovery/private/toolchain/ssfplay-a28e0d7/build/generated",
+        "-I/workspace/scratch/879b949cdddc/srwf-recovery/private/toolchain/ssfplay-a28e0d7/niekvlessert-ssfplay_tools-a28e0d7/mednafen/include",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-c",
+        "/workspace/scratch/879b949cdddc/srwf-recovery/private/toolchain/ssfplay-a28e0d7/niekvlessert-ssfplay_tools-a28e0d7/mednafen/src/hw_cpu/m68k/m68k.cpp",
+        "-o",
+        "/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/velocity/m68k-oracle.o"
+      ],
+      [
+        "c++",
+        "-std=c++17",
+        "-O2",
+        "-fsigned-char",
+        "-fwrapv",
+        "-fno-fast-math",
+        "-DHAVE_CONFIG_H=1",
+        "-DMDFN_DISABLE_PICPIE_ERRWARN=1",
+        "-DMDFN_DISABLE_NO_OPT_ERRWARN=1",
+        "-I/workspace/scratch/879b949cdddc/srwf-recovery/private/toolchain/ssfplay-a28e0d7/build/generated",
+        "-I/workspace/scratch/879b949cdddc/srwf-recovery/private/toolchain/ssfplay-a28e0d7/niekvlessert-ssfplay_tools-a28e0d7/mednafen/include",
+        "/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/velocity/velocity_oracle.cpp",
+        "/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/velocity/m68k-oracle.o",
+        "-Wl,--gc-sections",
+        "-o",
+        "/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/velocity/velocity_oracle"
+      ]
+    ],
+    "oracle_sha256": "614730f5c3b50de2262d2459e82360d72b9eaa1a53d0e7e0a3b7a1e145e8c37c"
+  },
+  "scope": "Velocity table arithmetic only; no gain/TL, audio, profile/media integration or listening acceptance"
+}

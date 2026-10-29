@@ -1,0 +1,136 @@
+{
+  "status": "candidate_not_selected_for_runtime",
+  "record": 7,
+  "source_program": 10,
+  "source_region_id": 13,
+  "source_sample_id": 13,
+  "only_source_key": 100,
+  "source_pitch_register": 4362,
+  "target_spu_pitch_register": 4096,
+  "source_frames": 7359,
+  "source_pcm_bits": 8,
+  "source_geometry": [
+    151832,
+    8,
+    7359,
+    0,
+    "off"
+  ],
+  "rendered_frames": 1461,
+  "source_increment_q14": 82560,
+  "source_guard_present": true,
+  "guard_used": false,
+  "maximum_lookup": 7358,
+  "source_stop_output_frame": 1461,
+  "adpcm_size": 864,
+  "loop_relative_byte_offset": 848,
+  "encoding_plan": {
+    "original_frames": 1461,
+    "padded_frames": 1484,
+    "silent_terminal_block": true,
+    "terminal_flags": 1,
+    "natural_stop": true,
+    "adpcm_bytes": 864
+  },
+  "adpcm_sha256": "355e0fa3e64d3bd88b452d71ed00e6efe4689a7e3e403eca167f74c2fbb66593",
+  "pre_adpcm_pcm_sha256": "b08dd5d35b7c81de4271d04e0229b4688825346198a95177f8b168be28fc18ee",
+  "adpcm_pre_interpolation_error": {
+    "rmse": 910.0505807636489,
+    "peak": 4264,
+    "snr_db": 21.302631591778134
+  },
+  "decoded_padding_max_absolute": 0,
+  "waveform_only": true,
+  "source_eg_pitch_must_stay": 4362,
+  "other_keys_unchanged_by_this_function": true,
+  "limits": [
+    "No source/target EG, gain, DSP or PS Gaussian interpolation is included.",
+    "Fixed key100, zero bend and no modulation only; reusing at another pitch is not exact source playback.",
+    "Source waveform before ADPCM is exact for the validated pinned-core path; PS output remains a lossy candidate.",
+    "Consumer must preserve all other source keys and sample definitions; no existing converter, profile or runtime was changed."
+  ],
+  "applicability": {
+    "first_high_note_count": 4,
+    "first_other_note_count": 36,
+    "steady_high_note_count": 0,
+    "steady_other_note_count": 12,
+    "high_note_channel": 10,
+    "channel_bend_events": 0,
+    "high_note_event_orders": [
+      107,
+      138,
+      206,
+      245
+    ],
+    "low_notes_and_original_sample_rewritten": false
+  },
+  "original_core_differential": {
+    "status": "PASS",
+    "actual_waveform_and_state_frames": 1462,
+    "synthetic_waveform_and_state_frames": 345,
+    "mismatches": 0,
+    "core_sha256": "18cde759943a765a3466bac6724a363d4b225551e158df4200b5ff775615a243",
+    "original_boundary_block_sha256": "d51bf57294320b4070c1bff5952e782c83b96256aecad6ace8a1598a2bf8e0dd",
+    "original_waveform_block_sha256": "c21486469ded670ad6dca77de5ab054621288bd018562e7d4015bc3bdad966ea",
+    "compile_command": [
+      "c++",
+      "-std=c++17",
+      "-O2",
+      "-fsigned-char",
+      "-fwrapv",
+      "-fno-fast-math",
+      "-DHAVE_CONFIG_H=1",
+      "-DMDFN_DISABLE_PICPIE_ERRWARN=1",
+      "-DMDFN_DISABLE_NO_OPT_ERRWARN=1",
+      "-I/workspace/scratch/879b949cdddc/srwf-recovery/private/toolchain/ssfplay-a28e0d7/build/generated",
+      "-I/workspace/scratch/879b949cdddc/srwf-recovery/private/toolchain/ssfplay-a28e0d7/niekvlessert-ssfplay_tools-a28e0d7/mednafen/include",
+      "/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/high_pitch/scsp-waveform-oracle-generated.cpp",
+      "-o",
+      "/workspace/scratch/879b949cdddc/srwf-recovery/private/astra-common-converter/high_pitch/scsp-waveform-oracle"
+    ]
+  },
+  "alternatives": [
+    {
+      "method": "linear",
+      "ratio": [
+        3,
+        4
+      ],
+      "derived_frames": 5520,
+      "adpcm_bytes": 3184,
+      "pitch_register": 15480,
+      "pre_adpcm_vs_exact_scsp": {
+        "rmse": 1969.3531317091495,
+        "peak": 10520.521484375,
+        "snr_db": 14.597470254656864
+      },
+      "decoded_linear_target_vs_exact_scsp": {
+        "rmse": 2061.9894841628147,
+        "peak": 11386.419921875,
+        "snr_db": 14.198213292488743
+      },
+      "limits": "Target interpolation linear, not PS Gaussian; metrics are not actual playback/listening acceptance"
+    },
+    {
+      "method": "polyphase",
+      "ratio": [
+        3,
+        4
+      ],
+      "derived_frames": 5520,
+      "adpcm_bytes": 3184,
+      "pitch_register": 15480,
+      "pre_adpcm_vs_exact_scsp": {
+        "rmse": 1726.1081667879248,
+        "peak": 8901.69921875,
+        "snr_db": 15.742582067798503
+      },
+      "decoded_linear_target_vs_exact_scsp": {
+        "rmse": 1796.2706411020426,
+        "peak": 9130.892578125,
+        "snr_db": 15.396506781085106
+      },
+      "limits": "Target interpolation linear, not PS Gaussian; metrics are not actual playback/listening acceptance"
+    }
+  ]
+}
