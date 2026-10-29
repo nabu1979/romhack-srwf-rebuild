@@ -1,0 +1,332 @@
+{
+  "sources": [
+    {
+      "path": "srwf-code-recovery/tools/audit_layer_profile_coverage.py",
+      "bytes": 3597,
+      "sha256": "23a2846359e3168244407276bccc796e166f3d43213b23bfcb9b641aa11c4139",
+      "origin": "published-main",
+      "repository_path": "tools/audit_layer_profile_coverage.py",
+      "git_blob_sha": "7b6aa887d22de616180476a622a0e29b043ec49a"
+    },
+    {
+      "path": "srwf-code-recovery/tools/layer_loop_profile.py",
+      "bytes": 2526,
+      "sha256": "cbe5183dc49c1ad524776a0d3acc17f335e557fb20123723db2b47f78ade37dc",
+      "origin": "published-main",
+      "repository_path": "tools/layer_loop_profile.py",
+      "git_blob_sha": "349938fb5b82ba3f9d948dff1e75a2b2c320deac"
+    },
+    {
+      "path": "srwf-code-recovery/tools/layer_note_stream.py",
+      "bytes": 4704,
+      "sha256": "6c73a91204cc4d0c5bf9e03accab9cc31459f0a47bde57a25efc2f1ea132e2d8",
+      "origin": "published-main",
+      "repository_path": "tools/layer_note_stream.py",
+      "git_blob_sha": "7046e5776c209357a61de30ec8ef2f3ae4a1ad33"
+    },
+    {
+      "path": "srwf-code-recovery/tools/layer_score.py",
+      "bytes": 7216,
+      "sha256": "2d367bb6d7eb7534a5827270bd0d3184a053a280912dfaf3c595e2454dbd6f4e",
+      "origin": "published-main",
+      "repository_path": "tools/layer_score.py",
+      "git_blob_sha": "98040759662c4785ad5e6bda169c66d76d2ffca2"
+    },
+    {
+      "path": "srwf-code-recovery/tools/layer_vab.py",
+      "bytes": 3590,
+      "sha256": "0a3260ed4a1466076d3e7105df217fd2940cdf5f71ab949fe828f61abe8c2428",
+      "origin": "published-main",
+      "repository_path": "tools/layer_vab.py",
+      "git_blob_sha": "b670f88da03ace212e60aa7afb5036420e905c44"
+    },
+    {
+      "path": "srwf-code-recovery/tools/pack_trial_score.py",
+      "bytes": 7755,
+      "sha256": "8eaf358ddeb716bf9748d095701a89089c5513fdb8e3933a9cd32ab425abc1be",
+      "origin": "published-main",
+      "repository_path": "tools/pack_trial_score.py",
+      "git_blob_sha": "4f4d293f5b5d040d4d72d756a26c5ee956bc0dd2"
+    },
+    {
+      "path": "srwf-code-recovery/tools/scsp_loop_boundary.py",
+      "bytes": 1690,
+      "sha256": "e5f29ae048fb927b0ef89c6e63d3987e97dab07ea7c3e43a3b8b3c60c0909ddc",
+      "origin": "published-main",
+      "repository_path": "tools/scsp_loop_boundary.py",
+      "git_blob_sha": "3ac2457126c205cf0e3f3797fdf3009514ea95e2"
+    },
+    {
+      "path": "srwf-code-recovery/tools/source_tempo_state.py",
+      "bytes": 2884,
+      "sha256": "586dde81258ce6818a908fc79de3ccf9e087e973b2217e365b9288e7b41daf62",
+      "origin": "published-main",
+      "repository_path": "tools/source_tempo_state.py",
+      "git_blob_sha": "6cd9c305e88f2c7b2902ff7fa0fd03ec6bb0074b"
+    },
+    {
+      "path": "srwf-code-recovery/tools/spu_adpcm.py",
+      "bytes": 5074,
+      "sha256": "d820e8a5af02aa4bb296764893175e421a33413868bde339d35fd4d3788e2f24",
+      "origin": "published-main",
+      "repository_path": "tools/spu_adpcm.py",
+      "git_blob_sha": "6a80153bba52c96c4d9b296bd9eb3edf6fcde302"
+    },
+    {
+      "path": "srwf-code-recovery/tools/spu_loop_resample.py",
+      "bytes": 3185,
+      "sha256": "6e5e64cf3223da168c215ee42a20706ba2b9d576532519bfed5a8f3cbaa91b8e",
+      "origin": "published-main",
+      "repository_path": "tools/spu_loop_resample.py",
+      "git_blob_sha": "3ec646daa75d0c9c8b8387c00df60512b45b4f22"
+    },
+    {
+      "path": "srwf-code-recovery/tools/ss_analysis_sequences.py",
+      "bytes": 6049,
+      "sha256": "0d7d627f1e60a16f2b89a043b70752f7d8feb6c5b54d53402e606a4e960ece78",
+      "origin": "published-main",
+      "repository_path": "tools/ss_analysis_sequences.py",
+      "git_blob_sha": "582bc114ab309657aa2b408efab866672437c431"
+    },
+    {
+      "path": "srwf-code-recovery/tools/ss_analysis_tones.py",
+      "bytes": 5938,
+      "sha256": "ef511280f513a7b4893ff90bdec244e346dc2b48dc30e9e30b19e3dae0de07fb",
+      "origin": "published-main",
+      "repository_path": "tools/ss_analysis_tones.py",
+      "git_blob_sha": "7d0bd1d1f343f7933278b345a7cfbdc8b6a12d37"
+    },
+    {
+      "path": "srwf-code-recovery/tools/ss_control_analysis.py",
+      "bytes": 14578,
+      "sha256": "254861f12e0d885dd17e74759017dff6301e62c4d5f39999b3e47547e7e627ff",
+      "origin": "published-main",
+      "repository_path": "tools/ss_control_analysis.py",
+      "git_blob_sha": "07b728560d5d3191c99fed00210c229760b44fb5"
+    },
+    {
+      "path": "srwf-code-recovery/tools/ss_convert_layers.py",
+      "bytes": 5781,
+      "sha256": "23a7f92b1baf890a65e7b96c3ba41fb38746e32100ad452bd69b8e4d00490402",
+      "origin": "published-main",
+      "repository_path": "tools/ss_convert_layers.py",
+      "git_blob_sha": "9e18764068f45d12cd72f438b59624fff583d14e"
+    },
+    {
+      "path": "srwf-code-recovery/tools/ss_envelope_plan.py",
+      "bytes": 10321,
+      "sha256": "c8ba0aaa6d857f731876eb98a13b1c491cd816181e33f7a8166e7dce3aa5bbe4",
+      "origin": "published-main",
+      "repository_path": "tools/ss_envelope_plan.py",
+      "git_blob_sha": "578b172daf2cce4235697792821c7281a0a5b1f0"
+    },
+    {
+      "path": "srwf-code-recovery/tools/ss_layer_plan.py",
+      "bytes": 6105,
+      "sha256": "c79510a073142ece710035989f38d260ad4ed474649b030c81839013c44c28d1",
+      "origin": "published-main",
+      "repository_path": "tools/ss_layer_plan.py",
+      "git_blob_sha": "e9b01036a7d7627744e3dce9e7ec07ce53806a37"
+    },
+    {
+      "path": "srwf-code-recovery/tools/ss_native_timing_fit.py",
+      "bytes": 1799,
+      "sha256": "83c63a10e04f7814287079eef3d8422973f277c3be9ae04f405322793c0356ae",
+      "origin": "published-main",
+      "repository_path": "tools/ss_native_timing_fit.py",
+      "git_blob_sha": "8fbe797c2569798cbbe35a226ddb87d5f61dec41"
+    },
+    {
+      "path": "srwf-code-recovery/tools/ss_reference_envelope.py",
+      "bytes": 3685,
+      "sha256": "554a40e26169fed755787b0f65cc9400def917b275c4266b1297d915b0f32ba7",
+      "origin": "published-main",
+      "repository_path": "tools/ss_reference_envelope.py",
+      "git_blob_sha": "3fe762289544c8e9a061a7ba16dd803ac42abf50"
+    },
+    {
+      "path": "srwf-code-recovery/tools/trial_identity.py",
+      "bytes": 1532,
+      "sha256": "f34ca7976822294b86acc8480a721e97b4b0b232d6df81782204395b0b3888db",
+      "origin": "published-main",
+      "repository_path": "tools/trial_identity.py",
+      "git_blob_sha": "18843535a453705ebca06a3afa8eb10c54f8ece0"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/common-batch-v4/record9.py",
+      "bytes": 4961,
+      "sha256": "3d3e953619ca3ac95473ec75753194b6cb912c8a3b4593ae0e3b9167139805b3",
+      "origin": "new"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/common-batch-v4/run.py",
+      "bytes": 3431,
+      "sha256": "342b47012467c575be4e0edd347ac7f4c0b9ee8ca5c9e93f6f35c7c90943fed5",
+      "origin": "new"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/common_pipeline.py",
+      "bytes": 20058,
+      "sha256": "6dffbb4bd17a446eaa6a70cae651d83a47ed6c3a7f7ac82412658d6b076a4e38",
+      "origin": "published-main",
+      "repository_path": "private/astra_common_converter_checkpoint/files/srwf-recovery/private/astra-common-converter/common_pipeline.py",
+      "git_blob_sha": "cb2e5794a63bafe916d7704abf6378737adf8f44"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/effects/effect_routing.py",
+      "bytes": 2483,
+      "sha256": "f371d9f4de9f0d680524c41f83c2e92090d7ee5a8f6de04f196ee869b2872840",
+      "origin": "published-main",
+      "repository_path": "private/astra_common_converter_checkpoint/files/srwf-recovery/private/astra-common-converter/effects/effect_routing.py",
+      "git_blob_sha": "6e2c55e953addf978579bc432e21c68b71410eaf"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/effects/effects.py",
+      "bytes": 1439,
+      "sha256": "ad2a11cb798c5d9227975f505469afb2eac1b334363e63c25b4d7bb081234df2",
+      "origin": "published-main",
+      "repository_path": "private/astra_common_converter_checkpoint/files/srwf-recovery/private/astra-common-converter/effects/effects.py",
+      "git_blob_sha": "033c0f89a04f5a6be680024dd2b1d8e73512c7a1"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/envelope/common_envelope.py",
+      "bytes": 10833,
+      "sha256": "eeba6d569bc186931091aee206c1b703436e11759c915921265f4e59a27c7f13",
+      "origin": "published-main",
+      "repository_path": "private/astra_common_converter_checkpoint/files/srwf-recovery/private/astra-common-converter/envelope/common_envelope.py",
+      "git_blob_sha": "89ec1f9e0e218cbd3b209f0249376cd018117bef"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/high_pitch/high_pitch.py",
+      "bytes": 6223,
+      "sha256": "214e608cd5f4056ca95daf91c94d7349a30458a6e258a0a93517ffcc9d9a7121",
+      "origin": "published-main",
+      "repository_path": "private/astra_common_converter_checkpoint/files/srwf-recovery/private/astra-common-converter/high_pitch/high_pitch.py",
+      "git_blob_sha": "adf871fc8b746eedd1561a0d42bbd0e288a1b07f"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/high_pitch/integrate_candidate.py",
+      "bytes": 8328,
+      "sha256": "74223ef3d123a00dcbc918ba2abcd0ffede5753824f2890bcd6546f5aecbe5f3",
+      "origin": "published-main",
+      "repository_path": "private/astra_common_converter_checkpoint/files/srwf-recovery/private/astra-common-converter/high_pitch/integrate_candidate.py",
+      "git_blob_sha": "6c2971ef94a489e38bc71e5eeba9b4cef2f4d46a"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/pingpong/pingpong_candidate.py",
+      "bytes": 6593,
+      "sha256": "78cd7c440ec57b0047e129c40592afd6995ac76c16b6fd9b7aaf4f70d35c9dea",
+      "origin": "published-main",
+      "repository_path": "private/astra_common_converter_checkpoint/files/srwf-recovery/private/astra-common-converter/pingpong/pingpong_candidate.py",
+      "git_blob_sha": "4e6d4853b2e468de78758983f202b0662bfbecd3"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/rr0-gate-lowering/SOURCE_MANIFEST.json",
+      "bytes": 1751,
+      "sha256": "2014e82cf789ce791486023e21456d68b500d53c8c815f4557a7eb1bcabf3de7",
+      "origin": "new"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/rr0-gate-lowering/rr0_gate_lowering.py",
+      "bytes": 13417,
+      "sha256": "0e225a7f0bfd9e7c4067c60c42c0dca4704aeeafd8b18cbafe2ac121d2560269",
+      "origin": "new"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/rr0-gate-lowering/test_lowering.py",
+      "bytes": 6118,
+      "sha256": "06937d0daf1f986d93db2cac48d396e8c9730c25f4d575287ccedb5badc5f819",
+      "origin": "new"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/rr0-profile-candidate/README.md",
+      "bytes": 5978,
+      "sha256": "8e8680dcbf365f95fb9be2cda23f2bae4bc17c184c566168e0e948dfd6832d71",
+      "origin": "new"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/rr0-profile-candidate/REPORT.json",
+      "bytes": 3136,
+      "sha256": "5a0116d92d5fdf65dbae8acd8f400143efa5eade3fdf9669fe8f101dc5d6acbc",
+      "origin": "new"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/rr0-profile-candidate/SOURCE_MANIFEST.json",
+      "bytes": 1430,
+      "sha256": "15e2183e9c531149a88fb46ef0b457bff4ae69bdbb7e15663bc8daab46da6689",
+      "origin": "new"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/rr0-profile-candidate/example-result.json",
+      "bytes": 2980,
+      "sha256": "91ba69768f7ef508fcd990c4778ac9124fc4f812ed5eb63881f4b6b1c9130cd7",
+      "origin": "new"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/rr0-profile-candidate/example.py",
+      "bytes": 3664,
+      "sha256": "2e82cca16433b13666a526ff572466482740cda8e2a6ef7e09cf40c0044419bf",
+      "origin": "new"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/rr0-profile-candidate/rr0_profile_candidate.py",
+      "bytes": 12983,
+      "sha256": "f06121ffc57c6f9675347bab4e6ac58bdac83d8930ac4e487590f5164d4dbd86",
+      "origin": "new"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/rr0-profile-candidate/test.log",
+      "bytes": 1531,
+      "sha256": "7c0df90567466784cf2fb1ef3111f2c95bd214984442ba5e05d14225eca9a31d",
+      "origin": "new"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/rr0-profile-candidate/test_rr0_profile.py",
+      "bytes": 4627,
+      "sha256": "58cde69cc9bf3b6c1e8d7c00c3453758df4762a683e730ad20a4521fd71b3460",
+      "origin": "new"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/rr0-profile-candidate/verify_stage.py",
+      "bytes": 3146,
+      "sha256": "814d74642be34eecaadf21c151c4a84f89b6c12b8bd7dd3960a110da0a9a643b",
+      "origin": "new"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/special_samples.py",
+      "bytes": 6458,
+      "sha256": "42685c209e2ad75379960cd1538da168b5af631d901929dd4eea7fef91551cf7",
+      "origin": "published-main",
+      "repository_path": "private/astra_common_converter_checkpoint/files/srwf-recovery/private/astra-common-converter/special_samples.py",
+      "git_blob_sha": "e308501776f86adcdf9067cfdd0096f8e2975219"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/velocity/velocity.py",
+      "bytes": 2392,
+      "sha256": "aedfd19409afa68abdbbe9b9e30eb47aaed512951ced02677c3bcf1803a7ed6c",
+      "origin": "published-main",
+      "repository_path": "private/astra_common_converter_checkpoint/files/srwf-recovery/private/astra-common-converter/velocity/velocity.py",
+      "git_blob_sha": "c5dd96bcd3e96da965662d4ada47789d4c046ac1"
+    }
+  ],
+  "scope": "Converter closure only, original two inputs; no old private cache supplied",
+  "base_main": "e06d8c2b613224ae79419c00b52451f5f2c46b0e",
+  "base_tree": "9d56c6d30cdd28187f25b1d5ab412d3808ab67e4",
+  "checkpoint95_manifest": "d4822680726b4646f2cbc48d9ac99ae6c9fabb050de15c87d4c24b6bac44fb87",
+  "runtime43_manifest": "e468609928d5f2f0013f6981648b7a302fadb9dfb11d8ef883d6c42373a59b89",
+  "existing_95_all94_payload_hashes_match_workspace": true,
+  "existing_core_features": "loop/resample/ADPCM, high-key, zero-LEA/pingpong, velocity and envelope are exact published-main bytes",
+  "source_lock_sha256": "168a9af05f079110b527fdb6307a02279e3a494f38cea73e57280aa23000432e",
+  "source_file_count": 45,
+  "restored_source_and_lock_files": 47,
+  "external_prerequisites": {
+    "python": "3.12.14 tested; Python3 required",
+    "numpy": "2.3.5 exact tested version required; existing installation only"
+  },
+  "original_input_sha256": {
+    "BGM.BIN": "97730ba414106bc115bc431be096371562e403b5214b3334d44b2acd424b7131",
+    "SDDRVS.TSK": "59301df626b9d2ed95f6dfe2ea7a9241f3602338cda00012bda6b8b397a76da8"
+  },
+  "runtime43_relationship": "Not needed to run converter; immutable separate runtime checkpoint consumes identical regenerated v4 record files",
+  "historical_entry_limit": "Original RR0 profile full payload verification retained; historical whole-stage resealing elsewhere not claimed"
+}

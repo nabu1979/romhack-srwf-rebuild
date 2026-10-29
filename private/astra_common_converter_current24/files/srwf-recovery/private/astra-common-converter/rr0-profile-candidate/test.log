@@ -1,0 +1,15 @@
+test_actual_terminal_payload_corruption_refused (test_rr0_profile.ProfileGuardTests.test_actual_terminal_payload_corruption_refused) ... ok
+test_exact_mode_and_other_record_refused_before_builder (test_rr0_profile.ProfileGuardTests.test_exact_mode_and_other_record_refused_before_builder) ... ok
+test_explicit_parent_contract_and_words (test_rr0_profile.ProfileGuardTests.test_explicit_parent_contract_and_words) ... ok
+test_missing_certified_key_consumption_refused (test_rr0_profile.ProfileGuardTests.test_missing_certified_key_consumption_refused) ... ok
+test_mutated_compiler_certificate_and_gate_refused (test_rr0_profile.ProfileGuardTests.test_mutated_compiler_certificate_and_gate_refused) ... ok
+test_no_default_force_policy_and_unknown_policy_refused (test_rr0_profile.ProfileGuardTests.test_no_default_force_policy_and_unknown_policy_refused) ... ok
+test_no_keyfit_only_or_original_gate_admission (test_rr0_profile.ProfileGuardTests.test_no_keyfit_only_or_original_gate_admission) ... ok
+test_non_rr0_fallback_exact_and_legacy_rr0_still_refuses (test_rr0_profile.ProfileGuardTests.test_non_rr0_fallback_exact_and_legacy_rr0_still_refuses) ... ok
+test_source_tone_and_fixed_pitch_refused (test_rr0_profile.ProfileGuardTests.test_source_tone_and_fixed_pitch_refused) ... ok
+test_stale_profile_stream_plan_and_contract_rejected (test_rr0_profile.ProfileGuardTests.test_stale_profile_stream_plan_and_contract_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 6.663s
+
+OK

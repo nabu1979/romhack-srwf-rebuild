@@ -1,0 +1,57 @@
+{
+  "status": "PASS_ORIGINAL_ONLY_ALL65_V4_REGENERATION",
+  "source_lock_sha256": "168a9af05f079110b527fdb6307a02279e3a494f38cea73e57280aa23000432e",
+  "source_files": 47,
+  "original_input_files": 2,
+  "prior_cache_or_outputs_supplied": false,
+  "sample_conversion_passes": 62,
+  "sample_conversion_expected_rejections": [
+    7,
+    8,
+    61
+  ],
+  "registrations": 65,
+  "profiles": 65,
+  "staged_vabs": 51,
+  "encoded_streams": 126,
+  "layer_notes": 268911,
+  "full_record_files_identical": 1186,
+  "rr0_tests": "original frozen lowering/profile tests passed",
+  "seconds": 417.833,
+  "source_and_original_inputs_unchanged": true,
+  "limits": [
+    "Conditional candidate conversion, not game/media/timing/audio acceptance.",
+    "Record9 target callback735/displacement1470 and fastest-linear forced-stop remain explicit unmeasured conditions.",
+    "14 source DSP buses2/4 remain unstaged; bus1 EON approximation remains.",
+    "Original RR0 helper whole-manifest guard is retained unchanged, including its small finite historical evidence payload."
+  ],
+  "rr0_lowering_tests": 12,
+  "rr0_profile_tests": 10,
+  "contract": {
+    "status": "PASS_CURRENT_CONVERTER_CONTRACT",
+    "checks": [
+      "invalid relative/type/absolute source paths refused",
+      "existing output refused before private input or conversion",
+      "production source mutation refused before output allocation",
+      "lock mutation refused before parsing or private reads",
+      "generated record symlink/directory refused"
+    ],
+    "private_originals_or_cache_copied": false,
+    "external_operations": false
+  },
+  "absent_initial_paths": [
+    "srwf-recovery/private/toolchain",
+    "sfc-live-contract-20261009",
+    "srwf-recovery/private/rebuild-baseline",
+    "srwf-recovery/private/ps-original-recovery",
+    "srwf-recovery/private/astra-common-converter/common-candidate-batch-v3",
+    "srwf-recovery/private/astra-common-converter/common-candidate-batch-v4",
+    "srwf-recovery/private/timer-all65-drybuild"
+  ],
+  "all_original_input_hashes_rechecked_after": true,
+  "runtime43_manifest_and_all42_payloads_unchanged": true,
+  "expected_14_failures_exact_stage": "staged_vab",
+  "expected_14_failures_exact_reason": "unreviewed effect bus",
+  "raw_run_report_sha256": "00abeed647f257146796834ede860acdfae6699c81cb96538993cb10ba4c77b3",
+  "not_complete_game_or_audio_approval": true
+}

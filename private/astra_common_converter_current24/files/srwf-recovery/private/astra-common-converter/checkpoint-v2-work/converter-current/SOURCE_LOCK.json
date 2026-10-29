@@ -1,0 +1,236 @@
+{
+  "schema": "srwf-converter-current-source-lock-v1",
+  "numpy_version": "2.3.5",
+  "files": [
+    {
+      "path": "srwf-code-recovery/tools/audit_layer_profile_coverage.py",
+      "bytes": 3597,
+      "sha256": "23a2846359e3168244407276bccc796e166f3d43213b23bfcb9b641aa11c4139"
+    },
+    {
+      "path": "srwf-code-recovery/tools/layer_loop_profile.py",
+      "bytes": 2526,
+      "sha256": "cbe5183dc49c1ad524776a0d3acc17f335e557fb20123723db2b47f78ade37dc"
+    },
+    {
+      "path": "srwf-code-recovery/tools/layer_note_stream.py",
+      "bytes": 4704,
+      "sha256": "6c73a91204cc4d0c5bf9e03accab9cc31459f0a47bde57a25efc2f1ea132e2d8"
+    },
+    {
+      "path": "srwf-code-recovery/tools/layer_score.py",
+      "bytes": 7216,
+      "sha256": "2d367bb6d7eb7534a5827270bd0d3184a053a280912dfaf3c595e2454dbd6f4e"
+    },
+    {
+      "path": "srwf-code-recovery/tools/layer_vab.py",
+      "bytes": 3590,
+      "sha256": "0a3260ed4a1466076d3e7105df217fd2940cdf5f71ab949fe828f61abe8c2428"
+    },
+    {
+      "path": "srwf-code-recovery/tools/pack_trial_score.py",
+      "bytes": 7755,
+      "sha256": "8eaf358ddeb716bf9748d095701a89089c5513fdb8e3933a9cd32ab425abc1be"
+    },
+    {
+      "path": "srwf-code-recovery/tools/scsp_loop_boundary.py",
+      "bytes": 1690,
+      "sha256": "e5f29ae048fb927b0ef89c6e63d3987e97dab07ea7c3e43a3b8b3c60c0909ddc"
+    },
+    {
+      "path": "srwf-code-recovery/tools/source_tempo_state.py",
+      "bytes": 2884,
+      "sha256": "586dde81258ce6818a908fc79de3ccf9e087e973b2217e365b9288e7b41daf62"
+    },
+    {
+      "path": "srwf-code-recovery/tools/spu_adpcm.py",
+      "bytes": 5074,
+      "sha256": "d820e8a5af02aa4bb296764893175e421a33413868bde339d35fd4d3788e2f24"
+    },
+    {
+      "path": "srwf-code-recovery/tools/spu_loop_resample.py",
+      "bytes": 3185,
+      "sha256": "6e5e64cf3223da168c215ee42a20706ba2b9d576532519bfed5a8f3cbaa91b8e"
+    },
+    {
+      "path": "srwf-code-recovery/tools/ss_analysis_sequences.py",
+      "bytes": 6049,
+      "sha256": "0d7d627f1e60a16f2b89a043b70752f7d8feb6c5b54d53402e606a4e960ece78"
+    },
+    {
+      "path": "srwf-code-recovery/tools/ss_analysis_tones.py",
+      "bytes": 5938,
+      "sha256": "ef511280f513a7b4893ff90bdec244e346dc2b48dc30e9e30b19e3dae0de07fb"
+    },
+    {
+      "path": "srwf-code-recovery/tools/ss_control_analysis.py",
+      "bytes": 14578,
+      "sha256": "254861f12e0d885dd17e74759017dff6301e62c4d5f39999b3e47547e7e627ff"
+    },
+    {
+      "path": "srwf-code-recovery/tools/ss_convert_layers.py",
+      "bytes": 5781,
+      "sha256": "23a7f92b1baf890a65e7b96c3ba41fb38746e32100ad452bd69b8e4d00490402"
+    },
+    {
+      "path": "srwf-code-recovery/tools/ss_envelope_plan.py",
+      "bytes": 10321,
+      "sha256": "c8ba0aaa6d857f731876eb98a13b1c491cd816181e33f7a8166e7dce3aa5bbe4"
+    },
+    {
+      "path": "srwf-code-recovery/tools/ss_layer_plan.py",
+      "bytes": 6105,
+      "sha256": "c79510a073142ece710035989f38d260ad4ed474649b030c81839013c44c28d1"
+    },
+    {
+      "path": "srwf-code-recovery/tools/ss_native_timing_fit.py",
+      "bytes": 1799,
+      "sha256": "83c63a10e04f7814287079eef3d8422973f277c3be9ae04f405322793c0356ae"
+    },
+    {
+      "path": "srwf-code-recovery/tools/ss_reference_envelope.py",
+      "bytes": 3685,
+      "sha256": "554a40e26169fed755787b0f65cc9400def917b275c4266b1297d915b0f32ba7"
+    },
+    {
+      "path": "srwf-code-recovery/tools/trial_identity.py",
+      "bytes": 1532,
+      "sha256": "f34ca7976822294b86acc8480a721e97b4b0b232d6df81782204395b0b3888db"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/checkpoint-v2-work/converter-current/GOLDEN.json",
+      "bytes": 25003,
+      "sha256": "ba43f6c23b8c08eff5060101971c62d5ca37228bd7aba061661f5f36db1f19e6"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/checkpoint-v2-work/converter-current/cache_worker.py",
+      "bytes": 1961,
+      "sha256": "8deada3f7a2c004cb3a1a6661f3fe56c5f32db5710f9596e64216cd5b88b03d6"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/checkpoint-v2-work/converter-current/run.py",
+      "bytes": 7653,
+      "sha256": "9706a124d03e42e34840fa12ff746c23701983ed6fc3500f51991177bc2dfcf8"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/common-batch-v4/record9.py",
+      "bytes": 4961,
+      "sha256": "3d3e953619ca3ac95473ec75753194b6cb912c8a3b4593ae0e3b9167139805b3"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/common-batch-v4/run.py",
+      "bytes": 3431,
+      "sha256": "342b47012467c575be4e0edd347ac7f4c0b9ee8ca5c9e93f6f35c7c90943fed5"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/common_pipeline.py",
+      "bytes": 20058,
+      "sha256": "6dffbb4bd17a446eaa6a70cae651d83a47ed6c3a7f7ac82412658d6b076a4e38"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/effects/effect_routing.py",
+      "bytes": 2483,
+      "sha256": "f371d9f4de9f0d680524c41f83c2e92090d7ee5a8f6de04f196ee869b2872840"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/effects/effects.py",
+      "bytes": 1439,
+      "sha256": "ad2a11cb798c5d9227975f505469afb2eac1b334363e63c25b4d7bb081234df2"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/envelope/common_envelope.py",
+      "bytes": 10833,
+      "sha256": "eeba6d569bc186931091aee206c1b703436e11759c915921265f4e59a27c7f13"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/high_pitch/high_pitch.py",
+      "bytes": 6223,
+      "sha256": "214e608cd5f4056ca95daf91c94d7349a30458a6e258a0a93517ffcc9d9a7121"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/high_pitch/integrate_candidate.py",
+      "bytes": 8328,
+      "sha256": "74223ef3d123a00dcbc918ba2abcd0ffede5753824f2890bcd6546f5aecbe5f3"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/pingpong/pingpong_candidate.py",
+      "bytes": 6593,
+      "sha256": "78cd7c440ec57b0047e129c40592afd6995ac76c16b6fd9b7aaf4f70d35c9dea"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/rr0-gate-lowering/SOURCE_MANIFEST.json",
+      "bytes": 1751,
+      "sha256": "2014e82cf789ce791486023e21456d68b500d53c8c815f4557a7eb1bcabf3de7"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/rr0-gate-lowering/rr0_gate_lowering.py",
+      "bytes": 13417,
+      "sha256": "0e225a7f0bfd9e7c4067c60c42c0dca4704aeeafd8b18cbafe2ac121d2560269"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/rr0-gate-lowering/test_lowering.py",
+      "bytes": 6118,
+      "sha256": "06937d0daf1f986d93db2cac48d396e8c9730c25f4d575287ccedb5badc5f819"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/rr0-profile-candidate/README.md",
+      "bytes": 5978,
+      "sha256": "8e8680dcbf365f95fb9be2cda23f2bae4bc17c184c566168e0e948dfd6832d71"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/rr0-profile-candidate/REPORT.json",
+      "bytes": 3136,
+      "sha256": "5a0116d92d5fdf65dbae8acd8f400143efa5eade3fdf9669fe8f101dc5d6acbc"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/rr0-profile-candidate/SOURCE_MANIFEST.json",
+      "bytes": 1430,
+      "sha256": "15e2183e9c531149a88fb46ef0b457bff4ae69bdbb7e15663bc8daab46da6689"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/rr0-profile-candidate/example-result.json",
+      "bytes": 2980,
+      "sha256": "91ba69768f7ef508fcd990c4778ac9124fc4f812ed5eb63881f4b6b1c9130cd7"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/rr0-profile-candidate/example.py",
+      "bytes": 3664,
+      "sha256": "2e82cca16433b13666a526ff572466482740cda8e2a6ef7e09cf40c0044419bf"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/rr0-profile-candidate/rr0_profile_candidate.py",
+      "bytes": 12983,
+      "sha256": "f06121ffc57c6f9675347bab4e6ac58bdac83d8930ac4e487590f5164d4dbd86"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/rr0-profile-candidate/test.log",
+      "bytes": 1531,
+      "sha256": "7c0df90567466784cf2fb1ef3111f2c95bd214984442ba5e05d14225eca9a31d"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/rr0-profile-candidate/test_rr0_profile.py",
+      "bytes": 4627,
+      "sha256": "58cde69cc9bf3b6c1e8d7c00c3453758df4762a683e730ad20a4521fd71b3460"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/rr0-profile-candidate/verify_stage.py",
+      "bytes": 3146,
+      "sha256": "814d74642be34eecaadf21c151c4a84f89b6c12b8bd7dd3960a110da0a9a643b"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/special_samples.py",
+      "bytes": 6458,
+      "sha256": "42685c209e2ad75379960cd1538da168b5af631d901929dd4eea7fef91551cf7"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/velocity/velocity.py",
+      "bytes": 2392,
+      "sha256": "aedfd19409afa68abdbbe9b9e30eb47aaed512951ced02677c3bcf1803a7ed6c"
+    }
+  ],
+  "scope": "Original two inputs plus exact authored sources; regenerate private sample cache then run unchanged frozen v4/frontend/RR0 certificate implementation",
+  "original_rr0_profile_manifest_sha256": "15e2183e9c531149a88fb46ef0b457bff4ae69bdbb7e15663bc8daab46da6689",
+  "original_rr0_lowering_manifest_sha256": "2014e82cf789ce791486023e21456d68b500d53c8c815f4557a7eb1bcabf3de7",
+  "base_main": "e06d8c2b613224ae79419c00b52451f5f2c46b0e",
+  "base_tree": "9d56c6d30cdd28187f25b1d5ab412d3808ab67e4"
+}

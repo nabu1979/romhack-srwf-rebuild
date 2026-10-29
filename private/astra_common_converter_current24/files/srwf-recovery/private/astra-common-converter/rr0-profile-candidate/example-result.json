@@ -1,0 +1,66 @@
+{
+  "certificate": {
+    "status": "CONDITIONAL_RR0_GATE_LOWERED_PROFILE_NOT_GAME_READY",
+    "record": 9,
+    "force_release_policy": "force-stop-fastest-linear-shift0-v1-candidate",
+    "target_contract": {
+      "target_callback_min_samples": 735,
+      "kon_to_koff_delay_max_samples": 1470,
+      "extra_callback_margin": 0,
+      "updates_numerator": 44100,
+      "updates_denominator": 5280
+    },
+    "lowering_certificate_sha256": "9ef80bd1110c4c77adcbe789c800e01a49577bd8a58528d13f2be09699cd87fa",
+    "original_plans_sha256": "94f5b5d9cafa8363b84f8aba9ae68a61ba10bc406f8d2f1c022ce7e5d38b22f8",
+    "frozen_lowering_manifest_sha256": "2014e82cf789ce791486023e21456d68b500d53c8c815f4557a7eb1bcabf3de7",
+    "identities": [
+      {
+        "region": 0,
+        "source_region": 0,
+        "key": 36,
+        "source_pitch": 30720,
+        "target_pitch": 2048,
+        "sample_sha256": "6f44efbfa7b428368e9c9c07f93864e0eb248bef7dc7e35c62683dcb434c0a79"
+      },
+      {
+        "region": 9,
+        "source_region": 9,
+        "key": 60,
+        "source_pitch": 28672,
+        "target_pitch": 1024,
+        "sample_sha256": "9629d5dedb91bc588db450947e897d5f49ca3b58731fcd9a2022e0574ca7ff91"
+      }
+    ],
+    "adsr1": 3327,
+    "adsr2": 24512,
+    "physical_timing_accepted": false,
+    "audio_accepted": false,
+    "force_release_host_model_samples": 2,
+    "force_release_hardware_verified": false,
+    "limits": [
+      "Declared P/H/extra are not measured physical timing guarantees.",
+      "Source attack18 vs target19 samples and small native decay transition differ; not bit-exact source envelope.",
+      "No RR31 infinite-release substitution; source RR0 target is not fitted to finite RR.",
+      "Fastest linear release can click on forced interruption; no auditory acceptance.",
+      "Native allocator/SE coexistence and actual Close/transition behavior are not established by profile creation."
+    ],
+    "artifact_fingerprints": {
+      "profile": "def500c25f14de608980a157b26c7f572f7fa1114905b97cb7d8852e9f7194b3",
+      "lowered_plans": "50e057e5aba0d010327613ad8b5c9c70ab729973d3814308c4a7d5b37bd0378c",
+      "stream_profile": "62f90e33726051a0838d7d895360f639e95cfac05737a0d344d7447110ac012c",
+      "first_sfsc": "c4c4b5bd6d6687e1ed65de0cf434f1d138a2fca8d63d2a2f2af31d914e4b807b",
+      "first_groups": "0787e955e255534c3bb6e5616d3a763a0c7293d7b342e23725c9f4d6ad93216c",
+      "first_silent": "b29d67115a7868cfc3406e3bc95e30a14628f09b3097330e94fed13e0621f200",
+      "steady_sfsc": "3f0fb309f22e98e5c98c06c3c0bd1047c492491f142e6763b83c6bae28c69523",
+      "steady_groups": "e8b8919d68cf4d7931a57446a82be45c09b61a033dedab58dc57b520cadec31e",
+      "steady_silent": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "certificate_digest": "be6d081400bd911691bd9b735f9b31871522048e41d8b20a870bc026c9456057"
+  },
+  "profile_keyfits": 160,
+  "profile_regions": 25,
+  "streams": {
+    "first": 34740,
+    "steady": 34125
+  }
+}

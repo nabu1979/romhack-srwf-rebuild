@@ -1,0 +1,84 @@
+{
+  "status": "PASS_OPT_IN_PROFILE_CERTIFICATE_GUARDS_NOT_GAME_OR_PHYSICAL_TIMING_ACCEPTANCE",
+  "guard_tests": 10,
+  "record": 9,
+  "profile_regions": 25,
+  "keyfits": 160,
+  "certified_rr0_keyfits": 2,
+  "unchanged_fallback_keyfits": 158,
+  "legacy_rr0_refusal_preserved": true,
+  "exact_mode_refused": true,
+  "force_release_policy": "force-stop-fastest-linear-shift0-v1-candidate",
+  "target_contract": {
+    "target_callback_min_samples": 735,
+    "kon_to_koff_delay_max_samples": 1470,
+    "extra_callback_margin": 0,
+    "updates_numerator": 44100,
+    "updates_denominator": 5280
+  },
+  "physical_timing_accepted": false,
+  "audio_accepted": false,
+  "frozen_stages_verified": {
+    "rr0-gate-lowering": {
+      "manifest_sha256": "2014e82cf789ce791486023e21456d68b500d53c8c815f4557a7eb1bcabf3de7",
+      "verified_files": 10
+    },
+    "runtime_rr0": {
+      "manifest_sha256": "f4be9aa07a24e020768095dd46bd33ae1676a9855afbdd2c7d535e0949e09f4c",
+      "verified_files": 34
+    }
+  },
+  "frozen_envelope_verified": true,
+  "dependencies": [
+    {
+      "path": "srwf-recovery/private/astra-common-converter/common_pipeline.py",
+      "sha256": "6dffbb4bd17a446eaa6a70cae651d83a47ed6c3a7f7ac82412658d6b076a4e38"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/envelope/common_envelope.py",
+      "sha256": "eeba6d569bc186931091aee206c1b703436e11759c915921265f4e59a27c7f13"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/velocity/velocity.py",
+      "sha256": "aedfd19409afa68abdbbe9b9e30eb47aaed512951ced02677c3bcf1803a7ed6c"
+    },
+    {
+      "path": "srwf-recovery/private/astra-common-converter/rr0-gate-lowering/rr0_gate_lowering.py",
+      "sha256": "0e225a7f0bfd9e7c4067c60c42c0dca4704aeeafd8b18cbafe2ac121d2560269"
+    },
+    {
+      "path": "srwf-code-recovery/tools/ss_analysis_tones.py",
+      "sha256": "ef511280f513a7b4893ff90bdec244e346dc2b48dc30e9e30b19e3dae0de07fb"
+    },
+    {
+      "path": "srwf-code-recovery/tools/ss_control_analysis.py",
+      "sha256": "254861f12e0d885dd17e74759017dff6301e62c4d5f39999b3e47547e7e627ff"
+    },
+    {
+      "path": "srwf-code-recovery/tools/ss_envelope_plan.py",
+      "sha256": "c8ba0aaa6d857f731876eb98a13b1c491cd816181e33f7a8166e7dce3aa5bbe4"
+    },
+    {
+      "path": "srwf-code-recovery/tools/ss_native_timing_fit.py",
+      "sha256": "83c63a10e04f7814287079eef3d8422973f277c3be9ae04f405322793c0356ae"
+    },
+    {
+      "path": "srwf-code-recovery/tools/ss_reference_envelope.py",
+      "sha256": "554a40e26169fed755787b0f65cc9400def917b275c4266b1297d915b0f32ba7"
+    },
+    {
+      "path": "srwf-code-recovery/tools/source_tempo_state.py",
+      "sha256": "586dde81258ce6818a908fc79de3ccf9e087e973b2217e365b9288e7b41daf62"
+    },
+    {
+      "path": "srwf-code-recovery/tools/layer_note_stream.py",
+      "sha256": "6c73a91204cc4d0c5bf9e03accab9cc31459f0a47bde57a25efc2f1ea132e2d8"
+    },
+    {
+      "path": "srwf-code-recovery/tools/layer_score.py",
+      "sha256": "2d367bb6d7eb7534a5827270bd0d3184a053a280912dfaf3c595e2454dbd6f4e"
+    }
+  ],
+  "generated_game_assets_written": false,
+  "external_save": false
+}

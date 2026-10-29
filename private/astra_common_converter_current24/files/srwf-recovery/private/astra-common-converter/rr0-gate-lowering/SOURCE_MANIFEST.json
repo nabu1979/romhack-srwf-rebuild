@@ -1,0 +1,62 @@
+{
+  "status": "SOURCE_STAGE_ONLY_NO_PUBLICATION_AUTHORIZATION",
+  "count": 10,
+  "excludes": [
+    "generated/ derived private score/provenance fixtures",
+    "build/ executables",
+    "core dumps",
+    "ROM/BIOS/PCM/ADPCM/VAB/media/audio"
+  ],
+  "files": [
+    {
+      "path": "DEPENDENCIES.json",
+      "bytes": 1995,
+      "sha256": "60028f2a17afb671e0a77c8f52876c60abc88dc8724990c4a694edf4b1c2e3bb"
+    },
+    {
+      "path": "README.md",
+      "bytes": 9487,
+      "sha256": "ad55f6673390230c208c78de2a0de86d92747896c91b6279b9fab35a246dcd24"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 16486,
+      "sha256": "72fb3644267fc6f062a738f8c5456c70796e30f8f9823d0866d0f61eeb943c65"
+    },
+    {
+      "path": "check.log",
+      "bytes": 2456,
+      "sha256": "8d38febf54e493e1c0e4b7df64c3d75ad362367e16d7a2af7e2803d872196e8d"
+    },
+    {
+      "path": "check.sh",
+      "bytes": 902,
+      "sha256": "ec5d8c7250f95b29099cce6200a924fe3f66ef7985c779a6a669cd65e1e399fe"
+    },
+    {
+      "path": "clock_proof.c",
+      "bytes": 7528,
+      "sha256": "dd4aa678a42ab3513f829893e7568d59633786cc599efd665b467eae0049cccc"
+    },
+    {
+      "path": "rr0_gate_lowering.py",
+      "bytes": 13417,
+      "sha256": "0e225a7f0bfd9e7c4067c60c42c0dca4704aeeafd8b18cbafe2ac121d2560269"
+    },
+    {
+      "path": "test_lowering.py",
+      "bytes": 6118,
+      "sha256": "06937d0daf1f986d93db2cac48d396e8c9730c25f4d575287ccedb5badc5f819"
+    },
+    {
+      "path": "validate_record9.py",
+      "bytes": 9847,
+      "sha256": "37d3c0f61ea383adefe60f89493032411128c389af303c97befed0dd6f7a5fa6"
+    },
+    {
+      "path": "verify_stage.py",
+      "bytes": 2838,
+      "sha256": "13b09f1df5e533fd9bc9b22a0094f305b96eb3649a065b863dc2f6477f8e538c"
+    }
+  ]
+}
