@@ -1,0 +1,101 @@
+{
+  "status": "PASS_RECONSTRUCTED_CALLBACK_HOST",
+  "lifecycle": [
+    "common-v2 scenario 0 PASS calls=12 reentry=12 generation=2\n",
+    "common-v2 scenario 1 PASS calls=1 reentry=0 generation=1\n",
+    "common-v2 scenario 2 PASS calls=1 reentry=0 generation=1\n",
+    "common-v2 scenario 3 PASS calls=1 reentry=0 generation=1\n",
+    "common-v2 scenario 4 PASS calls=1 reentry=0 generation=1\n"
+  ],
+  "cases": [
+    {
+      "case": 0,
+      "status": "PASS",
+      "trace_sha256": "414d50ae178059ed0b8353b0e30ca25668f562acdfa65b6bad249c4c9ecd415c",
+      "legacy_counts": "COUNTS current=2953 allocated=30 preflight=30 retired=30 onsets=30",
+      "callback_counts": "COUNTS current=1295 allocated=30 preflight=30 retired=30 onsets=30"
+    },
+    {
+      "case": 1,
+      "status": "PASS",
+      "trace_sha256": "4269cae9f34b03a6c921e40eae846ea043d40024feae8047901ecf6546968386",
+      "legacy_counts": "COUNTS current=3432 allocated=48 preflight=48 retired=48 onsets=48",
+      "callback_counts": "COUNTS current=360 allocated=48 preflight=48 retired=48 onsets=48"
+    },
+    {
+      "case": 2,
+      "status": "PASS",
+      "trace_sha256": "15cb68e773835980f845d1a436d9f9fc147bd4393aeb604db234f2d829791628",
+      "legacy_counts": "COUNTS current=2712 allocated=27 preflight=27 retired=27 onsets=27",
+      "callback_counts": "COUNTS current=1190 allocated=27 preflight=27 retired=27 onsets=27"
+    },
+    {
+      "case": 3,
+      "status": "PASS",
+      "trace_sha256": "962084f0f5d8692911f326089b341c293bc2e9337754092c4f80dd6b4ffd369f",
+      "legacy_counts": "COUNTS current=441 allocated=6 preflight=6 retired=6 onsets=6",
+      "callback_counts": "COUNTS current=71 allocated=6 preflight=6 retired=6 onsets=6"
+    },
+    {
+      "case": 4,
+      "status": "PASS",
+      "trace_sha256": "6f207d8dab93099b550e50d7139aae850d53b280aef9f55be64469336a54ba5d",
+      "legacy_counts": "COUNTS current=2953 allocated=30 preflight=30 retired=30 onsets=30",
+      "callback_counts": "COUNTS current=1295 allocated=30 preflight=30 retired=30 onsets=30"
+    },
+    {
+      "case": 5,
+      "status": "PASS",
+      "trace_sha256": "32f9ca7277bfde16c5c088ead2add97e014ef0e22a76e14e2839c4852683f743",
+      "legacy_counts": "COUNTS current=0 allocated=0 preflight=1 retired=0 onsets=1",
+      "callback_counts": "COUNTS current=0 allocated=0 preflight=1 retired=0 onsets=1"
+    },
+    {
+      "case": 6,
+      "status": "PASS",
+      "trace_sha256": "96cb98063ce08f566145ee5efa1bfdbcf2f367195d0b3fa4e3b597242403112c",
+      "legacy_counts": "COUNTS current=0 allocated=1 preflight=1 retired=0 onsets=1",
+      "callback_counts": "COUNTS current=0 allocated=1 preflight=1 retired=0 onsets=1"
+    },
+    {
+      "case": 7,
+      "status": "PASS",
+      "trace_sha256": "77b9a8f65f3662a10884c89ed2daefefa70d5cf5240b83e1c1fff13d321f14e8",
+      "legacy_counts": "COUNTS current=81 allocated=7 preflight=7 retired=7 onsets=7",
+      "callback_counts": "COUNTS current=64 allocated=7 preflight=7 retired=7 onsets=7"
+    },
+    {
+      "case": 8,
+      "status": "PASS",
+      "trace_sha256": "a5269c0af44f78ca44622a3d86198265e96aa2483fe681e39e980a816eb9294f",
+      "legacy_counts": "COUNTS current=2545 allocated=28 preflight=28 retired=28 onsets=28",
+      "callback_counts": "COUNTS current=1072 allocated=28 preflight=28 retired=28 onsets=28"
+    },
+    {
+      "case": 9,
+      "status": "PASS",
+      "trace_sha256": "ef0bb10663337d89d665a9a33dd1d059d26c21f9b1345853b31be745192b737a",
+      "legacy_counts": "COUNTS current=3145 allocated=31 preflight=31 retired=31 onsets=31",
+      "callback_counts": "COUNTS current=1304 allocated=31 preflight=31 retired=31 onsets=31"
+    },
+    {
+      "case": 10,
+      "status": "PASS",
+      "trace_sha256": "2ef58bcd6b838a4d4acb496de82de072ebeabb0b83f8ab86a8486b21840122ba",
+      "legacy_counts": "COUNTS current=0 allocated=0 preflight=0 retired=0 onsets=0",
+      "callback_counts": "COUNTS current=0 allocated=0 preflight=0 retired=0 onsets=0"
+    },
+    {
+      "case": 11,
+      "status": "PASS",
+      "trace_sha256": "8b8a6ac7d0637f9071d4cf5f7a7934612c677d0ea9c3c0c2f781561c5dcf9d83",
+      "legacy_counts": "COUNTS current=2923 allocated=27 preflight=27 retired=27 onsets=27",
+      "callback_counts": "COUNTS current=1282 allocated=27 preflight=27 retired=27 onsets=27"
+    }
+  ],
+  "limits": [
+    "Reimplementation, not byte recovery of missing 92-file set.",
+    "ASan/UBSan host fixture; not MIPS cycle budget, game/IRQ/native entry or audio qualification.",
+    "Native callback stays 60 Hz; record14 high-frequency LFO remains unresolved."
+  ]
+}

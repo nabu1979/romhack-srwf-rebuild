@@ -1,0 +1,23 @@
+test_audit_evidence_mutation (__main__.AdmissionTests.test_audit_evidence_mutation) ... ok
+test_authored_helper_mutation (__main__.AdmissionTests.test_authored_helper_mutation) ... ok
+test_cached_byte_mutation (__main__.AdmissionTests.test_cached_byte_mutation) ... ok
+test_converter_source_mutation (__main__.AdmissionTests.test_converter_source_mutation) ... ok
+test_extra_record_directory (__main__.AdmissionTests.test_extra_record_directory) ... ok
+test_extra_record_file (__main__.AdmissionTests.test_extra_record_file) ... ok
+test_manifest_mutation (__main__.AdmissionTests.test_manifest_mutation) ... ok
+test_missing_record_file (__main__.AdmissionTests.test_missing_record_file) ... ok
+test_optimized_admission_fails_closed (__main__.AdmissionTests.test_optimized_admission_fails_closed) ... ok
+test_optimized_audit_fails_closed (__main__.AdmissionTests.test_optimized_audit_fails_closed) ... ok
+test_optimized_restore_fails_closed (__main__.AdmissionTests.test_optimized_restore_fails_closed) ... ok
+test_original_mutation (__main__.AdmissionTests.test_original_mutation) ... ok
+test_record_file_symlink (__main__.AdmissionTests.test_record_file_symlink) ... ok
+test_restore_wrong_authority_creates_no_output (__main__.AdmissionTests.test_restore_wrong_authority_creates_no_output) ... ok
+test_runtime_source_mutation (__main__.AdmissionTests.test_runtime_source_mutation) ... ok
+test_saved_lock_mutation (__main__.AdmissionTests.test_saved_lock_mutation) ... ok
+test_valid_explicit_identity (__main__.AdmissionTests.test_valid_explicit_identity) ... ok
+test_wrong_expected_identity (__main__.AdmissionTests.test_wrong_expected_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.252s
+
+OK

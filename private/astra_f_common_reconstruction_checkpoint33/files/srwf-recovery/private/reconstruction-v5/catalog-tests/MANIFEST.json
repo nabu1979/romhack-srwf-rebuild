@@ -1,0 +1,46 @@
+{
+  "schema": "srwf-reconstructed-all65-callback-host-source-v1",
+  "scope": "New v3 candidate, nominal cadence, all65 host differential only; not restored unpublished92 identity or game/audio acceptance",
+  "payload_count": 6,
+  "payloads": [
+    {
+      "path": "catalog_diff.c",
+      "bytes": 13248,
+      "sha256": "7028c7dd16c4e954522cb5f97cdfaa4a068cd2a5c70dd04e831e5fa230248d0b"
+    },
+    {
+      "path": "run.py",
+      "bytes": 10119,
+      "sha256": "acdc3feadfff9d898f59abc635b41f5a4aea983fab7362d2644d4a144d186462"
+    },
+    {
+      "path": "test_contract.py",
+      "bytes": 2330,
+      "sha256": "8db6bbb7af150891dc3b6263725fb627f8ace53361f1e895823470fba93be511"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6051,
+      "sha256": "91b2c71849fcfb112ca7b539f61f237aa6898237505f8801b949f549dd4a24ea"
+    },
+    {
+      "path": "verification.json",
+      "bytes": 78349,
+      "sha256": "a51e30f27da4e013fe639b55c2346544976d34a6f8122270cbd925311b1c59de"
+    },
+    {
+      "path": "runner-contract-verification.json",
+      "bytes": 815,
+      "sha256": "bf2b8e27cb3b64e5ccb77358740859b0cee4e9756cea724f49b3960e85e47c03"
+    }
+  ],
+  "candidate_manifest_sha256": "2dd3eeb16d760df89f6ec44a3d83c34d2bebd87aefbfb52acd5c7a0b1ece56ab",
+  "historical_exact_cache_recovery_passed": false,
+  "external_writes": false,
+  "excludes": [
+    "all private original/derived musical bytes",
+    "generated profiles/descriptors/sidecars/streams",
+    "compiled objects/executables",
+    "prior run workspaces and caches"
+  ]
+}

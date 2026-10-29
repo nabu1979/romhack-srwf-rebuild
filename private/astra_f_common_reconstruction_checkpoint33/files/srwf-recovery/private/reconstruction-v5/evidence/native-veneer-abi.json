@@ -1,0 +1,433 @@
+{
+  "status": "PASS_RECONSTRUCTED_NATIVE_VENEER_ABI",
+  "cases": [
+    {
+      "entry": "srwf_psf_init",
+      "incoming_sp_mod8": 0,
+      "return_value": 0,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_init",
+      "incoming_sp_mod8": 0,
+      "return_value": 4294967295,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_init",
+      "incoming_sp_mod8": 0,
+      "return_value": 7,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_init",
+      "incoming_sp_mod8": 4,
+      "return_value": 0,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_init",
+      "incoming_sp_mod8": 4,
+      "return_value": 4294967295,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_init",
+      "incoming_sp_mod8": 4,
+      "return_value": 7,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_all_key_off",
+      "incoming_sp_mod8": 0,
+      "return_value": 0,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_all_key_off",
+      "incoming_sp_mod8": 0,
+      "return_value": 4294967295,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_all_key_off",
+      "incoming_sp_mod8": 0,
+      "return_value": 7,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_all_key_off",
+      "incoming_sp_mod8": 4,
+      "return_value": 0,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_all_key_off",
+      "incoming_sp_mod8": 4,
+      "return_value": 4294967295,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_all_key_off",
+      "incoming_sp_mod8": 4,
+      "return_value": 7,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_play",
+      "incoming_sp_mod8": 0,
+      "return_value": 0,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_play",
+      "incoming_sp_mod8": 0,
+      "return_value": 4294967295,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_play",
+      "incoming_sp_mod8": 0,
+      "return_value": 7,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_play",
+      "incoming_sp_mod8": 4,
+      "return_value": 0,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_play",
+      "incoming_sp_mod8": 4,
+      "return_value": 4294967295,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_play",
+      "incoming_sp_mod8": 4,
+      "return_value": 7,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_volume",
+      "incoming_sp_mod8": 0,
+      "return_value": 0,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_volume",
+      "incoming_sp_mod8": 0,
+      "return_value": 4294967295,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_volume",
+      "incoming_sp_mod8": 0,
+      "return_value": 7,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_volume",
+      "incoming_sp_mod8": 4,
+      "return_value": 0,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_volume",
+      "incoming_sp_mod8": 4,
+      "return_value": 4294967295,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_volume",
+      "incoming_sp_mod8": 4,
+      "return_value": 7,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_stop",
+      "incoming_sp_mod8": 0,
+      "return_value": 0,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_stop",
+      "incoming_sp_mod8": 0,
+      "return_value": 4294967295,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_stop",
+      "incoming_sp_mod8": 0,
+      "return_value": 7,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_stop",
+      "incoming_sp_mod8": 4,
+      "return_value": 0,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_stop",
+      "incoming_sp_mod8": 4,
+      "return_value": 4294967295,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_stop",
+      "incoming_sp_mod8": 4,
+      "return_value": 7,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_close",
+      "incoming_sp_mod8": 0,
+      "return_value": 0,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_close",
+      "incoming_sp_mod8": 0,
+      "return_value": 4294967295,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_close",
+      "incoming_sp_mod8": 0,
+      "return_value": 7,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_close",
+      "incoming_sp_mod8": 4,
+      "return_value": 0,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_close",
+      "incoming_sp_mod8": 4,
+      "return_value": 4294967295,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_close",
+      "incoming_sp_mod8": 4,
+      "return_value": 7,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_pause",
+      "incoming_sp_mod8": 0,
+      "return_value": 0,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_pause",
+      "incoming_sp_mod8": 0,
+      "return_value": 4294967295,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_pause",
+      "incoming_sp_mod8": 0,
+      "return_value": 7,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_pause",
+      "incoming_sp_mod8": 4,
+      "return_value": 0,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_pause",
+      "incoming_sp_mod8": 4,
+      "return_value": 4294967295,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_pause",
+      "incoming_sp_mod8": 4,
+      "return_value": 7,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_resume",
+      "incoming_sp_mod8": 0,
+      "return_value": 0,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_resume",
+      "incoming_sp_mod8": 0,
+      "return_value": 4294967295,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_resume",
+      "incoming_sp_mod8": 0,
+      "return_value": 7,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_resume",
+      "incoming_sp_mod8": 4,
+      "return_value": 0,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_resume",
+      "incoming_sp_mod8": 4,
+      "return_value": 4294967295,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_psf_resume",
+      "incoming_sp_mod8": 4,
+      "return_value": 7,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_native_tick_dispatch",
+      "incoming_sp_mod8": 0,
+      "return_value": 0,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_native_tick_dispatch",
+      "incoming_sp_mod8": 0,
+      "return_value": 4294967295,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_native_tick_dispatch",
+      "incoming_sp_mod8": 0,
+      "return_value": 7,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_native_tick_dispatch",
+      "incoming_sp_mod8": 4,
+      "return_value": 0,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_native_tick_dispatch",
+      "incoming_sp_mod8": 4,
+      "return_value": 4294967295,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_native_tick_dispatch",
+      "incoming_sp_mod8": 4,
+      "return_value": 7,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_native_alloc_observe",
+      "incoming_sp_mod8": 0,
+      "return_value": 0,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_native_alloc_observe",
+      "incoming_sp_mod8": 0,
+      "return_value": 4294967295,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_native_alloc_observe",
+      "incoming_sp_mod8": 0,
+      "return_value": 7,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_native_alloc_observe",
+      "incoming_sp_mod8": 4,
+      "return_value": 0,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_native_alloc_observe",
+      "incoming_sp_mod8": 4,
+      "return_value": 4294967295,
+      "instructions": 16,
+      "load_hazards": 0
+    },
+    {
+      "entry": "srwf_native_alloc_observe",
+      "incoming_sp_mod8": 4,
+      "return_value": 7,
+      "instructions": 16,
+      "load_hazards": 0
+    }
+  ],
+  "case_count": 60,
+  "source_sha256": "ef359fba017bd3d0ec5aee6201768471287dbd608e2e93ce57120511722bccb9",
+  "linked_elf_sha256": "ad311c452f99dbc5a42b75a16771841f1954e9e333e5cc49ef5927a979869277",
+  "limits": [
+    "Actual veneer instructions; _impl callee is an explicit stub to stress arguments, stack home, GP clobber and returns.",
+    "Not full game C entry/allocator/tick/loader or physical interrupt execution.",
+    "No media or native hook installation performed."
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "schema": "srwf-f-reconstructed-source-checkpoint-v1",
+  "scope": "New F common callback, ABI veneers, all65 host regression and deterministic recovery closure; not game-entry/media/audio acceptance or unavailable92 recovery",
+  "repository": "nabu1979/romhack-srwf-rebuild",
+  "published_dependency_commit": "11aa48f1be83cddcd5585bd24e0b612d1bf746a1",
+  "published_source_references": 117,
+  "payload_count": 32,
+  "payload_bytes": 606290,
+  "manifest_itself_not_in_payload_count": true,
+  "files": [
+    {
+      "path": "files/srwf-recovery/private/reconstruction-v5/FROZEN_RECOVERY.md",
+      "restore_path": "srwf-recovery/private/reconstruction-v5/FROZEN_RECOVERY.md",
+      "bytes": 5770,
+      "sha256": "5178d8c31633efc07588d0cde9e5a6f5a247c34fd998a2aa40d4c2ce724d41e3"
+    },
+    {
+      "path": "files/srwf-recovery/private/reconstruction-v5/README.md",
+      "restore_path": "srwf-recovery/private/reconstruction-v5/README.md",
+      "bytes": 9280,
+      "sha256": "42ba24e6713646aa0884fb0a728cdc1a398b74a3e5b6a13c53c4ab7534d2b12d"
+    },
+    {
+      "path": "files/srwf-recovery/private/reconstruction-v5/RESTORE_SOURCE_MAP.json",
+      "restore_path": "srwf-recovery/private/reconstruction-v5/RESTORE_SOURCE_MAP.json",
+      "bytes": 47466,
+      "sha256": "09750029e9417735778b5e97776faeedbc6002370c2a09626d35ff810f53888f"
+    },
+    {
+      "path": "files/srwf-recovery/private/reconstruction-v5/audit_regenerated_catalog.py",
+      "restore_path": "srwf-recovery/private/reconstruction-v5/audit_regenerated_catalog.py",
+      "bytes": 9555,
+      "sha256": "e7f65322f0b9436aea5e34fd622cde91257e4a33264f796d6e6cc401b2571ed4"
+    },
+    {
+      "path": "files/srwf-recovery/private/reconstruction-v5/build_mips.py",
+      "restore_path": "srwf-recovery/private/reconstruction-v5/build_mips.py",
+      "bytes": 3021,
+      "sha256": "e17901e4783545389a21cd787e14d7eac096d58328052ed25ad3869cd2046302"
+    },
+    {
+      "path": "files/srwf-recovery/private/reconstruction-v5/catalog-tests/MANIFEST.json",
+      "restore_path": "srwf-recovery/private/reconstruction-v5/catalog-tests/MANIFEST.json",
+      "bytes": 1534,
+      "sha256": "9cc4b839c9c7e814505bc21f592d11dde96f189527eac5f0db3631016462cdbd"
+    },
+    {
+      "path": "files/srwf-recovery/private/reconstruction-v5/catalog-tests/README.md",
+      "restore_path": "srwf-recovery/private/reconstruction-v5/catalog-tests/README.md",
+      "bytes": 6051,
+      "sha256": "91b2c71849fcfb112ca7b539f61f237aa6898237505f8801b949f549dd4a24ea"
+    },
+    {
+      "path": "files/srwf-recovery/private/reconstruction-v5/catalog-tests/catalog_diff.c",
+      "restore_path": "srwf-recovery/private/reconstruction-v5/catalog-tests/catalog_diff.c",
+      "bytes": 13248,
+      "sha256": "7028c7dd16c4e954522cb5f97cdfaa4a068cd2a5c70dd04e831e5fa230248d0b"
+    },
+    {
+      "path": "files/srwf-recovery/private/reconstruction-v5/catalog-tests/run.py",
+      "restore_path": "srwf-recovery/private/reconstruction-v5/catalog-tests/run.py",
+      "bytes": 10119,
+      "sha256": "acdc3feadfff9d898f59abc635b41f5a4aea983fab7362d2644d4a144d186462"
+    },
+    {
+      "path": "files/srwf-recovery/private/reconstruction-v5/catalog-tests/runner-contract-verification.json",
+      "restore_path": "srwf-recovery/private/reconstruction-v5/catalog-tests/runner-contract-verification.json",
+      "bytes": 815,
+      "sha256": "bf2b8e27cb3b64e5ccb77358740859b0cee4e9756cea724f49b3960e85e47c03"
+    },
+    {
+      "path": "files/srwf-recovery/private/reconstruction-v5/catalog-tests/test_contract.py",
+      "restore_path": "srwf-recovery/private/reconstruction-v5/catalog-tests/test_contract.py",
+      "bytes": 2330,
+      "sha256": "8db6bbb7af150891dc3b6263725fb627f8ace53361f1e895823470fba93be511"
+    },
+    {
+      "path": "files/srwf-recovery/private/reconstruction-v5/catalog-tests/verification.json",
+      "restore_path": "srwf-recovery/private/reconstruction-v5/catalog-tests/verification.json",
+      "bytes": 78349,
+      "sha256": "a51e30f27da4e013fe639b55c2346544976d34a6f8122270cbd925311b1c59de"
+    },
+    {
+      "path": "files/srwf-recovery/private/reconstruction-v5/evidence/callback-host.json",
+      "restore_path": "srwf-recovery/private/reconstruction-v5/evidence/callback-host.json",
+      "bytes": 4599,
+      "sha256": "1148e9e01c3e3972a9cab9bae6560ec77836100df56716548838cb9a616fb8a8"
+    },
+    {
+      "path": "files/srwf-recovery/private/reconstruction-v5/evidence/canonical-admission-tests.log",
+      "restore_path": "srwf-recovery/private/reconstruction-v5/evidence/canonical-admission-tests.log",
+      "bytes": 1753,
+      "sha256": "86821e40f8f4aaf9c83d0752ac49fdebf83e61b8c844ee2dcfe0314e9b714b42"
+    },
+    {
+      "path": "files/srwf-recovery/private/reconstruction-v5/evidence/frozen-restore-originals.json",
+      "restore_path": "srwf-recovery/private/reconstruction-v5/evidence/frozen-restore-originals.json",
+      "bytes": 12378,
+      "sha256": "7e2276453dc5cd9c1a8ca78e3b49234a3d76500c32f041847a3a6c5cafe376e1"
+    },
+    {
+      "path": "files/srwf-recovery/private/reconstruction-v5/evidence/frozen-restore-reuse.json",
+      "restore_path": "srwf-recovery/private/reconstruction-v5/evidence/frozen-restore-reuse.json",
+      "bytes": 12348,
+      "sha256": "be1d65d57166c1890553ab84af05df8823ac714985dd884fa14e39e0450a3393"
+    },
+    {
+      "path": "files/srwf-recovery/private/reconstruction-v5/evidence/mips-object-closure.json",
+      "restore_path": "srwf-recovery/private/reconstruction-v5/evidence/mips-object-closure.json",
+      "bytes": 14064,
+      "sha256": "1d88afbc3f6e00160c2159e3315a25a9156a989b6b0e171a42aaa526ec93ab6f"
+    },
+    {
+      "path": "files/srwf-recovery/private/reconstruction-v5/evidence/native-veneer-abi.json",
+      "restore_path": "srwf-recovery/private/reconstruction-v5/evidence/native-veneer-abi.json",
+      "bytes": 9894,
+      "sha256": "bf1d4d31dcf6838f24ee8c2ef0c009be65963cdfc65aeb71b9063ff994d435a4"
+    },
+    {
+      "path": "files/srwf-recovery/private/reconstruction-v5/frozen-catalog-authority/CANDIDATE_MANIFEST.json",
+      "restore_path": "srwf-recovery/private/reconstruction-v5/frozen-catalog-authority/CANDIDATE_MANIFEST.json",
+      "bytes": 231951,
+      "sha256": "2dd3eeb16d760df89f6ec44a3d83c34d2bebd87aefbfb52acd5c7a0b1ece56ab"
+    },
+    {
+      "path": "files/srwf-recovery/private/reconstruction-v5/frozen-catalog-authority/FROZEN_BATCH_EVIDENCE.json",
+      "restore_path": "srwf-recovery/private/reconstruction-v5/frozen-catalog-authority/FROZEN_BATCH_EVIDENCE.json",
+      "bytes": 65053,
+      "sha256": "3f6dd0aa837dde6044746a499f035be93f71089d70693dd26c72717ca3e010d5"
+    },
+    {
+      "path": "files/srwf-recovery/private/reconstruction-v5/prepare_canonical_candidate.py",
+      "restore_path": "srwf-recovery/private/reconstruction-v5/prepare_canonical_candidate.py",
+      "bytes": 8651,
+      "sha256": "8ccdadf8b18d0d926219a6d7ebdba0eab725ae7ac66c348c8fc05147c7224791"
+    },
+    {
+      "path": "files/srwf-recovery/private/reconstruction-v5/restore_frozen_candidate.py",
+      "restore_path": "srwf-recovery/private/reconstruction-v5/restore_frozen_candidate.py",
+      "bytes": 8893,
+      "sha256": "69b2e1ec1d06332d796df12c9603cc57eb34fbea0cdc16f322629cb9d6d478c4"
+    },
+    {
+      "path": "files/srwf-recovery/private/reconstruction-v5/restore_sources.py",
+      "restore_path": "srwf-recovery/private/reconstruction-v5/restore_sources.py",
+      "bytes": 3442,
+      "sha256": "ca6e2d78d319423132c69432d16f36481e3cb1edd9a919efc3cc6f91ed5f47db"
+    },
+    {
+      "path": "files/srwf-recovery/private/reconstruction-v5/run_tests.py",
+      "restore_path": "srwf-recovery/private/reconstruction-v5/run_tests.py",
+      "bytes": 4543,
+      "sha256": "ea0152cf72a577ea0f417c447f0274f4d0f6ae371f93c3d1ea31c6503600c554"
+    },
+    {
+      "path": "files/srwf-recovery/private/reconstruction-v5/src/common_player_v2.c",
+      "restore_path": "srwf-recovery/private/reconstruction-v5/src/common_player_v2.c",
+      "bytes": 5677,
+      "sha256": "6466ffdd7bde7655feece5c6af1cb4a20a8ca069ac5a611417518f6988451434"
+    },
+    {
+      "path": "files/srwf-recovery/private/reconstruction-v5/src/common_player_v2.h",
+      "restore_path": "srwf-recovery/private/reconstruction-v5/src/common_player_v2.h",
+      "bytes": 2983,
+      "sha256": "b5a9dae735cd1e12ff6e4502fc9bf4b65579891f736ef34da9ca3315c1210245"
+    },
+    {
+      "path": "files/srwf-recovery/private/reconstruction-v5/src/native_entry_shims.S",
+      "restore_path": "srwf-recovery/private/reconstruction-v5/src/native_entry_shims.S",
+      "bytes": 1117,
+      "sha256": "ef359fba017bd3d0ec5aee6201768471287dbd608e2e93ce57120511722bccb9"
+    },
+    {
+      "path": "files/srwf-recovery/private/reconstruction-v5/src/srwf_layer_native.c",
+      "restore_path": "srwf-recovery/private/reconstruction-v5/src/srwf_layer_native.c",
+      "bytes": 8974,
+      "sha256": "9c76358c5224fb9dc639a15614d8245911c7066205693ba6b33c639ad03b2b38"
+    },
+    {
+      "path": "files/srwf-recovery/private/reconstruction-v5/src/srwf_layer_native.h",
+      "restore_path": "srwf-recovery/private/reconstruction-v5/src/srwf_layer_native.h",
+      "bytes": 4042,
+      "sha256": "2015b0f93b0f78c55342608c90db54132c621f75eab3677dc72d526ea5db9648"
+    },
+    {
+      "path": "files/srwf-recovery/private/reconstruction-v5/test_abi.py",
+      "restore_path": "srwf-recovery/private/reconstruction-v5/test_abi.py",
+      "bytes": 4193,
+      "sha256": "8919857c88f4946abb271cd18cb7df451e116fc957a9eb7fe95c856e5a497753"
+    },
+    {
+      "path": "files/srwf-recovery/private/reconstruction-v5/test_callback.c",
+      "restore_path": "srwf-recovery/private/reconstruction-v5/test_callback.c",
+      "bytes": 6878,
+      "sha256": "c97ecc9fcb054de2348c30f32ab5af3fe03d68611136a5aee9b4387ad65bab05"
+    },
+    {
+      "path": "files/srwf-recovery/private/reconstruction-v5/test_canonical_admission.py",
+      "restore_path": "srwf-recovery/private/reconstruction-v5/test_canonical_admission.py",
+      "bytes": 7319,
+      "sha256": "76bab41af9cbe375ae340314580299a1cc290e5250ede0eaae69843734ca1ca6"
+    }
+  ],
+  "verification": {
+    "host_differential_cases": 12,
+    "unchanged_lifecycle_cases": 5,
+    "native_veneer_instruction_cases": 60,
+    "all65_nominal_callback_comparison": "PASS",
+    "catalog_onsets": 269186,
+    "catalog_source_steps": 3911010,
+    "catalog_callbacks": 468322,
+    "old_whole_cache_equality": "14 match; 51 fail; not relabeled",
+    "new_canonical_manifest_sha256": "2dd3eeb16d760df89f6ec44a3d83c34d2bebd87aefbfb52acd5c7a0b1ece56ab",
+    "fresh_source_only_restore": "PASS: new code plus 117 pinned published references; old source locks, host12+5, MIPS closure, ABI60 and admission18 rerun in separate root",
+    "original_only_frozen_candidate_restore": "PASS: two originals only; all1186 final files and regenerated audit match frozen NEW identity; old historical cache failure retained"
+  },
+  "user_acceptance": {
+    "previous_v5": "User reported audition acceptance; applies to that prior listening build",
+    "current_reconstruction": "Host/code verification only; not a new audition acceptance"
+  },
+  "unpublished_92_byte_identity_restored": false,
+  "external_save_performed": false,
+  "excludes": [
+    "Original ROM/BIOS/disc media",
+    "All generated music/profile/score/PCM/ADPCM/VAB/sidecars",
+    "Objects/executables/toolchain binaries",
+    "RAM captures and audio",
+    "Unfinished native game entry/media integration",
+    "Read-only mapping research (separate stage)"
+  ]
+}

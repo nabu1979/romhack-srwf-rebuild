@@ -1,0 +1,35 @@
+{
+  "status": "PASS_FAIL_CLOSED_RUNNER_CONTRACT",
+  "cases": [
+    {
+      "case": "-O",
+      "rejected": true,
+      "output_created": false
+    },
+    {
+      "case": "-OO",
+      "rejected": true,
+      "output_created": false
+    },
+    {
+      "case": "existing",
+      "rejected": true,
+      "existence_unchanged": true
+    },
+    {
+      "case": "escape",
+      "rejected": true,
+      "existence_unchanged": true
+    },
+    {
+      "case": "NDEBUG",
+      "rejected": true,
+      "object_created": false
+    }
+  ],
+  "source_sha256": {
+    "run.py": "acdc3feadfff9d898f59abc635b41f5a4aea983fab7362d2644d4a144d186462",
+    "catalog_diff.c": "7028c7dd16c4e954522cb5f97cdfaa4a068cd2a5c70dd04e831e5fa230248d0b",
+    "test_contract.py": "8db6bbb7af150891dc3b6263725fb627f8ace53361f1e895823470fba93be511"
+  }
+}
