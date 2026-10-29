@@ -1,0 +1,37 @@
+{
+  "capture_start_seconds": 12.78,
+  "aligned_seconds": 8.0,
+  "shift_only_log_envelope_correlation": 0.9406584201624624,
+  "shift_only_chroma_cosine": 0.9702441993559182,
+  "alignment_objective": 0.9554513097591903,
+  "reference_rms": 0.10650588196255328,
+  "capture_rms": 0.10297337540647396,
+  "reference_peak": 0.546295166015625,
+  "capture_peak": 0.5482177734375,
+  "capture_clipped_samples": 0,
+  "reference_frames": 352800,
+  "capture_frames": 3585220,
+  "protocol": {
+    "name": "shift_only_stereo_power_envelope_chroma_v1",
+    "feature_rate_hz": 22050,
+    "stft_samples": 2048,
+    "hop_samples": 441,
+    "chroma": "Nearest MIDI pitch class; stereo power summed, no stereo mean cancellation; silent reference frames excluded from chroma mean",
+    "alignment": "Single global20ms offset over full reference; equal log-envelope correlation and chroma cosine; no time-warp",
+    "limits": [
+      "New measurement protocol; do not compare numbers directly to historical v4/v5 correlations",
+      "Different phase, allocator history, global effect state, capture mixing and timing can confound scores",
+      "No title identity, missing-note, DSP-equivalence or subjective acceptance conclusion"
+    ]
+  },
+  "inputs": {
+    "srwf-recovery/private/effect-diagnostic/reference-audio/PS\u8a66\u4f5cA record32 v5 \u958b\u59cb\u6bd4\u8f03.wav": {
+      "bytes": 1411244,
+      "sha256": "5295b01475e49f707f34176df717ed310cd1f4bd8b04177e2817ef84cdd80b9f"
+    },
+    "srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/duckstation32-dry-first-capture.wav": {
+      "bytes": 14340958,
+      "sha256": "7aeb888f48ff90d1a7e0f0bf8d4f0f252b9ec4e8c909324c27664dd4ded40fe1"
+    }
+  }
+}

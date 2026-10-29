@@ -1,0 +1,39 @@
+{
+  "emulator": "Official DuckStation 0.1-12442 gdd4a0eb77",
+  "media_sha256": "4b5d7f03ef1052d1f7fdcdac4962b7bf492ad1d060ec44e84e5a5fbb072b06e7",
+  "path": "Normal BIOS boot, Title > Options > SoundSelect > No18 マジンガーZ > Play",
+  "method": "Bounded CPU debugger own scalar fields only; no RAM/state export or write",
+  "observed_own_diagnostics": {
+    "status_address": "802213b0",
+    "ticks_hex": "2e38",
+    "source_steps_hex": "70fb",
+    "event_budget": 64,
+    "record": 32,
+    "quality_flags": 7,
+    "initialized": 1,
+    "bound": 1,
+    "busy": 0,
+    "fault": 0,
+    "trial_fault_address": "80224534",
+    "trial_fault": 0,
+    "custom_active": 1,
+    "session": 1
+  },
+  "audio": "duckstation32-eon-first-capture.wav",
+  "host_output": "cubeb stream init failed, null output fallback; built-in SPU PCM capture is nonzero",
+  "scope": "Explicit isolated EON diagnostic; canonical admission remains rejected; no formal cue map",
+  "spu_reverb_readonly_UI": {
+    "master_enable": true,
+    "mode": "Studio Large",
+    "output_volume_left_percent": 25.2,
+    "output_volume_right_percent": 25.2,
+    "instantaneous_input": [
+      176,
+      189
+    ],
+    "instantaneous_output": [
+      -1341,
+      -199
+    ]
+  }
+}

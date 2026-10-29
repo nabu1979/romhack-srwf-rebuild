@@ -1,0 +1,25 @@
+{
+  "source_chd_sha256": "4ec1cda36f4ae69394ca8e6a54ac759737bc059dd4d3432524afdc7caeda2937",
+  "zip_crc32": "93151e3b",
+  "zip_crc_verified": true,
+  "libchdr_commit": "47d794151b2b64f6aba60304e6480f4f5a2bc24b",
+  "libchdr_crc_enabled": true,
+  "read_hunks": 924,
+  "original_files": {
+    "BGM.BIN": {
+      "path": "/workspace/scratch/879b949cdddc/srwf-recovery/private/reconstruction-v5/mapping-inventory/inputs/ps-f/files/BGM.BIN",
+      "disc_path": "BGM.BIN",
+      "extent_lba": 1330,
+      "bytes": 13831376,
+      "sha256": "300343dea35f96a1787fcd37d2880bd4553698b0cdb33307e7087cef7581b5fb"
+    },
+    "SLPS_017.27": {
+      "path": "/workspace/scratch/879b949cdddc/srwf-recovery/private/reconstruction-v5/mapping-inventory/inputs/ps-f/files/SLPS_017.27",
+      "disc_path": "SLPS_017.27",
+      "extent_lba": 74441,
+      "bytes": 1269760,
+      "sha256": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d"
+    }
+  },
+  "external_writes": false
+}

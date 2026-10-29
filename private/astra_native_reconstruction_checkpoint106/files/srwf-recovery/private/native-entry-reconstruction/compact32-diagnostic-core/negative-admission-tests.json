@@ -1,0 +1,7 @@
+{
+  "status": "PASS_DIAGNOSTIC_OPT_IN_REQUIRED",
+  "missing_cli_flag_exit": 2,
+  "missing_c_compiletime_macro_exit": 1,
+  "absent_cli_flag_creates_no_output": true,
+  "diagnostic_guard_observed": true
+}

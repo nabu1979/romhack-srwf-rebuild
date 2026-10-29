@@ -1,0 +1,26 @@
+{
+  "status": "READ_ONLY_REVIEW_NO_NEW_BLOCKING_DEFECT_FOUND",
+  "files": {
+    "common_entry.c": "c43b53d0a7c879568572933bf5c4b256fff5259c184b6bd6a735b6454d5a52e3",
+    "common_runtime.c": "225893fe12e8da983db7482ccc41c3ba42f8a86fa2650d2eed2e17d6d3d16b9f",
+    "native_api.S": "ab0ffc9d7d163efc666f5b74e013b9efddfaf3be4bd5ab3b8cbdd0f8d7b47d50",
+    "native_voice_fade.c": "966afd0cc392b84f8b6030eaca29a2e3b835958bfb5834816fd83daf6b29d506",
+    "native_entry_shims.S": "ef359fba017bd3d0ec5aee6201768471287dbd608e2e93ce57120511722bccb9",
+    "srwf_native_alloc_exit.S": "ef3a8a86ba74c6645a58082cc242b3fa0e17bf92f175b44a3fb0f9c26ba88d95",
+    "srwf_native_tick_tail.S": "bd83d9368156f9bc9fdd6d93cb82193ffcd91df6427ffeba5e3570a36c7b16ac",
+    "srwf_psf_critical.S": "9895458bbf6f7ea1de9eccd416322ee9cc24b17a4e078c057b32cd93ad299f13"
+  },
+  "checked": [
+    "All10 native ingress align incomingSP mod8=4 or0 andrestore exactSP/GP/RA",
+    "C-to-native fixedGP and6-argumentKeyOn stackhomes preserve MIPSIload-delay separation",
+    "Fade permits only prior0x20commandflag; initialization requireszero",
+    "Unmasked startvalidation runs withboundfalse; physicalclock continues; masterrefresh catchescurrenttime",
+    "Callbacks serialized; lp2callbackrefreshbeforestep thencheapownershipclock/reap",
+    "Fault/stop originalowner-authority retained; descriptorpin remains onuncertainfailure"
+  ],
+  "qualification": [
+    "Read-only source review, notgame/physicalcycle/audio validation",
+    "Badcustomroute inheritedrecord0policy unbinds withoutimmediateStop; heldvoicesmaylastuntilStop/Close",
+    "Full65native64eventbudget hostregression independentlyPASS exactbudget10000 event/stateoutputs"
+  ]
+}

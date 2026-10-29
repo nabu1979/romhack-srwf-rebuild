@@ -1,0 +1,12 @@
+{
+  "channels": 2,
+  "width": 2,
+  "rate": 44100,
+  "frames": 2824383,
+  "duration": 64.04496598639456,
+  "peak": 32014,
+  "rms": 4339.649181798097,
+  "nonzero_samples": 4187213,
+  "bytes": 11297610,
+  "sha256": "2e8b000a0e4410cdee8b51d5a99ced59c4640efce7fd344d8511a078d7d77e3f"
+}

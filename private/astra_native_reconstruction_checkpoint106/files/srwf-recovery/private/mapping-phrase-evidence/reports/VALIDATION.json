@@ -1,0 +1,17 @@
+{
+  "verified_at_utc": "2026-10-29T22:41:01Z",
+  "source_commit": "11aa48f1be83cddcd5585bd24e0b612d1bf746a1",
+  "original_source_inputs_sha256_verified": true,
+  "parser_git_blobs_verified": true,
+  "all_60_ps_and_65_ss_searched": true,
+  "witnesses_reaudited_to_originals": 454,
+  "synthetic_and_original_tests_passed": 22,
+  "prior_inventory_regression_tests_passed": 15,
+  "deterministic_json_and_markdown_under_pythonhashseed_17": true,
+  "report_script_sha256_matches_final_source": true,
+  "formal_mappings_adopted": 0,
+  "original_media_driver_production_mapping_modified": false,
+  "gui_used": false,
+  "external_publication": false,
+  "scope_limit": "source-note correspondence only; no original/rebuilt audio audition or gameplay cue validation"
+}

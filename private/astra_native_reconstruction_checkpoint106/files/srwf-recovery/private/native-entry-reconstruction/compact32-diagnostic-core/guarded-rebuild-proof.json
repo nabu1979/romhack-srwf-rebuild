@@ -1,0 +1,7 @@
+{
+  "status": "PASS_EXPLICIT_C_MACRO_GUARDED_REBUILD",
+  "assets_only_macro": "SRWF_DIAGNOSTIC_ADMIT_RECORD32=1",
+  "required_cli_flag": "--diagnostic-admit-record32",
+  "all_link_objects_and_elf_and_core_identical_to_first_build": true,
+  "core_sha256": "ccd5cd94017fc930cc35c89bade2bc41816f216301c71d68520c6d53ba1dc5f9"
+}

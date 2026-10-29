@@ -1,0 +1,81 @@
+{
+  "status": "PASS_IN_MEMORY_SECTOR_AND_BOOT_BINDING",
+  "source_sha256": "4cba0996b97c40d0602019dfb1730697b0461388946d2270603c4efd2e385b25",
+  "source_cue_sha256": "18ff65c0990e1abcbe8edcc9e071928dd94eb325ea77730b7e417ac1cb413eca",
+  "changed_sector_count": 4978,
+  "preserved_outside_patchmap": true,
+  "original_executable_byte_identical": true,
+  "all_other_file_lbas_and_bytes_unchanged": true,
+  "track2_index00": 214414,
+  "track2_index01": 214564,
+  "cdda_and_final_gap_byte_identical": true,
+  "iso_volume_size_unchanged": true,
+  "raw_image_bytes_unchanged": 536406528,
+  "root_added": [
+    "FCORE.BIN;1",
+    "SRWFMOD.EXE;1"
+  ],
+  "layout": {
+    "bgm_extent": [
+      1330,
+      8007
+    ],
+    "bgm_directory_bytes": 13674352,
+    "fcore_extent": [
+      8007,
+      8080
+    ],
+    "fcore_directory_bytes": 149504,
+    "original_bgm_extent": [
+      1330,
+      8084
+    ],
+    "remaining_tail_sectors": 4,
+    "other_file_lbas_unchanged": true,
+    "track2_lba_unchanged": true,
+    "requires_explicit_directory_rewrite": true,
+    "media_emitted": false
+  },
+  "files": {
+    "BGM.BIN;1": {
+      "lba": 1330,
+      "bytes": 13674352,
+      "sha256": "7848e6706bd142e70e582c75ae741ca746ae892fae15a1a82763b27a48859414"
+    },
+    "FCORE.BIN;1": {
+      "lba": 8007,
+      "bytes": 149504,
+      "sha256": "c9b8ff2df630644a1562008af9059fc0313d0d8c4d6a96039493b7bfffdba51f"
+    },
+    "SRWFMOD.EXE;1": {
+      "lba": 214264,
+      "bytes": 38912,
+      "sha256": "5c34c42fb71b9bae217a0f6aefa37a13423031f89921400c71c815baf58cd2c8"
+    },
+    "SYSTEM.CNF;1": {
+      "lba": 75351,
+      "bytes": 60,
+      "sha256": "13576df0207b4dd9e4a96278b28ca2664eca2c304138aeb38e31a14db26eb870"
+    }
+  },
+  "mapping": [
+    {
+      "ps_archive_entry": 14,
+      "ss_record": 31
+    }
+  ],
+  "mapping_scope": "Local technical-cue regression only: PS archive14 Koji triggers SS record31 Mio; no formal mapping",
+  "unselected_archive_payloads_byte_identical": true,
+  "table_bytes": 640,
+  "index_sha256": "a4d9b2305b8743eb67002f4d66f535c9884af00b6c75599074723bcbe93def1a",
+  "archive_policy": "repacked-stop",
+  "wrapper_code_data_bytes": 2916,
+  "wrapper_owned_bytes": 4096,
+  "generated_media_saved": true,
+  "normal_boot_tested": false,
+  "output_sha256": "b727b38afd964c6f2aeccb2e15f12bdfbb12aaf6c6a3d8393d3f6e22f96c131b",
+  "output_bytes": 536406528,
+  "saved_bytes_independently_reread": true,
+  "changed_sectors_sha256": "e32a1e712edcded8ac593635e50270db9da885f83bd19f84733aab8d1c8670e3",
+  "evidence_derivation": "Changed-sector list replaced with SHA256; remaining exact metadata unchanged; no media bytes supplied"
+}

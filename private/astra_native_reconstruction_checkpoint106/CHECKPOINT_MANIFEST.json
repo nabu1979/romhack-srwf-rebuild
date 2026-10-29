@@ -1,0 +1,1263 @@
+{
+  "schema": "srwf-native-source-closure-v1",
+  "status": "FROZEN_LOCAL_CANDIDATE_EXTERNAL_APPROVAL_REQUIRED",
+  "base_checkpoint_commit": "72fb1b91eae322e7c5de8de0368c6cb627a52c9d",
+  "base_checkpoint_manifest_sha256": "dc983d57361b4770702286049c1184f82b02f29b16cdb5c4d4947ed6ca2a90dd",
+  "published_dependency_commit": "11aa48f1be83cddcd5585bd24e0b612d1bf746a1",
+  "base_inherited_files": 149,
+  "new_payload_count": 105,
+  "new_payload_bytes": 546698,
+  "additional_reference_targets": 21,
+  "duplicate_payload_alias_targets": 9,
+  "total_selected_restore_targets": 135,
+  "payload": [
+    {
+      "restore_path": "srwf-recovery/private/effect-diagnostic/README.md",
+      "bytes": 2875,
+      "sha256": "117f04d5dda703a1ff8c0fec9e7094e91a5bde53f6b40320887accfd80d68fb1",
+      "origin": "srwf-recovery/private/effect-diagnostic/README.md",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/effect-diagnostic/README.md"
+    },
+    {
+      "restore_path": "srwf-recovery/private/effect-diagnostic/audio-tests-v2.log",
+      "bytes": 346,
+      "sha256": "6a39580e171ff07d8ce55eeb16af59ff40e2017637e0d238eb2fb67abe3797ce",
+      "origin": "srwf-recovery/private/effect-diagnostic/audio-tests-v2.log",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/effect-diagnostic/audio-tests-v2.log"
+    },
+    {
+      "restore_path": "srwf-recovery/private/effect-diagnostic/build-v2.log",
+      "bytes": 469,
+      "sha256": "f38ffaeae27eca1aa3b0f41e5ccd0a761d0f0133cbdeee7b7d0cb277407476c2",
+      "origin": "srwf-recovery/private/effect-diagnostic/build-v2.log",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/effect-diagnostic/build-v2.log"
+    },
+    {
+      "restore_path": "srwf-recovery/private/effect-diagnostic/compare_audio.py",
+      "bytes": 3914,
+      "sha256": "8d0a100fc3e66c1078267455247406cfabd428cefa09963f280b5fa6e8b1d94c",
+      "origin": "srwf-recovery/private/effect-diagnostic/compare_audio.py",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/effect-diagnostic/compare_audio.py"
+    },
+    {
+      "restore_path": "srwf-recovery/private/effect-diagnostic/effect_diagnostic.py",
+      "bytes": 6829,
+      "sha256": "2b8fb2460f5a49ef7bfaf4f02c21f533556408a9247b5f4a352da937ebdd813f",
+      "origin": "srwf-recovery/private/effect-diagnostic/effect_diagnostic.py",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/effect-diagnostic/effect_diagnostic.py"
+    },
+    {
+      "restore_path": "srwf-recovery/private/effect-diagnostic/generated-v2/report.json",
+      "bytes": 54103,
+      "sha256": "fe6ce1b332690acce9514716df9c45ef5fa61ce2e398160bff684fc88c645b3f",
+      "origin": "srwf-recovery/private/effect-diagnostic/generated-v2/report.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/effect-diagnostic/generated-v2/report.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/effect-diagnostic/reference-audio/REFERENCE_HASH_PROVENANCE.json",
+      "bytes": 956,
+      "sha256": "64c4a440290da1916e82bb7c397df7f3d2354604de0775bf066d7c6ade305560",
+      "origin": "srwf-recovery/private/effect-diagnostic/reference-audio/PROVENANCE.json",
+      "derivation": "derived_source_only",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/effect-diagnostic/reference-audio/REFERENCE_HASH_PROVENANCE.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/effect-diagnostic/reference-audio/baseline-new-protocol-v2.json",
+      "bytes": 1705,
+      "sha256": "277a796a9295b4f8dfd5edfae6eca3763d9e2fe63e3488b90d37a03a416e6f66",
+      "origin": "srwf-recovery/private/effect-diagnostic/reference-audio/baseline-new-protocol-v2.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/effect-diagnostic/reference-audio/baseline-new-protocol-v2.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/effect-diagnostic/test_compare_audio.py",
+      "bytes": 1036,
+      "sha256": "4e46fa085f3f76846f5fb83516ca9dcfe2cfce0e85e4a154933580480429ea0d",
+      "origin": "srwf-recovery/private/effect-diagnostic/test_compare_audio.py",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/effect-diagnostic/test_compare_audio.py"
+    },
+    {
+      "restore_path": "srwf-recovery/private/effect-diagnostic/test_effect_diagnostic.py",
+      "bytes": 1888,
+      "sha256": "2b0be7d8fab17112da8131c481882dad97b84321580a2ff8fea7fcff77b3a172",
+      "origin": "srwf-recovery/private/effect-diagnostic/test_effect_diagnostic.py",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/effect-diagnostic/test_effect_diagnostic.py"
+    },
+    {
+      "restore_path": "srwf-recovery/private/effect-diagnostic/unit-tests.log",
+      "bytes": 931,
+      "sha256": "c7e1248444d9673391a578e60eba4cb4b41867f6a5a5c3a470ae21a645e7318c",
+      "origin": "srwf-recovery/private/effect-diagnostic/unit-tests.log",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/effect-diagnostic/unit-tests.log"
+    },
+    {
+      "restore_path": "srwf-recovery/private/mapping-phrase-evidence/README.md",
+      "bytes": 4863,
+      "sha256": "ec4e4c88e6e1de23b45ed22f353e3d5882919de940f791b865121ed452adecbc",
+      "origin": "srwf-recovery/private/mapping-phrase-evidence/README.md",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/mapping-phrase-evidence/README.md"
+    },
+    {
+      "restore_path": "srwf-recovery/private/mapping-phrase-evidence/phrase_evidence.py",
+      "bytes": 35964,
+      "sha256": "35159920f3015f3cec5cd095288e8e00d7d9575fe3b95497160985a29b6ef4f0",
+      "origin": "srwf-recovery/private/mapping-phrase-evidence/phrase_evidence.py",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/mapping-phrase-evidence/phrase_evidence.py"
+    },
+    {
+      "restore_path": "srwf-recovery/private/mapping-phrase-evidence/reports/CONFIDENCE_SHORTLIST.md",
+      "bytes": 14862,
+      "sha256": "4cae88277b1fe5c6e1ccaf66b54c93cfa9acf239787e519bfd106d9998590ee1",
+      "origin": "srwf-recovery/private/mapping-phrase-evidence/reports/CONFIDENCE_SHORTLIST.md",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/mapping-phrase-evidence/reports/CONFIDENCE_SHORTLIST.md"
+    },
+    {
+      "restore_path": "srwf-recovery/private/mapping-phrase-evidence/reports/PHRASE_REPORT_IDENTITY.json",
+      "bytes": 518,
+      "sha256": "d27a1c871de5a9cef66a57f6168ecc183aca86e2affcc87ee64c9712afc5d1bc",
+      "origin": "srwf-recovery/private/mapping-phrase-evidence/reports/PHRASE_EVIDENCE.json",
+      "derivation": "derived_source_only",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/mapping-phrase-evidence/reports/PHRASE_REPORT_IDENTITY.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/mapping-phrase-evidence/reports/PRIOR_INVENTORY_TEST_RESULTS.txt",
+      "bytes": 1580,
+      "sha256": "85bb433766d8da50d203bbdb29c3a52faa163290408585214355604c75d32071",
+      "origin": "srwf-recovery/private/mapping-phrase-evidence/reports/PRIOR_INVENTORY_TEST_RESULTS.txt",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/mapping-phrase-evidence/reports/PRIOR_INVENTORY_TEST_RESULTS.txt"
+    },
+    {
+      "restore_path": "srwf-recovery/private/mapping-phrase-evidence/reports/TEST_RESULTS.txt",
+      "bytes": 2653,
+      "sha256": "970ac3f5667d40ebf5c7bfc653fe818e4d2a163fec97f884258e2e96b0b0a287",
+      "origin": "srwf-recovery/private/mapping-phrase-evidence/reports/TEST_RESULTS.txt",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/mapping-phrase-evidence/reports/TEST_RESULTS.txt"
+    },
+    {
+      "restore_path": "srwf-recovery/private/mapping-phrase-evidence/reports/VALIDATION.json",
+      "bytes": 758,
+      "sha256": "7a45e1610507c63a4b18f8fc798979cbde09b1d05d293b8d0771b32d4bef0d4a",
+      "origin": "srwf-recovery/private/mapping-phrase-evidence/reports/VALIDATION.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/mapping-phrase-evidence/reports/VALIDATION.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/mapping-phrase-evidence/test_phrase_evidence.py",
+      "bytes": 8237,
+      "sha256": "b9ffe37352f442a2e51b24f5d3fed63ddeab3f645a117980c22ec41675bb7208",
+      "origin": "srwf-recovery/private/mapping-phrase-evidence/test_phrase_evidence.py",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/mapping-phrase-evidence/test_phrase_evidence.py"
+    },
+    {
+      "restore_path": "srwf-recovery/private/media-recovered/RECOVERY.json",
+      "bytes": 672,
+      "sha256": "042912461dd07ac557c3a305208f920dd0cf2077b69838406e56f0c27cdb00cb",
+      "origin": "srwf-recovery/private/media-recovered/RECOVERY.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/media-recovered/RECOVERY.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/media-recovered/extract_ps_disc.py",
+      "bytes": 3501,
+      "sha256": "cb509b8dca024cdbdde05dfb0ac9d1d22a0875cfca7e64e74fd9d6683c7087d7",
+      "origin": "srwf-recovery/private/media-recovered/extract_ps_disc.py",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/media-recovered/extract_ps_disc.py"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-budget-regression/report.json",
+      "bytes": 18329,
+      "sha256": "7c845b981055f2dadee8c6a601ec4badbfdd57dd37d713f916937dff9dcb36e2",
+      "origin": "srwf-recovery/private/native-budget-regression/report.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-budget-regression/report.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-budget-regression/run.py",
+      "bytes": 2453,
+      "sha256": "9e373060e742116d389b5ed9a92dbeaf6d8475c03307b47feb6df7fcd8c20492",
+      "origin": "srwf-recovery/private/native-budget-regression/run.py",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-budget-regression/run.py"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/build-01/INITIAL_FULL65_TIMEOUT.json",
+      "bytes": 369,
+      "sha256": "4c09e2f5a6c4882e7b18a644677fbe02ead34528ed8d535ea7aa07fba5e45ca1",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/build-01/native-instruction.log",
+      "derivation": "derived_source_only",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/build-01/INITIAL_FULL65_TIMEOUT.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/build-01/build.json",
+      "bytes": 45141,
+      "sha256": "0b8d2ba4176836fa4168d85c18a610da269b6322e345f2d99ba15202a3eca0b4",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/build-01/build.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/build-01/build.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/build-01/final-abi.json",
+      "bytes": 10130,
+      "sha256": "0eb4eb7dffe62b8805b166b272a6f102d3b0c0f8b0382649ef086f4325242454",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/build-01/final-abi.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/build-01/final-abi.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/build-01/full65-native-instruction-boot.json",
+      "bytes": 1172,
+      "sha256": "8f704d0710884756f51dc8d42458dadb0182de0f4b1d18872f21acbf835f6b1f",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/build-01/full65-native-instruction-boot.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/build-01/full65-native-instruction-boot.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/build.py",
+      "bytes": 5502,
+      "sha256": "f83dfb636527ce5ff7814a1cc524d1366477f5a9c9986f0f0382837b9a7a9f3e",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/build.py",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/build.py"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/build_compact.py",
+      "bytes": 6597,
+      "sha256": "9ed35f0e3f0cf2de8a52167537b9e95bdd82093ed6587202d224d79f19fed4fa",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/build_compact.py",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/build_compact.py"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/build_compact32_diagnostic.py",
+      "bytes": 7937,
+      "sha256": "8fcb11223b2f9b47232ee525c21663c5d835ac131cbaeea4ecdee3a266f60e44",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/build_compact32_diagnostic.py",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/build_compact32_diagnostic.py"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact31/MEDIA_PREPARATION_SOURCE_ONLY.json",
+      "bytes": 1964,
+      "sha256": "8f20fac7ae4797d7b9032f297df03aed960018593f7d824485a2e0e91cc5eb8c",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact31/media-preparation.json",
+      "derivation": "derived_source_only",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact31/MEDIA_PREPARATION_SOURCE_ONLY.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact31/MEDIA_VALIDATION_SOURCE_ONLY.json",
+      "bytes": 2630,
+      "sha256": "70e1dfff7f171deb48e787e74b047c936d0e13ccbc514c75551afe41454ba24a",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact31/media-validation.json",
+      "derivation": "derived_source_only",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact31/MEDIA_VALIDATION_SOURCE_ONLY.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact31/README.md",
+      "bytes": 2143,
+      "sha256": "00199148492d059b9e02a95ccec7d7612edd4653cf6f94c5a77345e54cd74af4",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact31/README.md",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact31/README.md"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact31/build.json",
+      "bytes": 15178,
+      "sha256": "6d6fe80732d6d3d7401270bac750f1b842f126293dd07c4a019328b27d80b098",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact31/build.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact31/build.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact31/disc_layout_compact.py",
+      "bytes": 14560,
+      "sha256": "475185481d4dfdd1987f4142dae482526801ed4430dc63602f41834bb310b5c8",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact31/disc_layout_compact.py",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact31/disc_layout_compact.py"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact31/duckstation31-first-capture.metadata.json",
+      "bytes": 281,
+      "sha256": "fc816368d33b3c7a724fdd195a10869d72ce60e6740adda793f21c363b724f39",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact31/duckstation31-first-capture.metadata.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact31/duckstation31-first-capture.metadata.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact31/final-abi.json",
+      "bytes": 10307,
+      "sha256": "4469f2e384f97f5136a82b6cc2df7616e511d89438024b629c4009d933167e1b",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact31/final-abi.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact31/final-abi.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact31/final-lifecycle.json",
+      "bytes": 6782,
+      "sha256": "f5b360d480bf88179be77bf5828655eacb25ab9af184de9bf5245a4ad558ad20",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact31/final-lifecycle.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact31/final-lifecycle.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact31/final-loader-test-report.json",
+      "bytes": 6999,
+      "sha256": "45208137dd14fd3f42f2403da04aac331738b7430bceb1f78fbcf0df4b43b604",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact31/final-loader-test-report.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact31/final-loader-test-report.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact31/generic-objects-proof.json",
+      "bytes": 3662,
+      "sha256": "faa3daf6083a333493ae3447aadf620aae460d2cf7aaaf37257c4d20d3772f4f",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact31/generic-objects-proof.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact31/generic-objects-proof.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact31/gui-observations.json",
+      "bytes": 2020,
+      "sha256": "d2d6877fc27cc1e965fa96e54b05a587e7cefb8dca75ca1adf8c87cfc2b1c308",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact31/gui-observations.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact31/gui-observations.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact31/native-instruction-boot.json",
+      "bytes": 423,
+      "sha256": "83cd5222178386c37507314f547d38d43114075d1bb91cebadbf4719cf2b1c95",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact31/native-instruction-boot.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact31/native-instruction-boot.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact31/offset-probe.json",
+      "bytes": 342,
+      "sha256": "077bd342258ee4a591c224e7c0f3f71bcae8dfb805d1e3775b9616bdb26d598c",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact31/offset-probe.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact31/offset-probe.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact31/offset_probe.c",
+      "bytes": 367,
+      "sha256": "8d904b1d5f1c22165480d6f329ab70b596e21a306802323bee2322b0415ab267",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact31/offset_probe.c",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact31/offset_probe.c"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact31/prepare_media.py",
+      "bytes": 5765,
+      "sha256": "43d963b9236336bb99d5abef29663f75a365099eba747952f08d182d5199257e",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact31/prepare_media.py",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact31/prepare_media.py"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact31/ss31-new-shift-only-comparison.json",
+      "bytes": 1226,
+      "sha256": "3f9482535048a06129154e277084f3237b732c41596d2cbaa215987442dc6873",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact31/ss31-new-shift-only-comparison.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact31/ss31-new-shift-only-comparison.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact31/test_final_loader.py",
+      "bytes": 1968,
+      "sha256": "6018c9c1b53618b6447630674cccd4d45d3d1920ccdc56f46eef67b47946e48c",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact31/test_final_loader.py",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact31/test_final_loader.py"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-diagnostic-core/README.md",
+      "bytes": 4165,
+      "sha256": "c587ffb5ab2a7b82eb85cf7b61fc2fb6bae43c5ac1627e9d22b20f73b3b95316",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact32-diagnostic-core/README.md",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact32-diagnostic-core/README.md"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-diagnostic-core/build.json",
+      "bytes": 15694,
+      "sha256": "6b076d54a0869de6cea138d6d74e74ee8d6930f3fbaf1c66f7586ca5d2535130",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact32-diagnostic-core/build.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact32-diagnostic-core/build.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-diagnostic-core/final-lifecycle.json",
+      "bytes": 9615,
+      "sha256": "3ca4bf01b621f6a3428d9e065b4c618fccb6a1dd4a7aea47188459707a6a17e9",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact32-diagnostic-core/final-lifecycle.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact32-diagnostic-core/final-lifecycle.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-diagnostic-core/guarded-rebuild-proof.json",
+      "bytes": 324,
+      "sha256": "61a6dcdf661963f2603ff46bf089ec0026a0ee8f07a282952045531bd5a76ad1",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact32-diagnostic-core/guarded-rebuild-proof.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact32-diagnostic-core/guarded-rebuild-proof.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-diagnostic-core/native-instruction-boot.json",
+      "bytes": 423,
+      "sha256": "8d59e06da655af47b485e35f46ae0a192918043887c04705c6af3b697ec7cfa7",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact32-diagnostic-core/native-instruction-boot.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact32-diagnostic-core/native-instruction-boot.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-diagnostic-core/negative-admission-tests.json",
+      "bytes": 203,
+      "sha256": "41d1a01e804433a12863f17d14f13811de5c9e578078ac67efb0b7f99cce0397",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact32-diagnostic-core/negative-admission-tests.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact32-diagnostic-core/negative-admission-tests.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-diagnostic-core/pair-binding-report.json",
+      "bytes": 4733,
+      "sha256": "0a62dd14bec1d6b9a0a8f4e8de743a5afe8b933a6bed249fdd68d4c61f5a3b07",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact32-diagnostic-core/pair-binding-report.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact32-diagnostic-core/pair-binding-report.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-diagnostic-core/test_lifecycle32.py",
+      "bytes": 4835,
+      "sha256": "b213f2cc5fd444414b5bfcaf822b520ac9809d2315090f9ce2275d0ae326c22a",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact32-diagnostic-core/test_lifecycle32.py",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact32-diagnostic-core/test_lifecycle32.py"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-diagnostic-core/test_pair_binding.py",
+      "bytes": 3498,
+      "sha256": "2e6331a23f876e925373a5caa11c52c31288c99072caac7fc7c9f5d42294bc2a",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact32-diagnostic-core/test_pair_binding.py",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact32-diagnostic-core/test_pair_binding.py"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/MEDIA_PREPARATION_SOURCE_ONLY.json",
+      "bytes": 2422,
+      "sha256": "04404192e445a50c7d8831db70b74af7bced02fc6e16f4141fcd8266b57f1c07",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/media-preparation.json",
+      "derivation": "derived_source_only",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/MEDIA_PREPARATION_SOURCE_ONLY.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/MEDIA_VALIDATION_SOURCE_ONLY.json",
+      "bytes": 2654,
+      "sha256": "799754275bcb69db9764d4c0734d6f8e27624088fbba432c831f177f988f05ab",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/media-validation.json",
+      "derivation": "derived_source_only",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/MEDIA_VALIDATION_SOURCE_ONLY.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/README.md",
+      "bytes": 278,
+      "sha256": "8faae0eacc02c5e400044451ab4d5cd90d06adaed28bbb75a432ea380c12bfdb",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/README.md",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/README.md"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/accepted-v5-comparison.json",
+      "bytes": 1709,
+      "sha256": "819d3b9f7593d73b3407d0882b2afbca22e4644d336dd498bea19d13c8463933",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/accepted-v5-comparison.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/accepted-v5-comparison.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/duckstation32-dry-first-capture.metadata.json",
+      "bytes": 469,
+      "sha256": "b88cf133d4cd4288bdae16850b5233dcc7e2f2bce9dd000201431d7eeca3c462",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/duckstation32-dry-first-capture.metadata.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/duckstation32-dry-first-capture.metadata.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/final-loader-test-report.json",
+      "bytes": 6999,
+      "sha256": "48a7196d18bb93375c0042cd18b0459f9293bfe16b08e993fb5c6bc149e9e4f1",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/final-loader-test-report.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/final-loader-test-report.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/gui-observations.json",
+      "bytes": 1056,
+      "sha256": "9c75b214915bd38df3338851fbdab2465153e95bf9760eddea9f9027a88539ad",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/gui-observations.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/gui-observations.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/prepare_media.py",
+      "bytes": 6458,
+      "sha256": "8c9463ad7ff862228f40479951436dd6432ef3bc22ec53a80cde28904b1446e9",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/prepare_media.py",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/prepare_media.py"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/ss32-comparison.json",
+      "bytes": 1704,
+      "sha256": "59eb50e3ff1068a73ad4800a5a276547b4237499c4a9697fb5ddf24cb6faf818",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/ss32-comparison.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/ss32-comparison.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/test_final_loader.py",
+      "bytes": 1968,
+      "sha256": "13d4f47bb509ff47306dbe353d75c26e00318295601d02c46a6f413108af69c8",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/test_final_loader.py",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/test_final_loader.py"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-eon-diagnostic/MEDIA_PREPARATION_SOURCE_ONLY.json",
+      "bytes": 2428,
+      "sha256": "dc7668bc715bf9f23ffa6100967f44bf4f56bb1fdba8776b55bc548c29e3cb64",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact32-eon-diagnostic/media-preparation.json",
+      "derivation": "derived_source_only",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact32-eon-diagnostic/MEDIA_PREPARATION_SOURCE_ONLY.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-eon-diagnostic/MEDIA_VALIDATION_SOURCE_ONLY.json",
+      "bytes": 2654,
+      "sha256": "cdf285c43ff6f0ef38e28bc36a671b37c9a5c8e566dfc8cc12560d6e59c6adba",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact32-eon-diagnostic/media-validation.json",
+      "derivation": "derived_source_only",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact32-eon-diagnostic/MEDIA_VALIDATION_SOURCE_ONLY.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-eon-diagnostic/README.md",
+      "bytes": 278,
+      "sha256": "301906b3ff98742fc04831b5b66d1563a09390021e36023cfbe3b5cdd1065700",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact32-eon-diagnostic/README.md",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact32-eon-diagnostic/README.md"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-eon-diagnostic/accepted-v5-comparison.json",
+      "bytes": 1709,
+      "sha256": "8150686cea0b084ad61026698ef2ba7de0e9780ac81f96164bd16bc8396fae48",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact32-eon-diagnostic/accepted-v5-comparison.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact32-eon-diagnostic/accepted-v5-comparison.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-eon-diagnostic/duckstation32-eon-first-capture.metadata.json",
+      "bytes": 461,
+      "sha256": "4bcb13605612d31af1c31609abe2a01e34ec7d7ccdd2de569b1438a12c710dd9",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact32-eon-diagnostic/duckstation32-eon-first-capture.metadata.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact32-eon-diagnostic/duckstation32-eon-first-capture.metadata.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-eon-diagnostic/gui-observations.json",
+      "bytes": 1240,
+      "sha256": "ece182a2d9f9ff995dc198f462de66970305e1e2e9465d35c3d65bb36ad84ea2",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact32-eon-diagnostic/gui-observations.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact32-eon-diagnostic/gui-observations.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-eon-diagnostic/prepare_media.py",
+      "bytes": 6456,
+      "sha256": "0026d54af5c0d0ec9d94322799fa1390cc474cdf41f6c6efdd9b449c725ee7b1",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact32-eon-diagnostic/prepare_media.py",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact32-eon-diagnostic/prepare_media.py"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-eon-diagnostic/ss32-comparison.json",
+      "bytes": 1703,
+      "sha256": "44927afb19170bcfcdd8be81703aa2d2b1819960b6169b1b9ce05dc0e8f8fa9c",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact32-eon-diagnostic/ss32-comparison.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact32-eon-diagnostic/ss32-comparison.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-paired-audio-comparison.json",
+      "bytes": 2979,
+      "sha256": "69bd5c29d5087bb2f9a2438d73a2ffb42a5509e1f48f5d73331d90810e857cad",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact32-paired-audio-comparison.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/compact32-paired-audio-comparison.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/entry-review.json",
+      "bytes": 1701,
+      "sha256": "b01e7876b336a3b06a1c6e09f73e3c8e0df990933d85e702cf15f0503ad27c04",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/entry-review.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/entry-review.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/loader/README.md",
+      "bytes": 3055,
+      "sha256": "758d9425cdd908519e83b4349b2714b91001696780eadf516f6db173101a1a82",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/loader/README.md",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/loader/README.md"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/loader/test-report.json",
+      "bytes": 9175,
+      "sha256": "b08cbb4e1a42554234b4d2cb527c686677ebbff46325a70bfa9d72d87d0b416d",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/loader/test-report.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/loader/test-report.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/loader/test_loader.py",
+      "bytes": 9494,
+      "sha256": "a669a90f4769e8a2be2d14ad95ccf69405850318ee65da562d2ae30b66d9fa2e",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/loader/test_loader.py",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/loader/test_loader.py"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/local-validation-index.json",
+      "bytes": 4023,
+      "sha256": "bd5d57896aa6ec3004cb10f5486fc67e9a489b1d925135ab942e5ee50a1e8e28",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/local-validation-index.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/local-validation-index.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/loop-offset-probe.json",
+      "bytes": 350,
+      "sha256": "21c9c6457478d326d77c4f08201ec10aaef0b464adce20fbf5e7d6e6eda64f30",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/loop-offset-probe.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/loop-offset-probe.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/offset-probe.c",
+      "bytes": 228,
+      "sha256": "39b12fe1e9ac501f5dd93e673c9a02540c1a06b199365272313d9a71d7785f8d",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/offset-probe.c",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/offset-probe.c"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/src/common_entry.c",
+      "bytes": 7422,
+      "sha256": "c43b53d0a7c879568572933bf5c4b256fff5259c184b6bd6a735b6454d5a52e3",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/src/common_entry.c",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/src/common_entry.c"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/src/common_runtime.c",
+      "bytes": 4968,
+      "sha256": "225893fe12e8da983db7482ccc41c3ba42f8a86fa2650d2eed2e17d6d3d16b9f",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/src/common_runtime.c",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/src/common_runtime.c"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/src/common_runtime.h",
+      "bytes": 675,
+      "sha256": "d1b3158c4fa682503f632d831408413b77306c9b9fea79c55532ec76b32266b0",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/src/common_runtime.h",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/src/common_runtime.h"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/src/native_api.S",
+      "bytes": 1070,
+      "sha256": "ab0ffc9d7d163efc666f5b74e013b9efddfaf3be4bd5ab3b8cbdd0f8d7b47d50",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/src/native_api.S",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/src/native_api.S"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/src/native_voice_fade.c",
+      "bytes": 7418,
+      "sha256": "966afd0cc392b84f8b6030eaca29a2e3b835958bfb5834816fd83daf6b29d506",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/src/native_voice_fade.c",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/src/native_voice_fade.c"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/test_final_abi.py",
+      "bytes": 2038,
+      "sha256": "76cdd7514e431575f35588bf2ef885ca37744e6ce5b030eb9b5c31076384e2d2",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/test_final_abi.py",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/test_final_abi.py"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/test_full65_boot.py",
+      "bytes": 1168,
+      "sha256": "ca85f08da8183c123839408a6426def71468a0560cc7a1dee04ca2baca4f5f91",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/test_full65_boot.py",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/test_full65_boot.py"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/test_lifecycle.py",
+      "bytes": 4606,
+      "sha256": "853ba39dda99ffb2eb2cdf40a0b1dde902f5b6c515cb10bf02d12ed302b9115c",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/test_lifecycle.py",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/test_lifecycle.py"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/test_linked.py",
+      "bytes": 6339,
+      "sha256": "7ff4f8ea27c26f4e7e1815eb7f56712aa0e1e3421726521356ca87672e813c6c",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/test_linked.py",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/test_linked.py"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/test_vm_extensions.py",
+      "bytes": 4008,
+      "sha256": "4cd2298fc307ac9c155e0c8cd5b995364f8c6bb4a71a0ffd43b7f70fc9c8f4f4",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/test_vm_extensions.py",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/test_vm_extensions.py"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/vm-extension-review.json",
+      "bytes": 4074,
+      "sha256": "be7faa98b09ae1d1abbe6683eae16006ce5870745e6be556997a847af206860c",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/vm-extension-review.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-entry-reconstruction/vm-extension-review.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-reconstruction-closure-work/NEXT_REQUIREMENTS.md",
+      "bytes": 6022,
+      "sha256": "64ca32b972ca74e42ec77c96540fb3512753f8e7213ac854919d10d9048c77ac",
+      "origin": "srwf-recovery/private/native-reconstruction-closure-work/NEXT_REQUIREMENTS.md",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-reconstruction-closure-work/NEXT_REQUIREMENTS.md"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-reconstruction-closure-work/RECOVERY_AND_TEST_PLAN.md",
+      "bytes": 9741,
+      "sha256": "c43cdea88c1698b35ec681725b1304d4389740bc3ef42606a67095546246d4ec",
+      "origin": "srwf-recovery/private/native-reconstruction-closure-work/RECOVERY_AND_TEST_PLAN.md",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-reconstruction-closure-work/RECOVERY_AND_TEST_PLAN.md"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-reconstruction-closure-work/install_overlay.py",
+      "bytes": 3642,
+      "sha256": "fc2f07e217704b53a5c6e60b8c727b5ec31c6cbb9ea867868f977a4c2c220787",
+      "origin": "srwf-recovery/private/native-reconstruction-closure-work/install_overlay.py",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-reconstruction-closure-work/install_overlay.py"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-reconstruction-closure-work/replay_native_builds.py",
+      "bytes": 2979,
+      "sha256": "8c7f3ff0827350df059cab177298e7558aa0683c68a86501bb99569efdd5b0f3",
+      "origin": "srwf-recovery/private/native-reconstruction-closure-work/replay_native_builds.py",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/native-reconstruction-closure-work/replay_native_builds.py"
+    },
+    {
+      "restore_path": "srwf-recovery/private/reconstruction-v5/mapping-inventory/INPUT_RECOVERY.json",
+      "bytes": 973,
+      "sha256": "ef4baf0fbb1aa0dd1cb5418dc6269471ba7b3014d0d422bc89ccf131fbebf4e6",
+      "origin": "srwf-recovery/private/reconstruction-v5/mapping-inventory/INPUT_RECOVERY.json",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/reconstruction-v5/mapping-inventory/INPUT_RECOVERY.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/reconstruction-v5/mapping-inventory/extract_ps_inputs.py",
+      "bytes": 3883,
+      "sha256": "090a89c1db1c803583e76582c9d244183338154805e0c5543b4c6f92393cba4f",
+      "origin": "srwf-recovery/private/reconstruction-v5/mapping-inventory/extract_ps_inputs.py",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/reconstruction-v5/mapping-inventory/extract_ps_inputs.py"
+    },
+    {
+      "restore_path": "srwf-recovery/private/reconstruction-v5/mapping-inventory/inventory_mapping.py",
+      "bytes": 17768,
+      "sha256": "21fdc92d91372fa767e3ef546bd15ab2cf87fcdfb35f823b9a5425ca1347f35b",
+      "origin": "srwf-recovery/private/reconstruction-v5/mapping-inventory/inventory_mapping.py",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/reconstruction-v5/mapping-inventory/inventory_mapping.py"
+    },
+    {
+      "restore_path": "srwf-recovery/private/reconstruction-v5/mapping-inventory/test_inventory_mapping.py",
+      "bytes": 6044,
+      "sha256": "3aa95ffdaf50a7064df2f783658cdd965c3d362e1dbf373daa6e2412a4a5a585",
+      "origin": "srwf-recovery/private/reconstruction-v5/mapping-inventory/test_inventory_mapping.py",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/reconstruction-v5/mapping-inventory/test_inventory_mapping.py"
+    },
+    {
+      "restore_path": "srwf-recovery/private/ss31-reference-recovery/REFERENCE_HASH_RESULT.json",
+      "bytes": 2425,
+      "sha256": "9a608d12a69fc1273218fbc76cb94252ea54e570675be99a9db94cd0da7bd013",
+      "origin": "srwf-recovery/private/ss31-reference-recovery/REFERENCE_VERIFICATION.json",
+      "derivation": "derived_source_only",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/ss31-reference-recovery/REFERENCE_HASH_RESULT.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/ss31-reference-recovery/extract_input0.py",
+      "bytes": 3829,
+      "sha256": "9b2d799f07579909bcff7b69dec4f1c7af30f0b52c2fc53b9790ad6bbd61c39f",
+      "origin": "srwf-recovery/private/ss31-reference-recovery/extract_input0.py",
+      "derivation": "portable_workspace_root_adapter",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/ss31-reference-recovery/extract_input0.py"
+    },
+    {
+      "restore_path": "srwf-recovery/private/ss31-reference-recovery/verify_reference.py",
+      "bytes": 4925,
+      "sha256": "337e302489a7d41e101ccdda339686dda50db82f045cdaa24b4187573a6d6b8d",
+      "origin": "srwf-recovery/private/ss31-reference-recovery/verify_reference.py",
+      "derivation": "unchanged",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/private/ss31-reference-recovery/verify_reference.py"
+    },
+    {
+      "restore_path": "srwf-recovery/remote-tree.json",
+      "bytes": 633,
+      "sha256": "058add66f5f85d8fa39b854156ef2edc550447de4561c1d636636894775ef94a",
+      "origin": "srwf-recovery/remote-tree.json (verified metadata subset)",
+      "derivation": "derived_source_only",
+      "kind": "new_payload",
+      "path": "files/srwf-recovery/remote-tree.json"
+    }
+  ],
+  "references": [
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/loader/loader_index.py",
+      "bytes": 22110,
+      "sha256": "0a26c8a58ba5f37705b0aebc756a48118fd1457e74fb24660a09640479a12c0f",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/loader/loader_index.py",
+      "derivation": "unchanged",
+      "kind": "published_git_blob",
+      "repository_path": "private/astra_common_runtime_checkpoint43/files/srwf-recovery/private/astra-common-converter/all65-package/loader_index.py",
+      "git_blob_sha1": "02ac2750b6fc6ecfe27a5efdd6d17c2fc4da9439"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/src/common_player_v2.c",
+      "bytes": 5677,
+      "sha256": "6466ffdd7bde7655feece5c6af1cb4a20a8ca069ac5a611417518f6988451434",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/src/common_player_v2.c",
+      "derivation": "unchanged",
+      "kind": "checkpoint33_alias",
+      "checkpoint_path": "files/srwf-recovery/private/reconstruction-v5/src/common_player_v2.c"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/src/common_player_v2.h",
+      "bytes": 2983,
+      "sha256": "b5a9dae735cd1e12ff6e4502fc9bf4b65579891f736ef34da9ca3315c1210245",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/src/common_player_v2.h",
+      "derivation": "unchanged",
+      "kind": "checkpoint33_alias",
+      "checkpoint_path": "files/srwf-recovery/private/reconstruction-v5/src/common_player_v2.h"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/src/native_entry_shims.S",
+      "bytes": 1117,
+      "sha256": "ef359fba017bd3d0ec5aee6201768471287dbd608e2e93ce57120511722bccb9",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/src/native_entry_shims.S",
+      "derivation": "unchanged",
+      "kind": "checkpoint33_alias",
+      "checkpoint_path": "files/srwf-recovery/private/reconstruction-v5/src/native_entry_shims.S"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/src/srwf_layer_native.c",
+      "bytes": 8974,
+      "sha256": "9c76358c5224fb9dc639a15614d8245911c7066205693ba6b33c639ad03b2b38",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/src/srwf_layer_native.c",
+      "derivation": "unchanged",
+      "kind": "checkpoint33_alias",
+      "checkpoint_path": "files/srwf-recovery/private/reconstruction-v5/src/srwf_layer_native.c"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/src/srwf_layer_native.h",
+      "bytes": 4042,
+      "sha256": "2015b0f93b0f78c55342608c90db54132c621f75eab3677dc72d526ea5db9648",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/src/srwf_layer_native.h",
+      "derivation": "unchanged",
+      "kind": "checkpoint33_alias",
+      "checkpoint_path": "files/srwf-recovery/private/reconstruction-v5/src/srwf_layer_native.h"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/src/srwf_native_alloc_exit.S",
+      "bytes": 1573,
+      "sha256": "ef3a8a86ba74c6645a58082cc242b3fa0e17bf92f175b44a3fb0f9c26ba88d95",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/src/srwf_native_alloc_exit.S",
+      "derivation": "unchanged",
+      "kind": "published_git_blob",
+      "repository_path": "driver/srwf_native_alloc_exit.S",
+      "git_blob_sha1": "e2372b45679dcec48a4ae210425c620e0054f9f0"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/src/srwf_native_tick_tail.S",
+      "bytes": 1067,
+      "sha256": "bd83d9368156f9bc9fdd6d93cb82193ffcd91df6427ffeba5e3570a36c7b16ac",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/src/srwf_native_tick_tail.S",
+      "derivation": "unchanged",
+      "kind": "published_git_blob",
+      "repository_path": "driver/srwf_native_tick_tail.S",
+      "git_blob_sha1": "13a609db39e29c0cd04127b83a183c654c5fdc1b"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/src/srwf_psf_critical.S",
+      "bytes": 342,
+      "sha256": "9895458bbf6f7ea1de9eccd416322ee9cc24b17a4e078c057b32cd93ad299f13",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/src/srwf_psf_critical.S",
+      "derivation": "unchanged",
+      "kind": "published_git_blob",
+      "repository_path": "driver/srwf_psf_critical.S",
+      "git_blob_sha1": "7d16b8fca46a2dced3d9cf9cc22088c7e0a66f83"
+    },
+    {
+      "restore_path": "srwf-recovery/private/reconstruction-v5/mapping-inventory/reference/tools/ps1_analysis_compare.py",
+      "bytes": 4673,
+      "sha256": "a61fa21d0446b276f25eda5514f4aa2fe51e30658032d37181e3b576eceabddf",
+      "origin": "srwf-recovery/repo/tools/ps1_analysis_compare.py",
+      "derivation": "unchanged",
+      "kind": "published_git_blob",
+      "repository_path": "tools/ps1_analysis_compare.py",
+      "git_blob_sha1": "6322019ce24cb3d0b4fdf2a009afce0a7ea23ccc"
+    },
+    {
+      "restore_path": "srwf-recovery/private/reconstruction-v5/mapping-inventory/reference/tools/ps1_analysis_seq.py",
+      "bytes": 1959,
+      "sha256": "d072ea06d4f19d9ec5b9927a1aaf3cf5080e5a54f9c5bb1bbfd7549d2778b88c",
+      "origin": "srwf-recovery/repo/tools/ps1_analysis_seq.py",
+      "derivation": "unchanged",
+      "kind": "published_git_blob",
+      "repository_path": "tools/ps1_analysis_seq.py",
+      "git_blob_sha1": "f44d7ce1467df749102d2571645e424bc5d36b30"
+    },
+    {
+      "restore_path": "srwf-recovery/repo/docs/SCSP_DSP_AUDIT.md",
+      "bytes": 12750,
+      "sha256": "cf95c6a741a43899e1a0c5b9308993dac08e2972dfadb4847e4e6156af4f7563",
+      "origin": "srwf-recovery/repo/docs/SCSP_DSP_AUDIT.md",
+      "derivation": "unchanged",
+      "kind": "published_git_blob",
+      "repository_path": "docs/SCSP_DSP_AUDIT.md",
+      "git_blob_sha1": "0d3a5e3f7571bbe91d99b3dc1550bb7176929b07"
+    },
+    {
+      "restore_path": "srwf-recovery/repo/docs/SS_SOURCE_REFERENCE_CONTRACT.md",
+      "bytes": 6005,
+      "sha256": "91c72ea9e65c1b7272e476463579de620ebdb570419f848467de1a0a84d0590b",
+      "origin": "srwf-recovery/repo/docs/SS_SOURCE_REFERENCE_CONTRACT.md",
+      "derivation": "unchanged",
+      "kind": "published_git_blob",
+      "repository_path": "docs/SS_SOURCE_REFERENCE_CONTRACT.md",
+      "git_blob_sha1": "9374e7d8dea9e69cb48c2faf82d9971d14df772a"
+    },
+    {
+      "restore_path": "srwf-recovery/repo/manifests/music-trial.json",
+      "bytes": 21397,
+      "sha256": "a62c628ae109da8d774745fe947aaa29c0c5bf09bb80107ed5f5bd830ae59449",
+      "origin": "srwf-recovery/repo/manifests/music-trial.json",
+      "derivation": "unchanged",
+      "kind": "published_git_blob",
+      "repository_path": "manifests/music-trial.json",
+      "git_blob_sha1": "777f91339c23cfab1885f3c9be65c79e9e892ddd"
+    },
+    {
+      "restore_path": "srwf-recovery/repo/tools/build_ssf_reference.py",
+      "bytes": 3497,
+      "sha256": "3f4aa907ff0c6f5a0b95ef57c83dff2c3854051ddb25d53d30130a81f8f74c49",
+      "origin": "srwf-recovery/repo/tools/build_ssf_reference.py",
+      "derivation": "unchanged",
+      "kind": "published_git_blob",
+      "repository_path": "tools/build_ssf_reference.py",
+      "git_blob_sha1": "d635cdaa53ba7a187c6b3aa5207072a52e3f083b"
+    },
+    {
+      "restore_path": "srwf-recovery/repo/tools/ss_analysis_sequences.py",
+      "bytes": 6049,
+      "sha256": "0d7d627f1e60a16f2b89a043b70752f7d8feb6c5b54d53402e606a4e960ece78",
+      "origin": "srwf-recovery/repo/tools/ss_analysis_sequences.py",
+      "derivation": "unchanged",
+      "kind": "published_git_blob",
+      "repository_path": "tools/ss_analysis_sequences.py",
+      "git_blob_sha1": "582bc114ab309657aa2b408efab866672437c431"
+    },
+    {
+      "restore_path": "srwf-recovery/repo/tools/ss_build_source_reference.py",
+      "bytes": 5635,
+      "sha256": "c767fb23561003ab412c08b30c3f852544ec7402bc2ba2548628326b7d8365bf",
+      "origin": "srwf-recovery/repo/tools/ss_build_source_reference.py",
+      "derivation": "unchanged",
+      "kind": "published_git_blob",
+      "repository_path": "tools/ss_build_source_reference.py",
+      "git_blob_sha1": "16f56f863d8348ded8dc17484bd464abfa83eeae"
+    },
+    {
+      "restore_path": "srwf-recovery/repo/tools/ssf_reference_harness.cpp",
+      "bytes": 7275,
+      "sha256": "7a08c97297641497c0cb311b1b96580b62525ad43b2244da757a16db924efe93",
+      "origin": "srwf-recovery/repo/tools/ssf_reference_harness.cpp",
+      "derivation": "unchanged",
+      "kind": "published_git_blob",
+      "repository_path": "tools/ssf_reference_harness.cpp",
+      "git_blob_sha1": "5e0d5ea93a23a52a64c336020a6dffc9ecfe993b"
+    },
+    {
+      "restore_path": "srwf-recovery/repo/tools/ssf_reference_plan.py",
+      "bytes": 2676,
+      "sha256": "0f5e29336b7a1bcbec606efb59d929e77d22a8bb59d5ee2b3c359dcca408123d",
+      "origin": "srwf-recovery/repo/tools/ssf_reference_plan.py",
+      "derivation": "unchanged",
+      "kind": "published_git_blob",
+      "repository_path": "tools/ssf_reference_plan.py",
+      "git_blob_sha1": "4ea44bc730171d35c6f32886d8e00a333ac59fea"
+    },
+    {
+      "restore_path": "srwf-recovery/repo/tools/ssf_reference_source_manifest.json",
+      "bytes": 19268,
+      "sha256": "cd4ed9d9f8c1f907ddac40325077a4f1fe7c259c2e19c5b770eec00704a2e608",
+      "origin": "srwf-recovery/repo/tools/ssf_reference_source_manifest.json",
+      "derivation": "unchanged",
+      "kind": "published_git_blob",
+      "repository_path": "tools/ssf_reference_source_manifest.json",
+      "git_blob_sha1": "6b4539e52cf51a94f249a659c51343a209695df4"
+    },
+    {
+      "restore_path": "srwf-recovery/repo/tools/trial_identity.py",
+      "bytes": 1532,
+      "sha256": "f34ca7976822294b86acc8480a721e97b4b0b232d6df81782204395b0b3888db",
+      "origin": "srwf-recovery/repo/tools/trial_identity.py",
+      "derivation": "unchanged",
+      "kind": "published_git_blob",
+      "repository_path": "tools/trial_identity.py",
+      "git_blob_sha1": "18843535a453705ebca06a3afa8eb10c54f8ece0"
+    }
+  ],
+  "aliases": [
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-diagnostic-core/generic-objects-proof.json",
+      "bytes": 3662,
+      "sha256": "faa3daf6083a333493ae3447aadf620aae460d2cf7aaaf37257c4d20d3772f4f",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact32-diagnostic-core/generic-objects-proof.json",
+      "derivation": "unchanged",
+      "kind": "payload_alias",
+      "source_restore_path": "srwf-recovery/private/native-entry-reconstruction/compact31/generic-objects-proof.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/build.json",
+      "bytes": 15694,
+      "sha256": "6b076d54a0869de6cea138d6d74e74ee8d6930f3fbaf1c66f7586ca5d2535130",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/build.json",
+      "derivation": "unchanged",
+      "kind": "payload_alias",
+      "source_restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-diagnostic-core/build.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/disc_layout_compact.py",
+      "bytes": 14560,
+      "sha256": "475185481d4dfdd1987f4142dae482526801ed4430dc63602f41834bb310b5c8",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/disc_layout_compact.py",
+      "derivation": "unchanged",
+      "kind": "payload_alias",
+      "source_restore_path": "srwf-recovery/private/native-entry-reconstruction/compact31/disc_layout_compact.py"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/generic-objects-proof.json",
+      "bytes": 3662,
+      "sha256": "faa3daf6083a333493ae3447aadf620aae460d2cf7aaaf37257c4d20d3772f4f",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/generic-objects-proof.json",
+      "derivation": "unchanged",
+      "kind": "payload_alias",
+      "source_restore_path": "srwf-recovery/private/native-entry-reconstruction/compact31/generic-objects-proof.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-eon-diagnostic/build.json",
+      "bytes": 15694,
+      "sha256": "6b076d54a0869de6cea138d6d74e74ee8d6930f3fbaf1c66f7586ca5d2535130",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact32-eon-diagnostic/build.json",
+      "derivation": "unchanged",
+      "kind": "payload_alias",
+      "source_restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-diagnostic-core/build.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-eon-diagnostic/disc_layout_compact.py",
+      "bytes": 14560,
+      "sha256": "475185481d4dfdd1987f4142dae482526801ed4430dc63602f41834bb310b5c8",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact32-eon-diagnostic/disc_layout_compact.py",
+      "derivation": "unchanged",
+      "kind": "payload_alias",
+      "source_restore_path": "srwf-recovery/private/native-entry-reconstruction/compact31/disc_layout_compact.py"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-eon-diagnostic/final-loader-test-report.json",
+      "bytes": 6999,
+      "sha256": "48a7196d18bb93375c0042cd18b0459f9293bfe16b08e993fb5c6bc149e9e4f1",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact32-eon-diagnostic/final-loader-test-report.json",
+      "derivation": "unchanged",
+      "kind": "payload_alias",
+      "source_restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/final-loader-test-report.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-eon-diagnostic/generic-objects-proof.json",
+      "bytes": 3662,
+      "sha256": "faa3daf6083a333493ae3447aadf620aae460d2cf7aaaf37257c4d20d3772f4f",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact32-eon-diagnostic/generic-objects-proof.json",
+      "derivation": "unchanged",
+      "kind": "payload_alias",
+      "source_restore_path": "srwf-recovery/private/native-entry-reconstruction/compact31/generic-objects-proof.json"
+    },
+    {
+      "restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-eon-diagnostic/test_final_loader.py",
+      "bytes": 1968,
+      "sha256": "13d4f47bb509ff47306dbe353d75c26e00318295601d02c46a6f413108af69c8",
+      "origin": "srwf-recovery/private/native-entry-reconstruction/compact32-eon-diagnostic/test_final_loader.py",
+      "derivation": "unchanged",
+      "kind": "payload_alias",
+      "source_restore_path": "srwf-recovery/private/native-entry-reconstruction/compact32-dry-diagnostic/test_final_loader.py"
+    }
+  ],
+  "pending": [
+    "External approval for this exact set",
+    "Whole-F integration and targeted family gates documented in NEXT_REQUIREMENTS.md"
+  ],
+  "manifest_itself_not_in_payload_count": true,
+  "external_save_performed": false,
+  "not_supplied": [
+    "Private originals/generated music/media",
+    "PCM/VAB/score arrays",
+    "RAM/savestates/screenshots/audio",
+    "Upstream compiler/ssfplay/libchdr code or binaries",
+    "credentials/Library IDs/Drive IDs/Slack user IDs"
+  ]
+}

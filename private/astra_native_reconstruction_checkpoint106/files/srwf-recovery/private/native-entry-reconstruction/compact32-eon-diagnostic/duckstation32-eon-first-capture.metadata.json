@@ -1,0 +1,14 @@
+{
+  "channels": 2,
+  "width": 2,
+  "rate": 44100,
+  "frames": 1604982,
+  "duration": 36.39414965986395,
+  "peak": 19545,
+  "rms": 3183.1353016656617,
+  "nonzero_samples": 2387868,
+  "bytes": 6420006,
+  "sha256": "66efd54912e96940ee9b55d77cf4d14ef08c4e8982f14df46d2fa9536aa25161",
+  "host_output": "cubeb init error, null output fallback; built-in SPU capture",
+  "scope": "isolated record32 bus4 EON diagnostic; not canonical admission or formal cue mapping"
+}

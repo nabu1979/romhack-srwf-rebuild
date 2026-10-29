@@ -1,0 +1,9 @@
+{
+  "method": "MIPS compile char arrays size=offsetof+1",
+  "offset_loops": 772,
+  "offset_last_tick": 776,
+  "player32_address": "80221798",
+  "loops32_address": "80221a9c",
+  "source_sha256": "49cae32e42d9698b6cdab4c8233e9ce1452d298257b9dcbee70ccf746b392d48",
+  "object_sha256": "9babd6e150837e10190ac6cc8c01d4596bed8e1b848ba002b3c44003d7497d27"
+}

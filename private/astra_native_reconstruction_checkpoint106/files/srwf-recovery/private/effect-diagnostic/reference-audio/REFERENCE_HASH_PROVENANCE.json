@@ -1,0 +1,27 @@
+{
+  "baseline_caveat": "Accepted v5 record32 PCM is an audio-only baseline. Its former driver and effect policy are not established, and audio identity does not imply source identity.",
+  "files": [
+    {
+      "filename": "PS試作A record32 v5 開始比較.wav",
+      "size_bytes": 1411244,
+      "sha256": "5295b01475e49f707f34176df717ed310cd1f4bd8b04177e2817ef84cdd80b9f",
+      "format": "WAV PCM signed 16-bit little-endian",
+      "channels": 2,
+      "sample_rate_hz": 44100,
+      "sample_width_bytes": 2,
+      "frames": 352800,
+      "duration_seconds": 8.0
+    },
+    {
+      "filename": "SS原音 record32 開始比較.wav",
+      "size_bytes": 1411244,
+      "sha256": "a754876afabd305d74e8d28b1c7606572a838a0abe87a08b0009ab7c5df74b21",
+      "format": "WAV PCM signed 16-bit little-endian",
+      "channels": 2,
+      "sample_rate_hz": 44100,
+      "sample_width_bytes": 2,
+      "frames": 352800,
+      "duration_seconds": 8.0
+    }
+  ]
+}

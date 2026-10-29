@@ -1,0 +1,20 @@
+test_exact_payload_duplicate (__main__.CatalogTests.test_exact_payload_duplicate) ... ok
+test_short_sequences_not_discarded (__main__.CatalogTests.test_short_sequences_not_discarded) ... ok
+test_stable_reconstruction_and_no_score_export (__main__.CatalogTests.test_stable_reconstruction_and_no_score_export) ... ok
+test_whole_catalog_and_nonadoption (__main__.CatalogTests.test_whole_catalog_and_nonadoption) ... ok
+test_all_top_ties_preserved (__main__.FeatureTests.test_all_top_ties_preserved) ... ok
+test_catalog_numbering_has_no_matching_prior (__main__.FeatureTests.test_catalog_numbering_has_no_matching_prior) ... ok
+test_channel_renumbering (__main__.FeatureTests.test_channel_renumbering) ... ok
+test_classification_does_not_adopt_or_resolve_duplicate (__main__.FeatureTests.test_classification_does_not_adopt_or_resolve_duplicate) ... ok
+test_empty_catalog (__main__.FeatureTests.test_empty_catalog) ... ok
+test_no_cross_channel_fragments (__main__.FeatureTests.test_no_cross_channel_fragments) ... ok
+test_nonmonotonic_rhythm_rejected (__main__.FeatureTests.test_nonmonotonic_rhythm_rejected) ... ok
+test_short_and_flat_do_not_match (__main__.FeatureTests.test_short_and_flat_do_not_match) ... ok
+test_simultaneous_only_rhythm_empty (__main__.FeatureTests.test_simultaneous_only_rhythm_empty) ... ok
+test_transposition (__main__.FeatureTests.test_transposition) ... ok
+test_uniform_time_scale_and_offset (__main__.FeatureTests.test_uniform_time_scale_and_offset) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 7.039s
+
+OK

@@ -1,0 +1,9 @@
+{
+  "status": "FULL_REPORT_REGENERABLE_NOT_BUNDLED",
+  "path": "reports/PHRASE_EVIDENCE.json",
+  "bytes": 1383809,
+  "sha256": "0ea4bbb571e022157ca67a741dfb422e32071890913111958b00a6162717d399",
+  "purpose": "Large deterministic witness locator report deliberately excluded; retained source/tests/shortlist/validation regenerate and authenticate it from private originals. No full report is claimed supplied.",
+  "regeneration": "python phrase_evidence.py --output reports-replay",
+  "formal_mapping_adopted": false
+}

@@ -1,0 +1,65 @@
+{
+  "status": "PREPARED_NOT_BOOTED",
+  "diagnostic_policy_binding": {
+    "policy": "live_bus4_dry_control_diagnostic_v1",
+    "vh_sha256": "1f71d7f9f464c35ecbf23944ca7a89ff41cdf24b8f83be5d706f11b198160873",
+    "vb_sha256": "bc904d5a3bb7f34228f5d3a44e8dbe381e97c51e9aa76180dae4b7f5afc6331d",
+    "core_sha256": "ccd5cd94017fc930cc35c89bade2bc41816f216301c71d68520c6d53ba1dc5f9",
+    "not_recovered_old_v5_policy": true,
+    "canonical_admission_unchanged": "51/14"
+  },
+  "mapping": {
+    "scope": "Local technical-cue regression only: PS archive14 Koji triggers SS record32 newly named bus4 diagnostic; no formal mapping",
+    "entries": [
+      {
+        "ps_archive_entry": 14,
+        "ss_record": 32
+      }
+    ]
+  },
+  "layout": {
+    "bgm_extent": [
+      1330,
+      8009
+    ],
+    "bgm_directory_bytes": 13677344,
+    "fcore_extent": [
+      8009,
+      8082
+    ],
+    "fcore_directory_bytes": 149504,
+    "original_bgm_extent": [
+      1330,
+      8084
+    ],
+    "remaining_tail_sectors": 2,
+    "other_file_lbas_unchanged": true,
+    "track2_lba_unchanged": true,
+    "requires_explicit_directory_rewrite": true,
+    "media_emitted": false
+  },
+  "resident_template_sha256": "ccd5cd94017fc930cc35c89bade2bc41816f216301c71d68520c6d53ba1dc5f9",
+  "resident_bound_sha256": "570cff0c65813e2d2162f29f5e5326eb9d525257f2f61faba0a6cc43dee16212",
+  "wrapper_sha256": "0068cd4d61a9d4ccd8fdac35393820dfaa6ec4cfe87e9181d7f29b676c0c7ea2",
+  "wrapper_bytes": 38912,
+  "wrapper_code_data_bytes": 2916,
+  "index_bytes": 640,
+  "native_scalar_patches": 19,
+  "loader_owned_scalar_patches": 1,
+  "generic_objects_all31_byte_identical_to_full65": true,
+  "limits": [
+    "No formal mapping",
+    "Only record32 descriptor included; not full65-media proof",
+    "No boot/audio/physicalIRQ acceptance",
+    "Repacked archive failure policy is diagnostic-stop; never claims original fallback"
+  ],
+  "contract_summary": {
+    "aux_base": 2149580800,
+    "aux_size": 149504,
+    "aux_sha256": "570cff0c65813e2d2162f29f5e5326eb9d525257f2f61faba0a6cc43dee16212",
+    "archive_policy": "repacked-stop"
+  },
+  "original_index_before_sha256": "454448be269e0f35b1140fdcc15e0fe8f8fd6c3325a91e730a0fc746d88a0a7c",
+  "full_private_report_sha256": "6608e8e767f3865974cfe15e145afba401c33e0834a5afe0b04fe96b30c44b66",
+  "evidence_derivation": "Original index bytes, native original-word preimages, full contract/archive locators excluded"
+}

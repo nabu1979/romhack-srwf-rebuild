@@ -1,0 +1,74 @@
+{
+  "emulator": "Official DuckStation0.1-12442 gdd4a0eb77",
+  "media_sha256": "b727b38afd964c6f2aeccb2e15f12bdfbb12aaf6c6a3d8393d3f6e22f96c131b",
+  "settings": {
+    "8MB_RAM": true,
+    "cpu_clock": "100%33.87MHz",
+    "read_speed": "None(DoubleSpeed)",
+    "seek_speed": "None(NormalSpeed)",
+    "save_state_on_close": false,
+    "automatic_update_check": false,
+    "capture": "AudioOnly WAV pcm_s16le"
+  },
+  "path": "Title→Options→SoundSelect→No18 マジンガーZ→Play",
+  "observed_own_diagnostics": {
+    "status_address": "802211a0",
+    "ticks_hex": "4f0b",
+    "source_steps_hex": "dfd0",
+    "event_budget": 64,
+    "record": 31,
+    "quality_flags": 7,
+    "initialized": 1,
+    "bound": 1,
+    "busy": 0,
+    "fault": 0,
+    "trial_fault_address": "80224324",
+    "trial_fault": 0,
+    "custom_active_address": "80224328",
+    "custom_active": 1
+  },
+  "method": "Bounded CPU Debugger GoToAddress view; no RAM/state export or debug state write",
+  "audio": "duckstation31-first-capture.wav",
+  "limitations": [
+    "SoundSelect technical replacement, notformal cue mapping",
+    "No accepted SS31 audio comparison yet",
+    "No representative battle/SFX validation yet"
+  ],
+  "after_stop_and_replay": {
+    "session_address": "8022432c",
+    "session": 2,
+    "trial_fault": 0,
+    "custom_active": 1,
+    "ticks_hex": "a510",
+    "source_steps_hex": "334c6",
+    "record": 31,
+    "initialized": 1,
+    "bound": 1,
+    "busy": 0,
+    "fault": 0
+  },
+  "actual_pause": {
+    "player_flags_address": "80222884",
+    "word_hex": "00000101",
+    "active": 1,
+    "paused": 1,
+    "fault": 0,
+    "unbound": 0,
+    "source": "MIPS sizeof/offsetof probe plus boundedCPUview"
+  },
+  "actual_resume": {
+    "player_flags_address": "80222884",
+    "word_hex": "00000001",
+    "active": 1,
+    "paused": 0,
+    "fault": 0,
+    "unbound": 0
+  },
+  "native_handback": {
+    "sound_select_number": 19,
+    "display_title": "Zのテーマ",
+    "trial_fault": 0,
+    "custom_active": 0,
+    "session": 2
+  }
+}

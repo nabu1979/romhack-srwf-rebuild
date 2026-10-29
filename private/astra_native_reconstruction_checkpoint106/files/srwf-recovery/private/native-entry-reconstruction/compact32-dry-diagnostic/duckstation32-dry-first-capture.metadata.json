@@ -1,0 +1,14 @@
+{
+  "channels": 2,
+  "width": 2,
+  "rate": 44100,
+  "frames": 3585220,
+  "duration": 81.29750566893424,
+  "peak": 19224,
+  "rms": 3403.801065236702,
+  "nonzero_samples": 6052519,
+  "bytes": 14340958,
+  "sha256": "7aeb888f48ff90d1a7e0f0bf8d4f0f252b9ec4e8c909324c27664dd4ded40fe1",
+  "host_output": "cubeb init error, null output fallback; built-in SPU capture",
+  "scope": "isolated record32 bus4 dry control diagnostic; not canonical admission or formal cue mapping"
+}

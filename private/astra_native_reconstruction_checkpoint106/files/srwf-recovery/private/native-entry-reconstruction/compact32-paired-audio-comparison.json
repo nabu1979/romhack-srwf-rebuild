@@ -1,0 +1,54 @@
+{
+  "status": "ACTUAL_DUCKSTATION_RECORDINGS_COMPARED_NOT_AUDIO_ACCEPTED",
+  "emulator": "Official standard DuckStation0.1-12442;8MiB; unchanged core and synthesis settings",
+  "method": "shift_only_stereo_power_envelope_chroma_v1; single global20ms shift, no timewarp or per-band gains",
+  "results": {
+    "eon": {
+      "accepted_v5": {
+        "capture_start_seconds": 9.42,
+        "aligned_seconds": 8.0,
+        "shift_only_log_envelope_correlation": 0.9545757219736916,
+        "shift_only_chroma_cosine": 0.9759590103851892,
+        "reference_rms": 0.10650588196255328,
+        "capture_rms": 0.10462435721809832,
+        "capture_clipped_samples": 0
+      },
+      "ss_original": {
+        "capture_start_seconds": 9.44,
+        "shift_only_log_envelope_correlation": 0.731314248388035,
+        "shift_only_chroma_cosine": 0.8732869726707349
+      },
+      "status_evidence_sha256": "ece182a2d9f9ff995dc198f462de66970305e1e2e9465d35c3d65bb36ad84ea2",
+      "audio_sha256": "66efd54912e96940ee9b55d77cf4d14ef08c4e8982f14df46d2fa9536aa25161"
+    },
+    "dry": {
+      "accepted_v5": {
+        "capture_start_seconds": 12.78,
+        "aligned_seconds": 8.0,
+        "shift_only_log_envelope_correlation": 0.9406584201624624,
+        "shift_only_chroma_cosine": 0.9702441993559182,
+        "reference_rms": 0.10650588196255328,
+        "capture_rms": 0.10297337540647396,
+        "capture_clipped_samples": 0
+      },
+      "ss_original": {
+        "capture_start_seconds": 12.78,
+        "shift_only_log_envelope_correlation": 0.7584912393597664,
+        "shift_only_chroma_cosine": 0.8796592468911636
+      },
+      "status_evidence_sha256": "9c75b214915bd38df3338851fbdab2465153e95bf9760eddea9f9027a88539ad",
+      "audio_sha256": "7aeb888f48ff90d1a7e0f0bf8d4f0f252b9ec4e8c909324c27664dd4ded40fe1"
+    }
+  },
+  "conclusion": [
+    "Both new32 diagnostic openings are close to surviving user-accepted v5 opening under this finite protocol.",
+    "EON is modestly closer to the accepted8s PCM on both envelope/chroma metrics; this does not recover old source/policy identity.",
+    "SS-original metrics do not establish EON superiority: dry is slightly higher under this protocol; scores are not a subjective fidelity ordering.",
+    "Native reverb was enabled withStudioLarge and25.2% depth in the EON run, not zero-depth.",
+    "Dry actual ownclock loops=2 observed after sustained play; capturedWAV includes more than60s music.",
+    "Only one VHmodebyte plusderivedEDC/ECC differs between pairedmedia; between-run timing/reverbhistory may still affect audio residuals.",
+    "Persistent cubeb/null host-output fallback is recorded; nonzero builtin SPU WAV is verified, not host speaker playback.",
+    "Canonical51/14 admission remainsunchanged; no wholecatalog DSP equivalence/audio acceptance claim."
+  ],
+  "historical_acceptance_scope": "User audition accepted prior lost v5; newly reconstructed bytes still require appropriately scoped wholecatalog audition."
+}

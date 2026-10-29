@@ -1,0 +1,7 @@
+{
+  "status": "FOCUSED_200M_MODEL_LIMIT_EXCEEDED_NOT_PASS",
+  "original_log_sha256": "511d97f556d88d63c2ae9b7d26b6cb5e07353704a4cb41b910cb4fc8c4ed7306",
+  "instruction_limit": 200000000,
+  "separate_2b_run": "PASS_FULL65_ACTUAL_LINKED_INIT_IN_SYNTHETIC_VM; full65-native-instruction-boot.json; 857061594 instructions; not console timing",
+  "no_hardware_claim": true
+}

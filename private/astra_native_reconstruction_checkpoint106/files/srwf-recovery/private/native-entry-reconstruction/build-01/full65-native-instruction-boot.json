@@ -1,0 +1,24 @@
+{
+  "status": "PASS_FULL65_ACTUAL_LINKED_INIT_IN_SYNTHETIC_VM",
+  "calls": [
+    {
+      "entry": "srwf_psf_init",
+      "result": 1,
+      "instructions": 857061594,
+      "seconds": 1921.007,
+      "sp_mod8": 4
+    }
+  ],
+  "resident_sha256": "3b9504cf0d05cc7fc70351e49754070a439195789dc6de22dd3d22e15f113dc4",
+  "elf_sha256": "abebb4f387d5272dd83ff618246602d37c046f0c35148b3c9a3f4a1bdd2a33b8",
+  "instruction_bound": 2000000000,
+  "load_hazards": 0,
+  "limitations": [
+    "All init instructions executed with no acceleration; same saved synthetic MIPS-I model.",
+    "Synthetic modeled RAM, not emulator/hardware/physicalIRQ/boot-time evidence.",
+    "Initialization only; no full65 native lifecycle/audio acceptance."
+  ],
+  "current_source_sha256_at_completion_not_loaded_model": "7ff4f8ea27c26f4e7e1815eb7f56712aa0e1e3421726521356ca87672e813c6c",
+  "loaded_test_model_sha256": "5ee1aa1d1d298230c1eb7dfe9685d82a0dc91931606fae3d4c66d8f836970e17",
+  "model_provenance_note": "VM class was loaded before later test-only store-alignment and SWL/SWR trace strengthening; arithmetic/load/branch semantics are the original loaded model, separately byte-oracle-reviewed."
+}

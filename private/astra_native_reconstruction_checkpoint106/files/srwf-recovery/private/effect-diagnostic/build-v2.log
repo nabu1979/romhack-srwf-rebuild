@@ -1,0 +1,17 @@
+{
+  "status": "PASS_ISOLATED_DIAGNOSTIC_BUILD_AND_PRESERVATION",
+  "canonical_candidate_identity": "2dd3eeb16d760df89f6ec44a3d83c34d2bebd87aefbfb52acd5c7a0b1ece56ab",
+  "canonical_admission_unchanged": {
+    "accepted_vab": 51,
+    "refused_vab": 14
+  },
+  "diagnostic_only_pairs": 13,
+  "remaining_bus2_refusal": [
+    10
+  ],
+  "policies": [
+    "live_bus4_binary_native_eon_diagnostic_v1",
+    "live_bus4_dry_control_diagnostic_v1"
+  ],
+  "external_writes": false
+}

@@ -1,0 +1,81 @@
+{
+  "status": "PASS_IN_MEMORY_SECTOR_AND_BOOT_BINDING",
+  "source_sha256": "4cba0996b97c40d0602019dfb1730697b0461388946d2270603c4efd2e385b25",
+  "source_cue_sha256": "18ff65c0990e1abcbe8edcc9e071928dd94eb325ea77730b7e417ac1cb413eca",
+  "changed_sector_count": 4980,
+  "preserved_outside_patchmap": true,
+  "original_executable_byte_identical": true,
+  "all_other_file_lbas_and_bytes_unchanged": true,
+  "track2_index00": 214414,
+  "track2_index01": 214564,
+  "cdda_and_final_gap_byte_identical": true,
+  "iso_volume_size_unchanged": true,
+  "raw_image_bytes_unchanged": 536406528,
+  "root_added": [
+    "FCORE.BIN;1",
+    "SRWFMOD.EXE;1"
+  ],
+  "layout": {
+    "bgm_extent": [
+      1330,
+      8009
+    ],
+    "bgm_directory_bytes": 13677344,
+    "fcore_extent": [
+      8009,
+      8082
+    ],
+    "fcore_directory_bytes": 149504,
+    "original_bgm_extent": [
+      1330,
+      8084
+    ],
+    "remaining_tail_sectors": 2,
+    "other_file_lbas_unchanged": true,
+    "track2_lba_unchanged": true,
+    "requires_explicit_directory_rewrite": true,
+    "media_emitted": false
+  },
+  "files": {
+    "BGM.BIN;1": {
+      "lba": 1330,
+      "bytes": 13677344,
+      "sha256": "6806e46d87be6241a7f1114670d4b475f9f883d6919c981158b1ce8b5c9ffd21"
+    },
+    "FCORE.BIN;1": {
+      "lba": 8009,
+      "bytes": 149504,
+      "sha256": "570cff0c65813e2d2162f29f5e5326eb9d525257f2f61faba0a6cc43dee16212"
+    },
+    "SRWFMOD.EXE;1": {
+      "lba": 214264,
+      "bytes": 38912,
+      "sha256": "0068cd4d61a9d4ccd8fdac35393820dfaa6ec4cfe87e9181d7f29b676c0c7ea2"
+    },
+    "SYSTEM.CNF;1": {
+      "lba": 75351,
+      "bytes": 60,
+      "sha256": "13576df0207b4dd9e4a96278b28ca2664eca2c304138aeb38e31a14db26eb870"
+    }
+  },
+  "mapping": [
+    {
+      "ps_archive_entry": 14,
+      "ss_record": 32
+    }
+  ],
+  "mapping_scope": "Local technical-cue regression only: PS archive14 Koji triggers SS record32 newly named bus4 diagnostic; no formal mapping",
+  "unselected_archive_payloads_byte_identical": true,
+  "table_bytes": 640,
+  "index_sha256": "f7cf29cda074b0ea620ba689080262a0db8dfe5f8b973852f0c60b8f33450855",
+  "archive_policy": "repacked-stop",
+  "wrapper_code_data_bytes": 2916,
+  "wrapper_owned_bytes": 4096,
+  "generated_media_saved": true,
+  "normal_boot_tested": false,
+  "output_sha256": "4b5d7f03ef1052d1f7fdcdac4962b7bf492ad1d060ec44e84e5a5fbb072b06e7",
+  "output_bytes": 536406528,
+  "saved_bytes_independently_reread": true,
+  "changed_sectors_sha256": "79b491669966e165f28488ef56656406881933a48b862b447ac7a6832d81f041",
+  "evidence_derivation": "Changed-sector list replaced with SHA256; remaining exact metadata unchanged; no media bytes supplied"
+}

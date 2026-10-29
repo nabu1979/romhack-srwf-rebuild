@@ -1,0 +1,71 @@
+{
+  "status": "PASS_ISOLATED_SS31_ORIGINAL_DRIVER_REFERENCE",
+  "scope": "Not full-game/hardware capture or acceptance of reconstructed PS1 audio.",
+  "wav": {
+    "bytes": 10584044,
+    "sha256": "cff04363ea6744cfe100d2d6a4de5d91ec6fc032e01dafc7389d3e7e26eabb4e"
+  },
+  "audio": {
+    "format": "PCM signed16 little-endian",
+    "channels": 2,
+    "sample_rate_hz": 44100,
+    "frames": 2646000,
+    "seconds": 60.0,
+    "first_nonzero_frame": 5835,
+    "peak": 27648,
+    "rms": 7085.147015125488,
+    "nonzero_samples": 5279510,
+    "clipped_samples": 0
+  },
+  "source_verification": {
+    "commit": "a28e0d7e14a3dc04a486ea26f30bc52edad3dc4d",
+    "verified_git_blobs": 139,
+    "tree": "29b1d9509cedbf0306442a2b17926bb9962615b2",
+    "source_url": "https://github.com/niekvlessert/ssfplay_tools",
+    "archive_sha256": "35a809a87f025800ff019f7d6c47c960bbff794e189667626de04474295ec0af"
+  },
+  "historical_reference_comparison": {
+    "field": "source_reference.wav_sha256",
+    "expected_sha256": "cff04363ea6744cfe100d2d6a4de5d91ec6fc032e01dafc7389d3e7e26eabb4e",
+    "exact_wav_bytes_match": true,
+    "not_claimed": "Historical executable identity, full-game equivalence, or current PS1 acceptance"
+  },
+  "input_hashes": {
+    "SDDRVS.TSK": {
+      "bytes": 25316,
+      "sha256": "59301df626b9d2ed95f6dfe2ea7a9241f3602338cda00012bda6b8b397a76da8"
+    },
+    "BGM.BIN": {
+      "bytes": 12548666,
+      "sha256": "97730ba414106bc115bc431be096371562e403b5214b3334d44b2acd424b7131"
+    },
+    "0": {
+      "bytes": 731504,
+      "sha256": "a7e9a648641d728dcf6f60a778d6a1e5ccfebc77c92a0d3fd64cbcd5f19db409"
+    }
+  },
+  "harness": {
+    "bytes": 1153448,
+    "sha256": "0fa3e049b3ef8cacf34c6f82db4a12047a2bda648c763637a66ac2abfe7044ff"
+  },
+  "positive_barriers": {
+    "preroll_frames": 45423,
+    "queue_headers_zero": 8,
+    "loaded_flags": 4,
+    "busy_high_byte_zero": true,
+    "dsp_words_verified": 608,
+    "mixer_words_verified": 6
+  },
+  "limits": [
+    "Original assets unchanged; reconstructed host loaded flags and command timing, not full Saturn game state.",
+    "Fresh GCC14.2 build of exact pinned source; not a claim of identical historical executable.",
+    "Audio comparison must align source-start offsets without silently time-warping or normalizing reference."
+  ],
+  "excluded": [
+    "register observations",
+    "RAM images",
+    "audio",
+    "Library identifiers",
+    "upstream source"
+  ]
+}

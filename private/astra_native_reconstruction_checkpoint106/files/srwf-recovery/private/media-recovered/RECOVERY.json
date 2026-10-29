@@ -1,0 +1,15 @@
+{
+  "status": "PASS_EXACT_ORIGINAL",
+  "source_chd_sha256": "4ec1cda36f4ae69394ca8e6a54ac759737bc059dd4d3432524afdc7caeda2937",
+  "source_unchanged": true,
+  "metadata": [
+    "TRACK:1 TYPE:MODE2_RAW SUBTYPE:NONE FRAMES:214414 PREGAP:0 PGTYPE:MODE1 PGSUB:NONE POSTGAP:0",
+    "TRACK:2 TYPE:AUDIO SUBTYPE:NONE FRAMES:13650 PREGAP:150 PGTYPE:VAUDIO PGSUB:NONE POSTGAP:0"
+  ],
+  "hunks_crc_verified": 28509,
+  "raw_bytes": 536406528,
+  "raw_sha256": "4cba0996b97c40d0602019dfb1730697b0461388946d2270603c4efd2e385b25",
+  "chd_audio_byteswap_for_bin": false,
+  "libchdr_sha256": "55c3e5f273fb6036f579632a09920c7cbee370adb57f405f10726d37008ed842",
+  "external_uploads": false
+}

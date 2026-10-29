@@ -1,0 +1,14 @@
+{
+  "offset_active": 4860,
+  "offset_fault": 4862,
+  "offset_paused": 4861,
+  "offset_stopped": 4864,
+  "offset_unbound": 4863,
+  "addresses_player_80221588": {
+    "offset_active": "0x80222884",
+    "offset_fault": "0x80222886",
+    "offset_paused": "0x80222885",
+    "offset_stopped": "0x80222888",
+    "offset_unbound": "0x80222887"
+  }
+}

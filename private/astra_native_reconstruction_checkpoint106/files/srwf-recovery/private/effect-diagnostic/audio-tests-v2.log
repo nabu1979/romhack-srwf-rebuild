@@ -1,0 +1,8 @@
+test_fixed_shift_and_gain (__main__.Compare.test_fixed_shift_and_gain) ... ok
+test_short_capture_rejected (__main__.Compare.test_short_capture_rejected) ... ok
+test_silent_reference_rejected (__main__.Compare.test_silent_reference_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.171s
+
+OK

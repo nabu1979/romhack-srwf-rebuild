@@ -1,0 +1,31 @@
+{
+  "capture_start_seconds": 16.62,
+  "aligned_seconds": 40.0,
+  "shift_only_log_envelope_correlation": 0.7983143008426913,
+  "shift_only_chroma_cosine": 0.813970239760703,
+  "alignment_objective": 0.8061422703016972,
+  "reference_rms": 0.21343326208666766,
+  "capture_rms": 0.15443193956657683,
+  "reference_peak": 0.84375,
+  "capture_peak": 0.97698974609375,
+  "capture_clipped_samples": 0,
+  "reference_frames": 1764000,
+  "capture_frames": 2824383,
+  "elapsed_seconds": 0.6983926359998804,
+  "inputs": {
+    "srwf-recovery/private/ss31-reference-recovery/srwf-work/private/source_reference/ss31_original_driver_full60.wav": {
+      "bytes": 10584044,
+      "sha256": "cff04363ea6744cfe100d2d6a4de5d91ec6fc032e01dafc7389d3e7e26eabb4e"
+    },
+    "srwf-recovery/private/native-entry-reconstruction/compact31/duckstation31-first-capture.wav": {
+      "bytes": 11297610,
+      "sha256": "2e8b000a0e4410cdee8b51d5a99ced59c4640efce7fd344d8511a078d7d77e3f"
+    }
+  },
+  "reference_interval_seconds": [
+    0,
+    40
+  ],
+  "protocol": "shift_only_stereo_power_envelope_chroma_v1",
+  "interpretation": "Timing/spectral diagnostics only. Isolated source bank0 reference vs actual game capture; no acceptance or exact DSP claim."
+}

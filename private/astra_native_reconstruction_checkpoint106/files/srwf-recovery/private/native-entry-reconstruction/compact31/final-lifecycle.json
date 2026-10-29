@@ -1,0 +1,323 @@
+{
+  "status": "PASS_FINAL_LINKED_LIFECYCLE_SYNTHETIC",
+  "resident_sha256": "e329b2618158e9d744447aaedfa608faa99be792d12a6c31eda12d67e96a4c13",
+  "snapshots": [
+    {
+      "label": "play",
+      "status": {
+        "ticks": 0,
+        "source_steps": 0,
+        "at_sample": 0,
+        "source_fraction": 0,
+        "budget": 64,
+        "record": 31,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "custom": 1,
+      "owner": 0,
+      "vab": 1,
+      "kon": 0,
+      "kof": 0
+    },
+    {
+      "label": "10_ticks",
+      "status": {
+        "ticks": 10,
+        "source_steps": 83,
+        "at_sample": 7350,
+        "source_fraction": 2760,
+        "budget": 64,
+        "record": 31,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "custom": 1,
+      "owner": 0,
+      "vab": 1,
+      "kon": 3,
+      "kof": 0
+    },
+    {
+      "label": "native_fade",
+      "status": {
+        "ticks": 13,
+        "source_steps": 108,
+        "at_sample": 9555,
+        "source_fraction": 3060,
+        "budget": 64,
+        "record": 31,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "custom": 1,
+      "owner": 0,
+      "vab": 1,
+      "kon": 3,
+      "kof": 0
+    },
+    {
+      "label": "resume",
+      "status": {
+        "ticks": 16,
+        "source_steps": 116,
+        "at_sample": 11760,
+        "source_fraction": 4920,
+        "budget": 64,
+        "record": 31,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "custom": 1,
+      "owner": 0,
+      "vab": 1,
+      "kon": 0,
+      "kof": 3
+    },
+    {
+      "label": "unsupported_flags_fault",
+      "status": {
+        "ticks": 17,
+        "source_steps": 116,
+        "at_sample": 12495,
+        "source_fraction": 4920,
+        "budget": 64,
+        "record": 31,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 0,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 15,
+      "custom": 1,
+      "owner": 0,
+      "vab": 1,
+      "kon": 0,
+      "kof": 3
+    },
+    {
+      "label": "close_after_fault",
+      "status": {
+        "ticks": 17,
+        "source_steps": 116,
+        "at_sample": 12495,
+        "source_fraction": 4920,
+        "budget": 64,
+        "record": 31,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 0,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 15,
+      "custom": 0,
+      "owner": -1,
+      "vab": -1,
+      "kon": 0,
+      "kof": 16777215
+    }
+  ],
+  "calls": [
+    {
+      "entry": "srwf_psf_init",
+      "result": 1,
+      "instructions": 9736685,
+      "seconds": 24.272,
+      "sp_mod8": 4
+    },
+    {
+      "entry": "srwf_psf_play",
+      "result": 0,
+      "instructions": 17071767,
+      "seconds": 40.171,
+      "sp_mod8": 4
+    },
+    {
+      "entry": "srwf_native_tick_dispatch",
+      "result": 0,
+      "instructions": 164244,
+      "seconds": 0.363,
+      "sp_mod8": 4
+    },
+    {
+      "entry": "srwf_native_tick_dispatch",
+      "result": 0,
+      "instructions": 60685,
+      "seconds": 0.142,
+      "sp_mod8": 4
+    },
+    {
+      "entry": "srwf_native_tick_dispatch",
+      "result": 0,
+      "instructions": 24435,
+      "seconds": 0.052,
+      "sp_mod8": 4
+    },
+    {
+      "entry": "srwf_native_tick_dispatch",
+      "result": 0,
+      "instructions": 22589,
+      "seconds": 0.05,
+      "sp_mod8": 4
+    },
+    {
+      "entry": "srwf_native_tick_dispatch",
+      "result": 0,
+      "instructions": 22613,
+      "seconds": 0.048,
+      "sp_mod8": 4
+    },
+    {
+      "entry": "srwf_native_tick_dispatch",
+      "result": 0,
+      "instructions": 26811,
+      "seconds": 0.061,
+      "sp_mod8": 4
+    },
+    {
+      "entry": "srwf_native_tick_dispatch",
+      "result": 0,
+      "instructions": 22613,
+      "seconds": 0.049,
+      "sp_mod8": 4
+    },
+    {
+      "entry": "srwf_native_tick_dispatch",
+      "result": 0,
+      "instructions": 22589,
+      "seconds": 0.051,
+      "sp_mod8": 4
+    },
+    {
+      "entry": "srwf_native_tick_dispatch",
+      "result": 0,
+      "instructions": 24435,
+      "seconds": 0.052,
+      "sp_mod8": 4
+    },
+    {
+      "entry": "srwf_native_tick_dispatch",
+      "result": 0,
+      "instructions": 25128,
+      "seconds": 0.055,
+      "sp_mod8": 4
+    },
+    {
+      "entry": "srwf_native_tick_dispatch",
+      "result": 0,
+      "instructions": 33238,
+      "seconds": 0.069,
+      "sp_mod8": 4
+    },
+    {
+      "entry": "srwf_native_tick_dispatch",
+      "result": 0,
+      "instructions": 35084,
+      "seconds": 0.074,
+      "sp_mod8": 4
+    },
+    {
+      "entry": "srwf_native_tick_dispatch",
+      "result": 0,
+      "instructions": 33262,
+      "seconds": 0.069,
+      "sp_mod8": 4
+    },
+    {
+      "entry": "srwf_psf_pause",
+      "result": 0,
+      "instructions": 5286,
+      "seconds": 0.01,
+      "sp_mod8": 4
+    },
+    {
+      "entry": "srwf_native_tick_dispatch",
+      "result": -2145250912,
+      "instructions": 380,
+      "seconds": 0.001,
+      "sp_mod8": 4
+    },
+    {
+      "entry": "srwf_native_tick_dispatch",
+      "result": -2145250912,
+      "instructions": 380,
+      "seconds": 0.001,
+      "sp_mod8": 4
+    },
+    {
+      "entry": "srwf_psf_resume",
+      "result": 0,
+      "instructions": 217,
+      "seconds": 0.0,
+      "sp_mod8": 4
+    },
+    {
+      "entry": "srwf_native_tick_dispatch",
+      "result": 0,
+      "instructions": 41406,
+      "seconds": 0.082,
+      "sp_mod8": 4
+    },
+    {
+      "entry": "srwf_native_tick_dispatch",
+      "result": 0,
+      "instructions": 129,
+      "seconds": 0.0,
+      "sp_mod8": 4
+    },
+    {
+      "entry": "srwf_psf_stop",
+      "result": 0,
+      "instructions": 6374,
+      "seconds": 0.014,
+      "sp_mod8": 4
+    },
+    {
+      "entry": "srwf_psf_close",
+      "result": 0,
+      "instructions": 2200,
+      "seconds": 0.005,
+      "sp_mod8": 4
+    }
+  ],
+  "native_after_fault": [
+    [
+      "stop",
+      0
+    ],
+    [
+      "stop",
+      0
+    ],
+    [
+      "close",
+      0
+    ]
+  ],
+  "limits": [
+    "Real final linked C/ASM + original KeyOn/allocator/ramp/Stop instructions",
+    "Synthetic VAB/contexts/voices and BIOS critical stubs; Close endpoint explicitly stubbed (no synthetic heap)",
+    "No actual native Flush/MMIO, hardware IRQ, audible quality or emulator acceptance"
+  ],
+  "test_model_sha256": "7ff4f8ea27c26f4e7e1815eb7f56712aa0e1e3421726521356ca87672e813c6c",
+  "ordinary_store_alignment_assertions": true,
+  "unaligned_store_write_trace": true
+}

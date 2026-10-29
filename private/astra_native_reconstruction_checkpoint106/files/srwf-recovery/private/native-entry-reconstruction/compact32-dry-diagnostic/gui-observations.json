@@ -1,0 +1,28 @@
+{
+  "emulator": "Official DuckStation 0.1-12442 gdd4a0eb77",
+  "media_sha256": "4e3ccf825b0ec74eb99a631db59f432887273e33749ef94780c4d91a619061fb",
+  "path": "Normal BIOS boot, Title > Options > SoundSelect > No18 マジンガーZ > Play",
+  "method": "Bounded CPU debugger own scalar fields only; no RAM/state export or write",
+  "observed_own_diagnostics": {
+    "status_address": "802213b0",
+    "ticks_hex": "3a26",
+    "source_steps_hex": "c4ab",
+    "event_budget": 64,
+    "record": 32,
+    "quality_flags": 7,
+    "initialized": 1,
+    "bound": 1,
+    "busy": 0,
+    "fault": 0,
+    "trial_fault_address": "80224534",
+    "trial_fault": 0,
+    "custom_active": 1,
+    "session": 1,
+    "clock_loops_address": "80221a9c",
+    "clock_loops": 2,
+    "clock_last_tick_hex": "4cbe"
+  },
+  "audio": "duckstation32-dry-first-capture.wav",
+  "host_output": "cubeb stream init failed, null output fallback; built-in SPU PCM capture is nonzero",
+  "scope": "Explicit isolated dry control diagnostic; canonical admission remains rejected; no formal cue map"
+}

@@ -1,0 +1,27 @@
+test_bad_witness_is_rejected (test_phrase_evidence.OriginalIntegration.test_bad_witness_is_rejected) ... ok
+test_every_report_witness_reaudits_original (test_phrase_evidence.OriginalIntegration.test_every_report_witness_reaudits_original) ... ok
+test_long_primary_witness_not_short_gram (test_phrase_evidence.OriginalIntegration.test_long_primary_witness_not_short_gram) ... ok
+test_no_ordinal_or_mio_adoption (test_phrase_evidence.OriginalIntegration.test_no_ordinal_or_mio_adoption) ... ok
+test_original_inventory_and_short_sequences (test_phrase_evidence.OriginalIntegration.test_original_inventory_and_short_sequences) ... ok
+test_reports_contain_no_score_arrays (test_phrase_evidence.OriginalIntegration.test_reports_contain_no_score_arrays) ... ok
+test_reverse_index_preserves_all_65_registrations (test_phrase_evidence.OriginalIntegration.test_reverse_index_preserves_all_65_registrations) ... ok
+test_disjoint_time_placement_not_coherent (test_phrase_evidence.Synthetic.test_disjoint_time_placement_not_coherent) ... ok
+test_duplicate_payload_tie_preserved (test_phrase_evidence.Synthetic.test_duplicate_payload_tie_preserved) ... ok
+test_exact_rhythm_uses_integer_proof (test_phrase_evidence.Synthetic.test_exact_rhythm_uses_integer_proof) ... ok
+test_low_diversity_repeated_accompaniment_not_seeded (test_phrase_evidence.Synthetic.test_low_diversity_repeated_accompaniment_not_seeded) ... ok
+test_no_note_double_count (test_phrase_evidence.Synthetic.test_no_note_double_count) ... ok
+test_no_ordinal_prior (test_phrase_evidence.Synthetic.test_no_ordinal_prior) ... ok
+test_nonmonotonic_source_rejected (test_phrase_evidence.Synthetic.test_nonmonotonic_source_rejected) ... ok
+test_octave_variant_is_not_strict (test_phrase_evidence.Synthetic.test_octave_variant_is_not_strict) ... ok
+test_ppqn_normalization (test_phrase_evidence.Synthetic.test_ppqn_normalization) ... ok
+test_rhythm_conflict_rejected (test_phrase_evidence.Synthetic.test_rhythm_conflict_rejected) ... ok
+test_short_input_not_fabricated (test_phrase_evidence.Synthetic.test_short_input_not_fabricated) ... ok
+test_simultaneous_vs_successive_rejected (test_phrase_evidence.Synthetic.test_simultaneous_vs_successive_rejected) ... ok
+test_small_jitter_accepted (test_phrase_evidence.Synthetic.test_small_jitter_accepted) ... ok
+test_source_locator_detects_changes (test_phrase_evidence.Synthetic.test_source_locator_detects_changes) ... ok
+test_transposition_tempo_and_channel_reassignment (test_phrase_evidence.Synthetic.test_transposition_tempo_and_channel_reassignment) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.842s
+
+OK

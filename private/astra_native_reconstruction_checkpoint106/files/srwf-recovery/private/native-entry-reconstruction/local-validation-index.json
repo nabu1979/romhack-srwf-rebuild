@@ -1,0 +1,112 @@
+{
+  "scope": "F-only reconstructed common native driver local validation; compact technical descriptors31/32 and full65 link/init distinguished",
+  "utc": "2026-10-29T23:06:00Z",
+  "evidence": [
+    {
+      "path": "build-01/build.json",
+      "bytes": 45141,
+      "sha256": "0b8d2ba4176836fa4168d85c18a610da269b6322e345f2d99ba15202a3eca0b4"
+    },
+    {
+      "path": "build-01/final-abi.json",
+      "bytes": 10130,
+      "sha256": "0eb4eb7dffe62b8805b166b272a6f102d3b0c0f8b0382649ef086f4325242454"
+    },
+    {
+      "path": "build-01/full65-native-instruction-boot.json",
+      "bytes": 1172,
+      "sha256": "8f704d0710884756f51dc8d42458dadb0182de0f4b1d18872f21acbf835f6b1f"
+    },
+    {
+      "path": "compact31/final-abi.json",
+      "bytes": 10307,
+      "sha256": "4469f2e384f97f5136a82b6cc2df7616e511d89438024b629c4009d933167e1b"
+    },
+    {
+      "path": "compact31/final-lifecycle.json",
+      "bytes": 6782,
+      "sha256": "f5b360d480bf88179be77bf5828655eacb25ab9af184de9bf5245a4ad558ad20"
+    },
+    {
+      "path": "vm-extension-review.json",
+      "bytes": 4074,
+      "sha256": "be7faa98b09ae1d1abbe6683eae16006ce5870745e6be556997a847af206860c"
+    },
+    {
+      "path": "compact31/media-validation.json",
+      "bytes": 52248,
+      "sha256": "777e55dbf73d24a9e84107fea317b5eba36363fa3c6a800a3deb1eb11c74a348"
+    },
+    {
+      "path": "compact31/generic-objects-proof.json",
+      "bytes": 3662,
+      "sha256": "faa3daf6083a333493ae3447aadf620aae460d2cf7aaaf37257c4d20d3772f4f"
+    },
+    {
+      "path": "compact31/final-loader-test-report.json",
+      "bytes": 6999,
+      "sha256": "45208137dd14fd3f42f2403da04aac331738b7430bceb1f78fbcf0df4b43b604"
+    },
+    {
+      "path": "compact31/gui-observations.json",
+      "bytes": 2020,
+      "sha256": "d2d6877fc27cc1e965fa96e54b05a587e7cefb8dca75ca1adf8c87cfc2b1c308"
+    },
+    {
+      "path": "compact31/duckstation31-first-capture.metadata.json",
+      "bytes": 281,
+      "sha256": "fc816368d33b3c7a724fdd195a10869d72ce60e6740adda793f21c363b724f39"
+    },
+    {
+      "path": "compact32-eon-diagnostic/gui-observations.json",
+      "bytes": 1240,
+      "sha256": "ece182a2d9f9ff995dc198f462de66970305e1e2e9465d35c3d65bb36ad84ea2"
+    },
+    {
+      "path": "compact32-eon-diagnostic/duckstation32-eon-first-capture.metadata.json",
+      "bytes": 461,
+      "sha256": "4bcb13605612d31af1c31609abe2a01e34ec7d7ccdd2de569b1438a12c710dd9"
+    },
+    {
+      "path": "compact32-dry-diagnostic/gui-observations.json",
+      "bytes": 1056,
+      "sha256": "9c75b214915bd38df3338851fbdab2465153e95bf9760eddea9f9027a88539ad"
+    },
+    {
+      "path": "compact32-dry-diagnostic/duckstation32-dry-first-capture.metadata.json",
+      "bytes": 469,
+      "sha256": "b88cf133d4cd4288bdae16850b5233dcc7e2f2bce9dd000201431d7eeca3c462"
+    },
+    {
+      "path": "loop-offset-probe.json",
+      "bytes": 350,
+      "sha256": "21c9c6457478d326d77c4f08201ec10aaef0b464adce20fbf5e7d6e6eda64f30"
+    }
+  ],
+  "actual_gui": {
+    "emulator": "Official DuckStation0.1-12442 gdd4a0eb77",
+    "ram_mib": 8,
+    "record31": [
+      "Nonzero WAV",
+      "Stop/replay session increment",
+      "Pause/resume own flags",
+      "Native cue handback with custom_active0 and fault0"
+    ],
+    "record32": [
+      "Separate labeled EON and dry WAVs",
+      "Own record32 initialized/bound and fault0",
+      "Dry own clock.loops2",
+      "EON native global reverb Studio Large25.2% L/R"
+    ]
+  },
+  "limitations": [
+    "No full65 media or real console boot-time measurement",
+    "Synthetic full65 init executed857061594 instructions; not a cycle benchmark",
+    "Canonical VAB admission unchanged51/14;32 remains diagnostic only",
+    "No formal PS/SS cue mapping adopted",
+    "No representative battle/SFX acceptance",
+    "Host cubeb/null output; built-in nonzero SPU captures, not speaker playback",
+    "No RAM dumps/savestates/emulator modification/XA or external upload"
+  ],
+  "gui_closure": "All captures finalized; game closed without saving; DuckStation idle"
+}
