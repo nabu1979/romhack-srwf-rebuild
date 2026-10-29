@@ -1,0 +1,3 @@
+#include "layer_runtime.h"
+#include <stddef.h>
+const unsigned layout[]={sizeof(struct lp_player),sizeof(struct lp_workspace),offsetof(struct lp_player,selected),offsetof(struct sr_selection,generation),offsetof(struct lp_player,clock)+offsetof(struct slc_player,loops),offsetof(struct lp_player,clock)+offsetof(struct slc_player,running),offsetof(struct lp_player,layer)+offsetof(struct sln_adapter,dropped),offsetof(struct lp_player,layer)+offsetof(struct sln_adapter,stolen),offsetof(struct lp_player,strict)+offsetof(struct lsp_policy,failure),offsetof(struct lp_player,active),offsetof(struct lp_player,paused),offsetof(struct lp_player,fault)};

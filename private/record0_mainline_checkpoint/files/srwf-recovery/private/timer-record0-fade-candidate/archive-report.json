@@ -1,0 +1,22 @@
+{
+  "test_harness_ps_entry": 14,
+  "ss_record": 0,
+  "official_mapping": false,
+  "source_archive_sha256": "f435cc09cc6637578010813159b27dfefdc5fd8ddddf52979bf195a70cff6d5e",
+  "archive_sha256": "f90019372409f9a0fa9cb0bd05fbae2f078a6699870ad29b5f017844d1986dc7",
+  "extent": [
+    3675332,
+    3779496
+  ],
+  "old_v006_extent": [
+    3675332,
+    3794808
+  ],
+  "index_patch": [
+    2148597824,
+    3951716,
+    3779380
+  ],
+  "vh_bytes": 13344,
+  "vb_bytes": 90784
+}

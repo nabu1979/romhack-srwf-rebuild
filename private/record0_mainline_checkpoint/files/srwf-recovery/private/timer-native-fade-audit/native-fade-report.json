@@ -1,0 +1,175 @@
+{
+  "status": "PASS",
+  "original_sha256": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d",
+  "cases": [
+    {
+      "initial": [
+        127,
+        127
+      ],
+      "delta": -127,
+      "duration": 127,
+      "calls": 129,
+      "first": [
+        [
+          126,
+          126
+        ],
+        [
+          125,
+          125
+        ],
+        [
+          124,
+          124
+        ]
+      ],
+      "last": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "flags": 32,
+      "foreign_and_reserved_unchanged": true,
+      "owned_shadow_fields": "left/right only",
+      "dirty_or": 3,
+      "no_mmio_or_key_masks": true
+    },
+    {
+      "initial": [
+        100,
+        70
+      ],
+      "delta": -50,
+      "duration": 127,
+      "calls": 129,
+      "first": [
+        [
+          100,
+          70
+        ],
+        [
+          100,
+          70
+        ],
+        [
+          99,
+          69
+        ]
+      ],
+      "last": [
+        [
+          50,
+          20
+        ],
+        [
+          50,
+          20
+        ],
+        [
+          50,
+          20
+        ]
+      ],
+      "flags": 32,
+      "foreign_and_reserved_unchanged": true,
+      "owned_shadow_fields": "left/right only",
+      "dirty_or": 3,
+      "no_mmio_or_key_masks": true
+    },
+    {
+      "initial": [
+        4,
+        9
+      ],
+      "delta": -20,
+      "duration": 3,
+      "calls": 5,
+      "first": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "last": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "flags": 32,
+      "foreign_and_reserved_unchanged": true,
+      "owned_shadow_fields": "left/right only",
+      "dirty_or": 3,
+      "no_mmio_or_key_masks": true
+    },
+    {
+      "initial": [
+        20,
+        30
+      ],
+      "delta": 90,
+      "duration": 7,
+      "calls": 9,
+      "first": [
+        [
+          32,
+          42
+        ],
+        [
+          45,
+          55
+        ],
+        [
+          58,
+          68
+        ]
+      ],
+      "last": [
+        [
+          110,
+          120
+        ],
+        [
+          110,
+          120
+        ],
+        [
+          110,
+          120
+        ]
+      ],
+      "flags": 32,
+      "foreign_and_reserved_unchanged": true,
+      "owned_shadow_fields": "left/right only",
+      "dirty_or": 3,
+      "no_mmio_or_key_masks": true
+    }
+  ],
+  "scope": "Original800FABE8\u219280100868\u219280101628/80100DEC machine code, synthetic bank/records. No live audio, no lease ownership proof; native matching is owner+VAB+unreserved."
+}

@@ -1,0 +1,19 @@
+{
+  "resident_sha256": "0e763b0c5ef51d9c9ff567d8ff6abd3f9c38fbe18a5681afd83eb0207c06fe25",
+  "actual_linked_init_pass": true,
+  "init_steps": 1567218,
+  "actual_linked_route_cases": 3,
+  "route_steps": [
+    271,
+    260,
+    31
+  ],
+  "audio_verified": false,
+  "load_hazards": 0,
+  "actual_layer_start_steps": 11090351,
+  "actual_restart_steps": 11090355,
+  "selected_native_selected": true,
+  "fixed_native_gp_preserved_all_calls": "0x80145184",
+  "actual_start_initial8steps_stop_close": true,
+  "scope": "Actual linked init/route/tempo input guards/layer start/master/first8 source control steps/stop/close. Critical/native stop boundaries mocked. Initial8steps have no native KeyOn; no audible/real-stack claim"
+}

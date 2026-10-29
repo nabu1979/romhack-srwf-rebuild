@@ -1,0 +1,130 @@
+{
+  "scope": "self-authored source/hash reports; generated game assets/media/ELF/objects excluded",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3424,
+      "sha256": "e54aaf1245b6c48da9f75a0d3741e31377b4fcb9b40e9818135252a8dfd19c1a"
+    },
+    {
+      "path": "srwf_psf_entry_record0.c",
+      "bytes": 7511,
+      "sha256": "966a82791ac928c146489ceab449bdd4e129fcd25d73ff142ba8722fec0b2d33"
+    },
+    {
+      "path": "srwf_native_voice_fade.c",
+      "bytes": 3945,
+      "sha256": "8fda5c799aa55907d352aa6fef03bfdfdf202307e79ed0da2f98e4478af68a4c"
+    },
+    {
+      "path": "play_gp_shim.S",
+      "bytes": 484,
+      "sha256": "2e35fd02b3a232d2712cd94eaa610eb15bfe8befa7e93c1769de7d0b0974bbcd"
+    },
+    {
+      "path": "build.py",
+      "bytes": 5043,
+      "sha256": "7a1eb849ae1b1aac635c9e9743b9cc41ce513f8d853fb514f3a19aea26eaf1e5"
+    },
+    {
+      "path": "generate_assets.py",
+      "bytes": 1565,
+      "sha256": "002143f9d241c750ba2451b8378e30d0445d83a8e9df4ef9fbe2f284504a4078"
+    },
+    {
+      "path": "prepare_archive.py",
+      "bytes": 1467,
+      "sha256": "ca1f7c7967401a3f8db7fa752f56b4c48cd1f8474107b0e044f4135dc36ff58d"
+    },
+    {
+      "path": "repack_trial.py",
+      "bytes": 2549,
+      "sha256": "01fd2973769e92d8f5c10ba69917a87fe688f06725f008178b7d37e00a41c075"
+    },
+    {
+      "path": "readback.py",
+      "bytes": 925,
+      "sha256": "b33ca728f3706a31a6c9992295831c61945d1390df953a6950040fe8ead9da6a"
+    },
+    {
+      "path": "scan_isa.py",
+      "bytes": 1942,
+      "sha256": "a1b096adb8e5c5bc3c48ff226c0952c4b4365909e7dfe0e91e05bc90eb850cbf"
+    },
+    {
+      "path": "layout_check.c",
+      "bytes": 650,
+      "sha256": "df5d440c56d16f474b43575d6c6a5e686fdfaec15b4be3abfda939fe7458b590"
+    },
+    {
+      "path": "test_linked.py",
+      "bytes": 5025,
+      "sha256": "4e7a8df5bf4b44fbbda0a15ae22f1a7238863440a2c7fdbd01a8f5a6feecb629"
+    },
+    {
+      "path": "test_gp_shim.py",
+      "bytes": 1406,
+      "sha256": "96868861509bad34198ed2ef144d6406c18fc02f370b1e9b36779aeb54edc530"
+    },
+    {
+      "path": "test_fade_bridge.py",
+      "bytes": 2561,
+      "sha256": "6b6dd1cd949f716dde3e5db4691ecdcb422546abbec2063ab92c4c391380edfb"
+    },
+    {
+      "path": "GUI_MAP.json",
+      "bytes": 2109,
+      "sha256": "d5eff46d26ba5ae588004c05a7c0ce57188ea10e63822b217d16a460e3c99542"
+    },
+    {
+      "path": "archive-report.json",
+      "bytes": 468,
+      "sha256": "57a051cac8e3606e1df75d869fd018acdf18d01e24cd2991055183948d896373"
+    },
+    {
+      "path": "build-report.json",
+      "bytes": 3745,
+      "sha256": "7a326d0b331bb984b8b026072a8ad9c76d67c215023c19cd919c908bd8b2f7ec"
+    },
+    {
+      "path": "fade-bridge-report.json",
+      "bytes": 1687,
+      "sha256": "dafa22be844f5bec2cc17c1b7754ba0b3b16328f8056e419d91e8566fe74527d"
+    },
+    {
+      "path": "gp-shim-report.json",
+      "bytes": 615,
+      "sha256": "f97f2f1d1c8e1de89bbb452d99ecc13c7e044a9e6dfbf5f1627411e8b8257e6a"
+    },
+    {
+      "path": "gp-writer-audit.json",
+      "bytes": 546,
+      "sha256": "5b4f5725311f4eb81d52848737f818cc9e2beccaaea2b7b025c0232e45eb8b5b"
+    },
+    {
+      "path": "isa-report.json",
+      "bytes": 1537,
+      "sha256": "9c31213b6502beda276f723861d9040404a9f7ca2ff3d89a88a6223518121ed4"
+    },
+    {
+      "path": "linked-test-report.json",
+      "bytes": 720,
+      "sha256": "dd40b64490078dbf045f4196985ac1b56285d71dfe5236e14f47c01aa70e74b2"
+    },
+    {
+      "path": "loader-test-report.json",
+      "bytes": 10062,
+      "sha256": "03c549208a53f25ad834b7fece91411413fa3475d2ff84422c7ead3828238381"
+    },
+    {
+      "path": "media-readback.json",
+      "bytes": 639,
+      "sha256": "df25e239d6ef5f734066d5deead6343a4147ecae5c38f27072101705d3bed5c9"
+    },
+    {
+      "path": "unchanged-assets.json",
+      "bytes": 270,
+      "sha256": "4b009cf854240ee0f0ff0d84d8db992e6f15efcb4bbfe6e378c2288a258685b7"
+    }
+  ]
+}

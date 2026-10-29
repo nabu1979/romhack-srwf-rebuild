@@ -1,0 +1,737 @@
+{
+  "scope": "source closure from actual compile sources, quoted C includes, local Python imports of build and record0 regeneration; not proof of remote saving",
+  "remote_saved_commit": "ebba548a22bd7f8a6192a426c8b1a1c35ae09d85",
+  "source_files": [
+    {
+      "path": "srwf-code-recovery/driver/srwf_layer_clock.c",
+      "bytes": 10141,
+      "sha256": "6a9ecec35f898cf7471acb5ef871067efa8705144416576d8e2111e1ce8922d8",
+      "git_blob_sha1": "d9f403b4c3caad8ac2fc8caec2906e8d98576b96",
+      "base_commit_matching_paths": [
+        "driver/srwf_layer_clock.c"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/driver/srwf_layer_clock.h",
+      "bytes": 4354,
+      "sha256": "1bfb963a792c40908d67fdde0c081c66ae8b993f163232192dc12942185d2b41",
+      "git_blob_sha1": "f8ff93e79905791b21c4e7d42f08cc11bdc94cc1",
+      "base_commit_matching_paths": [
+        "driver/srwf_layer_clock.h"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/driver/srwf_layer_native.c",
+      "bytes": 6836,
+      "sha256": "40fc1dd1b0751058a46d371a5b8361c093cbbe93c0ea740e4a14bb056019739f",
+      "git_blob_sha1": "063c680de42ce2edc16c148492862bdca0f13133",
+      "base_commit_matching_paths": [
+        "driver/srwf_layer_native.c"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/driver/srwf_layer_native.h",
+      "bytes": 2753,
+      "sha256": "bf2ffa74a3c12fa7aaf5025c8684a81750ecbd1b5d48ddbc21d44c107891fdb7",
+      "git_blob_sha1": "b10a00c58c95446e79c794e8c07b41c4c4c4ca89",
+      "base_commit_matching_paths": [
+        "driver/srwf_layer_native.h"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/driver/srwf_layer_profile.c",
+      "bytes": 5476,
+      "sha256": "fe903714a8b290704de10cc7b097be8e45bd0a1ef9c5c6e076ef0f5d2befa8bf",
+      "git_blob_sha1": "31a6793753db2181fe8106cc3c56ad0cb190df65",
+      "base_commit_matching_paths": [
+        "driver/srwf_layer_profile.c"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/driver/srwf_layer_profile.h",
+      "bytes": 1847,
+      "sha256": "a85b35b035fe4c88ee16bb3ea8146c6757c57d5dbcb96a1d8def184c486d88e3",
+      "git_blob_sha1": "e9349c9213a8e074652a71c050082774686141ab",
+      "base_commit_matching_paths": [
+        "driver/srwf_layer_profile.h"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/driver/srwf_layer_profile_native.c",
+      "bytes": 1109,
+      "sha256": "847519e7427cbd2105e93fdbd38f377b2a53308181fb480884c090690c3d8708",
+      "git_blob_sha1": "083a866f9af596203b35d8f824b0a0124ce09dec",
+      "base_commit_matching_paths": [
+        "driver/srwf_layer_profile_native.c"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/driver/srwf_layer_profile_native.h",
+      "bytes": 535,
+      "sha256": "f5b21d64cdc4301c30b9ef819afcc930d2d68587b6a73fc49498327713ab90c5",
+      "git_blob_sha1": "01ddceafc9639bed2a09ec92b2c701924965b928",
+      "base_commit_matching_paths": [
+        "driver/srwf_layer_profile_native.h"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/driver/srwf_layer_stream.c",
+      "bytes": 3715,
+      "sha256": "8ee443d316b0b0a2f18553daaba93a6f01bd40902dbcce7b74ccf527d5a2c6ed",
+      "git_blob_sha1": "797c40ecb0e7a0f8562cb0a287713f9988bff181",
+      "base_commit_matching_paths": [
+        "driver/srwf_layer_stream.c"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/driver/srwf_layer_stream.h",
+      "bytes": 1898,
+      "sha256": "002d57f614810cffee21b4b0502dc1c685e9b3e881d4eecc6244fac80dde8681",
+      "git_blob_sha1": "a20d8ed092a818618b236876e277c3bf24e82a80",
+      "base_commit_matching_paths": [
+        "driver/srwf_layer_stream.h"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/driver/srwf_native_voice.h",
+      "bytes": 1664,
+      "sha256": "f7cd9f1c6229f607f11a837d075b259d8885bb6df0597ec09de8130191868432",
+      "git_blob_sha1": "299d483a8a2e264f3a7a9f0c3648ff8d47f33a39",
+      "base_commit_matching_paths": [
+        "driver/srwf_native_voice.h"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/driver/srwf_owned_voice.h",
+      "bytes": 1028,
+      "sha256": "23921ea8ca27f988853869cca4151e2a31b449c91fbf8e6ae92e04cfdfb608cb",
+      "git_blob_sha1": "4d331e27b5eafc8069c950381c3b4ed2fbf7bbdf",
+      "base_commit_matching_paths": [
+        "driver/srwf_owned_voice.h"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/driver/srwf_release_tail.c",
+      "bytes": 2012,
+      "sha256": "88951b9cbca553f262f5fbe162747e3a87ad2f116e675a617dcd6aa5979b2efc",
+      "git_blob_sha1": "fdf4405db693e11d4ac13e30fd0b31f1babb1648",
+      "base_commit_matching_paths": [
+        "driver/srwf_release_tail.c"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/driver/srwf_release_tail.h",
+      "bytes": 1868,
+      "sha256": "8577acea00c73ddb321d53be24513f0a12b84dbdd5649f2eebebee642377bdb8",
+      "git_blob_sha1": "0d13796583f0c09e7389b56772dd8657d2ffa357",
+      "base_commit_matching_paths": [
+        "driver/srwf_release_tail.h"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/driver/srwf_source_tempo.c",
+      "bytes": 2659,
+      "sha256": "60ad1b54c4eb0e7b9837e2d1a5fda1e5042a5537bb708696762cb5d332cd0daf",
+      "git_blob_sha1": "1c5bfc044f1e193795aedf48eccc494265db3b7b",
+      "base_commit_matching_paths": [
+        "driver/srwf_source_tempo.c"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/driver/srwf_source_tempo.h",
+      "bytes": 1353,
+      "sha256": "6867b2ae4193fc455b82c57d436c971e97035a9a2f3b1bfce923a06769ca9e5c",
+      "git_blob_sha1": "74c6e063362dfb2fa1cab4a50d732fef1e5764d0",
+      "base_commit_matching_paths": [
+        "driver/srwf_source_tempo.h"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/driver/srwf_voice_lease.h",
+      "bytes": 2079,
+      "sha256": "3484a5a8b7516539d76bb0446827950471f5286ebbff51589154978e66a00a91",
+      "git_blob_sha1": "bb98710dcff18622a6cc4e00b6862f04bed2adea",
+      "base_commit_matching_paths": [
+        "driver/srwf_voice_lease.h"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/driver/srwf_voice_shadow.h",
+      "bytes": 1423,
+      "sha256": "561a025efd1c152d01e571daf1ff9b669744f24601a5b22c11238cbc1c73157d",
+      "git_blob_sha1": "603d41e8112f1359bb1eb152e309958a39d5a53b",
+      "base_commit_matching_paths": [
+        "driver/srwf_voice_shadow.h"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/tools/audit_layer_profile_coverage.py",
+      "bytes": 3597,
+      "sha256": "23a2846359e3168244407276bccc796e166f3d43213b23bfcb9b641aa11c4139",
+      "git_blob_sha1": "7b6aa887d22de616180476a622a0e29b043ec49a",
+      "base_commit_matching_paths": [
+        "tools/audit_layer_profile_coverage.py"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/tools/build_psf_resident.py",
+      "bytes": 4862,
+      "sha256": "3526cf3937fbbfbb9025dece07fa51835692a4f46c636ccb787c9da6ed04bd8b",
+      "git_blob_sha1": "9c436e1f438ff244fb8175e08469342938d0f5de",
+      "base_commit_matching_paths": [
+        "tools/build_psf_resident.py"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/tools/layer_loop_profile.py",
+      "bytes": 2526,
+      "sha256": "cbe5183dc49c1ad524776a0d3acc17f335e557fb20123723db2b47f78ade37dc",
+      "git_blob_sha1": "349938fb5b82ba3f9d948dff1e75a2b2c320deac",
+      "base_commit_matching_paths": [
+        "tools/layer_loop_profile.py"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/tools/layer_note_stream.py",
+      "bytes": 4704,
+      "sha256": "6c73a91204cc4d0c5bf9e03accab9cc31459f0a47bde57a25efc2f1ea132e2d8",
+      "git_blob_sha1": "7046e5776c209357a61de30ec8ef2f3ae4a1ad33",
+      "base_commit_matching_paths": [
+        "tools/layer_note_stream.py"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/tools/layer_score.py",
+      "bytes": 7216,
+      "sha256": "2d367bb6d7eb7534a5827270bd0d3184a053a280912dfaf3c595e2454dbd6f4e",
+      "git_blob_sha1": "98040759662c4785ad5e6bda169c66d76d2ffca2",
+      "base_commit_matching_paths": [
+        "tools/layer_score.py"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/tools/layer_vab.py",
+      "bytes": 3590,
+      "sha256": "0a3260ed4a1466076d3e7105df217fd2940cdf5f71ab949fe828f61abe8c2428",
+      "git_blob_sha1": "b670f88da03ace212e60aa7afb5036420e905c44",
+      "base_commit_matching_paths": [
+        "tools/layer_vab.py"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/tools/pack_trial_score.py",
+      "bytes": 7755,
+      "sha256": "8eaf358ddeb716bf9748d095701a89089c5513fdb8e3933a9cd32ab425abc1be",
+      "git_blob_sha1": "4f4d293f5b5d040d4d72d756a26c5ee956bc0dd2",
+      "base_commit_matching_paths": [
+        "tools/pack_trial_score.py"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/tools/psf_resident_loader.py",
+      "bytes": 15907,
+      "sha256": "9602dc9aafdb7d3fb38a44917398b68de4be4f2b0a44ceb43d27265ce81ede59",
+      "git_blob_sha1": "243eaf676a650c7efbab0988ef5e9a2c02828dab",
+      "base_commit_matching_paths": [
+        "tools/psf_resident_loader.py"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/tools/psf_trial_archive.py",
+      "bytes": 3573,
+      "sha256": "77c9650b988140b892c73a39dd53cc6a5885f5f64ba43bd9fa48a2b1fdce86f4",
+      "git_blob_sha1": "24d39813ed2c873fbc20dcfc2eb54f622097d996",
+      "base_commit_matching_paths": [
+        "tools/psf_trial_archive.py"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/tools/psf_trial_media.py",
+      "bytes": 5015,
+      "sha256": "7f1123cc3b5737816c7a102836de1611bd1d5c47cb5fc7a04c3a082b90b0887a",
+      "git_blob_sha1": "db5a58a588d17715732b6efa2c554636e2d73bcf",
+      "base_commit_matching_paths": [
+        "tools/psf_trial_media.py"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/tools/spu_adpcm.py",
+      "bytes": 5074,
+      "sha256": "d820e8a5af02aa4bb296764893175e421a33413868bde339d35fd4d3788e2f24",
+      "git_blob_sha1": "6a80153bba52c96c4d9b296bd9eb3edf6fcde302",
+      "base_commit_matching_paths": [
+        "tools/spu_adpcm.py"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/tools/spu_loop_resample.py",
+      "bytes": 3185,
+      "sha256": "6e5e64cf3223da168c215ee42a20706ba2b9d576532519bfed5a8f3cbaa91b8e",
+      "git_blob_sha1": "3ec646daa75d0c9c8b8387c00df60512b45b4f22",
+      "base_commit_matching_paths": [
+        "tools/spu_loop_resample.py"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/tools/ss_analysis_sequences.py",
+      "bytes": 6049,
+      "sha256": "0d7d627f1e60a16f2b89a043b70752f7d8feb6c5b54d53402e606a4e960ece78",
+      "git_blob_sha1": "582bc114ab309657aa2b408efab866672437c431",
+      "base_commit_matching_paths": [
+        "tools/ss_analysis_sequences.py"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/tools/ss_analysis_tones.py",
+      "bytes": 5938,
+      "sha256": "ef511280f513a7b4893ff90bdec244e346dc2b48dc30e9e30b19e3dae0de07fb",
+      "git_blob_sha1": "7d0bd1d1f343f7933278b345a7cfbdc8b6a12d37",
+      "base_commit_matching_paths": [
+        "tools/ss_analysis_tones.py"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/tools/ss_control_analysis.py",
+      "bytes": 14578,
+      "sha256": "254861f12e0d885dd17e74759017dff6301e62c4d5f39999b3e47547e7e627ff",
+      "git_blob_sha1": "07b728560d5d3191c99fed00210c229760b44fb5",
+      "base_commit_matching_paths": [
+        "tools/ss_control_analysis.py"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/tools/ss_convert_layers.py",
+      "bytes": 5781,
+      "sha256": "23a7f92b1baf890a65e7b96c3ba41fb38746e32100ad452bd69b8e4d00490402",
+      "git_blob_sha1": "9e18764068f45d12cd72f438b59624fff583d14e",
+      "base_commit_matching_paths": [
+        "tools/ss_convert_layers.py"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/tools/ss_envelope_plan.py",
+      "bytes": 10321,
+      "sha256": "c8ba0aaa6d857f731876eb98a13b1c491cd816181e33f7a8166e7dce3aa5bbe4",
+      "git_blob_sha1": "578b172daf2cce4235697792821c7281a0a5b1f0",
+      "base_commit_matching_paths": [
+        "tools/ss_envelope_plan.py"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/tools/ss_layer_plan.py",
+      "bytes": 6105,
+      "sha256": "c79510a073142ece710035989f38d260ad4ed474649b030c81839013c44c28d1",
+      "git_blob_sha1": "e9b01036a7d7627744e3dce9e7ec07ce53806a37",
+      "base_commit_matching_paths": [
+        "tools/ss_layer_plan.py"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/tools/ss_native_timing_fit.py",
+      "bytes": 1799,
+      "sha256": "83c63a10e04f7814287079eef3d8422973f277c3be9ae04f405322793c0356ae",
+      "git_blob_sha1": "8fbe797c2569798cbbe35a226ddb87d5f61dec41",
+      "base_commit_matching_paths": [
+        "tools/ss_native_timing_fit.py"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/tools/ss_reference_envelope.py",
+      "bytes": 3685,
+      "sha256": "554a40e26169fed755787b0f65cc9400def917b275c4266b1297d915b0f32ba7",
+      "git_blob_sha1": "3fe762289544c8e9a061a7ba16dd803ac42abf50",
+      "base_commit_matching_paths": [
+        "tools/ss_reference_envelope.py"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/tools/test_psf_resident_loader.py",
+      "bytes": 16235,
+      "sha256": "83db0efe8994ae3415beb6c321ea962f3931f2201a24e6495394d7c24a8a5208",
+      "git_blob_sha1": "da53a660c9b1ef6574dc7e447ca78e4b86490558",
+      "base_commit_matching_paths": [
+        "tools/test_psf_resident_loader.py"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/tools/trial_identity.py",
+      "bytes": 1532,
+      "sha256": "f34ca7976822294b86acc8480a721e97b4b0b232d6df81782204395b0b3888db",
+      "git_blob_sha1": "18843535a453705ebca06a3afa8eb10c54f8ece0",
+      "base_commit_matching_paths": [
+        "tools/trial_identity.py"
+      ]
+    },
+    {
+      "path": "srwf-code-recovery/tools/xa_sector.py",
+      "bytes": 3078,
+      "sha256": "e10c30a864e6155a17d3e2a969535d4f5789f452332062b6273a003a4f0a00be",
+      "git_blob_sha1": "d1b5512f7a38d1d832ce114c4639efbfd74c10e8",
+      "base_commit_matching_paths": [
+        "tools/xa_sector.py"
+      ]
+    },
+    {
+      "path": "srwf-recovery/private/rebuild-baseline/driver/link/resident.ld",
+      "bytes": 325,
+      "sha256": "2e5ad935af7e79f633e7f1e9bb3770d7ad8fa6ab8acfc5ea73b4db8869ee1e5a",
+      "git_blob_sha1": "3722cd5b79d6383efbac25f4ae34631c0937b1cf",
+      "base_commit_matching_paths": [
+        "driver/link/resident.ld"
+      ]
+    },
+    {
+      "path": "srwf-recovery/private/rebuild-baseline/driver/srwf_freestanding.c",
+      "bytes": 376,
+      "sha256": "e1b3cbc9b100f5e76270cec46a051b013c3e7a9b6386e179156b0ed8e7c16fe3",
+      "git_blob_sha1": "43cd346eed2265a700eb00ba5950e44a9db1c414",
+      "base_commit_matching_paths": [
+        "driver/srwf_freestanding.c"
+      ]
+    },
+    {
+      "path": "srwf-recovery/private/rebuild-baseline/driver/srwf_native_alloc_exit.S",
+      "bytes": 1573,
+      "sha256": "ef3a8a86ba74c6645a58082cc242b3fa0e17bf92f175b44a3fb0f9c26ba88d95",
+      "git_blob_sha1": "e2372b45679dcec48a4ae210425c620e0054f9f0",
+      "base_commit_matching_paths": [
+        "driver/srwf_native_alloc_exit.S"
+      ]
+    },
+    {
+      "path": "srwf-recovery/private/rebuild-baseline/driver/srwf_native_tick_tail.S",
+      "bytes": 1067,
+      "sha256": "bd83d9368156f9bc9fdd6d93cb82193ffcd91df6427ffeba5e3570a36c7b16ac",
+      "git_blob_sha1": "13a609db39e29c0cd04127b83a183c654c5fdc1b",
+      "base_commit_matching_paths": [
+        "driver/srwf_native_tick_tail.S"
+      ]
+    },
+    {
+      "path": "srwf-recovery/private/rebuild-baseline/driver/srwf_native_voice.h",
+      "bytes": 1664,
+      "sha256": "f7cd9f1c6229f607f11a837d075b259d8885bb6df0597ec09de8130191868432",
+      "git_blob_sha1": "299d483a8a2e264f3a7a9f0c3648ff8d47f33a39",
+      "base_commit_matching_paths": [
+        "driver/srwf_native_voice.h"
+      ]
+    },
+    {
+      "path": "srwf-recovery/private/rebuild-baseline/driver/srwf_owned_voice.c",
+      "bytes": 1473,
+      "sha256": "1a660140eab777e84a4e13b11f0d67e6b5357ce1b3d30f5c73313c85ce83ef8e",
+      "git_blob_sha1": "8ea978cbddefaffe302005f5e2afe4af9d1d151a",
+      "base_commit_matching_paths": [
+        "driver/srwf_owned_voice.c"
+      ]
+    },
+    {
+      "path": "srwf-recovery/private/rebuild-baseline/driver/srwf_owned_voice.h",
+      "bytes": 1028,
+      "sha256": "23921ea8ca27f988853869cca4151e2a31b449c91fbf8e6ae92e04cfdfb608cb",
+      "git_blob_sha1": "4d331e27b5eafc8069c950381c3b4ed2fbf7bbdf",
+      "base_commit_matching_paths": [
+        "driver/srwf_owned_voice.h"
+      ]
+    },
+    {
+      "path": "srwf-recovery/private/rebuild-baseline/driver/srwf_psf_critical.S",
+      "bytes": 342,
+      "sha256": "9895458bbf6f7ea1de9eccd416322ee9cc24b17a4e078c057b32cd93ad299f13",
+      "git_blob_sha1": "7d16b8fca46a2dced3d9cf9cc22088c7e0a66f83",
+      "base_commit_matching_paths": [
+        "driver/srwf_psf_critical.S"
+      ]
+    },
+    {
+      "path": "srwf-recovery/private/rebuild-baseline/driver/srwf_score_stream.c",
+      "bytes": 3024,
+      "sha256": "d66b1fa1523be82626a84b31f78e66c1f7c005215a77880c54762bde7b1d4b13",
+      "git_blob_sha1": "33234a13bc0e8de42370b0597f394a5191847a81",
+      "base_commit_matching_paths": [
+        "driver/srwf_score_stream.c"
+      ]
+    },
+    {
+      "path": "srwf-recovery/private/rebuild-baseline/driver/srwf_score_stream.h",
+      "bytes": 1467,
+      "sha256": "d7652a2c9dc84ea2b59445681c856bed4fa2289192be74065627497a1bfb9b28",
+      "git_blob_sha1": "3fb2c48a68cac76b8d6b4ba88e1eefacbe5a6e68",
+      "base_commit_matching_paths": [
+        "driver/srwf_score_stream.h"
+      ]
+    },
+    {
+      "path": "srwf-recovery/private/rebuild-baseline/driver/srwf_stream_player.c",
+      "bytes": 3767,
+      "sha256": "90cff5d03334ee1ff15a47f47a79777becc8dd09f4b596b8ffedc93170f9584a",
+      "git_blob_sha1": "2b10499036cb6553a81bfb2fe774440b45d4efb6",
+      "base_commit_matching_paths": [
+        "driver/srwf_stream_player.c"
+      ]
+    },
+    {
+      "path": "srwf-recovery/private/rebuild-baseline/driver/srwf_stream_player.h",
+      "bytes": 1515,
+      "sha256": "41e2f97da3a8ce222147b5dfb2f01fea5e7f902c1fae55e4f45517bd5ca29788",
+      "git_blob_sha1": "a74954ab036b00b5c4a8e5580ad643026e5f8a09",
+      "base_commit_matching_paths": [
+        "driver/srwf_stream_player.h"
+      ]
+    },
+    {
+      "path": "srwf-recovery/private/rebuild-baseline/driver/srwf_voice_lease.c",
+      "bytes": 3133,
+      "sha256": "67d8ad40255edbe9f9e2b0a8bd99857cf29bf2b8cac7b815996c3b8c10f5e23b",
+      "git_blob_sha1": "9fac887065cec352d14bbd6837a089f97789afb4",
+      "base_commit_matching_paths": [
+        "driver/srwf_voice_lease.c"
+      ]
+    },
+    {
+      "path": "srwf-recovery/private/rebuild-baseline/driver/srwf_voice_lease.h",
+      "bytes": 2079,
+      "sha256": "3484a5a8b7516539d76bb0446827950471f5286ebbff51589154978e66a00a91",
+      "git_blob_sha1": "bb98710dcff18622a6cc4e00b6862f04bed2adea",
+      "base_commit_matching_paths": [
+        "driver/srwf_voice_lease.h"
+      ]
+    },
+    {
+      "path": "srwf-recovery/private/rebuild-baseline/driver/srwf_voice_shadow.c",
+      "bytes": 2443,
+      "sha256": "5ae86b7c7bac8cf977d8c483a3cd202a939f967fd35133e2a93bd8abe67db574",
+      "git_blob_sha1": "dc4201e65441673ccf7147eece64411c6d3c4ced",
+      "base_commit_matching_paths": [
+        "driver/srwf_voice_shadow.c"
+      ]
+    },
+    {
+      "path": "srwf-recovery/private/rebuild-baseline/driver/srwf_voice_shadow.h",
+      "bytes": 1423,
+      "sha256": "561a025efd1c152d01e571daf1ff9b669744f24601a5b22c11238cbc1c73157d",
+      "git_blob_sha1": "603d41e8112f1359bb1eb152e309958a39d5a53b",
+      "base_commit_matching_paths": [
+        "driver/srwf_voice_shadow.h"
+      ]
+    },
+    {
+      "path": "srwf-recovery/private/ss-recovered/prepare_record0_assets.py",
+      "bytes": 3513,
+      "sha256": "5a2c8bf8f4c5d011b05aa008680f5b50f3752de9d8f37d0b4ef6ea8f387a8df9",
+      "git_blob_sha1": "a0c40c01eef1f921d782a0b3d226328c06441780",
+      "base_commit_matching_paths": []
+    },
+    {
+      "path": "srwf-recovery/private/ss-recovered/prepare_record0_profile.py",
+      "bytes": 4364,
+      "sha256": "fb628f257d8a20431384d3797b872cf6f908c42b5693c8bd8888617eedbb9c43",
+      "git_blob_sha1": "e699995bb0cc67e98dc4d5ec36c858d618320d67",
+      "base_commit_matching_paths": []
+    },
+    {
+      "path": "srwf-recovery/private/ss-recovered/regenerate_record0.py",
+      "bytes": 3214,
+      "sha256": "09a30d058d366eb218fbf07fc4c6517bc574a15ab29c04f7d85d9ca5cce92fee",
+      "git_blob_sha1": "dc407de79a10e05ba729d3d6069c242bacac7c41",
+      "base_commit_matching_paths": []
+    },
+    {
+      "path": "srwf-recovery/private/timer-intent-resident/test_machine.py",
+      "bytes": 4136,
+      "sha256": "45658215451a182774cd8fc46d8fca90ab4b8674b1c1660d28b5185e4b0eae3c",
+      "git_blob_sha1": "f47dd6eaa1f10158bb52f68e2046f724e8451f6f",
+      "base_commit_matching_paths": []
+    },
+    {
+      "path": "srwf-recovery/private/timer-layer-player-workspace/layer_player.c",
+      "bytes": 4467,
+      "sha256": "26f2c0dbc0000796a397a96c5cf5d79d373d738dcb1ff51f63641dbe752055bf",
+      "git_blob_sha1": "96adc3635ead76a096d41921a6ac7537260b6203",
+      "base_commit_matching_paths": []
+    },
+    {
+      "path": "srwf-recovery/private/timer-layer-player-workspace/layer_player.h",
+      "bytes": 3150,
+      "sha256": "0d32d1ad7660d7ea4a95fa476aff843c7a79e4b58ee065758223576f3fe648c0",
+      "git_blob_sha1": "51c21c0aeb57c29a38dabb4c5adbad3990b4833d",
+      "base_commit_matching_paths": []
+    },
+    {
+      "path": "srwf-recovery/private/timer-layer-runtime-adapter/fixture_glue.h",
+      "bytes": 2685,
+      "sha256": "55ed5a2c7def224e5ed1befcfafdd0c7dbb1fdb306fe9c88b57de9392bf5b643",
+      "git_blob_sha1": "397536c6eccd8ad13597b13bd178e0ff64fecbc8",
+      "base_commit_matching_paths": []
+    },
+    {
+      "path": "srwf-recovery/private/timer-layer-runtime-adapter/layer_runtime.c",
+      "bytes": 3462,
+      "sha256": "748681134ad24241edcf98d59c6da2f13638ef7dac42c8a86c89b7b7ac492469",
+      "git_blob_sha1": "4edc65f83fb17ff4e67fc6a8b4fe8bf4ef232f38",
+      "base_commit_matching_paths": []
+    },
+    {
+      "path": "srwf-recovery/private/timer-layer-runtime-adapter/layer_runtime.h",
+      "bytes": 997,
+      "sha256": "320f659693e5fa220f054f22263e4a3d04aab70531974d28765a46e2429d3afc",
+      "git_blob_sha1": "cd649ac5b994c1d0a92892710fde9aa4cee66fcf",
+      "base_commit_matching_paths": []
+    },
+    {
+      "path": "srwf-recovery/private/timer-layer-strict-policy/layer_strict.c",
+      "bytes": 2738,
+      "sha256": "b4e8edc004c80f2e3a50fa307804d0eab2aebacec0f9c077844267cebb891b73",
+      "git_blob_sha1": "0c6cca7294fbf7569eefb31a29a0977c9805843e",
+      "base_commit_matching_paths": []
+    },
+    {
+      "path": "srwf-recovery/private/timer-layer-strict-policy/layer_strict.h",
+      "bytes": 1140,
+      "sha256": "97e2a6b1489be7a47f238c41daa64aedafb8664975ef62b75d1026f16e6db0aa",
+      "git_blob_sha1": "4f8ed25b032a91acf3c4811ceb216cd54ee34cd4",
+      "base_commit_matching_paths": []
+    },
+    {
+      "path": "srwf-recovery/private/timer-layer-strict-policy/test_layer_strict.c",
+      "bytes": 7795,
+      "sha256": "322dbc8ff60f0ae275ddc0b30922283aa85b214cf9856b0927c623f333ad4c04",
+      "git_blob_sha1": "b8c6061265de1f09b97d39ddc618244e5c86524a",
+      "base_commit_matching_paths": []
+    },
+    {
+      "path": "srwf-recovery/private/timer-native-fade-audit/check_master.sh",
+      "bytes": 1047,
+      "sha256": "39febf900516dca0a5e1426e7db9ac8377dcf8d37fb71f89eaf9cffad73014eb",
+      "git_blob_sha1": "09541bc6d3ce9aaf2e3fb48b04cf87375e3c6d63",
+      "base_commit_matching_paths": []
+    },
+    {
+      "path": "srwf-recovery/private/timer-native-fade-audit/test_master_sync.c",
+      "bytes": 1974,
+      "sha256": "a93afd909308511e32024ad3a43a26f3a2ee900110ac6ff0d814e0dcd9830fa9",
+      "git_blob_sha1": "e3390517ac0ad9c8f17c0fabcb7392810aeff077",
+      "base_commit_matching_paths": []
+    },
+    {
+      "path": "srwf-recovery/private/timer-native-fade-audit/test_native_fade.py",
+      "bytes": 4709,
+      "sha256": "59e9f5a013226126f232ea020e04a7e1ab15fbc20374869eb9fe22db36d7ea33",
+      "git_blob_sha1": "37109dc633c8e86cd176c83f454b61ca0aa8397b",
+      "base_commit_matching_paths": []
+    },
+    {
+      "path": "srwf-recovery/private/timer-native-normal-path/verify_normal.py",
+      "bytes": 7447,
+      "sha256": "1587641c8bba81c8152c4b58e8c30f2bc1cab949fa70a01f456c52f873546c2e",
+      "git_blob_sha1": "53aff07fced14b35ad258c62d6327f1f77610ef6",
+      "base_commit_matching_paths": []
+    },
+    {
+      "path": "srwf-recovery/private/timer-record0-fade-candidate/build.py",
+      "bytes": 5043,
+      "sha256": "7a1eb849ae1b1aac635c9e9743b9cc41ce513f8d853fb514f3a19aea26eaf1e5",
+      "git_blob_sha1": "d3c82f3f6d33d8969900901ea341b661c5c3dc31",
+      "base_commit_matching_paths": []
+    },
+    {
+      "path": "srwf-recovery/private/timer-record0-fade-candidate/generate_assets.py",
+      "bytes": 1565,
+      "sha256": "002143f9d241c750ba2451b8378e30d0445d83a8e9df4ef9fbe2f284504a4078",
+      "git_blob_sha1": "1b911ca472e2658f4ed5b987568b954f14f76c05",
+      "base_commit_matching_paths": []
+    },
+    {
+      "path": "srwf-recovery/private/timer-record0-fade-candidate/play_gp_shim.S",
+      "bytes": 484,
+      "sha256": "2e35fd02b3a232d2712cd94eaa610eb15bfe8befa7e93c1769de7d0b0974bbcd",
+      "git_blob_sha1": "2ba434b71091a5e04b5fd0c5c76a3d773e258319",
+      "base_commit_matching_paths": []
+    },
+    {
+      "path": "srwf-recovery/private/timer-record0-fade-candidate/prepare_archive.py",
+      "bytes": 1467,
+      "sha256": "ca1f7c7967401a3f8db7fa752f56b4c48cd1f8474107b0e044f4135dc36ff58d",
+      "git_blob_sha1": "efb9be2e7da4e04ad479d9317a501d27d7c0d383",
+      "base_commit_matching_paths": []
+    },
+    {
+      "path": "srwf-recovery/private/timer-record0-fade-candidate/readback.py",
+      "bytes": 925,
+      "sha256": "b33ca728f3706a31a6c9992295831c61945d1390df953a6950040fe8ead9da6a",
+      "git_blob_sha1": "ca0ca792ce22101bebf73ef49659242e27640a43",
+      "base_commit_matching_paths": []
+    },
+    {
+      "path": "srwf-recovery/private/timer-record0-fade-candidate/repack_trial.py",
+      "bytes": 2549,
+      "sha256": "01fd2973769e92d8f5c10ba69917a87fe688f06725f008178b7d37e00a41c075",
+      "git_blob_sha1": "af4a5de48a41a34a32b413d2a6ac5f5b6cc5697a",
+      "base_commit_matching_paths": []
+    },
+    {
+      "path": "srwf-recovery/private/timer-record0-fade-candidate/srwf_native_voice_fade.c",
+      "bytes": 3945,
+      "sha256": "8fda5c799aa55907d352aa6fef03bfdfdf202307e79ed0da2f98e4478af68a4c",
+      "git_blob_sha1": "66a1844a5e1dc534374c17b38022b963c3ecb880",
+      "base_commit_matching_paths": []
+    },
+    {
+      "path": "srwf-recovery/private/timer-record0-fade-candidate/srwf_psf_entry_record0.c",
+      "bytes": 7511,
+      "sha256": "966a82791ac928c146489ceab449bdd4e129fcd25d73ff142ba8722fec0b2d33",
+      "git_blob_sha1": "bdf2ade0f2646ee4bea1ca3df0d007bdf9c75f75",
+      "base_commit_matching_paths": []
+    },
+    {
+      "path": "srwf-recovery/private/timer-record0-fade-candidate/test_fade_bridge.py",
+      "bytes": 2561,
+      "sha256": "6b6dd1cd949f716dde3e5db4691ecdcb422546abbec2063ab92c4c391380edfb",
+      "git_blob_sha1": "a9878162400aa400ba8970ecb971d4e0690af853",
+      "base_commit_matching_paths": []
+    },
+    {
+      "path": "srwf-recovery/private/timer-record0-fade-candidate/test_gp_shim.py",
+      "bytes": 1406,
+      "sha256": "96868861509bad34198ed2ef144d6406c18fc02f370b1e9b36779aeb54edc530",
+      "git_blob_sha1": "85e4ca00817f93810f2c6862d6bb64ab1c08ded6",
+      "base_commit_matching_paths": []
+    },
+    {
+      "path": "srwf-recovery/private/timer-record0-fade-candidate/test_linked.py",
+      "bytes": 5025,
+      "sha256": "4e7a8df5bf4b44fbbda0a15ae22f1a7238863440a2c7fdbd01a8f5a6feecb629",
+      "git_blob_sha1": "7d315009f7d117d95ca65b2cfa7e81f866c51eca",
+      "base_commit_matching_paths": []
+    },
+    {
+      "path": "srwf-recovery/private/timer-song-route/song_route.c",
+      "bytes": 2699,
+      "sha256": "d0f907fb2c40dbed207237f3ffe83dc33d5d1001c68918134cfc6fde873ec539",
+      "git_blob_sha1": "1d9c72b07f5e611a571c0ec84107b8cfedbcc86e",
+      "base_commit_matching_paths": []
+    },
+    {
+      "path": "srwf-recovery/private/timer-song-route/song_route.h",
+      "bytes": 1706,
+      "sha256": "233008177aeabcffd5de6a62ab85b1770fa5e9708034290c1b03366de444d50d",
+      "git_blob_sha1": "909b2a921fb4c38761adb972f73b914fce884726",
+      "base_commit_matching_paths": []
+    }
+  ],
+  "unresolved_quoted_includes": [],
+  "private_prerequisites": [
+    "verified original PS executable/media at v006/files/SLPS_017.27 and v006/raw/disc.bin",
+    "verified original SS BGM.BIN and SDDRVS.TSK under ss-recovered/inputs/ss-f/files",
+    "accepted v007/FCORE.BIN and v007/build.json used for immutable baseline contract/relocations",
+    "existing Zig compiler and host Python; no new installation"
+  ],
+  "generated_assets_excluded": [
+    "record0_assets.c",
+    "ss-recovered/layer-0/profile.c",
+    "SFSC/group/sample/VAB/archive/media/ELF/objects"
+  ],
+  "caveat": "Dynamic imports / external tools and data paths are separately documented; imported stdlib modules are omitted.",
+  "source_not_in_base_by_content": 29,
+  "extracted_helper_scope": "Only Probe/Synthetic class AST extracted; helper module imports/top-level tests are not executed"
+}

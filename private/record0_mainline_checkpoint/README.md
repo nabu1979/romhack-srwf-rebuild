@@ -1,0 +1,23 @@
+# F record0 variable-profile / native-fade checkpoint
+
+Base repository: nabu1979/romhack-srwf-rebuild, commit `ebba548a22bd7f8a6192a426c8b1a1c35ae09d85`, checked directly from GitHub 2026-10-29 06:24 UTC. This checkpoint is self-authored source, recipes, hash reports and local GUI observations only. No ROM, sound/score/sample arrays, media, ELF, object, RAM dump, credentials or captured images are included.
+
+## Result and boundaries
+
+A temporary technical route uses SS record0 at PS entry14; this is NOT an approved named-song mapping. Native v007 KeyOn/ordinary Flush remains the foundation. Variable profile/source-clock resident's GP escape was fixed by an O32 Play wrapper preserving GP/RA. Native fade bit20 is serviced at the existing60Hz tail through original800FABE8(owner,track0), then current master is synchronized to held/new custom notes. No new high-frequency IRQ, native parser restart, arbitrary dropped-note acceptance, or full physical-history rollback system.
+
+Actual coldboot/demo crossed the previous note1053 fade rejection, reached source23979, reported strict/runtime/trial/player faults0 and drop0, then normal Start returned to the title. Accepted v007 was coldbooted/paused afterward. The observed238 native lease-loss/steal count is NOT a claim of inaudible loss or full quality. Full loops, multi-layer song coverage, all-song mapping and auditory acceptance remain open. See the two GUI reports for exact limitations and values.
+
+## What is included
+
+52 selected existing source/report files: fixed fade candidate26, independent native-fade audit8, GUI observation package3, and15 required external source/helpers. Two dependency tables record exact base-file matches; tests extract only Probe/Synthetic class ASTs from the two necessary helper modules, not whole old prototype suites. README, restore_sources.py and root MANIFEST complete57 files. The old pending22-file prototype save proposal is not included or superseded by implication.
+
+## Recovery procedure and prerequisites
+
+1. Obtain the pinned base checkout locally. Preserve an entire copy as `<workspace>/srwf-code-recovery` because recipes also use existing manifests. Use the existing documented toolchain; no installer is part of this checkpoint.
+2. Run `python restore_sources.py --base <pinned-checkout> --workspace <workspace>` to validate, then add `--write` to materialize exact source aliases. It refuses different existing files and never runs a build or accesses game data. Base-source blob identities were compared with GitHub's exact tree.
+3. Supply the user's verified PS/SS F originals privately. Existing base `tools/apply_local_music.py --ps <PS> --ss <SS> --work <NEW-directory> --zig <existing-Zig>` with `profiles/local-build.json` (`psf-mio-battle-v007`) validates inputs and reproduces accepted v007 with its expected final raw hash. CHD inputs additionally use the already-installed chdman via `--chdman`. This full baseline rebuild was NOT rerun during this checkpoint packaging; its recipe and expected hashes are existing base evidence.
+4. The current candidate recipe expects accepted v007 `FCORE.BIN` and `build.json` at `srwf-recovery/private/rebuild-baseline/v007/`, verified private PS original executable/archive at `srwf-recovery/private/v006/files/`, and raw image at `v006/raw/disc.bin`. The directory name v006 is a historical local layout, not permission to substitute a different source. SS extracted `BGM.BIN`/`SDDRVS.TSK` go to `ss-recovered/inputs/ss-f/files/`. Recovered original SS archive hash is97730ba414106bc115bc431be096371562e403b5214b3334d44b2acd424b7131. Baseline FCORE hash is0c182d5388d6539936c2f2fa05346c69beab8acf1e4450cc2d6325c420f86cc1. Keep originals unchanged.
+5. From workspace run the three `ss-recovered` record0 generators in order: regenerate_record0.py, prepare_record0_profile.py, prepare_record0_assets.py. Then in the fade candidate recipe use generate_assets.py, prepare_archive.py, build.py, repack_trial.py, readback.py. Build's current Zig path is local-layout-specific; configure the same verified existing compiler location rather than silently substituting a version. Tests are included for native helper progression, held/new master, actual linked branch/GP/loader behavior. Generated assets stay local and are not part of this source checkpoint.
+
+The package is an exact recoverable source checkpoint plus explicit private prerequisites, not a claim that a fresh empty machine was rebuilt end-to-end during packaging. Hash-failures stop recovery rather than accepting approximate replacement inputs. Final saved commit and full-file readback must be verified by the saving operator.

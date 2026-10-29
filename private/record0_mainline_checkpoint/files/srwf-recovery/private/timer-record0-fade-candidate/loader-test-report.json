@@ -1,0 +1,434 @@
+{
+  "aux_length": 100352,
+  "schema": "resident-chunk-loader-focused-v1",
+  "status": "PASS",
+  "cases": [
+    {
+      "fault": "none",
+      "target_entered": true,
+      "patch_stores": 21,
+      "flushes": 2,
+      "probe_words_restored": true,
+      "aux_opened": true,
+      "reads": [
+        {
+          "name": "cdrom:\\SLPS_017.27;1",
+          "offset": 0,
+          "bytes": 2048,
+          "sector_aligned": true
+        },
+        {
+          "name": "cdrom:\\SLPS_017.27;1",
+          "offset": 2048,
+          "bytes": 1267712,
+          "sector_aligned": true
+        },
+        {
+          "name": "cdrom:\\FCORE.BIN;1",
+          "offset": 0,
+          "bytes": 32768,
+          "sector_aligned": true
+        },
+        {
+          "name": "cdrom:\\FCORE.BIN;1",
+          "offset": 32768,
+          "bytes": 32768,
+          "sector_aligned": true
+        },
+        {
+          "name": "cdrom:\\FCORE.BIN;1",
+          "offset": 65536,
+          "bytes": 32768,
+          "sector_aligned": true
+        },
+        {
+          "name": "cdrom:\\FCORE.BIN;1",
+          "offset": 98304,
+          "bytes": 2048,
+          "sector_aligned": true
+        }
+      ]
+    },
+    {
+      "fault": "missing_aux",
+      "target_entered": true,
+      "patch_stores": 0,
+      "flushes": 1,
+      "probe_words_restored": true,
+      "aux_opened": true,
+      "reads": [
+        {
+          "name": "cdrom:\\SLPS_017.27;1",
+          "offset": 0,
+          "bytes": 2048,
+          "sector_aligned": true
+        },
+        {
+          "name": "cdrom:\\SLPS_017.27;1",
+          "offset": 2048,
+          "bytes": 1267712,
+          "sector_aligned": true
+        }
+      ]
+    },
+    {
+      "fault": "short_aux",
+      "target_entered": true,
+      "patch_stores": 0,
+      "flushes": 1,
+      "probe_words_restored": true,
+      "aux_opened": true,
+      "reads": [
+        {
+          "name": "cdrom:\\SLPS_017.27;1",
+          "offset": 0,
+          "bytes": 2048,
+          "sector_aligned": true
+        },
+        {
+          "name": "cdrom:\\SLPS_017.27;1",
+          "offset": 2048,
+          "bytes": 1267712,
+          "sector_aligned": true
+        },
+        {
+          "name": "cdrom:\\FCORE.BIN;1",
+          "offset": 0,
+          "bytes": 32768,
+          "sector_aligned": true
+        },
+        {
+          "name": "cdrom:\\FCORE.BIN;1",
+          "offset": 32768,
+          "bytes": 32768,
+          "sector_aligned": true
+        },
+        {
+          "name": "cdrom:\\FCORE.BIN;1",
+          "offset": 65536,
+          "bytes": 32768,
+          "sector_aligned": true
+        },
+        {
+          "name": "cdrom:\\FCORE.BIN;1",
+          "offset": 98304,
+          "bytes": 2048,
+          "sector_aligned": true
+        }
+      ]
+    },
+    {
+      "fault": "corrupt_aux",
+      "target_entered": true,
+      "patch_stores": 0,
+      "flushes": 1,
+      "probe_words_restored": true,
+      "aux_opened": true,
+      "reads": [
+        {
+          "name": "cdrom:\\SLPS_017.27;1",
+          "offset": 0,
+          "bytes": 2048,
+          "sector_aligned": true
+        },
+        {
+          "name": "cdrom:\\SLPS_017.27;1",
+          "offset": 2048,
+          "bytes": 1267712,
+          "sector_aligned": true
+        },
+        {
+          "name": "cdrom:\\FCORE.BIN;1",
+          "offset": 0,
+          "bytes": 32768,
+          "sector_aligned": true
+        }
+      ]
+    },
+    {
+      "fault": "short_body",
+      "target_entered": false,
+      "patch_stores": 0,
+      "flushes": 0,
+      "probe_words_restored": true,
+      "aux_opened": false,
+      "reads": [
+        {
+          "name": "cdrom:\\SLPS_017.27;1",
+          "offset": 0,
+          "bytes": 2048,
+          "sector_aligned": true
+        },
+        {
+          "name": "cdrom:\\SLPS_017.27;1",
+          "offset": 2048,
+          "bytes": 1267712,
+          "sector_aligned": true
+        }
+      ]
+    },
+    {
+      "fault": "bad_header",
+      "target_entered": false,
+      "patch_stores": 0,
+      "flushes": 0,
+      "probe_words_restored": true,
+      "aux_opened": false,
+      "reads": [
+        {
+          "name": "cdrom:\\SLPS_017.27;1",
+          "offset": 0,
+          "bytes": 2048,
+          "sector_aligned": true
+        }
+      ]
+    },
+    {
+      "fault": "last_preimage",
+      "target_entered": false,
+      "patch_stores": 0,
+      "flushes": 0,
+      "probe_words_restored": true,
+      "aux_opened": true,
+      "reads": [
+        {
+          "name": "cdrom:\\SLPS_017.27;1",
+          "offset": 0,
+          "bytes": 2048,
+          "sector_aligned": true
+        },
+        {
+          "name": "cdrom:\\SLPS_017.27;1",
+          "offset": 2048,
+          "bytes": 1267712,
+          "sector_aligned": true
+        },
+        {
+          "name": "cdrom:\\FCORE.BIN;1",
+          "offset": 0,
+          "bytes": 32768,
+          "sector_aligned": true
+        },
+        {
+          "name": "cdrom:\\FCORE.BIN;1",
+          "offset": 32768,
+          "bytes": 32768,
+          "sector_aligned": true
+        },
+        {
+          "name": "cdrom:\\FCORE.BIN;1",
+          "offset": 65536,
+          "bytes": 32768,
+          "sector_aligned": true
+        },
+        {
+          "name": "cdrom:\\FCORE.BIN;1",
+          "offset": 98304,
+          "bytes": 2048,
+          "sector_aligned": true
+        }
+      ]
+    },
+    {
+      "fault": "two_mib",
+      "target_entered": true,
+      "patch_stores": 0,
+      "flushes": 1,
+      "probe_words_restored": true,
+      "aux_opened": false,
+      "reads": [
+        {
+          "name": "cdrom:\\SLPS_017.27;1",
+          "offset": 0,
+          "bytes": 2048,
+          "sector_aligned": true
+        },
+        {
+          "name": "cdrom:\\SLPS_017.27;1",
+          "offset": 2048,
+          "bytes": 1267712,
+          "sector_aligned": true
+        }
+      ]
+    },
+    {
+      "fault": "copy_corruption",
+      "target_entered": true,
+      "patch_stores": 0,
+      "flushes": 1,
+      "probe_words_restored": true,
+      "aux_opened": true,
+      "reads": [
+        {
+          "name": "cdrom:\\SLPS_017.27;1",
+          "offset": 0,
+          "bytes": 2048,
+          "sector_aligned": true
+        },
+        {
+          "name": "cdrom:\\SLPS_017.27;1",
+          "offset": 2048,
+          "bytes": 1267712,
+          "sector_aligned": true
+        },
+        {
+          "name": "cdrom:\\FCORE.BIN;1",
+          "offset": 0,
+          "bytes": 32768,
+          "sector_aligned": true
+        },
+        {
+          "name": "cdrom:\\FCORE.BIN;1",
+          "offset": 32768,
+          "bytes": 32768,
+          "sector_aligned": true
+        },
+        {
+          "name": "cdrom:\\FCORE.BIN;1",
+          "offset": 65536,
+          "bytes": 32768,
+          "sector_aligned": true
+        },
+        {
+          "name": "cdrom:\\FCORE.BIN;1",
+          "offset": 98304,
+          "bytes": 2048,
+          "sector_aligned": true
+        }
+      ]
+    },
+    {
+      "fault": "second_corrupt",
+      "target_entered": true,
+      "patch_stores": 0,
+      "flushes": 1,
+      "probe_words_restored": true,
+      "aux_opened": true,
+      "reads": [
+        {
+          "name": "cdrom:\\SLPS_017.27;1",
+          "offset": 0,
+          "bytes": 2048,
+          "sector_aligned": true
+        },
+        {
+          "name": "cdrom:\\SLPS_017.27;1",
+          "offset": 2048,
+          "bytes": 1267712,
+          "sector_aligned": true
+        },
+        {
+          "name": "cdrom:\\FCORE.BIN;1",
+          "offset": 0,
+          "bytes": 32768,
+          "sector_aligned": true
+        },
+        {
+          "name": "cdrom:\\FCORE.BIN;1",
+          "offset": 32768,
+          "bytes": 32768,
+          "sector_aligned": true
+        }
+      ]
+    },
+    {
+      "fault": "first_short",
+      "target_entered": true,
+      "patch_stores": 0,
+      "flushes": 1,
+      "probe_words_restored": true,
+      "aux_opened": true,
+      "reads": [
+        {
+          "name": "cdrom:\\SLPS_017.27;1",
+          "offset": 0,
+          "bytes": 2048,
+          "sector_aligned": true
+        },
+        {
+          "name": "cdrom:\\SLPS_017.27;1",
+          "offset": 2048,
+          "bytes": 1267712,
+          "sector_aligned": true
+        },
+        {
+          "name": "cdrom:\\FCORE.BIN;1",
+          "offset": 0,
+          "bytes": 32768,
+          "sector_aligned": true
+        }
+      ]
+    },
+    {
+      "fault": "init_failure",
+      "target_entered": true,
+      "patch_stores": 0,
+      "flushes": 2,
+      "probe_words_restored": true,
+      "aux_opened": true,
+      "reads": [
+        {
+          "name": "cdrom:\\SLPS_017.27;1",
+          "offset": 0,
+          "bytes": 2048,
+          "sector_aligned": true
+        },
+        {
+          "name": "cdrom:\\SLPS_017.27;1",
+          "offset": 2048,
+          "bytes": 1267712,
+          "sector_aligned": true
+        },
+        {
+          "name": "cdrom:\\FCORE.BIN;1",
+          "offset": 0,
+          "bytes": 32768,
+          "sector_aligned": true
+        },
+        {
+          "name": "cdrom:\\FCORE.BIN;1",
+          "offset": 32768,
+          "bytes": 32768,
+          "sector_aligned": true
+        },
+        {
+          "name": "cdrom:\\FCORE.BIN;1",
+          "offset": 65536,
+          "bytes": 32768,
+          "sector_aligned": true
+        },
+        {
+          "name": "cdrom:\\FCORE.BIN;1",
+          "offset": 98304,
+          "bytes": 2048,
+          "sector_aligned": true
+        }
+      ]
+    },
+    {
+      "fault": "corrupt_body",
+      "target_entered": false,
+      "patch_stores": 0,
+      "flushes": 0,
+      "probe_words_restored": true,
+      "aux_opened": false,
+      "reads": [
+        {
+          "name": "cdrom:\\SLPS_017.27;1",
+          "offset": 0,
+          "bytes": 2048,
+          "sector_aligned": true
+        },
+        {
+          "name": "cdrom:\\SLPS_017.27;1",
+          "offset": 2048,
+          "bytes": 1267712,
+          "sector_aligned": true
+        }
+      ]
+    }
+  ],
+  "runtime_validated": false,
+  "crc_stubbed": true,
+  "bios_high_ram_reads": 0
+}

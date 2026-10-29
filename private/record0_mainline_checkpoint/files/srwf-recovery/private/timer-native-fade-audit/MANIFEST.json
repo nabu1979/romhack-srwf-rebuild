@@ -1,0 +1,13 @@
+{
+  "scope": "Bounded independent native fade progression and actual C held/new master verification; no audible/GUI acceptance",
+  "files": {
+    "test_native_fade.py": "59e9f5a013226126f232ea020e04a7e1ab15fbc20374869eb9fe22db36d7ea33",
+    "native-fade-report.json": "9032247b11a419f676655c355273b427dc28784163957665c5d45cd2d8298b1e",
+    "test_master_sync.c": "a93afd909308511e32024ad3a43a26f3a2ee900110ac6ff0d814e0dcd9830fa9",
+    "check_master.sh": "39febf900516dca0a5e1426e7db9ac8377dcf8d37fb71f89eaf9cffad73014eb",
+    "master-results.txt": "dcb40f8cd6ca978b73244625938d049abb71b57a7ecc0147b753b5c6d980050d",
+    "README.md": "bcf73615b2a8aafd846f0ba1a36b5123d6c9a3638b84738b879c15880d3ab7a8",
+    "SOURCE_HASHES.json": "c09e6af34f7b5a6ffa5a0ffe598db6474797a2c6a245ba86088e45c0a108746a"
+  },
+  "excluded": "executables/cache; no game data or original code copied into deliverables"
+}

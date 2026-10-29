@@ -1,0 +1,15 @@
+{
+  "scope": "source-only local GUI observations; no image/ROM/state assets",
+  "files": [
+    {
+      "path": "fade-trial-20261029.md",
+      "bytes": 1807,
+      "sha256": "be365d35af7d211f5e41b4d671199b1b704b0261c412776f139b6db0a35822e0"
+    },
+    {
+      "path": "gp-trial-20261029.md",
+      "bytes": 2733,
+      "sha256": "b391da43796a2de6ccf0afa4178123c291c577adfa60dcf52bc1b9198a31cce3"
+    }
+  ]
+}

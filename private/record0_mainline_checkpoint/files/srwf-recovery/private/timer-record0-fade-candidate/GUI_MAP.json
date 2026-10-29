@@ -1,0 +1,114 @@
+{
+  "routes_ready": {
+    "address": "0x802157d0",
+    "bytes": 4
+  },
+  "active_owner": {
+    "address": "0x80215384",
+    "bytes": 4
+  },
+  "session": {
+    "address": "0x802157dc",
+    "bytes": 4
+  },
+  "trial_fault": {
+    "address": "0x802157d4",
+    "bytes": 4
+  },
+  "custom_active": {
+    "address": "0x802157d8",
+    "bytes": 1
+  },
+  "player_generation": {
+    "address": "0x80215a98",
+    "bytes": 4
+  },
+  "player_loops": {
+    "address": "0x80215d94",
+    "bytes": 4
+  },
+  "player_running": {
+    "address": "0x80215da0",
+    "bytes": 1
+  },
+  "player_dropped": {
+    "address": "0x80216cd8",
+    "bytes": 4
+  },
+  "player_stolen": {
+    "address": "0x80216cdc",
+    "bytes": 4
+  },
+  "player_strict_failure": {
+    "address": "0x80216d80",
+    "bytes": 1
+  },
+  "player_active": {
+    "address": "0x80216d8c",
+    "bytes": 1
+  },
+  "player_paused": {
+    "address": "0x80216d8d",
+    "bytes": 1
+  },
+  "player_fault": {
+    "address": "0x80216d8e",
+    "bytes": 1
+  },
+  "runtime_ticks": {
+    "address": "0x80215a70",
+    "bytes": 4
+  },
+  "runtime_source_steps": {
+    "address": "0x80215a74",
+    "bytes": 4
+  },
+  "runtime_phase": {
+    "address": "0x80215a78",
+    "bytes": 4
+  },
+  "runtime_source_fraction": {
+    "address": "0x80215a80",
+    "bytes": 4
+  },
+  "runtime_event_budget": {
+    "address": "0x80215a84",
+    "bytes": 4
+  },
+  "runtime_initialized": {
+    "address": "0x80215a88",
+    "bytes": 1
+  },
+  "runtime_bound": {
+    "address": "0x80215a89",
+    "bytes": 1
+  },
+  "runtime_busy": {
+    "address": "0x80215a8a",
+    "bytes": 1
+  },
+  "runtime_fault": {
+    "address": "0x80215a8b",
+    "bytes": 1
+  },
+  "success_only_breakpoint": {
+    "address": "0x80203134",
+    "meaning": "past successful set_bound(1) branch; owner publication follows"
+  },
+  "strict_failed_id": {
+    "address": "0x80216d74",
+    "bytes": 4
+  },
+  "strict_failed_generation": {
+    "address": "0x80216d78",
+    "bytes": 4
+  },
+  "strict_cancels": {
+    "address": "0x80216d7c",
+    "bytes": 4
+  },
+  "gp_restored_return_bp": {
+    "address": "0x8020a340",
+    "expected_gp": "0x80145184"
+  }
+}

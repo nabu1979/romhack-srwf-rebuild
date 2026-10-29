@@ -1,0 +1,2 @@
+held/new master PASS: candidate bit20-only snv guard, actual slp/sln/lpr calculation; master64/32 and0/0 apply identically to held and later notes; ADSR/pitch retained; unrelated voice shadow unchanged
+held/new master PASS: candidate bit20-only snv guard, actual slp/sln/lpr calculation; master64/32 and0/0 apply identically to held and later notes; ADSR/pitch retained; unrelated voice shadow unchanged
