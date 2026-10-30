@@ -1,0 +1,536 @@
+{
+  "status": "PASS_FINAL_LINKED_ABI",
+  "resident_sha256": "e13c88e38a85f3c982368a9857fa620bb3858def1f936871927da6e312dac9fe",
+  "cases": [
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_init",
+      "sp_mod8": 0,
+      "value": 0
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_init",
+      "sp_mod8": 0,
+      "value": 4294967295
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_init",
+      "sp_mod8": 0,
+      "value": 7
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_init",
+      "sp_mod8": 4,
+      "value": 0
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_init",
+      "sp_mod8": 4,
+      "value": 4294967295
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_init",
+      "sp_mod8": 4,
+      "value": 7
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_all_key_off",
+      "sp_mod8": 0,
+      "value": 0
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_all_key_off",
+      "sp_mod8": 0,
+      "value": 4294967295
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_all_key_off",
+      "sp_mod8": 0,
+      "value": 7
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_all_key_off",
+      "sp_mod8": 4,
+      "value": 0
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_all_key_off",
+      "sp_mod8": 4,
+      "value": 4294967295
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_all_key_off",
+      "sp_mod8": 4,
+      "value": 7
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_play",
+      "sp_mod8": 0,
+      "value": 0
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_play",
+      "sp_mod8": 0,
+      "value": 4294967295
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_play",
+      "sp_mod8": 0,
+      "value": 7
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_play",
+      "sp_mod8": 4,
+      "value": 0
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_play",
+      "sp_mod8": 4,
+      "value": 4294967295
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_play",
+      "sp_mod8": 4,
+      "value": 7
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_volume",
+      "sp_mod8": 0,
+      "value": 0
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_volume",
+      "sp_mod8": 0,
+      "value": 4294967295
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_volume",
+      "sp_mod8": 0,
+      "value": 7
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_volume",
+      "sp_mod8": 4,
+      "value": 0
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_volume",
+      "sp_mod8": 4,
+      "value": 4294967295
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_volume",
+      "sp_mod8": 4,
+      "value": 7
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_stop",
+      "sp_mod8": 0,
+      "value": 0
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_stop",
+      "sp_mod8": 0,
+      "value": 4294967295
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_stop",
+      "sp_mod8": 0,
+      "value": 7
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_stop",
+      "sp_mod8": 4,
+      "value": 0
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_stop",
+      "sp_mod8": 4,
+      "value": 4294967295
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_stop",
+      "sp_mod8": 4,
+      "value": 7
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_close",
+      "sp_mod8": 0,
+      "value": 0
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_close",
+      "sp_mod8": 0,
+      "value": 4294967295
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_close",
+      "sp_mod8": 0,
+      "value": 7
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_close",
+      "sp_mod8": 4,
+      "value": 0
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_close",
+      "sp_mod8": 4,
+      "value": 4294967295
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_close",
+      "sp_mod8": 4,
+      "value": 7
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_pause",
+      "sp_mod8": 0,
+      "value": 0
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_pause",
+      "sp_mod8": 0,
+      "value": 4294967295
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_pause",
+      "sp_mod8": 0,
+      "value": 7
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_pause",
+      "sp_mod8": 4,
+      "value": 0
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_pause",
+      "sp_mod8": 4,
+      "value": 4294967295
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_pause",
+      "sp_mod8": 4,
+      "value": 7
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_resume",
+      "sp_mod8": 0,
+      "value": 0
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_resume",
+      "sp_mod8": 0,
+      "value": 4294967295
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_resume",
+      "sp_mod8": 0,
+      "value": 7
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_resume",
+      "sp_mod8": 4,
+      "value": 0
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_resume",
+      "sp_mod8": 4,
+      "value": 4294967295
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_psf_resume",
+      "sp_mod8": 4,
+      "value": 7
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_native_tick_dispatch",
+      "sp_mod8": 0,
+      "value": 0
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_native_tick_dispatch",
+      "sp_mod8": 0,
+      "value": 4294967295
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_native_tick_dispatch",
+      "sp_mod8": 0,
+      "value": 7
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_native_tick_dispatch",
+      "sp_mod8": 4,
+      "value": 0
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_native_tick_dispatch",
+      "sp_mod8": 4,
+      "value": 4294967295
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_native_tick_dispatch",
+      "sp_mod8": 4,
+      "value": 7
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_native_alloc_observe",
+      "sp_mod8": 0,
+      "value": 0
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_native_alloc_observe",
+      "sp_mod8": 0,
+      "value": 4294967295
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_native_alloc_observe",
+      "sp_mod8": 0,
+      "value": 7
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_native_alloc_observe",
+      "sp_mod8": 4,
+      "value": 0
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_native_alloc_observe",
+      "sp_mod8": 4,
+      "value": 4294967295
+    },
+    {
+      "kind": "ingress",
+      "entry": "srwf_native_alloc_observe",
+      "sp_mod8": 4,
+      "value": 7
+    },
+    {
+      "kind": "egress",
+      "entry": "f_native_enter",
+      "value": 0
+    },
+    {
+      "kind": "egress",
+      "entry": "f_native_enter",
+      "value": 4294967295
+    },
+    {
+      "kind": "egress",
+      "entry": "f_native_enter",
+      "value": 7
+    },
+    {
+      "kind": "egress",
+      "entry": "f_native_leave",
+      "value": 0
+    },
+    {
+      "kind": "egress",
+      "entry": "f_native_leave",
+      "value": 4294967295
+    },
+    {
+      "kind": "egress",
+      "entry": "f_native_leave",
+      "value": 7
+    },
+    {
+      "kind": "egress",
+      "entry": "f_native_keyon",
+      "value": 0
+    },
+    {
+      "kind": "egress",
+      "entry": "f_native_keyon",
+      "value": 4294967295
+    },
+    {
+      "kind": "egress",
+      "entry": "f_native_keyon",
+      "value": 7
+    },
+    {
+      "kind": "egress",
+      "entry": "f_native_all_key_off",
+      "value": 0
+    },
+    {
+      "kind": "egress",
+      "entry": "f_native_all_key_off",
+      "value": 4294967295
+    },
+    {
+      "kind": "egress",
+      "entry": "f_native_all_key_off",
+      "value": 7
+    },
+    {
+      "kind": "egress",
+      "entry": "f_native_play",
+      "value": 0
+    },
+    {
+      "kind": "egress",
+      "entry": "f_native_play",
+      "value": 4294967295
+    },
+    {
+      "kind": "egress",
+      "entry": "f_native_play",
+      "value": 7
+    },
+    {
+      "kind": "egress",
+      "entry": "f_native_volume",
+      "value": 0
+    },
+    {
+      "kind": "egress",
+      "entry": "f_native_volume",
+      "value": 4294967295
+    },
+    {
+      "kind": "egress",
+      "entry": "f_native_volume",
+      "value": 7
+    },
+    {
+      "kind": "egress",
+      "entry": "f_native_stop",
+      "value": 0
+    },
+    {
+      "kind": "egress",
+      "entry": "f_native_stop",
+      "value": 4294967295
+    },
+    {
+      "kind": "egress",
+      "entry": "f_native_stop",
+      "value": 7
+    },
+    {
+      "kind": "egress",
+      "entry": "f_native_close",
+      "value": 0
+    },
+    {
+      "kind": "egress",
+      "entry": "f_native_close",
+      "value": 4294967295
+    },
+    {
+      "kind": "egress",
+      "entry": "f_native_close",
+      "value": 7
+    },
+    {
+      "kind": "egress",
+      "entry": "f_native_pause",
+      "value": 0
+    },
+    {
+      "kind": "egress",
+      "entry": "f_native_pause",
+      "value": 4294967295
+    },
+    {
+      "kind": "egress",
+      "entry": "f_native_pause",
+      "value": 7
+    },
+    {
+      "kind": "egress",
+      "entry": "f_native_resume",
+      "value": 0
+    },
+    {
+      "kind": "egress",
+      "entry": "f_native_resume",
+      "value": 4294967295
+    },
+    {
+      "kind": "egress",
+      "entry": "f_native_resume",
+      "value": 7
+    },
+    {
+      "kind": "egress",
+      "entry": "f_native_ramp",
+      "value": 0
+    },
+    {
+      "kind": "egress",
+      "entry": "f_native_ramp",
+      "value": 4294967295
+    },
+    {
+      "kind": "egress",
+      "entry": "f_native_ramp",
+      "value": 7
+    }
+  ],
+  "count": 93,
+  "limits": [
+    "Final linked veneers execute; destination functions are explicit ABI adversarial stubs",
+    "No native C lifecycle/hardware/audio claim"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "status": "PASS_SYNTHETIC_NATIVE_INIT_NOOP_DIAGNOSIS",
+  "cases": [
+    {
+      "kind": "current_guard_redundant_init",
+      "init_before": 1,
+      "init_after": 1,
+      "result": "TERMINAL_NATIVE_GUARD_CLEANED",
+      "native_result": 0
+    },
+    {
+      "kind": "original_nonzero_init_branch",
+      "init": 1,
+      "result": "NO_HARDWARE_OR_CALLBACK_CHANGE",
+      "native_result": 0
+    },
+    {
+      "kind": "original_branch_only",
+      "init": 0,
+      "continuation": 2148543716
+    },
+    {
+      "kind": "original_branch_only",
+      "init": 1,
+      "continuation": 2148543880
+    },
+    {
+      "kind": "original_branch_only",
+      "init": 2,
+      "continuation": 2148543880
+    },
+    {
+      "kind": "original_branch_only",
+      "init": 256,
+      "continuation": 2148543880
+    }
+  ],
+  "original_sha256": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d",
+  "reviewed_scout_sha256": "e358e891c766f218a1acc8721e3b7da88e25af1d243e28437fcc300896b88c9d",
+  "wrapper": 2148543276,
+  "guard": 2148543680,
+  "init_halfword": 2148719324,
+  "nonzero_branch": 2148543708,
+  "no_op_return": 2148543880,
+  "mutation_path": 2148543716,
+  "static_direct_wrapper_callers": [
+    2147905972,
+    2148494868,
+    2148497472,
+    2148542612,
+    2148552716,
+    2148552844,
+    2148569980,
+    2148588976
+  ],
+  "actual_runtime_caller_captured": false,
+  "finding": "Successful v2 cleanup authenticates INIT=1; original init would take its no-op branch. The unconditional entry guard is over-conservative for this observed call.",
+  "limits": [
+    "No v2 code or media modified; original entry restoration exists only inside a synthetic VM.",
+    "Runtime first stop was native-init guard, but dynamic caller PC was not instrumented.",
+    "No implication that timer2 is globally spare, that later guards are unnecessary, or that fast pitch is feasible.",
+    "Any future narrower guard requires fresh code review, both-branch/provenance/ABI tests and separately authorized cold boot."
+  ]
+}

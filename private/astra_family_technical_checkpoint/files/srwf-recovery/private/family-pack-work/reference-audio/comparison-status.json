@@ -1,0 +1,60 @@
+[
+  {
+    "record": 7,
+    "status": "FEATURE_WINDOWS_INCLUDED_AND_DIAGNOSED_NOT_VOICE_ISOLATION_OR_ACCEPTANCE",
+    "shift": 18.98,
+    "envelope": 0.9836771164755461,
+    "chroma": 0.8361721028554846,
+    "feature_windows": 4,
+    "spectral_cosines": [
+      0.9552,
+      0.6724,
+      0.7684,
+      0.6024
+    ]
+  },
+  {
+    "record": 8,
+    "status": "FEATURE_WINDOWS_INCLUDED_AND_DIAGNOSED_NOT_VOICE_ISOLATION_OR_ACCEPTANCE",
+    "shift": 34.32,
+    "envelope": 0.9956851823130323,
+    "chroma": 0.9094450685036509,
+    "feature_windows": 3,
+    "spectral_cosines": [
+      0.6104,
+      0.8545,
+      0.5883
+    ]
+  },
+  {
+    "record": 9,
+    "status": "FEATURE_WINDOWS_INCLUDED_AND_DIAGNOSED_NOT_VOICE_ISOLATION_OR_ACCEPTANCE",
+    "shift": 10.46,
+    "envelope": 0.9253939432513875,
+    "chroma": 0.881543109816786,
+    "feature_windows": 8,
+    "spectral_cosines": [
+      0.9633,
+      0.6616,
+      0.9376,
+      0.8981,
+      0.733,
+      0.3201,
+      0.5749,
+      0.9208
+    ]
+  },
+  {
+    "record": 14,
+    "status": "FEATURE_WINDOWS_INCLUDED_AND_DIAGNOSED_NOT_VOICE_ISOLATION_OR_ACCEPTANCE",
+    "shift": 22.04,
+    "envelope": 0.971909590586602,
+    "chroma": 0.8622534155891421,
+    "feature_windows": 3,
+    "spectral_cosines": [
+      0.5496,
+      0.7519,
+      0.4326
+    ]
+  }
+]

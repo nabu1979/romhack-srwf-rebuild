@@ -1,0 +1,14 @@
+{
+  "status": "PASS_UNCONNECTED_MIPS1_OBJECT",
+  "toolchain_sha256": "2317bbb91798556d9d0f38aabdac23db83f0979b25f767259ae474546724087c",
+  "source_sha256": "437db7d34ceb4fddf85d4929631245c455c8142d2901c08b827d28d9ec0585fd",
+  "object_sha256": "9776708dd4ff07541dbb208b9351d6250e161c45d3b2b228962c51790421175f",
+  "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   2312\t      0\t      0\t   2312\t    908\t/workspace/scratch/879b949cdddc/srwf-recovery/private/family-pack-work/rr0/mips-object-v2/rr0_natural.o\n",
+  "undefined": "",
+  "executable_words": 566,
+  "nonfunction_alignment_trap_words": 0,
+  "limits": [
+    "Compiled only; no link/media/runtime activation",
+    "No actual MIPS execution or timing acceptance"
+  ]
+}

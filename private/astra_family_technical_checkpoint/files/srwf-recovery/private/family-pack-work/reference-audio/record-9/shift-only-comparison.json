@@ -1,0 +1,25 @@
+{
+  "capture_start_seconds": 10.46,
+  "aligned_seconds": 15.0,
+  "shift_only_log_envelope_correlation": 0.9253939432513875,
+  "shift_only_chroma_cosine": 0.881543109816786,
+  "alignment_objective": 0.9034685265340867,
+  "reference_rms": 0.14609213327946488,
+  "capture_rms": 0.08322912195119801,
+  "reference_peak": 0.84375,
+  "capture_peak": 0.533966064453125,
+  "capture_clipped_samples": 0,
+  "reference_frames": 661500,
+  "capture_frames": 5311847,
+  "protocol": "same effect-diagnostic shift_only_stereo_power_envelope_chroma_v1; globaloffsetonly; noaudio gainnormalization",
+  "inputs": {
+    "/workspace/scratch/879b949cdddc/srwf-recovery/private/family-pack-work/reference-audio/record-9/ss-record9.wav": {
+      "bytes": 2646044,
+      "sha256": "92e756e0a724273bdb4ccc88823db89ea4e42ee556734e2c78d8b1bd72d73864"
+    },
+    "/workspace/scratch/879b949cdddc/srwf-recovery/private/family-pack-work/build-01/duckstation-family-record9.wav": {
+      "bytes": 21247466,
+      "sha256": "cf6d377cba9743df455d9933025380d6e8e01108d728b8de2e3dbe696c4c3e12"
+    }
+  }
+}

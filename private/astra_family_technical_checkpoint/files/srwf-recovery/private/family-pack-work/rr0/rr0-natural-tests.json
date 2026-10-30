@@ -1,0 +1,22 @@
+{
+  "timer2_fixedphase_wrap_reset_cases": 131072,
+  "timer2_all_voice_natural_gate_cases": 48,
+  "status": "PASS_UNCONNECTED_C_CLOCK_AND_NATURAL_ENDX_MODEL",
+  "interval_equivalence_cases": 508752,
+  "lifecycle_case_groups": 170,
+  "voices": 24,
+  "physical_audio_accepted": false,
+  "mmio_or_production_changes": false,
+  "timer1_requires_all_GPU_timing_writes_observed": true,
+  "timer2_requires_lease_epoch_not_max_gap": true,
+  "source_sha256": {
+    "rr0_natural.c": "437db7d34ceb4fddf85d4929631245c455c8142d2901c08b827d28d9ec0585fd",
+    "rr0_natural.h": "fd327e31580480904ff441c4fe0c5b9e9c0734e05f1b014f68f09858cdd14d94",
+    "test_rr0_natural.py": "20426f51563c61234f0fc9b3e42af671d8aa29c5829ebc0c09b34ed29a4dbe3b"
+  },
+  "limits": [
+    "Synthetic externally supplied native ownership/Flush/ENDX statements, not an observer",
+    "No actual callback timing or hardware ENDX accepted",
+    "No runtime timer lease/post-Flush producer, native effective release or bank lifetime integration yet"
+  ]
+}

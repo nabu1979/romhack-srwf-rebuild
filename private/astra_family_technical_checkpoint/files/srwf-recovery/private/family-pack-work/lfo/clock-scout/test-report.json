@@ -1,0 +1,32 @@
+{
+  "status": "PASS_SYNTHETIC_GENERATED_MIPS_ORIGINAL_NATIVE",
+  "unittest_groups": 23,
+  "failures": 0,
+  "errors": 0,
+  "actual_original_registrar_dispatcher": true,
+  "generated_callback_and_guards": true,
+  "fixture_instances": 163,
+  "generated_code_sha256": "e358e891c766f218a1acc8721e3b7da88e25af1d243e28437fcc300896b88c9d",
+  "source_sha256": {
+    "scout_codegen.py": "4d06e8baaf49ffbaa34a0086ba85613bf14124b9843b69682bf44f4417b03d5c",
+    "scout_fixture.py": "49713898ed9c5b13d9201447c3287aa90c3b9c1230fef67fc51ac76b66f789a3",
+    "test_scout.py": "8569ab4deea5340da775fa0e0f8736fdaf4aa8c0afe3415c46115e540857e05f",
+    "build_scout.py": "d1e7268808e3f1d1ef313d61ebf7d7713586fb520be2796be368329951ce460a"
+  },
+  "native_priority": [
+    0,
+    2,
+    3,
+    6
+  ],
+  "service_budget": 65536,
+  "run_mode": 528,
+  "halt_mode": 513,
+  "target": 12288,
+  "limits": [
+    "Synthetic timer/status/BIOS/foreign bodies; no actual elapsed time.",
+    "Declared fake ticks are independent of instruction counts.",
+    "Budget terminal branch uses authored counter injection, not65536 actual services.",
+    "No media, GUI, audio, actual pitch-store endpoint, phase or WCET qualification."
+  ]
+}

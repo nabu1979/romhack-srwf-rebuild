@@ -1,0 +1,104 @@
+{
+  "status": "DEMONSTRATED_60HZ_CADENCE_LIMIT_NOT_AUDIO_ACCEPTANCE",
+  "record": 14,
+  "source_program": 11,
+  "source_region": 13,
+  "first_affected_notes": 3,
+  "steady_affected_notes": 3,
+  "first_live_bend_events": 176,
+  "first_distinct_active_bends_including_onset": 98,
+  "first_active_bend_range_including_onset": [
+    0,
+    109
+  ],
+  "source_pitch_at_neutral_bend": 31144,
+  "existing_sample_bytes": 95088,
+  "cadence": {
+    "source_frequency_code": 31,
+    "source_counter_period_samples": 1,
+    "source_oscillator_period_samples": 256,
+    "source_square_half_period_samples": 128,
+    "source_frequency_hz": {
+      "numerator": 11025,
+      "denominator": 64,
+      "decimal": 172.265625
+    },
+    "source_edge_rate_hz": {
+      "numerator": 11025,
+      "denominator": 32,
+      "decimal": 344.53125
+    },
+    "declared_callback_samples": 735,
+    "declared_callback_hz": {
+      "numerator": 60,
+      "denominator": 1,
+      "decimal": 60.0
+    },
+    "ideal_sampled_fundamental_alias_hz": {
+      "numerator": 495,
+      "denominator": 64,
+      "decimal": 7.734375
+    },
+    "initial_phase_samples": 0,
+    "joint_period_samples": 188160,
+    "source_edges_in_period": 1470,
+    "held_edges_in_period": 66,
+    "mismatched_sign_samples": 97182,
+    "mismatched_sign_fraction": {
+      "numerator": 16197,
+      "denominator": 31360,
+      "decimal": 0.5164859693877552
+    },
+    "exact_square_sign": false,
+    "physical_timing_measured": false
+  },
+  "pinned_model_differential": {
+    "samples": 188160,
+    "unequal_target_pitch_samples": 97182,
+    "report_count_matches_existing_validated_model": true
+  },
+  "single_baked_wave_playback_ratio_extremes": [
+    {
+      "numerator": 1,
+      "denominator": 2,
+      "decimal": 0.5
+    },
+    {
+      "numerator": 589,
+      "denominator": 362,
+      "decimal": 1.62707182320442
+    }
+  ],
+  "exhaustive_phase_phrase_estimate": {
+    "variant_phases": 256,
+    "gate_count": 3,
+    "one_phase_gate_only_bytes": 230672,
+    "explicit_all_phase_gate_only_bytes": 59052032,
+    "existing_sample_bytes": 95088,
+    "total_gate_only_bytes": 59147120,
+    "not_storage_lower_bound": true,
+    "release_audio_included": false,
+    "physical_timing_measured": false
+  },
+  "constraints": [
+    "The735-sample callback is a declaration from the runtime, not a measured SPU cadence.",
+    "Even perfectly timed735-sample writes miss the majority of source square edges.",
+    "A single premodulated sample played at varying pitch scales its modulation frequency with bend.",
+    "Existing SLM_FIXED_SOURCE_TRAJECTORY explicitly refuses nonzero bend and active LFO.",
+    "256 explicit phase variants of three gate-only pitch4096 phrases exceed SPU RAM; this construction cost is not an impossibility or storage lower-bound proof.",
+    "One reset-phase phrase set is smaller but changes oscillator phase semantics, bakes score timing, needs release handling, and is not this driver or a drop-in fix.",
+    "A generic faster callback alone is not exact; source square edges require the correct phase and delivery at128-sample boundaries."
+  ],
+  "decision": "Keep record14 diagnostic. Do not mark fast-LFO support complete. A new edge-delivery mechanism or explicitly phase-approximated fixed-rate phrase renderer needs a separate implementation/quality decision; neither is silently selected here.",
+  "physical_timing_measured": false,
+  "game_audio_tested": false,
+  "source_hashes": {
+    "BGM.BIN": "97730ba414106bc115bc431be096371562e403b5214b3334d44b2acd424b7131",
+    "SDDRVS.TSK": "59301df626b9d2ed95f6dfe2ea7a9241f3602338cda00012bda6b8b397a76da8",
+    "record14/compile-report.json": "9ea58503568f49b268ffa3c23581b2afcd1d063c8f7aab0ee3a3b203715d982e",
+    "record14/shared-plans.json": "17a9c524359cf648fcdc7300a1c9272c3f0bd522a086818da9fc71ffa69a9e4b",
+    "scsp_lfo.py": "4ef1e7986ef61ce7721c6f75c00f58172210c194e708c7afac9ee600a5dc1d68",
+    "source_metadata.c": "a228d99e6b68cdb15d2f0e4299ede837cbfc32f87a425a08b881203b645cdbc5",
+    "lfo_player.c": "3d5f8317c9cc891786a21f6cace25c4462a68535043c094fedf8ce39933d9c26"
+  }
+}

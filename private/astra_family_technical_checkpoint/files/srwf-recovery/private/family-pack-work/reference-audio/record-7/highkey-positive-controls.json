@@ -1,0 +1,973 @@
+{
+  "status": "POSITIVE_CONTROL_DIAGNOSTIC_NOT_AUDIO_ACCEPTANCE",
+  "rendered_frames": 1461,
+  "exact_source_pcm_sha256": "b08dd5d35b7c81de4271d04e0229b4688825346198a95177f8b168be28fc18ee",
+  "signature_frames": 1200,
+  "rows": [
+    {
+      "kind": "source",
+      "highpass_hz": 0,
+      "note": 1,
+      "expected_onset_s": 0.8587528344671201,
+      "positive_window": [
+        {
+          "channel": 0,
+          "cosine": 0.10034504743214279,
+          "waveform_start_s": 0.8593197278911565
+        },
+        {
+          "channel": 1,
+          "cosine": 0.09655386509091295,
+          "waveform_start_s": 0.8593197278911565
+        }
+      ],
+      "preonset_control": [
+        {
+          "channel": 0,
+          "cosine": 0.06682151441031223,
+          "waveform_start_s": 0.5022675736961452
+        },
+        {
+          "channel": 1,
+          "cosine": 0.06682151441031223,
+          "waveform_start_s": 0.5022675736961452
+        }
+      ]
+    },
+    {
+      "kind": "source",
+      "highpass_hz": 0,
+      "note": 2,
+      "expected_onset_s": 2.4010657596371883,
+      "positive_window": [
+        {
+          "channel": 0,
+          "cosine": 0.12282389588579837,
+          "waveform_start_s": 2.4016326530612244
+        },
+        {
+          "channel": 1,
+          "cosine": 0.12284859900210773,
+          "waveform_start_s": 2.4016326530612244
+        }
+      ],
+      "preonset_control": [
+        {
+          "channel": 0,
+          "cosine": 0.05972966488877217,
+          "waveform_start_s": 2.182018140589569
+        },
+        {
+          "channel": 1,
+          "cosine": 0.05980190323760685,
+          "waveform_start_s": 2.182018140589569
+        }
+      ]
+    },
+    {
+      "kind": "source",
+      "highpass_hz": 0,
+      "note": 3,
+      "expected_onset_s": 4.059818594104309,
+      "positive_window": [
+        {
+          "channel": 0,
+          "cosine": 0.08063328058634696,
+          "waveform_start_s": 4.059274376417234
+        },
+        {
+          "channel": 1,
+          "cosine": 0.08063328058634696,
+          "waveform_start_s": 4.059274376417234
+        }
+      ],
+      "preonset_control": [
+        {
+          "channel": 0,
+          "cosine": 0.043410982187997535,
+          "waveform_start_s": 3.7504988662131518
+        },
+        {
+          "channel": 1,
+          "cosine": 0.04341069027349527,
+          "waveform_start_s": 3.7504988662131518
+        }
+      ]
+    },
+    {
+      "kind": "source",
+      "highpass_hz": 0,
+      "note": 4,
+      "expected_onset_s": 5.710793650793651,
+      "positive_window": [
+        {
+          "channel": 0,
+          "cosine": 0.07193956765046193,
+          "waveform_start_s": 5.710430839002267
+        },
+        {
+          "channel": 1,
+          "cosine": 0.07192002237191478,
+          "waveform_start_s": 5.710430839002267
+        }
+      ],
+      "preonset_control": [
+        {
+          "channel": 0,
+          "cosine": 0.05943861552971091,
+          "waveform_start_s": 5.491473922902494
+        },
+        {
+          "channel": 1,
+          "cosine": 0.05949087414221643,
+          "waveform_start_s": 5.491473922902494
+        }
+      ]
+    },
+    {
+      "kind": "capture",
+      "highpass_hz": 0,
+      "note": 1,
+      "expected_onset_s": 19.83875283446712,
+      "positive_window": [
+        {
+          "channel": 0,
+          "cosine": 0.08706428640186464,
+          "waveform_start_s": 19.787845804988663
+        },
+        {
+          "channel": 1,
+          "cosine": 0.08682109962599653,
+          "waveform_start_s": 19.787845804988663
+        }
+      ],
+      "preonset_control": [
+        {
+          "channel": 0,
+          "cosine": 0.06190349818300932,
+          "waveform_start_s": 19.551451247165534
+        },
+        {
+          "channel": 1,
+          "cosine": 0.06279276393970186,
+          "waveform_start_s": 19.551451247165534
+        }
+      ]
+    },
+    {
+      "kind": "capture",
+      "highpass_hz": 0,
+      "note": 2,
+      "expected_onset_s": 21.38106575963719,
+      "positive_window": [
+        {
+          "channel": 0,
+          "cosine": 0.14798152527295197,
+          "waveform_start_s": 21.366643990929706
+        },
+        {
+          "channel": 1,
+          "cosine": 0.13806377984542154,
+          "waveform_start_s": 21.366643990929706
+        }
+      ],
+      "preonset_control": [
+        {
+          "channel": 0,
+          "cosine": 0.08561647188554734,
+          "waveform_start_s": 21.15673469387755
+        },
+        {
+          "channel": 1,
+          "cosine": 0.08859403027129571,
+          "waveform_start_s": 21.158798185941045
+        }
+      ]
+    },
+    {
+      "kind": "capture",
+      "highpass_hz": 0,
+      "note": 3,
+      "expected_onset_s": 23.03981859410431,
+      "positive_window": [
+        {
+          "channel": 0,
+          "cosine": 0.09720885317451801,
+          "waveform_start_s": 23.021836734693878
+        },
+        {
+          "channel": 1,
+          "cosine": 0.09729877953895322,
+          "waveform_start_s": 23.020521541950114
+        }
+      ],
+      "preonset_control": [
+        {
+          "channel": 0,
+          "cosine": 0.058971125464957246,
+          "waveform_start_s": 22.812630385487527
+        },
+        {
+          "channel": 1,
+          "cosine": 0.055164701382777064,
+          "waveform_start_s": 22.816757369614514
+        }
+      ]
+    },
+    {
+      "kind": "capture",
+      "highpass_hz": 0,
+      "note": 4,
+      "expected_onset_s": 24.69079365079365,
+      "positive_window": [
+        {
+          "channel": 0,
+          "cosine": 0.08369554112097716,
+          "waveform_start_s": 24.692834467120182
+        },
+        {
+          "channel": 1,
+          "cosine": 0.0849654432520533,
+          "waveform_start_s": 24.692834467120182
+        }
+      ],
+      "preonset_control": [
+        {
+          "channel": 0,
+          "cosine": 0.057827937063821264,
+          "waveform_start_s": 24.47092970521542
+        },
+        {
+          "channel": 1,
+          "cosine": 0.05686976333309652,
+          "waveform_start_s": 24.47299319727891
+        }
+      ]
+    },
+    {
+      "kind": "source",
+      "highpass_hz": 2000,
+      "note": 1,
+      "expected_onset_s": 0.8587528344671201,
+      "positive_window": [
+        {
+          "channel": 0,
+          "cosine": 0.36782690237996035,
+          "waveform_start_s": 0.8587528344671201
+        },
+        {
+          "channel": 1,
+          "cosine": 0.33232865719107413,
+          "waveform_start_s": 0.8587528344671201
+        }
+      ],
+      "preonset_control": [
+        {
+          "channel": 0,
+          "cosine": 0.1281067297785422,
+          "waveform_start_s": 0.503015873015873
+        },
+        {
+          "channel": 1,
+          "cosine": 0.1281067297785422,
+          "waveform_start_s": 0.503015873015873
+        }
+      ]
+    },
+    {
+      "kind": "source",
+      "highpass_hz": 2000,
+      "note": 2,
+      "expected_onset_s": 2.4010657596371883,
+      "positive_window": [
+        {
+          "channel": 0,
+          "cosine": 0.31354392244190676,
+          "waveform_start_s": 2.4016326530612244
+        },
+        {
+          "channel": 1,
+          "cosine": 0.31359233359032285,
+          "waveform_start_s": 2.4016326530612244
+        }
+      ],
+      "preonset_control": [
+        {
+          "channel": 0,
+          "cosine": 0.15747049099352162,
+          "waveform_start_s": 2.1825850340136053
+        },
+        {
+          "channel": 1,
+          "cosine": 0.1576506532092023,
+          "waveform_start_s": 2.1825850340136053
+        }
+      ]
+    },
+    {
+      "kind": "source",
+      "highpass_hz": 2000,
+      "note": 3,
+      "expected_onset_s": 4.059818594104309,
+      "positive_window": [
+        {
+          "channel": 0,
+          "cosine": 0.2979179508994811,
+          "waveform_start_s": 4.059274376417234
+        },
+        {
+          "channel": 1,
+          "cosine": 0.2979179508994811,
+          "waveform_start_s": 4.059274376417234
+        }
+      ],
+      "preonset_control": [
+        {
+          "channel": 0,
+          "cosine": 0.14017427822168513,
+          "waveform_start_s": 3.8487301587301586
+        },
+        {
+          "channel": 1,
+          "cosine": 0.14017427822168513,
+          "waveform_start_s": 3.8487301587301586
+        }
+      ]
+    },
+    {
+      "kind": "source",
+      "highpass_hz": 2000,
+      "note": 4,
+      "expected_onset_s": 5.710793650793651,
+      "positive_window": [
+        {
+          "channel": 0,
+          "cosine": 0.14610989232452665,
+          "waveform_start_s": 5.710430839002267
+        },
+        {
+          "channel": 1,
+          "cosine": 0.146057944762589,
+          "waveform_start_s": 5.710430839002267
+        }
+      ],
+      "preonset_control": [
+        {
+          "channel": 0,
+          "cosine": 0.12307954113079604,
+          "waveform_start_s": 5.491292517006802
+        },
+        {
+          "channel": 1,
+          "cosine": 0.1232669388823633,
+          "waveform_start_s": 5.491292517006802
+        }
+      ]
+    },
+    {
+      "kind": "capture",
+      "highpass_hz": 2000,
+      "note": 1,
+      "expected_onset_s": 19.83875283446712,
+      "positive_window": [
+        {
+          "channel": 0,
+          "cosine": 0.48809771964532583,
+          "waveform_start_s": 19.81124716553288
+        },
+        {
+          "channel": 1,
+          "cosine": 0.46421591493336173,
+          "waveform_start_s": 19.81124716553288
+        }
+      ],
+      "preonset_control": [
+        {
+          "channel": 0,
+          "cosine": 0.17565547009682092,
+          "waveform_start_s": 19.55049886621315
+        },
+        {
+          "channel": 1,
+          "cosine": 0.18414079244520007,
+          "waveform_start_s": 19.55049886621315
+        }
+      ]
+    },
+    {
+      "kind": "capture",
+      "highpass_hz": 2000,
+      "note": 2,
+      "expected_onset_s": 21.38106575963719,
+      "positive_window": [
+        {
+          "channel": 0,
+          "cosine": 0.43462012467734823,
+          "waveform_start_s": 21.36607709750567
+        },
+        {
+          "channel": 1,
+          "cosine": 0.4372846406978368,
+          "waveform_start_s": 21.36607709750567
+        }
+      ],
+      "preonset_control": [
+        {
+          "channel": 0,
+          "cosine": 0.2685528649882806,
+          "waveform_start_s": 21.156938775510206
+        },
+        {
+          "channel": 1,
+          "cosine": 0.2634373545369775,
+          "waveform_start_s": 21.157120181405897
+        }
+      ]
+    },
+    {
+      "kind": "capture",
+      "highpass_hz": 2000,
+      "note": 3,
+      "expected_onset_s": 23.03981859410431,
+      "positive_window": [
+        {
+          "channel": 0,
+          "cosine": 0.37219010337356045,
+          "waveform_start_s": 23.02108843537415
+        },
+        {
+          "channel": 1,
+          "cosine": 0.372593705345806,
+          "waveform_start_s": 23.02108843537415
+        }
+      ],
+      "preonset_control": [
+        {
+          "channel": 0,
+          "cosine": 0.20258178208987498,
+          "waveform_start_s": 22.811700680272107
+        },
+        {
+          "channel": 1,
+          "cosine": 0.19203771519970522,
+          "waveform_start_s": 22.811700680272107
+        }
+      ]
+    },
+    {
+      "kind": "capture",
+      "highpass_hz": 2000,
+      "note": 4,
+      "expected_onset_s": 24.69079365079365,
+      "positive_window": [
+        {
+          "channel": 0,
+          "cosine": 0.2879540190487727,
+          "waveform_start_s": 24.692834467120182
+        },
+        {
+          "channel": 1,
+          "cosine": 0.2787346643757927,
+          "waveform_start_s": 24.692834467120182
+        }
+      ],
+      "preonset_control": [
+        {
+          "channel": 0,
+          "cosine": 0.1516925032860112,
+          "waveform_start_s": 24.46548752834467
+        },
+        {
+          "channel": 1,
+          "cosine": 0.14255654835993878,
+          "waveform_start_s": 24.465691609977323
+        }
+      ]
+    },
+    {
+      "kind": "source",
+      "highpass_hz": 4000,
+      "note": 1,
+      "expected_onset_s": 0.8587528344671201,
+      "positive_window": [
+        {
+          "channel": 0,
+          "cosine": 0.501377403895904,
+          "waveform_start_s": 0.8585714285714285
+        },
+        {
+          "channel": 1,
+          "cosine": 0.4382553219306131,
+          "waveform_start_s": 0.8587528344671201
+        }
+      ],
+      "preonset_control": [
+        {
+          "channel": 0,
+          "cosine": 0.1953001673079115,
+          "waveform_start_s": 0.503015873015873
+        },
+        {
+          "channel": 1,
+          "cosine": 0.1953001673079115,
+          "waveform_start_s": 0.503015873015873
+        }
+      ]
+    },
+    {
+      "kind": "source",
+      "highpass_hz": 4000,
+      "note": 2,
+      "expected_onset_s": 2.4010657596371883,
+      "positive_window": [
+        {
+          "channel": 0,
+          "cosine": 0.5157905362728274,
+          "waveform_start_s": 2.4008843537414966
+        },
+        {
+          "channel": 1,
+          "cosine": 0.5158171789290342,
+          "waveform_start_s": 2.4008843537414966
+        }
+      ],
+      "preonset_control": [
+        {
+          "channel": 0,
+          "cosine": 0.24296506989913835,
+          "waveform_start_s": 2.1825850340136053
+        },
+        {
+          "channel": 1,
+          "cosine": 0.24320226824802665,
+          "waveform_start_s": 2.1825850340136053
+        }
+      ]
+    },
+    {
+      "kind": "source",
+      "highpass_hz": 4000,
+      "note": 3,
+      "expected_onset_s": 4.059818594104309,
+      "positive_window": [
+        {
+          "channel": 0,
+          "cosine": 0.47329884848882015,
+          "waveform_start_s": 4.059274376417234
+        },
+        {
+          "channel": 1,
+          "cosine": 0.47329884848882026,
+          "waveform_start_s": 4.059274376417234
+        }
+      ],
+      "preonset_control": [
+        {
+          "channel": 0,
+          "cosine": 0.23425718290946268,
+          "waveform_start_s": 3.8481632653061224
+        },
+        {
+          "channel": 1,
+          "cosine": 0.23425718290946268,
+          "waveform_start_s": 3.8481632653061224
+        }
+      ]
+    },
+    {
+      "kind": "source",
+      "highpass_hz": 4000,
+      "note": 4,
+      "expected_onset_s": 5.710793650793651,
+      "positive_window": [
+        {
+          "channel": 0,
+          "cosine": 0.29055020257635006,
+          "waveform_start_s": 5.710430839002267
+        },
+        {
+          "channel": 1,
+          "cosine": 0.2904291541269447,
+          "waveform_start_s": 5.710430839002267
+        }
+      ],
+      "preonset_control": [
+        {
+          "channel": 0,
+          "cosine": 0.1875079716338516,
+          "waveform_start_s": 5.493537414965987
+        },
+        {
+          "channel": 1,
+          "cosine": 0.18802110746774559,
+          "waveform_start_s": 5.493537414965987
+        }
+      ]
+    },
+    {
+      "kind": "capture",
+      "highpass_hz": 4000,
+      "note": 1,
+      "expected_onset_s": 19.83875283446712,
+      "positive_window": [
+        {
+          "channel": 0,
+          "cosine": 0.6680558858318149,
+          "waveform_start_s": 19.81124716553288
+        },
+        {
+          "channel": 1,
+          "cosine": 0.6351710564498191,
+          "waveform_start_s": 19.81124716553288
+        }
+      ],
+      "preonset_control": [
+        {
+          "channel": 0,
+          "cosine": 0.2839852099995002,
+          "waveform_start_s": 19.55049886621315
+        },
+        {
+          "channel": 1,
+          "cosine": 0.3035467759700962,
+          "waveform_start_s": 19.55049886621315
+        }
+      ]
+    },
+    {
+      "kind": "capture",
+      "highpass_hz": 4000,
+      "note": 2,
+      "expected_onset_s": 21.38106575963719,
+      "positive_window": [
+        {
+          "channel": 0,
+          "cosine": 0.8109468696733713,
+          "waveform_start_s": 21.36607709750567
+        },
+        {
+          "channel": 1,
+          "cosine": 0.804241041486385,
+          "waveform_start_s": 21.36607709750567
+        }
+      ],
+      "preonset_control": [
+        {
+          "channel": 0,
+          "cosine": 0.41191711357249483,
+          "waveform_start_s": 21.15730158730159
+        },
+        {
+          "channel": 1,
+          "cosine": 0.4039164496425937,
+          "waveform_start_s": 21.157120181405897
+        }
+      ]
+    },
+    {
+      "kind": "capture",
+      "highpass_hz": 4000,
+      "note": 3,
+      "expected_onset_s": 23.03981859410431,
+      "positive_window": [
+        {
+          "channel": 0,
+          "cosine": 0.6878380465089966,
+          "waveform_start_s": 23.02108843537415
+        },
+        {
+          "channel": 1,
+          "cosine": 0.676373571830517,
+          "waveform_start_s": 23.02108843537415
+        }
+      ],
+      "preonset_control": [
+        {
+          "channel": 0,
+          "cosine": 0.37943017646282995,
+          "waveform_start_s": 22.8118820861678
+        },
+        {
+          "channel": 1,
+          "cosine": 0.3512483943796451,
+          "waveform_start_s": 22.8118820861678
+        }
+      ]
+    },
+    {
+      "kind": "capture",
+      "highpass_hz": 4000,
+      "note": 4,
+      "expected_onset_s": 24.69079365079365,
+      "positive_window": [
+        {
+          "channel": 0,
+          "cosine": 0.5816307153409269,
+          "waveform_start_s": 24.692834467120182
+        },
+        {
+          "channel": 1,
+          "cosine": 0.5864234957497473,
+          "waveform_start_s": 24.692834467120182
+        }
+      ],
+      "preonset_control": [
+        {
+          "channel": 0,
+          "cosine": 0.2592573945150199,
+          "waveform_start_s": 24.465691609977323
+        },
+        {
+          "channel": 1,
+          "cosine": 0.24173101747237627,
+          "waveform_start_s": 24.465691609977323
+        }
+      ]
+    },
+    {
+      "kind": "source",
+      "highpass_hz": 8000,
+      "note": 1,
+      "expected_onset_s": 0.8587528344671201,
+      "positive_window": [
+        {
+          "channel": 0,
+          "cosine": 0.6440490854518133,
+          "waveform_start_s": 0.8585714285714285
+        },
+        {
+          "channel": 1,
+          "cosine": 0.5957649394751082,
+          "waveform_start_s": 0.8585714285714285
+        }
+      ],
+      "preonset_control": [
+        {
+          "channel": 0,
+          "cosine": 0.2846967684619395,
+          "waveform_start_s": 0.4926984126984127
+        },
+        {
+          "channel": 1,
+          "cosine": 0.2846967684619395,
+          "waveform_start_s": 0.4926984126984127
+        }
+      ]
+    },
+    {
+      "kind": "source",
+      "highpass_hz": 8000,
+      "note": 2,
+      "expected_onset_s": 2.4010657596371883,
+      "positive_window": [
+        {
+          "channel": 0,
+          "cosine": 0.6705868544061412,
+          "waveform_start_s": 2.4014512471655327
+        },
+        {
+          "channel": 1,
+          "cosine": 0.6706741587298359,
+          "waveform_start_s": 2.4014512471655327
+        }
+      ],
+      "preonset_control": [
+        {
+          "channel": 0,
+          "cosine": 0.14604616512988353,
+          "waveform_start_s": 2.1717913832199547
+        },
+        {
+          "channel": 1,
+          "cosine": 0.14611116756004555,
+          "waveform_start_s": 2.1717913832199547
+        }
+      ]
+    },
+    {
+      "kind": "source",
+      "highpass_hz": 8000,
+      "note": 3,
+      "expected_onset_s": 4.059818594104309,
+      "positive_window": [
+        {
+          "channel": 0,
+          "cosine": 0.4905409689197596,
+          "waveform_start_s": 4.059274376417234
+        },
+        {
+          "channel": 1,
+          "cosine": 0.4905409689197597,
+          "waveform_start_s": 4.059274376417234
+        }
+      ],
+      "preonset_control": [
+        {
+          "channel": 0,
+          "cosine": 0.22826359864979165,
+          "waveform_start_s": 3.8289342403628117
+        },
+        {
+          "channel": 1,
+          "cosine": 0.2282636235535529,
+          "waveform_start_s": 3.8289342403628117
+        }
+      ]
+    },
+    {
+      "kind": "source",
+      "highpass_hz": 8000,
+      "note": 4,
+      "expected_onset_s": 5.710793650793651,
+      "positive_window": [
+        {
+          "channel": 0,
+          "cosine": 0.4808744499554495,
+          "waveform_start_s": 5.710612244897959
+        },
+        {
+          "channel": 1,
+          "cosine": 0.48053219364525523,
+          "waveform_start_s": 5.710612244897959
+        }
+      ],
+      "preonset_control": [
+        {
+          "channel": 0,
+          "cosine": 0.12792370843467468,
+          "waveform_start_s": 5.440657596371882
+        },
+        {
+          "channel": 1,
+          "cosine": 0.12834128887708243,
+          "waveform_start_s": 5.440657596371882
+        }
+      ]
+    },
+    {
+      "kind": "capture",
+      "highpass_hz": 8000,
+      "note": 1,
+      "expected_onset_s": 19.83875283446712,
+      "positive_window": [
+        {
+          "channel": 0,
+          "cosine": 0.9330615418116279,
+          "waveform_start_s": 19.81124716553288
+        },
+        {
+          "channel": 1,
+          "cosine": 0.9183483537064456,
+          "waveform_start_s": 19.81124716553288
+        }
+      ],
+      "preonset_control": [
+        {
+          "channel": 0,
+          "cosine": 0.2207395168830057,
+          "waveform_start_s": 19.468503401360543
+        },
+        {
+          "channel": 1,
+          "cosine": 0.22605255206478675,
+          "waveform_start_s": 19.468503401360543
+        }
+      ]
+    },
+    {
+      "kind": "capture",
+      "highpass_hz": 8000,
+      "note": 2,
+      "expected_onset_s": 21.38106575963719,
+      "positive_window": [
+        {
+          "channel": 0,
+          "cosine": 0.9765930318742637,
+          "waveform_start_s": 21.36607709750567
+        },
+        {
+          "channel": 1,
+          "cosine": 0.9770222373062677,
+          "waveform_start_s": 21.36607709750567
+        }
+      ],
+      "preonset_control": [
+        {
+          "channel": 0,
+          "cosine": 0.19709444919270863,
+          "waveform_start_s": 21.210136054421767
+        },
+        {
+          "channel": 1,
+          "cosine": 0.18626501926255234,
+          "waveform_start_s": 21.210702947845807
+        }
+      ]
+    },
+    {
+      "kind": "capture",
+      "highpass_hz": 8000,
+      "note": 3,
+      "expected_onset_s": 23.03981859410431,
+      "positive_window": [
+        {
+          "channel": 0,
+          "cosine": 0.769344706162207,
+          "waveform_start_s": 23.02108843537415
+        },
+        {
+          "channel": 1,
+          "cosine": 0.7800814926560696,
+          "waveform_start_s": 23.02108843537415
+        }
+      ],
+      "preonset_control": [
+        {
+          "channel": 0,
+          "cosine": 0.37639060587714057,
+          "waveform_start_s": 22.78390022675737
+        },
+        {
+          "channel": 1,
+          "cosine": 0.3912920773944608,
+          "waveform_start_s": 22.78390022675737
+        }
+      ]
+    },
+    {
+      "kind": "capture",
+      "highpass_hz": 8000,
+      "note": 4,
+      "expected_onset_s": 24.69079365079365,
+      "positive_window": [
+        {
+          "channel": 0,
+          "cosine": 0.8650128897804725,
+          "waveform_start_s": 24.692834467120182
+        },
+        {
+          "channel": 1,
+          "cosine": 0.8666298203765801,
+          "waveform_start_s": 24.692834467120182
+        }
+      ],
+      "preonset_control": [
+        {
+          "channel": 0,
+          "cosine": 0.1405755586480903,
+          "waveform_start_s": 24.484104308390023
+        },
+        {
+          "channel": 1,
+          "cosine": 0.1479681082962733,
+          "waveform_start_s": 24.456122448979592
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "No WAV modified or written; analyses do not change fixed global comparison shift",
+    "Mixed voices, output resampling, decoder/envelope/mix omissions can make a negative match inconclusive",
+    "Per-event search is diagnostic only; local lags never used for alignment/timewarp"
+  ]
+}

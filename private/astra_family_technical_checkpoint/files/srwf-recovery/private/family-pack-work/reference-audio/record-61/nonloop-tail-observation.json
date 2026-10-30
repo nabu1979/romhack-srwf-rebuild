@@ -1,0 +1,353 @@
+{
+  "record": 61,
+  "status": "ACTUAL_NONLOOP_TAIL_DIAGNOSTIC_NOT_HARDWARE_END_PROOF",
+  "shift_s": 20.3,
+  "reference_last_nonzero_s": 55.999977324263035,
+  "capture_prefix_last_nonzero_s": 99.99997732426304,
+  "capture_last_nonzero_source_relative_s": 79.69997732426305,
+  "actual_post56_interval_s": [
+    76.3,
+    100.0
+  ],
+  "actual_post56": {
+    "frames": 1045170,
+    "peak": 1,
+    "rms": 0.7071067811865476,
+    "nonzero_samples": 1045170
+  },
+  "one_second_tail_windows": [
+    {
+      "source_relative_interval_s": [
+        44,
+        45
+      ],
+      "capture_interval_s": [
+        64.3,
+        65.3
+      ],
+      "capture": {
+        "frames": 44100,
+        "peak": 14975,
+        "rms": 2696.567846530297,
+        "nonzero_samples": 88177
+      },
+      "reference": {
+        "frames": 44100,
+        "peak": 23065,
+        "rms": 4580.6743955391385,
+        "nonzero_samples": 88192
+      }
+    },
+    {
+      "source_relative_interval_s": [
+        45,
+        46
+      ],
+      "capture_interval_s": [
+        65.3,
+        66.3
+      ],
+      "capture": {
+        "frames": 44100,
+        "peak": 10068,
+        "rms": 1794.623571195433,
+        "nonzero_samples": 88162
+      },
+      "reference": {
+        "frames": 44100,
+        "peak": 15366,
+        "rms": 2640.759373225609,
+        "nonzero_samples": 88182
+      }
+    },
+    {
+      "source_relative_interval_s": [
+        46,
+        47
+      ],
+      "capture_interval_s": [
+        66.3,
+        67.3
+      ],
+      "capture": {
+        "frames": 44100,
+        "peak": 4840,
+        "rms": 772.9472327711162,
+        "nonzero_samples": 88074
+      },
+      "reference": {
+        "frames": 44100,
+        "peak": 6377,
+        "rms": 1034.6123028949478,
+        "nonzero_samples": 88163
+      }
+    },
+    {
+      "source_relative_interval_s": [
+        47,
+        48
+      ],
+      "capture_interval_s": [
+        67.3,
+        68.3
+      ],
+      "capture": {
+        "frames": 44100,
+        "peak": 4920,
+        "rms": 462.31386919580257,
+        "nonzero_samples": 87603
+      },
+      "reference": {
+        "frames": 44100,
+        "peak": 11320,
+        "rms": 1249.7037393680457,
+        "nonzero_samples": 87998
+      }
+    },
+    {
+      "source_relative_interval_s": [
+        48,
+        49
+      ],
+      "capture_interval_s": [
+        68.3,
+        69.3
+      ],
+      "capture": {
+        "frames": 44100,
+        "peak": 11544,
+        "rms": 1919.053324078723,
+        "nonzero_samples": 88150
+      },
+      "reference": {
+        "frames": 44100,
+        "peak": 18382,
+        "rms": 3306.8796666108738,
+        "nonzero_samples": 88191
+      }
+    },
+    {
+      "source_relative_interval_s": [
+        49,
+        50
+      ],
+      "capture_interval_s": [
+        69.3,
+        70.3
+      ],
+      "capture": {
+        "frames": 44100,
+        "peak": 7371,
+        "rms": 1164.3789117534095,
+        "nonzero_samples": 88119
+      },
+      "reference": {
+        "frames": 44100,
+        "peak": 8757,
+        "rms": 1596.2559688554265,
+        "nonzero_samples": 88183
+      }
+    },
+    {
+      "source_relative_interval_s": [
+        50,
+        51
+      ],
+      "capture_interval_s": [
+        70.3,
+        71.3
+      ],
+      "capture": {
+        "frames": 44100,
+        "peak": 2193,
+        "rms": 420.1239882854582,
+        "nonzero_samples": 88020
+      },
+      "reference": {
+        "frames": 44100,
+        "peak": 2611,
+        "rms": 529.3196051956176,
+        "nonzero_samples": 88134
+      }
+    },
+    {
+      "source_relative_interval_s": [
+        51,
+        52
+      ],
+      "capture_interval_s": [
+        71.3,
+        72.3
+      ],
+      "capture": {
+        "frames": 44100,
+        "peak": 1024,
+        "rms": 179.61155207053974,
+        "nonzero_samples": 87535
+      },
+      "reference": {
+        "frames": 44100,
+        "peak": 1358,
+        "rms": 233.33095120261189,
+        "nonzero_samples": 88004
+      }
+    },
+    {
+      "source_relative_interval_s": [
+        52,
+        53
+      ],
+      "capture_interval_s": [
+        72.3,
+        73.3
+      ],
+      "capture": {
+        "frames": 44100,
+        "peak": 109,
+        "rms": 13.350364972462707,
+        "nonzero_samples": 77463
+      },
+      "reference": {
+        "frames": 44100,
+        "peak": 205,
+        "rms": 22.299983221982036,
+        "nonzero_samples": 85348
+      }
+    },
+    {
+      "source_relative_interval_s": [
+        53,
+        54
+      ],
+      "capture_interval_s": [
+        73.3,
+        74.3
+      ],
+      "capture": {
+        "frames": 44100,
+        "peak": 8,
+        "rms": 1.4434777857361825,
+        "nonzero_samples": 70491
+      },
+      "reference": {
+        "frames": 44100,
+        "peak": 10,
+        "rms": 2.5371793219172796,
+        "nonzero_samples": 80488
+      }
+    },
+    {
+      "source_relative_interval_s": [
+        54,
+        55
+      ],
+      "capture_interval_s": [
+        74.3,
+        75.3
+      ],
+      "capture": {
+        "frames": 44100,
+        "peak": 2,
+        "rms": 0.7587060831672042,
+        "nonzero_samples": 49409
+      },
+      "reference": {
+        "frames": 44100,
+        "peak": 2,
+        "rms": 1.9279599265695462,
+        "nonzero_samples": 83642
+      }
+    },
+    {
+      "source_relative_interval_s": [
+        55,
+        56
+      ],
+      "capture_interval_s": [
+        75.3,
+        76.3
+      ],
+      "capture": {
+        "frames": 44100,
+        "peak": 1,
+        "rms": 0.7071067811865476,
+        "nonzero_samples": 44100
+      },
+      "reference": {
+        "frames": 44100,
+        "peak": 2,
+        "rms": 1.999727872643138,
+        "nonzero_samples": 88188
+      }
+    },
+    {
+      "source_relative_interval_s": [
+        56,
+        57
+      ],
+      "capture_interval_s": [
+        76.3,
+        77.3
+      ],
+      "capture": {
+        "frames": 44100,
+        "peak": 1,
+        "rms": 0.7071067811865476,
+        "nonzero_samples": 44100
+      }
+    },
+    {
+      "source_relative_interval_s": [
+        57,
+        58
+      ],
+      "capture_interval_s": [
+        77.3,
+        78.3
+      ],
+      "capture": {
+        "frames": 44100,
+        "peak": 1,
+        "rms": 0.7071067811865476,
+        "nonzero_samples": 44100
+      }
+    },
+    {
+      "source_relative_interval_s": [
+        58,
+        59
+      ],
+      "capture_interval_s": [
+        78.3,
+        79.3
+      ],
+      "capture": {
+        "frames": 44100,
+        "peak": 1,
+        "rms": 0.7071067811865476,
+        "nonzero_samples": 44100
+      }
+    },
+    {
+      "source_relative_interval_s": [
+        59,
+        60
+      ],
+      "capture_interval_s": [
+        79.3,
+        80.3
+      ],
+      "capture": {
+        "frames": 44100,
+        "peak": 1,
+        "rms": 0.7071067811865476,
+        "nonzero_samples": 44100
+      }
+    }
+  ],
+  "limits": [
+    "Unscaled actual mixed capture; first100s only",
+    "Digital silence proves captured output quiet, not individual SPU ENDX/voice retirement",
+    "No pause/stop after onset is assumed: verify GUI action history before calling this natural completion"
+  ]
+}

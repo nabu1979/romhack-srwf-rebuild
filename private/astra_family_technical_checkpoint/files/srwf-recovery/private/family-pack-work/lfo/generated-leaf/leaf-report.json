@@ -1,0 +1,24 @@
+{
+  "status": "PASS_UNCONNECTED_PITCH_LEAF_AND_ORIGINAL_FLUSH_COMPOSITION",
+  "live_dirty_cases": 768,
+  "tail_dirty_cases": 768,
+  "unsupported_dirty_rejections": 5376,
+  "live_stale_conflict_rejections": 288,
+  "tail_stale_conflict_rejections": 144,
+  "invalid_or_publication_rejections": 168,
+  "original_flush_instruction_runs": 4608,
+  "all_24_voices": true,
+  "exact_native_ram_write_allowlist": true,
+  "exact_one_pitch_halfword_write_on_success": true,
+  "masks_foreign_state_and_nonpitch_pending_preserved": true,
+  "next_flush_no_pitch_replay": true,
+  "second_flush_no_trigger_replay": true,
+  "original_sha256": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d",
+  "limits": [
+    "Synthetic RAM/SPU and positive ENVX fixture, not emulator audio.",
+    "No IRQ, timer, producer binding or media change.",
+    "Caller must prove shared native exclusion and post-Flush onset provenance.",
+    "No cycle/edge-latency or hardware-register acceptance yet.",
+    "Native context must outlive the gate and be invalidated before reset/reuse."
+  ]
+}

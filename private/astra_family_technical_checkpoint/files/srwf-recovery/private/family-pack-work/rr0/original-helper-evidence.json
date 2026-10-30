@@ -1,0 +1,10 @@
+{
+  "original_exe_sha256": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d",
+  "count_read_helper_sha256": "cdaf2ad7f05a0a88cf5287d9c9f2581d5bc2b3913b65f598bf065f0e07ea42d0",
+  "count_read_helper": [
+    "0x8010f7d8",
+    "0x8010f810"
+  ],
+  "normal_counter_pointer": "0x1f801100",
+  "timer1_mode_pointer": "0x1f801114"
+}

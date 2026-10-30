@@ -1,0 +1,62 @@
+{
+  "revision": "dd4a0eb77",
+  "local_only_not_authored_checkpoint": true,
+  "files": [
+    {
+      "file": "gpu.cpp",
+      "bytes": 160580,
+      "sha256": "ed1404cd15efdeeb03247a4b9aa0842aee0c221a35a04c1f3477ab264571ee4b",
+      "git_blob": "563b917872f9c2f06bd0f9dae6126e9534810dec",
+      "connector_blob_verified": true,
+      "url": "https://github.com/stenzek/duckstation/blob/dd4a0eb77/src/core/gpu.cpp"
+    },
+    {
+      "file": "gpu.h",
+      "bytes": 5084,
+      "sha256": "c77dc8a1750c6c7216a5966096ec31d46f31c93b8ba45ae8b57b538614b4582c",
+      "git_blob": "d63d326fac70112ada67af981ea89ad50667b859",
+      "connector_blob_verified": false,
+      "url": "https://github.com/stenzek/duckstation/blob/dd4a0eb77/src/core/gpu.h"
+    },
+    {
+      "file": "spu.cpp",
+      "bytes": 113267,
+      "sha256": "275e0971a5d5ce6bd04da98ef77eba5329be914a3d70a7605903edb8ebe8006d",
+      "git_blob": "3a1ef2f5be859941da1479a638f3565f497c5a99",
+      "connector_blob_verified": true,
+      "url": "https://github.com/stenzek/duckstation/blob/dd4a0eb77/src/core/spu.cpp"
+    },
+    {
+      "file": "spu.h",
+      "bytes": 1115,
+      "sha256": "16e62cf4a448b116bd0fd06f38c941db5bf5d025d8f50feab195029fc7012e15",
+      "git_blob": "a38e618cac6356e1bbe769e67417f9a66da99403",
+      "connector_blob_verified": false,
+      "url": "https://github.com/stenzek/duckstation/blob/dd4a0eb77/src/core/spu.h"
+    },
+    {
+      "file": "system.h",
+      "bytes": 16181,
+      "sha256": "53056845607f3d81035ba69b3a1ee3014bc3f630dd1bdd6b44e95a9eb27cc73f",
+      "git_blob": "58f4ebb10c9f8cf39320f0aa4dc89f624d05036c",
+      "connector_blob_verified": true,
+      "url": "https://github.com/stenzek/duckstation/blob/dd4a0eb77/src/core/system.h"
+    },
+    {
+      "file": "timers.cpp",
+      "bytes": 24710,
+      "sha256": "f6f15327b36879b8d5e6a6bc721db0f6e6443a192f0a92c9f406b972e0d2778e",
+      "git_blob": "15206dbdac591f0c4113cfab423d25cd56c2194f",
+      "connector_blob_verified": true,
+      "url": "https://github.com/stenzek/duckstation/blob/dd4a0eb77/src/core/timers.cpp"
+    },
+    {
+      "file": "timers.h",
+      "bytes": 724,
+      "sha256": "07d56204c72ffabd8015faaddeb23afe5960964afafa591730c97f781e64ddd5",
+      "git_blob": "3d37c1a1dee33de046512ee9eed056319f174e1b",
+      "connector_blob_verified": false,
+      "url": "https://github.com/stenzek/duckstation/blob/dd4a0eb77/src/core/timers.h"
+    }
+  ]
+}

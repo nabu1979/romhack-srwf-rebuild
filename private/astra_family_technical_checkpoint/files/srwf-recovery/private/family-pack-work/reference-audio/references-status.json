@@ -1,0 +1,336 @@
+{
+  "status": "FIVE_FINITE_REFERENCES_VERIFIED",
+  "utc": "2026-10-30T00:04:28.997725+00:00",
+  "source_commit": "a28e0d7e14a3dc04a486ea26f30bc52edad3dc4d",
+  "prerequisites": {
+    "/workspace/scratch/879b949cdddc/srwf-recovery/private/ss31-reference-recovery/toolchain/build/ssf_reference_harness": "0fa3e049b3ef8cacf34c6f82db4a12047a2bda648c763637a66ac2abfe7044ff",
+    "/workspace/scratch/879b949cdddc/srwf-recovery/private/ss31-reference-recovery/toolchain/niekvlessert-ssfplay_tools-a28e0d7/mednafen/src/ss/scsp.inc": "18cde759943a765a3466bac6724a363d4b225551e158df4200b5ff775615a243",
+    "/workspace/scratch/879b949cdddc/srwf-recovery/private/ss31-reference-recovery/srwf-work/private/inputs/ss-f/files/BGM.BIN": "97730ba414106bc115bc431be096371562e403b5214b3334d44b2acd424b7131",
+    "/workspace/scratch/879b949cdddc/srwf-recovery/private/ss31-reference-recovery/srwf-work/private/inputs/ss-f/files/SDDRVS.TSK": "59301df626b9d2ed95f6dfe2ea7a9241f3602338cda00012bda6b8b397a76da8",
+    "/workspace/scratch/879b949cdddc/srwf-recovery/private/ss31-reference-recovery/srwf-work/private/inputs/ss-f/files/0": "a7e9a648641d728dcf6f60a778d6a1e5ccfebc77c92a0d3fd64cbcd5f19db409",
+    "/workspace/scratch/879b949cdddc/srwf-recovery/repo/tools/ssf_reference_harness.cpp": "7a08c97297641497c0cb311b1b96580b62525ad43b2244da757a16db924efe93"
+  },
+  "profile": "Original bank0 mixer; no commonSE0; originalfive88overrides; not fullgame/hardware capture",
+  "records": [
+    {
+      "record": 7,
+      "status": "PASS_FINITE_ISOLATED_SOURCE_REFERENCE",
+      "seconds": 15,
+      "render_wall_seconds": 1.771097209999425,
+      "positive_barriers": 614,
+      "first_nonzero_frame": 19167,
+      "last_nonzero_frame": 661499,
+      "peak": 27648,
+      "rms": 6720.807009223372,
+      "clipped_samples": 0,
+      "final_return_words": [
+        224,
+        224,
+        224,
+        224,
+        224,
+        239
+      ],
+      "wav_sha256": "c3227c2db5e592ac0af97bcaf08ea77908eecb540b944639d11c5390cc616765",
+      "outputs": {
+        "registers.csv": {
+          "bytes": 1155739,
+          "sha256": "ed0bce4defec10fc0a684ee548584444a710bdee76e4ec8d6cd4f420cd41282d"
+        },
+        "harness.json": {
+          "bytes": 513222,
+          "sha256": "503d5dd241dba99f6b8e2fa97a1986a1b7f43b9f87faacd38a6c33cf8c37bb3f"
+        },
+        "start_command.bin": {
+          "bytes": 16,
+          "sha256": "2604fe94bf6664870652439d26397c45d8741f9bc88ff8a76ffa499440245b2b"
+        },
+        "ss-record7.wav": {
+          "bytes": 2646044,
+          "sha256": "c3227c2db5e592ac0af97bcaf08ea77908eecb540b944639d11c5390cc616765"
+        },
+        "contract.json": {
+          "bytes": 3932,
+          "sha256": "ebd0e95f6dc6df1c02506f91b86fff220af1773d5a937c2440ee10f0258f7fb8"
+        },
+        "initial_image.bin": {
+          "bytes": 524288,
+          "sha256": "ca18f36390f3fced47816a4ed9c0ab942433d553ea6e2b45c585680e7f1b234e"
+        },
+        "positive-plan.bin": {
+          "bytes": 22400,
+          "sha256": "cc091d9e72d5007e975aa22a3d307b3f3ca62b2fb190699d704252b53a3bb9db"
+        },
+        "render.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "initial_batches.ssf": {
+          "bytes": 173369,
+          "sha256": "f04e6bfabebf78127ce6dee309cb6b752ffdf7e025f22750306e2c0d547758e7"
+        }
+      },
+      "limits": [
+        "Originaldriver isolated reconstructedhoststate, not fullgame/hardwarecapture",
+        "Originalbank0mixernocommonSE0;sourceDSPandnativePSreverbdiffer",
+        "Allmusicassets/registerCSVstayprivate"
+      ]
+    },
+    {
+      "record": 8,
+      "status": "PASS_FINITE_ISOLATED_SOURCE_REFERENCE",
+      "seconds": 15,
+      "render_wall_seconds": 1.770147654999164,
+      "positive_barriers": 614,
+      "first_nonzero_frame": 24583,
+      "last_nonzero_frame": 661499,
+      "peak": 27648,
+      "rms": 6510.1381871786525,
+      "clipped_samples": 0,
+      "final_return_words": [
+        224,
+        224,
+        224,
+        224,
+        224,
+        239
+      ],
+      "wav_sha256": "def5aa4e4de21e84150d0198719746d4b7f6106fa5d7612f3b5a72dd9119a7ec",
+      "outputs": {
+        "registers.csv": {
+          "bytes": 1169615,
+          "sha256": "7652a807508d8e26327e6edb443ebfadf19da005f80a8717b1adadba3fc3e5b9"
+        },
+        "harness.json": {
+          "bytes": 512863,
+          "sha256": "f6d298293c59330222494cfdd6f5b91a71e7f3854942901e47120c2c9dbcba2f"
+        },
+        "ss-record8.wav": {
+          "bytes": 2646044,
+          "sha256": "def5aa4e4de21e84150d0198719746d4b7f6106fa5d7612f3b5a72dd9119a7ec"
+        },
+        "start_command.bin": {
+          "bytes": 16,
+          "sha256": "2604fe94bf6664870652439d26397c45d8741f9bc88ff8a76ffa499440245b2b"
+        },
+        "contract.json": {
+          "bytes": 3931,
+          "sha256": "0fd2d0a28c1d40e9f1fddf0832c6ca4890b050ef699577e59ef86b7dd861bd06"
+        },
+        "initial_image.bin": {
+          "bytes": 524288,
+          "sha256": "1fb82c4a8018aeebbe62989106d37855474a9934da65568a15b10bbb72c993a0"
+        },
+        "positive-plan.bin": {
+          "bytes": 22400,
+          "sha256": "cc091d9e72d5007e975aa22a3d307b3f3ca62b2fb190699d704252b53a3bb9db"
+        },
+        "render.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "initial_batches.ssf": {
+          "bytes": 171181,
+          "sha256": "4f474de637658db512e5e0f00bb974d6d005a27d303f6226acf2b183067e14ba"
+        }
+      },
+      "limits": [
+        "Originaldriver isolated reconstructedhoststate, not fullgame/hardwarecapture",
+        "Originalbank0mixernocommonSE0;sourceDSPandnativePSreverbdiffer",
+        "Allmusicassets/registerCSVstayprivate"
+      ]
+    },
+    {
+      "record": 9,
+      "status": "PASS_FINITE_ISOLATED_SOURCE_REFERENCE",
+      "seconds": 15,
+      "render_wall_seconds": 1.7718057479996787,
+      "positive_barriers": 614,
+      "first_nonzero_frame": 4824,
+      "last_nonzero_frame": 661499,
+      "peak": 27648,
+      "rms": 4787.147023301505,
+      "clipped_samples": 0,
+      "final_return_words": [
+        224,
+        224,
+        224,
+        224,
+        224,
+        255
+      ],
+      "wav_sha256": "92e756e0a724273bdb4ccc88823db89ea4e42ee556734e2c78d8b1bd72d73864",
+      "outputs": {
+        "registers.csv": {
+          "bytes": 1157883,
+          "sha256": "ba52541eee4ba1a00fa63cf45b0cb65feeda6d3369b7b4843cb944f78afa408b"
+        },
+        "harness.json": {
+          "bytes": 511503,
+          "sha256": "cd601a1e235a94afcc1d4861789f743d10c429cfe693ed89178e086f0e658b5d"
+        },
+        "start_command.bin": {
+          "bytes": 16,
+          "sha256": "2604fe94bf6664870652439d26397c45d8741f9bc88ff8a76ffa499440245b2b"
+        },
+        "contract.json": {
+          "bytes": 3932,
+          "sha256": "c42f8db00b50a1ae7034ba91c62e3ccdbb046935c89900a1be134d432f80af07"
+        },
+        "ss-record9.wav": {
+          "bytes": 2646044,
+          "sha256": "92e756e0a724273bdb4ccc88823db89ea4e42ee556734e2c78d8b1bd72d73864"
+        },
+        "initial_image.bin": {
+          "bytes": 524288,
+          "sha256": "e53e1b8614c83611147707faa36ae08e0008c6c499a25898977b80bf259243b0"
+        },
+        "positive-plan.bin": {
+          "bytes": 22400,
+          "sha256": "1dbc66141830c1a59d34215f00e34964b8bb829a93c538162caa66deed383f61"
+        },
+        "render.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "initial_batches.ssf": {
+          "bytes": 178785,
+          "sha256": "2e4e4c4c329f6d83ce6019f25b4a5ab470f13ba2974339afbb9eab05c6ab7bd5"
+        }
+      },
+      "limits": [
+        "Originaldriver isolated reconstructedhoststate, not fullgame/hardwarecapture",
+        "Originalbank0mixernocommonSE0;sourceDSPandnativePSreverbdiffer",
+        "Allmusicassets/registerCSVstayprivate"
+      ]
+    },
+    {
+      "record": 14,
+      "status": "PASS_FINITE_ISOLATED_SOURCE_REFERENCE",
+      "seconds": 40,
+      "render_wall_seconds": 5.383659400999022,
+      "positive_barriers": 614,
+      "first_nonzero_frame": 28973,
+      "last_nonzero_frame": 1763999,
+      "peak": 27648,
+      "rms": 4733.084393945217,
+      "clipped_samples": 0,
+      "final_return_words": [
+        224,
+        224,
+        224,
+        224,
+        224,
+        224
+      ],
+      "wav_sha256": "c86040ad1b218d5537d61e21952d5d1c533348c0508334be8e92ee0636abc887",
+      "outputs": {
+        "registers.csv": {
+          "bytes": 3328773,
+          "sha256": "b775a56b1e4df15fcaf3112eee9329878c4c7e9aef6679e8c7a4a2bc9ffc10e7"
+        },
+        "harness.json": {
+          "bytes": 892308,
+          "sha256": "8454c2994a50e872cdf451c6cc008501497dc4048762487466a62ad31b8f80f0"
+        },
+        "start_command.bin": {
+          "bytes": 16,
+          "sha256": "2604fe94bf6664870652439d26397c45d8741f9bc88ff8a76ffa499440245b2b"
+        },
+        "contract.json": {
+          "bytes": 3933,
+          "sha256": "51738a56acc7bd019c44c284068c365bc04a8c3f757a5a8a2ca2a86f40c4655a"
+        },
+        "initial_image.bin": {
+          "bytes": 524288,
+          "sha256": "3a25ca80734e69e801d837c85483f5c8edeb7b1fe80b0d237fe515e17e74ab02"
+        },
+        "positive-plan.bin": {
+          "bytes": 22400,
+          "sha256": "2dc72c5bfa17117c388b49fe2ba24e5fcd37eea8f23400aec727c4b3e21786e3"
+        },
+        "render.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "ss-record14.wav": {
+          "bytes": 7056044,
+          "sha256": "c86040ad1b218d5537d61e21952d5d1c533348c0508334be8e92ee0636abc887"
+        },
+        "initial_batches.ssf": {
+          "bytes": 157799,
+          "sha256": "7ded5483c4e0abb30e39ce5cf185a89e2f08ce0111c5142a58ba66c4c2782360"
+        }
+      },
+      "limits": [
+        "Originaldriver isolated reconstructedhoststate, not fullgame/hardwarecapture",
+        "Originalbank0mixernocommonSE0;sourceDSPandnativePSreverbdiffer",
+        "Allmusicassets/registerCSVstayprivate"
+      ]
+    },
+    {
+      "record": 61,
+      "status": "PASS_FINITE_ISOLATED_SOURCE_REFERENCE",
+      "seconds": 56,
+      "render_wall_seconds": 6.332576065000467,
+      "positive_barriers": 614,
+      "first_nonzero_frame": 1741,
+      "last_nonzero_frame": 2469599,
+      "peak": 27647,
+      "rms": 3098.3701998105225,
+      "clipped_samples": 0,
+      "final_return_words": [
+        224,
+        224,
+        224,
+        224,
+        224,
+        0
+      ],
+      "wav_sha256": "9f14cb7002a414b38fa9103e1efb591ea06dbc21e423558dce1a12d941962c16",
+      "outputs": {
+        "registers.csv": {
+          "bytes": 3348519,
+          "sha256": "25815e8f0fbb77dea49f6bea8b8ba4e4baf3a51eda97762f04a1c2fd2882a7db"
+        },
+        "ss-record61.wav": {
+          "bytes": 9878444,
+          "sha256": "9f14cb7002a414b38fa9103e1efb591ea06dbc21e423558dce1a12d941962c16"
+        },
+        "harness.json": {
+          "bytes": 1104947,
+          "sha256": "21afcc64d380979dfeb954dcd65aa048aea9c70a62ef8b0967cf7459ab20c670"
+        },
+        "start_command.bin": {
+          "bytes": 16,
+          "sha256": "2604fe94bf6664870652439d26397c45d8741f9bc88ff8a76ffa499440245b2b"
+        },
+        "contract.json": {
+          "bytes": 3929,
+          "sha256": "75206356c5721cd0553c665c1490286c93837cd99ec7172daf496ad355284c76"
+        },
+        "initial_image.bin": {
+          "bytes": 524288,
+          "sha256": "b13184788009992301d896c5b491642587248b4e3d84c620df5c2fcff09db4a5"
+        },
+        "positive-plan.bin": {
+          "bytes": 22400,
+          "sha256": "f1b7580c4f166524fb16e1e84a74b6385f120bd32a661c5c95781f59913de05b"
+        },
+        "render.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "initial_batches.ssf": {
+          "bytes": 39676,
+          "sha256": "e972f5cd5db4208b4f739c40ca0cdf6304fa34e75644d9499427c3ef1da154be"
+        }
+      },
+      "limits": [
+        "Originaldriver isolated reconstructedhoststate, not fullgame/hardwarecapture",
+        "Originalbank0mixernocommonSE0;sourceDSPandnativePSreverbdiffer",
+        "Allmusicassets/registerCSVstayprivate"
+      ]
+    }
+  ]
+}

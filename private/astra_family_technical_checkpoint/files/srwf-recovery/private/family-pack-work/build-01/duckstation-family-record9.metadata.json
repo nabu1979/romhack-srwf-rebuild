@@ -1,0 +1,17 @@
+{
+  "file": "duckstation-family-record9.wav",
+  "seconds": 120.45004535147392,
+  "sha256": "cf6d377cba9743df455d9933025380d6e8e01108d728b8de2e3dbe696c4c3e12",
+  "record_readback": 9,
+  "quality": 7,
+  "fault": 0,
+  "trial_fault": 0,
+  "custom_active": 1,
+  "session": 4,
+  "loops_observed": 1,
+  "last_tick_hex": "4d44",
+  "ticks_hex": "10fcb",
+  "source_steps_hex": "5cb79",
+  "at_sample_hex": "030c57d5",
+  "SoundSelect": 20
+}

@@ -1,0 +1,319 @@
+{
+  "record": 14,
+  "status": "FEATURE_WINDOWS_INCLUDED_AND_DIAGNOSED_NOT_VOICE_ISOLATION_OR_ACCEPTANCE",
+  "global_shift_seconds": 22.04,
+  "wholephrase": {
+    "capture_start_seconds": 22.04,
+    "aligned_seconds": 40.0,
+    "shift_only_log_envelope_correlation": 0.971909590586602,
+    "shift_only_chroma_cosine": 0.8622534155891421,
+    "alignment_objective": 0.9170815030878721,
+    "reference_rms": 0.14444227276444144,
+    "capture_rms": 0.10335590500893738,
+    "reference_peak": 0.84375,
+    "capture_peak": 0.61126708984375,
+    "capture_clipped_samples": 0,
+    "reference_frames": 1764000,
+    "capture_frames": 6688282,
+    "protocol": "same effect-diagnostic shift_only_stereo_power_envelope_chroma_v1; globaloffsetonly; noaudio gainnormalization",
+    "inputs": {
+      "/workspace/scratch/879b949cdddc/srwf-recovery/private/family-pack-work/reference-audio/record-14/ss-record14.wav": {
+        "bytes": 7056044,
+        "sha256": "c86040ad1b218d5537d61e21952d5d1c533348c0508334be8e92ee0636abc887"
+      },
+      "/workspace/scratch/879b949cdddc/srwf-recovery/private/family-pack-work/build-01/duckstation-family-record14.wav": {
+        "bytes": 26753206,
+        "sha256": "baf66e06edd924c6b607191f90270510c8e4d5addc829de711699b929398dc9b"
+      }
+    }
+  },
+  "feature_windows": [
+    {
+      "slot": 5,
+      "source_onset_s": 0.6728571428571428,
+      "source_gate_end_s": 5.090929705215419,
+      "source_attributes": {
+        "sa": 154906,
+        "lsa": 4809,
+        "lea": 6487,
+        "pitch": 45,
+        "eg0": 31,
+        "eg1": 15,
+        "lfo": 32224,
+        "modulation": 0,
+        "pcm8": true,
+        "source_control": 0,
+        "loop_mode": 1
+      },
+      "reference_interval_s": [
+        0.7528571428571428,
+        2.6728571428571426
+      ],
+      "capture_interval_s": [
+        22.79285714285714,
+        24.712857142857143
+      ],
+      "sample_frames": 84672,
+      "diagnostics": {
+        "reference_rms": 0.13593282545750038,
+        "capture_rms": 0.10037894476267414,
+        "reference_peak": 0.84375,
+        "capture_peak": 0.510894775390625,
+        "power_spectrum_cosine": 0.5495602361031117,
+        "band_rms": [
+          {
+            "hz": [
+              0,
+              200
+            ],
+            "reference": 0.1130288379225098,
+            "capture": 0.08935954707702513,
+            "capture_over_reference_db": -2.0409660732613584
+          },
+          {
+            "hz": [
+              200,
+              1000
+            ],
+            "reference": 0.05103447040285472,
+            "capture": 0.03443513992400326,
+            "capture_over_reference_db": -3.4172352062048814
+          },
+          {
+            "hz": [
+              1000,
+              3000
+            ],
+            "reference": 0.02207177975690633,
+            "capture": 0.013205723073395466,
+            "capture_over_reference_db": -4.461503361929212
+          },
+          {
+            "hz": [
+              3000,
+              8000
+            ],
+            "reference": 0.028014719689921086,
+            "capture": 0.01506035851770525,
+            "capture_over_reference_db": -5.391019416365501
+          },
+          {
+            "hz": [
+              8000,
+              16000
+            ],
+            "reference": 0.016632534672758607,
+            "capture": 0.006595237259153182,
+            "capture_over_reference_db": -8.034560277075386
+          },
+          {
+            "hz": [
+              16000,
+              22051
+            ],
+            "reference": 0.002136849448042266,
+            "capture": 0.00017129128317642953,
+            "capture_over_reference_db": -21.920773244290622
+          }
+        ]
+      }
+    },
+    {
+      "slot": 3,
+      "source_onset_s": 8.413219954648525,
+      "source_gate_end_s": 10.673832199546485,
+      "source_attributes": {
+        "sa": 154906,
+        "lsa": 4809,
+        "lea": 6487,
+        "pitch": 154,
+        "eg0": 31,
+        "eg1": 15,
+        "lfo": 32224,
+        "modulation": 0,
+        "pcm8": true,
+        "source_control": 0,
+        "loop_mode": 1
+      },
+      "reference_interval_s": [
+        8.493219954648525,
+        10.413219954648525
+      ],
+      "capture_interval_s": [
+        30.533219954648523,
+        32.453219954648524
+      ],
+      "sample_frames": 84672,
+      "diagnostics": {
+        "reference_rms": 0.12509258335717127,
+        "capture_rms": 0.09515752543569592,
+        "reference_peak": 0.718505859375,
+        "capture_peak": 0.4915771484375,
+        "power_spectrum_cosine": 0.7519063251308049,
+        "band_rms": [
+          {
+            "hz": [
+              0,
+              200
+            ],
+            "reference": 0.11183880896822077,
+            "capture": 0.09351532401046793,
+            "capture_over_reference_db": -1.5541950090942234
+          },
+          {
+            "hz": [
+              200,
+              1000
+            ],
+            "reference": 0.038634278575412184,
+            "capture": 0.029249040937003357,
+            "capture_over_reference_db": -2.4172235334217933
+          },
+          {
+            "hz": [
+              1000,
+              3000
+            ],
+            "reference": 0.017416780949382815,
+            "capture": 0.012037422645804543,
+            "capture_over_reference_db": -3.2086876091061467
+          },
+          {
+            "hz": [
+              3000,
+              8000
+            ],
+            "reference": 0.02825613392364126,
+            "capture": 0.015096307491536308,
+            "capture_over_reference_db": -5.4448401410950105
+          },
+          {
+            "hz": [
+              8000,
+              16000
+            ],
+            "reference": 0.016530455750650392,
+            "capture": 0.006712303718675614,
+            "capture_over_reference_db": -7.8282645629514205
+          },
+          {
+            "hz": [
+              16000,
+              22051
+            ],
+            "reference": 0.002158801066549853,
+            "capture": 0.0001780098288457644,
+            "capture_over_reference_db": -21.67537282667645
+          }
+        ]
+      }
+    },
+    {
+      "slot": 21,
+      "source_onset_s": 29.29827664399093,
+      "source_gate_end_s": 31.742789115646257,
+      "source_attributes": {
+        "sa": 154906,
+        "lsa": 4809,
+        "lea": 6487,
+        "pitch": 31113,
+        "eg0": 31,
+        "eg1": 15,
+        "lfo": 32224,
+        "modulation": 0,
+        "pcm8": true,
+        "source_control": 0,
+        "loop_mode": 1
+      },
+      "reference_interval_s": [
+        29.37827664399093,
+        31.29827664399093
+      ],
+      "capture_interval_s": [
+        51.41827664399093,
+        53.33827664399093
+      ],
+      "sample_frames": 84672,
+      "diagnostics": {
+        "reference_rms": 0.15661941566049464,
+        "capture_rms": 0.11523911243786307,
+        "reference_peak": 0.843719482421875,
+        "capture_peak": 0.61126708984375,
+        "power_spectrum_cosine": 0.43264046975649334,
+        "band_rms": [
+          {
+            "hz": [
+              0,
+              200
+            ],
+            "reference": 0.15000717474711087,
+            "capture": 0.11079191679542746,
+            "capture_over_reference_db": -2.632079109516175
+          },
+          {
+            "hz": [
+              200,
+              1000
+            ],
+            "reference": 0.05893436080394142,
+            "capture": 0.03934006335394185,
+            "capture_over_reference_db": -3.510670451998963
+          },
+          {
+            "hz": [
+              1000,
+              3000
+            ],
+            "reference": 0.03288706143636904,
+            "capture": 0.01975906312082713,
+            "capture_over_reference_db": -4.425174420501518
+          },
+          {
+            "hz": [
+              3000,
+              8000
+            ],
+            "reference": 0.035826151148318414,
+            "capture": 0.02091395145563292,
+            "capture_over_reference_db": -4.675281164168276
+          },
+          {
+            "hz": [
+              8000,
+              16000
+            ],
+            "reference": 0.02374893835801544,
+            "capture": 0.009954308229017765,
+            "capture_over_reference_db": -7.552662319518935
+          },
+          {
+            "hz": [
+              16000,
+              22051
+            ],
+            "reference": 0.009424550782624233,
+            "capture": 0.002738757247259548,
+            "capture_over_reference_db": -10.7341423821497
+          }
+        ]
+      }
+    }
+  ],
+  "coverage_count": 3,
+  "inputs": {
+    "/workspace/scratch/879b949cdddc/srwf-recovery/private/family-pack-work/reference-audio/record-14/ss-record14.wav": {
+      "bytes": 7056044,
+      "sha256": "c86040ad1b218d5537d61e21952d5d1c533348c0508334be8e92ee0636abc887"
+    },
+    "/workspace/scratch/879b949cdddc/srwf-recovery/private/family-pack-work/build-01/duckstation-family-record14.wav": {
+      "bytes": 26753206,
+      "sha256": "baf66e06edd924c6b607191f90270510c8e4d5addc829de711699b929398dc9b"
+    }
+  },
+  "limits": [
+    "Oneglobalshiftfromwholephrase; noindependentperwindowrealignment or normalization",
+    "RawstereoPCM compared; originalisolatedsourcevsactualPSgamehave different mixers/DSP/voicehistory",
+    "Mixedfrequencywindowdoesnotprovewhichvoiceproduced energy or eliminatebackgroundmasking",
+    "Correlationsandcosinesarenot missingnoteorqualityacceptancetests"
+  ]
+}

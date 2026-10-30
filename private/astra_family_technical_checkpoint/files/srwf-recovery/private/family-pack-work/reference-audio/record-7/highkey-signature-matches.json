@@ -1,0 +1,184 @@
+{
+  "status": "DIAGNOSTIC_MATCHED_SIGNATURE_NOT_AUDIO_FIDELITY_ACCEPTANCE",
+  "sample_sha256": "355e0fa3e64d3bd88b452d71ed00e6efe4689a7e3e403eca167f74c2fbb66593",
+  "decoder_gaussian_source_sha256": "275e0971a5d5ce6bd04da98ef77eba5329be914a3d70a7605903edb8ebe8006d",
+  "signature_frames": 1200,
+  "signature_start_after_decoded_frame": 40,
+  "gaussian_phase0_coefficients": [
+    4807,
+    22963,
+    4871,
+    -1
+  ],
+  "global_shift_seconds": 18.98,
+  "matches": [
+    {
+      "source_observed_onset_s": 0.8587528344671201,
+      "global_shift_expected_onset_s": 19.83875283446712,
+      "search_halfwindow_s": 0.08,
+      "channel_matches": [
+        {
+          "channel": 0,
+          "cosine": 0.08706428640186463,
+          "template_middle_start_s": 19.78875283446712,
+          "predicted_waveform_start_s": 19.787845804988663
+        },
+        {
+          "channel": 1,
+          "cosine": 0.08682109962599653,
+          "template_middle_start_s": 19.78875283446712,
+          "predicted_waveform_start_s": 19.787845804988663
+        }
+      ],
+      "limits": "Bounded local lag is a measurement only; primary comparison keeps original global shift"
+    },
+    {
+      "source_observed_onset_s": 2.4010657596371883,
+      "global_shift_expected_onset_s": 21.38106575963719,
+      "search_halfwindow_s": 0.08,
+      "channel_matches": [
+        {
+          "channel": 0,
+          "cosine": 0.14798152527295202,
+          "template_middle_start_s": 21.367551020408165,
+          "predicted_waveform_start_s": 21.366643990929706
+        },
+        {
+          "channel": 1,
+          "cosine": 0.13806377984542154,
+          "template_middle_start_s": 21.367551020408165,
+          "predicted_waveform_start_s": 21.366643990929706
+        }
+      ],
+      "limits": "Bounded local lag is a measurement only; primary comparison keeps original global shift"
+    },
+    {
+      "source_observed_onset_s": 4.059818594104309,
+      "global_shift_expected_onset_s": 23.03981859410431,
+      "search_halfwindow_s": 0.08,
+      "channel_matches": [
+        {
+          "channel": 0,
+          "cosine": 0.09720885317451801,
+          "template_middle_start_s": 23.022743764172336,
+          "predicted_waveform_start_s": 23.021836734693878
+        },
+        {
+          "channel": 1,
+          "cosine": 0.09729877953895322,
+          "template_middle_start_s": 23.021428571428572,
+          "predicted_waveform_start_s": 23.020521541950114
+        }
+      ],
+      "limits": "Bounded local lag is a measurement only; primary comparison keeps original global shift"
+    },
+    {
+      "source_observed_onset_s": 5.710793650793651,
+      "global_shift_expected_onset_s": 24.69079365079365,
+      "search_halfwindow_s": 0.08,
+      "channel_matches": [
+        {
+          "channel": 0,
+          "cosine": 0.08369554112097716,
+          "template_middle_start_s": 24.69374149659864,
+          "predicted_waveform_start_s": 24.692834467120182
+        },
+        {
+          "channel": 1,
+          "cosine": 0.08496544325205328,
+          "template_middle_start_s": 24.69374149659864,
+          "predicted_waveform_start_s": 24.692834467120182
+        }
+      ],
+      "limits": "Bounded local lag is a measurement only; primary comparison keeps original global shift"
+    }
+  ],
+  "preonset_negative_controls": [
+    {
+      "control_interval_s": [
+        19.43875283446712,
+        19.68875283446712
+      ],
+      "channel_matches": [
+        {
+          "channel": 0,
+          "cosine": 0.061903498183009296,
+          "template_middle_start_s": 19.55235827664399,
+          "predicted_waveform_start_s": 19.551451247165534
+        },
+        {
+          "channel": 1,
+          "cosine": 0.06279276393970185,
+          "template_middle_start_s": 19.55235827664399,
+          "predicted_waveform_start_s": 19.551451247165534
+        }
+      ]
+    },
+    {
+      "control_interval_s": [
+        20.98106575963719,
+        21.23106575963719
+      ],
+      "channel_matches": [
+        {
+          "channel": 0,
+          "cosine": 0.08561647188554734,
+          "template_middle_start_s": 21.157641723356008,
+          "predicted_waveform_start_s": 21.15673469387755
+        },
+        {
+          "channel": 1,
+          "cosine": 0.08859403027129571,
+          "template_middle_start_s": 21.1597052154195,
+          "predicted_waveform_start_s": 21.158798185941045
+        }
+      ]
+    },
+    {
+      "control_interval_s": [
+        22.639818594104312,
+        22.889818594104312
+      ],
+      "channel_matches": [
+        {
+          "channel": 0,
+          "cosine": 0.058971125464957246,
+          "template_middle_start_s": 22.813537414965985,
+          "predicted_waveform_start_s": 22.812630385487527
+        },
+        {
+          "channel": 1,
+          "cosine": 0.055164701382777064,
+          "template_middle_start_s": 22.81766439909297,
+          "predicted_waveform_start_s": 22.816757369614514
+        }
+      ]
+    },
+    {
+      "control_interval_s": [
+        24.290793650793653,
+        24.540793650793653
+      ],
+      "channel_matches": [
+        {
+          "channel": 0,
+          "cosine": 0.05782793706382126,
+          "template_middle_start_s": 24.471836734693877,
+          "predicted_waveform_start_s": 24.47092970521542
+        },
+        {
+          "channel": 1,
+          "cosine": 0.05686976333309651,
+          "template_middle_start_s": 24.47390022675737,
+          "predicted_waveform_start_s": 24.47299319727891
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "No PCM produced or manipulated; observed capture is unscaled",
+    "Cosine is a match diagnostic, not waveform normalization or fitted gain",
+    "Envelope, nativevolume,pan,SPUDSPandothervoicesomittedfromsignature;matchdoesnotprovecompletequality",
+    "Per-eventlagisreportednotusedtoretimecomparison; no timewarp"
+  ]
+}

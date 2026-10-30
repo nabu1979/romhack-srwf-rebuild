@@ -1,0 +1,94 @@
+{
+  "schema": "authored-positive-source-manifest-v1",
+  "candidate": "clock-scout-v2",
+  "frozen_utc": "2026-10-30T01:27:30Z",
+  "status": "SOURCE_TEST_REVIEW_AND_STARTUP_ONLY_RUNTIME_CLOSED",
+  "files": [
+    {
+      "path": "scout_codegen.py",
+      "bytes": 13667,
+      "sha256": "4d06e8baaf49ffbaa34a0086ba85613bf14124b9843b69682bf44f4417b03d5c"
+    },
+    {
+      "path": "build_scout.py",
+      "bytes": 4647,
+      "sha256": "d1e7268808e3f1d1ef313d61ebf7d7713586fb520be2796be368329951ce460a"
+    },
+    {
+      "path": "scout_fixture.py",
+      "bytes": 6820,
+      "sha256": "49713898ed9c5b13d9201447c3287aa90c3b9c1230fef67fc51ac76b66f789a3"
+    },
+    {
+      "path": "test_scout.py",
+      "bytes": 16141,
+      "sha256": "8569ab4deea5340da775fa0e0f8736fdaf4aa8c0afe3415c46115e540857e05f"
+    },
+    {
+      "path": "validate_composition.py",
+      "bytes": 4477,
+      "sha256": "c73ffc2c7cd24fb9cd81b616e5e819725bd0f14e48ff8bafab1ba3b8b2521c8f"
+    },
+    {
+      "path": "prepare_scout_media.py",
+      "bytes": 4402,
+      "sha256": "8cd5079d5828fb6f6f386f53ee8539a98621b2b76d099951de9667a4abf71bdf"
+    },
+    {
+      "path": "diagnose_native_init.py",
+      "bytes": 4118,
+      "sha256": "068c64200de3a19c0b4506d97191f5354df167779461250b31e57b7b5662e17d"
+    },
+    {
+      "path": "README.md",
+      "bytes": 10896,
+      "sha256": "8c03773d755b8a5b4a70160d6838b36ba79e7a578dfcb85e80f5076d2701f092"
+    },
+    {
+      "path": "WORKING_STATUS.md",
+      "bytes": 5480,
+      "sha256": "3f9152c8e6ef83061f6073036cdb2d9954b51fcce5280b90f7cb1ccda46ecba6"
+    },
+    {
+      "path": "INDEPENDENT_REVIEW.md",
+      "bytes": 4360,
+      "sha256": "f35693763893e3bb6bd4a253a9390036853d29d07b9b8cac76839dad030d1f8c"
+    },
+    {
+      "path": "RUNTIME_RESULT.md",
+      "bytes": 3496,
+      "sha256": "4d8c4a6d4e7bc449f800b16ed308cc1d0e3204803315a8113ca2e327a455d3c4"
+    },
+    {
+      "path": "test-report.json",
+      "bytes": 1196,
+      "sha256": "e9983805b7ea3f2875372377bd4fe07eec4c09d64c1ff7104f459e7d42d01253"
+    },
+    {
+      "path": "composition-report.json",
+      "bytes": 8033,
+      "sha256": "024e54d03201025fb95e303864c40de1f9a8910257a20ff3833ee5beb397c7ca"
+    },
+    {
+      "path": "independent-review-report.json",
+      "bytes": 1339,
+      "sha256": "4ec722408d0f86e1f7c6dc3cff8fd5d3f6d29ece7a54dffe65d8cb66b92f3e35"
+    },
+    {
+      "path": "native-init-diagnosis.json",
+      "bytes": 2021,
+      "sha256": "941d48ed5d971ad6c1d2fcd3661c9f25dc0e2d0890cf80ee50c0896576e15725"
+    },
+    {
+      "path": "runtime-result.json",
+      "bytes": 4716,
+      "sha256": "a9e8ba5b51973e5c4653540c849a72d8dba2caa9135564978756831b9976bd2d"
+    }
+  ],
+  "excluded": [
+    "All generated-* directories, binaries, assembly listings and generated native-word provenance.",
+    "All private media, cue files, audio, ROM/EXE/native inputs, upstream source, caches, screenshots and raw logs.",
+    "runtime-media-v2/GUI_STATUS.json is operator working material; finalized safe aggregates are runtime-result.json."
+  ],
+  "preservation": "Reviewed v2 code/append/composition hashes unchanged; no published checkpoint or family baseline/media modified."
+}

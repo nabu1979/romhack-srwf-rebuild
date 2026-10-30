@@ -1,0 +1,632 @@
+{
+  "schema": "srwf-family-source-checkpoint-v1",
+  "status": "LOCAL_CANDIDATE_REQUIRES_EXPLICIT_PUBLICATION_APPROVAL",
+  "base_commit": "a70516b3c27591ac50bb6a2543201ae211595be8",
+  "manifest_excluded_from_files": true,
+  "files": [
+    {
+      "path": "BASE_SOURCE_REFERENCES.json",
+      "bytes": 61314,
+      "sha256": "d83a2bdd8207cb5d3695df9d9cee53f09a0b324684f415a1884d696720b85107"
+    },
+    {
+      "path": "CURRENT_STATUS.md",
+      "bytes": 3753,
+      "sha256": "51ee28f0e935b0bf057ff76595834d75c4a5a295e3df0ae4a1201fed2ff8737e"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2505,
+      "sha256": "1b7444e1635759414b16b90cce3f97fe905dbb2a02c76a3dc59e68e808f037b4"
+    },
+    {
+      "path": "RESTORE_VALIDATION.json",
+      "bytes": 1020,
+      "sha256": "1c1b0e2d9c65b5bb0ad9c40823a315476e403577da80d06af7174f03519f6bcc"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/FAMILY_PLAYBACK_RESULT.md",
+      "bytes": 3473,
+      "sha256": "6eb4d86478e991555ac7a2f399876a2accc1d0e38d141f218cce6236f94c983a",
+      "restore_path": "srwf-recovery/private/family-pack-work/FAMILY_PLAYBACK_RESULT.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/build-01/build.json",
+      "bytes": 16960,
+      "sha256": "89e947953e48a46c9509f6b42700b8e21f5dcde2a3f12fc9cb50a048cf9c5dcc",
+      "restore_path": "srwf-recovery/private/family-pack-work/build-01/build.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/build-01/duckstation-family-record14.metadata.json",
+      "bytes": 545,
+      "sha256": "748432e7d33ff70eb6e8798589314300c0f8befa343d7d10a1d4c5f7bea4c0bb",
+      "restore_path": "srwf-recovery/private/family-pack-work/build-01/duckstation-family-record14.metadata.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/build-01/duckstation-family-record61.metadata.json",
+      "bytes": 532,
+      "sha256": "2a0d6dc665d6d51bd27eb7c1e2421c38adc749bccc53b7bb0e98fc23f43cf66c",
+      "restore_path": "srwf-recovery/private/family-pack-work/build-01/duckstation-family-record61.metadata.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/build-01/duckstation-family-record7.metadata.json",
+      "bytes": 245,
+      "sha256": "5d31db9e323213fae0c028590d422a7f51bbfb0c3388d3072b0807a7cf71fef5",
+      "restore_path": "srwf-recovery/private/family-pack-work/build-01/duckstation-family-record7.metadata.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/build-01/duckstation-family-record8.metadata.json",
+      "bytes": 713,
+      "sha256": "4d9c2f8cc7d132e833b73a9f87ca1d4817548dcf6896a1185dff294a84bf3b18",
+      "restore_path": "srwf-recovery/private/family-pack-work/build-01/duckstation-family-record8.metadata.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/build-01/duckstation-family-record9.metadata.json",
+      "bytes": 429,
+      "sha256": "b44ab88ac27a26bd9cc4b5dfdd94c0a6d8b76ecec56cb6f28f3c53dc947de5c5",
+      "restore_path": "srwf-recovery/private/family-pack-work/build-01/duckstation-family-record9.metadata.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/build-01/final-abi.json",
+      "bytes": 10130,
+      "sha256": "a14f007c0fa37e55304743b816ff6a5269e0c7ad1c3c14c7a5d94e9fbcdeb84d",
+      "restore_path": "srwf-recovery/private/family-pack-work/build-01/final-abi.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/build-01/final-loader-test-report.json",
+      "bytes": 7012,
+      "sha256": "762757383c8f6750c06e3dad4a13c0348eccd0b96bde7b4991760d2c44cbea34",
+      "restore_path": "srwf-recovery/private/family-pack-work/build-01/final-loader-test-report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/build-01/generic-objects-proof.json",
+      "bytes": 3662,
+      "sha256": "faa3daf6083a333493ae3447aadf620aae460d2cf7aaaf37257c4d20d3772f4f",
+      "restore_path": "srwf-recovery/private/family-pack-work/build-01/generic-objects-proof.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/build-01/gui-observations.json",
+      "bytes": 5211,
+      "sha256": "b8af789bcacbba12ca192de0b752cbedeb6b746f13650652b8057262fbe798a0",
+      "restore_path": "srwf-recovery/private/family-pack-work/build-01/gui-observations.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/build-01/native-instruction-boot.json",
+      "bytes": 425,
+      "sha256": "f1bb39bb08a2d42d155d7f2fd91442b0d8d3c092a6550c84c4cfd24d740ebbf2",
+      "restore_path": "srwf-recovery/private/family-pack-work/build-01/native-instruction-boot.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/build_family_pack.py",
+      "bytes": 7626,
+      "sha256": "4de1b59f7d236e6ddeac538fae2d45063390c1012cc156c50d3a7405801063ac",
+      "restore_path": "srwf-recovery/private/family-pack-work/build_family_pack.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/FAST_EDGE_IMPLEMENTATION_PLAN.md",
+      "bytes": 11903,
+      "sha256": "3ef9a14dc474b20b26cc3870cdf991b7ea3860b688e15d1b9fa63122cebbf9ba",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/FAST_EDGE_IMPLEMENTATION_PLAN.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/INDEPENDENT_CLOCK_SCOUT_REVIEW.md",
+      "bytes": 18618,
+      "sha256": "1dd580a09ea858a6d38be48c520df748002e9e2b04d5ac18afca8940e29c31ef",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/INDEPENDENT_CLOCK_SCOUT_REVIEW.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/PMON_FALLBACK_NOTE.md",
+      "bytes": 1604,
+      "sha256": "667caf47a17f205037cbcfcbacda8c2ce0b69c6671ea254de8a3219ca654be47",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/PMON_FALLBACK_NOTE.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/README.md",
+      "bytes": 5636,
+      "sha256": "864bdfdd03886643f02f0261c995391220bf963689664f01a929826da382aa4b",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/README.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/build_leaf_mips.py",
+      "bytes": 3805,
+      "sha256": "122fb56f9f0951447db01cc0c3eab3924d7c2be0508ffdc7643cf3fb599a50a2",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/build_leaf_mips.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/cadence_probe.py",
+      "bytes": 5115,
+      "sha256": "99b7f5a27c23dc0a8a7213daf408f28b304085a4744a0559ab5c9ce7086351d8",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/cadence_probe.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/clock-scout/INDEPENDENT_REVIEW.md",
+      "bytes": 4360,
+      "sha256": "f35693763893e3bb6bd4a253a9390036853d29d07b9b8cac76839dad030d1f8c",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout/INDEPENDENT_REVIEW.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/clock-scout/README.md",
+      "bytes": 10896,
+      "sha256": "8c03773d755b8a5b4a70160d6838b36ba79e7a578dfcb85e80f5076d2701f092",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout/README.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/clock-scout/RUNTIME_RESULT.md",
+      "bytes": 3496,
+      "sha256": "4d8c4a6d4e7bc449f800b16ed308cc1d0e3204803315a8113ca2e327a455d3c4",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout/RUNTIME_RESULT.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/clock-scout/SOURCE_MANIFEST.json",
+      "bytes": 3174,
+      "sha256": "0fa225f674b734ebe9eb440b7391128d5f07b5299a8d24953e2f5a3549a66906",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout/SOURCE_MANIFEST.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/clock-scout/WORKING_STATUS.md",
+      "bytes": 5480,
+      "sha256": "3f9152c8e6ef83061f6073036cdb2d9954b51fcce5280b90f7cb1ccda46ecba6",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout/WORKING_STATUS.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/clock-scout/build_scout.py",
+      "bytes": 4647,
+      "sha256": "d1e7268808e3f1d1ef313d61ebf7d7713586fb520be2796be368329951ce460a",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout/build_scout.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/clock-scout/composition-report.json",
+      "bytes": 8033,
+      "sha256": "024e54d03201025fb95e303864c40de1f9a8910257a20ff3833ee5beb397c7ca",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout/composition-report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/clock-scout/diagnose_native_init.py",
+      "bytes": 4118,
+      "sha256": "068c64200de3a19c0b4506d97191f5354df167779461250b31e57b7b5662e17d",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout/diagnose_native_init.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/clock-scout/independent-review-report.json",
+      "bytes": 1339,
+      "sha256": "4ec722408d0f86e1f7c6dc3cff8fd5d3f6d29ece7a54dffe65d8cb66b92f3e35",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout/independent-review-report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/clock-scout/native-init-diagnosis.json",
+      "bytes": 2021,
+      "sha256": "941d48ed5d971ad6c1d2fcd3661c9f25dc0e2d0890cf80ee50c0896576e15725",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout/native-init-diagnosis.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/clock-scout/prepare_scout_media.py",
+      "bytes": 4402,
+      "sha256": "8cd5079d5828fb6f6f386f53ee8539a98621b2b76d099951de9667a4abf71bdf",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout/prepare_scout_media.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/clock-scout/runtime-result.json",
+      "bytes": 4716,
+      "sha256": "a9e8ba5b51973e5c4653540c849a72d8dba2caa9135564978756831b9976bd2d",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout/runtime-result.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/clock-scout/scout_codegen.py",
+      "bytes": 13667,
+      "sha256": "4d06e8baaf49ffbaa34a0086ba85613bf14124b9843b69682bf44f4417b03d5c",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout/scout_codegen.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/clock-scout/scout_fixture.py",
+      "bytes": 6820,
+      "sha256": "49713898ed9c5b13d9201447c3287aa90c3b9c1230fef67fc51ac76b66f789a3",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout/scout_fixture.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/clock-scout/test-report.json",
+      "bytes": 1196,
+      "sha256": "e9983805b7ea3f2875372377bd4fe07eec4c09d64c1ff7104f459e7d42d01253",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout/test-report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/clock-scout/test_scout.py",
+      "bytes": 16141,
+      "sha256": "8569ab4deea5340da775fa0e0f8736fdaf4aa8c0afe3415c46115e540857e05f",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout/test_scout.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/clock-scout/validate_composition.py",
+      "bytes": 4477,
+      "sha256": "c73ffc2c7cd24fb9cd81b616e5e819725bd0f14e48ff8bafab1ba3b8b2521c8f",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout/validate_composition.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/edge_target_model.py",
+      "bytes": 3294,
+      "sha256": "df0ce4b81a0c77142f331a84a93f90a37c78d07876c7db010ba8cc7aaf850103",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/edge_target_model.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fast_pitch.c",
+      "bytes": 3282,
+      "sha256": "aed34b0f5a4547975db092b7921b96f12fdf44e0458d6aaaceddc0a000c18f7e",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fast_pitch.c"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fast_pitch.h",
+      "bytes": 2401,
+      "sha256": "4285b2decf5baa12419dd1b030c2f346018e9234492b299999990f51e8fa3410",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fast_pitch.h"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/generated-leaf/leaf-report.json",
+      "bytes": 1070,
+      "sha256": "9df019ebc7f198b8b53a4357e2c5d8770369b7c749861085b99b4499bd3bb719",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/generated-leaf/leaf-report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/generated-mips-leaf-v2/build.json",
+      "bytes": 3739,
+      "sha256": "3f15060cf0f5fb2afd5b922858beb69aba90bb51cad4f4754fab5e102b24861e",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/generated-mips-leaf-v2/build.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/generated-mips-leaf-v2/mips-test-report.json",
+      "bytes": 4713,
+      "sha256": "698f1548d1a3b90c7a14020aa63134261d96eee4fb09aaa4cdf722240373a304",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/generated-mips-leaf-v2/mips-test-report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/probe_pitch.c",
+      "bytes": 2708,
+      "sha256": "8765490a5b77c8c2f2a660fcaac4226a009002c601de463a69976734c43736f7",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/probe_pitch.c"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/record14-cadence-report.json",
+      "bytes": 4106,
+      "sha256": "34fca004acaab650274b3b1d3180a097c8e4e9b658a36df27d0e98995ab03316",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/record14-cadence-report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/test_cadence_probe.py",
+      "bytes": 3119,
+      "sha256": "861f6b9844c4d870b6c79d856180f99b671439f098096d093a664a9820732597",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/test_cadence_probe.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/test_edge_target_model.py",
+      "bytes": 2627,
+      "sha256": "24be12a572b1598b4036036a5d7021568c9c6a95d38ed2f0e82c3c503757e7a7",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/test_edge_target_model.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/test_fast_pitch.py",
+      "bytes": 10210,
+      "sha256": "cd947e8e0851b5f60a4e07da9f975ec44bc7097b018963267f3adf3a8a4768cb",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/test_fast_pitch.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/test_leaf_mips.py",
+      "bytes": 3161,
+      "sha256": "709c4a7d5fa12c6a94e7dcf8a7426cd7960c53f669a2fe53af993344a098faec",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/test_leaf_mips.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/test_pitch_sanitized.c",
+      "bytes": 2064,
+      "sha256": "b7014875e0ed766579e69cecef72911fee64f8845a6835f4056d72ebee8acc91",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/test_pitch_sanitized.c"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/verify_record14.py",
+      "bytes": 7493,
+      "sha256": "172900555a7597b07fa566ef61a768e710298454ef37457b28b878ef193632cc",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/verify_record14.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/prepare_media.py",
+      "bytes": 6038,
+      "sha256": "d36e4cfebf34224c0d789aaf48ae466217aa7e953425549292d361fd079d94e5",
+      "restore_path": "srwf-recovery/private/family-pack-work/prepare_media.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/reference-audio/STATUS.md",
+      "bytes": 3057,
+      "sha256": "3539af3bc1d5cc2dc9c1c66df571e5b90383ea48aa3673c6a8aef762a3cd03f5",
+      "restore_path": "srwf-recovery/private/family-pack-work/reference-audio/STATUS.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/reference-audio/build_family_plan.py",
+      "bytes": 3104,
+      "sha256": "19350caf23bd8719e3c6e8f6cd9df218b417ae18e8e36aba9aaab563751ae809",
+      "restore_path": "srwf-recovery/private/family-pack-work/reference-audio/build_family_plan.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/reference-audio/build_family_reference.py",
+      "bytes": 5702,
+      "sha256": "740f6dc4b91b4e9dd4c1beecc9b1797045e89cd6a507f5d09b2fef82869413be",
+      "restore_path": "srwf-recovery/private/family-pack-work/reference-audio/build_family_reference.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/reference-audio/compare_features.py",
+      "bytes": 4845,
+      "sha256": "49b6d62e381cd574e7b6fead540260440c9df5abdae317a1dd4fc3c60af15804",
+      "restore_path": "srwf-recovery/private/family-pack-work/reference-audio/compare_features.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/reference-audio/comparison-status.json",
+      "bytes": 1305,
+      "sha256": "f7f7c3de92183af4c438178782632721caecce99727d35c6c943fc758fad4a6d",
+      "restore_path": "srwf-recovery/private/family-pack-work/reference-audio/comparison-status.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/reference-audio/feature_coverage.py",
+      "bytes": 3162,
+      "sha256": "301b0f08ccc2563b010b4c311fc18938eba78865bad67c65baa42b4c037bbebb",
+      "restore_path": "srwf-recovery/private/family-pack-work/reference-audio/feature_coverage.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/reference-audio/highkey_positive_control.py",
+      "bytes": 3182,
+      "sha256": "6e80e91ef8bdc2bce876a3a52f5aceac9a78d0f9823b67282c818a556bf0d7c1",
+      "restore_path": "srwf-recovery/private/family-pack-work/reference-audio/highkey_positive_control.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/reference-audio/match_highkey.py",
+      "bytes": 4571,
+      "sha256": "9f7787104e2d416cac8f2698aad3cb30473950b41c381dc511e1b84ddf0e7704",
+      "restore_path": "srwf-recovery/private/family-pack-work/reference-audio/match_highkey.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/reference-audio/record-14/feature-window-comparison.json",
+      "bytes": 9430,
+      "sha256": "572a18f25b61b00dbd7341b900b3b1e22f80688eddb94fa9028a322633ee3dea",
+      "restore_path": "srwf-recovery/private/family-pack-work/reference-audio/record-14/feature-window-comparison.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/reference-audio/record-14/shift-only-comparison.json",
+      "bytes": 1072,
+      "sha256": "ee23663b6612395821f2df95457a66487e5ed208ca6fa6b343e0e6fda6ac7a47",
+      "restore_path": "srwf-recovery/private/family-pack-work/reference-audio/record-14/shift-only-comparison.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/reference-audio/record-61/feature-window-comparison.json",
+      "bytes": 50679,
+      "sha256": "c98f7a33d4ec1f620e73ace10fbb777a057e68715cd638008165f92218ba05f0",
+      "restore_path": "srwf-recovery/private/family-pack-work/reference-audio/record-61/feature-window-comparison.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/reference-audio/record-61/nonloop-tail-observation.json",
+      "bytes": 7131,
+      "sha256": "3005b6733b6331600cc31f922279be22ef600fd72bd7a6ec989cfa4736219fb1",
+      "restore_path": "srwf-recovery/private/family-pack-work/reference-audio/record-61/nonloop-tail-observation.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/reference-audio/record-61/shift-only-comparison.json",
+      "bytes": 1085,
+      "sha256": "7260bdb6dadd75519739fc857963333a90969c528c8bad3ea5e7ab21985a0270",
+      "restore_path": "srwf-recovery/private/family-pack-work/reference-audio/record-61/shift-only-comparison.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/reference-audio/record-7/feature-window-comparison.json",
+      "bytes": 12400,
+      "sha256": "e08061913bedf1508681549ef8a20ccf46fa6fcae71fbd0d6e575174263edea2",
+      "restore_path": "srwf-recovery/private/family-pack-work/reference-audio/record-7/feature-window-comparison.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/reference-audio/record-7/highkey-positive-controls.json",
+      "bytes": 23969,
+      "sha256": "a0d5cd7cf0e78a12ba5941e12980f00a8cd996faec94995fda15e2fe326657c0",
+      "restore_path": "srwf-recovery/private/family-pack-work/reference-audio/record-7/highkey-positive-controls.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/reference-audio/record-7/highkey-signature-matches.json",
+      "bytes": 5831,
+      "sha256": "3b09d84dff108924b28ebc568f0109d3016257adb77aae17427d6bea7ff62da4",
+      "restore_path": "srwf-recovery/private/family-pack-work/reference-audio/record-7/highkey-signature-matches.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/reference-audio/record-7/shift-only-comparison.json",
+      "bytes": 1633,
+      "sha256": "ab1982e7172d989c8ff69e363e9ac0a6dbd79f0ed3c19bb514371812bb680c9b",
+      "restore_path": "srwf-recovery/private/family-pack-work/reference-audio/record-7/shift-only-comparison.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/reference-audio/record-8/capture-finalization.json",
+      "bytes": 370,
+      "sha256": "7a5c6e32f6ce30ec96ff35c5f18a22a48a409b15d323780b09ca9c02f63a72d7",
+      "restore_path": "srwf-recovery/private/family-pack-work/reference-audio/record-8/capture-finalization.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/reference-audio/record-8/feature-window-comparison.json",
+      "bytes": 9371,
+      "sha256": "5a22040c448c335793f7d5e84a292e3efa45d509543a021822dc989c357f2962",
+      "restore_path": "srwf-recovery/private/family-pack-work/reference-audio/record-8/feature-window-comparison.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/reference-audio/record-8/shift-only-comparison.json",
+      "bytes": 1068,
+      "sha256": "787e80219d784422164aa88a498fa157e2d1ea4863e58d0703aded7309807893",
+      "restore_path": "srwf-recovery/private/family-pack-work/reference-audio/record-8/shift-only-comparison.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/reference-audio/record-9/feature-window-comparison.json",
+      "bytes": 21428,
+      "sha256": "b8f726e44f349b7ffc83cd22213da297271ac595e4a7285d845f72d81152aff8",
+      "restore_path": "srwf-recovery/private/family-pack-work/reference-audio/record-9/feature-window-comparison.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/reference-audio/record-9/shift-only-comparison.json",
+      "bytes": 1069,
+      "sha256": "e3c18deda717d524f25e779748873d4f76aa498fa938b24bf95e14cd29ceeca4",
+      "restore_path": "srwf-recovery/private/family-pack-work/reference-audio/record-9/shift-only-comparison.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/reference-audio/references-status.json",
+      "bytes": 12389,
+      "sha256": "919896a7a33e53ad832e1d2d87756f7ff20eb4555eb6d983d853e9e3859d9b6a",
+      "restore_path": "srwf-recovery/private/family-pack-work/reference-audio/references-status.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/reference-audio/run_references.py",
+      "bytes": 4677,
+      "sha256": "2efa10f66762ca314cf88d90e70e2237bf721b729111aa1b300e4bea157cdd15",
+      "restore_path": "srwf-recovery/private/family-pack-work/reference-audio/run_references.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/AUDIT.md",
+      "bytes": 10382,
+      "sha256": "1e5cc752510872bed7f322fc25927e0d5d662b369891438eaeb23496ab6e6942",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/AUDIT.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/CAPTURE_TARGETS.md",
+      "bytes": 2654,
+      "sha256": "0698885800829f35605445cba627eca7897fc58a8771e7471c82faff29db9576",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/CAPTURE_TARGETS.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/INTEGRATION_PLAN.md",
+      "bytes": 7597,
+      "sha256": "1acea030b350b1aca25c31f557fbb0f2070a160738721f10997d1ba015605674",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/INTEGRATION_PLAN.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/build_rr0_object.py",
+      "bytes": 1524,
+      "sha256": "7a04f8c365c785a52de035e5fb075e8020c9e40a62a16ef8161e99c8f068341a",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/build_rr0_object.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/capture-windows.json",
+      "bytes": 7808,
+      "sha256": "5a43bbb8b7abb17ba0860eb135cfa9bf9378e651f70d231313da7faa8804cddd",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/capture-windows.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/capture_windows.py",
+      "bytes": 4436,
+      "sha256": "bd228cad3220bfadb839dfb37c51f292712a73265bab13a0ca0499eec4b89685",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/capture_windows.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/mips-object-v2/report.json",
+      "bytes": 744,
+      "sha256": "d03cdc5b78d0e90393045a7279071e8e200cb27ab2b20940bbc92ecc9da2cb0e",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/mips-object-v2/report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/official-source-provenance.json",
+      "bytes": 2413,
+      "sha256": "fd37326052b576a8e80770bc7df52fe7203dae6a576f514c66d42b0afdbf956c",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/official-source-provenance.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/original-helper-evidence.json",
+      "bytes": 340,
+      "sha256": "7e1c0295d0a27394f770fe77481c80b373c85a79e041da2c98655952f4cf34ff",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/original-helper-evidence.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/physical_clock_bound.py",
+      "bytes": 1541,
+      "sha256": "e6f04b30b5f84c6f6e117d499913937be0a2940aec31f9f16e7b0b388cd91d9d",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/physical_clock_bound.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/rr0-natural-tests.json",
+      "bytes": 1008,
+      "sha256": "aae7d20e1bb1ce5d0559413a05a0672a5811c8d318462252bc475041ea0d849b",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/rr0-natural-tests.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/rr0_natural.c",
+      "bytes": 4073,
+      "sha256": "437db7d34ceb4fddf85d4929631245c455c8142d2901c08b827d28d9ec0585fd",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/rr0_natural.c"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/rr0_natural.h",
+      "bytes": 4153,
+      "sha256": "fd327e31580480904ff441c4fe0c5b9e9c0734e05f1b014f68f09858cdd14d94",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/rr0_natural.h"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/status.json",
+      "bytes": 5545,
+      "sha256": "c6093a1e83b53f2b8d9da9d5b218b3df11fa2bfd08b811c5a59b1dd742200938",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/status.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/test_physical_clock_bound.py",
+      "bytes": 2786,
+      "sha256": "b12b87f5ece9178a3c8b271202d1c22d1300b1b2caeab82945be727157e33420",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/test_physical_clock_bound.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/test_rr0_natural.py",
+      "bytes": 8620,
+      "sha256": "20426f51563c61234f0fc9b3e42af671d8aa29c5829ebc0c09b34ed29a4dbe3b",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/test_rr0_natural.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/test_timing_witness.py",
+      "bytes": 2758,
+      "sha256": "33b38cb26036e097d791ecdfe603ba55d7dcb87d77a36d2b1c29343e87c759fe",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/test_timing_witness.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/timing_witness.py",
+      "bytes": 4379,
+      "sha256": "c0a1762975e7e238007c1fd4fe8759e7bd91f013cb0e1f92cb89360c1c38c713",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/timing_witness.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/test_final_loader.py",
+      "bytes": 2023,
+      "sha256": "9c8c5c442518caafdb53f38b6157571e4dc11bce8b819e0902a6c72a86e633a9",
+      "restore_path": "srwf-recovery/private/family-pack-work/test_final_loader.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/soundselect-extension/README.md",
+      "bytes": 3332,
+      "sha256": "e5ef07e62b7a3fe9c87eca15542515fd9e4dd9a4bc24ac84a55e9542c8b8c9d9",
+      "restore_path": "srwf-recovery/private/soundselect-extension/README.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/soundselect-extension/TEST_RESULTS.txt",
+      "bytes": 103,
+      "sha256": "464e0ee629edf74de09ef21e4232fbcedc26588ff7cc23c470f47fe2da88c255",
+      "restore_path": "srwf-recovery/private/soundselect-extension/TEST_RESULTS.txt"
+    },
+    {
+      "path": "files/srwf-recovery/private/soundselect-extension/prepare_extension.py",
+      "bytes": 2906,
+      "sha256": "6c7ba0c91a990815eff6caefd76f2fc381339e04bc089405a67ab7efbb96014c",
+      "restore_path": "srwf-recovery/private/soundselect-extension/prepare_extension.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/soundselect-extension/test_extension.py",
+      "bytes": 1359,
+      "sha256": "f0f2066ee11eb1b12f1116f98ab02d089c03daed7aceae3e14ef3f4dc035164f",
+      "restore_path": "srwf-recovery/private/soundselect-extension/test_extension.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/soundselect-static-analysis-20261030.md",
+      "bytes": 7995,
+      "sha256": "e6639031be5affaab7465ca90bbadf5f88e6a5dcda33a39245f63dbfb7792782",
+      "restore_path": "srwf-recovery/private/soundselect-static-analysis-20261030.md"
+    },
+    {
+      "path": "restore_sources.py",
+      "bytes": 2038,
+      "sha256": "1d4428545115c0ec3287ddb90cf9c5276ef63aafd64eeed81f98cef6e94309d9"
+    },
+    {
+      "path": "test_restore_sources.py",
+      "bytes": 1538,
+      "sha256": "ae097b0b64edf4593d8663f6bc66bfcaa270ecddea09541c64c40b293e94f830"
+    }
+  ]
+}

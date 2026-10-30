@@ -1,0 +1,158 @@
+{
+  "emulator": "Official DuckStation0.1-12442 gdd4a0eb77",
+  "media_sha256": "21b7c66f71b9e14209a3e9b5470e3c617230f3bcaad31d51d5ff3a17d91744f7",
+  "settings": {
+    "8MB_RAM": true,
+    "cpu_clock": "100%33.87MHz",
+    "read_speed": "None(DoubleSpeed)",
+    "seek_speed": "None(NormalSpeed)",
+    "save_state_on_close": false,
+    "automatic_update_check": false,
+    "capture": "AudioOnly WAV pcm_s16le",
+    "host_output": "cubeb error/null output fallback; builtin SPU capture"
+  },
+  "method": "Bounded own status via CPU Debugger GoToAddress; no exports or memory edits",
+  "observations": [
+    {
+      "record": 7,
+      "SoundSelect": 18,
+      "display_title": "マジンガーZ",
+      "scope": "technical cue only",
+      "status_address": "80256d70",
+      "ticks_hex": "6dce",
+      "source_steps_hex": "8bc4",
+      "budget": 64,
+      "record_readback": 7,
+      "quality": 7,
+      "initialized": 1,
+      "bound": 1,
+      "busy": 0,
+      "fault": 0,
+      "trial_fault": 0,
+      "custom_active": 1,
+      "session": 1,
+      "loops_observed": 0,
+      "last_tick_hex": "af50",
+      "audio": "duckstation-family-record7.wav",
+      "limitations": [
+        "loop boundary not established at paused observation",
+        "sample quality not accepted"
+      ]
+    },
+    {
+      "record": 8,
+      "SoundSelect": 19,
+      "display_title": "Zのテーマ",
+      "scope": "technical cue only",
+      "status_address": "80256d70",
+      "ticks_hex": "e2f3",
+      "source_steps_hex": "458d7",
+      "at_sample_hex": "028b97ad",
+      "budget": 64,
+      "record_readback": 8,
+      "quality": 7,
+      "initialized": 1,
+      "bound": 1,
+      "busy": 0,
+      "fault": 0,
+      "trial_fault": 0,
+      "custom_active": 1,
+      "session": 3,
+      "loops_observed": 2,
+      "last_tick_hex": "c648",
+      "audio": "duckstation-family-record8.wav",
+      "capture_seconds": 244.74512471655328,
+      "sha256": "89248f37596ecef309b9bd3e6f6292726621335203613dd7fb2c219d01ab3fcd",
+      "limitations": [
+        "finite capture and loop operation only; quality pending comparison"
+      ]
+    },
+    {
+      "file": "duckstation-family-record9.wav",
+      "seconds": 120.45004535147392,
+      "sha256": "cf6d377cba9743df455d9933025380d6e8e01108d728b8de2e3dbe696c4c3e12",
+      "record_readback": 9,
+      "quality": 7,
+      "fault": 0,
+      "trial_fault": 0,
+      "custom_active": 1,
+      "session": 4,
+      "loops_observed": 1,
+      "last_tick_hex": "4d44",
+      "ticks_hex": "10fcb",
+      "source_steps_hex": "5cb79",
+      "at_sample_hex": "030c57d5",
+      "SoundSelect": 20
+    },
+    {
+      "file": "duckstation-family-record14.wav",
+      "seconds": 151.66172335600908,
+      "sha256": "baf66e06edd924c6b607191f90270510c8e4d5addc829de711699b929398dc9b",
+      "record_readback": 14,
+      "quality": 15,
+      "fault": 0,
+      "trial_fault": 0,
+      "custom_active": 1,
+      "session": 6,
+      "loops_observed": 2,
+      "last_tick_hex": "6844",
+      "ticks_hex": "18b2e",
+      "source_steps_hex": "793f2",
+      "at_sample_hex": "046e9912",
+      "SoundSelect": 17,
+      "limitation": "Known high-frequency LFO alias remains; fault-free lifecycle is not audio quality acceptance.",
+      "record": 14,
+      "initialized": 1,
+      "bound": 1,
+      "busy": 0,
+      "budget": 64,
+      "scope": "correct exact SoundSelect route, sustained lifecycle only"
+    },
+    {
+      "file": "duckstation-family-record61.wav",
+      "seconds": 766.9683219954649,
+      "sha256": "b77800f4b7ec6faf35cb8826d8b6a4533a8e867ee9f8986798894c1e554a5dd6",
+      "record_readback": 61,
+      "quality": 7,
+      "fault": 0,
+      "trial_fault": 0,
+      "custom_active": 1,
+      "session": 8,
+      "ticks_hex": "25b7c",
+      "source_steps_hex": "e5f3d",
+      "at_sample_hex": "06c4a904",
+      "SoundSelect": 24,
+      "limitation": "Capture extended during agent interruption. Nonloop end/tail requires waveform verification; active=1 alone is not completion proof."
+    }
+  ],
+  "gui_state": {
+    "state": "closed",
+    "verified_utc": "2026-10-30T00:48:30Z",
+    "capture_active": false,
+    "ordinary_game_stop_issued": true,
+    "debugger_closed": true,
+    "save_state_for_resume": false,
+    "verification": "DuckStation absent from CUA window inventory after confirmed exit",
+    "owner": "released to parent",
+    "SoundSelect_limit": {
+      "max_displayed": 53,
+      "title": "レクイエム",
+      "next_at_limit": "Two activations remained at53; clamped"
+    }
+  },
+  "incidents": [
+    {
+      "utc": "2026-10-30T00:08:50Z",
+      "event": "CPU debugger Trace toolbar mistakenly enabled while paused; disabled immediately; stopped dialog verified before resume. No RAM export/state/memory mutation."
+    }
+  ],
+  "invalid_captures": [
+    "invalid-No21-not-record14.wav"
+  ],
+  "record61_tail_action_history": {
+    "restart_approx_utc": "2026-10-30T00:33:46Z",
+    "manual_stop_replay_switch_pause_seek_before_audio100s": false,
+    "next_gui_action": "Capture stop approximately00:46:18Z, then debugger pause",
+    "tail_measurement_from_parent": "capture76.3..100s peak1 PCM LSB, RMS approximately0.707 LSB; natural near-silent tail supported, no ENDX proof"
+  }
+}

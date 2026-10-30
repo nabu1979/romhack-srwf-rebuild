@@ -1,0 +1,24 @@
+{
+  "status": "PASS_BOUNDED_FRESH_SOURCE_RESTORE_CHECKS",
+  "base_paths": 284,
+  "new_paths_at_test": 93,
+  "source_only_restored_paths": 377,
+  "cadence_edge_unittests": 18,
+  "rr0_arithmetic_witness_unittests": 12,
+  "c_syntax": [
+    "rr0_natural.c",
+    "fast_pitch.c"
+  ],
+  "syntax_flags": "gcc -std=c11 -Wall -Wextra -Werror -fsyntax-only",
+  "private_inputs_supplied": false,
+  "heavy_or_game_tests_rerun": false,
+  "initial_command_error": "First pitch leaf syntax invocation used incorrect relative include path; corrected to restored srwf-code-recovery/driver, no source change.",
+  "limits": [
+    "SoundSelect tests require original EXE and were not rerun in this source-only restore; prior5result included.",
+    "Clock scout tests require regenerated private technical pack, prior23/163+19loader+review included; not rerun here.",
+    "No complete65 media/gameplay/audio quality claim."
+  ],
+  "installer_negative_tests": 3,
+  "new_paths_at_final_restore": 99,
+  "source_only_final_restored_paths": 383
+}

@@ -1,0 +1,37 @@
+{
+  "capture_start_seconds": 18.98,
+  "aligned_seconds": 15.0,
+  "shift_only_log_envelope_correlation": 0.9836771164755461,
+  "shift_only_chroma_cosine": 0.8361721028554846,
+  "alignment_objective": 0.9099246096655154,
+  "reference_rms": 0.20510275296702185,
+  "capture_rms": 0.10625873188371618,
+  "reference_peak": 0.84375,
+  "capture_peak": 0.656005859375,
+  "capture_clipped_samples": 0,
+  "reference_frames": 661500,
+  "capture_frames": 3978172,
+  "protocol": {
+    "name": "shift_only_stereo_power_envelope_chroma_v1",
+    "feature_rate_hz": 22050,
+    "stft_samples": 2048,
+    "hop_samples": 441,
+    "chroma": "Nearest MIDI pitch class; stereo power summed, no stereo mean cancellation; silent reference frames excluded from chroma mean",
+    "alignment": "Single global20ms offset over full reference; equal log-envelope correlation and chroma cosine; no time-warp",
+    "limits": [
+      "New measurement protocol; do not compare numbers directly to historical v4/v5 correlations",
+      "Different phase, allocator history, global effect state, capture mixing and timing can confound scores",
+      "No title identity, missing-note, DSP-equivalence or subjective acceptance conclusion"
+    ]
+  },
+  "inputs": {
+    "srwf-recovery/private/family-pack-work/reference-audio/record-7/ss-record7.wav": {
+      "bytes": 2646044,
+      "sha256": "c3227c2db5e592ac0af97bcaf08ea77908eecb540b944639d11c5390cc616765"
+    },
+    "srwf-recovery/private/family-pack-work/build-01/duckstation-family-record7.wav": {
+      "bytes": 15912766,
+      "sha256": "61c31c8eb09f03eebd18f7c3eec7a06a547aa6f71dc0cc5ff6e39e207075834d"
+    }
+  }
+}

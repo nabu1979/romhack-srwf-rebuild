@@ -1,0 +1,276 @@
+{
+  "status": "PASS_LINKED_MIPS_I_LEAF_FIXTURE",
+  "resident_sha256": "2108fade0b924a736ede9513f304f55bd08b8230becf10edefca43983de36631",
+  "cases": [
+    {
+      "kind": "live",
+      "voice": 0,
+      "instructions": 467
+    },
+    {
+      "kind": "tail",
+      "voice": 0,
+      "instructions": 879
+    },
+    {
+      "kind": "live",
+      "voice": 1,
+      "instructions": 467
+    },
+    {
+      "kind": "tail",
+      "voice": 1,
+      "instructions": 879
+    },
+    {
+      "kind": "live",
+      "voice": 2,
+      "instructions": 467
+    },
+    {
+      "kind": "tail",
+      "voice": 2,
+      "instructions": 879
+    },
+    {
+      "kind": "live",
+      "voice": 3,
+      "instructions": 467
+    },
+    {
+      "kind": "tail",
+      "voice": 3,
+      "instructions": 879
+    },
+    {
+      "kind": "live",
+      "voice": 4,
+      "instructions": 467
+    },
+    {
+      "kind": "tail",
+      "voice": 4,
+      "instructions": 879
+    },
+    {
+      "kind": "live",
+      "voice": 5,
+      "instructions": 467
+    },
+    {
+      "kind": "tail",
+      "voice": 5,
+      "instructions": 879
+    },
+    {
+      "kind": "live",
+      "voice": 6,
+      "instructions": 467
+    },
+    {
+      "kind": "tail",
+      "voice": 6,
+      "instructions": 879
+    },
+    {
+      "kind": "live",
+      "voice": 7,
+      "instructions": 467
+    },
+    {
+      "kind": "tail",
+      "voice": 7,
+      "instructions": 879
+    },
+    {
+      "kind": "live",
+      "voice": 8,
+      "instructions": 467
+    },
+    {
+      "kind": "tail",
+      "voice": 8,
+      "instructions": 879
+    },
+    {
+      "kind": "live",
+      "voice": 9,
+      "instructions": 467
+    },
+    {
+      "kind": "tail",
+      "voice": 9,
+      "instructions": 879
+    },
+    {
+      "kind": "live",
+      "voice": 10,
+      "instructions": 467
+    },
+    {
+      "kind": "tail",
+      "voice": 10,
+      "instructions": 879
+    },
+    {
+      "kind": "live",
+      "voice": 11,
+      "instructions": 467
+    },
+    {
+      "kind": "tail",
+      "voice": 11,
+      "instructions": 879
+    },
+    {
+      "kind": "live",
+      "voice": 12,
+      "instructions": 467
+    },
+    {
+      "kind": "tail",
+      "voice": 12,
+      "instructions": 879
+    },
+    {
+      "kind": "live",
+      "voice": 13,
+      "instructions": 467
+    },
+    {
+      "kind": "tail",
+      "voice": 13,
+      "instructions": 879
+    },
+    {
+      "kind": "live",
+      "voice": 14,
+      "instructions": 467
+    },
+    {
+      "kind": "tail",
+      "voice": 14,
+      "instructions": 879
+    },
+    {
+      "kind": "live",
+      "voice": 15,
+      "instructions": 467
+    },
+    {
+      "kind": "tail",
+      "voice": 15,
+      "instructions": 879
+    },
+    {
+      "kind": "live",
+      "voice": 16,
+      "instructions": 468
+    },
+    {
+      "kind": "tail",
+      "voice": 16,
+      "instructions": 880
+    },
+    {
+      "kind": "live",
+      "voice": 17,
+      "instructions": 468
+    },
+    {
+      "kind": "tail",
+      "voice": 17,
+      "instructions": 880
+    },
+    {
+      "kind": "live",
+      "voice": 18,
+      "instructions": 468
+    },
+    {
+      "kind": "tail",
+      "voice": 18,
+      "instructions": 880
+    },
+    {
+      "kind": "live",
+      "voice": 19,
+      "instructions": 468
+    },
+    {
+      "kind": "tail",
+      "voice": 19,
+      "instructions": 880
+    },
+    {
+      "kind": "live",
+      "voice": 20,
+      "instructions": 468
+    },
+    {
+      "kind": "tail",
+      "voice": 20,
+      "instructions": 880
+    },
+    {
+      "kind": "live",
+      "voice": 21,
+      "instructions": 468
+    },
+    {
+      "kind": "tail",
+      "voice": 21,
+      "instructions": 880
+    },
+    {
+      "kind": "live",
+      "voice": 22,
+      "instructions": 468
+    },
+    {
+      "kind": "tail",
+      "voice": 22,
+      "instructions": 880
+    },
+    {
+      "kind": "live",
+      "voice": 23,
+      "instructions": 468
+    },
+    {
+      "kind": "tail",
+      "voice": 23,
+      "instructions": 880
+    },
+    {
+      "kind": "stale",
+      "reason": "cancel"
+    },
+    {
+      "kind": "stale",
+      "reason": "new_session"
+    },
+    {
+      "kind": "stale",
+      "reason": "mutate_backing"
+    },
+    {
+      "kind": "stale",
+      "reason": "reassign_same_tuple"
+    },
+    {
+      "kind": "stale",
+      "reason": "disable"
+    }
+  ],
+  "case_count": 53,
+  "all_24_live_tail_positions": true,
+  "load_delay_hazards": 0,
+  "max_live_apply_fixture_instructions": 468,
+  "max_tail_apply_fixture_instructions": 880,
+  "limits": [
+    "Synthetic RAM/SPU sink, not actual MMIO/IRQ or game execution.",
+    "Instruction counts include the thin fixture call; not cycles or latency.",
+    "Incoming C stack aligned8; no IRQ veneer exists yet."
+  ]
+}

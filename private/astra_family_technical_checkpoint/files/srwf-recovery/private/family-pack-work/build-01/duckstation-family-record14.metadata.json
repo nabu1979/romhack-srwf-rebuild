@@ -1,0 +1,18 @@
+{
+  "file": "duckstation-family-record14.wav",
+  "seconds": 151.66172335600908,
+  "sha256": "baf66e06edd924c6b607191f90270510c8e4d5addc829de711699b929398dc9b",
+  "record_readback": 14,
+  "quality": 15,
+  "fault": 0,
+  "trial_fault": 0,
+  "custom_active": 1,
+  "session": 6,
+  "loops_observed": 2,
+  "last_tick_hex": "6844",
+  "ticks_hex": "18b2e",
+  "source_steps_hex": "793f2",
+  "at_sample_hex": "046e9912",
+  "SoundSelect": 17,
+  "limitation": "Known high-frequency LFO alias remains; fault-free lifecycle is not audio quality acceptance."
+}

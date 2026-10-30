@@ -1,0 +1,253 @@
+{
+  "scope": "Finite internal capture targeting; no actual physical timestamps or acceptance",
+  "source_bgm_sha256": "97730ba414106bc115bc431be096371562e403b5214b3334d44b2acd424b7131",
+  "timing": "Uniform per-record source tempos; exact integer increment law, nominal88/44100 seconds per eligible source step; callback quantization/startup/queue latency not measured",
+  "extended_capture_meaning": "First score wrap plus resumed feature, not one entire additional steady traversal;61 has no score loop and includes final gates/tail margin",
+  "rows": [
+    {
+      "record": 7,
+      "feature_layer_notes": 4,
+      "increment_q8": 593,
+      "first_feature_windows": [
+        {
+          "region": 21,
+          "key": 100,
+          "onset_nominal_s": 0.827,
+          "gate_end_nominal_s": 0.907
+        },
+        {
+          "region": 21,
+          "key": 100,
+          "onset_nominal_s": 2.378,
+          "gate_end_nominal_s": 2.468
+        },
+        {
+          "region": 21,
+          "key": 100,
+          "onset_nominal_s": 4.032,
+          "gate_end_nominal_s": 4.15
+        },
+        {
+          "region": 21,
+          "key": 100,
+          "onset_nominal_s": 5.686,
+          "gate_end_nominal_s": 5.796
+        }
+      ],
+      "feature_short_capture_seconds": 10,
+      "first_wrap_or_nonloop_finish_capture_seconds": 75,
+      "first_score_boundary_nominal_s": 68.63,
+      "score_loop": true,
+      "latest_feature_gate_end_nominal_s": 5.796,
+      "inputs_sha256": {
+        "shared-plans.json": "917a5c0436f2cec97cd01f1d6af79caa19a60935da9b6c71ee1a49ebfb6f58f5",
+        "first.sfsc": "6fc3886fd2847a8c078722821fb58bc6cd436d4ab86ad7666bad53f9a9105de2",
+        "stream-profile.json": "90696ea5f914256a53ee649659e420e05fe0518cd62a9baed650c4e18d8a861d"
+      },
+      "first_full_steady_traversal_end_nominal_s": 121.551
+    },
+    {
+      "record": 8,
+      "feature_layer_notes": 3,
+      "increment_q8": 458,
+      "first_feature_windows": [
+        {
+          "region": 17,
+          "key": 60,
+          "onset_nominal_s": 0.542,
+          "gate_end_nominal_s": 0.794
+        },
+        {
+          "region": 17,
+          "key": 60,
+          "onset_nominal_s": 2.677,
+          "gate_end_nominal_s": 2.803
+        },
+        {
+          "region": 17,
+          "key": 60,
+          "onset_nominal_s": 2.814,
+          "gate_end_nominal_s": 2.945
+        }
+      ],
+      "feature_short_capture_seconds": 6,
+      "first_wrap_or_nonloop_finish_capture_seconds": 66,
+      "first_score_boundary_nominal_s": 60.492,
+      "score_loop": true,
+      "latest_feature_gate_end_nominal_s": 2.945,
+      "inputs_sha256": {
+        "shared-plans.json": "5ff804f2e37e80c965e750ca4d4a7cf643f88eeb26caec9041b1ef3a22e72ef6",
+        "first.sfsc": "e75a8da9330c300e1e793cfff5fb0dd69223edfb1d3581671e59cc6cb0b1edaf",
+        "stream-profile.json": "3f5475f3ccff2163d314be80bd52d55a5adb03f0b9f08f1dd6c1369b00fde3a2"
+      },
+      "first_full_steady_traversal_end_nominal_s": 120.449
+    },
+    {
+      "record": 9,
+      "feature_layer_notes": 137,
+      "increment_q8": 549,
+      "first_feature_windows": [
+        {
+          "region": 0,
+          "key": 36,
+          "onset_nominal_s": 3.661,
+          "gate_end_nominal_s": 3.914
+        },
+        {
+          "region": 9,
+          "key": 60,
+          "onset_nominal_s": 3.666,
+          "gate_end_nominal_s": 4.051
+        },
+        {
+          "region": 0,
+          "key": 36,
+          "onset_nominal_s": 4.108,
+          "gate_end_nominal_s": 4.36
+        },
+        {
+          "region": 0,
+          "key": 36,
+          "onset_nominal_s": 4.555,
+          "gate_end_nominal_s": 4.807
+        },
+        {
+          "region": 0,
+          "key": 36,
+          "onset_nominal_s": 5.001,
+          "gate_end_nominal_s": 5.254
+        },
+        {
+          "region": 9,
+          "key": 60,
+          "onset_nominal_s": 5.006,
+          "gate_end_nominal_s": 5.615
+        },
+        {
+          "region": 9,
+          "key": 60,
+          "onset_nominal_s": 5.229,
+          "gate_end_nominal_s": 5.615
+        },
+        {
+          "region": 0,
+          "key": 36,
+          "onset_nominal_s": 5.448,
+          "gate_end_nominal_s": 5.7
+        }
+      ],
+      "feature_short_capture_seconds": 10,
+      "first_wrap_or_nonloop_finish_capture_seconds": 90,
+      "first_score_boundary_nominal_s": 82.181,
+      "score_loop": true,
+      "latest_feature_gate_end_nominal_s": 81.628,
+      "inputs_sha256": {
+        "shared-plans.json": "5891bbe9909ae5d30145233d447854f0e28993e8ad9d8aba534e19ae464726df",
+        "first.sfsc": "c4c4b5bd6d6687e1ed65de0cf434f1d138a2fca8d63d2a2f2af31d914e4b807b",
+        "stream-profile.json": "3acdb9b2c58d8158aacdc3a99af9468b989f26711b8a71344bad2c63fdc1076b"
+      },
+      "first_full_steady_traversal_end_nominal_s": 160.789
+    },
+    {
+      "record": 14,
+      "feature_layer_notes": 3,
+      "increment_q8": 758,
+      "first_feature_windows": [
+        {
+          "region": 13,
+          "key": 78,
+          "onset_nominal_s": 0.648,
+          "gate_end_nominal_s": 5.071
+        },
+        {
+          "region": 13,
+          "key": 78,
+          "onset_nominal_s": 8.393,
+          "gate_end_nominal_s": 10.655
+        },
+        {
+          "region": 13,
+          "key": 78,
+          "onset_nominal_s": 29.277,
+          "gate_end_nominal_s": 31.719
+        }
+      ],
+      "feature_short_capture_seconds": 35,
+      "first_wrap_or_nonloop_finish_capture_seconds": 57,
+      "first_score_boundary_nominal_s": 49.797,
+      "score_loop": true,
+      "latest_feature_gate_end_nominal_s": 31.719,
+      "inputs_sha256": {
+        "shared-plans.json": "17a9c524359cf648fcdc7300a1c9272c3f0bd522a086818da9fc71ffa69a9e4b",
+        "first.sfsc": "3e9bbc985b0c77a5c8b5b90fbac23ef7d9c4380be6cba817f5dc2129db67fef2",
+        "stream-profile.json": "1702299dabf33522451634fc953b8b32c19445753fe771639f11791fd13f9a54"
+      },
+      "first_full_steady_traversal_end_nominal_s": 98.95
+    },
+    {
+      "record": 61,
+      "feature_layer_notes": 60,
+      "increment_q8": 360,
+      "first_feature_windows": [
+        {
+          "region": 1,
+          "key": 34,
+          "onset_nominal_s": 0.021,
+          "gate_end_nominal_s": 2.553
+        },
+        {
+          "region": 2,
+          "key": 34,
+          "onset_nominal_s": 0.021,
+          "gate_end_nominal_s": 2.553
+        },
+        {
+          "region": 3,
+          "key": 23,
+          "onset_nominal_s": 1.618,
+          "gate_end_nominal_s": 4.149
+        },
+        {
+          "region": 4,
+          "key": 23,
+          "onset_nominal_s": 1.618,
+          "gate_end_nominal_s": 4.149
+        },
+        {
+          "region": 1,
+          "key": 33,
+          "onset_nominal_s": 2.724,
+          "gate_end_nominal_s": 3.723
+        },
+        {
+          "region": 2,
+          "key": 33,
+          "onset_nominal_s": 2.724,
+          "gate_end_nominal_s": 3.723
+        },
+        {
+          "region": 1,
+          "key": 34,
+          "onset_nominal_s": 4.342,
+          "gate_end_nominal_s": 6.874
+        },
+        {
+          "region": 2,
+          "key": 34,
+          "onset_nominal_s": 4.342,
+          "gate_end_nominal_s": 6.874
+        }
+      ],
+      "feature_short_capture_seconds": 15,
+      "first_wrap_or_nonloop_finish_capture_seconds": 56,
+      "first_score_boundary_nominal_s": 47.508,
+      "score_loop": false,
+      "latest_feature_gate_end_nominal_s": 51.487,
+      "inputs_sha256": {
+        "shared-plans.json": "4d062a6c06cfff81b5a6b1c1662e93d55476251a7de368af5b0481c092e91cef",
+        "first.sfsc": "9c35ab542381d31827a91fdd312f908301fa09a893323f0be13aba79041f398f",
+        "stream-profile.json": "f63b9cb8759dacd4a7247d4acda48fd44976cb49e813b43a36986b81240c6cd5"
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "record": 8,
+  "SoundSelect": 19,
+  "display_title": "Zのテーマ",
+  "scope": "technical cue only",
+  "status_address": "80256d70",
+  "ticks_hex": "e2f3",
+  "source_steps_hex": "458d7",
+  "at_sample_hex": "028b97ad",
+  "budget": 64,
+  "record_readback": 8,
+  "quality": 7,
+  "initialized": 1,
+  "bound": 1,
+  "busy": 0,
+  "fault": 0,
+  "trial_fault": 0,
+  "custom_active": 1,
+  "session": 3,
+  "loops_observed": 2,
+  "last_tick_hex": "c648",
+  "audio": "duckstation-family-record8.wav",
+  "capture_seconds": 244.74512471655328,
+  "sha256": "89248f37596ecef309b9bd3e6f6292726621335203613dd7fb2c219d01ab3fcd",
+  "limitations": [
+    "finite capture and loop operation only; quality pending comparison"
+  ]
+}

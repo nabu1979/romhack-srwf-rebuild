@@ -1,0 +1,16 @@
+{
+  "file": "duckstation-family-record61.wav",
+  "seconds": 766.9683219954649,
+  "sha256": "b77800f4b7ec6faf35cb8826d8b6a4533a8e867ee9f8986798894c1e554a5dd6",
+  "record_readback": 61,
+  "quality": 7,
+  "fault": 0,
+  "trial_fault": 0,
+  "custom_active": 1,
+  "session": 8,
+  "ticks_hex": "25b7c",
+  "source_steps_hex": "e5f3d",
+  "at_sample_hex": "06c4a904",
+  "SoundSelect": 24,
+  "limitation": "Capture extended during agent interruption. Nonloop end/tail requires waveform verification; active=1 alone is not completion proof."
+}

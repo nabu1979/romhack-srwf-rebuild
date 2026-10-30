@@ -1,0 +1,118 @@
+{
+  "status": "UNCONNECTED_NATURAL_ENDX_C_MODEL_AND_SHARED_TIMER2_LOWER_BOUND_PASS_NOT_ADOPTED",
+  "files": {
+    "timing_witness.py": {
+      "bytes": 4379,
+      "sha256": "c0a1762975e7e238007c1fd4fe8759e7bd91f013cb0e1f92cb89360c1c38c713"
+    },
+    "test_timing_witness.py": {
+      "bytes": 2758,
+      "sha256": "33b38cb26036e097d791ecdfe603ba55d7dcb87d77a36d2b1c29343e87c759fe"
+    },
+    "physical_clock_bound.py": {
+      "bytes": 1541,
+      "sha256": "e6f04b30b5f84c6f6e117d499913937be0a2940aec31f9f16e7b0b388cd91d9d"
+    },
+    "test_physical_clock_bound.py": {
+      "bytes": 2786,
+      "sha256": "b12b87f5ece9178a3c8b271202d1c22d1300b1b2caeab82945be727157e33420"
+    },
+    "AUDIT.md": {
+      "bytes": 10382,
+      "sha256": "1e5cc752510872bed7f322fc25927e0d5d662b369891438eaeb23496ab6e6942"
+    },
+    "official-source-provenance.json": {
+      "bytes": 2413,
+      "sha256": "fd37326052b576a8e80770bc7df52fe7203dae6a576f514c66d42b0afdbf956c"
+    },
+    "original-helper-evidence.json": {
+      "bytes": 340,
+      "sha256": "7e1c0295d0a27394f770fe77481c80b373c85a79e041da2c98655952f4cf34ff"
+    },
+    "capture_windows.py": {
+      "bytes": 4436,
+      "sha256": "bd228cad3220bfadb839dfb37c51f292712a73265bab13a0ca0499eec4b89685"
+    },
+    "capture-windows.json": {
+      "bytes": 7808,
+      "sha256": "5a43bbb8b7abb17ba0860eb135cfa9bf9378e651f70d231313da7faa8804cddd"
+    },
+    "CAPTURE_TARGETS.md": {
+      "bytes": 2654,
+      "sha256": "0698885800829f35605445cba627eca7897fc58a8771e7471c82faff29db9576"
+    },
+    "rr0_natural.c": {
+      "bytes": 4073,
+      "sha256": "437db7d34ceb4fddf85d4929631245c455c8142d2901c08b827d28d9ec0585fd"
+    },
+    "rr0_natural.h": {
+      "bytes": 4153,
+      "sha256": "fd327e31580480904ff441c4fe0c5b9e9c0734e05f1b014f68f09858cdd14d94"
+    },
+    "test_rr0_natural.py": {
+      "bytes": 8620,
+      "sha256": "20426f51563c61234f0fc9b3e42af671d8aa29c5829ebc0c09b34ed29a4dbe3b"
+    },
+    "rr0-natural-tests.json": {
+      "bytes": 1008,
+      "sha256": "aae7d20e1bb1ce5d0559413a05a0672a5811c8d318462252bc475041ea0d849b"
+    },
+    "build_rr0_object.py": {
+      "bytes": 1524,
+      "sha256": "7a04f8c365c785a52de035e5fb075e8020c9e40a62a16ef8161e99c8f068341a"
+    },
+    "INTEGRATION_PLAN.md": {
+      "bytes": 7597,
+      "sha256": "1acea030b350b1aca25c31f557fbb0f2070a160738721f10997d1ba015605674"
+    }
+  },
+  "canonical_sources_changed": false,
+  "media_changed": false,
+  "real_emulator_operation": false,
+  "physical_timing_accepted": false,
+  "audio_accepted": false,
+  "formula_property_cases": 115536,
+  "potential_next_implementation": "Owned RR0 held-state natural ENDX completion with post-normal-Flush warmup; explicit force paths and native tests required",
+  "private_third_party_source_excluded": "private-official-source/",
+  "capture_targets": "Bounded nominal family windows derived; no full65 rerun, no actual timing acceptance",
+  "natural_model_tests": {
+    "timer2_fixedphase_wrap_reset_cases": 131072,
+    "timer2_all_voice_natural_gate_cases": 48,
+    "status": "PASS_UNCONNECTED_C_CLOCK_AND_NATURAL_ENDX_MODEL",
+    "interval_equivalence_cases": 508752,
+    "lifecycle_case_groups": 170,
+    "voices": 24,
+    "physical_audio_accepted": false,
+    "mmio_or_production_changes": false,
+    "timer1_requires_all_GPU_timing_writes_observed": true,
+    "timer2_requires_lease_epoch_not_max_gap": true,
+    "source_sha256": {
+      "rr0_natural.c": "437db7d34ceb4fddf85d4929631245c455c8142d2901c08b827d28d9ec0585fd",
+      "rr0_natural.h": "fd327e31580480904ff441c4fe0c5b9e9c0734e05f1b014f68f09858cdd14d94",
+      "test_rr0_natural.py": "20426f51563c61234f0fc9b3e42af671d8aa29c5829ebc0c09b34ed29a4dbe3b"
+    },
+    "limits": [
+      "Synthetic externally supplied native ownership/Flush/ENDX statements, not an observer",
+      "No actual callback timing or hardware ENDX accepted",
+      "No runtime timer lease/post-Flush producer, native effective release or bank lifetime integration yet"
+    ]
+  },
+  "mips_object_check": {
+    "status": "PASS_UNCONNECTED_MIPS1_OBJECT",
+    "toolchain_sha256": "2317bbb91798556d9d0f38aabdac23db83f0979b25f767259ae474546724087c",
+    "source_sha256": "437db7d34ceb4fddf85d4929631245c455c8142d2901c08b827d28d9ec0585fd",
+    "object_sha256": "9776708dd4ff07541dbb208b9351d6250e161c45d3b2b228962c51790421175f",
+    "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   2312\t      0\t      0\t   2312\t    908\t/workspace/scratch/879b949cdddc/srwf-recovery/private/family-pack-work/rr0/mips-object-v2/rr0_natural.o\n",
+    "undefined": "",
+    "executable_words": 566,
+    "nonfunction_alignment_trap_words": 0,
+    "limits": [
+      "Compiled only; no link/media/runtime activation",
+      "No actual MIPS execution or timing acceptance"
+    ]
+  },
+  "next_step": "Integrate single shared owned timer2 lease and exact post-normal-Flush producer, then effective native-release/bank-lifetime adapter under concrete INTEGRATION_PLAN.md; no further arithmetic helpers needed",
+  "independent_review": "family_lfo_solution read-only review found no concrete state/arithmetic flaw; agreed raw-positive timer2 lower bound avoids max-gap dependency",
+  "preferred_clock": "Existing planned exclusive timer2 /8 lease, fresh raw COUNT reads, no modulo unwrap; timer1 unqualified without full GPU timing-write domain",
+  "post_flush_witness_hardening": "Flush witness is a persistent strictly increasing high-water mark across gate reuse; old witness rejected even with a new publication serial; all24voice regressions pass"
+}

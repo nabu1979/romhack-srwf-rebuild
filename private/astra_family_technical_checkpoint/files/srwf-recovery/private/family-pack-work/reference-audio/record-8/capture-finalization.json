@@ -1,0 +1,11 @@
+{
+  "sha256": "89248f37596ecef309b9bd3e6f6292726621335203613dd7fb2c219d01ab3fcd",
+  "finalized_by": "/root/complete_family_playback_checks",
+  "reported_duration": 244.7451,
+  "source": "collaboration message 2026-10-30 00:14 UTC",
+  "capture_start": "00:05:26",
+  "stop_replay": "00:05:45",
+  "pause": "00:08:50",
+  "resume": "00:10:51",
+  "capture_stop": "00:11:26"
+}

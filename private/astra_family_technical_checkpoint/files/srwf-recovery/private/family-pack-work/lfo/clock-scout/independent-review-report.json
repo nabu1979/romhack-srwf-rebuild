@@ -1,0 +1,25 @@
+{
+  "status": "CODE_LEVEL_GO_BOUNDED_CLOCK_ONLY_SCOUT",
+  "review_utc": "2026-10-30T01:12:00Z",
+  "reviewed_source_sha256": "4d06e8baaf49ffbaa34a0086ba85613bf14124b9843b69682bf44f4417b03d5c",
+  "scout_sha256": "e358e891c766f218a1acc8721e3b7da88e25af1d243e28437fcc300896b88c9d",
+  "composed_resident_sha256": "09e4a27682724e47b7080ab6204904710b3876e72d88cf494ae10dd79c36a29b",
+  "reviewed_test_groups": 23,
+  "reviewed_fixture_instances": 163,
+  "reviewed_loader_cases": 19,
+  "independent_exhaustive_foreign_mask_pending_cases": 1024,
+  "independent_targeted_scenarios": [
+    "nominal_one_shot_rearm",
+    "already_lost_callback_no_timer_write",
+    "endpoint_to_halt_overflow_rejected",
+    "terminal_callback_no_new_hardware_writes"
+  ],
+  "actual_timing_measured_by_reviewer": false,
+  "gui_used_by_reviewer": false,
+  "limits": [
+    "All independent executions used generated MIPS/original native instructions in synthetic VM; no cycles or real MMIO were measured.",
+    "Foreign pending/mask matrix spans all11-bit values excluding owned bit6; no global timer-ownership or overlay proof.",
+    "No audio, source phase, continuous128-sample cadence, prospective pitch-store or production approval.",
+    "Initial scout entry and endpoint include their own instrumentation overhead; interior spans are not total callback WCET."
+  ]
+}
