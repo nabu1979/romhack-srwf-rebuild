@@ -1,0 +1,19 @@
+{
+  "status": "PASS_SOURCE_ONLY_RESTORE_AND_FOCUSED_CHECKS",
+  "base_commit": "f48eaaec7ee2be2d54663142528b160395554387",
+  "restored_paths": 497,
+  "authored_diffs_byte_exact": 24,
+  "aliases": 7,
+  "extra_published_reference_checked": "tools/ps1_analysis_scsp_dsp.py",
+  "certificate_module_import": "PASS",
+  "actual_restored_calculator_test": "PASS_32640_LEGACY_NULL_INACTIVE_AND_97920_COEFFICIENT_CASES_PLUS_REJECTIONS",
+  "sanitizers": "AddressSanitizer and UndefinedBehaviorSanitizer; leak detection disabled after environment ptrace incompatibility, not a leak-check PASS",
+  "pure_pmon_tests": 5,
+  "exact_patch_tests": 6,
+  "private_inputs_supplied": false,
+  "heavy65_native_GUI_retests": false,
+  "limits": [
+    "No full certificate24+24 rerun: original inputs absent in fresh restore; prior checked report preserved.",
+    "No media generation, audio replay or whole-game quality acceptance from these smoke checks."
+  ]
+}

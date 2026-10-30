@@ -1,0 +1,36 @@
+--- base
++++ result
+@@ -72,3 +72,33 @@
+  left=(pan&16)?raw:quiet;right=(pan&16)?quiet:raw;if(left>0x3fff)left=0x3fff;if(right>0x3fff)right=0x3fff;
+  v.left=(uint16_t)(left*s->master_left/127);v.right=(uint16_t)(right*s->master_right/127);v.pitch=(uint16_t)pitch;v.adsr1=k->adsr1;v.adsr2=k->adsr2;*out=v;return 0;
+ }
++
++/* Isolated experiment only; no admission, not production. */
++int slp2_values_effect(const struct slp_state*s,const struct sfl_event*e,unsigned pitch,unsigned amp,const struct slp2_effect*fx,struct svs_values*out){
++ const struct slp_profile*p;const struct slp_region*r;const struct slp_channel*c;
++ const struct slp_keyfit*k;const struct slp2_effect_entry*fe;struct svs_values v;uint32_t lo=0,hi,id;unsigned tl,raw,left,right,pan;int base;
++ if(!s||!(p=s->profile)||!e||!out||e->kind!=SFL_NOTE||e->region>=p->region_count||e->channel>=16||!e->velocity||e->velocity>127||!pitch||pitch>0x3fff||amp>254||s->master_left>127||s->master_right>127)return -1;
++ if(!fx)return slp2_values(s,e,pitch,amp,out);
++ if(fx->policy!=SLP2_EFFECT_LINEAR_MATRIX_V1||!fx->entries||fx->count!=p->region_count)return -1;
++ fe=&fx->entries[e->region];
++ if(!fe->active)return slp2_values(s,e,pitch,amp,out);
++ if(fe->active!=1||fe->expected_pan>31||fe->left_q16>22860000u||fe->right_q16>22860000u)return -1;
++ r=&p->regions[e->region];c=&s->channels[e->channel];
++ if(e->program!=r->program||e->sample!=r->sample||e->key<r->low||e->key>r->high)return -1;
++ if(c->volume>127||c->expression>127||c->combined>127||c->program>=p->program_count||(c->pan!=255&&c->pan>31)||!bend_find(p,c->bend_word))return -1;
++ id=(uint32_t)e->region*128+e->key;hi=p->key_count;
++ while(lo<hi){uint32_t mid=lo+(hi-lo)/2;if((uint32_t)p->keys[mid].region*128+p->keys[mid].key<id)lo=mid+1;else hi=mid;}
++ if(lo>=p->key_count)return -1;
++ k=&p->keys[lo];if(k->region!=e->region||k->key!=e->key)return -1;
++ base=255-r->tl+r->bias;raw=(p->velocity[r->velocity][e->velocity]*(unsigned)base)>>8;raw=(raw*c->combined)>>6;if(raw>255)raw=255;tl=255-raw;
++ pan=c->pan==255?r->pan:c->pan;
++ if(pan!=fe->expected_pan||tl<fe->minimum_tl)return -1;
++ {unsigned attenuation=tl*4+amp,mantissa,denominator;
++  if(attenuation>1023)attenuation=1023;
++  mantissa=(attenuation&63)^127;denominator=127u<<((attenuation>>6)+2);
++  left=(mantissa*fe->left_q16+denominator/2)/denominator;
++  right=(mantissa*fe->right_q16+denominator/2)/denominator;
++  if(left>0x3fff||right>0x3fff)return -1;
++ }
++ v.left=(uint16_t)(left*s->master_left/127);v.right=(uint16_t)(right*s->master_right/127);v.pitch=(uint16_t)pitch;v.adsr1=k->adsr1;v.adsr2=k->adsr2;*out=v;return 0;
++}

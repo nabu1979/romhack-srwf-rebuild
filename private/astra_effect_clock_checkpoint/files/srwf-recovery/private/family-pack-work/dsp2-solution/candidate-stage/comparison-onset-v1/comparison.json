@@ -1,0 +1,220 @@
+{
+  "status": "FIXED_WINDOW_PAIR_METRICS_NOT_QUALITY_APPROVAL",
+  "inputs": {
+    "/workspace/scratch/879b949cdddc/srwf-recovery/private/family-pack-work/dsp2-solution/reference/full/audio.wav": "b88f7723eee0f13bdf7600448650c63e67f428c777853e6f4cbf7302e06277c9",
+    "/workspace/scratch/879b949cdddc/srwf-recovery/private/family-pack-work/dsp2-solution/reference/return2-muted/audio.wav": "f159eceacdecee20769fbde73f6788f110ca5fd3206854b1bb492d9c31bf228c",
+    "srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/matrix-native.wav": "39dbd47caf194f1ce22c92aaafcf087a7584c2aa281c9d45d9f3b31fa83bfe30",
+    "srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/dry-native.wav": "15ae1cea68864a6551b912fd4b67a7ea40394718318d6e81cd6cea85c97042c0"
+  },
+  "anchors_samples": {
+    "source_full": 0,
+    "source_muted": 0,
+    "matrix": 170508,
+    "dry": 169685
+  },
+  "anchor_evidence": "One global offset per target: first >64 PCM sample following observed quiet lead (search starts at capture 3.0s); matrix onset173384, dry172561; both mapped to source full onset2876. No correlation fitting; threshold onset and capture clock uncertainty remain.",
+  "windows_source_full_vs_return2_muted": [
+    {
+      "window_seconds": [
+        0,
+        2
+      ],
+      "first": {
+        "rms_total": 7175.6785170783105,
+        "rms_channels": [
+          7176.829349640844,
+          7174.527499916086
+        ],
+        "peak": 27647
+      },
+      "second": {
+        "rms_total": 7005.7536941001545,
+        "rms_channels": [
+          7006.852598729151,
+          7004.654617072741
+        ],
+        "peak": 27295
+      },
+      "first_minus_second": {
+        "rms_total": 1525.7488635171285,
+        "rms_channels": [
+          1525.7542909749825,
+          1525.743436039968
+        ],
+        "peak": 7046
+      },
+      "first_wav_rail_samples": 0,
+      "second_wav_rail_samples": 0
+    },
+    {
+      "window_seconds": [
+        8,
+        12
+      ],
+      "first": {
+        "rms_total": 7853.70840406528,
+        "rms_channels": [
+          7867.5129420462545,
+          7839.879558954072
+        ],
+        "peak": 27648
+      },
+      "second": {
+        "rms_total": 7844.355124945667,
+        "rms_channels": [
+          7858.219036561039,
+          7830.466667188641
+        ],
+        "peak": 27648
+      },
+      "first_minus_second": {
+        "rms_total": 375.8260620516272,
+        "rms_channels": [
+          375.80930593512136,
+          375.84281742109886
+        ],
+        "peak": 3299
+      },
+      "first_wav_rail_samples": 0,
+      "second_wav_rail_samples": 0
+    },
+    {
+      "window_seconds": [
+        0,
+        20
+      ],
+      "first": {
+        "rms_total": 7216.822652520388,
+        "rms_channels": [
+          7255.228288888955,
+          7178.211537142678
+        ],
+        "peak": 27648
+      },
+      "second": {
+        "rms_total": 7195.279092882435,
+        "rms_channels": [
+          7233.688301353253,
+          7156.663748410097
+        ],
+        "peak": 27648
+      },
+      "first_minus_second": {
+        "rms_total": 556.9942313959724,
+        "rms_channels": [
+          557.0035227195565,
+          556.9849399173954
+        ],
+        "peak": 7046
+      },
+      "first_wav_rail_samples": 0,
+      "second_wav_rail_samples": 0
+    }
+  ],
+  "windows_target_matrix_vs_dry": [
+    {
+      "window_seconds": [
+        0,
+        2
+      ],
+      "first": {
+        "rms_total": 5131.669753363425,
+        "rms_channels": [
+          4973.007190459365,
+          5285.571719200253
+        ],
+        "peak": 22596
+      },
+      "second": {
+        "rms_total": 4970.18066127466,
+        "rms_channels": [
+          4786.053598645162,
+          5147.725960296733
+        ],
+        "peak": 19613
+      },
+      "first_minus_second": {
+        "rms_total": 7203.777324900576,
+        "rms_channels": [
+          6864.771831661339,
+          7527.5310157270305
+        ],
+        "peak": 27029
+      },
+      "first_wav_rail_samples": 0,
+      "second_wav_rail_samples": 0
+    },
+    {
+      "window_seconds": [
+        8,
+        12
+      ],
+      "first": {
+        "rms_total": 5214.005134298699,
+        "rms_channels": [
+          5074.440681769252,
+          5349.929985354164
+        ],
+        "peak": 23168
+      },
+      "second": {
+        "rms_total": 5224.897383675904,
+        "rms_channels": [
+          5054.5418787566,
+          5389.871216994179
+        ],
+        "peak": 23510
+      },
+      "first_minus_second": {
+        "rms_total": 7448.030598242998,
+        "rms_channels": [
+          7103.21445971371,
+          7777.574424204628
+        ],
+        "peak": 29931
+      },
+      "first_wav_rail_samples": 0,
+      "second_wav_rail_samples": 0
+    },
+    {
+      "window_seconds": [
+        0,
+        20
+      ],
+      "first": {
+        "rms_total": 4875.605082468275,
+        "rms_channels": [
+          4761.439428309026,
+          4987.157949265811
+        ],
+        "peak": 25217
+      },
+      "second": {
+        "rms_total": 4856.326423301104,
+        "rms_channels": [
+          4734.729171861035,
+          4974.9524950931045
+        ],
+        "peak": 24768
+      },
+      "first_minus_second": {
+        "rms_total": 6868.486444096098,
+        "rms_channels": [
+          6612.758743967566,
+          7115.028732165754
+        ],
+        "peak": 35619
+      },
+      "first_wav_rail_samples": 0,
+      "second_wav_rail_samples": 0
+    }
+  ],
+  "method": "raw PCM subtraction within each same-platform pair; fixed user-provided capture-start anchors; no gain normalization, fitted shift or timewarp",
+  "limits": [
+    "Source WAV output is 27/32 scaled; no WAV rail does not exclude earlier SCSP clipping",
+    "Source full-minus-muted is not an exact wet stem where mixed output clips",
+    "Independent target captures are not guaranteed phase-locked; subtraction can include oscillator/timing/SE differences, not only DSP2 contribution",
+    "Target/source residual, interpolation, envelopes and latency remain separate",
+    "Numerical differences are not subjective or whole-game acceptance"
+  ]
+}

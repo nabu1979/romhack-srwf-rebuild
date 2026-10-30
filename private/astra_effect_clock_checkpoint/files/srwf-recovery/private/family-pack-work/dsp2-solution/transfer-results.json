@@ -1,0 +1,104 @@
+{
+  "status": "EXACT_REDUCED_MODEL_PASS",
+  "trace_rows": 927423,
+  "compared_samples": 882000,
+  "model_max_abs_error": 0,
+  "model_error_samples": 0,
+  "source_replay_zero_shift_pcm": {
+    "equal_samples": 1450412,
+    "total_samples": 1764000,
+    "max_abs_error": 4890,
+    "rms_error": 498.51111928012034
+  },
+  "transfer": {
+    "real_valued_small_signal_gain_per_mix2": 21.737787756880024,
+    "unsaturated_mixs_integer_interval": [
+      -723,
+      723
+    ],
+    "plateau_min": -15725,
+    "plateau_max": 15724,
+    "algorithm": "x=sat24((signed20(MIXS2)<<4)*4095>>12); repeat11 x=sat24(2*((x*3727)>>12)); x=sat24(x*1966>>12); x=sat24(x*4095>>12); EF2=x>>8",
+    "memory": "No intersample state beyond upstream one-sample MIXS latency; shared nonlinear sum; floor quantization asymmetry retained"
+  },
+  "windows": [
+    {
+      "start": 0,
+      "end": 2,
+      "mix2_abs_peak": 384,
+      "efreg2_peak": 8350,
+      "efreg2_rms": 1809.731822542724,
+      "bus_nonzero_samples": 75545,
+      "saturated_samples": 0,
+      "saturated_nonzero_fraction": 0.0,
+      "model_max_error": 0,
+      "native_clipped_channels": 203
+    },
+    {
+      "start": 2,
+      "end": 8,
+      "mix2_abs_peak": 32,
+      "efreg2_peak": 698,
+      "efreg2_rms": 216.47118081620172,
+      "bus_nonzero_samples": 50230,
+      "saturated_samples": 0,
+      "saturated_nonzero_fraction": 0.0,
+      "model_max_error": 0,
+      "native_clipped_channels": 582
+    },
+    {
+      "start": 8,
+      "end": 12,
+      "mix2_abs_peak": 180,
+      "efreg2_peak": 3910,
+      "efreg2_rms": 445.4433568172872,
+      "bus_nonzero_samples": 66332,
+      "saturated_samples": 0,
+      "saturated_nonzero_fraction": 0.0,
+      "model_max_error": 0,
+      "native_clipped_channels": 365
+    },
+    {
+      "start": 12,
+      "end": 16,
+      "mix2_abs_peak": 148,
+      "efreg2_peak": 3215,
+      "efreg2_rms": 500.30510670015093,
+      "bus_nonzero_samples": 95332,
+      "saturated_samples": 0,
+      "saturated_nonzero_fraction": 0.0,
+      "model_max_error": 0,
+      "native_clipped_channels": 457
+    },
+    {
+      "start": 16,
+      "end": 20,
+      "mix2_abs_peak": 54,
+      "efreg2_peak": 1171,
+      "efreg2_rms": 158.7923657112119,
+      "bus_nonzero_samples": 57531,
+      "saturated_samples": 0,
+      "saturated_nonzero_fraction": 0.0,
+      "model_max_error": 0,
+      "native_clipped_channels": 0
+    },
+    {
+      "start": 0,
+      "end": 20,
+      "mix2_abs_peak": 384,
+      "efreg2_peak": 8350,
+      "efreg2_rms": 660.5746426073152,
+      "bus_nonzero_samples": 344970,
+      "saturated_samples": 0,
+      "saturated_nonzero_fraction": 0.0,
+      "model_max_error": 0,
+      "native_clipped_channels": 1607
+    }
+  ],
+  "limits": [
+    "Finite driver reference differs from fullgame state/SE-bank mixer",
+    "Gain is not amplitude normalization and not a target mapping",
+    "Output WAV gain27/32 means clipping must be read before conversion, not tested only at32767 WAV",
+    "Source register replay equality is reported and not assumed"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "status": "PASS_CLOCK_AND_LOWER_BOUND_LEMMA",
+  "rows": [
+    {
+      "rate": 12,
+      "clock_period": 512,
+      "maximum_gap": 128,
+      "minimum_increment": 1,
+      "checked_phase_age_pairs": 524288
+    },
+    {
+      "rate": 18,
+      "clock_period": 64,
+      "maximum_gap": 16,
+      "minimum_increment": 1,
+      "checked_phase_age_pairs": 8192
+    }
+  ]
+}

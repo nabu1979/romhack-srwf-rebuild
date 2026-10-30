@@ -1,0 +1,166 @@
+--- base
++++ result
+@@ -32,8 +32,9 @@
+                 q=self.fresh();q.advance(TARGET+delay);q.dispatch()
+                 self.assertEqual(q.field('endpoint_max'),delay)
+                 self.assertEqual(q.field('endpoint_over96'),int(delay>96))
+-                self.assertEqual(q.field('active'),int(delay<TARGET))
+-                if delay==TARGET:self.assertEqual(q.field('fault'),FAULT['HALF_PERIOD_DELAY']);self.assert_inert(q)
++                self.assertEqual(q.field('active'),1)
++                self.assertEqual(q.field('invalid_total'),int(delay>=TARGET))
++                self.assertEqual(q.field('other_late'),int(delay>=TARGET))
+     def test_03_overflow_at_each_bracket_read(self):
+         for i in range(9):
+             with self.subTest(read_index=i):
+@@ -79,7 +80,8 @@
+                    ('imask',lambda q:setattr(q,'imask',q.imask|64)),
+                    ('softmask',lambda q:q.put(SOFTMASK,q.get(SOFTMASK)|64)),
+                    ('pending',lambda q:setattr(q,'istat',64)),
+-                   ('init',lambda q:q.put(INIT,0,1)),
++                   ('init',lambda q:q.put(INIT,0,2)),
++                   ('init0101',lambda q:q.put(INIT,0x0101,2)),
+                    ('soundmode',lambda q:q.put(0x8012d54c,0,1))]
+         mutations += [(hex(addr),lambda q,addr=addr:q.put(addr,0x80012340))for addr,_ in PROVENANCE]
+         for why,fn in mutations:
+@@ -94,7 +96,7 @@
+     def test_09_foreign_callback_or_provenance_loss(self):
+         mut=[('callback',lambda q:q.put(CALLBACK,0x80012340))]
+         mut += [(hex(addr),lambda q,addr=addr:q.put(addr,0x80012340))for addr,_ in PROVENANCE]
+-        mut += [('init',lambda q:q.put(INIT,0,1)),('mask',lambda q:setattr(q,'imask',q.imask&~64))]
++        mut += [('init',lambda q:q.put(INIT,0,2)),('init0101',lambda q:q.put(INIT,0x0101,2)),('mask',lambda q:setattr(q,'imask',q.imask&~64))]
+         for method in('callback','stop'):
+             for why,fn in mut:
+                 with self.subTest(method=method,why=why):
+@@ -174,7 +176,7 @@
+                             else:self.fail('unbounded guard')
+                             self.assertEqual(q.r,base.r);self.assertEqual((q.hi,q.lo),(123,456))
+                             self.assertFalse(q.load_hazards);self.assertEqual(q.irq,int(enabled))
+-                            should_stop=not internal and(targeted or name in('sound_stop_guard','reset_all_guard','shutdown_guard','native_init_guard','native_suspend_guard'))
++                            should_stop=not internal and(targeted or name in('sound_stop_guard','reset_all_guard','shutdown_guard','native_suspend_guard'))
+                             self.assertEqual(q.field('active'),int(not should_stop))
+                             if should_stop:self.assertEqual(q.mode,PREP_MODE)
+                             if not enabled:self.assertEqual(q.native_calls,[])
+@@ -210,6 +212,123 @@
+     def test_22_runtime_code_fingerprint_rejection(self):
+         q=ScoutFixture();q.put(0x80102e58,0);q.trace.clear()
+         self.assertFalse(q.acquire());self.assertEqual(q.read_index,0);self.assertEqual(q.hardware_events(),[])
++    def test_23_full_native_redundant_init_keeps_lease(self):
++        for enabled in(False,True):
++            q=self.fresh();q.irq=int(enabled);q.native_calls.clear();q.trace.clear()
++            before=(q.get(CALLBACK),q.imask,q.get(SOFTMASK,2),q.istat,q.mode,q.target)
++            q.call(0x80102b2c,align=0)
++            self.assertEqual(q.r[2],0);self.assertEqual(q.field('active'),1)
++            self.assertEqual(q.field('init_noop_count'),1);self.assertEqual(q.field('terminal_guard'),0)
++            self.assertEqual(q.hardware_events(),[]);self.assertEqual(q.native_calls,[])
++            self.assertEqual(before,(q.get(CALLBACK),q.imask,q.get(SOFTMASK,2),q.istat,q.mode,q.target))
++            self.assertEqual(q.irq,int(enabled))
++    def test_24_full_native_init_unknown_provenance_ram_only(self):
++        mutations=[('init2',lambda q:VM.put(q,INIT,2,2)),
++                   ('init256',lambda q:VM.put(q,INIT,256,2)),
++                   ('init0101',lambda q:VM.put(q,INIT,0x0101,2)),
++                   ('callback',lambda q:VM.put(q,CALLBACK,0x80012340)),
++                   ('root',lambda q:VM.put(q,0x8012eb64,0x80012340)),
++                   ('mask',lambda q:setattr(q,'imask',q.imask&~64))]
++        for name,mutate in mutations:
++            for enabled in(False,True):
++                q=self.fresh();mutate(q);q.irq=int(enabled);q.trace.clear();q.native_calls.clear()
++                # Call actual native initializer entry, not a corrupted vtable.
++                q.call(0x80102cc0,align=0)
++                self.assertEqual(q.r[2],0);self.assertEqual(q.field('active'),0)
++                self.assertEqual(q.field('lost'),1);self.assertEqual(q.field('terminal_guard'),8)
++                self.assertEqual(q.field('init_noop_count'),0)
++                self.assertEqual(q.hardware_events(),[]);self.assertEqual(q.read_index,0)
++                self.assertEqual(q.native_calls,[]);self.assertEqual(q.irq,int(enabled))
++    def test_25_zero_init_stops_before_native_mutation(self):
++        for enabled in(False,True):
++            q=self.fresh();VM.put(q,INIT,0,2);q.irq=int(enabled)
++            q.trace.clear();q.native_calls.clear()
++            # Stop at the original mutation-path entry, before native broad
++            # hardware reset. This callback is not allowed to repair INIT0.
++            q.hooks[0x80102ce4]=lambda q:q.stub_return(0)
++            # The original prologue frame is live at CE4, so restore its two
++            # saved registers/SP explicitly to emulate only the omitted body.
++            def at_mutation(q):
++                self.assertEqual(q.field('active'),0);self.assertEqual(q.field('lost'),1)
++                self.assertEqual(q.field('terminal_guard'),8);self.assertEqual(q.hardware_events(),[])
++                self.assertEqual(q.read_index,0);self.assertEqual(q.native_calls,[])
++                q.r[16]=q.get(q.r[29]+16);q.r[31]=q.get(q.r[29]+20);q.r[29]+=24;q.stub_return(0)
++            q.hooks[0x80102ce4]=at_mutation;q.call(0x80102cc0,align=0)
++            self.assertEqual(q.field('fault'),FAULT['NATIVE_GUARD']);self.assertEqual(q.irq,int(enabled))
++
++    def set_custom(self,q,session=1):
++        # Explicit baseline-side fixture writes, never executed scout stores.
++        for addr,value,width in ((STATUS+20,14,4),(STATUS+28,1,1),(STATUS+29,1,1),
++                                 (STATUS+30,0,1),(STATUS+31,0,1),
++                                 (CUSTOM_ACTIVE,1,4),(TRIAL_FAULT,0,4),(SESSION,session,4)):
++            VM.put(q,addr,value,width)
++    def test_26_quality_late_continues_and_is_counted(self):
++        q=self.fresh();q.advance(TARGET+TARGET);q.dispatch()
++        self.assertEqual(q.field('active'),1);self.assertEqual(q.field('fault'),0)
++        self.assertEqual(q.field('invalid_total'),1);self.assertEqual(q.field('other_late'),1)
++        self.assertEqual(q.field('rearms'),1);self.assertEqual(q.mode,RUN_MODE)
++        q.advance(TARGET+1);q.dispatch();self.assertEqual(q.field('services'),2)
++    def test_27_segment_rearm_entry_endpoint_identity(self):
++        q=ScoutFixture();self.set_custom(q);self.assertTrue(q.acquire())
++        q.advance(TARGET+42);q.dispatch()
++        self.assertEqual(q.field('stable_samples'),1);self.assertEqual(q.field('stable_endpoint_max'),42)
++        self.assertEqual(q.field('other_samples'),0)
++        # New session is transition at first entry; only after rearm can it be stable.
++        self.set_custom(q,2);q.advance(TARGET+50);q.dispatch()
++        self.assertEqual(q.field('other_samples'),1);self.assertEqual(q.field('stable_samples'),1)
++        q.advance(TARGET+TARGET);q.dispatch()
++        self.assertEqual(q.field('stable_samples'),2);self.assertEqual(q.field('stable_late'),1)
++        self.assertEqual(q.field('stable_endpoint_max'),TARGET)
++        # Session/snapshot instability at the endpoint never counts as stable.
++        q.mark_events[q.sy['endpoint_workload_done']]=lambda q:VM.put(q,SESSION,3)
++        # Simulate interruption of baseline state before endpoint snapshot instead.
++        q.mark_events.pop(q.sy['endpoint_workload_done'])
++        q.mark_events[q.sy['prospective_scout_endpoint']]=lambda q:VM.put(q,SESSION,3)
++        q.advance(TARGET+7);q.dispatch();self.assertEqual(q.field('other_samples'),2)
++    def test_28_uncertain_workload_never_stable(self):
++        changes=((STATUS+20,15,4),(STATUS+28,0,1),(STATUS+29,0,1),(STATUS+30,1,1),
++                 (STATUS+31,1,1),(CUSTOM_ACTIVE,0,4),(TRIAL_FAULT,1,4),(SESSION,0,4))
++        for addr,value,width in changes:
++            with self.subTest(addr=hex(addr)):
++                q=ScoutFixture();self.set_custom(q);self.assertTrue(q.acquire())
++                VM.put(q,addr,value,width);q.advance(TARGET);q.dispatch()
++                self.assertEqual(q.field('stable_samples'),0);self.assertEqual(q.field('other_samples'),1)
++    def test_29_target_register_loss_is_ram_only(self):
++        for method in ('callback','stop','native_init'):
++            with self.subTest(method=method):
++                q=self.fresh();q.target=0x3001;q.trace.clear();q.native_calls.clear()
++                if method=='callback':q.callback_direct()
++                elif method=='stop':q.stop()
++                else:q.call(0x80102cc0,align=0)
++                self.assertEqual(q.field('active'),0);self.assertEqual(q.field('lost'),1)
++                self.assertEqual(q.hardware_events(),[]);self.assertEqual(q.read_index,0)
++                self.assertEqual(q.target,0x3001);self.assert_inert(q)
++    def test_30_target_loss_at_later_identity_gates(self):
++        for name in ('prospective_scout_endpoint','rearm_prepare'):
++            with self.subTest(name=name):
++                q=self.fresh();q.advance(TARGET);q.mark_events[q.sy[name]]=lambda q:setattr(q,'target',0x3001)
++                q.dispatch();self.assertEqual(q.field('active'),0);self.assertEqual(q.field('lost'),1)
++                self.assertEqual(q.field('fault'),FAULT['OWNER_LOST'])
++                self.assertFalse([r for r in q.hardware_events() if q.base<=r[-1]<q.state])
++                self.assertEqual(q.target,0x3001)
++
++    def test_31_first_bound_is_transition_then_stable(self):
++        q=self.fresh();self.set_custom(q,11);q.advance(TARGET+9);q.dispatch()
++        self.assertEqual(q.field('other_samples'),1);self.assertEqual(q.field('stable_samples'),0)
++        q.advance(TARGET+10);q.dispatch();self.assertEqual(q.field('stable_samples'),1)
++        self.assertEqual(q.field('stable_entry_max'),10)
++    def test_32_target_corruption_during_initial_setup(self):
++        q=ScoutFixture();q.mark_events[q.sy['arm_target_post']]=lambda q:setattr(q,'target',0x3001)
++        q.trace.clear();self.assertFalse(q.acquire());self.assertEqual(q.field('fault'),FAULT['CONFIG_LOST'])
++        self.assertEqual(q.field('lost'),1);self.assertEqual(q.field('active'),0)
++        self.assertEqual(q.target,0x3001);self.assertEqual(q.read_index,0)
++        writes=[r for r in q.trace if r[0]=='timer_write']
++        self.assertEqual([r[2] for r in writes],[TIMER+4,TIMER+8])
++    def test_33_late_continue_does_not_weaken_overflow(self):
++        q=self.fresh();q.advance(TARGET*2);q.dispatch();self.assertEqual(q.field('active'),1)
++        q.advance(65536+TARGET);q.dispatch();self.assertEqual(q.field('fault'),FAULT['OVERFLOW'])
++        self.assertEqual(q.field('active'),0);self.assertEqual(q.field('overflow_count'),1)
++        self.assertEqual(q.field('invalid_total'),1);self.assert_inert(q)
+ 
+ def main():
+     p=Path(__file__).resolve().parent

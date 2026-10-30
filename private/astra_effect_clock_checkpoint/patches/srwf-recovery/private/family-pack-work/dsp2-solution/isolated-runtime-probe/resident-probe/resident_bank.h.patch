@@ -1,0 +1,33 @@
+--- base
++++ result
+@@ -2,12 +2,18 @@
+ #define SRWF_RESIDENT_BANK_H
+ #include "layer_player.h"
+ #include "source_metadata.h"
++#include "layer_profile_v2.h"
+ #define SR_RESIDENT_MAX_SONGS 80u
+ #define SR_RESIDENT_MAX_RANGES 32u
+ #define SR_RESIDENT_LEGACY_PROFILE 1u
+ #define SR_RESIDENT_SOURCE_PROFILE_V2 2u
++#define SR_RESIDENT_SOURCE_PROFILE_V2_EFFECT 3u
++#define SR_RESIDENT_EFFECT_MAX_ROWS 256u
+ struct sr_resident_ticket; /* Defined only by this module, never caller-built. */
+ struct sr_resident_range {const void *base;uint32_t bytes;};
++/* Compiler-authenticated association; rows and header remain immutable resident
++ * storage. Null effect means the generated song has no checked matrix. */
++struct sr_resident_effect_link { const struct sr_song *song; const struct slp2_effect *effect; };
+ struct sr_resident_entry {
+  const struct sr_song *song;const struct lp_assets *assets;
+  const struct slm_region *source_metadata;const struct srp_tables *source_tables;
+@@ -30,6 +36,11 @@
+  const struct sr_resident_range *,uint32_t range_count,
+  uint32_t generation,uint32_t policy,const uint8_t build_id[32],
+  const struct sr_resident_ticket **out);
++/* Explicit effect policy only; table is per-song in bank order, immutable,
++ * and must be produced by the checked compiler associated with build_id. */
++int sr_resident_boot_validate_effect(struct lp_workspace *,struct lp_player *,
++ const struct sr_bank *,const struct sr_resident_entry *,const struct sr_resident_effect_link *,
++ const struct sr_resident_range *,uint32_t,uint32_t,const uint8_t [32],const struct sr_resident_ticket **);
+ /* Exact registered ticket/owner/bank/boot-generation/policy required. Up to80
+  * SMALL descriptor/header comparisons; no other cue's stream/profile arrays are
+  * deeply rescanned. Selected validation leaves owner/selection/native/output

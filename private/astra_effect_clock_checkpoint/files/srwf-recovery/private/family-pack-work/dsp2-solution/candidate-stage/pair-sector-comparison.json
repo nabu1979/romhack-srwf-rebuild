@@ -1,0 +1,17 @@
+{
+  "status": "PASS_PAIR_SECTOR_DIFFERENCES_RESIDENT_AND_WRAPPER_ONLY",
+  "matrix_sha256": "dc4566d17bbd74b208c40106f576d352b2cd3f644bb75b792969cfcacf7647b9",
+  "dry_sha256": "3eacaac41b9f5afa2330a9fdd96eef2338a7970a7b0d340af8f182faa4c3b2c9",
+  "changed_sector_counts": {
+    "resident": 5,
+    "loader_wrapper": 2
+  },
+  "outside_owned_extents": [],
+  "score_vab_archive_identical": true,
+  "remaining_disc_including_cdda_identical": true,
+  "limits": [
+    "Same score/VAB/media bytes do not imply same sound",
+    "Modes deliberately choose different resident start policy",
+    "Not actual playback acceptance"
+  ]
+}

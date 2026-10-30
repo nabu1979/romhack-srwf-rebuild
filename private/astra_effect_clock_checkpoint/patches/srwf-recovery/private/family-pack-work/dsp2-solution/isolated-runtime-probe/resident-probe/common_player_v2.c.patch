@@ -1,0 +1,56 @@
+--- base
++++ result
+@@ -9,19 +9,21 @@
+ }
+ static int start(struct lp2_workspace*w,struct lp2_player*p,
+  const struct sr_resident_ticket*t,const struct sr_bank*b,const struct sr_song*s,
+- const struct lp_assets*a,uint32_t boot,struct snv_binding*n,uint32_t now){
+- struct sr_resident_entry entry;struct slc_io io;uint32_t g;unsigned i;
++ const struct lp_assets*a,uint32_t boot,struct snv_binding*n,uint32_t now,int effect_policy){
++ const struct slp2_effect*fx=0;struct sr_resident_entry entry;struct slc_io io;uint32_t g;unsigned i;
+  struct lp_player*q=&p->base;struct lp_workspace*x=&w->base;
+  if(!q->ops.close||!p->pool||!n||n->fault)return LP_INVALID;
+  if(q->selected.pinned||q->active||q->fault||q->selected.generation==UINT32_MAX)return LP_BUSY;
+- if(sr_resident_validate_selected_locked(x,t,q,b,s,a,boot,SR_RESIDENT_SOURCE_PROFILE_V2,&entry)||s->kind!=SR_LAYER_V2)return LP_INVALID;
++ if(sr_resident_validate_selected_locked(x,t,q,b,s,a,boot,effect_policy?SR_RESIDENT_SOURCE_PROFILE_V2_EFFECT:SR_RESIDENT_SOURCE_PROFILE_V2,&entry)||s->kind!=SR_LAYER_V2)return LP_INVALID;
++ if(effect_policy&&sr_resident_effect_selected_locked(x,t,q,b,s,boot,&fx))return LP_INVALID;
+  for(i=0;i<24;i++)if(n->valid[i])return LP_BUSY;
+  /* Selected validator populated only caller scratch. Rebind a scratch adapter
+   * to prove actual native/metadata/pool admission without callbacks or writes. */
+  sln_init(&x->scratch);slp2_native_init(&w->scratch_bridge);
+- if(slp2_native_bind(&w->scratch_bridge,&x->scratch,n,a->mapping,a->mapping_count,
+-    &x->profile,entry.source_metadata,entry.source_tables,p->pool,
+-    q->selected.generation+1,now))return LP_INVALID;
++ if(fx?slp2_native_bind_effect(&w->scratch_bridge,&x->scratch,n,a->mapping,a->mapping_count,
++    &x->profile,entry.source_metadata,entry.source_tables,p->pool,q->selected.generation+1,now,fx):
++    slp2_native_bind(&w->scratch_bridge,&x->scratch,n,a->mapping,a->mapping_count,
++    &x->profile,entry.source_metadata,entry.source_tables,p->pool,q->selected.generation+1,now))return LP_INVALID;
+  if(lsp_init(&w->scratch_strict,&q->layer,&io))return LP_INVALID;
+  slc_init(&x->next);x->next.generation=q->selected.generation;x->next.retired=1;
+  if(slc_start_source(&x->next,&x->first,a->steady?&x->steady:0,
+@@ -35,7 +37,9 @@
+  copy(&q->profile,&x->profile,sizeof q->profile);
+  copy(&q->clock,&x->next,sizeof q->clock);
+  copy(&q->strict,&w->scratch_strict,sizeof q->strict);q->clock.io.context=&q->strict;
+- if(slp2_native_bind(&p->bridge,&q->layer,n,a->mapping,a->mapping_count,
++ if(fx?slp2_native_bind_effect(&p->bridge,&q->layer,n,a->mapping,a->mapping_count,
++    &q->profile,entry.source_metadata,entry.source_tables,p->pool,g,now,fx):
++    slp2_native_bind(&p->bridge,&q->layer,n,a->mapping,a->mapping_count,
+     &q->profile,entry.source_metadata,entry.source_tables,p->pool,g,now)){
+   q->fault=1;return LP_FAILED;
+  }
+@@ -45,7 +49,13 @@
+  const struct sr_bank*b,const struct sr_song*s,const struct lp_assets*a,
+  uint32_t boot,struct snv_binding*n,uint32_t now){int r;
+  if(!w||!p)return LP_INVALID;if(w->base.busy||p->busy)return LP_BUSY;
+- w->base.busy=1;p->busy=1;r=start(w,p,t,b,s,a,boot,n,now);p->busy=0;w->base.busy=0;return r;
++ w->base.busy=1;p->busy=1;r=start(w,p,t,b,s,a,boot,n,now,0);p->busy=0;w->base.busy=0;return r;
++}
++int lp2_start_effect(struct lp2_workspace*w,struct lp2_player*p,const struct sr_resident_ticket*t,
++ const struct sr_bank*b,const struct sr_song*s,const struct lp_assets*a,
++ uint32_t boot,struct snv_binding*n,uint32_t now){int r;
++ if(!w||!p)return LP_INVALID;if(w->base.busy||p->busy)return LP_BUSY;
++ w->base.busy=1;p->busy=1;r=start(w,p,t,b,s,a,boot,n,now,1);p->busy=0;w->base.busy=0;return r;
+ }
+ static int ready(struct lp2_player*p,uint32_t g){
+  if(!p||!p->base.selected.pinned||p->base.selected.generation!=g)return LP_STALE;

@@ -1,0 +1,24 @@
+--- base
++++ result
+@@ -38,10 +38,10 @@
+   elif src.name=='srwf_layer_native.c':src=P/'src'/src.name
+   elif src.name=='srwf_native_voice.c':src=P/'src/native_voice_fade.c'
+   sources.append(src)
+- sources += [suite.D/'srwf_freestanding.c',R/'common_runtime.c',P/'src/common_entry.c']+list(sorted((P/'src').glob('*.S')))
+- extra=[P/'src/common_player_v2.h',P/'src/common_runtime.h',P/'src/srwf_layer_native.h',Q/'layer_profile_v2.h',Q/'lfo_player.h',R/'resident_bank.h',R/'resident_bank_internal.h',R/'common_player_v2.h',R/'common_runtime.h',HERE/'stage_record.py',HERE/'link_candidate.py',HERE.parent/'certificate/checked_dsp2.py',WORK/'build_family_pack.py',A/'common-current/SOURCE_LOCK.json']
++ sources += [suite.D/'srwf_freestanding.c',R/'common_runtime_dry.c',P/'src/common_entry.c']+list(sorted((P/'src').glob('*.S')))
++ extra=[P/'src/common_player_v2.h',P/'src/common_runtime.h',P/'src/srwf_layer_native.h',Q/'layer_profile_v2.h',Q/'lfo_player.h',R/'resident_bank.h',R/'resident_bank_internal.h',R/'common_player_v2.h',R/'common_runtime.h',HERE/'stage_record.py',HERE/'link_candidate.py',HERE/'link_control.py',HERE.parent/'certificate/checked_dsp2.py',WORK/'build_family_pack.py',A/'common-current/SOURCE_LOCK.json']
+  source_hash={str(p.relative_to(ROOT)):suite.sha(p.read_bytes()) for p in sources+extra}
+- seed=dict(schema='checked-dsp2-local-link-v1',canonical=CID,certificate=certid,staged_vh=result['staged_vh_sha256'],records=RECORDS,sources=source_hash)
++ seed=dict(schema='checked-dsp2-dry-control-local-link-v1',canonical=CID,certificate=certid,staged_vh=result['staged_vh_sha256'],records=RECORDS,sources=source_hash)
+  build_id=hashlib.sha256(json.dumps(seed,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+  out.mkdir();desc=candidate/'evidence/descriptors';cache=candidate/'cache'
+  assets=family.compact_assets((desc/'all65_assets.c').read_text()).replace('#include "layer_player.h"','#include "common_player_v2.h"').replace('struct slr_pool measured_lfo_pool;','').replace('uint8_t measured_bridge_state_capacity[2048];','')
+@@ -84,6 +84,6 @@
+   need(sy['__start_srconst']<=ptr and ptr+size<=sy['__stop_srconst'],'sidecar outside immutable region')
+  end=sy['__bss_end'];resident=(end-0x80200000+2047)&~2047;need(resident<=530160 and end<=0x80600000,'loader/resident capacity')
+  verify_candidate(candidate,CID);suite.verify_sources();need(all(suite.sha((ROOT/p).read_bytes())==v for p,v in source_hash.items()),'source changed during build')
+- report=dict(status='PRIVATE_CHECKED_EFFECT_LINK_FIXTURE_PASS_NOT_MEDIA_OR_AUDIO',record=cert['record'],certificate_sha256=certid,staged_vh_sha256=result['staged_vh_sha256'],build_id=build_id,elf_sha256=suite.sha(data),records=RECORDS,linked_entries=count,linked_associations=len(RECORDS),resident_bytes=resident,capacity_bytes=530160,margin_bytes=530160-resident,all_mips_opcode_scans=len(scans),unresolved=[],source_sha256=source_hash,limits=['ELF fixture only: no FCORE/disc/media/audio/GUI','No actual game code hook or hardware execution','Build identity is loader-authenticated by caller, not a runtime hash','Physical timing and external-bus assumptions remain open'])
++ report=dict(status='PRIVATE_DSP2_DRY_CONTROL_LINK_FIXTURE_NOT_MEDIA_OR_AUDIO',record=cert['record'],certificate_sha256=certid,staged_vh_sha256=result['staged_vh_sha256'],build_id=build_id,elf_sha256=suite.sha(data),records=RECORDS,linked_entries=count,linked_associations=len(RECORDS),resident_bytes=resident,capacity_bytes=530160,margin_bytes=530160-resident,all_mips_opcode_scans=len(scans),unresolved=[],source_sha256=source_hash,limits=['Dry control uses legacy profile policy2; sidecar is linked but deliberately unselected','ELF fixture only: no FCORE/disc/media/audio/GUI','No actual game code hook or hardware execution','Build identity is loader-authenticated by caller, not a runtime hash','Physical timing and external-bus assumptions remain open'])
+  (out/'link-report.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps({k:v for k,v in report.items() if k not in ('source_sha256','limits')},indent=2))
+ if __name__=='__main__':main()

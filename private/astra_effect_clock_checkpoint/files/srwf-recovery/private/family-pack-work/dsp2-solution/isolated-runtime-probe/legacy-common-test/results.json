@@ -1,0 +1,10 @@
+{
+  "status": "PASS_ISOLATED_CANDIDATE_LEGACY_FIVE_GOLDEN_SCENARIOS",
+  "scenarios": 5,
+  "source_lock_preserved": true,
+  "limitations": [
+    "Does not select effect policy",
+    "Not all-catalog or audio",
+    "ASan/UBSan, LSan disabled due ptrace"
+  ]
+}

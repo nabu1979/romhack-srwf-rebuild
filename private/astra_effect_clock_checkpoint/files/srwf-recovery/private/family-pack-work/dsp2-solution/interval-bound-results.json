@@ -1,0 +1,471 @@
+{
+  "status": "CONDITIONAL_ANALYTIC_BOUND_NOT_PHYSICAL_TIMING_CERTIFICATE",
+  "source_bgm_sha256": "97730ba414106bc115bc431be096371562e403b5214b3334d44b2acd424b7131",
+  "loop_start_tick": 3885,
+  "loop_end_tick": 92205,
+  "period_ticks": 88320,
+  "nominal_samples_per_tick": 35.564445,
+  "first_plus_steady_traversals": 6,
+  "total_bus2_layer_notes": 320,
+  "channel_end_state_fixed_point": true,
+  "all_legal_bend_scales": {
+    "16": [
+      0
+    ],
+    "17": [
+      0
+    ],
+    "11": [
+      0
+    ]
+  },
+  "samples": {
+    "16": {
+      "guard_samples": 2,
+      "exact_raw_min": -29696,
+      "exact_raw_max": 28416,
+      "unconditional_int16_range": [
+        -32768,
+        32767
+      ]
+    },
+    "17": {
+      "guard_samples": 2,
+      "exact_raw_min": -29696,
+      "exact_raw_max": 28416,
+      "unconditional_int16_range": [
+        -32768,
+        32767
+      ]
+    },
+    "11": {
+      "guard_samples": 2,
+      "exact_raw_min": -32512,
+      "exact_raw_max": 32512,
+      "unconditional_int16_range": [
+        -32768,
+        32767
+      ]
+    }
+  },
+  "results": [
+    {
+      "endpoint_error_samples": 0,
+      "endpoint_error_seconds": 0.0,
+      "raw_sample_bound": "full_signed16_range",
+      "maximum_mixs2_absolute_bound": 672,
+      "first_maximum_seconds": 0.04836734693877551,
+      "active_interval_count_at_maximum": 2,
+      "maxima_by_first_then_five_steady": [
+        672,
+        544,
+        544,
+        544,
+        544,
+        544
+      ],
+      "below_unsaturated_limit_723": true,
+      "margin": 51,
+      "region_note_bounds": {
+        "16": [
+          [
+            86,
+            44,
+            175,
+            272
+          ],
+          [
+            111,
+            44,
+            171,
+            336
+          ]
+        ],
+        "17": [
+          [
+            86,
+            44,
+            175,
+            272
+          ],
+          [
+            111,
+            44,
+            171,
+            336
+          ]
+        ],
+        "11": [
+          [
+            48,
+            51,
+            165,
+            54
+          ],
+          [
+            64,
+            51,
+            158,
+            72
+          ],
+          [
+            104,
+            54,
+            153,
+            92
+          ],
+          [
+            127,
+            51,
+            155,
+            84
+          ],
+          [
+            127,
+            54,
+            149,
+            108
+          ]
+        ]
+      },
+      "release_proof": "Env>=max(0,floor(age/max_clock_gap)-1); gap128(RR12)/16(RR18), scale0; assume minimum attenuation0 at KOFF, ignore all gate decay; retain through full release upperbound"
+    },
+    {
+      "endpoint_error_samples": 735,
+      "endpoint_error_seconds": 0.016666666666666666,
+      "raw_sample_bound": "full_signed16_range",
+      "maximum_mixs2_absolute_bound": 672,
+      "first_maximum_seconds": 0.031700680272108844,
+      "active_interval_count_at_maximum": 2,
+      "maxima_by_first_then_five_steady": [
+        672,
+        544,
+        544,
+        544,
+        544,
+        544
+      ],
+      "below_unsaturated_limit_723": true,
+      "margin": 51,
+      "region_note_bounds": {
+        "16": [
+          [
+            86,
+            44,
+            175,
+            272
+          ],
+          [
+            111,
+            44,
+            171,
+            336
+          ]
+        ],
+        "17": [
+          [
+            86,
+            44,
+            175,
+            272
+          ],
+          [
+            111,
+            44,
+            171,
+            336
+          ]
+        ],
+        "11": [
+          [
+            48,
+            51,
+            165,
+            54
+          ],
+          [
+            64,
+            51,
+            158,
+            72
+          ],
+          [
+            104,
+            54,
+            153,
+            92
+          ],
+          [
+            127,
+            51,
+            155,
+            84
+          ],
+          [
+            127,
+            54,
+            149,
+            108
+          ]
+        ]
+      },
+      "release_proof": "Env>=max(0,floor(age/max_clock_gap)-1); gap128(RR12)/16(RR18), scale0; assume minimum attenuation0 at KOFF, ignore all gate decay; retain through full release upperbound"
+    },
+    {
+      "endpoint_error_samples": 1470,
+      "endpoint_error_seconds": 0.03333333333333333,
+      "raw_sample_bound": "full_signed16_range",
+      "maximum_mixs2_absolute_bound": 672,
+      "first_maximum_seconds": 0.015034013605442176,
+      "active_interval_count_at_maximum": 2,
+      "maxima_by_first_then_five_steady": [
+        672,
+        544,
+        544,
+        544,
+        544,
+        544
+      ],
+      "below_unsaturated_limit_723": true,
+      "margin": 51,
+      "region_note_bounds": {
+        "16": [
+          [
+            86,
+            44,
+            175,
+            272
+          ],
+          [
+            111,
+            44,
+            171,
+            336
+          ]
+        ],
+        "17": [
+          [
+            86,
+            44,
+            175,
+            272
+          ],
+          [
+            111,
+            44,
+            171,
+            336
+          ]
+        ],
+        "11": [
+          [
+            48,
+            51,
+            165,
+            54
+          ],
+          [
+            64,
+            51,
+            158,
+            72
+          ],
+          [
+            104,
+            54,
+            153,
+            92
+          ],
+          [
+            127,
+            51,
+            155,
+            84
+          ],
+          [
+            127,
+            54,
+            149,
+            108
+          ]
+        ]
+      },
+      "release_proof": "Env>=max(0,floor(age/max_clock_gap)-1); gap128(RR12)/16(RR18), scale0; assume minimum attenuation0 at KOFF, ignore all gate decay; retain through full release upperbound"
+    },
+    {
+      "endpoint_error_samples": 2940,
+      "endpoint_error_seconds": 0.06666666666666667,
+      "raw_sample_bound": "full_signed16_range",
+      "maximum_mixs2_absolute_bound": 672,
+      "first_maximum_seconds": 0.0,
+      "active_interval_count_at_maximum": 2,
+      "maxima_by_first_then_five_steady": [
+        672,
+        544,
+        544,
+        544,
+        544,
+        544
+      ],
+      "below_unsaturated_limit_723": true,
+      "margin": 51,
+      "region_note_bounds": {
+        "16": [
+          [
+            86,
+            44,
+            175,
+            272
+          ],
+          [
+            111,
+            44,
+            171,
+            336
+          ]
+        ],
+        "17": [
+          [
+            86,
+            44,
+            175,
+            272
+          ],
+          [
+            111,
+            44,
+            171,
+            336
+          ]
+        ],
+        "11": [
+          [
+            48,
+            51,
+            165,
+            54
+          ],
+          [
+            64,
+            51,
+            158,
+            72
+          ],
+          [
+            104,
+            54,
+            153,
+            92
+          ],
+          [
+            127,
+            51,
+            155,
+            84
+          ],
+          [
+            127,
+            54,
+            149,
+            108
+          ]
+        ]
+      },
+      "release_proof": "Env>=max(0,floor(age/max_clock_gap)-1); gap128(RR12)/16(RR18), scale0; assume minimum attenuation0 at KOFF, ignore all gate decay; retain through full release upperbound"
+    },
+    {
+      "endpoint_error_samples": 4410,
+      "endpoint_error_seconds": 0.1,
+      "raw_sample_bound": "full_signed16_range",
+      "maximum_mixs2_absolute_bound": 672,
+      "first_maximum_seconds": 0.0,
+      "active_interval_count_at_maximum": 2,
+      "maxima_by_first_then_five_steady": [
+        672,
+        544,
+        544,
+        544,
+        544,
+        544
+      ],
+      "below_unsaturated_limit_723": true,
+      "margin": 51,
+      "region_note_bounds": {
+        "16": [
+          [
+            86,
+            44,
+            175,
+            272
+          ],
+          [
+            111,
+            44,
+            171,
+            336
+          ]
+        ],
+        "17": [
+          [
+            86,
+            44,
+            175,
+            272
+          ],
+          [
+            111,
+            44,
+            171,
+            336
+          ]
+        ],
+        "11": [
+          [
+            48,
+            51,
+            165,
+            54
+          ],
+          [
+            64,
+            51,
+            158,
+            72
+          ],
+          [
+            104,
+            54,
+            153,
+            92
+          ],
+          [
+            127,
+            51,
+            155,
+            84
+          ],
+          [
+            127,
+            54,
+            149,
+            108
+          ]
+        ]
+      },
+      "release_proof": "Env>=max(0,floor(age/max_clock_gap)-1); gap128(RR12)/16(RR18), scale0; assume minimum attenuation0 at KOFF, ignore all gate decay; retain through full release upperbound"
+    }
+  ],
+  "conditions": [
+    "Exact original BGM/tone/DSP driver revision; only BGM regions11/16/17 feed bus2",
+    "Original bank0 mixer and host return2=e0; unchanged MPRO/coefficients; sequence_volume<=128",
+    "Onset and KOFF each stay within stated +/-sample error of the nominal score timeline after one global shift per continuously playing segment",
+    "Ordered source CC7/CC11 state; no new external volume/tempo/bank changes, no missed KOFF or infinite pause",
+    "Source scale0 release progression; source sample always signed16, pitch/PLFO phase unrestricted within decoder contract",
+    "Source voice steals can reduce this upper bound, but are NOT quality approval or permission to drop target notes"
+  ],
+  "limits": [
+    "Input bound is proven only if its explicit timing/control conditions hold; no new independent clock measurement here",
+    "Finite20s DSP replay observations remain separate from original-driver execution and mathematical worstcase",
+    "No PS mixer clipping or target envelope fidelity claim; native gain headroom is a separate test"
+  ]
+}

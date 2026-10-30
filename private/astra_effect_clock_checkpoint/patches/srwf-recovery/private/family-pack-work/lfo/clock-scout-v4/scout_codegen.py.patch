@@ -1,0 +1,188 @@
+--- base
++++ result
+@@ -25,10 +25,13 @@
+         'lost fault services stops late_entries cleanup_pending cleaned '
+         'entry_max endpoint_max duration_max post_max entry_over96 '
+         'endpoint_over96 overflow_count early_count rearms entry_count '
+-        'endpoint_count end_count guard_bits').split()
++        'endpoint_count end_count guard_bits terminal_guard init_noop_count').split()
+ O={n:i*4 for i,n in enumerate(FIELDS)}
+-O.update(entry_hist=128, endpoint_hist=160)
++O.update(prev_session=112, stable_samples=128, stable_entry_max=132, stable_endpoint_max=136, stable_late=140, other_samples=144, other_entry_max=148, other_endpoint_max=152, other_late=156, invalid_total=160)
+ STATE_BYTES=256
++assert O['terminal_guard']==104 and O['init_noop_count']==108
++assert max(O[n]+4 for n in FIELDS)<=O['prev_session']
++assert O['invalid_total']+4<=192
+ FAULT={'NONE':0,'ACQUIRE_CONFLICT':1,'REGISTRATION':2,'OWNER_LOST':3,
+        'CONFIG_LOST':4,'OVERFLOW':5,'EARLY':6,'NO_TARGET':7,
+        'HALF_PERIOD_DELAY':8,'BUDGET':9,'NATIVE_GUARD':10,
+@@ -36,8 +39,9 @@
+ SITES={'alternate_guard':0x800fa7e8,'sound_stop_guard':0x800f7698,
+        'reset_all_guard':0x8006a234,'shutdown_guard':0x800674b8,
+        'registrar_guard':0x80102f68,'config_guard':0x8010f73c,
+-       'reset_guard':0x8010f874,'native_init_guard':0x80102cc0,
++       'reset_guard':0x8010f874,'native_init_guard':0x80102cdc,
+        'native_suspend_guard':0x801030b0}
++STATUS=0x80256d70; SESSION=0x80259efc; CUSTOM_ACTIVE=0x80259ef8; TRIAL_FAULT=0x80259ef4
+ PROVENANCE=((0x8012eb64,0x8012eb44),(0x8012eb4c,0x80102f68),
+             (0x8012eb50,0x80102cc0),(0x8012eb54,0x801030b0),
+             (0x8012eb5c,0x80103150),(0x8012eb60,INIT),
+@@ -46,7 +50,10 @@
+ 
+ def generate(*, base, state, enter, hooks, fingerprints):
+     a=Asm(base)
+-    def ld(r,addr,width=4): a.li('t0',addr); a.load(r,0,'t0',width)
++    def ld(r,addr,width=4):
++        a.li('t0',addr)
++        if width==2: a.i(37,r,'t0',0,'lhu');a.nop()
++        else: a.load(r,0,'t0',width)
+     def st(r,addr,width=4):
+         a.li('t0',addr)
+         if width==4:a.sw(r,0,'t0')
+@@ -70,13 +77,16 @@
+         a.add('sp','sp',160)
+     def provenance(fail):
+         for addr,value in PROVENANCE:ld('t1',addr);eq('t1',value,fail)
+-        ld('t1',INIT,1);eq('t1',1,fail)
++        ld('t1',INIT,2);eq('t1',1,fail)
+         ld('t1',0x8012d54c,1);eq('t1',1,fail)
+-    def identity(fail):
++    def target_check(fail):
++        ld('t1',TIMER+8,2);eq('t1',TARGET,fail)
++    def identity(fail, check_target=True):
+         provenance(fail)
+         ld('t1',CALLBACK);a.addr('t2','callback');a.b(5,'t1','t2',fail)
+         for addr in (SOFTMASK,IMASK):
+             ld('t1',addr);a.i(12,'t1','t1',64,'andi');a.b(4,'t1','zero',fail)
++        if check_target: target_check(fail)
+     def no_conflict(fail):
+         provenance(fail)
+         ld('t1',CALLBACK);a.b(5,'t1','zero',fail)
+@@ -97,15 +107,16 @@
+     def maximum(reg,n,prefix):
+         get('t1',n);a.rr(43,'t2','t1',reg,'sltu');a.b(4,'t2','zero',prefix+'_max_done')
+         put(reg,n);a.label(prefix+'_max_done')
+-    def histogram(reg,n,prefix):
+-        # 0..95,96..191,192..383,384..767,768..1535,1536..3071,
+-        # 3072..6143,6144+; bounded counters cannot wrap within service budget.
+-        for i,bound in enumerate((96,192,384,768,1536,3072,6144)):
+-            a.i(11,'t2',reg,bound,'sltiu');a.b(5,'t2','zero',prefix+'_bin'+str(i))
+-        a.li('t6',7);a.jump(prefix+'_bin_write')
+-        for i in range(7):a.label(prefix+'_bin'+str(i));a.li('t6',i);a.jump(prefix+'_bin_write')
+-        a.label(prefix+'_bin_write');a.shift(0,'t6','t6',2);a.li('t0',state+O[n])
+-        a.rr(33,'t0','t0','t6','addu');a.load('t1',0,'t0');a.add('t1','t1',1);a.sw('t1',0,'t0')
++    def workload_snapshot(out,label):
++        # IRQ exclusion freezes baseline writers. Busy marks unmasked multi-step
++        # operations; only a complete positive state yields a nonzero session.
++        a.mov(out,'zero')
++        for addr,width,value in ((STATUS+20,4,14),(STATUS+28,1,1),(STATUS+29,1,1),
++                                 (STATUS+30,1,0),(STATUS+31,1,0),
++                                 (CUSTOM_ACTIVE,4,1),(TRIAL_FAULT,4,0)):
++            ld('t1',addr,width);eq('t1',value,label+'_done')
++        ld('t1',SESSION);a.b(4,'t1','zero',label+'_done');a.mov(out,'t1')
++        a.label(label+'_done')
+ 
+     a.label('start_wrapper')
+     a.add('sp','sp',-24);a.sw('ra',16,'sp');a.call(0x800fa8b8)
+@@ -118,7 +129,23 @@
+         if name=='alternate_guard':a.b(5,'v0','zero',name+'_skip')
+         get('t1','internal');a.b(5,'t1','zero',name+'_skip')
+         get('t1','guard_bits');a.i(13,'t1','t1',1<<index,'ori');put('t1','guard_bits')
++        if name=='native_init_guard':
++            # Authentic LHU result is still in v0; original BNE delay zeroes it
++            # only after our fully transparent envelope. No duplicate INIT read
++            # decides which native path will run. A nonzero native no-op is not
++            # automatic proof that our more restrictive lease remains valid.
++            get('t1','active');a.b(4,'t1','zero',name+'_skip')
++            a.b(5,'v0','zero',name+'_nonzero')
++        get('t1','active');a.b(4,'t1','zero',name+'_already_inactive')
++        imm('terminal_guard',index+1)
++        a.label(name+'_already_inactive')
+         a.call('stop_main_or_irq')
++        if name=='native_init_guard':
++            a.jump(name+'_skip')
++            a.label(name+'_nonzero');identity(name+'_lost')
++            inc('init_noop_count');a.jump(name+'_skip')
++            a.label(name+'_lost');imm('terminal_guard',index+1);imm('lost',1)
++            a.li('a0',FAULT['OWNER_LOST']);a.call('invalidate')
+         a.label(name+'_skip');restore();w0,w1=h['words'];pc=h['pc']
+         if w0>>26 in (4,5):
+             off=w0&65535;off=off-65536 if off&32768 else off
+@@ -128,7 +155,7 @@
+             assert w0>>26 not in(1,2,3,6,7) and w1>>26 not in(1,2,3,4,5,6,7)
+             a.emit(w0,'native displaced 0');a.emit(w1,'native displaced 1');a.jump(pc+8)
+ 
+-    a.label('arm');a.add('sp','sp',-32);a.sw('ra',24,'sp')
++    a.label('arm');a.add('sp','sp',-40);a.sw('ra',24,'sp');a.sw('s6',32,'sp')
+     a.call(enter);a.sw('v0',16,'sp');eq('v0',1,'arm_return')
+     get('t1','attempted');a.b(5,'t1','zero','arm_leave');imm('attempted',1)
+     for addr,value in fingerprints:ld('t1',addr);eq('t1',value,'arm_conflict')
+@@ -138,21 +165,23 @@
+     ld('t1',IMASK);a.i(12,'t1','t1',65535,'andi');a.sw('t1',28,'sp')
+     a.label('arm_recheck_gate');no_conflict('arm_conflict')
+     imm('internal',1);a.li('gp',0x80145184);a.li('a0',6);a.addr('a1','callback');a.call(REGISTRAR);imm('internal',0)
+-    a.label('arm_registration_post');identity('arm_registration_fail')
++    a.label('arm_registration_post');identity('arm_registration_fail',check_target=False)
+     for addr,off in ((SOFTMASK,20),(IMASK,28)):
+         ld('t1',addr);a.i(12,'t1','t1',65535,'andi');a.load('t2',off,'sp');a.i(13,'t2','t2',64,'ori');a.b(5,'t1','t2','arm_registration_fail')
+     # First destructive MODE access follows successful native registration only.
+     imm('configured',1);a.li('t1',PREP_MODE);st('t1',TIMER+4)
+     a.li('t1',TARGET);st('t1',TIMER+8)
++    a.label('arm_target_post');target_check('arm_owned_config_lost')
+     ld('t1',TIMER+4);mode_check('t1',PREP_MODE,'arm_owned_config_lost')
+     a.li('t1',-65);st('t1',ISTAT,2)
+     imm('generation',1);imm('callback_generation',1);imm('active',1)
++    workload_snapshot('s6','initial_workload');put('s6','prev_session')
+     a.li('t1',RUN_MODE);st('t1',TIMER+4);a.jump('arm_leave')
+     a.label('arm_conflict');imm('fault',FAULT['ACQUIRE_CONFLICT']);a.jump('arm_leave')
+     a.label('arm_registration_fail');imm('fault',FAULT['REGISTRATION']);imm('lost',1);a.jump('arm_leave')
+     a.label('arm_owned_config_lost');imm('fault',FAULT['CONFIG_LOST']);imm('lost',1)
+     a.label('arm_leave');a.call(EXIT)
+-    a.label('arm_return');a.load('ra',24,'sp');a.add('sp','sp',32);a.jr('ra')
++    a.label('arm_return');a.load('s6',32,'sp');a.load('ra',24,'sp');a.add('sp','sp',40);a.jr('ra')
+ 
+     # Full callback envelope. The work endpoint includes own entry accounting;
+     # it deliberately excludes any pitch leaf and cannot qualify future SPU work.
+@@ -160,14 +189,29 @@
+     get('t1','active');a.b(4,'t1','zero','cb_return')
+     get('t1','generation');get('t2','callback_generation');a.b(5,'t1','t2','cb_owner_lost')
+     identity('cb_owner_lost')
++    workload_snapshot('s6','entry_workload')
+     bracket('entry','s0',True);a.add('s1','s0',-TARGET)
+-    inc('services');put('s0','entry_count');maximum('s1','entry_max','entry');histogram('s1','entry_hist','eh')
++    inc('services');put('s0','entry_count');maximum('s1','entry_max','entry')
+     a.i(11,'t2','s1',97,'sltiu');a.b(5,'t2','zero','entry_stat_done');inc('entry_over96');a.label('entry_stat_done')
+     a.label('prospective_scout_endpoint')
+     identity('cb_owner_lost');bracket('endpoint','s2');a.add('s3','s2',-TARGET)
+-    put('s2','endpoint_count');maximum('s3','endpoint_max','endpoint');histogram('s3','endpoint_hist','ph')
++    put('s2','endpoint_count');maximum('s3','endpoint_max','endpoint')
+     a.i(11,'t2','s3',97,'sltiu');a.b(5,'t2','zero','endpoint_stat_done');inc('endpoint_over96');a.label('endpoint_stat_done')
+-    a.i(11,'t2','s3',TARGET,'sltiu');a.b(4,'t2','zero','cb_delay')
++    # Attribute only when the previous start/rearm, entry and endpoint all
++    # positively match the same nonzero baseline session; all else is other.
++    workload_snapshot('s7','endpoint_workload');get('t1','prev_session')
++    a.b(4,'s6','zero','segment_other');a.b(5,'s6','s7','segment_other')
++    a.b(5,'s6','t1','segment_other')
++    inc('stable_samples');maximum('s1','stable_entry_max','stable_entry')
++    maximum('s3','stable_endpoint_max','stable_endpoint')
++    a.i(11,'t2','s3',TARGET,'sltiu');a.b(5,'t2','zero','segment_done')
++    inc('stable_late');a.jump('segment_done')
++    a.label('segment_other');inc('other_samples');maximum('s1','other_entry_max','other_entry')
++    maximum('s3','other_endpoint_max','other_endpoint')
++    a.i(11,'t2','s3',TARGET,'sltiu');a.b(5,'t2','zero','segment_done');inc('other_late')
++    a.label('segment_done')
++    a.i(11,'t2','s3',TARGET,'sltiu');a.b(5,'t2','zero','late_count_done');inc('invalid_total')
++    a.label('late_count_done')
+     get('t1','services');a.li('t2',SERVICE_LIMIT);a.b(4,'t1','t2','cb_budget')
+     identity('cb_owner_lost');bracket('end','s4');put('s4','end_count')
+     a.rr(35,'s5','s4','s0','subu');maximum('s5','duration_max','duration')
+@@ -177,7 +221,8 @@
+     a.label('rearm_flags');ld('t4',TIMER+4);mode_check('t4',PREP_MODE,'cb_config_lost')
+     # Overflow observed at ANY owned read remains terminal, never silently cleared.
+     a.i(12,'t2','t4',0x1000,'andi');a.b(5,'t2','zero','cb_overflow_prepared')
+-    inc('rearms');a.label('rearm_start');a.li('t1',RUN_MODE);st('t1',TIMER+4)
++    inc('rearms');workload_snapshot('s6','rearm_workload');put('s6','prev_session')
++    a.label('rearm_start');a.li('t1',RUN_MODE);st('t1',TIMER+4)
+     a.jump('cb_return')
+     for name,reason in (('owner_lost','OWNER_LOST'),('config_lost','CONFIG_LOST')):
+         a.label('cb_'+name);imm('lost',1);a.li('a0',FAULT[reason]);a.call('invalidate');a.jump('cb_return')

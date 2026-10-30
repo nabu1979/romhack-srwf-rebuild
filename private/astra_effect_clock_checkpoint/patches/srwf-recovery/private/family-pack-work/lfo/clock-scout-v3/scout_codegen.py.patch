@@ -1,0 +1,71 @@
+--- base
++++ result
+@@ -25,10 +25,13 @@
+         'lost fault services stops late_entries cleanup_pending cleaned '
+         'entry_max endpoint_max duration_max post_max entry_over96 '
+         'endpoint_over96 overflow_count early_count rearms entry_count '
+-        'endpoint_count end_count guard_bits').split()
++        'endpoint_count end_count guard_bits terminal_guard init_noop_count').split()
+ O={n:i*4 for i,n in enumerate(FIELDS)}
+ O.update(entry_hist=128, endpoint_hist=160)
+ STATE_BYTES=256
++assert O['terminal_guard']==104 and O['init_noop_count']==108
++assert max(O[n]+4 for n in FIELDS)<=O['entry_hist']
++assert O['endpoint_hist']+8*4<=STATE_BYTES
+ FAULT={'NONE':0,'ACQUIRE_CONFLICT':1,'REGISTRATION':2,'OWNER_LOST':3,
+        'CONFIG_LOST':4,'OVERFLOW':5,'EARLY':6,'NO_TARGET':7,
+        'HALF_PERIOD_DELAY':8,'BUDGET':9,'NATIVE_GUARD':10,
+@@ -36,7 +39,7 @@
+ SITES={'alternate_guard':0x800fa7e8,'sound_stop_guard':0x800f7698,
+        'reset_all_guard':0x8006a234,'shutdown_guard':0x800674b8,
+        'registrar_guard':0x80102f68,'config_guard':0x8010f73c,
+-       'reset_guard':0x8010f874,'native_init_guard':0x80102cc0,
++       'reset_guard':0x8010f874,'native_init_guard':0x80102cdc,
+        'native_suspend_guard':0x801030b0}
+ PROVENANCE=((0x8012eb64,0x8012eb44),(0x8012eb4c,0x80102f68),
+             (0x8012eb50,0x80102cc0),(0x8012eb54,0x801030b0),
+@@ -46,7 +49,10 @@
+ 
+ def generate(*, base, state, enter, hooks, fingerprints):
+     a=Asm(base)
+-    def ld(r,addr,width=4): a.li('t0',addr); a.load(r,0,'t0',width)
++    def ld(r,addr,width=4):
++        a.li('t0',addr)
++        if width==2: a.i(37,r,'t0',0,'lhu');a.nop()
++        else: a.load(r,0,'t0',width)
+     def st(r,addr,width=4):
+         a.li('t0',addr)
+         if width==4:a.sw(r,0,'t0')
+@@ -70,7 +76,7 @@
+         a.add('sp','sp',160)
+     def provenance(fail):
+         for addr,value in PROVENANCE:ld('t1',addr);eq('t1',value,fail)
+-        ld('t1',INIT,1);eq('t1',1,fail)
++        ld('t1',INIT,2);eq('t1',1,fail)
+         ld('t1',0x8012d54c,1);eq('t1',1,fail)
+     def identity(fail):
+         provenance(fail)
+@@ -118,7 +124,23 @@
+         if name=='alternate_guard':a.b(5,'v0','zero',name+'_skip')
+         get('t1','internal');a.b(5,'t1','zero',name+'_skip')
+         get('t1','guard_bits');a.i(13,'t1','t1',1<<index,'ori');put('t1','guard_bits')
++        if name=='native_init_guard':
++            # Authentic LHU result is still in v0; original BNE delay zeroes it
++            # only after our fully transparent envelope. No duplicate INIT read
++            # decides which native path will run. A nonzero native no-op is not
++            # automatic proof that our more restrictive lease remains valid.
++            get('t1','active');a.b(4,'t1','zero',name+'_skip')
++            a.b(5,'v0','zero',name+'_nonzero')
++        get('t1','active');a.b(4,'t1','zero',name+'_already_inactive')
++        imm('terminal_guard',index+1)
++        a.label(name+'_already_inactive')
+         a.call('stop_main_or_irq')
++        if name=='native_init_guard':
++            a.jump(name+'_skip')
++            a.label(name+'_nonzero');identity(name+'_lost')
++            inc('init_noop_count');a.jump(name+'_skip')
++            a.label(name+'_lost');imm('terminal_guard',index+1);imm('lost',1)
++            a.li('a0',FAULT['OWNER_LOST']);a.call('invalidate')
+         a.label(name+'_skip');restore();w0,w1=h['words'];pc=h['pc']
+         if w0>>26 in (4,5):
+             off=w0&65535;off=off-65536 if off&32768 else off

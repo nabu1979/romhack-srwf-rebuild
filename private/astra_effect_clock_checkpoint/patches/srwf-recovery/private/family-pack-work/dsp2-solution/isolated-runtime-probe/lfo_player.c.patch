@@ -1,0 +1,64 @@
+--- base
++++ result
+@@ -28,7 +28,7 @@
+  for(i=0;i<3;i++){
+   state.counter=(uint8_t)(i<2&&cfg.pitch_wave<3?extrema[cfg.pitch_wave][i]:0);state.timer=1;
+   if(slfo_sample(&state,&cfg,in.source_pitch,0,i<2,&lfo)||slfo_spu_pitch(lfo.source_step_q14,in.ratio_numerator,in.ratio_denominator,&pitch)||
+-     slp2_values(b->state,e,pitch,i==1?254:0,&values))return -1;
++     slp2_values_effect(b->state,e,pitch,i==1?254:0,b->effect,&values))return -1;
+  }
+  return 0;
+ }
+@@ -37,7 +37,7 @@
+  if(voice>=24||!b->valid[voice]||wheel>1||input(b,e,&in))return -1;
+  onset=slp2_onset_mod(b->state,e->region);if(onset<0)return -1;
+  if(slr_evaluate(b->pool,voice,b->identities[voice],b->at_sample,in.source_pitch,onset?1:wheel,in.ratio_numerator,in.ratio_denominator,&lfo))return -1;
+- return slp2_values(b->state,e,lfo.spu_pitch,lfo.source_amp_attenuation,out);
++ return slp2_values_effect(b->state,e,lfo.spu_pitch,lfo.source_amp_attenuation,b->effect,out);
+ }
+ static int allocated(void*ctx,const struct sfl_event*e,uint32_t id,struct svl_token token,struct svs_values*out){
+  struct slp2_native*b=ctx;struct slm_input in;struct slr_identity identity;
+@@ -65,7 +65,24 @@
+  return 0;
+ }
+ static int no_implicit(void*ctx,const struct sfl_event*e,struct svs_values*out){(void)ctx;(void)e;(void)out;return -1;}
+-static int control(void*ctx,const struct sfl_event*e){struct slp2_native*b=ctx;if(!present(b))return -1;return slp2_control(b->state,e);}
++/* Prevalidate every affected live/tail effect row before mutating controls or
++ * writing any shadow. This is not a general native rollback mechanism. */
++static int control(void*ctx,const struct sfl_event*e){
++ struct slp2_native*b=ctx;struct slp_state prospective;struct svs_values v;unsigned i;int rc;
++ if(!present(b))return -1;
++ if(b->effect){
++  copy_bytes(&prospective,b->state,sizeof prospective);rc=slp2_control(&prospective,e);if(rc<0)return rc;
++  for(i=0;i<24;i++){
++   const struct sfl_event*n=0;
++   if(b->adapter->notes[i].live&&b->adapter->notes[i].event.channel==e->channel)n=&b->adapter->notes[i].event;
++   if(n&&(n->region>=b->effect->count||(b->effect->entries[n->region].active&&slp2_values_effect(&prospective,n,1,0,b->effect,&v))))return -1;
++   n=0;
++   if(b->adapter->tails[i].token.valid&&b->adapter->tails[i].event.channel==e->channel)n=&b->adapter->tails[i].event;
++   if(n&&(n->region>=b->effect->count||(b->effect->entries[n->region].active&&slp2_values_effect(&prospective,n,1,0,b->effect,&v))))return -1;
++  }
++ }
++ return slp2_control(b->state,e);
++}
+ static const struct sln_calculated_values callbacks={preflight,allocated,current,retire};
+ int slp2_native_bind(struct slp2_native*b,struct sln_adapter*a,struct snv_binding*n,
+  const struct sln_region*r,uint32_t count,struct slp_state*s,const struct slm_region*m,
+@@ -85,6 +102,17 @@
+  /* Idle validated by bind, no callback/asynchronous mutation between calls. */
+  return sln_calculated_values(a,&callbacks);
+ }
++int slp2_native_bind_effect(struct slp2_native*b,struct sln_adapter*a,struct snv_binding*n,
++ const struct sln_region*r,uint32_t count,struct slp_state*s,const struct slm_region*m,
++ const struct srp_tables*t,struct slr_pool*p,uint32_t g,uint32_t now,const struct slp2_effect*fx){
++ uint32_t i;
++ if(!s||!s->profile||!count||count>65536||count!=s->profile->region_count||!fx||fx->policy!=SLP2_EFFECT_LINEAR_MATRIX_V1||!fx->entries||fx->count!=count)return -1;
++ for(i=0;i<count;i++){const struct slp2_effect_entry *e=&fx->entries[i];
++  if(e->active>1||(e->active&&(e->expected_pan>31||e->left_q16>22860000u||e->right_q16>22860000u)))return -1;
++ }
++ if(slp2_native_bind(b,a,n,r,count,s,m,t,p,g,now))return -1;
++ b->effect=fx;return 0;
++}
+ int slp2_native_clock(struct slp2_native*b,uint32_t g,uint32_t now){
+  if(!present(b)||g!=b->generation||now-b->at_sample>0x7fffffffu||!clock_ok(b->pool,now))return -1;
+  b->at_sample=now;return 0;

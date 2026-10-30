@@ -1,0 +1,58 @@
+{
+  "status": "FINITE_HOST_ONLY_IDEAL_FIXED_LEVEL_PMON_SCREEN",
+  "record": 14,
+  "scope": "First traversal three affected notes;98 distinct active bends including onsets",
+  "distinct_active_bends": 98,
+  "endpoint_cases": 196,
+  "assumed_base": "Existing rounded unmodulated converted source pitch; no per-bend retuning policy",
+  "endpoint_results": [
+    {
+      "source_counter_half": 0,
+      "individual_exact_intervals": 98,
+      "fixed_factor_exact_intersection": null,
+      "best_ideal_factor": 36771,
+      "ideal_previous_voice_sample": 4003,
+      "max_absolute_pitch_error": 5,
+      "sum_absolute_pitch_error": 122,
+      "mismatched_endpoint_count": 77,
+      "max_absolute_endpoint_cents": 2.25666
+    },
+    {
+      "source_counter_half": 128,
+      "individual_exact_intervals": 98,
+      "fixed_factor_exact_intersection": null,
+      "best_ideal_factor": 28699,
+      "ideal_previous_voice_sample": -4069,
+      "max_absolute_pitch_error": 3,
+      "sum_absolute_pitch_error": 93,
+      "mismatched_endpoint_count": 65,
+      "max_absolute_endpoint_cents": 2.405049
+    }
+  ],
+  "loop_period_arithmetic_only": {
+    "samples": 1792,
+    "periods": 7,
+    "blocks": 64,
+    "bytes": 1024
+  },
+  "source_sha256": {
+    "scsp_lfo.py": "4ef1e7986ef61ce7721c6f75c00f58172210c194e708c7afac9ee600a5dc1d68",
+    "spu.cpp": "275e0971a5d5ce6bd04da98ef77eba5329be914a3d70a7605903edb8ebe8006d",
+    "shared-plans.json": "17a9c524359cf648fcdc7300a1c9272c3f0bd522a086818da9fc71ffa69a9e4b",
+    "instruments.json": "55c6d23cb6d62cde47fa127534d6d6d221ca33e718b153f5a3c0b5d947613b3e",
+    "BGM.BIN": "97730ba414106bc115bc431be096371562e403b5214b3334d44b2acd424b7131",
+    "SDDRVS.TSK": "59301df626b9d2ed95f6dfe2ea7a9241f3602338cda00012bda6b8b397a76da8"
+  },
+  "authored_sha256": {
+    "screen_record14.py": "71e15b394f6e9527b00c621d9b1f7b066983150cc095c7bc6b77bc029bc0ebbb",
+    "pmon_feasibility.py": "4cdabea1ec207f125bcccdfd79d2b258f237a2f67cffbb9ac8982481ac9cd967",
+    "test_pmon_feasibility.py": "51986aa67dfcec0410211341ead22ac0cd9759a4f4fed9f60c736a72428efcc2"
+  },
+  "limits": [
+    "Ideal post-ADSR integer samples only; no ADPCM/Gaussian/ADSR waveform rendered or proven.",
+    "No single fixed two-level factor exactly matches all tested bends under the stated natural-base assumption.",
+    "Changing base-pitch mapping or bend-dependent modulator amplitude is a different construction, not excluded here.",
+    "1024B block-aligned period arithmetic is not a validated sample bank or seamless-loop/phase guarantee.",
+    "No adjacent pair, PMON-mask/allocator lifecycle, real sound, MMIO or production acceptance."
+  ]
+}

@@ -1,0 +1,12 @@
+--- base
++++ result
+@@ -17,4 +17,9 @@
+  * modify out. Success preserves existing velocity/TL/direct/pan/master/ADSR
+  * arithmetic. Admission is not source/PS sound or native integration approval. */
+ int slp2_values(const struct slp_state *,const struct sfl_event *,unsigned spu_pitch,unsigned source_amp_attenuation,struct svs_values *);
++/* PROTOTYPE ONLY: no certificate attached; never integrate as admission. */
++struct slp2_effect_entry { uint32_t left_q16, right_q16; uint8_t active, expected_pan, minimum_tl; };
++#define SLP2_EFFECT_LINEAR_MATRIX_V1 1u
++struct slp2_effect { const struct slp2_effect_entry *entries; uint32_t count, policy; };
++int slp2_values_effect(const struct slp_state *, const struct sfl_event *, unsigned, unsigned, const struct slp2_effect *, struct svs_values *);
+ #endif

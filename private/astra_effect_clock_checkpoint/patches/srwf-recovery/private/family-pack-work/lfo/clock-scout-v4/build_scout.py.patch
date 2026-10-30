@@ -1,0 +1,20 @@
+--- base
++++ result
+@@ -12,7 +12,8 @@
+ def inputs(build=DEFAULT_BUILD):
+     original=ORIGINAL.read_bytes();assert sha(original)==ORIGINAL_SHA
+     meta=json.loads((build/'build.json').read_text());core=(build/'FCORE.BIN').read_bytes()
+-    assert len(core)==meta['resident_bytes'] and sha(core)==meta['resident_sha256']
++    assert len(core)==meta['resident_bytes']==370688
++    assert sha(core)==meta['resident_sha256']=='e13c88e38a85f3c982368a9857fa620bb3858def1f936871927da6e312dac9fe'
+     word=lambda pc:struct.unpack_from('<I',original,pc-0x80010000+2048)[0]
+     hooks={n:{'pc':pc,'words':[word(pc),word(pc+4)]}for n,pc in SITES.items()}
+     # Read the actual current contract; do not use historical v007 geometry.
+@@ -25,6 +26,7 @@
+     # 16KiB isolated append reservation, 15KiB code + 1KiB diagnostics/zero tail.
+     base=0x80200000+len(core);state=base+0x3c00;end=base+0x4000
+     assert end<=0x80800000 and end-0x80200000<=530160
++    assert {k:meta['symbols'][k] for k in ('status','session','custom_active','trial_fault')} == {'status':0x80256d70,'session':0x80259efc,'custom_active':0x80259ef8,'trial_fault':0x80259ef4}
+     enter=meta['symbols']['srwf_psf_enter_critical']
+     assert any(lo<=enter<hi for lo,hi in meta['code_ranges'])
+     # Native registrar wrapper and original dispatcher immutable entry evidence.

@@ -1,0 +1,36 @@
+--- base
++++ result
+@@ -15,15 +15,20 @@
+ sys.path.insert(0,str(PRIVATE/'native-entry-reconstruction/compact31'))
+ import disc_layout_compact as disc
+ 
+-APPROVED_SCOUT='e358e891c766f218a1acc8721e3b7da88e25af1d243e28437fcc300896b88c9d'
+-APPROVED_COMPOSITION='09e4a27682724e47b7080ab6204904710b3876e72d88cf494ae10dd79c36a29b'
+-APPROVED_CODEGEN='4d06e8baaf49ffbaa34a0086ba85613bf14124b9843b69682bf44f4417b03d5c'
++APPROVED_SCOUT='aa3931e37ef6f3b3b31a622cf63f39ab7a8a690fa26f0b4abc063928bbdb18d4'
++APPROVED_COMPOSITION='68d537c14df4129350512a76211c756a076034f270e4c941394e5ab7d2763e75'
++APPROVED_CODEGEN='f8a30f4ab936d3c697fc14ad584e8513d6bbc257c2d0cb59813a790e7fa06c06'
+ 
+ def main():
+     ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,required=True);args=ap.parse_args()
+     tests=json.loads((P/'test-report.json').read_text());composition=json.loads((P/'composition-report.json').read_text())
+-    assert tests['status']=='PASS_SYNTHETIC_GENERATED_MIPS_ORIGINAL_NATIVE'and tests['unittest_groups']==23
++    assert tests['status']=='PASS_SYNTHETIC_GENERATED_MIPS_ORIGINAL_NATIVE'and tests['unittest_groups']==26
+     assert composition['status']=='PASS_DRY_EXACT_COMPOSED_LOADER_INSTRUCTION_MODEL'
++    assert len(composition['cases'])==19 and composition['scalar_patch_count']==39
++    assert composition['resident_bytes']==387072 and composition['wrapper_code_data_bytes']==3172
++    for name,h in composition['source_sha256'].items():
++        source=(P/name) if name not in ('loader_index.py','test_loader.py') else (PRIVATE/'native-entry-reconstruction/loader'/name)
++        assert source.is_file() and sha(source.read_bytes())==h
+     for name,h in tests['source_sha256'].items():assert sha((P/name).read_bytes())==h
+     assert sha((P/'scout_codegen.py').read_bytes())==APPROVED_CODEGEN
+     original,template,meta,blob,a,hooks,m=inputs()
+@@ -44,7 +49,7 @@
+     assert r['files']['SRWFMOD.EXE;1']['sha256']==composition['wrapper_sha256']
+     assert r['files']['BGM.BIN;1']['sha256']==sha((DEFAULT_BUILD/'BGM.BIN').read_bytes())
+     args.out.mkdir(parents=True,exist_ok=False)
+-    dest=args.out/'SRWF_clock_scout_v2.bin'
++    dest=args.out/'SRWF_clock_scout_v3.bin'
+     with dest.open('xb')as f:
+         for lba in range(len(raw)//2352):f.write(patches.get(lba,raw[lba*2352:(lba+1)*2352]))
+     h=hashlib.sha256()

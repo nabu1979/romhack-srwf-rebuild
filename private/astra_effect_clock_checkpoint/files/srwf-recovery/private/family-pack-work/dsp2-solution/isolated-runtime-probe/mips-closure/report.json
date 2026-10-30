@@ -1,0 +1,436 @@
+{
+  "status": "PASS_RECONSTRUCTED_MIPS_I_OBJECT_CLOSURE",
+  "zig_sha256": "2317bbb91798556d9d0f38aabdac23db83f0979b25f767259ae474546724087c",
+  "flags": [
+    "-target",
+    "mipsel-freestanding",
+    "-mcpu=mips1",
+    "-msoft-float",
+    "-std=c11",
+    "-ffreestanding",
+    "-fno-builtin",
+    "-fno-stack-protector",
+    "-Os",
+    "-G0",
+    "-mno-abicalls",
+    "-fno-pic",
+    "-fno-unwind-tables",
+    "-fno-asynchronous-unwind-tables",
+    "-mno-check-zero-division",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-mllvm",
+    "-disable-mips-delay-filler"
+  ],
+  "objects": [
+    {
+      "source": "srwf-recovery/private/reconstruction-v5/src/common_player_v2.c",
+      "source_sha256": "6466ffdd7bde7655feece5c6af1cb4a20a8ca069ac5a611417518f6988451434",
+      "object_sha256": "173a09bcd94b00024835c79b57a7704e3eb738d5d7305abcd3aa9fbd254dd2ad",
+      "text": 2844,
+      "data": 0,
+      "bss": 0,
+      "undefined": [
+        "lp_init",
+        "lp_pause",
+        "lp_stop",
+        "lsp_init",
+        "lsp_step",
+        "lsp_stop",
+        "slc_init",
+        "slc_start_source",
+        "sln_init",
+        "sln_reap_calculated",
+        "slp2_native_bind",
+        "slp2_native_clock",
+        "slp2_native_init",
+        "slp2_native_refresh",
+        "sr_pin",
+        "sr_resident_validate_selected_locked"
+      ],
+      "executable_words": 699,
+      "nonfunction_alignment_trap_words": 0
+    },
+    {
+      "source": "srwf-recovery/private/astra-common-converter/immutable-bank-runtime/resident_bank.c",
+      "source_sha256": "5a3d84370a8e487b4a5f055647685fad3e92410514a6a0f1c86cd2bb716ced40",
+      "object_sha256": "5c7fd0967f90cfd4b4d6c3f39c051edf5789aa82df929caf04a9cbd9271c2f68",
+      "text": 7972,
+      "data": 0,
+      "bss": 14728,
+      "undefined": [
+        "sfl_open",
+        "sfsc_open",
+        "slc_init",
+        "slc_start_source",
+        "slm_validate",
+        "slp2_init",
+        "slp_init",
+        "sr_resolve",
+        "sr_validate",
+        "srwf_source_tempo_init"
+      ],
+      "executable_words": 1981,
+      "nonfunction_alignment_trap_words": 0
+    },
+    {
+      "source": "srwf-recovery/private/astra-common-converter/immutable-bank-runtime/layer_player.c",
+      "source_sha256": "8e6752f9491746a48e3133ca55f490b18eecbbc03e995aae38582e5e5c3ac920",
+      "object_sha256": "ceeed5b4b133921d5a5e2e3a8524121ec1b12093edc51f2218fbf1d200e2b5e7",
+      "text": 3092,
+      "data": 0,
+      "bss": 0,
+      "undefined": [
+        "lsp_init",
+        "lsp_step",
+        "lsp_stop",
+        "memcpy",
+        "sfl_open",
+        "slc_init",
+        "slc_start_source",
+        "sln_init",
+        "sln_refresh",
+        "slp_init",
+        "slp_native_bind",
+        "sr_pin",
+        "sr_release",
+        "sr_resident_validate_selected_locked",
+        "sr_validate"
+      ],
+      "executable_words": 761,
+      "nonfunction_alignment_trap_words": 0
+    },
+    {
+      "source": "srwf-recovery/private/timer-layer-strict-policy/layer_strict.c",
+      "source_sha256": "b4e8edc004c80f2e3a50fa307804d0eab2aebacec0f9c077844267cebb891b73",
+      "object_sha256": "fba5266e047349ff3b2a235406eb3f90e88320854a21383fd3efb0c3b25c45c8",
+      "text": 1548,
+      "data": 0,
+      "bss": 0,
+      "undefined": [
+        "slc_step",
+        "slc_stop",
+        "sln_cancel",
+        "sln_control",
+        "sln_off",
+        "sln_on"
+      ],
+      "executable_words": 375,
+      "nonfunction_alignment_trap_words": 0
+    },
+    {
+      "source": "srwf-recovery/private/astra-common-converter/immutable-bank-runtime/song_route.c",
+      "source_sha256": "d0f907fb2c40dbed207237f3ffe83dc33d5d1001c68918134cfc6fde873ec539",
+      "object_sha256": "a83e7c6468e378a1c68a9f0e8a9caf078cd739e1cb0d2aafcdff43ef1e857632",
+      "text": 1593,
+      "data": 0,
+      "bss": 0,
+      "undefined": [
+        "sfl_open",
+        "sfsc_open",
+        "slp_init"
+      ],
+      "executable_words": 380,
+      "nonfunction_alignment_trap_words": 0
+    },
+    {
+      "source": "srwf-code-recovery/driver/srwf_score_stream.c",
+      "source_sha256": "d66b1fa1523be82626a84b31f78e66c1f7c005215a77880c54762bde7b1d4b13",
+      "object_sha256": "b7d4defe2cd756aab365616466489a865ae812da44b5f530bdb70d0c4e6e359c",
+      "text": 1924,
+      "data": 0,
+      "bss": 0,
+      "undefined": [
+        "memcpy",
+        "memset"
+      ],
+      "executable_words": 459,
+      "nonfunction_alignment_trap_words": 0
+    },
+    {
+      "source": "srwf-recovery/private/reconstruction-v5/src/srwf_layer_native.c",
+      "source_sha256": "9c76358c5224fb9dc639a15614d8245911c7066205693ba6b33c639ad03b2b38",
+      "object_sha256": "408d06c10271e467b8a6ff74b2d764dc95b884e1f14c0676173f29a02e433b57",
+      "text": 6096,
+      "data": 0,
+      "bss": 0,
+      "undefined": [
+        "memcpy",
+        "snv_apply",
+        "snv_note_off",
+        "snv_note_on",
+        "snv_note_on_calculated",
+        "sov_stop_locked",
+        "srt_apply_locked",
+        "srt_owned_locked",
+        "srt_stop_capture_locked",
+        "svl_owned",
+        "svs_owned"
+      ],
+      "executable_words": 1512,
+      "nonfunction_alignment_trap_words": 0
+    },
+    {
+      "source": "srwf-recovery/private/astra-common-converter/runtime_lfo_player/srwf_layer_profile_native.c",
+      "source_sha256": "847519e7427cbd2105e93fdbd38f377b2a53308181fb480884c090690c3d8708",
+      "object_sha256": "f14336a67448f7b5bcb70dfe7ffacb37df218e113c30596b898b4cb2849df5e1",
+      "text": 548,
+      "data": 0,
+      "bss": 0,
+      "undefined": [
+        "sln_bind",
+        "sln_state_values",
+        "slp_control",
+        "slp_onset_mod",
+        "slp_values"
+      ],
+      "executable_words": 125,
+      "nonfunction_alignment_trap_words": 0
+    },
+    {
+      "source": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/lfo_player.c",
+      "source_sha256": "34099efcd5564b13d112bfc0fad191724439cc0cc49e4f2863bb827a4b28e17e",
+      "object_sha256": "adefe4a822b01b3dc156c243991de93a35a549c1a4ef4c6c7ec7d4badfd635f4",
+      "text": 4934,
+      "data": 0,
+      "bss": 0,
+      "undefined": [
+        "slfo_decode",
+        "slfo_period",
+        "slfo_sample",
+        "slfo_spu_pitch",
+        "slm_source",
+        "slm_validate",
+        "sln_bind",
+        "sln_calculated_values",
+        "sln_refresh_calculated",
+        "slp2_control",
+        "slp2_init",
+        "slp2_onset_mod",
+        "slp2_values_effect",
+        "slr_claim",
+        "slr_evaluate",
+        "slr_retire"
+      ],
+      "executable_words": 1216,
+      "nonfunction_alignment_trap_words": 0
+    },
+    {
+      "source": "srwf-recovery/private/astra-common-converter/runtime_lfo_native/srwf_native_voice.c",
+      "source_sha256": "54df9a52ef699cc3bb9268982c125b466917dcdd89879a2c3bb2c1cd527bb354",
+      "object_sha256": "00507c4225dc17d377c09aa81db0c8961dea1ca2f759ea78596794bbda7cb49d",
+      "text": 5088,
+      "data": 0,
+      "bss": 5,
+      "undefined": [
+        "sov_apply_locked",
+        "sov_stop_locked",
+        "svl_commit",
+        "svl_observe",
+        "svl_owned",
+        "svl_prepare",
+        "svs_claim",
+        "svs_owned"
+      ],
+      "executable_words": 1260,
+      "nonfunction_alignment_trap_words": 0
+    },
+    {
+      "source": "srwf-recovery/private/astra-common-converter/runtime_lfo/lfo_runtime.c",
+      "source_sha256": "25cbe5193823ff272ceadf5b7fe99fc6615ba04f66275047cf37f56462bb9938",
+      "object_sha256": "5da1bd7fb300524ca144cc1ce4cc52e12d7974a770490125f9b2ce872e5beb7a",
+      "text": 2436,
+      "data": 0,
+      "bss": 0,
+      "undefined": [
+        "slfo_advance",
+        "slfo_decode",
+        "slfo_period",
+        "slfo_sample",
+        "slfo_spu_pitch"
+      ],
+      "executable_words": 597,
+      "nonfunction_alignment_trap_words": 0
+    },
+    {
+      "source": "srwf-recovery/private/astra-common-converter/runtime_lfo/source_pitch.c",
+      "source_sha256": "2a82906ee22257f505dcfbbc461da389f0b46898c8b39004b4050f04f62a08d0",
+      "object_sha256": "a49a50c58d65f2028bcdce64069d306b820b65f4aae68954b708dc9947143655",
+      "text": 532,
+      "data": 0,
+      "bss": 0,
+      "undefined": [],
+      "executable_words": 121,
+      "nonfunction_alignment_trap_words": 0
+    },
+    {
+      "source": "srwf-recovery/private/astra-common-converter/runtime_lfo_bridge/source_metadata.c",
+      "source_sha256": "a228d99e6b68cdb15d2f0e4299ede837cbfc32f87a425a08b881203b645cdbc5",
+      "object_sha256": "c5649c2c08a9eb9b6586cc4c6949365aedcf18286b345f88c90902f64e3de2a5",
+      "text": 880,
+      "data": 0,
+      "bss": 0,
+      "undefined": [
+        "slfo_spu_pitch",
+        "srp_register"
+      ],
+      "executable_words": 208,
+      "nonfunction_alignment_trap_words": 0
+    },
+    {
+      "source": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/layer_profile_v2.c",
+      "source_sha256": "02a4f376582fb29c9fdcbf8cd18e5960e594a65c02d06fc89ed42b3fc4981275",
+      "object_sha256": "e751d7e2f66ae87217da40eca5a473c174be320d8062381366fa54dbbaaaff07",
+      "text": 4916,
+      "data": 0,
+      "bss": 0,
+      "undefined": [],
+      "executable_words": 1205,
+      "nonfunction_alignment_trap_words": 0
+    },
+    {
+      "source": "srwf-recovery/private/astra-common-converter/lfo/scsp_lfo.c",
+      "source_sha256": "0a1526f24c624bde65422dc675ca7133bdd036dabeeaf670f04fd2be8606f8de",
+      "object_sha256": "6d2fe1865f4ab65fc6040ac0dae67e7b1bc168ab9bf329e7a7e4f115297e0dde",
+      "text": 2192,
+      "data": 0,
+      "bss": 0,
+      "undefined": [],
+      "executable_words": 536,
+      "nonfunction_alignment_trap_words": 0
+    },
+    {
+      "source": "srwf-code-recovery/driver/srwf_voice_lease.c",
+      "source_sha256": "67d8ad40255edbe9f9e2b0a8bd99857cf29bf2b8cac7b815996c3b8c10f5e23b",
+      "object_sha256": "73cca7ad411fc138421e18b609b2bee45a1b4a56112ccb3488fee6a3ae087e97",
+      "text": 1832,
+      "data": 0,
+      "bss": 0,
+      "undefined": [],
+      "executable_words": 446,
+      "nonfunction_alignment_trap_words": 0
+    },
+    {
+      "source": "srwf-code-recovery/driver/srwf_voice_shadow.c",
+      "source_sha256": "5ae86b7c7bac8cf977d8c483a3cd202a939f967fd35133e2a93bd8abe67db574",
+      "object_sha256": "91c3daa21e54fa121495f22c98bd33b354e52c117f648b8210b16a18221b327e",
+      "text": 1480,
+      "data": 0,
+      "bss": 0,
+      "undefined": [],
+      "executable_words": 358,
+      "nonfunction_alignment_trap_words": 0
+    },
+    {
+      "source": "srwf-code-recovery/driver/srwf_owned_voice.c",
+      "source_sha256": "1a660140eab777e84a4e13b11f0d67e6b5357ce1b3d30f5c73313c85ce83ef8e",
+      "object_sha256": "c8ca653819ed954bedcea35e64c6e2fce38e8258fbc164efdd3613c8dfa78513",
+      "text": 1000,
+      "data": 0,
+      "bss": 0,
+      "undefined": [
+        "svl_observe",
+        "svl_owned",
+        "svs_apply",
+        "svs_owned"
+      ],
+      "executable_words": 238,
+      "nonfunction_alignment_trap_words": 0
+    },
+    {
+      "source": "srwf-code-recovery/driver/srwf_release_tail.c",
+      "source_sha256": "88951b9cbca553f262f5fbe162747e3a87ad2f116e675a617dcd6aa5979b2efc",
+      "object_sha256": "9ec72c36aa09a68bee203888c72aaf07ad3b67d0f5a8f8c72533f16c21a0aef3",
+      "text": 1560,
+      "data": 0,
+      "bss": 0,
+      "undefined": [
+        "memcpy",
+        "memset",
+        "sov_stop_locked",
+        "svl_owned",
+        "svs_owned"
+      ],
+      "executable_words": 378,
+      "nonfunction_alignment_trap_words": 0
+    },
+    {
+      "source": "srwf-code-recovery/driver/srwf_layer_profile.c",
+      "source_sha256": "fe903714a8b290704de10cc7b097be8e45bd0a1ef9c5c6e076ef0f5d2befa8bf",
+      "object_sha256": "a316c6ac31bf01d5aa68dfcb142375eaa2654dfc87f86927ee1ed4708e53d7fb",
+      "text": 3784,
+      "data": 0,
+      "bss": 0,
+      "undefined": [
+        "memcpy",
+        "memset"
+      ],
+      "executable_words": 914,
+      "nonfunction_alignment_trap_words": 0
+    },
+    {
+      "source": "srwf-code-recovery/driver/srwf_layer_stream.c",
+      "source_sha256": "8ee443d316b0b0a2f18553daaba93a6f01bd40902dbcce7b74ccf527d5a2c6ed",
+      "object_sha256": "b47c8d82d753ffc0399a4206b6b936fe951fb611926253df6768f9129adde45a",
+      "text": 2312,
+      "data": 0,
+      "bss": 0,
+      "undefined": [
+        "memcpy",
+        "memset"
+      ],
+      "executable_words": 556,
+      "nonfunction_alignment_trap_words": 0
+    },
+    {
+      "source": "srwf-code-recovery/driver/srwf_layer_clock.c",
+      "source_sha256": "6a9ecec35f898cf7471acb5ef871067efa8705144416576d8e2111e1ce8922d8",
+      "object_sha256": "c44a186e5a1c0f37d4b8da41bba06ca0f036db67ce24fe8d6fffde855824f1f0",
+      "text": 7048,
+      "data": 0,
+      "bss": 0,
+      "undefined": [
+        "memcpy",
+        "sfl_begin",
+        "sfl_next",
+        "sfl_open",
+        "srwf_source_tempo_init",
+        "srwf_source_tempo_step"
+      ],
+      "executable_words": 1750,
+      "nonfunction_alignment_trap_words": 0
+    },
+    {
+      "source": "srwf-code-recovery/driver/srwf_source_tempo.c",
+      "source_sha256": "60ad1b54c4eb0e7b9837e2d1a5fda1e5042a5537bb708696762cb5d332cd0daf",
+      "object_sha256": "d232bccbf388a7767f0b245db00cfc14a8796d9deec17f103b3e0fef55510469",
+      "text": 784,
+      "data": 0,
+      "bss": 0,
+      "undefined": [],
+      "executable_words": 184,
+      "nonfunction_alignment_trap_words": 0
+    },
+    {
+      "source": "srwf-code-recovery/driver/srwf_freestanding.c",
+      "source_sha256": "e1b3cbc9b100f5e76270cec46a051b013c3e7a9b6386e179156b0ed8e7c16fe3",
+      "object_sha256": "3411029a6207de99de3cf90e6e64f6d189e9646217cacc9635a9eac62e9293ee",
+      "text": 148,
+      "data": 0,
+      "bss": 0,
+      "undefined": [],
+      "executable_words": 25,
+      "nonfunction_alignment_trap_words": 0
+    }
+  ],
+  "text": 66543,
+  "data": 0,
+  "bss": 14733,
+  "remaining_external_symbols": [],
+  "limits": [
+    "No native game-entry/loader/media link or GUI playback.",
+    "MIPS opcode closure is not execution/cycle evidence; veneers tested separately.",
+    "Delay-slot filling explicitly disabled to preserve examined MIPS-I load-delay policy."
+  ]
+}

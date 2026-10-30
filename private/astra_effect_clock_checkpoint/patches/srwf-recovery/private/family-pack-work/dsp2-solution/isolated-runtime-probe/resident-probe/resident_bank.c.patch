@@ -1,0 +1,108 @@
+--- base
++++ result
+@@ -7,6 +7,11 @@
+  const struct sr_resident_entry *entries;
+  uint32_t count,generation,policy,range_count;uint8_t build_id[32];
+  struct sr_resident_range ranges[SR_RESIDENT_MAX_RANGES];
++ const struct sr_resident_effect_link *effect_links;
++ struct sr_resident_effect_link effect_link[SR_RESIDENT_MAX_SONGS];
++ struct slp2_effect effect_header[SR_RESIDENT_MAX_SONGS];
++ struct slp2_effect_entry effect_rows[SR_RESIDENT_EFFECT_MAX_ROWS];
++ uint16_t effect_offset[SR_RESIDENT_MAX_SONGS];uint32_t effect_row_count;
+  struct sr_resident_entry links[SR_RESIDENT_MAX_SONGS];
+  struct sr_song song[SR_RESIDENT_MAX_SONGS];struct lp_assets assets[SR_RESIDENT_MAX_SONGS];
+  struct slp_profile profiles[SR_RESIDENT_MAX_SONGS];
+@@ -70,7 +75,7 @@
+   const struct slp_region*p=s->profile->regions+i;const struct sln_region*m=a->mapping+i;
+   if(s->regions[i].program!=p->program||s->regions[i].sample!=p->sample||m->source_program!=p->program||m->sample!=p->sample||m->key_low!=p->low||m->key_high!=p->high)return SR_INVALID;
+   for(ch=0;ch<16;ch++)if(m->native_program[ch]<-1||m->native_program[ch]>127)return SR_INVALID;
+-  if(t->policy==SR_RESIDENT_SOURCE_PROFILE_V2&&slm_validate(e->source_metadata+i,p))return SR_INVALID;
++  if(t->policy!=SR_RESIDENT_LEGACY_PROFILE&&slm_validate(e->source_metadata+i,p))return SR_INVALID;
+  }
+  if(a->steady&&sfl_open(&w->steady,a->steady,a->steady_size,s->programs,s->samples,s->regions,s->region_count))return SR_INVALID;
+  if(!a->steady&&(a->steady_size||a->steady_count||a->steady_silent_count))return SR_INVALID;
+@@ -78,10 +83,23 @@
+  slc_init(&w->next);
+  return slc_start_source(&w->next,&w->first,a->steady?&w->steady:0,a->first_groups,a->first_count,a->steady_groups,a->steady_count,a->first_silent,a->first_silent_count,a->steady_silent,a->steady_silent_count,a->tempo,a->initial_note_q8,0,io,&g)?SR_INVALID:0;
+ }
++static int effect_row_equal(const struct slp2_effect_entry*a,const struct slp2_effect_entry*b){
++ return a->left_q16==b->left_q16&&a->right_q16==b->right_q16&&a->active==b->active&&a->expected_pan==b->expected_pan&&a->minimum_tl==b->minimum_tl;
++}
++static int effect_links_match(const struct sr_resident_ticket*t){
++ uint32_t i,j;if(t->policy!=SR_RESIDENT_SOURCE_PROFILE_V2_EFFECT)return 1;
++ for(i=0;i<t->count;i++){
++  const struct sr_resident_effect_link *x=t->effect_links+i,*old=t->effect_link+i;const struct slp2_effect*f=x->effect,*h=t->effect_header+i;
++  if(x->song!=old->song||f!=old->effect)return 0;if(!f)continue;
++  if(f->entries!=h->entries||f->count!=h->count||f->policy!=h->policy)return 0;
++  for(j=0;j<f->count;j++)if(!effect_row_equal(f->entries+j,t->effect_rows+t->effect_offset[i]+j))return 0;
++ }
++ return 1;
++}
+ static int identity(const struct sr_resident_ticket*t,const struct lp_player*p,const struct sr_bank*b,uint32_t g,uint32_t policy){
+  uint32_t i;
+  if(!t||t!=published||published!=&storage||p!=t->owner||b!=t->bank||g!=t->generation||policy!=t->policy)return 0;
+- if(b->songs!=t->songs||b->count!=t->count)return 0;
++ if(b->songs!=t->songs||b->count!=t->count||!effect_links_match(t))return 0;
+  for(i=0;i<t->count;i++){
+   const struct sr_resident_entry*e=t->links+i;
+   if(!link_equal(t->entries+i,e)||!song_equal(t->songs+i,t->song+i))return 0;
+@@ -90,9 +108,9 @@
+  }
+  return 1;
+ }
+-int sr_resident_boot_validate(struct lp_workspace*w,struct lp_player*p,const struct sr_bank*b,const struct sr_resident_entry*entries,const struct sr_resident_range*r,uint32_t count,uint32_t g,uint32_t policy,const uint8_t build[32],const struct sr_resident_ticket**out){
++static int boot(struct lp_workspace*w,struct lp_player*p,const struct sr_bank*b,const struct sr_resident_entry*entries,const struct sr_resident_effect_link*effects,const struct sr_resident_range*r,uint32_t count,uint32_t g,uint32_t policy,const uint8_t build[32],const struct sr_resident_ticket**out){
+  uint32_t i,j;unsigned any=0;int result=SR_INVALID;
+- if(!w||!p||!b||!entries||!r||!out||!build||!g||!count||count>SR_RESIDENT_MAX_RANGES||(policy!=SR_RESIDENT_LEGACY_PROFILE&&policy!=SR_RESIDENT_SOURCE_PROFILE_V2))return SR_INVALID;
++ if(!w||!p||!b||!entries||!r||!out||!build||!g||!count||count>SR_RESIDENT_MAX_RANGES||(policy!=SR_RESIDENT_LEGACY_PROFILE&&policy!=SR_RESIDENT_SOURCE_PROFILE_V2&&policy!=SR_RESIDENT_SOURCE_PROFILE_V2_EFFECT)||(policy==SR_RESIDENT_SOURCE_PROFILE_V2_EFFECT)!=(effects!=0))return SR_INVALID;
+  if(overlap(w,sizeof *w,p,sizeof *p))return SR_INVALID;
+  if(published||boot_busy||w->busy||p->selected.pinned||p->selected.generation||p->selected.bank||p->selected.song||p->active||p->fault||p->assets||p->native||!p->ops.close)return SR_BUSY;
+  for(i=0;i<32;i++)any|=build[i];if(!any)return SR_INVALID;
+@@ -107,6 +125,26 @@
+   if(entries[i].song!=b->songs+i||!ranges_for_entry(&storage,entries+i))goto done;
+   for(j=0;j<i;j++)if(b->songs[i].route_id==b->songs[j].route_id)goto done;
+  }
++ /* Validate all effect descriptors, row spans and domains before publication.
++  * Total snapshot is bounded, independent of untrusted count arithmetic. */
++ storage.effect_row_count=0;storage.effect_links=effects;
++ if(effects){
++  unsigned any_effect=0;
++  if(!ARRAY(&storage,effects,b->count,struct sr_resident_effect_link))goto done;
++  for(i=0;i<b->count;i++){
++   const struct slp2_effect*f=effects[i].effect;uint32_t n;unsigned active=0;
++   if(effects[i].song!=b->songs+i)goto done;
++   storage.effect_offset[i]=(uint16_t)storage.effect_row_count;
++   if(!f)continue;any_effect=1;
++   if(!OBJECT(&storage,f,struct slp2_effect)||f->policy!=SLP2_EFFECT_LINEAR_MATRIX_V1||!f->count||f->count!=entries[i].song->region_count||f->count>SR_RESIDENT_EFFECT_MAX_ROWS-storage.effect_row_count||!ARRAY(&storage,f->entries,f->count,struct slp2_effect_entry))goto done;
++   for(n=0;n<f->count;n++){const struct slp2_effect_entry*x=f->entries+n;
++    if(x->active>1||(x->active&&(x->expected_pan>31||x->left_q16>22860000u||x->right_q16>22860000u)))goto done;
++    active|=x->active;copy(storage.effect_rows+storage.effect_row_count+n,x,sizeof *x);
++   }
++   if(!active)goto done;storage.effect_row_count+=f->count;
++  }
++  if(!any_effect)goto done;
++ }
+  /* Preserve old bank validator semantics for legacy-profile policy exactly. */
+  if(policy==SR_RESIDENT_LEGACY_PROFILE&&sr_validate(b))goto done;
+  for(i=0;i<b->count;i++)if(validate_one(w,&storage,entries+i))goto done;
+@@ -115,9 +153,20 @@
+   const struct sr_resident_entry*e=entries+i;copy(storage.links+i,e,sizeof *e);copy(storage.song+i,e->song,sizeof *e->song);
+   if(e->assets){copy(storage.assets+i,e->assets,sizeof *e->assets);copy(storage.profiles+i,e->song->profile,sizeof *e->song->profile);copy(storage.tempos+i,e->assets->tempo,sizeof *e->assets->tempo);}
+   if(e->source_tables)copy(storage.tables+i,e->source_tables,sizeof *e->source_tables);
++  if(effects){copy(storage.effect_link+i,effects+i,sizeof *effects);if(effects[i].effect)copy(storage.effect_header+i,effects[i].effect,sizeof *effects[i].effect);}
+  }
+  published=&storage;*out=published;result=0;
+  done:w->busy=0;boot_busy=0;return result;
++}
++int sr_resident_boot_validate(struct lp_workspace*w,struct lp_player*p,const struct sr_bank*b,const struct sr_resident_entry*e,const struct sr_resident_range*r,uint32_t n,uint32_t g,uint32_t policy,const uint8_t build[32],const struct sr_resident_ticket**out){
++ return boot(w,p,b,e,0,r,n,g,policy,build,out);
++}
++int sr_resident_boot_validate_effect(struct lp_workspace*w,struct lp_player*p,const struct sr_bank*b,const struct sr_resident_entry*e,const struct sr_resident_effect_link*x,const struct sr_resident_range*r,uint32_t n,uint32_t g,const uint8_t build[32],const struct sr_resident_ticket**out){
++ return boot(w,p,b,e,x,r,n,g,SR_RESIDENT_SOURCE_PROFILE_V2_EFFECT,build,out);
++}
++int sr_resident_effect_selected_locked(struct lp_workspace*w,const struct sr_resident_ticket*t,const struct lp_player*p,const struct sr_bank*b,const struct sr_song*s,uint32_t g,const struct slp2_effect**out){
++ uint32_t i;if(!w||w->busy!=1||!out||!identity(t,p,b,g,SR_RESIDENT_SOURCE_PROFILE_V2_EFFECT))return SR_INVALID;
++ for(i=0;i<t->count;i++)if(s==t->songs+i){*out=t->effect_link[i].effect;return 0;}return SR_INVALID;
+ }
+ int sr_resident_validate_selected_locked(struct lp_workspace*w,const struct sr_resident_ticket*t,const struct lp_player*p,const struct sr_bank*b,const struct sr_song*s,const struct lp_assets*a,uint32_t g,uint32_t policy,struct sr_resident_entry*out){
+  uint32_t i;if(!w||!p||overlap(w,sizeof *w,p,sizeof *p)||w->busy!=1||!out||!identity(t,p,b,g,policy))return SR_INVALID;

@@ -1,0 +1,56 @@
+{
+  "status": "PRIVATE_CHECKER_AND_SIDECAR_INDEPENDENTLY_REVIEWED_BOUNDED_DIAGNOSTIC_GO",
+  "certificate_sha256": "5e686c1aa8e97bdf7fda588d9e2a2ee85f6ee39ce206fd9ce7ebba23b29e6843",
+  "python_tests": 24,
+  "optimized_python_tests": 24,
+  "strict_c99_generated_sidecar_compile": "PASS",
+  "canonical_default_admission_changed": false,
+  "private_only": true,
+  "files": {
+    "checked_dsp2.py": {
+      "bytes": 33645,
+      "sha256": "524e0ba69af3f3a11acbe3417ac785758ffcd47a2f45ae8016feca1a833e25b6"
+    },
+    "test_checked_dsp2.py": {
+      "bytes": 10356,
+      "sha256": "817756140c7cd7120570afb813f2c8da038ae583e6b15ed3a1bfd66eda3ae95d"
+    },
+    "README.md": {
+      "bytes": 7418,
+      "sha256": "da3a04c8fa08c7d1c62053c9d50fde93a752d23d399083c2eb9d7d1aec96a242"
+    },
+    "STATUS.md": {
+      "bytes": 3020,
+      "sha256": "b1269ff6b1c16bd91914a680ee77b0d278a0ad4423e165ce4f7717f83b650bb1"
+    },
+    "contract.example.json": {
+      "bytes": 642,
+      "sha256": "4c4d852bff68ca46311b457a8278dd95b8433cf3ebd5bdaed578c9249666bf81"
+    },
+    "tests.log": {
+      "bytes": 2640,
+      "sha256": "a06a4f6170af466a3856536f1cff6b5c1cfc9636e15b7ec82c477d0d14256480"
+    },
+    "tests-O.log": {
+      "bytes": 2640,
+      "sha256": "14381ba0943b06fec3dbdf8fae9ba7bff01972128711196a843fa730dd539650"
+    },
+    "generated-private/certificate.json": {
+      "bytes": 13954,
+      "sha256": "796d04407dbe4788e6aa87dc97940c4260cf3647d13bf176b732c83cb8bf8b30"
+    },
+    "generated-private/effect-sidecar.c": {
+      "bytes": 976,
+      "sha256": "8583f07fec122c6c70f0a6fcbe687f66815dd80090d3a19595281ccadc43d6d2"
+    },
+    "generated-private/effect-sidecar.o": {
+      "bytes": 1472,
+      "sha256": "868acaaca92802f862f2f94f1615c19d1c311cdfb7a90786adebd4cb32914f17"
+    }
+  },
+  "independent_review": {
+    "path": "../INDEPENDENT_DIAGNOSTIC_CHAIN_REVIEW.md",
+    "scope": "One bounded private local diagnostic; not default/audio/physical timing admission",
+    "final_domain_contract_rejection_and_cli_reproducibility": "PASS"
+  }
+}

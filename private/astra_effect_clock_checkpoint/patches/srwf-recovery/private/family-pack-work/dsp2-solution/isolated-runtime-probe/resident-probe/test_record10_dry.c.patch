@@ -1,0 +1,15 @@
+--- base
++++ result
+@@ -100,10 +100,10 @@
+  for(i=0;i<24;i++){initial[i].counter=(uint8_t)(i*11);initial[i].timer=(uint16_t)(i+1);}
+  assert(!slr_init(&pool,0,initial,words));svl_init(&leases);assert(!svl_session(&leases,1));assert(!svs_init(&shadows,records,sizeof records,shadow,sizeof shadow,dirty,sizeof dirty));assert(!svs_generation(&shadows,1));assert(!sov_masks_init(&masks,kon,4,kof,4));context[0x26]=1;snv_observer_bind(&leases);assert(!snv_init(&native,&leases,&shadows,masks,api,context,1,2,1));
+  assert(!lp2_init(&player,(struct lp_ops){0,no_start,no_step,no_stop,unbind,close_},&pool));range.base=__start_srconst;range.bytes=(uint32_t)(__stop_srconst-__start_srconst);
+- assert(!sr_resident_boot_validate_effect(&work.base,&player.base,&technical_bank,catalog_entries,catalog_effect_links,&range,1,1,build,&ticket));assert(technical_bank.count==6);
++ assert(!sr_resident_boot_validate(&work.base,&player.base,&technical_bank,catalog_entries,&range,1,1,SR_RESIDENT_SOURCE_PROFILE_V2,build,&ticket));assert(technical_bank.count==6);
+  for(r=3;r<4;r++){
+   const struct sr_resident_entry*e=catalog_entries+r;first_calls=calls;first_closes=closes;first_stolen=player.base.layer.stolen;source_steps=paused=0;callback_index=0;event_hash=native_hash=value_hash=state_hash=SEED;offs=cancels=value_changes=value_calls=0;memset(events,0,sizeof events);memset(applied,0,sizeof applied);
+-  assert(e->song->route_id==10);assert(lp2_start(&work,&player,ticket,&technical_bank,e->song,e->assets,1,&native,now)==LP_INVALID);assert(!lp2_start_effect(&work,&player,ticket,&technical_bank,e->song,e->assets,1,&native,now));assert(player.bridge.effect==&record_effect);g=player.base.selected.generation;assert(g==1&&!sln_tail_mode(&player.base.layer,1));
++  assert(e->song->route_id==10);assert(lp2_start_effect(&work,&player,ticket,&technical_bank,e->song,e->assets,1,&native,now)==LP_INVALID);assert(!lp2_start(&work,&player,ticket,&technical_bank,e->song,e->assets,1,&native,now));assert(!player.bridge.effect);g=player.base.selected.generation;assert(g==1&&!sln_tail_mode(&player.base.layer,1));
+   for(callback_index=0;callback_index<limit;callback_index++){
+    /* Existing nominal native cadence, with a globally retained fraction:
+     * 44100 / (88 * 60) source steps per 735 output samples. This still

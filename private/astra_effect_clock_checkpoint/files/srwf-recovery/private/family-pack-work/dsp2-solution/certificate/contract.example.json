@@ -1,0 +1,17 @@
+{
+  "policy": "checked_memoryless_dsp_linear_matrix_v1",
+  "mixer_bank": 0,
+  "return2_level": 7,
+  "return2_pan": 0,
+  "host_override_returns_0_through_4": true,
+  "sequence_volume_max": 128,
+  "bus2_input_scope": "BGM_only",
+  "order": "total_serialized_note_controller_order_v1",
+  "endpoint_error_samples": 4410,
+  "timeline": "one_global_shift_per_continuous_segment",
+  "bounded_dispatches": "all_score_note_controller_program_bend_and_derived_KOFF",
+  "clock_domain": "original_source_SCSP_EG_and_score_44100Hz_samples",
+  "external_mixer_program_bank_tempo_volume_changes": false,
+  "missed_koff": false,
+  "unbounded_pause": false
+}

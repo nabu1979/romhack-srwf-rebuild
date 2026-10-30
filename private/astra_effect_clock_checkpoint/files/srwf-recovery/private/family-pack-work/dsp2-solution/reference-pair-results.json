@@ -1,0 +1,161 @@
+{
+  "status": "PASS_FINITE_ORIGINAL_DRIVER_DSP2_RETURN_PAIR_NOT_TARGET_ACCEPTANCE",
+  "inputs": {
+    "/workspace/scratch/879b949cdddc/srwf-recovery/private/ss31-reference-recovery/toolchain/build/ssf_reference_harness": "0fa3e049b3ef8cacf34c6f82db4a12047a2bda648c763637a66ac2abfe7044ff",
+    "/workspace/scratch/879b949cdddc/srwf-recovery/private/ss31-reference-recovery/toolchain/niekvlessert-ssfplay_tools-a28e0d7/mednafen/src/ss/scsp.inc": "18cde759943a765a3466bac6724a363d4b225551e158df4200b5ff775615a243",
+    "/workspace/scratch/879b949cdddc/srwf-recovery/private/ss31-reference-recovery/srwf-work/private/inputs/ss-f/files/BGM.BIN": "97730ba414106bc115bc431be096371562e403b5214b3334d44b2acd424b7131",
+    "/workspace/scratch/879b949cdddc/srwf-recovery/private/ss31-reference-recovery/srwf-work/private/inputs/ss-f/files/SDDRVS.TSK": "59301df626b9d2ed95f6dfe2ea7a9241f3602338cda00012bda6b8b397a76da8",
+    "/workspace/scratch/879b949cdddc/srwf-recovery/private/ss31-reference-recovery/srwf-work/private/inputs/ss-f/files/0": "a7e9a648641d728dcf6f60a778d6a1e5ccfebc77c92a0d3fd64cbcd5f19db409"
+  },
+  "profile": "Original bank0 mixer with five original command88 overrides; no commonSE0; not fullgame/hardware",
+  "records": {
+    "full": {
+      "seconds": 20,
+      "wall_seconds": 2.3358294450008543,
+      "preroll_frames": 45423,
+      "peak": 27648,
+      "rms": 7216.822652520388,
+      "clipped_samples": 0,
+      "final_returns": [
+        224,
+        224,
+        224,
+        224,
+        224,
+        224
+      ],
+      "positive_barriers": 614,
+      "mute_violation_observations": 0,
+      "files": {
+        "registers.csv": {
+          "bytes": 1443303,
+          "sha256": "fc489c162b96374964225e22acf8436a7f9a4dbee132d5d150a1d3a0d186e07d"
+        },
+        "harness.json": {
+          "bytes": 592412,
+          "sha256": "420c3a0b944ce2ab3f615b660eedb657fa2b6403d292c7efdc647d517b515c65"
+        },
+        "audio.wav": {
+          "bytes": 3528044,
+          "sha256": "b88f7723eee0f13bdf7600448650c63e67f428c777853e6f4cbf7302e06277c9"
+        },
+        "plan.bin": {
+          "bytes": 22400,
+          "sha256": "5f0f669df76a7b67a58a1cca41434b9892a2b461cb3b50c9422898e95103f70c"
+        },
+        "render.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "return2-muted": {
+      "seconds": 20,
+      "wall_seconds": 2.3359045760007575,
+      "preroll_frames": 45423,
+      "peak": 27648,
+      "rms": 7195.279092882435,
+      "clipped_samples": 0,
+      "final_returns": [
+        224,
+        224,
+        0,
+        224,
+        224,
+        224
+      ],
+      "positive_barriers": 614,
+      "mute_violation_observations": 0,
+      "files": {
+        "registers.csv": {
+          "bytes": 1443303,
+          "sha256": "fc489c162b96374964225e22acf8436a7f9a4dbee132d5d150a1d3a0d186e07d"
+        },
+        "harness.json": {
+          "bytes": 592398,
+          "sha256": "b1a13341807cb0f13310c9b26c14399a7bb17c4025132ec7c0715144727d1d37"
+        },
+        "audio.wav": {
+          "bytes": 3528044,
+          "sha256": "f159eceacdecee20769fbde73f6788f110ca5fd3206854b1bb492d9c31bf228c"
+        },
+        "plan.bin": {
+          "bytes": 22412,
+          "sha256": "f151913530aa80c1da3044ba5752da440b218fba9b303f7bed4b317bfe689065"
+        },
+        "render.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  },
+  "windows": [
+    {
+      "start": 0,
+      "end": 2,
+      "full_rms": 7175.6785170783105,
+      "return2_muted_rms": 7005.7536941001545,
+      "difference_rms": 1525.7488635171285,
+      "difference_peak": 7046,
+      "sample_equal_fraction": 0.14348072562358277,
+      "difference_lr_max": 772
+    },
+    {
+      "start": 2,
+      "end": 8,
+      "full_rms": 7817.346954284804,
+      "return2_muted_rms": 7815.662177441019,
+      "difference_rms": 182.39166158620125,
+      "difference_peak": 589,
+      "sample_equal_fraction": 0.8106273620559334,
+      "difference_lr_max": 589
+    },
+    {
+      "start": 8,
+      "end": 12,
+      "full_rms": 7853.70840406528,
+      "return2_muted_rms": 7844.355124945667,
+      "difference_rms": 375.8260620516272,
+      "difference_peak": 3299,
+      "sample_equal_fraction": 0.624124149659864,
+      "difference_lr_max": 1252
+    },
+    {
+      "start": 12,
+      "end": 16,
+      "full_rms": 7170.7291764751935,
+      "return2_muted_rms": 7161.028729019721,
+      "difference_rms": 422.09224057997454,
+      "difference_peak": 2713,
+      "sample_equal_fraction": 0.45971655328798183,
+      "difference_lr_max": 799
+    },
+    {
+      "start": 16,
+      "end": 20,
+      "full_rms": 5468.18088357457,
+      "return2_muted_rms": 5466.151390075671,
+      "difference_rms": 133.98099111711937,
+      "difference_peak": 988,
+      "sample_equal_fraction": 0.673860544217687,
+      "difference_lr_max": 1
+    },
+    {
+      "start": 0,
+      "end": 20,
+      "full_rms": 7216.822652520388,
+      "return2_muted_rms": 7195.279092882435,
+      "difference_rms": 556.9942313959724,
+      "difference_peak": 7046,
+      "sample_equal_fraction": 0.6090765306122449,
+      "difference_lr_max": 1252
+    }
+  ],
+  "limits": [
+    "Return2 subtraction measures its contribution only when final mixing does not clip",
+    "No gain normalization/timewarp/per-event shift",
+    "Source timing/voice allocation, not target playback",
+    "All audio/derived score/register arrays private; canonical admission unchanged"
+  ]
+}

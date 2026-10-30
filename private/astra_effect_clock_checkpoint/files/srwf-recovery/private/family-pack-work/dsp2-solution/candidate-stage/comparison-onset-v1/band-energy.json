@@ -1,0 +1,129 @@
+{
+  "status": "FIXED_WINDOW_BAND_ENERGY_NOT_ISOLATED_STEM_OR_QUALITY_PASS",
+  "bands": [
+    {
+      "window_seconds": [
+        0,
+        2
+      ],
+      "bands_hz": [
+        [
+          0,
+          125
+        ],
+        [
+          125,
+          500
+        ],
+        [
+          500,
+          2000
+        ],
+        [
+          2000,
+          8000
+        ],
+        [
+          8000,
+          22051
+        ]
+      ],
+      "band_rms": {
+        "source_full": [
+          6790.114706751389,
+          2240.986130377859,
+          458.26603630886177,
+          382.7676464321737,
+          78.52886018714999
+        ],
+        "source_muted": [
+          6711.421679247111,
+          1956.6500789375891,
+          257.4418742431966,
+          374.2685494821538,
+          50.70570557703638
+        ],
+        "matrix": [
+          4917.979231477906,
+          1419.2798449210688,
+          289.91973411497713,
+          221.18971063838467,
+          13.45800194138212
+        ],
+        "dry": [
+          4816.449621491412,
+          1188.8442515775985,
+          186.93700701742725,
+          235.6935584491436,
+          25.715690690706513
+        ]
+      }
+    },
+    {
+      "window_seconds": [
+        8,
+        12
+      ],
+      "bands_hz": [
+        [
+          0,
+          125
+        ],
+        [
+          125,
+          500
+        ],
+        [
+          500,
+          2000
+        ],
+        [
+          2000,
+          8000
+        ],
+        [
+          8000,
+          22051
+        ]
+      ],
+      "band_rms": {
+        "source_full": [
+          7270.930154022045,
+          2584.4468083114666,
+          903.7496826283734,
+          1015.7985233189727,
+          535.1027542438494
+        ],
+        "source_muted": [
+          7270.89865555039,
+          2584.5737560751004,
+          871.5243549465949,
+          970.9773376270361,
+          534.3845758761784
+        ],
+        "matrix": [
+          4930.599632272238,
+          1559.6291160235594,
+          365.92827641018187,
+          523.21394109122,
+          186.91574452921523
+        ],
+        "dry": [
+          4945.783824237458,
+          1571.9516715085242,
+          318.9974015543255,
+          480.909059569803,
+          186.30649618638284
+        ]
+      }
+    }
+  ],
+  "source_comparison": "/workspace/scratch/879b949cdddc/srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/comparison-onset-v1/comparison.json",
+  "method": "Parseval RMS in fixed frequency bands on raw PCM, no waveform gain adjustment or shift optimization",
+  "limits": [
+    "Independent target runs can differ in oscillator phase, interference and timing",
+    "Mixed full/dry changes are not isolated effect stems",
+    "Source pre-WAV SCSP clipping can affect subtraction",
+    "No perception, exact SCSP equivalence or quality acceptance claim"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "status": "DESCRIPTIVE_ENVELOPE_CORRELATIONS_NOT_ACCEPTANCE",
+  "results": [
+    {
+      "window_seconds": [
+        0,
+        2
+      ],
+      "source_full_vs_source_muted": 0.9965836428401093,
+      "matrix_vs_dry": 0.9290691084382205,
+      "source_full_vs_matrix": 0.9561295608596412,
+      "source_full_vs_dry": 0.9427266783593904,
+      "source_muted_vs_matrix": 0.9483748331427843,
+      "source_muted_vs_dry": 0.9469800520244771
+    },
+    {
+      "window_seconds": [
+        8,
+        12
+      ],
+      "source_full_vs_source_muted": 0.9999619463863656,
+      "matrix_vs_dry": 0.8842328124487412,
+      "source_full_vs_matrix": 0.7150663778811979,
+      "source_full_vs_dry": 0.8809882553534136,
+      "source_muted_vs_matrix": 0.7153995819383611,
+      "source_muted_vs_dry": 0.8813283010102498
+    },
+    {
+      "window_seconds": [
+        0,
+        20
+      ],
+      "source_full_vs_source_muted": 0.9992901394237113,
+      "matrix_vs_dry": 0.924224167799228,
+      "source_full_vs_matrix": 0.8081249724530025,
+      "source_full_vs_dry": 0.9012115077772822,
+      "source_muted_vs_matrix": 0.8057880773190802,
+      "source_muted_vs_dry": 0.9009036793724949
+    }
+  ],
+  "method": "Pearson correlation of 100ms raw PCM RMS envelopes, fixed single onset anchors; correlation is scale-invariant but audio samples are not gain-normalized",
+  "limits": [
+    "Separate captures not phase-locked, source/target clocks and thresholds differ",
+    "Envelope shape correlation cannot identify DSP2 effect or prove perceived fidelity",
+    "SCSP source clipping and existing target approximations remain"
+  ]
+}

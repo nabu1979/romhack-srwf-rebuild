@@ -1,0 +1,240 @@
+{
+  "aliases": [
+    {
+      "base": "srwf-recovery/private/native-entry-reconstruction/src/common_runtime.h",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/common_runtime.h",
+      "bytes": 675,
+      "sha256": "d1b3158c4fa682503f632d831408413b77306c9b9fea79c55532ec76b32266b0"
+    },
+    {
+      "base": "srwf-recovery/private/native-entry-reconstruction/src/common_runtime.c",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/common_runtime_dry.c",
+      "bytes": 4968,
+      "sha256": "225893fe12e8da983db7482ccc41c3ba42f8a86fa2650d2eed2e17d6d3d16b9f"
+    },
+    {
+      "base": "srwf-code-recovery/driver/test_layer_native.c",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/generated/test_layer_native.c",
+      "bytes": 8243,
+      "sha256": "026e9943459793276d9d139b2b92bf6bba14c0deb1e7138298a0cd2d6c0eadcb"
+    },
+    {
+      "base": "srwf-code-recovery/driver/test_layer_native.c",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/generated/adapter_fixture.c",
+      "bytes": 8243,
+      "sha256": "026e9943459793276d9d139b2b92bf6bba14c0deb1e7138298a0cd2d6c0eadcb"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/lfo/clock-scout/scout_fixture.py",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout-v3/scout_fixture.py",
+      "bytes": 6820,
+      "sha256": "49713898ed9c5b13d9201447c3287aa90c3b9c1230fef67fc51ac76b66f789a3"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/lfo/clock-scout/validate_composition.py",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout-v3/validate_composition.py",
+      "bytes": 4477,
+      "sha256": "c73ffc2c7cd24fb9cd81b616e5e819725bd0f14e48ff8bafab1ba3b8b2521c8f"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/lfo/clock-scout/build_scout.py",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout-v3/build_scout.py",
+      "bytes": 4647,
+      "sha256": "d1e7268808e3f1d1ef313d61ebf7d7713586fb520be2796be368329951ce460a"
+    }
+  ],
+  "transforms": [
+    {
+      "base": "srwf-recovery/private/astra-common-converter/runtime_profile/layer_profile_v2.h",
+      "base_sha256": "141ff08d61c9ced5ef793b07429d98df460192933073cea6b1f78b79cfc59760",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/layer_profile_v2.h",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/layer_profile_v2.h.patch",
+      "bytes": 1813,
+      "sha256": "9a9777250c531f3e9fa360a8c56807b83a404849fd74836412ec61a1eafded79"
+    },
+    {
+      "base": "srwf-recovery/private/astra-common-converter/runtime_profile/layer_profile_v2.c",
+      "base_sha256": "2a5fd99eba1f5dd7e4565433c300a8557d23908103272bcc005797cf1381b11d",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/layer_profile_v2.c",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/layer_profile_v2.c.patch",
+      "bytes": 7616,
+      "sha256": "02a4f376582fb29c9fdcbf8cd18e5960e594a65c02d06fc89ed42b3fc4981275"
+    },
+    {
+      "base": "srwf-recovery/private/astra-common-converter/runtime_lfo_player/lfo_player.h",
+      "base_sha256": "30a3bfb75e24bb5e160a4a22f415a5058ba306b9c634bec5b43ffc9b15c0baba",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/lfo_player.h",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/lfo_player.h.patch",
+      "bytes": 2461,
+      "sha256": "25ce6a31b53df78b94d7bc43308059e54d73f7310410c61ffca5aadffa08d61b"
+    },
+    {
+      "base": "srwf-recovery/private/astra-common-converter/runtime_lfo_player/lfo_player.c",
+      "base_sha256": "3d5f8317c9cc891786a21f6cace25c4462a68535043c094fedf8ce39933d9c26",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/lfo_player.c",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/lfo_player.c.patch",
+      "bytes": 8014,
+      "sha256": "34099efcd5564b13d112bfc0fad191724439cc0cc49e4f2863bb827a4b28e17e"
+    },
+    {
+      "base": "srwf-recovery/private/astra-common-converter/immutable-bank-runtime/resident_bank.c",
+      "base_sha256": "5a3d84370a8e487b4a5f055647685fad3e92410514a6a0f1c86cd2bb716ced40",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/resident_bank.c",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/resident_bank.c.patch",
+      "bytes": 17381,
+      "sha256": "ee464131728feb7f34f0fa4b245eef825cee33816f3206b53c390e9ea19e266c"
+    },
+    {
+      "base": "srwf-recovery/private/astra-common-converter/immutable-bank-runtime/resident_bank.h",
+      "base_sha256": "3bac3460d2d976dfadd8c51e430295eb29515ae42bf00b1146847d5397f440b4",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/resident_bank.h",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/resident_bank.h.patch",
+      "bytes": 4159,
+      "sha256": "74d076c4e2cc7cb5d10e836c22c4f1069548b1fa27c93b0542d02c2e8401eff1"
+    },
+    {
+      "base": "srwf-recovery/private/astra-common-converter/immutable-bank-runtime/resident_bank_internal.h",
+      "base_sha256": "2014e069549aeb39709e7dbe3cfcd13c0c6e175b09b6abf02007289d68c3c8bc",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/resident_bank_internal.h",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/resident_bank_internal.h.patch",
+      "bytes": 723,
+      "sha256": "9e5e8297cbc22535bbd95ff16077688c2dd44d0708e419941877743026d24c2d"
+    },
+    {
+      "base": "srwf-recovery/private/native-entry-reconstruction/src/common_player_v2.c",
+      "base_sha256": "6466ffdd7bde7655feece5c6af1cb4a20a8ca069ac5a611417518f6988451434",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/common_player_v2.c",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/common_player_v2.c.patch",
+      "bytes": 6615,
+      "sha256": "baf08301dfea7d4134bcbf48d18a2b31704308c6f39d2a467e722f2c9554e7cc"
+    },
+    {
+      "base": "srwf-recovery/private/native-entry-reconstruction/src/common_player_v2.h",
+      "base_sha256": "b5a9dae735cd1e12ff6e4502fc9bf4b65579891f736ef34da9ca3315c1210245",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/common_player_v2.h",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/common_player_v2.h.patch",
+      "bytes": 3283,
+      "sha256": "9155dfc7372836406134424868a6cc244a72bd44b96a423d6a2fe7444e86955d"
+    },
+    {
+      "base": "srwf-recovery/private/native-entry-reconstruction/src/common_runtime.c",
+      "base_sha256": "225893fe12e8da983db7482ccc41c3ba42f8a86fa2650d2eed2e17d6d3d16b9f",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/common_runtime.c",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/common_runtime.c.patch",
+      "bytes": 5050,
+      "sha256": "9909cacebbe42059b5950230618200888f5d8ce747c34edc7652f5d910f5c6e8"
+    },
+    {
+      "base": "srwf-recovery/private/astra-common-converter/runtime_lfo_player/test_player.c",
+      "base_sha256": "af690948008879e74c02f678d4f530566c1b38c4f22c3968380537083b6c34e0",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/test_player_effect.c",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/test_player_effect.c.patch",
+      "bytes": 13398,
+      "sha256": "f4dcd276afe9cabee62bef851dca637c78f9f3d2920d954b55f55d4685c42516"
+    },
+    {
+      "base": "srwf-recovery/private/astra-common-converter/common-player-v2/test_common_player.c",
+      "base_sha256": "e0b4f6951beb74f44998a9b6bcf873f8876273e8a38a6645b046e658cc0d4024",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/test_resident_effect.c",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/test_resident_effect.c.patch",
+      "bytes": 7309,
+      "sha256": "6caf81edae96c26f162a260880f779ad43032a8ff0eeeee0e9c6f2bcbce659ef"
+    },
+    {
+      "base": "srwf-recovery/private/reconstruction-v5/catalog-tests/catalog_diff.c",
+      "base_sha256": "7028c7dd16c4e954522cb5f97cdfaa4a068cd2a5c70dd04e831e5fa230248d0b",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/test_record10_catalog.c",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/test_record10_catalog.c.patch",
+      "bytes": 13556,
+      "sha256": "06f36b05834f4499ccea22ae5c8b425bab258dae83c4c82d928469a726484e86"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/test_record10_catalog.c",
+      "base_sha256": "06f36b05834f4499ccea22ae5c8b425bab258dae83c4c82d928469a726484e86",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/test_record10_dry.c",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/test_record10_dry.c.patch",
+      "bytes": 13543,
+      "sha256": "375346ad1b94cbff5def7fc73b0267051796bd41b6916562c996f643f35f9a88"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/link_candidate.py",
+      "base_sha256": "f2b5892d54ef98bef8ae70c12b0f1de0a656b33bb6d8fbbdd42fdd1147b08c57",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/link_control.py",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/link_control.py.patch",
+      "bytes": 9544,
+      "sha256": "c3975896707489055539d37c8a2feac09f69d9b94013b5f6ee51ba4d52267f15"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/lfo/clock-scout/scout_codegen.py",
+      "base_sha256": "4d06e8baaf49ffbaa34a0086ba85613bf14124b9843b69682bf44f4417b03d5c",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout-v3/scout_codegen.py",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/lfo/clock-scout-v3/scout_codegen.py.patch",
+      "bytes": 14873,
+      "sha256": "f8a30f4ab936d3c697fc14ad584e8513d6bbc257c2d0cb59813a790e7fa06c06"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/lfo/clock-scout/test_scout.py",
+      "base_sha256": "8569ab4deea5340da775fa0e0f8736fdaf4aa8c0afe3415c46115e540857e05f",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout-v3/test_scout.py",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/lfo/clock-scout-v3/test_scout.py.patch",
+      "bytes": 19310,
+      "sha256": "c78bad6c97c6ebfe92884b4f8c26976194fed9edcb7bf6baf8573879b08a8067"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/lfo/clock-scout/prepare_scout_media.py",
+      "base_sha256": "8cd5079d5828fb6f6f386f53ee8539a98621b2b76d099951de9667a4abf71bdf",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout-v3/prepare_scout_media.py",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/lfo/clock-scout-v3/prepare_scout_media.py.patch",
+      "bytes": 4836,
+      "sha256": "be08d57da62318e233b774686fcbc4c1c619a79587000a5129eac85c484d529e"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/lfo/clock-scout/scout_fixture.py",
+      "base_sha256": "49713898ed9c5b13d9201447c3287aa90c3b9c1230fef67fc51ac76b66f789a3",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout-v4/scout_fixture.py",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/lfo/clock-scout-v4/scout_fixture.py.patch",
+      "bytes": 6838,
+      "sha256": "350836c71ef67be23f386250a05f62744cfb561c3cdecefd53d9caa34bd991df"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/lfo/clock-scout/validate_composition.py",
+      "base_sha256": "c73ffc2c7cd24fb9cd81b616e5e819725bd0f14e48ff8bafab1ba3b8b2521c8f",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout-v4/validate_composition.py",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/lfo/clock-scout-v4/validate_composition.py.patch",
+      "bytes": 4545,
+      "sha256": "6ef1675ad2fa37db5dd906aa1def1c301f748b69a077a43bd95f75b587e7454b"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/lfo/clock-scout/build_scout.py",
+      "base_sha256": "d1e7268808e3f1d1ef313d61ebf7d7713586fb520be2796be368329951ce460a",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout-v4/build_scout.py",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/lfo/clock-scout-v4/build_scout.py.patch",
+      "bytes": 4922,
+      "sha256": "37f4e1cdad7211beb5b7caadea8792088fdf714f5fbbdeaf5aec82445ec12cd9"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/lfo/clock-scout/scout_codegen.py",
+      "base_sha256": "4d06e8baaf49ffbaa34a0086ba85613bf14124b9843b69682bf44f4417b03d5c",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout-v4/scout_codegen.py",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/lfo/clock-scout-v4/scout_codegen.py.patch",
+      "bytes": 16374,
+      "sha256": "c130b00f4b9eb2aaed8405d617537fdd8a921cd64c764380106a83b2c0ec380c"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/lfo/clock-scout/test_scout.py",
+      "base_sha256": "8569ab4deea5340da775fa0e0f8736fdaf4aa8c0afe3415c46115e540857e05f",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout-v4/test_scout.py",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/lfo/clock-scout-v4/test_scout.py.patch",
+      "bytes": 24634,
+      "sha256": "207337736a68a2f7a049a18968bebe7317496b0e013282599b136b2ec3b22cb2"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/lfo/clock-scout/prepare_scout_media.py",
+      "base_sha256": "8cd5079d5828fb6f6f386f53ee8539a98621b2b76d099951de9667a4abf71bdf",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout-v4/prepare_scout_media.py",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/lfo/clock-scout-v4/prepare_scout_media.py.patch",
+      "bytes": 4836,
+      "sha256": "865398fab450d46dc2518e665b634f95dd35a2b6ca63093630bededbcad7434e"
+    }
+  ]
+}

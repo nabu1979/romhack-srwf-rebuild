@@ -1,0 +1,650 @@
+{
+  "schema": "srwf-effect-clock-source-checkpoint-v1",
+  "status": "LOCAL_CANDIDATE_REQUIRES_EXPLICIT_PUBLICATION_APPROVAL",
+  "base_commit": "f48eaaec7ee2be2d54663142528b160395554387",
+  "manifest_excluded_from_files": true,
+  "files": [
+    {
+      "path": "BASE_SOURCE_REFERENCES.json",
+      "bytes": 82709,
+      "sha256": "513bcea485bbe4ce0a8277d3984c05f08e63801ac6858c481b48cbbd2e3f4ddc"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3268,
+      "sha256": "8fbb33119678e06bc7fe09954bb5b6a8953e2ccaff3c28996405862011737328"
+    },
+    {
+      "path": "RESTORE_VALIDATION.json",
+      "bytes": 937,
+      "sha256": "566714587b828742560666c322491b75416dfc1ee64502bc8588119fad72ae87"
+    },
+    {
+      "path": "SOURCE_TRANSFORMS.json",
+      "bytes": 15484,
+      "sha256": "dbb3c6f439a8bbdfa82336562eddfcae1cb8aede728c265a8c32af36c12ae0fa"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/DESIGN.md",
+      "bytes": 12760,
+      "sha256": "2717eb6f95a00515daaf089fb86ef011af5037ff7d2afbe5d2f007790dc71d0d",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/DESIGN.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/INDEPENDENT_DIAGNOSTIC_CHAIN_REVIEW.md",
+      "bytes": 9954,
+      "sha256": "46c2c8776651cd81130ae790cf42cc341945cd47ad35b897c56e8e18299073e2",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/INDEPENDENT_DIAGNOSTIC_CHAIN_REVIEW.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/INDEPENDENT_REVIEW.md",
+      "bytes": 5901,
+      "sha256": "66848d646e9f183e8351812ba0dde3543d388a049212363f5aa782ccbde33697",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/INDEPENDENT_REVIEW.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/analyze_transfer.py",
+      "bytes": 3303,
+      "sha256": "07853abc2e89f0a1397f6a5db8ee6bdf47d2cd4d3470baefc08e2ceb840987b1",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/analyze_transfer.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/bound_probe.py",
+      "bytes": 2033,
+      "sha256": "d7db0594db93dd0ccccff5d8ad0b757247dd64908fd28adfd4ba37affda01d9b",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/bound_probe.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/build_reference.py",
+      "bytes": 5698,
+      "sha256": "5ad705e32641df0b6c3cdd61c7600c53c421909166e8be3f7726b62768549893",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/build_reference.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/DSP2_AUDIO_COMPARISON.md",
+      "bytes": 6398,
+      "sha256": "9ea4a4755d2d011ad3eb4259ff8f042e0cd7e206360ff93adb10799a8155feac",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/DSP2_AUDIO_COMPARISON.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/GUI_HANDOFF.md",
+      "bytes": 6566,
+      "sha256": "f2740326424586bbcec70ae7deb3a1da83c5e2dcec890ba733ae14e146e2886d",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/GUI_HANDOFF.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/GUI_RUNTIME_RESULT.md",
+      "bytes": 3188,
+      "sha256": "14eb82163a4c40118ebf236c6d361e5859095e36522db29935b338a9b617db41",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/GUI_RUNTIME_RESULT.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/compare_band_energy.py",
+      "bytes": 2415,
+      "sha256": "f41263d19ec6f2f7bbc25c67509dd29ec2730878cc8c8d9cb3d91b10a33596a0",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/compare_band_energy.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/compare_diagnostic.py",
+      "bytes": 3612,
+      "sha256": "1e50b2b46299a660088f7da16bd94cdaa8937308be5fc153a5c8f7880f2b333e",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/compare_diagnostic.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/compare_envelope_shape.py",
+      "bytes": 2196,
+      "sha256": "cf838d62b3fb82f5a329b039f6ad57b1161a6b2ed46cfd24ed1da4215ef1071a",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/compare_envelope_shape.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/comparison-onset-v1/band-energy.json",
+      "bytes": 2854,
+      "sha256": "a0d6b91252f418be3d77771d45be82e9c5229a0b8ef787a362d38f6275bace07",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/comparison-onset-v1/band-energy.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/comparison-onset-v1/comparison.json",
+      "bytes": 6128,
+      "sha256": "a9d358f013b22c2af55d46bf399014449caa9e3b8cb1c17604bc5fd2e73f795e",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/comparison-onset-v1/comparison.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/comparison-onset-v1/envelope-shape.json",
+      "bytes": 1623,
+      "sha256": "8e4ae34a993d002b6446dc01b7ec3acdbe9576d0cbfcf42b1fac395779ac17db",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/comparison-onset-v1/envelope-shape.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/link-v6/link-report.json",
+      "bytes": 7751,
+      "sha256": "1ed6bcdffba0169d4dfc4751ef880afc422945893ebc5868b0617fb4fe25594a",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/link-v6/link-report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/link_candidate.py",
+      "bytes": 9419,
+      "sha256": "f2b5892d54ef98bef8ae70c12b0f1de0a656b33bb6d8fbbdd42fdd1147b08c57",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/link_candidate.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/loader-dry-v1/report.json",
+      "bytes": 6780,
+      "sha256": "48402a001b58460815c3ebff399310b8bdad47c7da1a70d1c169312c5518966c",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/loader-dry-v1/report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/loader-matrix-v1/report.json",
+      "bytes": 6783,
+      "sha256": "7194d46e770ced73c0b8e86531170475a7a821a7d02966abc8aa3021f0b093d3",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/loader-matrix-v1/report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/native-init-dry-v1/report.json",
+      "bytes": 637,
+      "sha256": "3ebf60a189cdc42ae80f67487ce3aaf1e2e16df80a5e078818787d4c75b96f5c",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/native-init-dry-v1/report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/native-init-matrix-v1/report.json",
+      "bytes": 640,
+      "sha256": "27ddd6e294986cdf816c696643ed66d3daa446752c462be7ddfdc7d73f8c5d4a",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/native-init-matrix-v1/report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/pair-sector-comparison.json",
+      "bytes": 621,
+      "sha256": "3615a17b070bc44fd3d52f2da4b6e8cc1a6d17a95ee58a55a76128ce0a6c2773",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/pair-sector-comparison.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/prepare_diagnostic_media.py",
+      "bytes": 9629,
+      "sha256": "9c2aaba43b8cb948f6fcd064bbb6af27f7afd0502571b4218218df25e7709609",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/prepare_diagnostic_media.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/stage_record.py",
+      "bytes": 4988,
+      "sha256": "bb13f5353fea2753ff836711f28ed32dbdb23146c79be10cbce57080a5a50b0f",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/stage_record.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/test_diagnostic_loader.py",
+      "bytes": 4571,
+      "sha256": "3bf3510ca05b0cf38e8fc1ec2c8dc373c4972201e0fa554882150483e236e98f",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/test_diagnostic_loader.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/test_diagnostic_native_init.py",
+      "bytes": 2348,
+      "sha256": "9dd0925b8972d034c6e1a118af4b390cea0b0c7eb95ab0ffd5896a09952cf6fd",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/test_diagnostic_native_init.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/verify_media_pair.py",
+      "bytes": 1899,
+      "sha256": "464f0cf40e84da9d70e349a508a0666a0c9337b36397f655e11a2edf5ef7e229",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/verify_media_pair.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/certificate/MANIFEST.json",
+      "bytes": 2039,
+      "sha256": "29b08eed40d5cb71c117355d20d3242a442b5d5d48a3293f0242eb0c1af12e77",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/certificate/MANIFEST.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/certificate/README.md",
+      "bytes": 7418,
+      "sha256": "da3a04c8fa08c7d1c62053c9d50fde93a752d23d399083c2eb9d7d1aec96a242",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/certificate/README.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/certificate/STATUS.md",
+      "bytes": 3020,
+      "sha256": "b1269ff6b1c16bd91914a680ee77b0d278a0ad4423e165ce4f7717f83b650bb1",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/certificate/STATUS.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/certificate/checked_dsp2.py",
+      "bytes": 33645,
+      "sha256": "524e0ba69af3f3a11acbe3417ac785758ffcd47a2f45ae8016feca1a833e25b6",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/certificate/checked_dsp2.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/certificate/contract.example.json",
+      "bytes": 642,
+      "sha256": "4c4d852bff68ca46311b457a8278dd95b8433cf3ebd5bdaed578c9249666bf81",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/certificate/contract.example.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/certificate/test_checked_dsp2.py",
+      "bytes": 10356,
+      "sha256": "817756140c7cd7120570afb813f2c8da038ae583e6b15ed3a1bfd66eda3ae95d",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/certificate/test_checked_dsp2.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/gain-matrix-test-results.json",
+      "bytes": 1801,
+      "sha256": "d64792a534a49e46c4c51bab008d47e636d5e162a51926eb8c7f85fe271a4760",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/gain-matrix-test-results.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/gain_matrix_probe.c",
+      "bytes": 1516,
+      "sha256": "dae3116a97ec7afb872b60006dfeb44f36a3a55319706dbd517cfb86823d4719",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/gain_matrix_probe.c"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/interval-bound-results.json",
+      "bytes": 10145,
+      "sha256": "a1d6c59200a404e5b1a286c988716f8165c5644a83218d9f8ed121fd552f42ae",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/interval-bound-results.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/interval_bound.py",
+      "bytes": 9350,
+      "sha256": "65acafdf345bec75e9d3f7fd59d3f68dbdf4c4f69230a5d9c37a7a12737a0273",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/interval_bound.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/INDEPENDENT_RUNTIME_REVIEW.md",
+      "bytes": 5157,
+      "sha256": "d0d15818d2b37a6e25ef284cf47d46f2f8d2e4abfeafaf75b4be9e4ebe496b78",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/INDEPENDENT_RUNTIME_REVIEW.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/STATUS.md",
+      "bytes": 11185,
+      "sha256": "1b15057fce57b05e4e8e7ad8ba4599464cc661c168ddd5205d8d2e7f8759b3b1",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/STATUS.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/all65-legacy-run-v2/verification.json",
+      "bytes": 80195,
+      "sha256": "d020a2730fce60c86cee23975f324ff85826b559931326b820d055ec093512c4",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/all65-legacy-run-v2/verification.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/early_control_bound.py",
+      "bytes": 1136,
+      "sha256": "0e6f8efd5efa902397b98a2069a7f7cc9a2685e55883f92c26741673e392a4e1",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/early_control_bound.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/legacy-common-test/results.json",
+      "bytes": 258,
+      "sha256": "80d65aed26c34062dde0fbfe85fe635f035b069583a4d4c8176e602da74d6bb8",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/legacy-common-test/results.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/mips-closure/report.json",
+      "bytes": 14100,
+      "sha256": "eb53ef3d0a8ab003b2e1ed5c1d420df325c9922293501c1f2e2fd5446f085aba",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/mips-closure/report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/test_all65_legacy.py",
+      "bytes": 10406,
+      "sha256": "b6de1617d3ef2307ed346c5dccc7ed808261fad8dbe4cfab640e42acb3b8eba4",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/test_all65_legacy.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/test_build.py",
+      "bytes": 1149,
+      "sha256": "b001c68de87cd644dc586f951d9fb6eca5a7b592faa86ccce392aef1d9e8b41b",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/test_build.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/test_common_legacy.py",
+      "bytes": 2222,
+      "sha256": "ea46be63d38562f6c8db818aed8b240b724174bb7103fb0a3bd8997548e9934a",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/test_common_legacy.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/test_mips_closure.py",
+      "bytes": 3339,
+      "sha256": "4bce31ad9293a8291782bbca5c68c6a1b781798176726ba1f82428f889b09e17",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/test_mips_closure.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/test_record10_catalog.py",
+      "bytes": 2079,
+      "sha256": "2c62db3d2f251375ae85b455a9b91abcd4473341c0af0fcf5c6f53c664ba83ae",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/test_record10_catalog.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/test_record10_dry.py",
+      "bytes": 2073,
+      "sha256": "988568b6d713f34a0e78db362ce14cf0fdaa248c489758edf7ac1b95fb9bbb7b",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/test_record10_dry.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/test_all65_legacy.py",
+      "bytes": 10315,
+      "sha256": "a1b439b5fac48cc00c28cc4213f12102acc6e775ce08c8136b9cebdbcb273338",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/test_all65_legacy.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/test_common_legacy.py",
+      "bytes": 1961,
+      "sha256": "8d69a344fc812beba7a961932153a86ab6b61f3a63b881c86a6098ff13bea002",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/test_common_legacy.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/test_effect.c",
+      "bytes": 2863,
+      "sha256": "f5f9cb48e1ca8afdf326a92f3c1d3960b3af3815db05078909ad2396ffc61dc1",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/test_effect.c"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/test_mips_closure.py",
+      "bytes": 3247,
+      "sha256": "9c98c4c5888b039d5cfd58483b460a481ba7cb486495f182ec617c2a2ceff667",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/test_mips_closure.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/test_player_build.py",
+      "bytes": 1003,
+      "sha256": "5b4e5815ead39481d64b13c9569ee5dede7f2670b94365aed49ee749d8f860a5",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/test_player_build.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/test_record10.c",
+      "bytes": 2093,
+      "sha256": "e1495d15691ce6afcc4bd7698c832e4dd55a424b93d9667c4d4888142b1cc77b",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/test_record10.c"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/reference-pair-results.json",
+      "bytes": 5587,
+      "sha256": "268ea518dd2544e92565ac4d951443960ca2299e56909fa15caad6382339bf60",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/reference-pair-results.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/release-bound-tests.json",
+      "bytes": 371,
+      "sha256": "f3fbe49f31c1558aed1c5bafdb2d706c1e13a9d0764d749741de6d06808b14ca",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/release-bound-tests.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/run_reference_pair.py",
+      "bytes": 4642,
+      "sha256": "58824f27b22890b042e4330107c50f3069d1ff76bef512df149fabac5c5f8767",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/run_reference_pair.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/test_gain_matrix.py",
+      "bytes": 2855,
+      "sha256": "eae1b2dc5259e34f3db4a026833bfec02115972c3f0d963c9701450228bbda08",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/test_gain_matrix.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/test_release_bound.py",
+      "bytes": 1232,
+      "sha256": "09487e6b9301f3fc804afa4de33779b915fba4e619d6129d6b8843934c0e40ae",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/test_release_bound.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/dsp2-solution/transfer-results.json",
+      "bytes": 3045,
+      "sha256": "aca7b61451b21abe28bdd206dd5211fc0c755dfe41cf10a7f93d6e0142247eb6",
+      "restore_path": "srwf-recovery/private/family-pack-work/dsp2-solution/transfer-results.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/ARCHITECTURE_COMPARISON.md",
+      "bytes": 7462,
+      "sha256": "bc704f05eb82a2f6df0226c2c87b36ba80b21cd820be4c357027253f3fad2774",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/ARCHITECTURE_COMPARISON.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/CLOCK_WORKLOAD_SUCCESSOR_REVIEW.md",
+      "bytes": 8397,
+      "sha256": "89d3e5b5cd77809d64389eda15560ae5555d9000b50580c18d4f3e2eedfd7a2d",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/CLOCK_WORKLOAD_SUCCESSOR_REVIEW.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/FIXED3_DESIGN_AUDIT.md",
+      "bytes": 13116,
+      "sha256": "5a2a6ac22c7b00c5516b1ef4734edb64df3a74b97317e6c04e22862fa2846d7e",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/FIXED3_DESIGN_AUDIT.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/PHRASE_RELEASE_ROUTING_AUDIT.md",
+      "bytes": 6860,
+      "sha256": "cb074fdf7bd3651c4b88f9bfdbd4cc20961511961f583c3073ec271b60dd1d1d",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/PHRASE_RELEASE_ROUTING_AUDIT.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/clock-scout-v3/INDEPENDENT_REVIEW.md",
+      "bytes": 2567,
+      "sha256": "b59ff2320689fa6466404583da3881e5f5e93d08ce6408e6068bed56ba5ad9ec",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout-v3/INDEPENDENT_REVIEW.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/clock-scout-v3/README.md",
+      "bytes": 1977,
+      "sha256": "c98cbe0758eebf5a47258679e0493d988cd5fc3903436fcb8257c9a30c238b72",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout-v3/README.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/clock-scout-v3/RUNTIME_RESULT.md",
+      "bytes": 2640,
+      "sha256": "a3046d4f8a6f94778a9287aa5b736938c045fcb56126d900bfc65c8910d38209",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout-v3/RUNTIME_RESULT.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/clock-scout-v3/composition-report.json",
+      "bytes": 8033,
+      "sha256": "625d1f35d9c3779aafafc38b1dcd11afcfcda7605a78cd3f987dd8256c3c2e1e",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout-v3/composition-report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/clock-scout-v3/test-report.json",
+      "bytes": 1196,
+      "sha256": "366410570f341a511d02f58a5aebc7397916ac1a6c3afe577dc67513b37daa39",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout-v3/test-report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/clock-scout-v4/INDEPENDENT_REVIEW.md",
+      "bytes": 5470,
+      "sha256": "ebc20183fdee5042ea5023cf952ba5087440c27fb655e5e731973e974d360dbb",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout-v4/INDEPENDENT_REVIEW.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/clock-scout-v4/RUNTIME_RESULT.md",
+      "bytes": 2858,
+      "sha256": "0dbb00c6b5d1ae4242ca6338421ffefde821c7938b9ab86c719eb8d32e7d9db9",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout-v4/RUNTIME_RESULT.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/clock-scout-v4/composition-report.json",
+      "bytes": 8033,
+      "sha256": "dc3892bfa6b2ce0a3e0aa3d55e632147933266d7fd0faaad4eab392c72056ff3",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout-v4/composition-report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/clock-scout-v4/test-report.json",
+      "bytes": 1196,
+      "sha256": "d186b73c71aed19e1b7f76a7a29043e0b35041de5306727c9e2910ea4e0e1bf8",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/clock-scout-v4/test-report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/pmon-screen/FEASIBILITY_CHECKLIST.md",
+      "bytes": 2889,
+      "sha256": "663e281416358bfa5eed72f93b57e1fc14d55a49c7afa4b73ba85b459a27cd7c",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/pmon-screen/FEASIBILITY_CHECKLIST.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/pmon-screen/PAIR_ADMISSION_REVIEW.md",
+      "bytes": 4178,
+      "sha256": "f43e3c85f8b68cb2345ee515e40d810364b8430fb5976d04e4044f33909624f4",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/pmon-screen/PAIR_ADMISSION_REVIEW.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/pmon-screen/host-test-report.json",
+      "bytes": 1226,
+      "sha256": "3ac0622f3105089db96adbc96dfc848be58598d86acd7dd5edeb8054bdddf617",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/pmon-screen/host-test-report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/pmon-screen/record14-ideal-report.json",
+      "bytes": 2641,
+      "sha256": "4118f7dd1eee7270bc390658885e219b290abd4598259db606f9611643497397",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/pmon-screen/record14-ideal-report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/pmon-screen/screen_record14.py",
+      "bytes": 6040,
+      "sha256": "71e15b394f6e9527b00c621d9b1f7b066983150cc095c7bc6b77bc029bc0ebbb",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/pmon-screen/screen_record14.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/pmon-screen/test_pair_admission.c",
+      "bytes": 2387,
+      "sha256": "361758fff5be6c85490977f6568add784b04c71cd0f8dd744eed747f0138fb7c",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/pmon-screen/test_pair_admission.c"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/pmon_feasibility.py",
+      "bytes": 2124,
+      "sha256": "4cdabea1ec207f125bcccdfd79d2b258f237a2f67cffbb9ac8982481ac9cd967",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/pmon_feasibility.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/test_pmon_feasibility.py",
+      "bytes": 2005,
+      "sha256": "51986aa67dfcec0410211341ead22ac0cd9759a4f4fed9f60c736a72428efcc2",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/test_pmon_feasibility.py"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/dsp2-solution/candidate-stage/link_control.py.patch",
+      "bytes": 4123,
+      "sha256": "f4a66d72e5e89edf09c8766dad43391a431d3955749db1e40d44b8f3b8852c91"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/layer_profile_v2.c.patch",
+      "bytes": 2616,
+      "sha256": "043ef20eb08fe6a9b78bd03512677f92e9a32242b26b4585f8dbfdd15c67e6ad"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/layer_profile_v2.h.patch",
+      "bytes": 806,
+      "sha256": "cf410f30b735b7350f291243a84b8019a0831e2ad7eae53f77cc39fefeb1f812"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/lfo_player.c.patch",
+      "bytes": 3876,
+      "sha256": "caa674662d9c8e514288c2198a3f17244e9f28d0a067e03b7ee1caaec7775ea9"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/lfo_player.h.patch",
+      "bytes": 1247,
+      "sha256": "b8455b843d560f00ff3af1f102e4eb32af780bfe05c24bd55b922c211c0c8b71"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/common_player_v2.c.patch",
+      "bytes": 3840,
+      "sha256": "50b7158205d0115058d0fa1d4db5890608771994e310c8c73104624b567c1046"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/common_player_v2.h.patch",
+      "bytes": 833,
+      "sha256": "2ddb1ca836d2e6b52a5a9e2ba8ad559c7f446c4d80390792e516a67f6b15c002"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/common_runtime.c.patch",
+      "bytes": 2154,
+      "sha256": "f4a752beb7fb036c4a21f88ac7202b67d11e766cfc0f7d3536ee21108c5fae18"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/resident_bank.c.patch",
+      "bytes": 8544,
+      "sha256": "ddd4d44ec2be21958f11d281c3dd13ffa4826125d15b9f92441688f346573aa6"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/resident_bank.h.patch",
+      "bytes": 1840,
+      "sha256": "914f134c5b7066a71f56ad976fb77b12699f3dbcb5cdd59226cc21702396156f"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/resident_bank_internal.h.patch",
+      "bytes": 500,
+      "sha256": "99c6a89149b67715c7218c87568a9beac2aa6b838619a2acca48fd80eb9750f2"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/test_record10_catalog.c.patch",
+      "bytes": 5092,
+      "sha256": "84863077fa62a73ed9602aaae98b774682d87ea9d9fcb0678242a294c05c1d0c"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/test_record10_dry.c.patch",
+      "bytes": 2308,
+      "sha256": "649d53ca4824aa8a685d3ac8fbb77ab84f663bda259f2f7d88c153fadba56324"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/test_resident_effect.c.patch",
+      "bytes": 8262,
+      "sha256": "1d0dc0953f97a4fdaa2ba9f6ade4d88e78e95f0d0c62228218af4d26f5ae05d0"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/test_player_effect.c.patch",
+      "bytes": 5462,
+      "sha256": "9d605e829d5d5264f12bbdfe5935265e4e8c17e11f6e5e81d673900c92449c32"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/lfo/clock-scout-v3/prepare_scout_media.py.patch",
+      "bytes": 2340,
+      "sha256": "38e166344317694518cb60d0636b90432e75a0a487202a4a6da8bfb3b73826f0"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/lfo/clock-scout-v3/scout_codegen.py.patch",
+      "bytes": 3494,
+      "sha256": "17631023903b7c7c86115981197d60134aa0b04fa3cce33034cb46d0ea60c3d9"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/lfo/clock-scout-v3/test_scout.py.patch",
+      "bytes": 5537,
+      "sha256": "5c340d4c8b545df8c7150f47986d9ad32ff1838f370eeb9b944f605da7d4a7b9"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/lfo/clock-scout-v4/build_scout.py.patch",
+      "bytes": 1337,
+      "sha256": "ca2d353fbfdbcd54ac94b99be875aa5410ba7a4d5de46e201d74175ed307a36d"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/lfo/clock-scout-v4/prepare_scout_media.py.patch",
+      "bytes": 2340,
+      "sha256": "747440f42cfb9b08d83099676e6c6c545377a4c920e6c2e015073f0ce58a8b52"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/lfo/clock-scout-v4/scout_codegen.py.patch",
+      "bytes": 11341,
+      "sha256": "9ba3027ad3c6bf2af669286f731d7458f4cd0f0b073db72eff87d0820e0fdee7"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/lfo/clock-scout-v4/scout_fixture.py.patch",
+      "bytes": 349,
+      "sha256": "a0c7a5bfe4936a3cffb020c7f75666f79e0df8c87ffe56b77a8542162cb99b99"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/lfo/clock-scout-v4/test_scout.py.patch",
+      "bytes": 11669,
+      "sha256": "cf296707e81546fa0b03b658331149198a70e6ddf266b8621900f7546870969c"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/lfo/clock-scout-v4/validate_composition.py.patch",
+      "bytes": 667,
+      "sha256": "c750cfb80d5d80b7b1e331a7f3a806958b9ac1b7781b9c46db03bf8a176f2f90"
+    },
+    {
+      "path": "restore_sources.py",
+      "bytes": 3982,
+      "sha256": "895bcd68667cf47f4ab5c7b796a4ef7acad562b7f0c74291bef2ff6f800eb520"
+    },
+    {
+      "path": "test_restore_sources.py",
+      "bytes": 867,
+      "sha256": "8d90d10bbb69c8c4b895a49873d9bab5741ad9fafe049a75bf6494770aa32fb7"
+    }
+  ]
+}

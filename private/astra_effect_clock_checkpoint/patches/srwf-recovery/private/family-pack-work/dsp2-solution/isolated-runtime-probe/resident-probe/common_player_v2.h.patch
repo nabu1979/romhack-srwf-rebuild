@@ -1,0 +1,12 @@
+--- base
++++ result
+@@ -31,6 +31,9 @@
+ int lp2_start(struct lp2_workspace *,struct lp2_player *,
+  const struct sr_resident_ticket *,const struct sr_bank *,const struct sr_song *,
+  const struct lp_assets *,uint32_t boot_generation,struct snv_binding *,uint32_t at_sample);
++/* Explicit effect-ticket start; selected effect comes ONLY from ticket association. */
++int lp2_start_effect(struct lp2_workspace *,struct lp2_player *,const struct sr_resident_ticket *,
++ const struct sr_bank *,const struct sr_song *,const struct lp_assets *,uint32_t,struct snv_binding *,uint32_t);
+ /* One EXISTING source-clock step, with explicit sample clock supplied by caller.
+  * This does not choose score cadence, catch-up behavior, or a sampling rate. */
+ int lp2_step(struct lp2_player *,uint32_t generation,unsigned budget,uint32_t at_sample);

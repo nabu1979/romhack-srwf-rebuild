@@ -1,0 +1,36 @@
+--- base
++++ result
+@@ -13,6 +13,8 @@
+ #include "common_player_v2.h"
+ extern const struct sr_bank technical_bank;
+ extern const struct sr_resident_entry catalog_entries[65];
++extern const struct sr_resident_effect_link catalog_effect_links[65];
++extern const struct slp2_effect record_effect;
+ extern const unsigned char __start_srconst[],__stop_srconst[];
+ static struct lp2_player player; static struct lp2_workspace work;
+ static struct slr_pool pool; static struct svl_context leases;
+@@ -98,10 +100,10 @@
+  for(i=0;i<24;i++){initial[i].counter=(uint8_t)(i*11);initial[i].timer=(uint16_t)(i+1);}
+  assert(!slr_init(&pool,0,initial,words));svl_init(&leases);assert(!svl_session(&leases,1));assert(!svs_init(&shadows,records,sizeof records,shadow,sizeof shadow,dirty,sizeof dirty));assert(!svs_generation(&shadows,1));assert(!sov_masks_init(&masks,kon,4,kof,4));context[0x26]=1;snv_observer_bind(&leases);assert(!snv_init(&native,&leases,&shadows,masks,api,context,1,2,1));
+  assert(!lp2_init(&player,(struct lp_ops){0,no_start,no_step,no_stop,unbind,close_},&pool));range.base=__start_srconst;range.bytes=(uint32_t)(__stop_srconst-__start_srconst);
+- assert(!sr_resident_boot_validate(&work.base,&player.base,&technical_bank,catalog_entries,&range,1,1,SR_RESIDENT_SOURCE_PROFILE_V2,build,&ticket));assert(technical_bank.count==65);
+- for(r=0;r<65;r++){
++ assert(!sr_resident_boot_validate_effect(&work.base,&player.base,&technical_bank,catalog_entries,catalog_effect_links,&range,1,1,build,&ticket));assert(technical_bank.count==6);
++ for(r=3;r<4;r++){
+   const struct sr_resident_entry*e=catalog_entries+r;first_calls=calls;first_closes=closes;first_stolen=player.base.layer.stolen;source_steps=paused=0;callback_index=0;event_hash=native_hash=value_hash=state_hash=SEED;offs=cancels=value_changes=value_calls=0;memset(events,0,sizeof events);memset(applied,0,sizeof applied);
+-  assert(!lp2_start(&work,&player,ticket,&technical_bank,e->song,e->assets,1,&native,now));g=player.base.selected.generation;assert(g==r+1&&!sln_tail_mode(&player.base.layer,1));
++  assert(e->song->route_id==10);assert(lp2_start(&work,&player,ticket,&technical_bank,e->song,e->assets,1,&native,now)==LP_INVALID);assert(!lp2_start_effect(&work,&player,ticket,&technical_bank,e->song,e->assets,1,&native,now));assert(player.bridge.effect==&record_effect);g=player.base.selected.generation;assert(g==1&&!sln_tail_mode(&player.base.layer,1));
+   for(callback_index=0;callback_index<limit;callback_index++){
+    /* Existing nominal native cadence, with a globally retained fraction:
+     * 44100 / (88 * 60) source steps per 735 output samples. This still
+@@ -116,8 +118,8 @@
+   if(callback_index==limit){fprintf(stderr,"record=%u traversal_limit=%u (not PASS)\n",r,limit);return 3;}
+   assert(calls>first_calls&&paused);total_steps+=source_steps;total_callbacks+=callback_index+1;
+   {unsigned loops=player.base.clock.loops,ended=player.base.clock.ended,quality=player.bridge.quality_flags,stolen=player.base.layer.stolen-first_stolen;uint64_t final=snapshot();assert(!lp2_stop(&player,g,now+1)&&!player.base.selected.pinned);now++;assert(closes==first_closes+1);H(state_hash,snapshot());
+-   printf("{\"record\":%u,\"generation\":%u,\"callbacks\":%u,\"source_steps\":%u,\"loops\":%u,\"ended\":%u,\"native_onsets\":%u,\"notes\":%u,\"controllers\":%u,\"programs\":%u,\"bends\":%u,\"offs\":%u,\"cancels\":%u,\"pause_resume\":%u,\"stolen\":%u,\"quality_flags\":%u,\"value_calls\":%u,\"value_changes\":%u,\"event_hash\":\"%016"PRIx64"\",\"native_hash\":\"%016"PRIx64"\",\"value_hash\":\"%016"PRIx64"\",\"callback_state_hash\":\"%016"PRIx64"\",\"final_state_hash\":\"%016"PRIx64"\"}\n",r,g,callback_index+1,source_steps,loops,ended,calls-first_calls,events[1],events[2],events[3],events[4],offs,cancels,paused,stolen,quality,value_calls,value_changes,event_hash,native_hash,value_hash,state_hash,final);
++   printf("{\"record\":%u,\"generation\":%u,\"callbacks\":%u,\"source_steps\":%u,\"loops\":%u,\"ended\":%u,\"native_onsets\":%u,\"notes\":%u,\"controllers\":%u,\"programs\":%u,\"bends\":%u,\"offs\":%u,\"cancels\":%u,\"pause_resume\":%u,\"stolen\":%u,\"quality_flags\":%u,\"value_calls\":%u,\"value_changes\":%u,\"event_hash\":\"%016"PRIx64"\",\"native_hash\":\"%016"PRIx64"\",\"value_hash\":\"%016"PRIx64"\",\"callback_state_hash\":\"%016"PRIx64"\",\"final_state_hash\":\"%016"PRIx64"\"}\n",e->song->route_id,g,callback_index+1,source_steps,loops,ended,calls-first_calls,events[1],events[2],events[3],events[4],offs,cancels,paused,stolen,quality,value_calls,value_changes,event_hash,native_hash,value_hash,state_hash,final);
+   }
+  }
+- printf("{\"status\":\"PASS\",\"registrations\":65,\"starts_and_closes\":%u,\"native_onsets\":%u,\"source_steps\":%u,\"callbacks\":%u,\"immutable_host_section_bytes\":%u}\n",closes,calls,total_steps,total_callbacks,range.bytes);return 0;
++ printf("{\"status\":\"PASS\",\"registrations\":1,\"starts_and_closes\":%u,\"native_onsets\":%u,\"source_steps\":%u,\"callbacks\":%u,\"immutable_host_section_bytes\":%u}\n",closes,calls,total_steps,total_callbacks,range.bytes);return 0;
+ }

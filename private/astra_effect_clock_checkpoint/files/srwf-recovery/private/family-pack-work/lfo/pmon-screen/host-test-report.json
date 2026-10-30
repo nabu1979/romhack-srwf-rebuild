@@ -1,0 +1,25 @@
+{
+  "status": "PASS_EXISTING_SINGLE_VOICE_CONTRACT_LIMITATION_SCREEN",
+  "geometry_combinations": 576,
+  "ordered_adjacent_pairs": 23,
+  "guard_case_groups": 92,
+  "sanitizers": [
+    "address",
+    "undefined"
+  ],
+  "compile_flags": "-std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer",
+  "source_sha256": {
+    "srwf_voice_lease.c": "67d8ad40255edbe9f9e2b0a8bd99857cf29bf2b8cac7b815996c3b8c10f5e23b",
+    "srwf_voice_shadow.c": "5ae86b7c7bac8cf977d8c483a3cd202a939f967fd35133e2a93bd8abe67db574",
+    "srwf_owned_voice.c": "1a660140eab777e84a4e13b11f0d67e6b5357ce1b3d30f5c73313c85ce83ef8e",
+    "srwf_release_tail.c": "88951b9cbca553f262f5fbe162747e3a87ad2f116e675a617dcd6aa5979b2efc"
+  },
+  "test_source_sha256": "361758fff5be6c85490977f6568add784b04c71cd0f8dd744eed747f0138fb7c",
+  "pure_arithmetic_unittest_groups": 5,
+  "exhaustive_inverse_factor_checks": 589824,
+  "limits": [
+    "Synthetic host arrays only; no hardware/native state or driver changes.",
+    "Passing pair tests demonstrate absent pair identity/coupled revocation, not a successful pair API.",
+    "No ADPCM/Gaussian/ADSR waveform, real PMON mask/Flush, allocator pressure, phase or audio qualification."
+  ]
+}

@@ -1,0 +1,97 @@
+--- base
++++ result
+@@ -6,6 +6,7 @@
+ static uint32_t now2;
+ static struct {
+  struct sr_bank bank;struct sr_song songs[2];struct lp_assets assets[2];
++ struct slp2_effect_entry effect_rows[2];struct slp2_effect effect;struct sr_resident_effect_link effect_links[2];
+  struct sr_resident_entry entries[2];struct slp_profile profile;
+  struct slp_region rr[2];struct slp_keyfit kk[2];struct slp_bend bend;
+  uint8_t velocity[1][128],ranges[1],octave[192],fns[1536],first[39],steady[39];
+@@ -48,57 +49,34 @@
+  data2.bank=(struct sr_bank){data2.songs,2};
+  assert(!lp2_init(&player2,(struct lp_ops){0,unused_start2,unused_step2,unused_stop2,unbind2,close2},&pool));
+  range=(struct sr_resident_range){&data2,sizeof data2};
+- assert(!sr_resident_boot_validate(&workspace2.base,&player2.base,&data2.bank,data2.entries,&range,1,7,SR_RESIDENT_SOURCE_PROFILE_V2,build,&ticket2));
++ data2.effect_rows[0]=(struct slp2_effect_entry){65536,65536,1,0,0};
++ data2.effect=(struct slp2_effect){data2.effect_rows,2,SLP2_EFFECT_LINEAR_MATRIX_V1};
++ data2.effect_links[0]=(struct sr_resident_effect_link){&data2.songs[0],&data2.effect};
++ data2.effect_links[1]=(struct sr_resident_effect_link){&data2.songs[1],0};
++ {const struct sr_resident_ticket *out=(const struct sr_resident_ticket *)(uintptr_t)1;
++  data2.effect.entries=(const struct slp2_effect_entry *)(uintptr_t)1;
++  assert(sr_resident_boot_validate_effect(&workspace2.base,&player2.base,&data2.bank,data2.entries,data2.effect_links,&range,1,7,build,&out)==SR_INVALID&&out==(const struct sr_resident_ticket *)(uintptr_t)1);
++  data2.effect.entries=data2.effect_rows;data2.effect.count=0xffffffffu;
++  assert(sr_resident_boot_validate_effect(&workspace2.base,&player2.base,&data2.bank,data2.entries,data2.effect_links,&range,1,7,build,&out)==SR_INVALID&&out==(const struct sr_resident_ticket *)(uintptr_t)1);data2.effect.count=2;
++  data2.effect_rows[0].active=0;
++  assert(sr_resident_boot_validate_effect(&workspace2.base,&player2.base,&data2.bank,data2.entries,data2.effect_links,&range,1,7,build,&out)==SR_INVALID);data2.effect_rows[0].active=1;
++  data2.effect_links[0].song=&data2.songs[1];
++  assert(sr_resident_boot_validate_effect(&workspace2.base,&player2.base,&data2.bank,data2.entries,data2.effect_links,&range,1,7,build,&out)==SR_INVALID);data2.effect_links[0].song=&data2.songs[0];
++ }
++ assert(!sr_resident_boot_validate_effect(&workspace2.base,&player2.base,&data2.bank,data2.entries,data2.effect_links,&range,1,7,build,&ticket2));
+  native.api.keyon=on2;now2=1000;
+ }
+-static uint32_t go2(unsigned song){
+- assert(!lp2_start(&workspace2,&player2,ticket2,&data2.bank,&data2.songs[song],&data2.assets[song],7,&native,now2));
+- assert(!player2.busy&&!workspace2.base.busy);assert(!sln_tail_mode(&player2.base.layer,1));return player2.base.selected.generation;
+-}
+-int main(int argc,char**argv){uint32_t g;unsigned i,scenario;struct slr_pool oldpool;struct slc_player oldclock;struct lp2_player oldplayer;uint8_t oldshadow[384];
+- assert(argc==3);load_tables(argv[1]);scenario=(unsigned)atoi(argv[2]);fixture2();
+- if(scenario==0){
+-  /* Every invalid admission is before pin/native calls and leaves player/pool. */
+-  oldplayer=player2;oldpool=pool;
+-  assert(lp2_start(&workspace2,&player2,ticket2,&data2.bank,&data2.songs[0],&data2.assets[0],8,&native,now2)==LP_INVALID);
+-  data2.metadata[0].hardware_lfo^=0x400;
+-  assert(lp2_start(&workspace2,&player2,ticket2,&data2.bank,&data2.songs[0],&data2.assets[0],7,&native,now2)==LP_INVALID);
+-  data2.metadata[0].hardware_lfo^=0x400;
+-  assert(!memcmp(&oldplayer,&player2,sizeof player2)&&!memcmp(&oldpool,&pool,sizeof pool)&&!calls);
+-  g=go2(0);assert(lp2_step(&player2,g+1,100,now2)==LP_STALE);
+-  assert(!lp2_pause(&player2,g,1));oldplayer=player2;oldpool=pool;
+-  assert(!lp2_step(&player2,g,100,now2)&&!lp2_refresh(&player2,g,now2+1));
+-  assert(!memcmp(&oldplayer,&player2,sizeof player2)&&!memcmp(&oldpool,&pool,sizeof pool));
+-  assert(!lp2_pause(&player2,g,0));reenter2=1;
+-  /* Poison scratch: no clock IO, bridge, profile or stream may point into it. */
+-  memset(&workspace2,0xa5,sizeof workspace2);
+-  for(i=0;i<20;i++){voice=i%24;now2=1000+i*73;assert(!lp2_step(&player2,g,100,now2));}
+-  assert(player2.base.clock.in_steady&&calls>1&&reentries2==calls);
+-  oldclock=player2.base.clock;now2++;
+-  assert(!lp2_refresh(&player2,g,now2)&&!memcmp(&oldclock,&player2.base.clock,sizeof oldclock));
+-  oldplayer=player2;oldpool=pool;memcpy(oldshadow,shadow,sizeof shadow);
+-  assert(lp2_refresh(&player2,g,now2-1)==LP_INVALID);
+-  assert(!memcmp(&oldplayer,&player2,sizeof player2)&&!memcmp(&oldpool,&pool,sizeof pool)&&!memcmp(oldshadow,shadow,sizeof shadow));
+-  assert(!lp2_stop(&player2,g,++now2)&&!player2.base.selected.pinned);oldpool=pool;
+-  memset(&workspace2,0,sizeof workspace2);g=go2(1);assert(g==2&&!memcmp(&oldpool,&pool,sizeof pool));
+-  voice=2;assert(!lp2_step(&player2,g,100,++now2));assert(!lp2_stop(&player2,g,++now2));
+- }else if(scenario==1){
+-  g=go2(0);voice=0;assert(!lp2_step(&player2,g,100,now2));fail_close2=1;
+-  assert(lp2_stop(&player2,g,++now2)==LP_FAILED&&player2.base.selected.pinned&&player2.base.stopped&&!player2.base.layer.bound);
+-  fail_close2=0;assert(lp2_stop(&player2,g,++now2)==LP_FAILED&&!player2.base.selected.pinned&&closes2==2);
+-  assert(lp2_start(&workspace2,&player2,ticket2,&data2.bank,&data2.songs[1],&data2.assets[1],7,&native,now2)==LP_BUSY);
+- }else if(scenario==2){
+-  g=go2(0);voice=0;assert(!lp2_step(&player2,g,100,now2));fail_unbind2=1;
+-  assert(lp2_stop(&player2,g,++now2)==LP_FAILED&&player2.base.selected.pinned&&native.valid[0]&&!closes2);
+-  fail_unbind2=0;assert(lp2_stop(&player2,g,++now2)==LP_FAILED&&!player2.base.selected.pinned&&closes2==1);
+- }else if(scenario==3){
+-  g=go2(0);voice=0;mode=2;assert(lp2_step(&player2,g,100,now2)==LP_FAILED);
+-  assert(player2.base.layer.unresolved&&native.fault&&player2.base.selected.pinned);
+-  assert(lp2_stop(&player2,g,++now2)==LP_FAILED&&player2.base.selected.pinned&&!closes2);
+- }else if(scenario==4){
+-  g=go2(0);voice=0;mode=1;assert(lp2_step(&player2,g,100,now2)==LP_FAILED);
+-  assert(player2.base.strict.failure==LSP_EXHAUSTED&&!native.fault);
+-  assert(lp2_stop(&player2,g,++now2)==LP_FAILED&&!player2.base.selected.pinned);
+- }else assert(0);
+- printf("common-v2 scenario %u PASS calls=%u reentry=%u generation=%u\n",scenario,calls,reentries2,player2.base.selected.generation);return 0;
+-}
++int main(int argc,char**argv){uint32_t g;unsigned i;struct lp2_player before;uint8_t sh[384];
++ assert(argc==2);load_tables(argv[1]);fixture2();before=player2;memcpy(sh,shadow,sizeof sh);
++ /* Effect ticket cannot enter legacy path or admit modified headers/rows. */
++ assert(lp2_start(&workspace2,&player2,ticket2,&data2.bank,&data2.songs[0],&data2.assets[0],7,&native,now2)==LP_INVALID);
++ data2.effect_rows[0].left_q16++;assert(lp2_start_effect(&workspace2,&player2,ticket2,&data2.bank,&data2.songs[0],&data2.assets[0],7,&native,now2)==LP_INVALID);data2.effect_rows[0].left_q16--;
++ data2.effect.count=1;assert(lp2_start_effect(&workspace2,&player2,ticket2,&data2.bank,&data2.songs[0],&data2.assets[0],7,&native,now2)==LP_INVALID);data2.effect.count=2;
++ data2.effect_links[0].effect=0;assert(lp2_start_effect(&workspace2,&player2,ticket2,&data2.bank,&data2.songs[0],&data2.assets[0],7,&native,now2)==LP_INVALID);data2.effect_links[0].effect=&data2.effect;
++ assert(!memcmp(&before,&player2,sizeof before)&&!memcmp(sh,shadow,sizeof sh));
++ assert(!lp2_start_effect(&workspace2,&player2,ticket2,&data2.bank,&data2.songs[0],&data2.assets[0],7,&native,now2));assert(player2.bridge.effect==&data2.effect);g=player2.base.selected.generation;
++ for(i=0;i<20;i++){voice=i%24;assert(!lp2_step(&player2,g,100,now2+i));}assert(!lp2_stop(&player2,g,now2+20));
++ /* A non-effect association in the same explicit ticket is allowed, but
++  * remains reached through effect policy and cannot bypass the ticket. */
++ assert(!lp2_start_effect(&workspace2,&player2,ticket2,&data2.bank,&data2.songs[1],&data2.assets[1],7,&native,now2+20));assert(!player2.bridge.effect);g=player2.base.selected.generation;assert(!lp2_stop(&player2,g,now2+20));
++ puts("effect ticket: bounds, snapshot, explicit policy, selected association, and rebind PASS");return 0;}

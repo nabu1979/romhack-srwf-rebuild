@@ -1,0 +1,34 @@
+--- base
++++ result
+@@ -3,6 +3,7 @@
+ #include "common_runtime.h"
+ extern const struct sr_bank technical_bank;
+ extern const struct sr_resident_entry catalog_entries[65];
++extern const struct sr_resident_effect_link catalog_effect_links[65];
+ extern const uint8_t __start_srconst[],__stop_srconst[],catalog_build_id[32];
+ extern const uint8_t catalog_vab_admitted[65];
+ static struct lp2_player player;
+@@ -19,12 +20,12 @@
+  for(i=0;i<24;i++)slfo_power_reset(states+i);
+  if(slr_init(&pool,0,states,words)||lp2_init(&player,ops,&pool))return LP_INVALID;
+  range.base=__start_srconst;range.bytes=(uint32_t)(__stop_srconst-__start_srconst);
+- if(sr_resident_boot_validate(&workspace.base,&player.base,&technical_bank,catalog_entries,&range,1,1,SR_RESIDENT_SOURCE_PROFILE_V2,catalog_build_id,&ticket))return LP_INVALID;
++ if(sr_resident_boot_validate_effect(&workspace.base,&player.base,&technical_bank,catalog_entries,catalog_effect_links,&range,1,1,catalog_build_id,&ticket))return LP_INVALID;
+  status.initialized=1;status.record=UINT32_MAX;return 0;
+ }
+ int lpr_resolve(const uint8_t*q,uint32_t bytes,struct sr_resident_entry*out){
+  if(!status.initialized)return SR_INVALID;
+- return sr_resident_resolve(ticket,&player.base,&technical_bank,1,SR_RESIDENT_SOURCE_PROFILE_V2,q,bytes,out);
++ return sr_resident_resolve(ticket,&player.base,&technical_bank,1,SR_RESIDENT_SOURCE_PROFILE_V2_EFFECT,q,bytes,out);
+ }
+ int lpr_start(const struct sr_resident_entry*e,struct snv_binding*n,unsigned budget){int r;unsigned record;
+  if(!e||!e->song||!e->assets||!budget)return LP_INVALID;
+@@ -34,7 +35,7 @@
+  if(record>=65||!catalog_vab_admitted[record])return LP_INVALID;
+  r=enter();if(r)return r;
+  if(status.bound||status.fault||player.base.selected.pinned){status.busy=0;return LP_BUSY;}
+- r=lp2_start(&workspace,&player,ticket,&technical_bank,e->song,e->assets,1,n,status.at_sample);
++ r=lp2_start_effect(&workspace,&player,ticket,&technical_bank,e->song,e->assets,1,n,status.at_sample);
+  if(!r)r=sln_tail_mode(&player.base.layer,1);
+  if(!r){status.event_budget=budget;status.record=record;status.quality_flags=player.bridge.quality_flags;}
+  return leave(r);

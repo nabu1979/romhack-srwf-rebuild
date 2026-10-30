@@ -1,0 +1,20 @@
+--- base
++++ result
+@@ -21,12 +21,17 @@
+  struct sln_adapter *adapter;struct slp_state *state;struct slr_pool *pool;
+  const struct slm_region *metadata;const struct srp_tables *tables;
+  uint32_t generation,at_sample,quality_flags,fastest_period_samples;
++ const struct slp2_effect *effect;
+  struct slr_identity identities[24];uint8_t valid[24];
+ };
+ void slp2_native_init(struct slp2_native *);
+ int slp2_native_bind(struct slp2_native *,struct sln_adapter *,struct snv_binding *,
+  const struct sln_region *,uint32_t,struct slp_state *,const struct slm_region *,
+  const struct srp_tables *,struct slr_pool *,uint32_t generation,uint32_t at_sample);
++/* Isolated opt-in prototype only; caller owns immutable sidecar for lifetime. */
++int slp2_native_bind_effect(struct slp2_native *,struct sln_adapter *,struct snv_binding *,
++ const struct sln_region *,uint32_t,struct slp_state *,const struct slm_region *,
++ const struct srp_tables *,struct slr_pool *,uint32_t,uint32_t,const struct slp2_effect *);
+ /* Set before any stream callback at that absolute source sample. Equal time is
+  * legal/idempotent; backwards or >=2^31 spans are rejected without mutation.
+  * Clock does not imply a Flush or schedule an interrupt. Cancellation/recovery

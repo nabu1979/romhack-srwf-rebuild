@@ -1,0 +1,20 @@
+{
+  "status": "PASS_SAVED_DIAGNOSTIC_NATIVE_INIT_SYNTHETIC_VM",
+  "mode": "dry",
+  "media_sha256": "3eacaac41b9f5afa2330a9fdd96eef2338a7970a7b0d340af8f182faa4c3b2c9",
+  "resident_sha256": "b795d836c5754ee972101995f356a35e6991fa72c1dc14a3fc87a84b9259765b",
+  "calls": [
+    {
+      "entry": "srwf_psf_init",
+      "result": 1,
+      "instructions": 74353125,
+      "seconds": 179.948,
+      "sp_mod8": 4
+    }
+  ],
+  "load_hazards": 0,
+  "limitations": [
+    "Synthetic MIPS-I VM, original executable inputs and real linked code; not emulator/hardware/audio",
+    "Init only; no physical clock, target voice or gameplay acceptance"
+  ]
+}

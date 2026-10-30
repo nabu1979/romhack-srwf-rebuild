@@ -1,0 +1,53 @@
+--- base
++++ result
+@@ -3,6 +3,9 @@
+ #undef main
+ #include "lfo_player.h"
+ #include <stdlib.h>
++static int use_effect;
++static struct slp2_effect_entry fxrows[2]={{65536,65536,1,0,0},{65536,65536,1,1,0}};
++static struct slp2_effect fx={fxrows,2,SLP2_EFFECT_LINEAR_MATRIX_V1};
+ static struct slp2_native bridge;static struct sln_adapter adapter;static struct slr_pool pool;static struct slp_state state;
+ static struct slfo_state initial[24];static uint16_t initial_words[24];static uint8_t octave[192],fns[1536];
+ static struct srp_tables tables={octave,fns,192,1536};
+@@ -24,7 +27,8 @@
+  }
+  for(i=0;i<24;i++){initial[i].counter=(uint8_t)(i*10);initial[i].timer=(uint16_t)(1+i);initial_words[i]=0;}
+  assert(!slr_init(&pool,now,initial,initial_words));assert(!slp2_init(&state,&profile));sln_init(&adapter);slp2_native_init(&bridge);
+- assert(!slp2_native_bind(&bridge,&adapter,&native,mapping,2,&state,metadata,&tables,&pool,generation,now));
++ if(use_effect)assert(!slp2_native_bind_effect(&bridge,&adapter,&native,mapping,2,&state,metadata,&tables,&pool,generation,now,&fx));
++ else assert(!slp2_native_bind(&bridge,&adapter,&native,mapping,2,&state,metadata,&tables,&pool,generation,now));
+  assert(bridge.quality_flags==15&&bridge.fastest_period_samples==256);
+ }
+ static struct sfl_event note(unsigned region){struct sfl_event e={0};e.kind=SFL_NOTE;e.key=60;e.velocity=100;e.region=(uint16_t)region;e.pitch=999;return e;}
+@@ -78,5 +82,30 @@
+  sln_cancel(&adapter,108);sln_init(&adapter);slp2_native_init(&bridge);assert(!sfl_open(&first,fa,sizeof fa,1,1,regions,2));assert(!sfl_open(&steady,sa,sizeof sa,1,1,regions,2));assert(!srwf_source_tempo_init(&tempo,&segment,1,480,0,0,25600));slc_init(&clock);assert(!slc_start(&clock,&first,&steady,&tempo,0,native.last_note,io,&generation));assert(!slp2_native_bind(&bridge,&adapter,&native,mapping,2,&state,metadata,&tables,&pool,generation,0));
+  for(id=0;id<20;id++){voice=id%24;assert(!slp2_native_clock(&bridge,generation,id*73));assert(!slc_step(&clock,generation,100,0));}assert(clock.in_steady&&calls>1);assert(!slc_stop(&clock,generation)&&!adapter.bound);
+  }
++ /* Active+tail validation: first row passes prospective pan0, later tail
++  * expects pan1. Failed CC must not change control or ANY native shadow. */
++ use_effect=1;rr[0].pan=0;rr[1].pan=1;start(109,0);assert(!sln_tail_mode(&adapter,1));
++ voice=3;e=note(0);assert(!sln_on(&adapter,109,1,&e));
++ voice=4;e=note(1);assert(!sln_on(&adapter,109,2,&e));sln_off(&adapter,109,2);assert(adapter.tails[4].token.valid);
++ /* Permitted in-contract volume control refreshes both live and tail. */
++ memcpy(sh,shadow,sizeof sh);c=cc(7,80);assert(!sln_control(&adapter,109,&c));assert(state.channels[0].volume==80);assert(memcmp(sh+3*16,shadow+3*16,4));assert(memcmp(sh+4*16,shadow+4*16,4));
++ {struct slp_state state_before=state;uint8_t dirty_before[24];memcpy(sh,shadow,sizeof sh);memcpy(rec,records,sizeof rec);memcpy(dirty_before,dirty,sizeof dirty);
++ c=cc(10,64);assert(sln_control(&adapter,109,&c)==-1);assert(!memcmp(&state,&state_before,sizeof state));assert(!memcmp(sh,shadow,sizeof sh));assert(!memcmp(rec,records,sizeof rec));assert(!memcmp(dirty_before,dirty,sizeof dirty));}
++ sln_cancel(&adapter,109);assert(!adapter.bound);for(i=0;i<24;i++)assert(!pool.voices[i].active&&!bridge.valid[i]);
++ /* Every sidecar header/row admission failure is pre-bind atomic. */
++ {struct slp2_native old_bridge=bridge;struct sln_adapter old_adapter=adapter;
++  {struct slp2_effect bad={(const struct slp2_effect_entry *)(uintptr_t)1,UINT32_MAX,SLP2_EFFECT_LINEAR_MATRIX_V1};
++   assert(slp2_native_bind_effect(&bridge,&adapter,&native,mapping,UINT32_MAX,&state,metadata,&tables,&pool,110,0,&bad)==-1);
++   bad.count=3;assert(slp2_native_bind_effect(&bridge,&adapter,&native,mapping,3,&state,metadata,&tables,&pool,110,0,&bad)==-1);
++   bad.count=0;assert(slp2_native_bind_effect(&bridge,&adapter,&native,mapping,0,&state,metadata,&tables,&pool,110,0,&bad)==-1);
++   assert(slp2_native_bind_effect(&bridge,&adapter,&native,mapping,2,0,metadata,&tables,&pool,110,0,&fx)==-1);}
++  fx.policy=0;assert(slp2_native_bind_effect(&bridge,&adapter,&native,mapping,2,&state,metadata,&tables,&pool,110,0,&fx)==-1);fx.policy=SLP2_EFFECT_LINEAR_MATRIX_V1;
++  fx.count=1;assert(slp2_native_bind_effect(&bridge,&adapter,&native,mapping,2,&state,metadata,&tables,&pool,110,0,&fx)==-1);fx.count=2;
++  fxrows[0].active=2;assert(slp2_native_bind_effect(&bridge,&adapter,&native,mapping,2,&state,metadata,&tables,&pool,110,0,&fx)==-1);fxrows[0].active=1;
++  fxrows[0].left_q16=22860001u;assert(slp2_native_bind_effect(&bridge,&adapter,&native,mapping,2,&state,metadata,&tables,&pool,110,0,&fx)==-1);fxrows[0].left_q16=65536;
++  assert(!memcmp(&old_bridge,&bridge,sizeof bridge)&&!memcmp(&old_adapter,&adapter,sizeof adapter));}
++ /* New legacy bind clears effect pointer; stale generation cannot refresh. */
++ assert(!slp2_init(&state,&profile));assert(!slp2_native_bind(&bridge,&adapter,&native,mapping,2,&state,metadata,&tables,&pool,110,0));assert(!bridge.effect);assert(slp2_native_refresh(&bridge,109,0)==-1);sln_cancel(&adapter,110);
++ puts("effect prospective live+tail prevalidation, atomic rejection and legacy rebind PASS");
+  puts("v2 player: legacy assertions; 24 slots; same-clock idempotence; CC1 and tails; foreign reuse; persistent phase/rebind; wrap; preflight; post-native lifetime; source first/steady loop; atomic invalid admission PASS");return 0;
+ }

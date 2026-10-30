@@ -1,0 +1,11 @@
+--- base
++++ result
+@@ -47,7 +47,7 @@
+ 
+     def get(self,addr,size=4):
+         if TIMER<=addr<=TIMER+8:
+-            if self.observe:
++            if self.observe and addr!=TIMER+8:
+                 i=self.read_index;self.read_index+=1
+                 if i in self.read_events:self.read_events[i](self)
+             if addr==TIMER:val=self.count
