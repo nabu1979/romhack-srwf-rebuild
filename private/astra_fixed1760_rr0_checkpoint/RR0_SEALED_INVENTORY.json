@@ -1,0 +1,2889 @@
+{
+  "status": "PASS_SOURCE_ONLY_PINNED_INVENTORY_ZERO_DRIFT_NOT_PUBLICATION_OR_STANDALONE_RESTORE",
+  "collected_utc": "2026-10-30",
+  "resident_diagnostic_root": "/workspace/scratch/879b949cdddc/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic",
+  "file_paths_relative_to": "resident_diagnostic_root",
+  "source_manifest_count": 13,
+  "verified_manifest_claims": 313,
+  "unique_manifest_paths": 269,
+  "duplicate_manifest_claims": 44,
+  "filtered_manifest_candidates": 11,
+  "accepted_manifest_paths": 258,
+  "reviewed_addition_count": 12,
+  "existing_source_file_count": 270,
+  "snapshot_supporting_file_count": 3,
+  "total_allowlisted_files": 273,
+  "total_allowlisted_bytes": 1524091,
+  "file_set_digest_algorithm": "SHA256 of sorted UTF-8 lines: <sha256><two spaces><root-relative path><LF>",
+  "file_set_sha256": "ecf27a96d14b6985334516c43405ccc97781a2addc69c78631cbee24d141fe92",
+  "by_category": {
+    "current_music_plan": 7,
+    "existing_manifest_source_or_safe_report": 258,
+    "snapshot_support": 3,
+    "terminal_outcome": 5
+  },
+  "by_suffix": {
+    ".S": 5,
+    ".c": 43,
+    ".h": 9,
+    ".json": 105,
+    ".md": 41,
+    ".py": 70
+  },
+  "zero_hash_or_size_drift": true,
+  "input_manifests": [
+    {
+      "path": "SOURCE_ONLY_MANIFEST.json",
+      "bytes": 11182,
+      "sha256": "3dbe46c1c3ae06402afbb60e9c5d25b90d7d29eaadf5339be8e44b94a286794c",
+      "claims": 69,
+      "all_claims_verified": true
+    },
+    {
+      "path": "failure-01/SOURCE_ONLY_MANIFEST.json",
+      "bytes": 6924,
+      "sha256": "12ed6e526c405810dddf7556c342ffb231fc1342e2141fcb03e4dc62d37ab962",
+      "claims": 37,
+      "all_claims_verified": true
+    },
+    {
+      "path": "failure-diagnosis/SOURCE_ONLY_MANIFEST.json",
+      "bytes": 3138,
+      "sha256": "4444f95d5fd185c72708292306bf572ba223829a923187f5334cd92cb553e77d",
+      "claims": 17,
+      "all_claims_verified": true
+    },
+    {
+      "path": "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json",
+      "bytes": 7283,
+      "sha256": "9e0f59d4c009677a814ebbfa8f72cdf83ac34e68bacbeac9aa0ed161b2b72080",
+      "claims": 39,
+      "all_claims_verified": true
+    },
+    {
+      "path": "main-pump-03/queue-gate/tests/SOURCE_ONLY_MANIFEST.json",
+      "bytes": 1850,
+      "sha256": "a474a0cc3935468f5665d9d3405161f06eedf91d63f915c2c5253621b19e9645",
+      "claims": 10,
+      "all_claims_verified": true
+    },
+    {
+      "path": "main-pump-03/tests/SOURCE_ONLY_MANIFEST.json",
+      "bytes": 2954,
+      "sha256": "a8b3260329dfa0a64d135f67d45c4d35ae66d6e33a9342fc14986090b52548a2",
+      "claims": 17,
+      "all_claims_verified": true
+    },
+    {
+      "path": "native-switch-04/final/SOURCE_ONLY_MANIFEST.json",
+      "bytes": 4817,
+      "sha256": "5f36582125bfbfa4047e604cf351907032fab74ec799bf747f8db9039b703c71",
+      "claims": 22,
+      "all_claims_verified": true
+    },
+    {
+      "path": "native-switch-04/tests/SOURCE_ONLY_MANIFEST.json",
+      "bytes": 1589,
+      "sha256": "7225dce3028dc38a2c757cd394f5acfd52c7aa34887a6121169d14d51702907a",
+      "claims": 8,
+      "all_claims_verified": true
+    },
+    {
+      "path": "run-domain/SOURCE_ONLY_MANIFEST.json",
+      "bytes": 1658,
+      "sha256": "343bcface5a3f41c35db0ec7633c8f4bec165ddfff1089644b6f57dac7220d5e",
+      "claims": 10,
+      "all_claims_verified": true
+    },
+    {
+      "path": "stop-failure-02/SOURCE_ONLY_MANIFEST.json",
+      "bytes": 4553,
+      "sha256": "cab6023f51168ae50d537063f5476e06d3a245e6dfe46037c12666bc19b8f454",
+      "claims": 27,
+      "all_claims_verified": true
+    },
+    {
+      "path": "stop-failure-02/quiet-fix/SOURCE_ONLY_MANIFEST.json",
+      "bytes": 7001,
+      "sha256": "9170f2bb9d838c0af79e78433366e3b57dee05c5ce285c1433c6920c72a73eb4",
+      "claims": 36,
+      "all_claims_verified": true
+    },
+    {
+      "path": "stop-failure-02/quiet-fix/tests/SOURCE_ONLY_MANIFEST.json",
+      "bytes": 1983,
+      "sha256": "f7f6b1ad282c1d7c365afc5e3c15e79178eaf233a6a5715729cd6df64a20f7e4",
+      "claims": 11,
+      "all_claims_verified": true
+    },
+    {
+      "path": "tests/SOURCE_ONLY_MANIFEST.json",
+      "bytes": 1736,
+      "sha256": "64c58f05a19bee3a2b5ecbeee3e2bb98b20e8fb55090435ac48ef70e47358926",
+      "claims": 10,
+      "all_claims_verified": true
+    }
+  ],
+  "hash_resolved_ambiguous_paths": [
+    {
+      "manifest": "native-switch-04/tests/SOURCE_ONLY_MANIFEST.json",
+      "original_path": "tests/README.md",
+      "resolved_path": "native-switch-04/tests/README.md",
+      "method": "unique pinned SHA256 and byte count"
+    },
+    {
+      "manifest": "run-domain/SOURCE_ONLY_MANIFEST.json",
+      "original_path": "DURABLE_STATUS.md",
+      "resolved_path": "run-domain/DURABLE_STATUS.md",
+      "method": "unique pinned SHA256 and byte count"
+    }
+  ],
+  "files": [
+    {
+      "path": "DURABLE_STATUS.md",
+      "bytes": 12700,
+      "sha256": "f0e32d9e72875920803a1255e6fd603e9cf1a0c6e4f9dc8ccd1ed85dd419b3da",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "build_resident.py",
+      "bytes": 8546,
+      "sha256": "e60e1cbcc6bc482891b726a23b74323e38dc5b010eaf0d8ffea42d7cda56ce32",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "converter/README.md",
+      "bytes": 2802,
+      "sha256": "40b62b8c4a7a69b6cb2e13162ad3e3d2cb9bbd8addddc005eb99faf6717030b9",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "converter/build_converter.py",
+      "bytes": 13673,
+      "sha256": "69bcccf3509fdc0646743130f91ebdc0194ec803d93e53599183776502956ff5",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "converter/converter-tests.json",
+      "bytes": 4339,
+      "sha256": "716c643a8b2c5577e5b12a7b4bf88e7266a543bb10f9c60d80fd97f46734188a",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "converter/test_converter.py",
+      "bytes": 7189,
+      "sha256": "4d30fbc68fa11984f2924f68c2dbde802904625d1470dbbb264935b3e52a4b98",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "converter/trace_clock.c",
+      "bytes": 2663,
+      "sha256": "2bcaf25a998735b38ae386a58e26390988e4456d99dbd28ee041ba24a6db3cca",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "counter_map.py",
+      "bytes": 4441,
+      "sha256": "3691610074183745a59d1b70975b93aa8665e943dfd6729a7ca7f886606094d3",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "current-music-plan/CURRENT_MUSIC_PLAN.md",
+      "bytes": 11272,
+      "sha256": "e3672038299b8a5d0e3fde78d0a8e891c235fee14199c3101bba9b1aed378165",
+      "provenance": [
+        "explicit_parent_reviewed_addition"
+      ],
+      "category": "current_music_plan"
+    },
+    {
+      "path": "current-music-plan/INDEPENDENT_PLAN_REVIEW.md",
+      "bytes": 1484,
+      "sha256": "5188aef89bb10210d08bc23301204a032a4f5adc8b4b8b3919e466b989594f8f",
+      "provenance": [
+        "explicit_parent_reviewed_addition"
+      ],
+      "category": "current_music_plan"
+    },
+    {
+      "path": "current-music-plan/MUSIC_STATUS.remote.md",
+      "bytes": 4382,
+      "sha256": "d806ba2217836c03e9fee5540a30a024d88e5562731b943a5ba897fe6e0761d6",
+      "provenance": [
+        "explicit_parent_reviewed_addition"
+      ],
+      "category": "current_music_plan"
+    },
+    {
+      "path": "current-music-plan/census.json",
+      "bytes": 58409,
+      "sha256": "5298f41919edec35d629d412f925787ab7532190ee7542f153168e901614b4d2",
+      "provenance": [
+        "explicit_parent_reviewed_addition"
+      ],
+      "category": "current_music_plan"
+    },
+    {
+      "path": "current-music-plan/census.py",
+      "bytes": 4061,
+      "sha256": "b0112486e61af254ff7dd695dbfffecf9432710aa0b0c8b9c67d771344fa031b",
+      "provenance": [
+        "explicit_parent_reviewed_addition"
+      ],
+      "category": "current_music_plan"
+    },
+    {
+      "path": "current-music-plan/conditional-effects-review.md",
+      "bytes": 4471,
+      "sha256": "562f48433b2b24dcabc309198868db192965e68cf5ee0da2d5e8a46480b1cc11",
+      "provenance": [
+        "explicit_parent_reviewed_addition"
+      ],
+      "category": "current_music_plan"
+    },
+    {
+      "path": "current-music-plan/remote-provenance.json",
+      "bytes": 457,
+      "sha256": "c5b95374ba395110cf509b4610390862d444cb97583b89ff7e96a653e6fc86e4",
+      "provenance": [
+        "explicit_parent_reviewed_addition"
+      ],
+      "category": "current_music_plan"
+    },
+    {
+      "path": "failure-01/DURABLE_STATUS.md",
+      "bytes": 6141,
+      "sha256": "62c0636f2639a6bb80b59612e048f6d12d1ed6ad8de30c0182074bfcf2d8aca4",
+      "provenance": [
+        "failure-01/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-01/ENVX_CAUSE_REPORT.json",
+      "bytes": 2418,
+      "sha256": "cf6916dc298949013e79744a52e866ab4a0ca31616d019b3152cdf8f834b5b8a",
+      "provenance": [
+        "failure-01/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-01/ENVX_CAUSE_REVIEW.md",
+      "bytes": 3887,
+      "sha256": "7dfa91b1c2e099d1a0e01caa12acf254b9f370be640d82c75ef0caf77aeefdb5",
+      "provenance": [
+        "failure-01/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-01/actual-failure-counters.json",
+      "bytes": 2147,
+      "sha256": "cb66f490aa7d422d635560c7093b5cfa8460b484bb4be20b209eb3c665eebd66",
+      "provenance": [
+        "failure-01/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-01/build_envx_fix.py",
+      "bytes": 8830,
+      "sha256": "2aa8778d9810e5324c65a94dd6fbeb386aa619407083f714eb5370c539bd0b03",
+      "provenance": [
+        "failure-01/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-01/causal-summary.json",
+      "bytes": 1813,
+      "sha256": "83d8c03dd4a7df205d3932c685e1b0ca6f8f1a0cf9f4f657dceca3e49999f8e1",
+      "provenance": [
+        "failure-01/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-01/counter-map/counter-addresses.json",
+      "bytes": 10261,
+      "sha256": "3f97da81779f8e48013df07eb8f6d6e075127bba0536817eb076a148b5efa890",
+      "provenance": [
+        "failure-01/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-01/counter_map_envx.py",
+      "bytes": 5011,
+      "sha256": "d08e5f6c0befcc0335822849aabf23bcc3b35c3a763c779506ff6243066ebe2c",
+      "provenance": [
+        "failure-01/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-01/host-tests/frozen-report.json",
+      "bytes": 1454,
+      "sha256": "d22213a74a3cc0128f69c9f495938cff8f02fa923c3c952fd03d39086f35967e",
+      "provenance": [
+        "failure-01/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-01/host-tests/frozen-sanitizer-report.json",
+      "bytes": 1608,
+      "sha256": "fd0428764abc6131202a35777d137f83334a48576627f35d14b991e8616b40f9",
+      "provenance": [
+        "failure-01/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-01/host-tests/report.json",
+      "bytes": 1936,
+      "sha256": "14dac0f43a690655670040dfc6b8442118458d5de9df8e7e7f4f913cb987d48e",
+      "provenance": [
+        "failure-01/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-01/host-tests/reproduce_frozen.c",
+      "bytes": 16649,
+      "sha256": "1cf76552cfe91893d7119dece185194e5db7514f0feb0683515be75670c20f8c",
+      "provenance": [
+        "failure-01/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-01/host-tests/run.py",
+      "bytes": 1920,
+      "sha256": "a62749b0b9cfec8664b014ddbed089a541ae25d47cd0fc82c582942d26300b98",
+      "provenance": [
+        "failure-01/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-01/host-tests/run_frozen.py",
+      "bytes": 2061,
+      "sha256": "914d14365aa2ac695ac610dff11d0cebb817cbe3c18dde7eb7b96ae4d5aa3af2",
+      "provenance": [
+        "failure-01/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-01/host-tests/sanitizer-report.json",
+      "bytes": 2090,
+      "sha256": "591b32f61285b0f51a6559728b3505eff15c71b70c4a8f5f5b3b733b1a186465",
+      "provenance": [
+        "failure-01/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-01/host-tests/test_adapter.c",
+      "bytes": 17853,
+      "sha256": "d1de275da07243b7886587ca38928c67c07dfbd77f525f6cb58cdda358807f5a",
+      "provenance": [
+        "failure-01/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-01/lifetime-review/candidate-matrix-normal.json",
+      "bytes": 540,
+      "sha256": "115815c7dc0fa34698160633049450ce9679723214b22459dbe8c2ceb93da961",
+      "provenance": [
+        "failure-01/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-01/lifetime-review/candidate-matrix-sanitized.json",
+      "bytes": 540,
+      "sha256": "115815c7dc0fa34698160633049450ce9679723214b22459dbe8c2ceb93da961",
+      "provenance": [
+        "failure-01/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-01/lifetime-review/native-envx-results.json",
+      "bytes": 18012,
+      "sha256": "a7c0d4fc001a846f1023d07d8f6250bc0d6d9b7af27fdfcf176ac82d52a79028",
+      "provenance": [
+        "failure-01/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-01/lifetime-review/test_generic_envx_candidate.c",
+      "bytes": 1455,
+      "sha256": "159e4f1027540f28f2c79c236f52f16da42ee3c19964c7160ea2caf1a87bd143",
+      "provenance": [
+        "failure-01/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-01/lifetime-review/test_native_envx_snapshot.py",
+      "bytes": 1346,
+      "sha256": "4025c21fc7526423bbfbda1ecf1709320e3503206e2a213d22964602f6ee2023",
+      "provenance": [
+        "failure-01/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-01/lifetime-review/test_readonly_release_snapshot.c",
+      "bytes": 1894,
+      "sha256": "9ab18c6fa3a307ccc2aee0cf319692161d01c6c56e9cebc4d2fb84c8857262a3",
+      "provenance": [
+        "failure-01/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-01/make_source_inventory.py",
+      "bytes": 2934,
+      "sha256": "d35917f1489fba994c3f17886537b3261a3d88abff6f133a8c0a91c5c6ec883f",
+      "provenance": [
+        "failure-01/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-01/object-delta.json",
+      "bytes": 10779,
+      "sha256": "c2754d676df189e88c0e7ce05bf54e1f5d631823994bfa86568bc0b8953ac63a",
+      "provenance": [
+        "failure-01/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-01/prepare_media_envx.py",
+      "bytes": 9305,
+      "sha256": "b815dbcc0b86dd10f1d8b595e4cdae8d7218db8824544c7437978404a7bcd4ac",
+      "provenance": [
+        "failure-01/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-01/preservation-report.json",
+      "bytes": 475,
+      "sha256": "8c989f1426746bbc446ca3a566eea6c80f3cdd0a178d569f865559ce837c086d",
+      "provenance": [
+        "failure-01/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-01/same-code-objects.json",
+      "bytes": 6809,
+      "sha256": "06aac71491e96a1835282145bd31dc6d21e7b9a22be8d2236ab9744f3be51fd5",
+      "provenance": [
+        "failure-01/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-01/src/rr0_native_adapter.c",
+      "bytes": 14054,
+      "sha256": "d2d51ce3eea67c87718032e8fc022249221f814ccdf33169caa0364c7aafd49e",
+      "provenance": [
+        "failure-01/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-diagnosis/README.md",
+      "bytes": 2837,
+      "sha256": "3556de50701f4b4703d3ad1ad78996795a8ec41d8be9008bc3e4df55954b0706",
+      "provenance": [
+        "failure-diagnosis/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-diagnosis/delayed_envx.py",
+      "bytes": 1861,
+      "sha256": "10883aecd244f6812b755f8045e5a547931ebaaa4728fa2348e2515b35080c12",
+      "provenance": [
+        "failure-diagnosis/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-diagnosis/diagnose.py",
+      "bytes": 7125,
+      "sha256": "0d4773843d8f9e9c3cd10a1e8c80be54450fb2e0718f5fc8dda57cfa556d845e",
+      "provenance": [
+        "failure-01/SOURCE_ONLY_MANIFEST.json",
+        "failure-diagnosis/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-diagnosis/extended.py",
+      "bytes": 8301,
+      "sha256": "f6da19474360b1206b6b199fc079bf4452bd568fdb9a4d67b4e03817a8db4baa",
+      "provenance": [
+        "failure-01/SOURCE_ONLY_MANIFEST.json",
+        "failure-diagnosis/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-diagnosis/fixed-envx/offsets.c",
+      "bytes": 2412,
+      "sha256": "21f8760277fa4e0e2e933fd007bcd8f5c8a581f84efbf81101e7a20876dc9deb",
+      "provenance": [
+        "failure-diagnosis/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-diagnosis/fixed-envx/offsets.json",
+      "bytes": 1028,
+      "sha256": "b0173a58b0d16a565cdb2e5375f574d63e03db827fd332da90ed5a89305f51f9",
+      "provenance": [
+        "failure-diagnosis/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-diagnosis/fixed-envx/regressions.json",
+      "bytes": 5329,
+      "sha256": "d753ef85ebabe460e8ca9ac4237b810135a30532adb79b80670bf9a4b08396e8",
+      "provenance": [
+        "failure-01/SOURCE_ONLY_MANIFEST.json",
+        "failure-diagnosis/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-diagnosis/frozen-delayed-envx/offsets.c",
+      "bytes": 2412,
+      "sha256": "21f8760277fa4e0e2e933fd007bcd8f5c8a581f84efbf81101e7a20876dc9deb",
+      "provenance": [
+        "failure-diagnosis/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-diagnosis/frozen-delayed-envx/offsets.json",
+      "bytes": 1028,
+      "sha256": "b0173a58b0d16a565cdb2e5375f574d63e03db827fd332da90ed5a89305f51f9",
+      "provenance": [
+        "failure-diagnosis/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-diagnosis/frozen-envx/offsets.c",
+      "bytes": 2412,
+      "sha256": "21f8760277fa4e0e2e933fd007bcd8f5c8a581f84efbf81101e7a20876dc9deb",
+      "provenance": [
+        "failure-diagnosis/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-diagnosis/frozen-envx/offsets.json",
+      "bytes": 1028,
+      "sha256": "b0173a58b0d16a565cdb2e5375f574d63e03db827fd332da90ed5a89305f51f9",
+      "provenance": [
+        "failure-diagnosis/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-diagnosis/offsets.c",
+      "bytes": 2243,
+      "sha256": "d9e5fffab1379ac425e67585d0d30e531a0e4ec94d04e9bf4e0c4f8208a3de08",
+      "provenance": [
+        "failure-diagnosis/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "failure-diagnosis/offsets.json",
+      "bytes": 929,
+      "sha256": "542cfc3f9e79eebcd62a7509fb851e2e783ea1c34e39963a5573b71ca755ee09",
+      "provenance": [
+        "failure-diagnosis/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "generation-guard/README.md",
+      "bytes": 4351,
+      "sha256": "beb06185984e8b0f6b091c1bec837661eb2d87dc78f135bf33f6563ef1de666f",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "generation-guard/report.json",
+      "bytes": 1758,
+      "sha256": "68ac2d53470eceb155e2183b9cf2a6783bc5725befa62aa59d3c11fc96c45afb",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "generation-guard/rr0_bank_generations.c",
+      "bytes": 8558,
+      "sha256": "3b57de3a4750a51acb696e6c0e89b654fe56d0cf728c0509e6661676ac35c066",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "generation-guard/rr0_bank_generations.h",
+      "bytes": 1636,
+      "sha256": "d3d1c663456f4fe6cfd35b6ecc8ea1bf7c74ae133600850cf4b96d293b941f69",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "generation-guard/run_tests.py",
+      "bytes": 2091,
+      "sha256": "516ed20b6b7bd1e89f6111eef8fee88f03f49daa483da020e5855f967b7453de",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "generation-guard/sanitizer-report.json",
+      "bytes": 1305,
+      "sha256": "e8e42dfb66d63bf50fbd968057c2466801954a0985ebb1a9b94ff367a22f101e",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "generation-guard/test_bank_generations.c",
+      "bytes": 6601,
+      "sha256": "7a2d6ac2ca4163a638b63255d314f9fb2c298f7d9a7df5244c017c684e93bf89",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "host-tests/report.json",
+      "bytes": 1891,
+      "sha256": "31a42b270018bc3f1967d741c8f2f5147ddaacd1cd19bc11fe606ad19faac2c8",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "host-tests/run.py",
+      "bytes": 1721,
+      "sha256": "21e55605c9b3b5c4d3b0bd0b093acfb24ea728d01bac7a8ec5cfd31b31273057",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "host-tests/sanitizer-report.json",
+      "bytes": 2045,
+      "sha256": "9e2c0fa3553e6f27176f38825f06af4f6bdcd11ef46fdbb59cbc283a18d9686e",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "host-tests/test_adapter.c",
+      "bytes": 16730,
+      "sha256": "1e022a85bb847a1ff444b6d013de6c8c0508328d1f0eee5fc4dd6661813ecda4",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/build_main_pump.py",
+      "bytes": 9956,
+      "sha256": "aed210de52047f59282bde959cf90ac70fe5adbbf557a37ce8aa94453e3dab42",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/queue-gate/DURABLE_STATUS.md",
+      "bytes": 5691,
+      "sha256": "a795e0ebeffe19e71e00cbd863ee7a70b42ed334600ea5783c5b9dda05a60950",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/queue-gate/build_main_gate.py",
+      "bytes": 9978,
+      "sha256": "a4baa56d6fcb257f325aec33cba36919d6da8fcb984cee78b8132a67effb477d",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/queue-gate/counter-map/counter-addresses.json",
+      "bytes": 12498,
+      "sha256": "05df404cbb6fcddc6fc738d73397dd17436a1edb4aa0433bf163b20456314691",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/queue-gate/counter_map_main.py",
+      "bytes": 5846,
+      "sha256": "c94ecba71c51b08293d8a9fd94e72ea218ead3773e275f5e79956bc571d2610f",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/queue-gate/make_source_inventory.py",
+      "bytes": 2618,
+      "sha256": "74fcef7eb219133b5e21634090674ae08f2b39cdae8bfa58d1d9fa43e42695ec",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/queue-gate/object-delta.json",
+      "bytes": 14262,
+      "sha256": "8234d695731321aaa8088434e0435eba4e847f885551a056ba2422094f12f14d",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/queue-gate/plan_hooks_gate.py",
+      "bytes": 3168,
+      "sha256": "8299063c650f58a0d8433c187503429b94bf44384f73db80da78f723b351517c",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/queue-gate/prepare_media_main.py",
+      "bytes": 9307,
+      "sha256": "413d3543bd66a0ef61b85c4988cc5d1aa307a670911b4790c2198b5df85ce026",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/queue-gate/src/rr0_main_pump.S",
+      "bytes": 1526,
+      "sha256": "8d527260079568c875f6f7910ae85c7bdd884e3e7c6b88deab3fce250056ccf0",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/queue-gate/src/rr0_main_pump.c",
+      "bytes": 1645,
+      "sha256": "a5c984203644f1f5c0736e88848eb505e4736771ff6bb2c8842c16c4109b42ec",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/queue-gate/tests/README.md",
+      "bytes": 2768,
+      "sha256": "c80e6e1da57b47e0fd6ae32d1766c6595008432a1fd379d717d9f6c8d5052249",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json",
+        "main-pump-03/queue-gate/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/queue-gate/tests/boot.py",
+      "bytes": 601,
+      "sha256": "277c307dc537836788f5e28fc3df437661959f304f45a58442fe0a5b41bdc36a",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json",
+        "main-pump-03/queue-gate/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/queue-gate/tests/offsets.c",
+      "bytes": 2412,
+      "sha256": "21f8760277fa4e0e2e933fd007bcd8f5c8a581f84efbf81101e7a20876dc9deb",
+      "provenance": [
+        "main-pump-03/queue-gate/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/queue-gate/tests/offsets.json",
+      "bytes": 1028,
+      "sha256": "b0173a58b0d16a565cdb2e5375f574d63e03db827fd332da90ed5a89305f51f9",
+      "provenance": [
+        "main-pump-03/queue-gate/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/queue-gate/tests/queue-gate.json",
+      "bytes": 12952,
+      "sha256": "0d644484618d168f3fd86a46f02728950a31426ea179f3560bf925037cb94a34",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json",
+        "main-pump-03/queue-gate/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/queue-gate/tests/queue_cases.py",
+      "bytes": 5913,
+      "sha256": "de86b977ec82a90201935c87ebd698d7ca81e28979c31402c630c98d8a8f21eb",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json",
+        "main-pump-03/queue-gate/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/queue-gate/tests/quiet18/focused.json",
+      "bytes": 32553,
+      "sha256": "a97b5031fb731367dad2452297d75bc93bec2a2e56ec873632bfed9d2d71e157",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json",
+        "main-pump-03/queue-gate/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/queue-gate/tests/quiet18/regressions.json",
+      "bytes": 5587,
+      "sha256": "e21a48c5d5c0500594ea0816468e953fb9eb68663aa003e35759231fb0178fa8",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json",
+        "main-pump-03/queue-gate/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/queue-gate/tests/quiet18/ui-linked-completion.json",
+      "bytes": 4813,
+      "sha256": "b7ed3f37be9233b031c1a2018e2d885d7ee08decfd0a456f90e6e275b9fad276",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json",
+        "main-pump-03/queue-gate/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/queue-gate/write_protocol.py",
+      "bytes": 8283,
+      "sha256": "d87805baee0b7670d4ca248278f2a3949a423b91d02cf7058e31ba6f67f9b492",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/review/queue-equivalence/active-equivalence.json",
+      "bytes": 1170,
+      "sha256": "0e4829a686da90577c3e24189a436dc8dd03bb79630a5373ddd64ee058c88342",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/review/queue-equivalence/idle-equivalence.json",
+      "bytes": 689,
+      "sha256": "eb4ada144a6b5aa6846de837b83f7aec2db44aecb7d9d2992cd8145e3612a237",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/src/rr0_main_pump.S",
+      "bytes": 1336,
+      "sha256": "c6471089dee07e374fdf01c9279b34c7606c7417907dde73e06f6e20fe25f07c",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/src/rr0_main_pump.c",
+      "bytes": 1181,
+      "sha256": "7de3f3740406e2e415c4f90e6131a0a6bb86e733d030c4a71beb961c1a3fbb71",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/tests/README.md",
+      "bytes": 3355,
+      "sha256": "45cffb1a7784559d00000a174f7f47431e9d78784760bbe22428db88b321b6dc",
+      "provenance": [
+        "main-pump-03/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/tests/active_abi.py",
+      "bytes": 1949,
+      "sha256": "a1f197d456dc9a5c88f5c5d481c18d923a98561f8f999e11c5b2759579a0593d",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json",
+        "main-pump-03/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/tests/boot_new.py",
+      "bytes": 1167,
+      "sha256": "69a91ca3f615dd050292c79dbbfc3501d5ca52050144bf4f97ae0f5279d67e52",
+      "provenance": [
+        "main-pump-03/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/tests/new/active-equivalence.json",
+      "bytes": 1170,
+      "sha256": "69e5d78225ec40c95b121723beb4c903737ea675ab8d57fd430d07a8ba3d5455",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json",
+        "main-pump-03/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/tests/new/idle-equivalence.json",
+      "bytes": 1341,
+      "sha256": "4736c712cd10a88a0a640785416632dbffe5d7789cdf074b9e9276a37960a4f9",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json",
+        "main-pump-03/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/tests/new/main-pump.json",
+      "bytes": 7601,
+      "sha256": "e6425fc2be283b44d87c76d896b609bb75bd81f91f814625adf31857ec3d773e",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json",
+        "main-pump-03/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/tests/new/offsets.c",
+      "bytes": 2412,
+      "sha256": "21f8760277fa4e0e2e933fd007bcd8f5c8a581f84efbf81101e7a20876dc9deb",
+      "provenance": [
+        "main-pump-03/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/tests/new/offsets.json",
+      "bytes": 1028,
+      "sha256": "b0173a58b0d16a565cdb2e5375f574d63e03db827fd332da90ed5a89305f51f9",
+      "provenance": [
+        "main-pump-03/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/tests/new/quiet18/focused.json",
+      "bytes": 32553,
+      "sha256": "bb56982964253a7980aa41cfa3224a8faed12718a3762eefe9f369f545ccacb0",
+      "provenance": [
+        "main-pump-03/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/tests/new/quiet18/regressions.json",
+      "bytes": 5587,
+      "sha256": "db8afbfd65553d600b22793756414e1a8de7df066a06524bba9326c5b178fa4d",
+      "provenance": [
+        "main-pump-03/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/tests/new/quiet18/ui-linked-completion.json",
+      "bytes": 4813,
+      "sha256": "b6373cce31728207cf81d5500c3d715a0767295e15b91b77d3e93cc80ff51a51",
+      "provenance": [
+        "main-pump-03/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/tests/old71/main-pump.json",
+      "bytes": 2787,
+      "sha256": "15d4d2e63b2af2571702ff57b87ba299eff62d6f0798c34bf388b94b778cd501",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json",
+        "main-pump-03/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/tests/old71/offsets.c",
+      "bytes": 2412,
+      "sha256": "21f8760277fa4e0e2e933fd007bcd8f5c8a581f84efbf81101e7a20876dc9deb",
+      "provenance": [
+        "main-pump-03/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/tests/old71/offsets.json",
+      "bytes": 1028,
+      "sha256": "b0173a58b0d16a565cdb2e5375f574d63e03db827fd332da90ed5a89305f51f9",
+      "provenance": [
+        "main-pump-03/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/tests/regressions.py",
+      "bytes": 2492,
+      "sha256": "757059b56dc739debd85684ca6c4e208c37d2730c93340e5cc549112db6f0054",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json",
+        "main-pump-03/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "main-pump-03/tests/test_main_pump.py",
+      "bytes": 4174,
+      "sha256": "425708b8b6215ab5164aaa40a30c583b755e1a91c3b0f47d4108f09a46f278a9",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json",
+        "main-pump-03/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "media-01/NORMAL_BOOT_FAILURE_RESULT.md",
+      "bytes": 3006,
+      "sha256": "57a1c33859b067f2e5e0a1d844b260e25945e6a5e9e9afae08d9edee7669e8e3",
+      "provenance": [
+        "explicit_parent_reviewed_addition"
+      ],
+      "category": "terminal_outcome"
+    },
+    {
+      "path": "media-01/NORMAL_BOOT_PROTOCOL.md",
+      "bytes": 6411,
+      "sha256": "d8ed771253620cc6e8d2019ae910a3681fcb45112dce32da685fb999da015d14",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "media-01/counter-addresses.json",
+      "bytes": 9307,
+      "sha256": "e14eb4e8d2f588aa8b3b746dd361a0df9b8f28c733d3a1f9be04ecd140743cee",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "media-01/counter_offsets.c",
+      "bytes": 2762,
+      "sha256": "4721a9be6edec1bd5fc590e1aa26ce6b6835a91d6918a391e1a0469baf98c209",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "media-01/loader-tests.json",
+      "bytes": 8006,
+      "sha256": "bd44398891541674eee36ff6915cbbb304a15210123cff819253cbc9dbfa0fc4",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "media-01/test_loader_exact.py",
+      "bytes": 5093,
+      "sha256": "9df6516b924bfc46f9262b56b9f7b722f842a4a1b6fcba78911b0ee36029cf18",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "media-01/verification-summary.json",
+      "bytes": 3092,
+      "sha256": "f38bfe0ee9224e413c781f9817a5f39aba9251db0a72c4da44d482e5c9f589ac",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "media-02/NORMAL_BOOT_PROTOCOL.md",
+      "bytes": 6685,
+      "sha256": "e2221ce2b9135d362718e415490b794f162e586f722f0e7cb1397c7be6a68e8e",
+      "provenance": [
+        "failure-01/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "media-02/NORMAL_BOOT_RESULT.md",
+      "bytes": 3505,
+      "sha256": "d191f6218e2bcc9399063b2bd98c88592d920f093f35e6e08a8cc63f24da381b",
+      "provenance": [
+        "explicit_parent_reviewed_addition"
+      ],
+      "category": "terminal_outcome"
+    },
+    {
+      "path": "media-02/baseline-delta-summary.json",
+      "bytes": 1209,
+      "sha256": "653b8d434d243e452298c0c330ada77b7b022d8797dd678f2e0cfc79b6ac5983",
+      "provenance": [
+        "failure-01/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "media-02/counter-addresses.json",
+      "bytes": 10261,
+      "sha256": "3f97da81779f8e48013df07eb8f6d6e075127bba0536817eb076a148b5efa890",
+      "provenance": [
+        "failure-01/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "media-02/loader-tests.json",
+      "bytes": 8006,
+      "sha256": "3bfedea4abb9e78793f6f7fa4c7a77734af1e9f5ddea83bfc5ae75d4d53aa46d",
+      "provenance": [
+        "failure-01/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "media-02/test_loader_exact.py",
+      "bytes": 5135,
+      "sha256": "e3717efb30861535d5a58b54acd5ce0a748cc8c5bfeee085399f6df2ccc8499d",
+      "provenance": [
+        "failure-01/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "media-02/verification-summary.json",
+      "bytes": 2867,
+      "sha256": "438492d6b520a16842d2a1ce3a77c4294cc7e668bd077fe700336caedb35e5d0",
+      "provenance": [
+        "failure-01/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "media-03/NORMAL_BOOT_PROTOCOL.md",
+      "bytes": 7160,
+      "sha256": "c132e92b475b22b39e6627c23512285a1300961b51ff55788d09793d1f0e3bde",
+      "provenance": [
+        "stop-failure-02/quiet-fix/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "media-03/NORMAL_BOOT_PROTOCOL_CORRECTED.md",
+      "bytes": 7434,
+      "sha256": "bffa529ec703ba36a25907a2ff9c8416425aaecce969693566ff8e0d2b1be00c",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "media-03/NORMAL_BOOT_RESULT.md",
+      "bytes": 3796,
+      "sha256": "1476372d9b068b368ee48df61d78f62dced9db9abd95460352c58b7a101d33b3",
+      "provenance": [
+        "explicit_parent_reviewed_addition"
+      ],
+      "category": "terminal_outcome"
+    },
+    {
+      "path": "media-03/PROTOCOL_ERRATUM_FLAGS20.md",
+      "bytes": 1542,
+      "sha256": "36a3538a20a3fa5c488195324bcdb204c1d2b8a4b14206cf4448e6ce093b0f67",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "media-03/baseline-delta-summary.json",
+      "bytes": 1217,
+      "sha256": "35210cc25bd3f4368eadac47d2b5e6437296c1a374bdd7126aaf9abe95152c14",
+      "provenance": [
+        "stop-failure-02/quiet-fix/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "media-03/counter-addresses.json",
+      "bytes": 11006,
+      "sha256": "b0d725bd937b0a1158b88e2081e0043efe5190c5af2e9dad88ab8d2af195d762",
+      "provenance": [
+        "stop-failure-02/quiet-fix/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "media-03/loader-tests.json",
+      "bytes": 8006,
+      "sha256": "d714775b1bca8bfa7a21be54112c3ee9e352d3de013ec8817105ed7c72d52b75",
+      "provenance": [
+        "stop-failure-02/quiet-fix/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "media-03/protocol-flags20-correction.json",
+      "bytes": 902,
+      "sha256": "2a457d0829d6731073ac3dc7e1b84bef38ac9f824585df6d3491c098d79659d9",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "media-03/test_loader_exact.py",
+      "bytes": 5155,
+      "sha256": "be4f4a09e3be63e78c97439fb5961e1b9a7c6717af3ab7fa35af7e2a264d8962",
+      "provenance": [
+        "stop-failure-02/quiet-fix/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "media-03/verification-summary.json",
+      "bytes": 2852,
+      "sha256": "7273ca15faa96c82b10a867337578d6c0b2ea224663e606d3b16e4248dd25770",
+      "provenance": [
+        "stop-failure-02/quiet-fix/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "media-04/NORMAL_BOOT_PROTOCOL.md",
+      "bytes": 7905,
+      "sha256": "99e9167950838a9fa7bbe8c66682f38fcc7ccedba43d488c2417c82d808c6312",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "media-04/NORMAL_BOOT_RESULT.md",
+      "bytes": 3904,
+      "sha256": "22e3fe4b05072c34e87b3bf73ec24f6acadd94cb547cbae8e3fc7c9b11ecdeee",
+      "provenance": [
+        "explicit_parent_reviewed_addition"
+      ],
+      "category": "terminal_outcome"
+    },
+    {
+      "path": "media-04/baseline-delta-summary.json",
+      "bytes": 928,
+      "sha256": "b4d071c2dc07cc30174596879542a06320ab03cdb35d6806bd61fd06de73a146",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "media-04/counter-addresses.json",
+      "bytes": 12498,
+      "sha256": "05df404cbb6fcddc6fc738d73397dd17436a1edb4aa0433bf163b20456314691",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "media-04/loader-tests.json",
+      "bytes": 8006,
+      "sha256": "c3699f41fd39d510a5362ea26e5ac91c9628f707d588f13526619e6aea789ebd",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "media-04/test_loader_exact.py",
+      "bytes": 5151,
+      "sha256": "6fc8e381822489b886820089c03803ef245b0fe012de8111b93671bb292bea25",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "media-04/verification-summary.json",
+      "bytes": 2844,
+      "sha256": "8bd42a3c3783655dc1c7b096db1aaad4c60909ecec5d757c799a1586bb5a2210",
+      "provenance": [
+        "main-pump-03/queue-gate/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "media-05/05-no17-outcome.md",
+      "bytes": 4130,
+      "sha256": "f301ef0d6379d9779fe89ee5bfead8845cb2669b9a7bc58f54ce5d0237e9f91a",
+      "provenance": [
+        "explicit_parent_reviewed_addition"
+      ],
+      "category": "terminal_outcome"
+    },
+    {
+      "path": "media-05/NORMAL_BOOT_PROTOCOL.md",
+      "bytes": 10339,
+      "sha256": "5f138572ee1a309c012d56fdf7dc8ba5d438dfb1259b93cae7c40dfefa76a186",
+      "provenance": [
+        "native-switch-04/final/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "media-05/baseline-delta-summary.json",
+      "bytes": 1279,
+      "sha256": "8f0e369f27f0e3c604528e86ed42078ff1be347d4dcdd637d558ede816817c33",
+      "provenance": [
+        "native-switch-04/final/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "media-05/counter-addresses.json",
+      "bytes": 16263,
+      "sha256": "bd015bb45192d9b85187a6404e2f591fb73f38b620080e10c175afa5e452a70d",
+      "provenance": [
+        "native-switch-04/final/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "media-05/loader-tests.json",
+      "bytes": 8006,
+      "sha256": "9529b5b1744798d209a0e85afd11812fdb08ef982b6acfa71f17ea19f6c19a43",
+      "provenance": [
+        "native-switch-04/final/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "media-05/test_loader_exact.py",
+      "bytes": 5149,
+      "sha256": "8627a6e292b8d45548819f099abec3dbdad99d3f982a3079b4f3d9936d6b1800",
+      "provenance": [
+        "native-switch-04/final/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "media-05/verification-summary.json",
+      "bytes": 2340,
+      "sha256": "1a85d4ee06f4b801c63a046389721844fe7340cc3281867f91a5eee762eda8b5",
+      "provenance": [
+        "native-switch-04/final/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "native-switch-04/CAUSAL_BOUNDARY.md",
+      "bytes": 3487,
+      "sha256": "e6f3dd561d1da337430d4215774d8df5a4b056351352d152a147e1768656b63a",
+      "provenance": [
+        "native-switch-04/final/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "native-switch-04/boot.py",
+      "bytes": 1056,
+      "sha256": "85204091fc2111e50d3a5a0629ed9afbad0b965024f585b0a3cdf47e8bc575c6",
+      "provenance": [
+        "native-switch-04/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "native-switch-04/exercise.py",
+      "bytes": 4611,
+      "sha256": "ad663927a079fa755520cdbd9eb95d06f7345bb7d1801140bbb5180dd21cf0e4",
+      "provenance": [
+        "native-switch-04/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "native-switch-04/final/DIAGNOSTIC_PROTOCOL_DELTA.md",
+      "bytes": 3316,
+      "sha256": "c431b779923efe2347e4e2b0782f9c372b4f6663e6aea90f62fb724f8f9b3c43",
+      "provenance": [
+        "native-switch-04/final/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "native-switch-04/final/DURABLE_STATUS.md",
+      "bytes": 3194,
+      "sha256": "5720e0069ed09fecf8f0935a0f489aa74d240c0bc5827b18b5396c58320242df",
+      "provenance": [
+        "native-switch-04/final/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "native-switch-04/final/INDEPENDENT_REVIEW.md",
+      "bytes": 1022,
+      "sha256": "2cbad525ca36ce94495a368f2efad72e410d997cf4b80579b8f9575989beb0d4",
+      "provenance": [
+        "native-switch-04/final/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "native-switch-04/final/build_probe.py",
+      "bytes": 9990,
+      "sha256": "5fd2bdb90ce36d55051320e39299830c9c29b120bac4ea321e63f624d6e46109",
+      "provenance": [
+        "native-switch-04/final/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "native-switch-04/final/counter-map/counter-addresses.json",
+      "bytes": 16263,
+      "sha256": "bd015bb45192d9b85187a6404e2f591fb73f38b620080e10c175afa5e452a70d",
+      "provenance": [
+        "native-switch-04/final/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "native-switch-04/final/counter-map/counter_offsets.c",
+      "bytes": 4667,
+      "sha256": "d2a3b186726869ea5e6c894b2ea1aa31f7792e7f93086096e5062560ed5bedc0",
+      "provenance": [
+        "native-switch-04/final/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "native-switch-04/final/counter_map_probe.py",
+      "bytes": 6227,
+      "sha256": "7a73897aa68ef9b2a4de4f626192a2dfb9eaf80ee2da11efd45fff06cbe5ff73",
+      "provenance": [
+        "native-switch-04/final/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "native-switch-04/final/make_source_inventory.py",
+      "bytes": 2275,
+      "sha256": "4d2a36f6205a97cd85f32ff1021e20511e86e9eff7278c3f754ae65514a7d476",
+      "provenance": [
+        "native-switch-04/final/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "native-switch-04/final/object-delta.json",
+      "bytes": 9450,
+      "sha256": "5fa9316d4d8d4eda14f709552dce7d7a627a6bb63f336b027515705528c58d50",
+      "provenance": [
+        "native-switch-04/final/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "native-switch-04/final/prepare_media_probe.py",
+      "bytes": 9307,
+      "sha256": "bd68a7bf3250be985fada87d3e10d4e08b3c2b47ae77622807f48ca87e867d6a",
+      "provenance": [
+        "native-switch-04/final/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "native-switch-04/final/qualification-summary.json",
+      "bytes": 2104,
+      "sha256": "328abc135f5644f32a7be40d8eb6c72e38ff83e26c588b034fc3be5d4ab5c7a2",
+      "provenance": [
+        "native-switch-04/final/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "native-switch-04/final/src/rr0_main_probe.h",
+      "bytes": 1170,
+      "sha256": "d521e4fac5e97e2abb7d0e206dafa641ede03ba9f317c5955c6ba785d15f15b3",
+      "provenance": [
+        "native-switch-04/final/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "native-switch-04/final/src/rr0_main_pump.c",
+      "bytes": 3494,
+      "sha256": "9d3081016dae4e8e4e74eb0ea844118770bf49088d5a7cd864edef6a61fab3a8",
+      "provenance": [
+        "native-switch-04/final/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "native-switch-04/final/tests/probe_scalar.py",
+      "bytes": 4108,
+      "sha256": "8c037e85744763af43a20713938d2cae066405e5c314db329b541ea69e51ef9b",
+      "provenance": [
+        "native-switch-04/final/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "native-switch-04/final/write_protocol.py",
+      "bytes": 10356,
+      "sha256": "af66766407e6ca40c70bf691ee7ff229f01da885236edf2cc30cf7c157c25622",
+      "provenance": [
+        "native-switch-04/final/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "native-switch-04/offsets.c",
+      "bytes": 2412,
+      "sha256": "21f8760277fa4e0e2e933fd007bcd8f5c8a581f84efbf81101e7a20876dc9deb",
+      "provenance": [
+        "native-switch-04/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "native-switch-04/offsets.json",
+      "bytes": 1028,
+      "sha256": "b0173a58b0d16a565cdb2e5375f574d63e03db827fd332da90ed5a89305f51f9",
+      "provenance": [
+        "native-switch-04/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "native-switch-04/tests/README.md",
+      "bytes": 2709,
+      "sha256": "4825f3b5e8571b553f8b418b8cad6ecf98bcb107843e7a965969fc21a4a100bb",
+      "provenance": [
+        "native-switch-04/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "native-switch-04/tests/probe-final.json",
+      "bytes": 26385,
+      "sha256": "d49e454c28e816a88ec74d4408746a03573ace8087fe08974e0193d5e5dd2159",
+      "provenance": [
+        "native-switch-04/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "native-switch-04/tests/probe_final.py",
+      "bytes": 7512,
+      "sha256": "7b8219f689d65e677fb823d684b90cd1b83e1fecd538061046327aa57276985a",
+      "provenance": [
+        "native-switch-04/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "plan_hooks.py",
+      "bytes": 3079,
+      "sha256": "d41bdc51a19fe3e0d1abd6f290195fcad690a4482e412fd1095d1ea0648e649e",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "prepare_media.py",
+      "bytes": 9160,
+      "sha256": "aae9e134219edc728a20ce1b17e438a0323b290bddcf76b1cd28121caa32e248",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "review/GENERATION_REVIEW.md",
+      "bytes": 3603,
+      "sha256": "1ef7dd37d727a800ae5580590a2cb881821314a1a5814f1c053e3b921f693a3b",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "review/generation-independent-test-results.json",
+      "bytes": 1447,
+      "sha256": "e448c846c9a2fa7b300d69019679e11578e674c354b18e91717a8ff702eb4795",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "review/generation-reviewed-source-hashes.json",
+      "bytes": 728,
+      "sha256": "d709371efb22042400891a48261a245cfbb86bd94302a705dae1d6c9412fa795",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "review/native-bank-close-results.json",
+      "bytes": 28517,
+      "sha256": "a72899c788393fda4f60cd530916ae03791689f5ce2a14a2600f3a6e227435d2",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "review/test_generation_reuse_independent.c",
+      "bytes": 984,
+      "sha256": "971fb26c94cd5575e11ffcce949e4c1acf67112d43d0b8489b503790714e4d99",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "review/test_native_bank_close.py",
+      "bytes": 4532,
+      "sha256": "399350ddeec6da82b8d6f547401c99911ec5d9061f93337da7d7d47970a5df70",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "run-domain/DURABLE_STATUS.md",
+      "bytes": 9053,
+      "sha256": "d85ffd1e2010b92dbdf152b2f1c870758541df90b8ba9c4e96edd5f2433601c5",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json",
+        "run-domain/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "run-domain/build_run_domain.py",
+      "bytes": 1575,
+      "sha256": "2853f1e6c6a2207232a0d0fabc39d22b191e772ddf5129bd39e22ded6c131840",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json",
+        "run-domain/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "run-domain/mips-qualification.json",
+      "bytes": 774,
+      "sha256": "53b6261ca5ff21b5dd209d904bec07357d8f5e681da1f8ef8bb44d2b5f783ed5",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json",
+        "run-domain/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "run-domain/original-api-tests.json",
+      "bytes": 39953,
+      "sha256": "e6fff13ebd65e0ef10dd132c912ef4fd4958e5e33c4d7de3989976f7b902b7da",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json",
+        "run-domain/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "run-domain/rr0_run_domain.c",
+      "bytes": 1483,
+      "sha256": "07ef0cd84eb993fae4167d9f5965c6a4e38a6d6dc37c1c996f6f397362a697b0",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json",
+        "run-domain/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "run-domain/rr0_run_domain.h",
+      "bytes": 2139,
+      "sha256": "2b8569c325fea78ae74b1859d56c2875f6504b985a7ec88f269fb0a9a081ad67",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json",
+        "run-domain/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "run-domain/source-qualification.json",
+      "bytes": 742,
+      "sha256": "4484e022181c2fb529ab9598fc677a861c39775d9e25b0e5dd0659ecc05f3985",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json",
+        "run-domain/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "run-domain/test-results.json",
+      "bytes": 463,
+      "sha256": "534a163deb2a9f4afe41fe0171e5fdd32002f1633ba432a712a6ccdeacbd98f0",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json",
+        "run-domain/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "run-domain/test_original_domain.py",
+      "bytes": 4672,
+      "sha256": "69904d4f9f7a3dd3aed6ca02a488f833b7296096afa5794b5f3d5e94c741d521",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json",
+        "run-domain/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "run-domain/test_run_domain.c",
+      "bytes": 2599,
+      "sha256": "4197f28b381ddc4af77f8369ac7a5b2eceffe5c0b048ff4a0f910874d88c72a9",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json",
+        "run-domain/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "same-code-objects-final.json",
+      "bytes": 7118,
+      "sha256": "93e74847fe45f9dd3e17d8ea989b5456cd012c3732ae0cb9a416d0cbc446b13b",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "source-snapshot-20261030/collect_inventory.py",
+      "bytes": 13673,
+      "sha256": "85cd77bc2fc49dd93712579f33a0e4b9e3e620b7304af68b1b85dcc67f3ea699",
+      "provenance": [
+        "new_snapshot_supporting_material"
+      ],
+      "category": "snapshot_support"
+    },
+    {
+      "path": "source-snapshot-20261030/gui-summary.md",
+      "bytes": 4264,
+      "sha256": "72d80b50da9571a107b95f2586104d5a94711e080199a7e7c4d3d7f49316acd5",
+      "provenance": [
+        "new_snapshot_supporting_material"
+      ],
+      "category": "snapshot_support"
+    },
+    {
+      "path": "source-snapshot-20261030/hygiene.md",
+      "bytes": 5825,
+      "sha256": "1a3687d20f1c8d3eff729e4ddca3d95ad8cd838a08ffc2931f17a4f1c4aa5c1e",
+      "provenance": [
+        "new_snapshot_supporting_material"
+      ],
+      "category": "snapshot_support"
+    },
+    {
+      "path": "src/common_entry.c",
+      "bytes": 8800,
+      "sha256": "f88096c78c3e41658a200d48f2052d0f0d1af3721043f0295b4017bf5213f357",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "src/common_runtime.c",
+      "bytes": 6794,
+      "sha256": "2b3526d2fa9c4e8ca74945e60d4f6d706fffe6c3e196297632f4b1f857d05a12",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "src/common_runtime.h",
+      "bytes": 736,
+      "sha256": "c150b9d153f807e41c5ba73f06bd7f7da1061d6927bf9262eeee0cfd193e136e",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "src/layer_strict.c",
+      "bytes": 2883,
+      "sha256": "a6cf85e23b8d92afc803c85874b4bce12cb7cfd75e2a2f6b6ee3c0df455e4285",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "src/native_voice_fade.c",
+      "bytes": 7929,
+      "sha256": "7047e548e1753e751836661ee5004feb4b49896c3f987b9a32ecc0a494b54cea",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "src/rr0_keyon_seen.S",
+      "bytes": 941,
+      "sha256": "f894bfbe6d519a8f9ec33aedfcf345991c3266c41ce2c925c600abce45733285",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "src/rr0_native_adapter.c",
+      "bytes": 13810,
+      "sha256": "b6906f214aa5696818418104f7d084b32c6ce2f15ae71878cb83e97428b4ff77",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "src/rr0_native_adapter.h",
+      "bytes": 3888,
+      "sha256": "d692fbd3e0a789eefd93f06a10a130065aa5d6e2aaf5c94ac8de9d7bab5a6c54",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "src/rr0_native_wrappers.S",
+      "bytes": 1545,
+      "sha256": "c4478470270700b805d69099cfeb3689de08aad9c3faaf475f67cedc3c2405be",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "src/rr0_native_wrappers.c",
+      "bytes": 460,
+      "sha256": "39e4bc0d8c6f5616d091fb4d1c178d65d823951be7047e9622ef43f807f62ad8",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "src/rr0_native_wrappers.h",
+      "bytes": 499,
+      "sha256": "27297ff8369b21a0bac67fd611dba74824aa3ed4269cfd86da7481c553abbc5c",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "src/rr0_natural.c",
+      "bytes": 4317,
+      "sha256": "380451a1e426ec0ddb282442f01c5a31fb4197ae3206806b364286a08b107faf",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "src/rr0_natural.h",
+      "bytes": 4975,
+      "sha256": "34ea4515e1b42201dd4d13079b41a91bd8e81ae269f2ab3c2d5af82a22b361ef",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "src/rr0_resident_glue.c",
+      "bytes": 12075,
+      "sha256": "974567619dcf03962e23323bc7d51f98f95bc1909e16aa8ea92620daf6f9c0be",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "src/rr0_resident_glue.h",
+      "bytes": 1592,
+      "sha256": "067f55b188ad911a3485b4cd046470f0ba483f92db2f828a39b47f4056007d03",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "src/rr0_vab_api.S",
+      "bytes": 1228,
+      "sha256": "849a19fa8d8a8b2723c74067bf582ff36cc4c9506987d24a952e49056de85884",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/README.md",
+      "bytes": 3429,
+      "sha256": "2f4d26714eea687a3f19741473623aeb0950e7ee0851f8becf37a07e1b3f0249",
+      "provenance": [
+        "stop-failure-02/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/actual-counters.json",
+      "bytes": 2415,
+      "sha256": "9eb881201b3b9965411bb84f9598d99f17401e0c14f437c50039a85647f67b3c",
+      "provenance": [
+        "stop-failure-02/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/check_menu_seq_liveness.py",
+      "bytes": 2968,
+      "sha256": "d4d618b58b3d2f61dc557cf7c0f07b3188f6fdad6ccb433ac68e597dd6eaa078",
+      "provenance": [
+        "stop-failure-02/quiet-fix/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/handoff-review/HANDOFF_PROOF.md",
+      "bytes": 6141,
+      "sha256": "1265a054e3a3b824f20a0ae605536e91ba3e1bdf952eca4acb53843f3cde97bb",
+      "provenance": [
+        "stop-failure-02/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/handoff-review/check_handoff.py",
+      "bytes": 1995,
+      "sha256": "c98fa153f43cd502d967cee21060ede46f023eb7d23543e41fb2929237b2ab3d",
+      "provenance": [
+        "stop-failure-02/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/handoff-review/check_menu_bank.py",
+      "bytes": 3523,
+      "sha256": "5f15e3b881b6f142b05f8fceedafd5234a2f756985c322ba5667fcc6e7828427",
+      "provenance": [
+        "stop-failure-02/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/handoff-review/handoff-checks.json",
+      "bytes": 622,
+      "sha256": "be95b9da2b358e03e680f360c99e21d55a4afa614cffd42d162256223d3825b4",
+      "provenance": [
+        "stop-failure-02/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/lifetime-review/SOURCE_REVIEW.md",
+      "bytes": 3381,
+      "sha256": "127c6e87a2ba0437895e420551515ae979f57850a1150917043c0b4e918d2d8c",
+      "provenance": [
+        "stop-failure-02/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/lifetime-review/SOURCE_REVIEW_HASHES.json",
+      "bytes": 582,
+      "sha256": "e8c5239c15e9cc6323184023cc824799f835901d7ede4ee7d9496626b0c3be5c",
+      "provenance": [
+        "stop-failure-02/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/lifetime-review/offsets.c",
+      "bytes": 2412,
+      "sha256": "21f8760277fa4e0e2e933fd007bcd8f5c8a581f84efbf81101e7a20876dc9deb",
+      "provenance": [
+        "stop-failure-02/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/lifetime-review/offsets.json",
+      "bytes": 1028,
+      "sha256": "b0173a58b0d16a565cdb2e5375f574d63e03db827fd332da90ed5a89305f51f9",
+      "provenance": [
+        "stop-failure-02/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/lifetime-review/original-ui-stop-record-results.json",
+      "bytes": 5528,
+      "sha256": "415e4782d0ab3c88f5c0633fe0d485aad958ecc9e8ea508be0969d9254d164d4",
+      "provenance": [
+        "stop-failure-02/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/lifetime-review/report.json",
+      "bytes": 14754,
+      "sha256": "cdfd3611b213dc6d4e332fbc50b9e7dbb4218cdaf51f045ac1258ad68a6d9f18",
+      "provenance": [
+        "stop-failure-02/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/lifetime-review/reproduce_foreign_capacity.py",
+      "bytes": 2075,
+      "sha256": "6436bde9c2661cefb52fa3499e635668336929d3c9510e6e40b078851f5de4d2",
+      "provenance": [
+        "stop-failure-02/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/lifetime-review/test_original_ui_stop_record.py",
+      "bytes": 2794,
+      "sha256": "6fc28abe4e6f1250dcabfcbb4ef6fdb4134160cbfe4e8079c9be5cf188a9fd7c",
+      "provenance": [
+        "stop-failure-02/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/menu-se-liveness-summary.json",
+      "bytes": 1270,
+      "sha256": "776503d85ae6bb008623b41362ad29286795aa981c4caee5ea6b247bde895c47",
+      "provenance": [
+        "stop-failure-02/quiet-fix/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/native-ingress.json",
+      "bytes": 1977,
+      "sha256": "9aace26afc8c8563007e23d879a1952b211fecc9690fd934bfa6556b430baa88",
+      "provenance": [
+        "stop-failure-02/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/native_ingress.py",
+      "bytes": 2431,
+      "sha256": "de5ba6fe5dd6c151797aaccccd4ba04f0742fb8b5786ebef4e79476966070593",
+      "provenance": [
+        "stop-failure-02/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/offsets.c",
+      "bytes": 2412,
+      "sha256": "21f8760277fa4e0e2e933fd007bcd8f5c8a581f84efbf81101e7a20876dc9deb",
+      "provenance": [
+        "stop-failure-02/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/offsets.json",
+      "bytes": 1028,
+      "sha256": "b0173a58b0d16a565cdb2e5375f574d63e03db827fd332da90ed5a89305f51f9",
+      "provenance": [
+        "stop-failure-02/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/owner33.py",
+      "bytes": 3333,
+      "sha256": "e1dae9a8263321a11af1675cb61d506ddf706fc5d6b6fcbcfdaa31f7daaf9330",
+      "provenance": [
+        "stop-failure-02/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/quiet-fix/DURABLE_STATUS.md",
+      "bytes": 7033,
+      "sha256": "9e70cca2cd9cfbe1486516eda21a02ed45fc75131e7b38e49f15eed222179e52",
+      "provenance": [
+        "stop-failure-02/quiet-fix/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/quiet-fix/build_quiet_fix.py",
+      "bytes": 9336,
+      "sha256": "115bd19795a3231a82d981d1ee83e3d959ef5b4f323ca713a6f7df93a834d2eb",
+      "provenance": [
+        "stop-failure-02/quiet-fix/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/quiet-fix/counter-map/counter-addresses.json",
+      "bytes": 11006,
+      "sha256": "b0d725bd937b0a1158b88e2081e0043efe5190c5af2e9dad88ab8d2af195d762",
+      "provenance": [
+        "stop-failure-02/quiet-fix/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/quiet-fix/counter_map_quiet.py",
+      "bytes": 5611,
+      "sha256": "99fa6daf65ce0ee2822fd9124c517442dcb33e0791c9b8fd4b8c5e633a3bae55",
+      "provenance": [
+        "stop-failure-02/quiet-fix/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/quiet-fix/generation-guard/rr0_bank_generations.c",
+      "bytes": 10120,
+      "sha256": "5e9ce0bdace3a1e8921a608e3ab9c7917d228a0acfeaf4a8767292089eef9bfc",
+      "provenance": [
+        "stop-failure-02/quiet-fix/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/quiet-fix/generation-guard/rr0_bank_generations.h",
+      "bytes": 2088,
+      "sha256": "db5e53b83e5321fd295a289e43000113226cf825ff5854cb49ad37cc12d1e8d3",
+      "provenance": [
+        "stop-failure-02/quiet-fix/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/quiet-fix/host-tests/report.json",
+      "bytes": 2170,
+      "sha256": "c926397e342bb170b833bfd078fae01e6d086d474a79d911f08e5bc91c1e85f8",
+      "provenance": [
+        "stop-failure-02/quiet-fix/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/quiet-fix/host-tests/run.py",
+      "bytes": 2353,
+      "sha256": "e8a9a2d4c6d7826573001be148b87e4353dde1b55a2e70bf3f8ee76ac5e3665f",
+      "provenance": [
+        "stop-failure-02/quiet-fix/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/quiet-fix/host-tests/sanitizer-report.json",
+      "bytes": 2324,
+      "sha256": "d7516a7084b41d261ebd2631aa2d9de6a559c0747026842194fe2707ea2b34db",
+      "provenance": [
+        "stop-failure-02/quiet-fix/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/quiet-fix/host-tests/test_adapter.c",
+      "bytes": 17885,
+      "sha256": "e170c31f29b9de937d7998bcc04a186c3190e744c53bc4ea6402241f825211b0",
+      "provenance": [
+        "stop-failure-02/quiet-fix/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/quiet-fix/make_source_inventory.py",
+      "bytes": 2402,
+      "sha256": "dfc11cd8b75d404f18094f67ea9cf0e4c9fb5997225efa7d8c078add824b8b66",
+      "provenance": [
+        "stop-failure-02/quiet-fix/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/quiet-fix/object-delta.json",
+      "bytes": 6707,
+      "sha256": "b268777e0fd9e49abd78a0b811ad1df2cce0ae6b4cc18a6faa38c1d80e315ae4",
+      "provenance": [
+        "stop-failure-02/quiet-fix/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/quiet-fix/prepare_media_quiet.py",
+      "bytes": 9323,
+      "sha256": "b486c40a85144cb19dd96e2cb6fdf968200fb3ca2f78c997fb7e814c42fa3f9f",
+      "provenance": [
+        "stop-failure-02/quiet-fix/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/quiet-fix/preservation-report.json",
+      "bytes": 1122,
+      "sha256": "42306f7e0bd5ce06b8519ba3ac8fff4ae87956c8dadee494e18094a9f6faa15f",
+      "provenance": [
+        "stop-failure-02/quiet-fix/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/quiet-fix/review/REVIEW.md",
+      "bytes": 1169,
+      "sha256": "96bb9df38a0f83ad6a404ece79c179a400aef7e44330b7fbd9eb6347ec79ae1c",
+      "provenance": [
+        "stop-failure-02/quiet-fix/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/quiet-fix/review/report.json",
+      "bytes": 1266,
+      "sha256": "f802c2b574758b9288bfe6c74bd1f6a87c7cc0c1f95b390f811b9e157b5aa827",
+      "provenance": [
+        "stop-failure-02/quiet-fix/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/quiet-fix/review/test_generic.c",
+      "bytes": 6621,
+      "sha256": "b103fa25486fe984c73e609069350dd99f25a2184611979ee522e49d68f6a9b6",
+      "provenance": [
+        "stop-failure-02/quiet-fix/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/quiet-fix/review/test_quiet.c",
+      "bytes": 4916,
+      "sha256": "96aa4053c6554fca9057652ae62b51da319d9eb47581c3d7fe38a8ccd74da22e",
+      "provenance": [
+        "stop-failure-02/quiet-fix/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/quiet-fix/src/rr0_native_adapter.c",
+      "bytes": 14714,
+      "sha256": "a2e8fc7b1dee65e024202d01a3be175966aae242505c5aa7b34de519f3bb2621",
+      "provenance": [
+        "stop-failure-02/quiet-fix/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/quiet-fix/tests/README.md",
+      "bytes": 3567,
+      "sha256": "7508213ccf91d7566555faf96aaaaa31a3e61db334e3fd5dbd8f5222d4bc9d69",
+      "provenance": [
+        "stop-failure-02/quiet-fix/SOURCE_ONLY_MANIFEST.json",
+        "stop-failure-02/quiet-fix/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/quiet-fix/tests/boot.py",
+      "bytes": 690,
+      "sha256": "36d2ad9c328ad9c7e0e31e3a2f86cd546c2e3266245396c25b31be7e7a9d8c34",
+      "provenance": [
+        "stop-failure-02/quiet-fix/SOURCE_ONLY_MANIFEST.json",
+        "stop-failure-02/quiet-fix/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/quiet-fix/tests/focused.json",
+      "bytes": 32553,
+      "sha256": "2341dbcefb576966e2e02bda8bf9fa02d01a2615f44a4c4a1c369007ffc1b17b",
+      "provenance": [
+        "stop-failure-02/quiet-fix/SOURCE_ONLY_MANIFEST.json",
+        "stop-failure-02/quiet-fix/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/quiet-fix/tests/offsets.c",
+      "bytes": 2412,
+      "sha256": "21f8760277fa4e0e2e933fd007bcd8f5c8a581f84efbf81101e7a20876dc9deb",
+      "provenance": [
+        "stop-failure-02/quiet-fix/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/quiet-fix/tests/offsets.json",
+      "bytes": 1028,
+      "sha256": "b0173a58b0d16a565cdb2e5375f574d63e03db827fd332da90ed5a89305f51f9",
+      "provenance": [
+        "stop-failure-02/quiet-fix/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/quiet-fix/tests/quiet_cases.py",
+      "bytes": 7494,
+      "sha256": "f0382b036d5edad94cc1c5443c8cef43103bae235487fdb169627f0df139d2e4",
+      "provenance": [
+        "stop-failure-02/quiet-fix/SOURCE_ONLY_MANIFEST.json",
+        "stop-failure-02/quiet-fix/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/quiet-fix/tests/regressions.json",
+      "bytes": 5587,
+      "sha256": "80764c4a2ff180a494df494aa4ad76b69c3f59c00eed84c8ce269e2abbdcaa14",
+      "provenance": [
+        "stop-failure-02/quiet-fix/SOURCE_ONLY_MANIFEST.json",
+        "stop-failure-02/quiet-fix/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/quiet-fix/tests/test-summary.json",
+      "bytes": 1104,
+      "sha256": "0d0323b9446a76cc791c4f09a6bd6c28b59c0150a250921e595d58cb6c4eb3cc",
+      "provenance": [
+        "stop-failure-02/quiet-fix/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/quiet-fix/tests/ui-linked-completion.json",
+      "bytes": 5057,
+      "sha256": "54380ed125602a81495ce9dfe43409389c2b47e698570bb9e45f638526dbfb47",
+      "provenance": [
+        "stop-failure-02/quiet-fix/SOURCE_ONLY_MANIFEST.json",
+        "stop-failure-02/quiet-fix/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/quiet-fix/tests/ui-original-components.json",
+      "bytes": 2202,
+      "sha256": "cc17ce2ff03cf82fb5746d7074a3adfdfddb33288b2c4c678f45c76a4a4a9bf3",
+      "provenance": [
+        "stop-failure-02/quiet-fix/SOURCE_ONLY_MANIFEST.json",
+        "stop-failure-02/quiet-fix/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/quiet-fix/tests/ui_fade_completion.py",
+      "bytes": 3360,
+      "sha256": "5e95f757cabb6a50a1c7a6f598a9b011d82f375992700f4500741a655cfb6938",
+      "provenance": [
+        "stop-failure-02/quiet-fix/SOURCE_ONLY_MANIFEST.json",
+        "stop-failure-02/quiet-fix/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/report.json",
+      "bytes": 14754,
+      "sha256": "cdfd3611b213dc6d4e332fbc50b9e7dbb4218cdaf51f045ac1258ad68a6d9f18",
+      "provenance": [
+        "stop-failure-02/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/reproduce.py",
+      "bytes": 4717,
+      "sha256": "e291fa364f21ea19a29df95de84e05916c7cbf138084f45809eecc71ef9fb291",
+      "provenance": [
+        "stop-failure-02/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/reuse-offsets/offsets.c",
+      "bytes": 2412,
+      "sha256": "21f8760277fa4e0e2e933fd007bcd8f5c8a581f84efbf81101e7a20876dc9deb",
+      "provenance": [
+        "stop-failure-02/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/reuse-offsets/offsets.json",
+      "bytes": 1028,
+      "sha256": "b0173a58b0d16a565cdb2e5375f574d63e03db827fd332da90ed5a89305f51f9",
+      "provenance": [
+        "stop-failure-02/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "stop-failure-02/reuse.py",
+      "bytes": 3538,
+      "sha256": "fdf7aab783237fbd2b15008cf75b02371096cc1cca2d823151a95e5c65f11202",
+      "provenance": [
+        "stop-failure-02/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "tests/README.md",
+      "bytes": 4113,
+      "sha256": "4abc623ca9a8f7ebc1f28b47f852e1c537d04223fccc84c2d6c97a4ca9e1c887",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json",
+        "tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "tests/native-stop-pitch-results.json",
+      "bytes": 7925,
+      "sha256": "d069c899c3941bb0e51d950b88930307827657d32ceafa489d122d154baf3380",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json",
+        "tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "tests/offsets.c",
+      "bytes": 1837,
+      "sha256": "e333dafe09ea0fe4209cb9fac34c2cd204890d6a5cb6a6f3835782b9dfaaf7fe",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json",
+        "tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "tests/offsets.json",
+      "bytes": 681,
+      "sha256": "85bdffe2f5c0524e5a0e6ce11ff4fa94fce9275444876ec71e8148882a0ea65c",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json",
+        "tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "tests/resident-tests.json",
+      "bytes": 7068,
+      "sha256": "2ee177f65a5c4e1059125f6d243de1baabf42c586e8fb2caa9cd76dc72a20642",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json",
+        "tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "tests/resident-v6-partial-tests.json",
+      "bytes": 4723,
+      "sha256": "6bb3d36fa733b0008a183428cefa174c45129c83d30378b5624da61224c0987a",
+      "provenance": [
+        "tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "tests/test_native_stop_pitch.py",
+      "bytes": 3454,
+      "sha256": "6375097a70702538a29cab3c36d13837501bb8e5dbf3ff394cc700a9c6dcfc66",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json",
+        "tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "tests/test_resident.py",
+      "bytes": 29358,
+      "sha256": "9604d43ba06af0dac6bb0ee517ba879842a7997bdb02a4d02143fea84bf2ce8a",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json",
+        "tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "tests/test_zero_env_release.py",
+      "bytes": 3391,
+      "sha256": "d983a4d8569982fcf0113d23eb4b97c60df2279f64d841dc749d714a0bc4a437",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json",
+        "tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    },
+    {
+      "path": "tests/zero-env-release-results.json",
+      "bytes": 1226,
+      "sha256": "c0c1d6a63b9a5a2a37144a49c822faa794bfd76ff9b7bccd4e6a87ce5bb7fede",
+      "provenance": [
+        "SOURCE_ONLY_MANIFEST.json",
+        "tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "category": "existing_manifest_source_or_safe_report"
+    }
+  ],
+  "filtered_candidates": [
+    {
+      "path": "failure-diagnosis/diagnosis.json",
+      "bytes": 256982,
+      "sha256": "49b4b6d8286dec9617b41ac3e85f49a30d8d806072ddf04b0a3afc5089c59b92",
+      "provenance": [
+        "failure-diagnosis/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "reason": "per-tick and instruction/IO trace report",
+      "safe_metadata_only": {
+        "status": "NO_FAULT_IN_40_NATIVE_TICKS",
+        "ticks_count": 40,
+        "trace_count": 300
+      }
+    },
+    {
+      "path": "failure-diagnosis/fixed-envx/dynamic-envx.json",
+      "bytes": 284781,
+      "sha256": "117eafa03b5f0e9b676958c1b6761e112c8149cdb828145a0c6ff2d57e1fd481",
+      "provenance": [
+        "failure-diagnosis/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "reason": "per-tick and instruction/IO trace report",
+      "safe_metadata_only": {
+        "status": "PASS_DYNAMIC_ENVX_POSITIVE_HOLD_ZERO_QUIET",
+        "ticks_count": 40,
+        "trace_count": 300,
+        "transitions_count": 0
+      }
+    },
+    {
+      "path": "failure-diagnosis/frozen-delayed-envx/dynamic-envx.json",
+      "bytes": 222660,
+      "sha256": "a5188670682497f33630604760f21c8965377c5e167c0f9e9f1cf8bc7b7f8b53",
+      "provenance": [
+        "failure-diagnosis/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "reason": "per-tick and instruction/IO trace report",
+      "safe_metadata_only": {
+        "status": "REPRODUCED_DYNAMIC_ENVX_FROZEN_FAILURE",
+        "ticks_count": 13,
+        "trace_count": 300,
+        "transitions_count": 9
+      }
+    },
+    {
+      "path": "failure-diagnosis/frozen-envx/dynamic-envx.json",
+      "bytes": 222739,
+      "sha256": "782011e368341a668600431227badb41ab8ce847ad0ff41bf7d8b5b521c5fc2b",
+      "provenance": [
+        "failure-diagnosis/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "reason": "per-tick and instruction/IO trace report",
+      "safe_metadata_only": {
+        "status": "REPRODUCED_DYNAMIC_ENVX_FROZEN_FAILURE",
+        "ticks_count": 13,
+        "trace_count": 300,
+        "transitions_count": 10
+      }
+    },
+    {
+      "path": "main-pump-03/queue-gate/tests/quiet18/dynamic-envx.json",
+      "bytes": 283904,
+      "sha256": "0f088db72b6c31e0d1c6dd30c2eb92d76bceb6ba1cc28ddfaded48a83bfbd41c",
+      "provenance": [
+        "main-pump-03/queue-gate/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "reason": "per-tick and instruction/IO trace report",
+      "safe_metadata_only": {
+        "status": "PASS_DYNAMIC_ENVX_POSITIVE_HOLD_ZERO_QUIET",
+        "ticks_count": 40,
+        "trace_count": 300,
+        "transitions_count": 0
+      }
+    },
+    {
+      "path": "main-pump-03/tests/new/quiet18/dynamic-envx.json",
+      "bytes": 283904,
+      "sha256": "2b99ddc45a7bc9794b694f96cf3cc3a100f1317defd762557ba823bdd26a50df",
+      "provenance": [
+        "main-pump-03/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "reason": "per-tick and instruction/IO trace report",
+      "safe_metadata_only": {
+        "status": "PASS_DYNAMIC_ENVX_POSITIVE_HOLD_ZERO_QUIET",
+        "ticks_count": 40,
+        "trace_count": 300,
+        "transitions_count": 0
+      }
+    },
+    {
+      "path": "native-switch-04/report.json",
+      "bytes": 61078,
+      "sha256": "3595b6cd35af338b1522189784105b8288b3a713748d338f0447c4ab3eb9c346",
+      "provenance": [
+        "native-switch-04/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "reason": "gen2 boundary/all-slot runtime trace; safe conclusions remain in README/probe qualification",
+      "safe_metadata_only": {
+        "status": "PASS_BOUNDED_GEN2_GATE_RELEASE_QUEUED_SWITCH_FLAGS_DIRTY_INVARIANT",
+        "cases_count": 13
+      }
+    },
+    {
+      "path": "stop-failure-02/handoff-review/menu-bank-closure.json",
+      "bytes": 12992,
+      "sha256": "9d0d1aede5cf92fc8ba307a99eecea930df85a902d0d63b905010397ae19425c",
+      "provenance": [
+        "stop-failure-02/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "reason": "detailed source-derived per-sample address/length table; summary/source retained",
+      "safe_metadata_only": {
+        "status": "CACHE0_ADPCM_ADDRESS_CLOSURE_CHECK"
+      }
+    },
+    {
+      "path": "stop-failure-02/owner33-report.json",
+      "bytes": 152642,
+      "sha256": "070cdfc03c5b7f54eabed29a0ffa5791aeaec706ea0bfa342303ae49e6b0d172",
+      "provenance": [
+        "stop-failure-02/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "reason": "serial reallocation episode/transition trace report",
+      "safe_metadata_only": {
+        "status": "REPRODUCED_ORIGINAL_SE_OWNER33_RELEASE_HANDOFF_FAULT",
+        "episodes_count": 17,
+        "transitions_count": 11
+      }
+    },
+    {
+      "path": "stop-failure-02/quiet-fix/tests/dynamic-envx.json",
+      "bytes": 283904,
+      "sha256": "323ecf9b06ba797f77111e99d4cb39146ff5dc83c0d78250fb9dcf0edb850eb4",
+      "provenance": [
+        "stop-failure-02/quiet-fix/tests/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "reason": "per-tick and instruction/IO trace report",
+      "safe_metadata_only": {
+        "status": "PASS_DYNAMIC_ENVX_POSITIVE_HOLD_ZERO_QUIET",
+        "ticks_count": 40,
+        "trace_count": 300,
+        "transitions_count": 0
+      }
+    },
+    {
+      "path": "stop-failure-02/reuse-report.json",
+      "bytes": 54308,
+      "sha256": "688ac22db63acefd1ca377567c88f490d3c10c17f217142d1c8bcefeaa2eb192",
+      "provenance": [
+        "stop-failure-02/SOURCE_ONLY_MANIFEST.json"
+      ],
+      "reason": "serial reallocation episode/transition trace report",
+      "safe_metadata_only": {
+        "status": "NEGATIVE_OWNER4_UNCONSUMED_RELEASE_REUSE_HELD_WITHOUT_ERROR",
+        "episodes_count": 7,
+        "transitions_count": 11
+      }
+    }
+  ],
+  "private_decode_provenance_not_allowlisted": [
+    {
+      "path": "media-05/01-independent-probe-decode.md",
+      "bytes": 2350,
+      "sha256": "2f93308829663de3ce3a49ceeef3bd3c5ed4609cf1dcbd533d6c6578b4da847c"
+    },
+    {
+      "path": "media-05/01-initial-decode.md",
+      "bytes": 1840,
+      "sha256": "f9c78bc871ddbe94c31bc22ee312c2e9c431da95cb42c0fd19260725043b37d6"
+    },
+    {
+      "path": "media-05/02-fade-decode.md",
+      "bytes": 1693,
+      "sha256": "86126dfacaa7cb45a6d63cb7c5af910a18eb90e2528d43b3f032df91611dfcdb"
+    },
+    {
+      "path": "media-05/03-replay-decode.md",
+      "bytes": 1672,
+      "sha256": "d11ad776136ff4855f2a849e06dc09724856b089a5ebc04f3bf66ff6476fa9e0"
+    },
+    {
+      "path": "media-05/03b-progress-decode.md",
+      "bytes": 1564,
+      "sha256": "a91f3f7648f23ee2f996ce777f2ea2b5d8aa3bc284c2cc7c2f3cd99884ccce76"
+    },
+    {
+      "path": "media-05/04-pre-request-decode.md",
+      "bytes": 1619,
+      "sha256": "5399065c549f7cd0f2c20491b382fd2ae13f40a9332398a4abd55383d52e6b53"
+    },
+    {
+      "path": "media-05/04f-independent-decode.md",
+      "bytes": 2770,
+      "sha256": "9def4e0e9cb628c9a32be2b92dec7530f30e5906c7d47148cbb96d9c9d2a108f"
+    },
+    {
+      "path": "media-05/04f-resume-check-decode.md",
+      "bytes": 2849,
+      "sha256": "b3952890e7a76610ad45953c2392c5f8d23da8db0b1737f9dbba183389af5e52"
+    },
+    {
+      "path": "media-05/05-no17-independent-decode.md",
+      "bytes": 3311,
+      "sha256": "2422fcea63be57d01561f441e5bd5e33bd4c7c5aa79a943199f32e01061a0e79"
+    },
+    {
+      "path": "media-05/05-no17-own-scalar-decode.md",
+      "bytes": 2172,
+      "sha256": "916356ccaa2e8998a487a5efc4b8e93c704f53afa08ebfbd0fc92b5dc33fd4d2"
+    },
+    {
+      "path": "media-05/05b-independent-decode.md",
+      "bytes": 2856,
+      "sha256": "bd23be822707df6f17bf63c43b4042ff287fb53f3fdd9785f8790c4cc9a04ff7"
+    },
+    {
+      "path": "media-05/05b-progress-scalar-decode.md",
+      "bytes": 1136,
+      "sha256": "cfab5527af7cebb15a34285a8ab3b6dd2effb090558eedf5afa18e4806ba5ec6"
+    },
+    {
+      "path": "media-05/PROBE_DECODE_CORRECTION.md",
+      "bytes": 1198,
+      "sha256": "f0c3c16d92fccc18697c78b504f277919ca9016fee2cc81e7c7b0156241ce6a5"
+    }
+  ],
+  "exclusions": [
+    "All ROM/BIOS/native executable payloads, generated musical arrays, samples/profiles/bank/index tables",
+    "All BIN/CUE/CHD/EXE/ELF/objects/caches/shared libraries, PNG/audio/media/state/RAM/savestates",
+    "All full preparation/emission/loader-contract/hook-plan/index preimages and 640-byte original index binding",
+    "All raw logs/runtime/instruction/tick/episode traces and raw GUI own-byte decode documents",
+    "Any file not positively allowlisted; no recursive directory publication"
+  ],
+  "limits": [
+    "Local inventory only; no source copy, repository change, remote publication or Drive upload",
+    "Prior pending 105-file approval is not changed or extended by this snapshot",
+    "Latest future CHD parts-only delivery instruction does not authorize source publication",
+    "Only source/hash/content hygiene checks ran, not software tests, builds, media emission or GUI",
+    "Not standalone restore/build verification: authenticated base checkpoints, caller originals and private canonical cache regeneration still required",
+    "Historical manifests are checked provenance; filtered outputs are intentionally absent from this stricter allowlist",
+    "Historical prepared/NOT_BOOTED status is not a current runtime verdict; read terminal outcome/current plan",
+    "Media05 bounded native state/progress is not audible No17/full-song/full65/quality/hardware/WCET/adoption acceptance",
+    "No original byte arrays, score/sample streams, media bytes, raw traces or index preimages in this inventory",
+    "Inventory JSON itself is the generated index, excluded from its own file-set digest to avoid recursion"
+  ]
+}

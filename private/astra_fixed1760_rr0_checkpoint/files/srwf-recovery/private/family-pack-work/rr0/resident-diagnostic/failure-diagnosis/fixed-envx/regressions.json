@@ -1,0 +1,191 @@
+{
+  "status": "PASS_NEW_ENVX_BUILD_39_LINKED_REGRESSIONS",
+  "cases": [
+    {
+      "case": "musical_gate_exact_normal_flush_natural_ENDX",
+      "sp_mod8": 0,
+      "consumed": 1,
+      "native_release": 1
+    },
+    {
+      "case": "pause_force_bypasses_natural_wait",
+      "sp_mod8": 0,
+      "forces": 5
+    },
+    {
+      "case": "Stop_SeqClose_immediateVabClose_deferred_then_actual_free",
+      "sp_mod8": 0,
+      "native_free_calls": 1,
+      "service_after_stopped": true
+    },
+    {
+      "case": "MAIN_allocator_busy_defers_then_checked_retry_frees",
+      "sp_mod8": 0
+    },
+    {
+      "case": "nonzero_native_ENVX_holds_then_zero_allows_MAIN_free",
+      "sp_mod8": 0
+    },
+    {
+      "case": "stationary_COUNT_force_bounded_bank_held",
+      "sp_mod8": 0,
+      "services": 12
+    },
+    {
+      "case": "failed_owned_Close_retains_then_retry_closes",
+      "sp_mod8": 0,
+      "historical_fault_preserved": 1
+    },
+    {
+      "case": "observed_allocation_mismatch_no_free_no_ABA_recovery",
+      "sp_mod8": 0
+    },
+    {
+      "case": "observed_header_mismatch_no_free_no_ABA_recovery",
+      "sp_mod8": 0
+    },
+    {
+      "case": "observed_loaded_mismatch_no_free_no_ABA_recovery",
+      "sp_mod8": 0
+    },
+    {
+      "case": "observed_guest_counter_base_mismatch_no_free_no_ABA_recovery",
+      "sp_mod8": 0
+    },
+    {
+      "case": "observed_irq9_mismatch_no_free_no_ABA_recovery",
+      "sp_mod8": 0
+    },
+    {
+      "case": "observed_deferred_mode_mismatch_no_free_no_ABA_recovery",
+      "sp_mod8": 0
+    },
+    {
+      "case": "observed_foreign_same_vab_mismatch_no_free_no_ABA_recovery",
+      "sp_mod8": 0
+    },
+    {
+      "case": "actual_foreign_sameVAB_KeyOn_Stop_history_holds_bank",
+      "sp_mod8": 0
+    },
+    {
+      "case": "foreign_sameVAB_after_Stop_quiet_rearms_retained_allocation",
+      "sp_mod8": 0
+    },
+    {
+      "case": "pending_Play_rejected_without_epoch_mutation_then_quiet_free",
+      "sp_mod8": 0
+    },
+    {
+      "case": "Stop_only_early_Play_preserves_epoch_then_quiet_sameVAB_replay",
+      "sp_mod8": 0,
+      "second_session": 2
+    },
+    {
+      "case": "actual_occupied_VAB_open_rejects_reuse",
+      "sp_mod8": 0
+    },
+    {
+      "case": "musical_gate_exact_normal_flush_natural_ENDX",
+      "sp_mod8": 4,
+      "consumed": 1,
+      "native_release": 1
+    },
+    {
+      "case": "pause_force_bypasses_natural_wait",
+      "sp_mod8": 4,
+      "forces": 5
+    },
+    {
+      "case": "Stop_SeqClose_immediateVabClose_deferred_then_actual_free",
+      "sp_mod8": 4,
+      "native_free_calls": 1,
+      "service_after_stopped": true
+    },
+    {
+      "case": "MAIN_allocator_busy_defers_then_checked_retry_frees",
+      "sp_mod8": 4
+    },
+    {
+      "case": "nonzero_native_ENVX_holds_then_zero_allows_MAIN_free",
+      "sp_mod8": 4
+    },
+    {
+      "case": "stationary_COUNT_force_bounded_bank_held",
+      "sp_mod8": 4,
+      "services": 12
+    },
+    {
+      "case": "failed_owned_Close_retains_then_retry_closes",
+      "sp_mod8": 4,
+      "historical_fault_preserved": 1
+    },
+    {
+      "case": "observed_allocation_mismatch_no_free_no_ABA_recovery",
+      "sp_mod8": 4
+    },
+    {
+      "case": "observed_header_mismatch_no_free_no_ABA_recovery",
+      "sp_mod8": 4
+    },
+    {
+      "case": "observed_loaded_mismatch_no_free_no_ABA_recovery",
+      "sp_mod8": 4
+    },
+    {
+      "case": "observed_guest_counter_base_mismatch_no_free_no_ABA_recovery",
+      "sp_mod8": 4
+    },
+    {
+      "case": "observed_irq9_mismatch_no_free_no_ABA_recovery",
+      "sp_mod8": 4
+    },
+    {
+      "case": "observed_deferred_mode_mismatch_no_free_no_ABA_recovery",
+      "sp_mod8": 4
+    },
+    {
+      "case": "observed_foreign_same_vab_mismatch_no_free_no_ABA_recovery",
+      "sp_mod8": 4
+    },
+    {
+      "case": "actual_foreign_sameVAB_KeyOn_Stop_history_holds_bank",
+      "sp_mod8": 4
+    },
+    {
+      "case": "foreign_sameVAB_after_Stop_quiet_rearms_retained_allocation",
+      "sp_mod8": 4
+    },
+    {
+      "case": "pending_Play_rejected_without_epoch_mutation_then_quiet_free",
+      "sp_mod8": 4
+    },
+    {
+      "case": "actual_occupied_VAB_open_rejects_reuse",
+      "sp_mod8": 4
+    },
+    {
+      "case": "actual_foreign_sameVAB_KeyOn_Stop_before_bind_refuses_and_retains",
+      "sp_mod8": 0
+    },
+    {
+      "case": "generic_native_Close_actual_free_sameID_sameTuple_reallocation_transfer_then_RRD_bind",
+      "sp_mod8": 0,
+      "old_generation": 1,
+      "new_generation": 2,
+      "native_free_calls": 1,
+      "native_completed": 1,
+      "same_allocation_address_and_header": true,
+      "actual_original_OpenHead_BodyPartly_TransCompleted": true,
+      "synthetic_DMA_completion_BIOS_events": 2
+    }
+  ],
+  "resident_sha256": "98426cc26850d3aa252edc83ef388bf6c89eab2777d0240277e08b4ae688f3d5",
+  "candidate_identity": "4200bd389357d4648e44772d94210f1ca83b2ecd10fe19ccc84a0717d1c2e58f",
+  "script_sha256": "f6da19474360b1206b6b199fc079bf4452bd568fdb9a4d67b4e03817a8db4baa",
+  "baseline_test_sha256": "9604d43ba06af0dac6bb0ee517ba879842a7997bdb02a4d02143fea84bf2ce8a",
+  "limits": [
+    "Explicit changing-positive release ENVX observations, actual native Flush and frozen/new linked predicates.",
+    "Synthetic RAM/SPU/timer/BIOS endpoints; no actual DuckStation/audio/WCET evidence or media writes."
+  ]
+}

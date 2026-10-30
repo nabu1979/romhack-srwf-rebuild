@@ -1,0 +1,78 @@
+--- base
++++ result
+@@ -1,16 +1,16 @@
+ """Authored finite GUI handoff from verified hashes + pinned own offsetof map."""
+ from pathlib import Path
+ import hashlib,json
+-D=Path(__file__).resolve().parent;P=D.parent.parent;O=P/'media-04'
++D=Path(__file__).resolve().parent;P=D.parent.parent;O=P/'media-05'
+ e=json.loads((O/'preparation.json').read_text());m=json.loads((O/'counter-addresses.json').read_text());f={x['name']:x for x in m['fields']}
+ cue=Path(P.parents[1]/'media-recovered/disc.cue')
+ # ROOT/private path is independent of the private source inventory.
+ private=P.parents[2];cue=private/'media-recovered/disc.cue'
+ newcue=cue.read_bytes().decode('ascii').replace('disc.bin',e['image_name']).encode('ascii');csha=hashlib.sha256(newcue).hexdigest()
+-head=f'''# Media04 — ONE normal fade / same-cue replay / native-cue lifecycle trial
++head=f'''# Media05 — diagnostic-only ONE normal fade / replay / native-cue trial
+ 
+ **Root assigns GUI ownership. Preparation worker did not use GUI.**
+-Failed media01–03 remain intact. No repo/upload/production adoption or savestate.
++Media01–04 remain intact; no new behavior fix is claimed. No repo/upload/production adoption or savestate.
+ 
+ CUE: `{O/e['cue_name']}`
+ 
+@@ -30,7 +30,8 @@
+ may remain while silently playing. Do not repeat Stop or clear flags to force
+ unbind. Actual Close/reload is exercised by the subsequent ONE Play requests.
+ 
+-Media04 adds regular MAIN allocator progress and bounded queue backpressure:
++Media05 adds only coherent own diagnostic probes to media04. Existing MAIN
++allocator progress and bounded queue backpressure remain unchanged:
+ if old requested Close is retained, keep the existing command untouched. Other
+ MAIN slots/ordinary IRQ continue; once quiet/free completes, dispatch that SAME
+ command normally once. Never manually retry/reissue Play to manufacture success.
+@@ -75,7 +76,7 @@
+ trial. Before rollback, capture only these own counters and optional pending
+ fields below if available. Do not reopen/retry merely to fill missing evidence.
+ 
+-## NEW09a9 own counter addresses — never reuse media03 addresses
++## NEW f3d8 own addresses — never reuse media04 or draft addresses
+ 
+ Exact compiled MIPS offsetof map: `counter-addresses.json`. Read individual values
+ or these small OWN diagnostic rows only; no RAM/state export or memory changes.
+@@ -85,6 +86,11 @@
+ '''
+ items=[('lpr.record','Record'),('lpr.source_steps','Source updates'),('lpr.bound','Bound'),('lpr.fault','Runtime fault'),('custom_active','Custom active'),('trial_fault','Trial fault'),('rrd.generation','Selected generation'),('rrd.session','Custom native session'),('rrd.bank','Current own VAB ID'),('rrd.seq_closed','Old sequence closed'),('rrd.vab_deferred','VAB Close deferred'),('rrd.vab_closed','VAB Close acknowledged'),('rrd.fault','RRD fault'),('rra.consumed','Certified KON consumed'),('rra.releases','Natural releases'),('rra.errors','RR0 errors'),('rra.dirty_mask','Dirty physical reader mask'),('rra.pinned','RRA pin'),('rra.failed','RRA failed'),('rra.unknown_force','Unknown lifetime'),('player.selected.pinned','Selected pin'),('native.seq_context','Own native context pointer'),('rbg.pending_mask','Generic pending banks'),('rbg.faults','Generic faults'),('rbg.producer_fault','Producer fault'),('clock.active','Clock active'),('clock.reason','Clock invalidation reason')]
+ for n,label in items:head+=f"| {label} | `{f[n]['address_hex']}` | u{8*f[n]['width']} |\n"
++head+='\n## Mandatory evidence at EVERY paused counter snapshot\n\nSave the actual displayed OWN counter screenshot as a PRIVATE local PNG immediately, with the displayed address visible, then write the decoded field table before resuming. Do this at each initial/RR0/fade/replay/No17 snapshot, not only on failure. Keep unique stage-numbered filenames; never overwrite earlier evidence. Include screenshot path/hash, address, width, raw bytes/value, phase and sequence in the table. If a value is unreadable, mark UNKNOWN and retain PNG; do not guess or repair from later recollection. No raw RAM export/dump or save state. No publication/upload of PNGs.\n\nExact bounded aggregate region: `0x80238F90..0x8023902F` (10 rows/160 bytes; OWN MAIN counters + two probes + padding only). Read phase tag AND equal even sequence before/after. All-zero is not a capture; odd means pause interrupted publication. Use the other completed record if available, without guest execution/retry merely for missing fields. Latest records pre/post; last_blocked is ONLY a real pre-MAIN blocked decision. Compare frame/generation to distinguish historical snapshots.\n\n| Probe field | Latest | Last actual blocked |\n|---|---|---|\n'
++for n in ['sequence','phase','frame','generation','reasons','dirty','tracked','force','state','bank_ready','generic_pending','native_busy','errors','rra_state','consumed','releases']:
++ head+=f"| {n} | `{f['probe.latest.'+n]['address_hex']}` | `{f['probe.last_blocked.'+n]['address_hex']}` |\n"
++head+='\nPhase must be0x52010000(pre) or0x52010001(post), plus stable even sequence. Reasons bits0..4 are !pin,unknown,dirty,tracked,force. State bits0..5 are held,seq_closed,deferred,closed,stop_requested,RRDfault. RRAstate bits0..4 are pin,failed,unknown,active,stopped. Tracked/force masks cover ALL24 slots, so no 24-slot GUI walk. These fields never permit free/clear/bypass. If a held/deferred close persists, report the exact coherent masks/reasons; no speculative cause or repeated UI request.\n'
++
+ head+='\nMAIN diagnostic row (seven OWN u32 values):\n\n| Field | Address |\n|---|---|\n'
+ for n in ['frames','pending_calls','ready_calls','busy_skips','closed','unpinned','blocked']:head+=f"| {n} | `{f['mainpump.'+n]['address_hex']}` |\n"
+ head+='''
+@@ -108,15 +114,15 @@
+ 
+ ## Verified packaging/model gates
+ 
+-Core233472bytes atLBA214283..214397; wrapper38912bytes at214264..214283,
+-code/data3120bytes.16blank sectors/finalgap/CDDA remain unchanged.5960owned
+-changed sectors fully read back, outside map original. Old33native hook sites/
+-preimages/targets identical plus2 GAME MAIN entry words; loaderSetMem8 makes36,
+-with160index words. Exact loader19cases pass36+160 success/0+0 failure, no copy
+-acceleration/load hazards. Same-candidate queue4 +idle/activeABI +18fallback +39
+-native lifecycle regressions pass;43codeobjects match compact/full, all44media03
+-objects unchanged. Actual normal GUI replay/native-cue/audio qualification is THIS
+-trial's purpose, not inferred from the model. No full65/WCET/adoption claim.
++Exact f3d8 core235520bytes occupies LBA214283..214398; wrapper38912bytes at
++214264..214283. Fifteen blank sectors, final gap and CDDA remain unchanged.
++Same35 native hook locations/preimages/roles; SetMem8 makes36, with160 index
++words. Loader19cases and full-sector readback are reported in this media's
++verification-summary.json, not inferred from the model or an earlier image.
++Only MAIN C differs from09a; all musical/adapter/guard/ASM objects unchanged,
++43 codeobjects identical compact/full. Finalcompactinit,49 all24 aggregate
++cases,4 ABI cases,9 scalar cases pass. This is NOT a No17 causal fix or runtime
++WCET/audio qualification. No full65/production adoption claim.
+ '''
+ (O/'NORMAL_BOOT_PROTOCOL.md').write_text(head)
+ print('protocolwritten',csha)

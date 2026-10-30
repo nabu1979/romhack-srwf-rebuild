@@ -1,0 +1,98 @@
+{
+  "status": "REPRODUCED_71E6_NO_REGULAR_MAIN_PUMP_STALL",
+  "resident_sha256": "71e6e2a210fbc4c85236896b5c55f0c9f97e6488ffc6c676fa29e138fa13e864",
+  "candidate_identity": "4200bd389357d4648e44772d94210f1ca83b2ecd10fe19ccc84a0717d1c2e58f",
+  "cases": [
+    {
+      "case": "regular_original_MAIN_frames_only_after_tail_quiet",
+      "before": {
+        "lpr": {
+          "ticks": 13,
+          "source_steps": 66,
+          "at_sample": 9555,
+          "source_fraction": 4320,
+          "budget": 64,
+          "record": 9,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 0,
+          "busy": 0,
+          "fault": 0
+        },
+        "rrd": {
+          "bound": 1,
+          "record": 9,
+          "generation": 1,
+          "session": 1,
+          "bank": 1,
+          "bank_address": 4096,
+          "bank_header": 2153844736,
+          "service_calls": 13,
+          "seq_closed": 1,
+          "vab_deferred": 1,
+          "vab_closed": 0,
+          "fault": 0,
+          "stop_requested": 1,
+          "native_generation": 1
+        },
+        "dirty": 0,
+        "pinned": 1,
+        "errors": 0,
+        "failed": 0,
+        "unknown": 0,
+        "native_busy": 1,
+        "loaded": 1,
+        "vab_count": 1,
+        "native_free_calls": 0,
+        "selected_pinned": 1
+      },
+      "after": {
+        "lpr": {
+          "ticks": 13,
+          "source_steps": 66,
+          "at_sample": 9555,
+          "source_fraction": 4320,
+          "budget": 64,
+          "record": 9,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 0,
+          "busy": 0,
+          "fault": 0
+        },
+        "rrd": {
+          "bound": 1,
+          "record": 9,
+          "generation": 1,
+          "session": 1,
+          "bank": 1,
+          "bank_address": 4096,
+          "bank_header": 2153844736,
+          "service_calls": 13,
+          "seq_closed": 1,
+          "vab_deferred": 1,
+          "vab_closed": 0,
+          "fault": 0,
+          "stop_requested": 1,
+          "native_generation": 1
+        },
+        "dirty": 0,
+        "pinned": 1,
+        "errors": 0,
+        "failed": 0,
+        "unknown": 0,
+        "native_busy": 1,
+        "loaded": 1,
+        "vab_count": 1,
+        "native_free_calls": 0,
+        "selected_pinned": 1
+      }
+    }
+  ],
+  "script_sha256": "425708b8b6215ab5164aaa40a30c583b755e1a91c3b0f47d4108f09a46f278a9",
+  "limits": [
+    "Actual linked resident plus authenticated original MAIN0x80054308 and native lifecycle/Flush instructions.",
+    "After ingress Stop/Close/VabClose, cleanup drive uses ordinary ticks then regular MAIN frames only, no API retry or direct service call.",
+    "Synthetic RAM/native bank/context/SPU/timer endpoints; no actual GUI/audio/timing/WCET/media/export claim."
+  ]
+}

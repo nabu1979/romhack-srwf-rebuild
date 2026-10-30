@@ -1,0 +1,20 @@
+{
+  "status": "PASS_MAIN_GATE_SCOPE_DELTA_EMITTED_VERIFIED",
+  "core_sha256": "09a9fa1f75e140ba187ec7dd025fb78f2682120caf32ba8befb899e9e1dda039",
+  "bound_core_sha256": "d9f18d011e32a1d8e5aaf211d0639ae1314141decb702cd8392b76ef11d1bbb9",
+  "core_bytes": 233472,
+  "wrapper_bytes": 38912,
+  "wrapper_code_data_bytes": 3120,
+  "old33_native_hook_locations_preimages_targets_identical": true,
+  "new_GAME_MAIN_entry_hook_words": 2,
+  "total_scalar_count": 36,
+  "index_words": 160,
+  "same_selectedbank_and_BGM_bytes": true,
+  "same_verified_layout_extents": true,
+  "all79_other_archive_payloads_identical": true,
+  "original_executable_CDDA_finalgap_unchanged": true,
+  "changed_sector_count": 5960,
+  "expected_media_sha256": "a497ac167609702f5d354978a33beaeb863c834104b57e1d3d5e0d2a52f9fba4",
+  "prior_media01_02_03_preserved": true,
+  "actual_media_sha256": "a497ac167609702f5d354978a33beaeb863c834104b57e1d3d5e0d2a52f9fba4"
+}

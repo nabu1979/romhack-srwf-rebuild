@@ -1,0 +1,16 @@
+{
+  "status": "PASS_SCOPED_AUTHENTICATED_API_DOMAIN",
+  "api_cases": 272,
+  "original_exe_sha256": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d",
+  "bios_sha256": "e900504d1755f021f861b82c8258c5e6658c7b592f800cccd91f5d32ea380d28",
+  "core_revision": "dd4a0eb77",
+  "official_source_hashes_verified": 7,
+  "counter_base_low_immediate_reference_addresses": [
+    "0x8010f758",
+    "0x8010f7c0",
+    "0x8010f7ec",
+    "0x8010f888"
+  ],
+  "reference_scope": "all aligned main-image load/store words with low immediate 0x5158; matches two SetRCnt, one GetRCnt and one ResetRCnt accesses; NOT arbitrary-pointer or overlay coverage",
+  "normal_route_writer_completeness": "explicit launch assumption; not proved by this scan"
+}

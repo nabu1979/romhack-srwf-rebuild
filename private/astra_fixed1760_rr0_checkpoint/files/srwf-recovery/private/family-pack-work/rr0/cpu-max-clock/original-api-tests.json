@@ -1,0 +1,2167 @@
+{
+  "status": "PASS_AUTHENTICATED_NATIVE_AND_BIOS_COUNTER_APIS_SYNTHETIC_ONLY",
+  "case_count": 272,
+  "original_exe_sha256": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d",
+  "bios_sha256": "e900504d1755f021f861b82c8258c5e6658c7b592f800cccd91f5d32ea380d28",
+  "known_SetRCnt": "MODE=0 -> TARGET=argument -> generated MODE; no COUNT forward write",
+  "known_ResetRCnt": "COUNT=0 for indices0..2; index3 rejected",
+  "known_GetRCnt": "read-only; index3 rejected",
+  "fresh_main_census_equal": true,
+  "mmio_candidates": 33,
+  "direct_helper_calls": 21,
+  "limitations": [
+    "Branches/calls reset abstract registers after delay slot; no CFG merge or argument ABI propagation.",
+    "File contains data mixed with code; candidates require local original-instruction review.",
+    "Initial image pointer values can change at runtime.",
+    "Computed, indirect, loaded-overlay and runtime-generated accesses can be missed.",
+    "No hardware registers read or written; no free-resource or runtime safety claim.",
+    "BIOS API bodies checked, not an exhaustive BIOS/overlay/indirect writer proof",
+    "Memory-model execution does not prove physical IO timing"
+  ],
+  "cases": [
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 0,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 0,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 0,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 0,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 1,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 1,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 1,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 1,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 16,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 16,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 16,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 16,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 17,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 17,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 17,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 17,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 4096,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 4096,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 4096,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 4096,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 4097,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 4097,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 4097,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 4097,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 4112,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 4112,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 4112,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 4112,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 4113,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 4113,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 4113,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 4113,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "ResetRCnt",
+      "index": 0,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "GetRCnt",
+      "index": 0,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 0,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 0,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 0,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 0,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 1,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 1,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 1,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 1,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 16,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 16,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 16,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 16,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 17,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 17,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 17,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 17,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 4096,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 4096,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 4096,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 4096,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 4097,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 4097,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 4097,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 4097,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 4112,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 4112,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 4112,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 4112,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 4113,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 4113,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 4113,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 4113,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "ResetRCnt",
+      "index": 1,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "GetRCnt",
+      "index": 1,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 0,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 0,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 0,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 0,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 1,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 1,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 1,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 1,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 16,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 16,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 16,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 16,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 17,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 17,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 17,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 17,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 4096,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 4096,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 4096,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 4096,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 4097,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 4097,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 4097,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 4097,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 4112,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 4112,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 4112,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 4112,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 4113,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 4113,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 4113,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 4113,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "ResetRCnt",
+      "index": 2,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "GetRCnt",
+      "index": 2,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 0,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 0,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 0,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 0,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 1,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 1,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 1,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 1,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 16,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 16,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 16,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 16,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 17,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 17,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 17,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 17,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 4096,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 4096,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 4096,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 4096,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 4097,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 4097,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 4097,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 4097,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 4112,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 4112,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 4112,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 4112,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 4113,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 4113,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 4113,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 4113,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "ResetRCnt",
+      "index": 3,
+      "passed": true
+    },
+    {
+      "image": "native",
+      "helper": "GetRCnt",
+      "index": 3,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 0,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 0,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 0,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 0,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 1,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 1,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 1,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 1,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 16,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 16,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 16,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 16,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 17,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 17,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 17,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 17,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 4096,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 4096,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 4096,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 4096,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 4097,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 4097,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 4097,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 4097,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 4112,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 4112,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 4112,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 4112,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 4113,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 4113,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 4113,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 0,
+      "mode": 4113,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "ResetRCnt",
+      "index": 0,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "GetRCnt",
+      "index": 0,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 0,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 0,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 0,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 0,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 1,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 1,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 1,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 1,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 16,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 16,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 16,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 16,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 17,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 17,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 17,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 17,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 4096,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 4096,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 4096,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 4096,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 4097,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 4097,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 4097,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 4097,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 4112,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 4112,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 4112,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 4112,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 4113,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 4113,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 4113,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 1,
+      "mode": 4113,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "ResetRCnt",
+      "index": 1,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "GetRCnt",
+      "index": 1,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 0,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 0,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 0,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 0,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 1,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 1,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 1,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 1,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 16,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 16,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 16,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 16,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 17,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 17,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 17,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 17,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 4096,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 4096,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 4096,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 4096,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 4097,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 4097,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 4097,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 4097,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 4112,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 4112,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 4112,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 4112,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 4113,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 4113,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 4113,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 2,
+      "mode": 4113,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "ResetRCnt",
+      "index": 2,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "GetRCnt",
+      "index": 2,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 0,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 0,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 0,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 0,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 1,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 1,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 1,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 1,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 16,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 16,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 16,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 16,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 17,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 17,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 17,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 17,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 4096,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 4096,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 4096,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 4096,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 4097,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 4097,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 4097,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 4097,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 4112,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 4112,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 4112,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 4112,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 4113,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 4113,
+      "target": 1,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 4113,
+      "target": 13398,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "SetRCnt",
+      "index": 3,
+      "mode": 4113,
+      "target": 65535,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "ResetRCnt",
+      "index": 3,
+      "passed": true
+    },
+    {
+      "image": "bios7000",
+      "helper": "GetRCnt",
+      "index": 3,
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "scope": "bounded synthetic host review",
+  "quiet_scenarios": 12,
+  "generic_assertion_groups": 46,
+  "quiet_host": "PASS",
+  "quiet_asan_ubsan": "PASS",
+  "generic_host": "PASS",
+  "generic_asan_ubsan": "PASS",
+  "sha256": {
+    "quiet_harness": "96aa4053c6554fca9057652ae62b51da319d9eb47581c3d7fe38a8ccd74da22e",
+    "quiet_host_binary": "0973e2725f04d7c740713a723c7ee38703829452bdd5ff7ed76f776dc0bb5f05",
+    "quiet_sanitized_binary": "aa5b33cace5cd927eeac7c10bf9f671f98787eda320409c0e93fefb3b98afbbc",
+    "generic_harness": "b103fa25486fe984c73e609069350dd99f25a2184611979ee522e49d68f6a9b6",
+    "generic_host_binary": "093ee70809b9490b6a76ce28e1c44fdfd374f6a520bb1c31b2ccbf5b71a61769",
+    "generic_sanitized_binary": "fb98b492553933bdfb7146e684b96c2d8e3cb209b9e663d51be6e2dc17b0da9a",
+    "adapter_reviewed": "a2e8fc7b1dee65e024202d01a3be175966aae242505c5aa7b34de519f3bb2621",
+    "bank_guard_tested": "5e9ce0bdace3a1e8921a608e3ab9c7917d228a0acfeaf4a8767292089eef9bfc",
+    "bank_header_tested": "db5e53b83e5321fd295a289e43000113226cf825ff5854cb49ad37cc12d1e8d3",
+    "clock_c_tested": "380451a1e426ec0ddb282442f01c5a31fb4197ae3206806b364286a08b107faf",
+    "clock_header_tested": "34ea4515e1b42201dd4d13079b41a91bd8e81ae269f2ab3c2d5af82a22b361ef"
+  }
+}

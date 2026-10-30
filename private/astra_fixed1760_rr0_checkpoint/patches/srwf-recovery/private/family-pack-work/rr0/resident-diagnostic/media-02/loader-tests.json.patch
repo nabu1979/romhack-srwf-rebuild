@@ -1,0 +1,24 @@
+--- base
++++ result
+@@ -1,16 +1,16 @@
+ {
+   "status": "PASS_EXACT_RR0_DIAGNOSTIC_LOADER_INSTRUCTION_MODEL",
+   "candidate_identity": "4200bd389357d4648e44772d94210f1ca83b2ecd10fe19ccc84a0717d1c2e58f",
+-  "resident_template_sha256": "d95582aac360f8b537f6f4ec6bbfcd7a1e18ff4c1f31a3e65248521748820c74",
+-  "resident_bound_sha256": "85234268e647565831ede08fe88f9cfb624dd448f54a1355784cd9ff7da0ef6a",
++  "resident_template_sha256": "98426cc26850d3aa252edc83ef388bf6c89eab2777d0240277e08b4ae688f3d5",
++  "resident_bound_sha256": "7e0d844327aa27940cb3bd93119ddf54eaa07c7b0de4f545c93dbf00d7058cdb",
+   "resident_bytes": 229376,
+-  "wrapper_sha256": "8658d412e86150fed6e7ad1d55f34b7c5a4cead4ec5eaad0e46969e698ac7b61",
++  "wrapper_sha256": "26604354b9594b75415a5d0ea97c940e90737952c0c28d4aa852b8d29bb658ee",
+   "wrapper_bytes": 38912,
+   "original_target_sha256": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d",
+-  "preparation_sha256": "2044864ee5f6726815bf7e77f65c79677ca2439c2990ca3ea9c20e7457725813",
++  "preparation_sha256": "7b1fe1e800a754f8581a85e51a4d7c32bd86c3fb1a45c7bcb08cf8db604663a9",
+   "base_test_source_sha256": "a669a90f4769e8a2be2d14ad95ccf69405850318ee65da562d2ae30b66d9fa2e",
+   "loader_source_sha256": "0a26c8a58ba5f37705b0aebc756a48118fd1457e74fb24660a09640479a12c0f",
+-  "test_source_sha256": "9df6516b924bfc46f9262b56b9f7b722f842a4a1b6fcba78911b0ee36029cf18",
++  "test_source_sha256": "e3717efb30861535d5a58b54acd5ce0a748cc8c5bfeee085399f6df2ccc8499d",
+   "saved_runner_sha256": "fa51f037492cf0a9f06ac66efa5ea298ff5784c3099510fcc73670dd3731892f",
+   "adapted_runner_sha256": "22ccca7bb60bc97dfc466900439d79c253ee1e5a7698397d53e420aa9cb45086",
+   "scalar_publication_count": 34,

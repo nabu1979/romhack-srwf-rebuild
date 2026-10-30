@@ -1,0 +1,33 @@
+{
+  "status": "PASS_INDEPENDENT_GENERATION_HOST_AND_SANITIZERS",
+  "module_assertion_groups": 46,
+  "module_runs": [
+    "O2",
+    "address+undefined sanitizers"
+  ],
+  "additional_test": "three consecutive same-ID/address/header generations with unrelated bank2 history retained",
+  "additional_generations": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "additional_runs": [
+    "O2",
+    "address+undefined sanitizers"
+  ],
+  "source_sha256": {
+    "generation-guard/rr0_bank_generations.c": "3b57de3a4750a51acb696e6c0e89b654fe56d0cf728c0509e6661676ac35c066",
+    "generation-guard/rr0_bank_generations.h": "d3d1c663456f4fe6cfd35b6ecc8ea1bf7c74ae133600850cf4b96d293b941f69",
+    "generation-guard/test_bank_generations.c": "7a2d6ac2ca4163a638b63255d314f9fb2c298f7d9a7df5244c017c684e93bf89",
+    "src/rr0_resident_glue.c": "974567619dcf03962e23323bc7d51f98f95bc1909e16aa8ea92620daf6f9c0be",
+    "src/rr0_resident_glue.h": "067f55b188ad911a3485b4cd046470f0ba483f92db2f828a39b47f4056007d03",
+    "src/rr0_native_wrappers.c": "39e4bc0d8c6f5616d091fb4d1c178d65d823951be7047e9622ef43f807f62ad8",
+    "src/common_entry.c": "f88096c78c3e41658a200d48f2052d0f0d1af3721043f0295b4017bf5213f357"
+  },
+  "limits": [
+    "Synthetic fixture and native-free callback oracle, not actual application integration",
+    "No GUI/media/audio/WCET or pinned-core cycle acceptance",
+    "Actual final native-instruction companion matrix is owned by parent, not rerun here"
+  ]
+}

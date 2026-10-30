@@ -1,0 +1,80 @@
+{
+  "status": "EMITTED_ONE_PRIVATE_VERIFIED_NOT_BOOTED",
+  "image_name": "SRWF_RR0_record9_SoundTestNo16_MAINgate_private.bin",
+  "cue_name": "SRWF_RR0_record9_SoundTestNo16_MAINgate_private.cue",
+  "media_sha256": "a497ac167609702f5d354978a33beaeb863c834104b57e1d3d5e0d2a52f9fba4",
+  "cue_sha256": "4093f9d16043cdaf0181523eabfe550d9111cafb821a6e4c0c306c4320f1d052",
+  "raw_bytes": 536406528,
+  "source_raw_sha256": "4cba0996b97c40d0602019dfb1730697b0461388946d2270603c4efd2e385b25",
+  "source_cue_sha256": "18ff65c0990e1abcbe8edcc9e071928dd94eb325ea77730b7e417ac1cb413eca",
+  "displayed_route": {
+    "soundtest_no": 16,
+    "cursor": 15,
+    "logical": 7,
+    "archive": 7,
+    "source_record": 9,
+    "old_family_No20_archive16_not_used": true
+  },
+  "resident_template_sha256": "09a9fa1f75e140ba187ec7dd025fb78f2682120caf32ba8befb899e9e1dda039",
+  "resident_bound_sha256": "d9f18d011e32a1d8e5aaf211d0639ae1314141decb702cd8392b76ef11d1bbb9",
+  "wrapper_sha256": "e6ea2a4dec059778c0bc6efade15ae20489e31491cd2b6836b2f647aa0836769",
+  "wrapper_bytes": 38912,
+  "wrapper_code_data_bytes": 3120,
+  "native_scalar_patches": 35,
+  "total_scalar_patches": 36,
+  "index_words": 160,
+  "bank": {
+    "record": 9,
+    "vb_bytes": 110704,
+    "vh_bytes": 12832,
+    "sample_adpcm_sha256": "102c6205f33c5d7196062581e6dadb71621878d3ee83718606e68c34a1d446e3",
+    "staged_vh_sha256": "c3bd155930d378f29f261a2500ae9eb9515364bd211fbabf9decc2c11fa253da",
+    "capability": "owned-natural-completion-v1"
+  },
+  "all_emitted_sectors_readback_equal": true,
+  "original_inputs_unchanged": true,
+  "loader_fault_cases": 19,
+  "normal_boot_tested": false,
+  "source_executable_sha256": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d",
+  "layout": {
+    "bgm_extent": [
+      1330,
+      8031
+    ],
+    "bgm_directory_bytes": 13722844,
+    "fcore_extent": [
+      214283,
+      214397
+    ],
+    "fcore_directory_bytes": 233472,
+    "original_bgm_extent": [
+      1330,
+      8084
+    ],
+    "remaining_tail_sectors": 53,
+    "wrapper_extent": [
+      214264,
+      214283
+    ],
+    "verified_blank_span": [
+      214264,
+      214413
+    ],
+    "preserved_blank_after_core": [
+      214397,
+      214413
+    ],
+    "other_file_lbas_unchanged": true,
+    "track2_lba_unchanged": true,
+    "requires_explicit_directory_rewrite": true,
+    "media_emitted": false,
+    "scope": "FCORE and wrapper share ONLY the inherited authenticated blank span; no arbitrary free-sector scan"
+  },
+  "changed_sector_count": 5960,
+  "preserved_outside_patchmap": true,
+  "all79_unselected_archive_payloads_byte_identical": true,
+  "original_executable_byte_identical": true,
+  "cdda_and_final_gap_byte_identical": true,
+  "failed_media01_02_03_preserved": true,
+  "scope": "Count/hash-only verification summary, excludes originalindexpreimage/privatecontracts"
+}

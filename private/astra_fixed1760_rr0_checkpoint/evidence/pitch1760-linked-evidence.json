@@ -1,0 +1,64 @@
+{
+  "schema": "srwf-source-only-evidence-extract-v1",
+  "status": "LOCAL_PROPOSAL_NOT_PUBLICATION_CANDIDATE",
+  "provenance": {
+    "source_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/linked-diagnostic-v1/build.json",
+    "bytes": 14104,
+    "sha256": "2805ef2147d4744e599ec046fadd3e4115ed97e5e86697d398db3d35dde11534"
+  },
+  "source_report_not_included": true,
+  "omitted": [
+    "Symbol/address tables, route event indices and staged VAB structure",
+    "All generated C/profile/score/bank/object/executable files"
+  ],
+  "claims": {
+    "status": "PRIVATE_LINKED_NOT_RUNTIME_OR_MEDIA_VALIDATED",
+    "candidate_identity": "a641ad30e8e3b2921a7ff84457e8a2befd5665248b272047ffd33c3908e4934e",
+    "identity_spec": {
+      "kind": "fixed3_rate1760_private_diagnostic_not_canonical",
+      "canonical_parent": "2dd3eeb16d760df89f6ec44a3d83c34d2bebd87aefbfb52acd5c7a0b1ece56ab",
+      "waveform_identity": "70ea0cb08c50e39c1bfb3ac8d309273025a3a1c85b589df3396b53a7d81574b4",
+      "route_plan_sha256": "2898ebe6c6630ba6149f5e367939502dc007c10e4d75b52263f29ebdc143fe19",
+      "source_sha256": {
+        "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/route1760.py": "acad6e85597fff15a53c4a6872ee34853291f3ff3d77b647c43db08fcebf2238",
+        "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/build_rate1760.py": "d926638ab0217adf7c57ecf259a8409d3e52b1701f2067bdd4f75350e016fcbe",
+        "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/route_plan.py": "485a3113443b6d4a4647abd44d93ca859cd1c693b26a0abb2d4ae2f0166ec852",
+        "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/vab_stage.py": "b8a801e4ddb702cdb961f38bac950a80f49f6b243fed9773c9f2decd89ffe57a",
+        "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/derive_profile.py": "c9dbdb6f5dd8e830b92374437ae8bfa497eceea1c2b78b91b8bd09846f87de34"
+      },
+      "first_sha256": "35d5f7df10811ab7da2028de873ddc83b6434a2b281e05e682de74906b4b84b7",
+      "steady_sha256": "7f140967efe5d5af490e657e40e2b1fd5aa8590cd144c1c485ea22833b2db804",
+      "metadata_sha256": "62198a25b71fa42f0708bfd7f6ec4e6e09bdbe99f8d9f4f70a9d26fffdbcc44c",
+      "profile_sha256": "a828da33cd37303c18e31eb85da0e4eee9bf477a89f9c24de72491ebb4e229a8",
+      "vh_sha256": "910575fef2b1ac65ea9a2f8af513860575b1828858219986be12b7909a439ab9",
+      "vb_sha256": "e69cfec70d4daaf159cda43df7e6c50e4fa66622dc099ed18e354a625dd303a2",
+      "baseline_linker_sha256": "c628a60576599b40b33abbf07cf3af84957a458f5c383b5b2ef392b3c7b51df6"
+    },
+    "descriptor_records": [
+      7,
+      8,
+      9,
+      14,
+      61
+    ],
+    "generic_driver_unchanged": true,
+    "unchanged_objects_verified": 35,
+    "resident_bytes": 370688,
+    "resident_sha256": "5ffdbd8f1c27ec8ae9fc4c252ed25fc74ea3b8973fb69a80930d27f6744e4dfa",
+    "elf_sha256": "416a0f9ef81f540b9caf8cc9bc29d9df453b380c419157be382dc2f04abf7ef5",
+    "immutable_bytes": 269788,
+    "phrase_manifest_sha256": "0b3fe3012d8e13970b5496622790fe4fb47142d51447b63035ce38e43c59e795",
+    "limits": [
+      "Private link only, not loader/allocator/voice/audio or GUI qualification.",
+      "One bounded record14 chosen-phase 18949.21875Hz approximation, not whole-F or default adoption.",
+      "Original sample bank retained; intended SE/reverb coexistence still requires proof."
+    ],
+    "route_rewrites_sha256": "f0f1ff450874e6acfe2f11d2c12b20ebda0f118754723784fef2714180153f26",
+    "bank_evidence_sha256": "d922f09c70f7d253409c48daf5b99969ae16c76c15e8681cea8089b8b2ae45e0"
+  },
+  "limits": [
+    "Extraction of already-local finite evidence; no tests rerun by inventory preparation.",
+    "No original game/BIOS bytes, waveform data, score/control arrays or executable patch words supplied.",
+    "Host/model/build results are not actual allocation/lifetime/audio/listening or whole-F acceptance."
+  ]
+}

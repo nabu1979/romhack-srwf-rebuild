@@ -1,0 +1,236 @@
+--- base
++++ result
+@@ -71,7 +71,7 @@
+               7
+             ],
+             "captured_envx": 16384,
+-            "current_envx": 12145,
++            "current_envx": 12151,
+             "koff_consumed": 1
+           },
+           {
+@@ -100,7 +100,7 @@
+               7
+             ],
+             "captured_envx": 16384,
+-            "current_envx": 12145,
++            "current_envx": 12151,
+             "koff_consumed": 1
+           },
+           {
+@@ -112,7 +112,7 @@
+               7
+             ],
+             "captured_envx": 16384,
+-            "current_envx": 12225,
++            "current_envx": 12228,
+             "koff_consumed": 1
+           },
+           {
+@@ -127,7 +127,7 @@
+               24
+             ],
+             "captured_envx": 0,
+-            "current_envx": 12277,
++            "current_envx": 12278,
+             "koff_consumed": 0
+           },
+           {
+@@ -139,7 +139,7 @@
+               7
+             ],
+             "captured_envx": 16384,
+-            "current_envx": 12260,
++            "current_envx": 12261,
+             "koff_consumed": 1
+           }
+         ],
+@@ -224,7 +224,7 @@
+               7
+             ],
+             "captured_envx": 16384,
+-            "current_envx": 12132,
++            "current_envx": 12138,
+             "koff_consumed": 1
+           },
+           {
+@@ -251,7 +251,7 @@
+               7
+             ],
+             "captured_envx": 16384,
+-            "current_envx": 12132,
++            "current_envx": 12138,
+             "koff_consumed": 1
+           },
+           {
+@@ -263,7 +263,7 @@
+               7
+             ],
+             "captured_envx": 16384,
+-            "current_envx": 12213,
++            "current_envx": 12216,
+             "koff_consumed": 1
+           },
+           {
+@@ -278,7 +278,7 @@
+               24
+             ],
+             "captured_envx": 0,
+-            "current_envx": 12276,
++            "current_envx": 12277,
+             "koff_consumed": 0
+           },
+           {
+@@ -290,7 +290,7 @@
+               7
+             ],
+             "captured_envx": 16384,
+-            "current_envx": 12247,
++            "current_envx": 12249,
+             "koff_consumed": 1
+           }
+         ],
+@@ -379,7 +379,7 @@
+               7
+             ],
+             "captured_envx": 16384,
+-            "current_envx": 12123,
++            "current_envx": 12130,
+             "koff_consumed": 1
+           },
+           {
+@@ -393,7 +393,7 @@
+               24
+             ],
+             "captured_envx": 16384,
+-            "current_envx": 12283,
++            "current_envx": 12284,
+             "koff_consumed": 1
+           },
+           {
+@@ -405,7 +405,7 @@
+               7
+             ],
+             "captured_envx": 16384,
+-            "current_envx": 12123,
++            "current_envx": 12130,
+             "koff_consumed": 1
+           },
+           {
+@@ -417,7 +417,7 @@
+               7
+             ],
+             "captured_envx": 16384,
+-            "current_envx": 12203,
++            "current_envx": 12207,
+             "koff_consumed": 1
+           },
+           {
+@@ -432,7 +432,7 @@
+               24
+             ],
+             "captured_envx": 0,
+-            "current_envx": 12283,
++            "current_envx": 12284,
+             "koff_consumed": 0
+           },
+           {
+@@ -444,7 +444,7 @@
+               7
+             ],
+             "captured_envx": 16384,
+-            "current_envx": 12238,
++            "current_envx": 12240,
+             "koff_consumed": 1
+           }
+         ],
+@@ -796,7 +796,7 @@
+               7
+             ],
+             "captured_envx": 16384,
+-            "current_envx": 12264,
++            "current_envx": 12265,
+             "koff_consumed": 1
+           },
+           {
+@@ -808,7 +808,7 @@
+               7
+             ],
+             "captured_envx": 16384,
+-            "current_envx": 12220,
++            "current_envx": 12223,
+             "koff_consumed": 1
+           },
+           {
+@@ -820,7 +820,7 @@
+               7
+             ],
+             "captured_envx": 16384,
+-            "current_envx": 12264,
++            "current_envx": 12265,
+             "koff_consumed": 1
+           },
+           {
+@@ -922,7 +922,7 @@
+               7
+             ],
+             "captured_envx": 16384,
+-            "current_envx": 12251,
++            "current_envx": 12252,
+             "koff_consumed": 1
+           },
+           {
+@@ -934,7 +934,7 @@
+               7
+             ],
+             "captured_envx": 16384,
+-            "current_envx": 12207,
++            "current_envx": 12210,
+             "koff_consumed": 1
+           },
+           {
+@@ -946,7 +946,7 @@
+               7
+             ],
+             "captured_envx": 16384,
+-            "current_envx": 12251,
++            "current_envx": 12252,
+             "koff_consumed": 1
+           },
+           {
+@@ -1051,7 +1051,7 @@
+               7
+             ],
+             "captured_envx": 16384,
+-            "current_envx": 12242,
++            "current_envx": 12245,
+             "koff_consumed": 1
+           },
+           {
+@@ -1063,7 +1063,7 @@
+               7
+             ],
+             "captured_envx": 16384,
+-            "current_envx": 12199,
++            "current_envx": 12203,
+             "koff_consumed": 1
+           },
+           {
+@@ -1075,7 +1075,7 @@
+               7
+             ],
+             "captured_envx": 16384,
+-            "current_envx": 12242,
++            "current_envx": 12245,
+             "koff_consumed": 1
+           },
+           {
+@@ -1358,7 +1358,7 @@
+       "voice": 12
+     }
+   ],
+-  "resident_sha256": "09a9fa1f75e140ba187ec7dd025fb78f2682120caf32ba8befb899e9e1dda039",
++  "resident_sha256": "71e6e2a210fbc4c85236896b5c55f0c9f97e6488ffc6c676fa29e138fa13e864",
+   "candidate_identity": "4200bd389357d4648e44772d94210f1ca83b2ecd10fe19ccc84a0717d1c2e58f",
+   "script_sha256": "f0382b036d5edad94cc1c5443c8cef43103bae235487fdb169627f0df139d2e4",
+   "limits": [

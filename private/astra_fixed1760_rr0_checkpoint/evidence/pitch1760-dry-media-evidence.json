@@ -1,0 +1,37 @@
+{
+  "schema": "srwf-source-only-evidence-extract-v1",
+  "status": "LOCAL_PROPOSAL_NOT_PUBLICATION_CANDIDATE",
+  "provenance": {
+    "source_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/dry-v1/media-preparation.json",
+    "bytes": 33695,
+    "sha256": "6693c3e7d59d20b2fc843a1916c9bc1c46a7791be1068909f603349411c9fa33"
+  },
+  "source_report_not_included": true,
+  "omitted": [
+    "Executable patch words, header fields, CRC chunk data and archive structure",
+    "All helper binaries and original-derived payloads"
+  ],
+  "claims": {
+    "status": "PRIVATE_DRY_PREPARATION_NOT_MEDIA",
+    "candidate_identity": "a641ad30e8e3b2921a7ff84457e8a2befd5665248b272047ffd33c3908e4934e",
+    "resident_template_sha256": "5ffdbd8f1c27ec8ae9fc4c252ed25fc74ea3b8973fb69a80930d27f6744e4dfa",
+    "resident_bound_sha256": "2efee864d2303e096c4e99763b92aa665584c17c89f7f4c235c5be291cc44093",
+    "wrapper_sha256": "e8512b5aedd0450f0962a66be1204646c65528affd9d46f8491aac1b1486ec68",
+    "wrapper_code_data_bytes": 2944,
+    "archive_only_changed_entries": [
+      17
+    ],
+    "limits": [
+      "Local private helper files only; no full disc image or GUI.",
+      "Not native allocator, playback, phase or audio acceptance."
+    ],
+    "archive_evidence_sha256": "2e6a0f3e291d8108d33c678741f595805b50224d21e8173478e3af8d3e2ef3dc",
+    "boot_spec_sha256": "2f46615a2beb98aafe4e0598c3a5db45c76ab761211add14a73be7104ad33d37",
+    "contract_sha256": "cf5eb50fd555bcc478d8ba7024db712653314e7a06593eb32413a0655ae737d2"
+  },
+  "limits": [
+    "Extraction of already-local finite evidence; no tests rerun by inventory preparation.",
+    "No original game/BIOS bytes, waveform data, score/control arrays or executable patch words supplied.",
+    "Host/model/build results are not actual allocation/lifetime/audio/listening or whole-F acceptance."
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "status": "PASS_ACTUAL_LINKED_FOREIGN_QUIET_THEN_ORIGINAL_UI_FADE_COMPLETION",
+  "rows": [
+    {
+      "stage": "after_foreign_quiet",
+      "bgm_state": 131,
+      "delay": 85,
+      "queue_count": 0,
+      "volumes": [
+        85,
+        85
+      ],
+      "flags": 32,
+      "native_stop": 0,
+      "native_close": 0,
+      "native_vab_close": 0,
+      "loaded": 1,
+      "runtime": {
+        "lpr": {
+          "ticks": 51,
+          "source_steps": 425,
+          "at_sample": 37485,
+          "source_fraction": 5100,
+          "budget": 64,
+          "record": 9,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 1,
+          "busy": 0,
+          "fault": 0
+        },
+        "rrd": {
+          "bound": 1,
+          "record": 9,
+          "generation": 1,
+          "session": 1,
+          "bank": 1,
+          "bank_address": 4096,
+          "bank_header": 2153844736,
+          "service_calls": 51,
+          "seq_closed": 0,
+          "vab_deferred": 0,
+          "vab_closed": 0,
+          "fault": 0,
+          "stop_requested": 0,
+          "native_generation": 1
+        },
+        "state": {
+          "strict_failure": 0,
+          "failed_id": 0,
+          "failed_generation": 0,
+          "native_fault": 0,
+          "layer_fault": 0,
+          "layer_unresolved": 0,
+          "layer_dropped": 0,
+          "layer_last_id": 11,
+          "base_fault": 0,
+          "rrd_fault": 0,
+          "rra_errors": 0,
+          "rra_failed": 0,
+          "rra_unknown": 0,
+          "live_ids": {
+            "0": 1,
+            "1": 2,
+            "2": 10
+          },
+          "layer_live_ids": [
+            1,
+            2,
+            10
+          ]
+        },
+        "forces": 8,
+        "pending": [],
+        "bgm_state": 131,
+        "queue_count": 0,
+        "native_context_flags": 32,
+        "master": [
+          127,
+          127
+        ],
+        "context_volumes": [
+          85,
+          85
+        ],
+        "native_kon": 0,
+        "native_koff": 0,
+        "hardware_pending_on": 0
+      }
+    },
+    {
+      "stage": "after_original_MAIN_fade_completion",
+      "bgm_state": 129,
+      "delay": 0,
+      "queue_count": 0,
+      "volumes": [
+        0,
+        0
+      ],
+      "flags": 32,
+      "native_stop": 0,
+      "native_close": 0,
+      "native_vab_close": 0,
+      "loaded": 1,
+      "runtime": {
+        "lpr": {
+          "ticks": 137,
+          "source_steps": 1144,
+          "at_sample": 100695,
+          "source_fraction": 1380,
+          "budget": 64,
+          "record": 9,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 1,
+          "busy": 0,
+          "fault": 0
+        },
+        "rrd": {
+          "bound": 1,
+          "record": 9,
+          "generation": 1,
+          "session": 1,
+          "bank": 1,
+          "bank_address": 4096,
+          "bank_header": 2153844736,
+          "service_calls": 137,
+          "seq_closed": 0,
+          "vab_deferred": 0,
+          "vab_closed": 0,
+          "fault": 0,
+          "stop_requested": 0,
+          "native_generation": 1
+        },
+        "state": {
+          "strict_failure": 0,
+          "failed_id": 0,
+          "failed_generation": 0,
+          "native_fault": 0,
+          "layer_fault": 0,
+          "layer_unresolved": 0,
+          "layer_dropped": 0,
+          "layer_last_id": 27,
+          "base_fault": 0,
+          "rrd_fault": 0,
+          "rra_errors": 0,
+          "rra_failed": 0,
+          "rra_unknown": 0,
+          "live_ids": {
+            "0": 1,
+            "1": 22
+          },
+          "layer_live_ids": [
+            1,
+            22
+          ]
+        },
+        "forces": 25,
+        "pending": [
+          {
+            "voice": 2,
+            "note": 26,
+            "differing_record_offsets": [],
+            "captured_envx": 16384,
+            "current_envx": 16384,
+            "koff_consumed": 0
+          }
+        ],
+        "bgm_state": 129,
+        "queue_count": 0,
+        "native_context_flags": 32,
+        "master": [
+          0,
+          0
+        ],
+        "context_volumes": [
+          0,
+          0
+        ],
+        "native_kon": 0,
+        "native_koff": 4,
+        "hardware_pending_on": 0
+      }
+    }
+  ],
+  "resident_sha256": "09a9fa1f75e140ba187ec7dd025fb78f2682120caf32ba8befb899e9e1dda039",
+  "actual_SE_reuse_episode": 17,
+  "script_sha256": "5e95f757cabb6a50a1c7a6f598a9b011d82f375992700f4500741a655cfb6938",
+  "limits": [
+    "Actual original queue/MAIN plus ordinary native ticks/Flush and separately linked prototype.",
+    "UI Stop0501007F is observed fade-to-zero/state81, not implicit Stop/Close/free. Explicit lifecycle tests remain separate.",
+    "Synthetic native tables and explicit release ENVX; no actual GUI/audio/timing acceptance or media writes."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "status": "PASS_CONDITIONAL_DIAGNOSTIC_QUALIFIER",
+  "host_cases": 65566,
+  "asan_ubsan_cases": 65566,
+  "authenticated_original_api_cases": 272,
+  "official_source_hashes": 7,
+  "mips_text_bytes": 1300,
+  "mips_executable_words": 278,
+  "limitations": [
+    "Normal title/menu/BGM-route writer completeness remains an explicit launch assumption",
+    "No host settings inferred from guest reads",
+    "No full emulator, media, GUI or audio acceptance"
+  ]
+}

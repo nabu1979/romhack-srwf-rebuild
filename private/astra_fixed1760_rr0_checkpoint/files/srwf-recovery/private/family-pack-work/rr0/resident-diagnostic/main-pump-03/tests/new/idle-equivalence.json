@@ -1,0 +1,41 @@
+{
+  "status": "PASS_MAIN_IDLE_NATIVE_BODY_ONCE_ABI_HILO_RAM_EQUIVALENCE",
+  "cases": [
+    {
+      "sp_mod8": 0,
+      "native_body_entries": [
+        1,
+        1
+      ],
+      "return_v0": 0,
+      "return_v1": 2148816928,
+      "hi": 324508639,
+      "lo": 610839776,
+      "irq": 1,
+      "native_RAM_sha256": "a6862080a2a59e640d202602178168cc1b19cb91a723cae2159b210902637c66",
+      "pumped_instructions": 2080,
+      "original_instructions": 22
+    },
+    {
+      "sp_mod8": 4,
+      "native_body_entries": [
+        1,
+        1
+      ],
+      "return_v0": 0,
+      "return_v1": 2148816928,
+      "hi": 324508639,
+      "lo": 610839776,
+      "irq": 1,
+      "native_RAM_sha256": "a6862080a2a59e640d202602178168cc1b19cb91a723cae2159b210902637c66",
+      "pumped_instructions": 2080,
+      "original_instructions": 22
+    }
+  ],
+  "resident_sha256": "8a74a77b0c1809f153412aba5acff0d1a11dfda015b905acef36884ff357d120",
+  "script_sha256": "757059b56dc739debd85684ca6c4e208c37d2730c93340e5cc549112db6f0054",
+  "limits": [
+    "Original control restores only MAIN entry2 words in a synthetic clone; no file/build changes. Native body executes once, no stubs.",
+    "RAM comparison excludes caller stacks and six intentionally new rmp diagnostic counters. Caller-saved registers beyond original return values are not ABI promises."
+  ]
+}

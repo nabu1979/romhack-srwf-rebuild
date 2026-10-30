@@ -1,0 +1,22 @@
+{
+  "status": "PASS_BOUNDED_BANK_GENERATION_GUARD_HOST",
+  "assertion_groups": 46,
+  "no_irq_free": true,
+  "shared_poll_cap": 4096,
+  "synthetic_MMIO_not_core_timing": true,
+  "sanitizers": [
+    "address",
+    "undefined"
+  ],
+  "source_sha256": {
+    "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/generation-guard/rr0_bank_generations.c": "3b57de3a4750a51acb696e6c0e89b654fe56d0cf728c0509e6661676ac35c066",
+    "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/generation-guard/rr0_bank_generations.h": "d3d1c663456f4fe6cfd35b6ecc8ea1bf7c74ae133600850cf4b96d293b941f69",
+    "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/generation-guard/test_bank_generations.c": "7a2d6ac2ca4163a638b63255d314f9fb2c298f7d9a7df5244c017c684e93bf89",
+    "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/generation-guard/run_tests.py": "516ed20b6b7bd1e89f6111eef8fee88f03f49daa483da020e5855f967b7453de",
+    "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_natural.c": "380451a1e426ec0ddb282442f01c5a31fb4197ae3206806b364286a08b107faf"
+  },
+  "limits": [
+    "Synthetic MMIO, clock, exact native emit forwarding and native-free callback oracle",
+    "Not actual native application integration, core cycles, GUI or audio proof"
+  ]
+}

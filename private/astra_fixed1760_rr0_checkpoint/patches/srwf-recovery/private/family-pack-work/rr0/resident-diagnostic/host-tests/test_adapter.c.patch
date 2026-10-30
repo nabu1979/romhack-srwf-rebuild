@@ -1,0 +1,34 @@
+--- base
++++ result
+@@ -151,29 +151,8 @@
+  if(mode==3)wr16(f.records+54*v+16,2);
+  if(mode==4)f.records[54*v+29]=1;
+  memcpy(records,f.records,sizeof records);flush(&f,1,0);f.stamp.count+=6145;
+- if(mode<=2){assert(!rra_service(&f.rr));assert(!f.rr.slots[v].force_pending);assert(!srt_owned_locked(&f.epochs,&f.shadow,f.native.masks,&f.rr.slots[v].released));assert(!rra_bank_ready(&f.rr)||!f.rr.dirty_mask);}
++ if(mode<2){assert(!rra_service(&f.rr));assert(!f.rr.slots[v].force_pending);assert(!srt_owned_locked(&f.epochs,&f.shadow,f.native.masks,&f.rr.slots[v].released));assert(!rra_bank_ready(&f.rr)||!f.rr.dirty_mask);}
+  else{(void)rra_service(&f.rr);assert(f.rr.slots[v].force_pending);assert(!rra_bank_ready(&f.rr));}
+  assert(!memcmp(records,f.records,sizeof records));cases++;
+ }}
+-
+-/* Native Flush refreshes record+6 from ENVX, which evolves during Release.
+- * A read-only bank proof must wait without fault; strict tail writes remain
+- * denied after either bookkeeping field changes. */
+-static void changing_envx(void){unsigned v,i,mode;const uint16_t levels[]={0x7000,0x4567,0x1234,1};
+- for(v=0;v<24;v++)for(mode=0;mode<2;mode++){
+-  struct fixture f;setup(&f);add(&f,v,101);wr16(f.records+54*v+6,0x7fff);
+-  f.envx[v]=0x7fff;assert(!rra_force_off(&f.rr,7,101));
+-  if(mode)wr16(f.records+54*v+6,0x7000);
+-  flush(&f,1,0);assert(f.rr.slots[v].koff_consumed);
+-  for(i=0;i<4;i++){
+-   f.stamp.count+=6145;f.envx[v]=levels[i];wr16(f.records+54*v+6,levels[i]);
+-   flush(&f,1,0);assert(!rra_service(&f.rr));
+-   assert(!f.rr.errors&&!f.rr.failed&&f.rr.slots[v].force_pending&&!rra_bank_ready(&f.rr));
+-   assert(!srt_owned_locked(&f.epochs,&f.shadow,f.native.masks,&f.rr.slots[v].released));
+-  }
+-  f.envx[v]=0;wr16(f.records+54*v+6,0);flush(&f,1,0);
+-  assert(!rra_service(&f.rr)&&!f.rr.errors&&!f.rr.failed&&!f.rr.slots[v].force_pending&&rra_bank_ready(&f.rr));cases++;
+- }
+-}
+-
+-int main(void){changing_envx();release_bookkeeping();supersession();natural_all();negative_emission();stationary_forces();failures();stale_and_foreign();overlaps();reentrant();force_quiet_guards();unknown_force();admission();later_close_guards();simultaneous();printf("{\"status\":\"PASS_RESIDENT_FORK_NATIVE_ADAPTER\",\"cases\":%u,\"natural_all_voice_gate_orders\":48,\"negative_emission\":144,\"stationary_force_lifecycle\":120,\"release_and_close_failures\":48,\"stale_bank_foreign\":48,\"same_key_overlap\":23,\"reentrant\":24,\"force_quiet_guards\":120,\"generic_force\":24,\"admission\":240,\"later_close_guards\":96,\"simultaneous24\":2,\"owned_supersession\":24,\"release_bookkeeping\":120,\"changing_envx\":48,\"limits\":[\"Actual C native ownership/Stop; synthetic RAM/MMIO\",\"No actual instruction/CPU timing or emulator/audio proof\"]}\n",cases);return 0;}
++int main(void){release_bookkeeping();supersession();natural_all();negative_emission();stationary_forces();failures();stale_and_foreign();overlaps();reentrant();force_quiet_guards();unknown_force();admission();later_close_guards();simultaneous();printf("{\"status\":\"PASS_RESIDENT_FORK_NATIVE_ADAPTER\",\"cases\":%u,\"natural_all_voice_gate_orders\":48,\"negative_emission\":144,\"stationary_force_lifecycle\":120,\"release_and_close_failures\":48,\"stale_bank_foreign\":48,\"same_key_overlap\":23,\"reentrant\":24,\"force_quiet_guards\":120,\"generic_force\":24,\"admission\":240,\"later_close_guards\":96,\"simultaneous24\":2,\"owned_supersession\":24,\"release_bookkeeping\":120,\"limits\":[\"Actual C native ownership/Stop; synthetic RAM/MMIO\",\"No actual instruction/CPU timing or emulator/audio proof\"]}\n",cases);return 0;}

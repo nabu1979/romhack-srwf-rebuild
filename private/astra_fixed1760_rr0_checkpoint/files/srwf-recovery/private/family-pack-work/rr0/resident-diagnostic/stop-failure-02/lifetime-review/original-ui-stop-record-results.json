@@ -1,0 +1,203 @@
+{
+  "status": "PASS_ORIGINAL_MAIN_HARDSTOP_POST_RELEASE_RECORD_24",
+  "executable_sha256": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d",
+  "cases": [
+    {
+      "voice": 0,
+      "fade_request_instructions": 111,
+      "hard_stop_instructions": 2737,
+      "released_record_unchanged": true,
+      "native_queue_only": true,
+      "spu_stores": 0
+    },
+    {
+      "voice": 1,
+      "fade_request_instructions": 111,
+      "hard_stop_instructions": 2737,
+      "released_record_unchanged": true,
+      "native_queue_only": true,
+      "spu_stores": 0
+    },
+    {
+      "voice": 2,
+      "fade_request_instructions": 111,
+      "hard_stop_instructions": 2737,
+      "released_record_unchanged": true,
+      "native_queue_only": true,
+      "spu_stores": 0
+    },
+    {
+      "voice": 3,
+      "fade_request_instructions": 111,
+      "hard_stop_instructions": 2737,
+      "released_record_unchanged": true,
+      "native_queue_only": true,
+      "spu_stores": 0
+    },
+    {
+      "voice": 4,
+      "fade_request_instructions": 111,
+      "hard_stop_instructions": 2737,
+      "released_record_unchanged": true,
+      "native_queue_only": true,
+      "spu_stores": 0
+    },
+    {
+      "voice": 5,
+      "fade_request_instructions": 111,
+      "hard_stop_instructions": 2737,
+      "released_record_unchanged": true,
+      "native_queue_only": true,
+      "spu_stores": 0
+    },
+    {
+      "voice": 6,
+      "fade_request_instructions": 111,
+      "hard_stop_instructions": 2737,
+      "released_record_unchanged": true,
+      "native_queue_only": true,
+      "spu_stores": 0
+    },
+    {
+      "voice": 7,
+      "fade_request_instructions": 111,
+      "hard_stop_instructions": 2737,
+      "released_record_unchanged": true,
+      "native_queue_only": true,
+      "spu_stores": 0
+    },
+    {
+      "voice": 8,
+      "fade_request_instructions": 111,
+      "hard_stop_instructions": 2737,
+      "released_record_unchanged": true,
+      "native_queue_only": true,
+      "spu_stores": 0
+    },
+    {
+      "voice": 9,
+      "fade_request_instructions": 111,
+      "hard_stop_instructions": 2737,
+      "released_record_unchanged": true,
+      "native_queue_only": true,
+      "spu_stores": 0
+    },
+    {
+      "voice": 10,
+      "fade_request_instructions": 111,
+      "hard_stop_instructions": 2737,
+      "released_record_unchanged": true,
+      "native_queue_only": true,
+      "spu_stores": 0
+    },
+    {
+      "voice": 11,
+      "fade_request_instructions": 111,
+      "hard_stop_instructions": 2737,
+      "released_record_unchanged": true,
+      "native_queue_only": true,
+      "spu_stores": 0
+    },
+    {
+      "voice": 12,
+      "fade_request_instructions": 111,
+      "hard_stop_instructions": 2737,
+      "released_record_unchanged": true,
+      "native_queue_only": true,
+      "spu_stores": 0
+    },
+    {
+      "voice": 13,
+      "fade_request_instructions": 111,
+      "hard_stop_instructions": 2737,
+      "released_record_unchanged": true,
+      "native_queue_only": true,
+      "spu_stores": 0
+    },
+    {
+      "voice": 14,
+      "fade_request_instructions": 111,
+      "hard_stop_instructions": 2737,
+      "released_record_unchanged": true,
+      "native_queue_only": true,
+      "spu_stores": 0
+    },
+    {
+      "voice": 15,
+      "fade_request_instructions": 111,
+      "hard_stop_instructions": 2737,
+      "released_record_unchanged": true,
+      "native_queue_only": true,
+      "spu_stores": 0
+    },
+    {
+      "voice": 16,
+      "fade_request_instructions": 111,
+      "hard_stop_instructions": 2739,
+      "released_record_unchanged": true,
+      "native_queue_only": true,
+      "spu_stores": 0
+    },
+    {
+      "voice": 17,
+      "fade_request_instructions": 111,
+      "hard_stop_instructions": 2739,
+      "released_record_unchanged": true,
+      "native_queue_only": true,
+      "spu_stores": 0
+    },
+    {
+      "voice": 18,
+      "fade_request_instructions": 111,
+      "hard_stop_instructions": 2739,
+      "released_record_unchanged": true,
+      "native_queue_only": true,
+      "spu_stores": 0
+    },
+    {
+      "voice": 19,
+      "fade_request_instructions": 111,
+      "hard_stop_instructions": 2739,
+      "released_record_unchanged": true,
+      "native_queue_only": true,
+      "spu_stores": 0
+    },
+    {
+      "voice": 20,
+      "fade_request_instructions": 111,
+      "hard_stop_instructions": 2739,
+      "released_record_unchanged": true,
+      "native_queue_only": true,
+      "spu_stores": 0
+    },
+    {
+      "voice": 21,
+      "fade_request_instructions": 111,
+      "hard_stop_instructions": 2739,
+      "released_record_unchanged": true,
+      "native_queue_only": true,
+      "spu_stores": 0
+    },
+    {
+      "voice": 22,
+      "fade_request_instructions": 111,
+      "hard_stop_instructions": 2739,
+      "released_record_unchanged": true,
+      "native_queue_only": true,
+      "spu_stores": 0
+    },
+    {
+      "voice": 23,
+      "fade_request_instructions": 111,
+      "hard_stop_instructions": 2739,
+      "released_record_unchanged": true,
+      "native_queue_only": true,
+      "spu_stores": 0
+    }
+  ],
+  "limits": [
+    "Actual original MAIN playingStop state0x81\u2192fade0x83, then independent pausedstate0x84 hardStop/volume/SeqClose/VabClose instructions, synthetic native lookup/allocator geometry",
+    "Post-owned-Stop voice record is already inactive; this is not complete changed resident callback execution",
+    "No GUI input command bytes, sound/audio/core timing or actual allocator preemption claim"
+  ]
+}

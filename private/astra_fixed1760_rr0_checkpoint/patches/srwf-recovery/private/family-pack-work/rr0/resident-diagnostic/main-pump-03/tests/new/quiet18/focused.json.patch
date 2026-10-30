@@ -1,0 +1,38 @@
+--- base
++++ result
+@@ -417,7 +417,7 @@
+               7
+             ],
+             "captured_envx": 16384,
+-            "current_envx": 12203,
++            "current_envx": 12204,
+             "koff_consumed": 1
+           },
+           {
+@@ -1051,7 +1051,7 @@
+               7
+             ],
+             "captured_envx": 16384,
+-            "current_envx": 12242,
++            "current_envx": 12243,
+             "koff_consumed": 1
+           },
+           {
+@@ -1075,7 +1075,7 @@
+               7
+             ],
+             "captured_envx": 16384,
+-            "current_envx": 12242,
++            "current_envx": 12243,
+             "koff_consumed": 1
+           },
+           {
+@@ -1358,7 +1358,7 @@
+       "voice": 12
+     }
+   ],
+-  "resident_sha256": "09a9fa1f75e140ba187ec7dd025fb78f2682120caf32ba8befb899e9e1dda039",
++  "resident_sha256": "8a74a77b0c1809f153412aba5acff0d1a11dfda015b905acef36884ff357d120",
+   "candidate_identity": "4200bd389357d4648e44772d94210f1ca83b2ecd10fe19ccc84a0717d1c2e58f",
+   "script_sha256": "f0382b036d5edad94cc1c5443c8cef43103bae235487fdb169627f0df139d2e4",
+   "limits": [

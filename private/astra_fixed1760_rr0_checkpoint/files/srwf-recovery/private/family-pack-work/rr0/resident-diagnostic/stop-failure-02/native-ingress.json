@@ -1,0 +1,75 @@
+{
+  "status": "PASS_ORIGINAL_TYPE5_QUEUE_DISPATCH_NATIVE_RAMP_CHARACTERIZATION",
+  "cases": [
+    {
+      "fade_amount": 0,
+      "after_queue_dispatch": {
+        "command_state": 131,
+        "queue_count": 0,
+        "command_delay": 0,
+        "flags": 32,
+        "amount": 0,
+        "frames": 0,
+        "native_volume": [
+          127,
+          127
+        ],
+        "owner_stop_calls": 0,
+        "seq_close_calls": 0
+      },
+      "after3_native_ramps": {
+        "command_state": 129,
+        "queue_count": 0,
+        "command_delay": 0,
+        "flags": 32,
+        "amount": 0,
+        "frames": 0,
+        "native_volume": [
+          127,
+          127
+        ],
+        "owner_stop_calls": 0,
+        "seq_close_calls": 0
+      },
+      "record_offsets_changed_by_native_ramp": []
+    },
+    {
+      "fade_amount": 127,
+      "after_queue_dispatch": {
+        "command_state": 131,
+        "queue_count": 0,
+        "command_delay": 127,
+        "flags": 32,
+        "amount": -127,
+        "frames": 127,
+        "native_volume": [
+          127,
+          127
+        ],
+        "owner_stop_calls": 0,
+        "seq_close_calls": 0
+      },
+      "after3_native_ramps": {
+        "command_state": 131,
+        "queue_count": 0,
+        "command_delay": 124,
+        "flags": 32,
+        "amount": -127,
+        "frames": 127,
+        "native_volume": [
+          124,
+          124
+        ],
+        "owner_stop_calls": 0,
+        "seq_close_calls": 0
+      },
+      "record_offsets_changed_by_native_ramp": []
+    }
+  ],
+  "original_sha256": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d",
+  "script_sha256": "de5ba6fe5dd6c151797aaccccd4ba04f0742fb8b5786ebef4e79476966070593",
+  "limits": [
+    "Actual original instruction paths with synthetic native context/bank and supplied commands; no original GUI command bytes observed.",
+    "No resident init, actual GUI/audio/timing/WCET acceptance, media writes or state exports."
+  ]
+}

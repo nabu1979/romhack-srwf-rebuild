@@ -1,0 +1,63 @@
+{
+  "status": "PRIVATE_RATE1760_GENERATOR_GATE_PASS_NOT_RUNTIME_OR_AUDIO_ACCEPTANCE",
+  "identity_sha256": "70ea0cb08c50e39c1bfb3ac8d309273025a3a1c85b589df3396b53a7d81574b4",
+  "normal_tests": 19,
+  "optimized_tests": 19,
+  "independent_decoder_header_history_cases": 768,
+  "complete_normal_optimized_generation_files_identical": 46,
+  "total_bank_bytes": 242464,
+  "frozen2048_unchanged": true,
+  "scsp_oracle_regenerated": false,
+  "files": {
+    "generate1760.py": {
+      "bytes": 14666,
+      "sha256": "69f71f99c258fc104d2bd81cf0450f4146e660cc8f290cb2111a1e0699bc529f"
+    },
+    "pinned_spu1760.py": {
+      "bytes": 8123,
+      "sha256": "5ba2dd2a0948bf5276085da7ad10e3a6d92b5e7ce756e06c9dc75e25a95a1035"
+    },
+    "test_generator1760.py": {
+      "bytes": 9084,
+      "sha256": "e331c62912d12b0d5ccf10c6071034933d7e5fa9e0ba1c8086e895b718c062d6"
+    },
+    "GENERATOR_README.md": {
+      "bytes": 8222,
+      "sha256": "0ebdd153aa2884bbeeb8e65e74b19068ec1dde7c69829eb8d9bb476fdd7d8098"
+    },
+    "GENERATOR_STATUS.md": {
+      "bytes": 1724,
+      "sha256": "1a24d81c8fdfb63a3a24060a489c2920dab5b2af6eeaf4bfcc07a45650a7935c"
+    },
+    "generator-tests.log": {
+      "bytes": 2344,
+      "sha256": "5194e849294674f803501c515c7cde6b2e411c52c8d58025a14ae1d7a26d5398"
+    },
+    "generator-tests-O.log": {
+      "bytes": 2344,
+      "sha256": "d1eedaa226733da699ca7a7723712de9320a1566d6d7a22db986dd2c4dec475b"
+    },
+    "generation.log": {
+      "bytes": 412,
+      "sha256": "fac0da59f41079092ca266c3754f9dbe68829a7afc54c6b4cebe3d81aaf7d660"
+    },
+    "generation-O.log": {
+      "bytes": 412,
+      "sha256": "fac0da59f41079092ca266c3754f9dbe68829a7afc54c6b4cebe3d81aaf7d660"
+    },
+    "generator-reproducibility.json": {
+      "bytes": 118,
+      "sha256": "ae88592e9670e3e80083f2488e39e1cf09979d90733419125a6df622d8e3c622"
+    },
+    "generated-final/manifest.json": {
+      "bytes": 46934,
+      "sha256": "0b3fe3012d8e13970b5496622790fe4fb47142d51447b63035ce38e43c59e795"
+    },
+    "generated-final/corrected-frozen2048/report.json": {
+      "bytes": 7284,
+      "sha256": "46fafe132af8c194886c0f644207f5931a4e027ca3d3b1f79016daa71aba237a"
+    }
+  },
+  "private_only": true,
+  "limits": "Chosen phase/nominal source clock, bandwidth/ADPCM/Gaussian loss, no physical timing/allocation/lifetime/listening/default acceptance"
+}

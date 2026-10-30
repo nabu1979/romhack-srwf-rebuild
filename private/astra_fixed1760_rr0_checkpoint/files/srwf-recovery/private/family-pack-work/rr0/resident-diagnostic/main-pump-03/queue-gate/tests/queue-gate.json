@@ -1,0 +1,497 @@
+{
+  "status": "PASS_PENDING_QUEUE_GATE_AUTOMATIC_MAIN_DISPATCH",
+  "resident_sha256": "09a9fa1f75e140ba187ec7dd025fb78f2682120caf32ba8befb899e9e1dda039",
+  "cases": [
+    {
+      "case": "busy0_preserves_same_queued_type3_then_busy1_MAIN_frees_dispatches_once_without_retry",
+      "blocked": {
+        "before": {
+          "count": 1,
+          "read": 2148816952,
+          "write": 2148816956,
+          "word": 50338125,
+          "state": 129,
+          "master": [
+            127,
+            127
+          ],
+          "native_control_sha256": "9651e5a0661515ff237e906b8413ed8e0baa8a73aff36e78eb686326c1b352d3"
+        },
+        "after": {
+          "count": 1,
+          "read": 2148816952,
+          "write": 2148816956,
+          "word": 50338125,
+          "state": 129,
+          "master": [
+            127,
+            127
+          ],
+          "native_control_sha256": "9651e5a0661515ff237e906b8413ed8e0baa8a73aff36e78eb686326c1b352d3"
+        },
+        "native_body_entries": 0,
+        "native_volume_calls": 0,
+        "lifetime": {
+          "lpr": {
+            "ticks": 13,
+            "source_steps": 66,
+            "at_sample": 9555,
+            "source_fraction": 4320,
+            "budget": 64,
+            "record": 9,
+            "quality": 7,
+            "initialized": 1,
+            "bound": 0,
+            "busy": 0,
+            "fault": 0
+          },
+          "rrd": {
+            "bound": 1,
+            "record": 9,
+            "generation": 1,
+            "session": 1,
+            "bank": 1,
+            "bank_address": 4096,
+            "bank_header": 2153844736,
+            "service_calls": 13,
+            "seq_closed": 1,
+            "vab_deferred": 1,
+            "vab_closed": 0,
+            "fault": 0,
+            "stop_requested": 1,
+            "native_generation": 1
+          },
+          "dirty": 0,
+          "pinned": 1,
+          "errors": 0,
+          "failed": 0,
+          "unknown": 0,
+          "native_busy": 0,
+          "loaded": 1,
+          "vab_count": 1,
+          "native_free_calls": 0,
+          "selected_pinned": 1
+        }
+      },
+      "after": {
+        "count": 0,
+        "read": 2148816956,
+        "write": 2148816956,
+        "word": 0,
+        "state": 129,
+        "master": [
+          25,
+          77
+        ],
+        "native_control_sha256": "28fc2d82c0ec02a2ec4a20b0847951449587587380b1b9df6aa6e9695d5bb405"
+      },
+      "counts": {
+        "body": 2,
+        "volume": 1
+      },
+      "lifetime": {
+        "lpr": {
+          "ticks": 13,
+          "source_steps": 66,
+          "at_sample": 9555,
+          "source_fraction": 4320,
+          "budget": 64,
+          "record": 9,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 0,
+          "busy": 0,
+          "fault": 0
+        },
+        "rrd": {
+          "bound": 0,
+          "record": 9,
+          "generation": 1,
+          "session": 1,
+          "bank": 1,
+          "bank_address": 4096,
+          "bank_header": 2153844736,
+          "service_calls": 13,
+          "seq_closed": 1,
+          "vab_deferred": 1,
+          "vab_closed": 1,
+          "fault": 0,
+          "stop_requested": 1,
+          "native_generation": 1
+        },
+        "dirty": 0,
+        "pinned": 0,
+        "errors": 0,
+        "failed": 0,
+        "unknown": 0,
+        "native_busy": 1,
+        "loaded": 0,
+        "vab_count": 0,
+        "native_free_calls": 1,
+        "selected_pinned": 0
+      }
+    },
+    {
+      "case": "physical_pending_preserves_queue_then_ordinary_IRQ_quiet_MAIN_dispatches_same_command",
+      "blocked": {
+        "before": {
+          "count": 1,
+          "read": 2148816952,
+          "write": 2148816956,
+          "word": 50338125,
+          "state": 129,
+          "master": [
+            127,
+            127
+          ],
+          "native_control_sha256": "9651e5a0661515ff237e906b8413ed8e0baa8a73aff36e78eb686326c1b352d3"
+        },
+        "after": {
+          "count": 1,
+          "read": 2148816952,
+          "write": 2148816956,
+          "word": 50338125,
+          "state": 129,
+          "master": [
+            127,
+            127
+          ],
+          "native_control_sha256": "9651e5a0661515ff237e906b8413ed8e0baa8a73aff36e78eb686326c1b352d3"
+        },
+        "native_body_entries": 0,
+        "native_volume_calls": 0,
+        "lifetime": {
+          "lpr": {
+            "ticks": 8,
+            "source_steps": 66,
+            "at_sample": 5880,
+            "source_fraction": 4320,
+            "budget": 64,
+            "record": 9,
+            "quality": 7,
+            "initialized": 1,
+            "bound": 0,
+            "busy": 0,
+            "fault": 0
+          },
+          "rrd": {
+            "bound": 1,
+            "record": 9,
+            "generation": 1,
+            "session": 1,
+            "bank": 1,
+            "bank_address": 4096,
+            "bank_header": 2153844736,
+            "service_calls": 8,
+            "seq_closed": 1,
+            "vab_deferred": 1,
+            "vab_closed": 0,
+            "fault": 0,
+            "stop_requested": 1,
+            "native_generation": 1
+          },
+          "dirty": 15,
+          "pinned": 1,
+          "errors": 0,
+          "failed": 0,
+          "unknown": 0,
+          "native_busy": 1,
+          "loaded": 1,
+          "vab_count": 1,
+          "native_free_calls": 0,
+          "selected_pinned": 1
+        }
+      },
+      "after": {
+        "count": 0,
+        "read": 2148816956,
+        "write": 2148816956,
+        "word": 0,
+        "state": 129,
+        "master": [
+          25,
+          77
+        ],
+        "native_control_sha256": "28fc2d82c0ec02a2ec4a20b0847951449587587380b1b9df6aa6e9695d5bb405"
+      },
+      "counts": {
+        "body": 1,
+        "volume": 1
+      },
+      "lifetime": {
+        "lpr": {
+          "ticks": 11,
+          "source_steps": 66,
+          "at_sample": 8085,
+          "source_fraction": 4320,
+          "budget": 64,
+          "record": 9,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 0,
+          "busy": 0,
+          "fault": 0
+        },
+        "rrd": {
+          "bound": 0,
+          "record": 9,
+          "generation": 1,
+          "session": 1,
+          "bank": 1,
+          "bank_address": 4096,
+          "bank_header": 2153844736,
+          "service_calls": 11,
+          "seq_closed": 1,
+          "vab_deferred": 1,
+          "vab_closed": 1,
+          "fault": 0,
+          "stop_requested": 1,
+          "native_generation": 1
+        },
+        "dirty": 0,
+        "pinned": 0,
+        "errors": 0,
+        "failed": 0,
+        "unknown": 0,
+        "native_busy": 1,
+        "loaded": 0,
+        "vab_count": 0,
+        "native_free_calls": 1,
+        "selected_pinned": 0
+      }
+    },
+    {
+      "case": "stationaryCOUNT_preserves_queue_and_bank_no_native_dispatch",
+      "blocked": {
+        "before": {
+          "count": 1,
+          "read": 2148816952,
+          "write": 2148816956,
+          "word": 50338125,
+          "state": 129,
+          "master": [
+            127,
+            127
+          ],
+          "native_control_sha256": "9651e5a0661515ff237e906b8413ed8e0baa8a73aff36e78eb686326c1b352d3"
+        },
+        "after": {
+          "count": 1,
+          "read": 2148816952,
+          "write": 2148816956,
+          "word": 50338125,
+          "state": 129,
+          "master": [
+            127,
+            127
+          ],
+          "native_control_sha256": "9651e5a0661515ff237e906b8413ed8e0baa8a73aff36e78eb686326c1b352d3"
+        },
+        "native_body_entries": 0,
+        "native_volume_calls": 0,
+        "lifetime": {
+          "lpr": {
+            "ticks": 13,
+            "source_steps": 66,
+            "at_sample": 9555,
+            "source_fraction": 4320,
+            "budget": 64,
+            "record": 9,
+            "quality": 7,
+            "initialized": 1,
+            "bound": 0,
+            "busy": 0,
+            "fault": 0
+          },
+          "rrd": {
+            "bound": 1,
+            "record": 9,
+            "generation": 1,
+            "session": 1,
+            "bank": 1,
+            "bank_address": 4096,
+            "bank_header": 2153844736,
+            "service_calls": 13,
+            "seq_closed": 1,
+            "vab_deferred": 1,
+            "vab_closed": 0,
+            "fault": 0,
+            "stop_requested": 1,
+            "native_generation": 1
+          },
+          "dirty": 15,
+          "pinned": 1,
+          "errors": 0,
+          "failed": 0,
+          "unknown": 0,
+          "native_busy": 1,
+          "loaded": 1,
+          "vab_count": 1,
+          "native_free_calls": 0,
+          "selected_pinned": 1
+        }
+      }
+    },
+    {
+      "case": "generic_RBG_pending_no_RRD_preserves_queue",
+      "blocked": {
+        "before": {
+          "count": 1,
+          "read": 2148816952,
+          "write": 2148816956,
+          "word": 50338125,
+          "state": 129,
+          "master": [
+            127,
+            127
+          ],
+          "native_control_sha256": "9651e5a0661515ff237e906b8413ed8e0baa8a73aff36e78eb686326c1b352d3"
+        },
+        "after": {
+          "count": 1,
+          "read": 2148816952,
+          "write": 2148816956,
+          "word": 50338125,
+          "state": 129,
+          "master": [
+            127,
+            127
+          ],
+          "native_control_sha256": "9651e5a0661515ff237e906b8413ed8e0baa8a73aff36e78eb686326c1b352d3"
+        },
+        "native_body_entries": 0,
+        "native_volume_calls": 0,
+        "lifetime": {
+          "lpr": {
+            "ticks": 0,
+            "source_steps": 0,
+            "at_sample": 0,
+            "source_fraction": 0,
+            "budget": 0,
+            "record": 4294967295,
+            "quality": 0,
+            "initialized": 1,
+            "bound": 0,
+            "busy": 0,
+            "fault": 0
+          },
+          "rrd": {
+            "bound": 0,
+            "record": 0,
+            "generation": 0,
+            "session": 0,
+            "bank": 0,
+            "bank_address": 0,
+            "bank_header": 0,
+            "service_calls": 0,
+            "seq_closed": 0,
+            "vab_deferred": 0,
+            "vab_closed": 0,
+            "fault": 0,
+            "stop_requested": 0,
+            "native_generation": 0
+          },
+          "dirty": 0,
+          "pinned": 0,
+          "errors": 0,
+          "failed": 0,
+          "unknown": 0,
+          "native_busy": 1,
+          "loaded": 1,
+          "vab_count": 1,
+          "native_free_calls": 0,
+          "selected_pinned": 0
+        }
+      },
+      "rbg": {
+        "pending_mask": 2,
+        "poison_mask": 0,
+        "flush_serial": 0,
+        "polls": 0,
+        "free_calls": 0,
+        "completed": 0,
+        "faults": 0,
+        "generation": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "historical_mask": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "abi_cases": [
+    {
+      "active_type5": false,
+      "sp_mod8": 0,
+      "hi": 324508639,
+      "lo": 610839776,
+      "native_RAM_sha256": "922fdab3fd3fa19b75a2548f0d2ae055ca86c8bf32f14cce2f5543f8a6d6eedd",
+      "pumped_instructions": 2150,
+      "original_instructions": 22
+    },
+    {
+      "active_type5": false,
+      "sp_mod8": 4,
+      "hi": 324508639,
+      "lo": 610839776,
+      "native_RAM_sha256": "922fdab3fd3fa19b75a2548f0d2ae055ca86c8bf32f14cce2f5543f8a6d6eedd",
+      "pumped_instructions": 2150,
+      "original_instructions": 22
+    },
+    {
+      "active_type5": true,
+      "sp_mod8": 0,
+      "hi": 0,
+      "lo": 127,
+      "native_RAM_sha256": "2190550ee6b7b02b24870de094e7fda5e3a10d398611b7e3bb2a9b4793b24e26",
+      "pumped_instructions": 2288,
+      "original_instructions": 160
+    },
+    {
+      "active_type5": true,
+      "sp_mod8": 4,
+      "hi": 0,
+      "lo": 127,
+      "native_RAM_sha256": "2190550ee6b7b02b24870de094e7fda5e3a10d398611b7e3bb2a9b4793b24e26",
+      "pumped_instructions": 2288,
+      "original_instructions": 160
+    }
+  ],
+  "script_sha256": "de86b977ec82a90201935c87ebd698d7ca81e28979c31402c630c98d8a8f21eb",
+  "limits": [
+    "Actual linked09a9 core, actual command enqueue/original MAIN/native Stop/Close/VabClose/Flush; controlled queued type3 volume parameter0x0300194D, not an actual archive/CD load model.",
+    "While blocked, native body and volume call counts0, command count/readptr/word and entire native control hash unchanged. No queued command reissue/helper/APIretry after initial setup.",
+    "Synthetic RAM/native fixtures/SPU/timer endpoints; no GUI/audio/WCET/media/export claim."
+  ]
+}

@@ -1,0 +1,13 @@
+--- base
++++ result
+@@ -38,4 +38,10 @@
+ void rbg_main_service(void); /* MAIN only, exact native allocator callback */
+ uint32_t rbg_pending(void);
+ const struct rbg_status *rbg_status(void);
++/* Read-only physical OFF certificate after observed assignment supersedes an
++ * old post-Stop token. Caller holds native exclusion and retains old bank.
++ * Never a tail-write grant; returns WAIT unless existing producer proves the
++ * CURRENT epoch has a later consumed OFF, no trigger, >=8 qualified samples
++ * and synchronized ENVX0. No native Stop/free/write or active polling. */
++int rbg_reassigned_quiet_locked(unsigned voice,uint64_t old_epoch);
+ #endif

@@ -1,0 +1,58 @@
+{
+  "status": "PRIVATE_GENERATOR_TEST_GATE_PASS_NOT_RUNTIME_OR_AUDIO_ACCEPTANCE",
+  "identity_sha256": "b114a6299e6ba3781b3729fba9efd61eb17982ac2c1f21161b493051e8b489ce",
+  "normal_tests": 19,
+  "optimized_tests": 19,
+  "normal_and_optimized_full_generation_files_byte_identical": 42,
+  "source_raw_oracle_frames": 599968,
+  "source_raw_oracle_mismatches": 0,
+  "private_only": true,
+  "no_original_runtime_media_gui_default_frozen_edits": true,
+  "files": {
+    "generate_phrases.py": {
+      "bytes": 18673,
+      "sha256": "2c45220af56a2581d6c1725fb966cb40a4d0cab3e52cfa03b44f708145278ddf"
+    },
+    "source_oracle.py": {
+      "bytes": 5956,
+      "sha256": "424ce11fe1eacf23c0fbf44af4135e89ca3fe1f8db8b7347c01145928a255872"
+    },
+    "test_generate_phrases.py": {
+      "bytes": 10646,
+      "sha256": "45fc73b86a115cfc823bb45f07c83c56aff64b868aa411157f8c0fd9d23aae1a"
+    },
+    "GENERATOR_README.md": {
+      "bytes": 8525,
+      "sha256": "f8204530dceb9d9d3ecae388b00947ae41edf4519d9e88556033b8a7dd81a655"
+    },
+    "GENERATOR_STATUS.md": {
+      "bytes": 2009,
+      "sha256": "5f2695bf33505bf2d3d646c20b59eb83e17e045e6c51849772a61b80d72ffdf5"
+    },
+    "generator-reproducibility.json": {
+      "bytes": 108,
+      "sha256": "55522b3e1a817412c3b2eac2944ca31c611c7a61c1f5da1c5486d1ddd67bef04"
+    },
+    "tests-generator.log": {
+      "bytes": 2229,
+      "sha256": "54295d4f1c6336b155d641c050d3d6dc030ff554f6f5f63afe48b6840d435057"
+    },
+    "tests-generator-O.log": {
+      "bytes": 2229,
+      "sha256": "3505a8c62022d6661ee6bf83e09cab3217b3370e5bf6b48e585c4bf414273ea3"
+    },
+    "generation-final.log": {
+      "bytes": 481,
+      "sha256": "93b0ca4db4ce7dd5513bf50734e496f5165fff7c25ef99ba8164f37c9068dbe3"
+    },
+    "generation-final-O.log": {
+      "bytes": 481,
+      "sha256": "93b0ca4db4ce7dd5513bf50734e496f5165fff7c25ef99ba8164f37c9068dbe3"
+    },
+    "generated-final/manifest.json": {
+      "bytes": 71556,
+      "sha256": "9f758d63ce63bc2158fc10379a09429608b5f9ad9fc7e0015f44b064ae0e5b43"
+    }
+  },
+  "limits": "Chosen nominal pre-envelope carrier phase, finite antialias bandwidth, ADPCM/Gaussian loss; no physical timing/allocation/lifetime/listening acceptance"
+}

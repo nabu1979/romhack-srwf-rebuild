@@ -1,0 +1,14 @@
+--- base
++++ result
+@@ -41,10 +41,5 @@
+   "layer.unresolved": 3891,
+   "layer.dropped": 3880,
+   "layer.last_id": 16,
+-  "layer.tails": 808,
+-  "base.fault": 4862,
+-  "s.released": 56,
+-  "srt.record": 42,
+-  "srt.valid": 41,
+-  "srt.note": 36
++  "base.fault": 4862
+ }

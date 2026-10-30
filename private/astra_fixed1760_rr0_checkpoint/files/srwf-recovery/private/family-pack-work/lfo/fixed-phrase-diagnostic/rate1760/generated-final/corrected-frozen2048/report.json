@@ -1,0 +1,185 @@
+{
+  "status": "READ_ONLY_CORRECTION_OF_FROZEN2048_DECODER_ESTIMATES_NOT_ASSET_CHANGE",
+  "frozen_manifest_sha256": "9f758d63ce63bc2158fc10379a09429608b5f9ad9fc7e0015f44b064ae0e5b43",
+  "frozen_identity": "b114a6299e6ba3781b3729fba9efd61eb17982ac2c1f21161b493051e8b489ce",
+  "reason": "Shared codec combines rounded predictor products; pinned target DecodeBlock shifts each product separately without +32",
+  "shared_codec_or_frozen_outputs_modified": false,
+  "phrases": [
+    {
+      "name": "A",
+      "native_pitch": 2048,
+      "frozen_adpcm_sha256": "5b78a32be16e2e8229f7400a1889ab4f4f9df411bb7a2bb80d5c86b03cf551cb",
+      "decoder_differential": {
+        "frames": 130564,
+        "mismatches": 0,
+        "decoded_pcm_sha256": "bcd1d13f1374179c5df47a240d5aa4b16a3906639a55b8f2095ea83dbb5cba10"
+      },
+      "encoder_model_vs_exact_decoder": {
+        "frames": 130564,
+        "rms_error": 10.66456950837369,
+        "maximum_absolute_error": 83.0,
+        "snr_db": 53.99576859985464,
+        "no_alignment_search": true,
+        "no_gain_normalization": true
+      },
+      "pinned_target_decoded_vs_filtered": {
+        "frames": 130517,
+        "rms_error": 458.18489874935614,
+        "maximum_absolute_error": 5041.0,
+        "snr_db": 21.355565786526295,
+        "no_alignment_search": true,
+        "no_gain_normalization": true
+      },
+      "corrected_pinned_gaussian_vs_source": {
+        "frames": 261034,
+        "rms_error": 6302.527962737952,
+        "maximum_absolute_error": 40675.0,
+        "snr_db": -0.8696410430025558,
+        "no_alignment_search": true,
+        "no_gain_normalization": true
+      },
+      "gaussian": {
+        "pinned_source_sha256": "275e0971a5d5ce6bd04da98ef77eba5329be914a3d70a7605903edb8ebe8006d",
+        "pitch": 2048,
+        "initial_counter": 12288,
+        "key_on_silent_frames": 4,
+        "formula": "sum((signed16_sample_i*signed16_weight_i)>>14)>>1",
+        "fractional_phase_period_frames": 2,
+        "limit": "Scalar pinned-table waveform only; no ADSR/gain/native block fetch clock, IRQ, allocation or audio capture"
+      },
+      "files": {
+        "phrase-A-pinned-decoded-22050.pcm16le": {
+          "bytes": 261128,
+          "sha256": "bcd1d13f1374179c5df47a240d5aa4b16a3906639a55b8f2095ea83dbb5cba10"
+        },
+        "phrase-A-gaussian-44100.pcm16le": {
+          "bytes": 522068,
+          "sha256": "7f16ec1b3fb0f7f606f6030e215449b46d40db0a46730673a90e3cc460835190"
+        },
+        "phrase-A-gaussian-44100.wav": {
+          "bytes": 522112,
+          "sha256": "5b26e0cfe8ec55e9b2ecb7624f77e2ea36404a5894b76f0f6a55e3ac126068e5"
+        }
+      }
+    },
+    {
+      "name": "B",
+      "native_pitch": 2048,
+      "frozen_adpcm_sha256": "454d1410e9621c15a75f47f364c59f759341d97de3dd4171bea187c44d787908",
+      "decoder_differential": {
+        "frames": 82768,
+        "mismatches": 0,
+        "decoded_pcm_sha256": "4dedf61b2c4712986d6a897817451a192a709505fdd80171c6c95dfa0103510c"
+      },
+      "encoder_model_vs_exact_decoder": {
+        "frames": 82768,
+        "rms_error": 11.228837732806216,
+        "maximum_absolute_error": 79.0,
+        "snr_db": 53.98840660148224,
+        "no_alignment_search": true,
+        "no_gain_normalization": true
+      },
+      "pinned_target_decoded_vs_filtered": {
+        "frames": 82737,
+        "rms_error": 398.8441321725761,
+        "maximum_absolute_error": 4782.0,
+        "snr_db": 22.982418635736206,
+        "no_alignment_search": true,
+        "no_gain_normalization": true
+      },
+      "corrected_pinned_gaussian_vs_source": {
+        "frames": 165474,
+        "rms_error": 5637.230633895726,
+        "maximum_absolute_error": 37819.0,
+        "snr_db": 0.13912350716186148,
+        "no_alignment_search": true,
+        "no_gain_normalization": true
+      },
+      "gaussian": {
+        "pinned_source_sha256": "275e0971a5d5ce6bd04da98ef77eba5329be914a3d70a7605903edb8ebe8006d",
+        "pitch": 2048,
+        "initial_counter": 12288,
+        "key_on_silent_frames": 4,
+        "formula": "sum((signed16_sample_i*signed16_weight_i)>>14)>>1",
+        "fractional_phase_period_frames": 2,
+        "limit": "Scalar pinned-table waveform only; no ADSR/gain/native block fetch clock, IRQ, allocation or audio capture"
+      },
+      "files": {
+        "phrase-B-pinned-decoded-22050.pcm16le": {
+          "bytes": 165536,
+          "sha256": "4dedf61b2c4712986d6a897817451a192a709505fdd80171c6c95dfa0103510c"
+        },
+        "phrase-B-gaussian-44100.pcm16le": {
+          "bytes": 330948,
+          "sha256": "24f83062b44990f999402ed803f4ead4eb06ec3bc724cf3361bb228c00bbf4ac"
+        },
+        "phrase-B-gaussian-44100.wav": {
+          "bytes": 330992,
+          "sha256": "0ae6bb7910dd48a7640aed7bca0a4203c44be55f091a2125c08441abb1cf243e"
+        }
+      }
+    },
+    {
+      "name": "C",
+      "native_pitch": 2048,
+      "frozen_adpcm_sha256": "57984067e95a20084e0970bba3ca5871a438e5d707306dd5a4a211e4027c3ed0",
+      "decoder_differential": {
+        "frames": 86772,
+        "mismatches": 0,
+        "decoded_pcm_sha256": "d4c12648f67d3dc62fce4f4029849c2254d59e7606b60b4e5d918c2125718cf8"
+      },
+      "encoder_model_vs_exact_decoder": {
+        "frames": 86772,
+        "rms_error": 12.570021461505531,
+        "maximum_absolute_error": 83.0,
+        "snr_db": 53.225441642779366,
+        "no_alignment_search": true,
+        "no_gain_normalization": true
+      },
+      "pinned_target_decoded_vs_filtered": {
+        "frames": 86730,
+        "rms_error": 382.7140320448076,
+        "maximum_absolute_error": 5620.0,
+        "snr_db": 23.548393466821533,
+        "no_alignment_search": true,
+        "no_gain_normalization": true
+      },
+      "corrected_pinned_gaussian_vs_source": {
+        "frames": 173460,
+        "rms_error": 5387.465220945814,
+        "maximum_absolute_error": 39215.0,
+        "snr_db": 0.5920747732333667,
+        "no_alignment_search": true,
+        "no_gain_normalization": true
+      },
+      "gaussian": {
+        "pinned_source_sha256": "275e0971a5d5ce6bd04da98ef77eba5329be914a3d70a7605903edb8ebe8006d",
+        "pitch": 2048,
+        "initial_counter": 12288,
+        "key_on_silent_frames": 4,
+        "formula": "sum((signed16_sample_i*signed16_weight_i)>>14)>>1",
+        "fractional_phase_period_frames": 2,
+        "limit": "Scalar pinned-table waveform only; no ADSR/gain/native block fetch clock, IRQ, allocation or audio capture"
+      },
+      "files": {
+        "phrase-C-pinned-decoded-22050.pcm16le": {
+          "bytes": 173544,
+          "sha256": "d4c12648f67d3dc62fce4f4029849c2254d59e7606b60b4e5d918c2125718cf8"
+        },
+        "phrase-C-gaussian-44100.pcm16le": {
+          "bytes": 346920,
+          "sha256": "6f40ed86ebdc1105f776311ec972889161b8a13aa7e79e66926dd53cec154ba4"
+        },
+        "phrase-C-gaussian-44100.wav": {
+          "bytes": 346964,
+          "sha256": "52fd377f504189cc646e0ab19604403bfccbd51e3ecc843d7c6bf02a4e5146a4"
+        }
+      }
+    }
+  ],
+  "limits": [
+    "Raw zero-alignment waveform metrics, not phase/gain fitting or quality acceptance",
+    "Gaussian scalar noADSR/gain, declared key-on delay and counter prime; not full guest SPU execution"
+  ],
+  "identity_sha256": "9b0166b633366846c7590d3418231d8ed1a092962671e9c3e8c3f2755d1be208"
+}

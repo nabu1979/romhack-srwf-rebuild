@@ -1,0 +1,498 @@
+{
+  "aliases": [
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/flush-consumption/native-path/wrapper-build-v2/callback_stubs.c",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/flush-consumption/native-path/wrapper-build-v3/callback_stubs.c",
+      "bytes": 1039,
+      "sha256": "9ce30b5405101e095b7d0fd568b35541cc32959276f1ab3210ba2f40d86705f0"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/cpu-max-clock/rr0_natural.c",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/flush-consumption/rr0_natural.c",
+      "bytes": 4317,
+      "sha256": "380451a1e426ec0ddb282442f01c5a31fb4197ae3206806b364286a08b107faf"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/cpu-max-clock/rr0_natural.h",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/flush-consumption/rr0_natural.h",
+      "bytes": 4975,
+      "sha256": "34ea4515e1b42201dd4d13079b41a91bd8e81ae269f2ab3c2d5af82a22b361ef"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/lifetime-review/candidate-matrix-normal.json",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/lifetime-review/candidate-matrix-sanitized.json",
+      "bytes": 540,
+      "sha256": "115815c7dc0fa34698160633049450ce9679723214b22459dbe8c2ceb93da961"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/fixed-envx/offsets.c",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/frozen-delayed-envx/offsets.c",
+      "bytes": 2412,
+      "sha256": "21f8760277fa4e0e2e933fd007bcd8f5c8a581f84efbf81101e7a20876dc9deb"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/fixed-envx/offsets.json",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/frozen-delayed-envx/offsets.json",
+      "bytes": 1028,
+      "sha256": "b0173a58b0d16a565cdb2e5375f574d63e03db827fd332da90ed5a89305f51f9"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/fixed-envx/offsets.c",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/frozen-envx/offsets.c",
+      "bytes": 2412,
+      "sha256": "21f8760277fa4e0e2e933fd007bcd8f5c8a581f84efbf81101e7a20876dc9deb"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/fixed-envx/offsets.json",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/frozen-envx/offsets.json",
+      "bytes": 1028,
+      "sha256": "b0173a58b0d16a565cdb2e5375f574d63e03db827fd332da90ed5a89305f51f9"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/fixed-envx/offsets.c",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/tests/offsets.c",
+      "bytes": 2412,
+      "sha256": "21f8760277fa4e0e2e933fd007bcd8f5c8a581f84efbf81101e7a20876dc9deb"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/fixed-envx/offsets.json",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/tests/offsets.json",
+      "bytes": 1028,
+      "sha256": "b0173a58b0d16a565cdb2e5375f574d63e03db827fd332da90ed5a89305f51f9"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/fixed-envx/offsets.c",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/tests/new/offsets.c",
+      "bytes": 2412,
+      "sha256": "21f8760277fa4e0e2e933fd007bcd8f5c8a581f84efbf81101e7a20876dc9deb"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/fixed-envx/offsets.json",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/tests/new/offsets.json",
+      "bytes": 1028,
+      "sha256": "b0173a58b0d16a565cdb2e5375f574d63e03db827fd332da90ed5a89305f51f9"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/fixed-envx/offsets.c",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/tests/old71/offsets.c",
+      "bytes": 2412,
+      "sha256": "21f8760277fa4e0e2e933fd007bcd8f5c8a581f84efbf81101e7a20876dc9deb"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/fixed-envx/offsets.json",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/tests/old71/offsets.json",
+      "bytes": 1028,
+      "sha256": "b0173a58b0d16a565cdb2e5375f574d63e03db827fd332da90ed5a89305f51f9"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/counter-map/counter-addresses.json",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-02/counter-addresses.json",
+      "bytes": 10261,
+      "sha256": "3f97da81779f8e48013df07eb8f6d6e075127bba0536817eb076a148b5efa890"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/counter-map/counter-addresses.json",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-04/counter-addresses.json",
+      "bytes": 12498,
+      "sha256": "05df404cbb6fcddc6fc738d73397dd17436a1edb4aa0433bf163b20456314691"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-05/counter-addresses.json",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/final/counter-map/counter-addresses.json",
+      "bytes": 16263,
+      "sha256": "bd015bb45192d9b85187a6404e2f591fb73f38b620080e10c175afa5e452a70d"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/fixed-envx/offsets.c",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/offsets.c",
+      "bytes": 2412,
+      "sha256": "21f8760277fa4e0e2e933fd007bcd8f5c8a581f84efbf81101e7a20876dc9deb"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/fixed-envx/offsets.json",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/offsets.json",
+      "bytes": 1028,
+      "sha256": "b0173a58b0d16a565cdb2e5375f574d63e03db827fd332da90ed5a89305f51f9"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/cpu-max-clock/original-api-tests.json",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/run-domain/original-api-tests.json",
+      "bytes": 39953,
+      "sha256": "e6fff13ebd65e0ef10dd132c912ef4fd4958e5e33c4d7de3989976f7b902b7da"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/flush-consumption/rr0_native_wrappers.S",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_native_wrappers.S",
+      "bytes": 1545,
+      "sha256": "c4478470270700b805d69099cfeb3689de08aad9c3faaf475f67cedc3c2405be"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/flush-consumption/rr0_native_wrappers.h",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_native_wrappers.h",
+      "bytes": 499,
+      "sha256": "27297ff8369b21a0bac67fd611dba74824aa3ed4269cfd86da7481c553abbc5c"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/flush-consumption/rr0_natural.c",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_natural.c",
+      "bytes": 4317,
+      "sha256": "380451a1e426ec0ddb282442f01c5a31fb4197ae3206806b364286a08b107faf"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/flush-consumption/rr0_natural.h",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_natural.h",
+      "bytes": 4975,
+      "sha256": "34ea4515e1b42201dd4d13079b41a91bd8e81ae269f2ab3c2d5af82a22b361ef"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/fixed-envx/offsets.c",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/lifetime-review/offsets.c",
+      "bytes": 2412,
+      "sha256": "21f8760277fa4e0e2e933fd007bcd8f5c8a581f84efbf81101e7a20876dc9deb"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/fixed-envx/offsets.json",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/lifetime-review/offsets.json",
+      "bytes": 1028,
+      "sha256": "b0173a58b0d16a565cdb2e5375f574d63e03db827fd332da90ed5a89305f51f9"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/fixed-envx/offsets.c",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/offsets.c",
+      "bytes": 2412,
+      "sha256": "21f8760277fa4e0e2e933fd007bcd8f5c8a581f84efbf81101e7a20876dc9deb"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/fixed-envx/offsets.json",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/offsets.json",
+      "bytes": 1028,
+      "sha256": "b0173a58b0d16a565cdb2e5375f574d63e03db827fd332da90ed5a89305f51f9"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-03/counter-addresses.json",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/counter-map/counter-addresses.json",
+      "bytes": 11006,
+      "sha256": "b0d725bd937b0a1158b88e2081e0043efe5190c5af2e9dad88ab8d2af195d762"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/fixed-envx/offsets.c",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/tests/offsets.c",
+      "bytes": 2412,
+      "sha256": "21f8760277fa4e0e2e933fd007bcd8f5c8a581f84efbf81101e7a20876dc9deb"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/fixed-envx/offsets.json",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/tests/offsets.json",
+      "bytes": 1028,
+      "sha256": "b0173a58b0d16a565cdb2e5375f574d63e03db827fd332da90ed5a89305f51f9"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/lifetime-review/report.json",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/report.json",
+      "bytes": 14754,
+      "sha256": "cdfd3611b213dc6d4e332fbc50b9e7dbb4218cdaf51f045ac1258ad68a6d9f18"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/fixed-envx/offsets.c",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/reuse-offsets/offsets.c",
+      "bytes": 2412,
+      "sha256": "21f8760277fa4e0e2e933fd007bcd8f5c8a581f84efbf81101e7a20876dc9deb"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/fixed-envx/offsets.json",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/reuse-offsets/offsets.json",
+      "bytes": 1028,
+      "sha256": "b0173a58b0d16a565cdb2e5375f574d63e03db827fd332da90ed5a89305f51f9"
+    }
+  ],
+  "transforms": [
+    {
+      "base": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/build_diagnostic.py",
+      "base_sha256": "d2859a3e9731b42259cc3bf6831260436924aba6fa2e2916006b010570d3c0f8",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/build_rate1760.py",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/build_rate1760.py.patch",
+      "bytes": 9322,
+      "sha256": "d926638ab0217adf7c57ecf259a8409d3e52b1701f2067bdd4f75350e016fcbe"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/test_linked_host_loop.py",
+      "base_sha256": "7d2e9e27dcd338ad8c7314697fb0bc0f5fe712413c1b80918d3f2f47d2fc1f38",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/test_linked_host_loop1760.py",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/test_linked_host_loop1760.py.patch",
+      "bytes": 5672,
+      "sha256": "2e3118fc659aa89717cd6aa5e67c3422d5ade8f0e7a15f69a89018b0f366a195"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/build_rr0_object.py",
+      "base_sha256": "7a04f8c365c785a52de035e5fb075e8020c9e40a62a16ef8161e99c8f068341a",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/cpu-max-clock/build_rr0_object.py",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/rr0/cpu-max-clock/build_rr0_object.py.patch",
+      "bytes": 1524,
+      "sha256": "df7a2b94c2665e74959a796819e29ea800ef4bf913a150e688df01a9c89a868c"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/rr0_natural.c",
+      "base_sha256": "437db7d34ceb4fddf85d4929631245c455c8142d2901c08b827d28d9ec0585fd",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/cpu-max-clock/rr0_natural.c",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/rr0/cpu-max-clock/rr0_natural.c.patch",
+      "bytes": 4317,
+      "sha256": "380451a1e426ec0ddb282442f01c5a31fb4197ae3206806b364286a08b107faf"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/rr0_natural.h",
+      "base_sha256": "fd327e31580480904ff441c4fe0c5b9e9c0734e05f1b014f68f09858cdd14d94",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/cpu-max-clock/rr0_natural.h",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/rr0/cpu-max-clock/rr0_natural.h.patch",
+      "bytes": 4975,
+      "sha256": "34ea4515e1b42201dd4d13079b41a91bd8e81ae269f2ab3c2d5af82a22b361ef"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/test_rr0_natural.py",
+      "base_sha256": "20426f51563c61234f0fc9b3e42af671d8aa29c5829ebc0c09b34ed29a4dbe3b",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/cpu-max-clock/test_rr0_natural.py",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/rr0/cpu-max-clock/test_rr0_natural.py.patch",
+      "bytes": 8639,
+      "sha256": "d07816dc2a333aa602065c11f41cc58dd136fa0b0b065040ef3928c175210653"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/flush-consumption/host-tests/test_adapter.c",
+      "base_sha256": "2d03c93c1845a490dde6282cd8f88d54f6612052e314d30e48456260d36c5519",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/host-tests/test_adapter.c",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/host-tests/test_adapter.c.patch",
+      "bytes": 17853,
+      "sha256": "d1de275da07243b7886587ca38928c67c07dfbd77f525f6cb58cdda358807f5a"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/flush-consumption/rr0_native_adapter.c",
+      "base_sha256": "dc6a5b56a4589078b495ae99ae53243e05c1d2f6a654ea78420fb1b0818f5903",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/src/rr0_native_adapter.c",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/src/rr0_native_adapter.c.patch",
+      "bytes": 14054,
+      "sha256": "d2d51ce3eea67c87718032e8fc022249221f814ccdf33169caa0364c7aafd49e"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/fixed-envx/offsets.json",
+      "base_sha256": "b0173a58b0d16a565cdb2e5375f574d63e03db827fd332da90ed5a89305f51f9",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/offsets.json",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/offsets.json.patch",
+      "bytes": 929,
+      "sha256": "542cfc3f9e79eebcd62a7509fb851e2e783ea1c34e39963a5573b71ca755ee09"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/host-tests/test_adapter.c",
+      "base_sha256": "d1de275da07243b7886587ca38928c67c07dfbd77f525f6cb58cdda358807f5a",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/host-tests/test_adapter.c",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/host-tests/test_adapter.c.patch",
+      "bytes": 16730,
+      "sha256": "1e022a85bb847a1ff444b6d013de6c8c0508328d1f0eee5fc4dd6661813ecda4"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/fixed-envx/regressions.json",
+      "base_sha256": "d753ef85ebabe460e8ca9ac4237b810135a30532adb79b80670bf9a4b08396e8",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/tests/quiet18/regressions.json",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/tests/quiet18/regressions.json.patch",
+      "bytes": 5587,
+      "sha256": "e21a48c5d5c0500594ea0816468e953fb9eb68663aa003e35759231fb0178fa8"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/src/rr0_main_pump.S",
+      "base_sha256": "8d527260079568c875f6f7910ae85c7bdd884e3e7c6b88deab3fce250056ccf0",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/src/rr0_main_pump.S",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/src/rr0_main_pump.S.patch",
+      "bytes": 1336,
+      "sha256": "c6471089dee07e374fdf01c9279b34c7606c7417907dde73e06f6e20fe25f07c"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/tests/quiet18/focused.json",
+      "base_sha256": "a97b5031fb731367dad2452297d75bc93bec2a2e56ec873632bfed9d2d71e157",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/tests/new/quiet18/focused.json",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/tests/new/quiet18/focused.json.patch",
+      "bytes": 32553,
+      "sha256": "bb56982964253a7980aa41cfa3224a8faed12718a3762eefe9f369f545ccacb0"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/tests/quiet18/regressions.json",
+      "base_sha256": "e21a48c5d5c0500594ea0816468e953fb9eb68663aa003e35759231fb0178fa8",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/tests/new/quiet18/regressions.json",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/tests/new/quiet18/regressions.json.patch",
+      "bytes": 5587,
+      "sha256": "db8afbfd65553d600b22793756414e1a8de7df066a06524bba9326c5b178fa4d"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/tests/quiet18/ui-linked-completion.json",
+      "base_sha256": "b7ed3f37be9233b031c1a2018e2d885d7ee08decfd0a456f90e6e275b9fad276",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/tests/new/quiet18/ui-linked-completion.json",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/tests/new/quiet18/ui-linked-completion.json.patch",
+      "bytes": 4813,
+      "sha256": "b6373cce31728207cf81d5500c3d715a0767295e15b91b77d3e93cc80ff51a51"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-01/loader-tests.json",
+      "base_sha256": "bd44398891541674eee36ff6915cbbb304a15210123cff819253cbc9dbfa0fc4",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-02/loader-tests.json",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-02/loader-tests.json.patch",
+      "bytes": 8006,
+      "sha256": "3bfedea4abb9e78793f6f7fa4c7a77734af1e9f5ddea83bfc5ae75d4d53aa46d"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-01/test_loader_exact.py",
+      "base_sha256": "9df6516b924bfc46f9262b56b9f7b722f842a4a1b6fcba78911b0ee36029cf18",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-02/test_loader_exact.py",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-02/test_loader_exact.py.patch",
+      "bytes": 5135,
+      "sha256": "e3717efb30861535d5a58b54acd5ce0a748cc8c5bfeee085399f6df2ccc8499d"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-01/test_loader_exact.py",
+      "base_sha256": "9df6516b924bfc46f9262b56b9f7b722f842a4a1b6fcba78911b0ee36029cf18",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-03/test_loader_exact.py",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-03/test_loader_exact.py.patch",
+      "bytes": 5155,
+      "sha256": "be4f4a09e3be63e78c97439fb5961e1b9a7c6717af3ab7fa35af7e2a264d8962"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-04/test_loader_exact.py",
+      "base_sha256": "6fc8e381822489b886820089c03803ef245b0fe012de8111b93671bb292bea25",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-05/test_loader_exact.py",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-05/test_loader_exact.py.patch",
+      "bytes": 5149,
+      "sha256": "8627a6e292b8d45548819f099abec3dbdad99d3f982a3079b4f3d9936d6b1800"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/write_protocol.py",
+      "base_sha256": "d87805baee0b7670d4ca248278f2a3949a423b91d02cf7058e31ba6f67f9b492",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/final/write_protocol.py",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/final/write_protocol.py.patch",
+      "bytes": 10356,
+      "sha256": "af66766407e6ca40c70bf691ee7ff229f01da885236edf2cc30cf7c157c25622"
+    },
+    {
+      "base": "srwf-recovery/private/native-entry-reconstruction/src/common_entry.c",
+      "base_sha256": "c43b53d0a7c879568572933bf5c4b256fff5259c184b6bd6a735b6454d5a52e3",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/common_entry.c",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/common_entry.c.patch",
+      "bytes": 8800,
+      "sha256": "f88096c78c3e41658a200d48f2052d0f0d1af3721043f0295b4017bf5213f357"
+    },
+    {
+      "base": "srwf-recovery/private/native-entry-reconstruction/src/common_runtime.c",
+      "base_sha256": "225893fe12e8da983db7482ccc41c3ba42f8a86fa2650d2eed2e17d6d3d16b9f",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/common_runtime.c",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/common_runtime.c.patch",
+      "bytes": 6794,
+      "sha256": "2b3526d2fa9c4e8ca74945e60d4f6d706fffe6c3e196297632f4b1f857d05a12"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/dsp2-solution/isolated-runtime-probe/resident-probe/common_runtime.h",
+      "base_sha256": "d1b3158c4fa682503f632d831408413b77306c9b9fea79c55532ec76b32266b0",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/common_runtime.h",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/common_runtime.h.patch",
+      "bytes": 736,
+      "sha256": "c150b9d153f807e41c5ba73f06bd7f7da1061d6927bf9262eeee0cfd193e136e"
+    },
+    {
+      "base": "srwf-recovery/private/native-entry-reconstruction/src/native_voice_fade.c",
+      "base_sha256": "966afd0cc392b84f8b6030eaca29a2e3b835958bfb5834816fd83daf6b29d506",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/native_voice_fade.c",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/native_voice_fade.c.patch",
+      "bytes": 7929,
+      "sha256": "7047e548e1753e751836661ee5004feb4b49896c3f987b9a32ecc0a494b54cea"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/src/rr0_native_adapter.c",
+      "base_sha256": "d2d51ce3eea67c87718032e8fc022249221f814ccdf33169caa0364c7aafd49e",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_native_adapter.c",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_native_adapter.c.patch",
+      "bytes": 13810,
+      "sha256": "b6906f214aa5696818418104f7d084b32c6ce2f15ae71878cb83e97428b4ff77"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/flush-consumption/rr0_native_adapter.h",
+      "base_sha256": "d81b00b7c7cc31f541c09eb8a31e9ae05bff69d4d4ca281ead2452d9c856b97a",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_native_adapter.h",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_native_adapter.h.patch",
+      "bytes": 3888,
+      "sha256": "d692fbd3e0a789eefd93f06a10a130065aa5d6e2aaf5c94ac8de9d7bab5a6c54"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/generation-guard/rr0_bank_generations.c",
+      "base_sha256": "3b57de3a4750a51acb696e6c0e89b654fe56d0cf728c0509e6661676ac35c066",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/generation-guard/rr0_bank_generations.c",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/generation-guard/rr0_bank_generations.c.patch",
+      "bytes": 10120,
+      "sha256": "5e9ce0bdace3a1e8921a608e3ab9c7917d228a0acfeaf4a8767292089eef9bfc"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/generation-guard/rr0_bank_generations.h",
+      "base_sha256": "d3d1c663456f4fe6cfd35b6ecc8ea1bf7c74ae133600850cf4b96d293b941f69",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/generation-guard/rr0_bank_generations.h",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/generation-guard/rr0_bank_generations.h.patch",
+      "bytes": 2088,
+      "sha256": "db5e53b83e5321fd295a289e43000113226cf825ff5854cb49ad37cc12d1e8d3"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/host-tests/report.json",
+      "base_sha256": "14dac0f43a690655670040dfc6b8442118458d5de9df8e7e7f4f913cb987d48e",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/host-tests/report.json",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/host-tests/report.json.patch",
+      "bytes": 2170,
+      "sha256": "c926397e342bb170b833bfd078fae01e6d086d474a79d911f08e5bc91c1e85f8"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/host-tests/sanitizer-report.json",
+      "base_sha256": "591b32f61285b0f51a6559728b3505eff15c71b70c4a8f5f5b3b733b1a186465",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/host-tests/sanitizer-report.json",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/host-tests/sanitizer-report.json.patch",
+      "bytes": 2324,
+      "sha256": "d7516a7084b41d261ebd2631aa2d9de6a559c0747026842194fe2707ea2b34db"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/host-tests/test_adapter.c",
+      "base_sha256": "d1de275da07243b7886587ca38928c67c07dfbd77f525f6cb58cdda358807f5a",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/host-tests/test_adapter.c",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/host-tests/test_adapter.c.patch",
+      "bytes": 17885,
+      "sha256": "e170c31f29b9de937d7998bcc04a186c3190e744c53bc4ea6402241f825211b0"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/src/rr0_native_adapter.c",
+      "base_sha256": "d2d51ce3eea67c87718032e8fc022249221f814ccdf33169caa0364c7aafd49e",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/src/rr0_native_adapter.c",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/src/rr0_native_adapter.c.patch",
+      "bytes": 14714,
+      "sha256": "a2e8fc7b1dee65e024202d01a3be175966aae242505c5aa7b34de519f3bb2621"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/tests/quiet18/focused.json",
+      "base_sha256": "a97b5031fb731367dad2452297d75bc93bec2a2e56ec873632bfed9d2d71e157",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/tests/focused.json",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/tests/focused.json.patch",
+      "bytes": 32553,
+      "sha256": "2341dbcefb576966e2e02bda8bf9fa02d01a2615f44a4c4a1c369007ffc1b17b"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/tests/quiet18/regressions.json",
+      "base_sha256": "e21a48c5d5c0500594ea0816468e953fb9eb68663aa003e35759231fb0178fa8",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/tests/regressions.json",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/tests/regressions.json.patch",
+      "bytes": 5587,
+      "sha256": "80764c4a2ff180a494df494aa4ad76b69c3f59c00eed84c8ce269e2abbdcaa14"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/tests/quiet18/ui-linked-completion.json",
+      "base_sha256": "b7ed3f37be9233b031c1a2018e2d885d7ee08decfd0a456f90e6e275b9fad276",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/tests/ui-linked-completion.json",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/tests/ui-linked-completion.json.patch",
+      "bytes": 5057,
+      "sha256": "54380ed125602a81495ce9dfe43409389c2b47e698570bb9e45f638526dbfb47"
+    },
+    {
+      "base": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/offsets.json",
+      "base_sha256": "542cfc3f9e79eebcd62a7509fb851e2e783ea1c34e39963a5573b71ca755ee09",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/tests/offsets.json",
+      "patch_path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/tests/offsets.json.patch",
+      "bytes": 681,
+      "sha256": "85bdffe2f5c0524e5a0e6ce11ff4fa94fce9275444876ec71e8148882a0ea65c"
+    }
+  ]
+}

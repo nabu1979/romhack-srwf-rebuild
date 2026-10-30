@@ -1,0 +1,34 @@
+{
+  "status": "BOUNDED_ORIGINAL_MENU_SE_LIVENESS_SOURCE_COUNTS_NOT_RUNTIME_PROOF",
+  "SE_sha256": "018a62ed7202c34cdf9b0f619ed7fc02de31bfa7d8f99d638e735fe2b1c1da86",
+  "sequence_count": 57,
+  "all_have_end_marker": true,
+  "every_note_on_has_explicit_off": true,
+  "controller_numbers": [
+    7,
+    10
+  ],
+  "loop_controller_events": 0,
+  "native_SE_play_callsite": "0x80055D54",
+  "native_mode_argument": 1,
+  "native_loops_argument": 1,
+  "tone_count": 39,
+  "infinite_release_rate31_tones": 0,
+  "finite_release_rate_counts": {
+    "0": 31,
+    "3": 1,
+    "12": 1,
+    "13": 4,
+    "14": 2
+  },
+  "evidence_sha256": {
+    "check_menu_seq_liveness.py": "d4d618b58b3d2f61dc557cf7c0f07b3188f6fdad6ccb433ac68e597dd6eaa078",
+    "private_full_inventory": "b5d54ec8741d4225749d10cf66ec55c4796f2cc74a1731f54af8799760c36892"
+  },
+  "limits": [
+    "Full parsed sequence metadata remainsPRIVATE/excluded; summarycounts/inputhashes only",
+    "Normalmenu may use subset; exactGUI feedbackcue notruntimecaptured",
+    "Finite nativeSEQ explicitoff supports quietfallback liveness, but actualENVX0 still mandatory and no fixed wall-time release claim",
+    "Originalmain hasnativeSEQ SE manager, not directowner33APIcall; owner33test proves legalhandoff mechanism only"
+  ]
+}

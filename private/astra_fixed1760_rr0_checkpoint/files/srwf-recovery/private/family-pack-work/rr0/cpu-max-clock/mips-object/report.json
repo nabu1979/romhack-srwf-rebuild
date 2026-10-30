@@ -1,0 +1,14 @@
+{
+  "status": "PASS_UNCONNECTED_MIPS1_OBJECT",
+  "toolchain_sha256": "2317bbb91798556d9d0f38aabdac23db83f0979b25f767259ae474546724087c",
+  "source_sha256": "380451a1e426ec0ddb282442f01c5a31fb4197ae3206806b364286a08b107faf",
+  "object_sha256": "15467684db6fde8993eff9e97af13198d0c563aec5461b60d594a099b7ae7ee1",
+  "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   2444\t      0\t      0\t   2444\t    98c\t/workspace/scratch/879b949cdddc/srwf-recovery/private/family-pack-work/rr0/cpu-max-clock/mips-object/rr0_natural.o\n",
+  "undefined": "",
+  "executable_words": 599,
+  "nonfunction_alignment_trap_words": 0,
+  "limits": [
+    "Compiled only; no link/media/runtime activation",
+    "No actual MIPS execution or timing acceptance"
+  ]
+}

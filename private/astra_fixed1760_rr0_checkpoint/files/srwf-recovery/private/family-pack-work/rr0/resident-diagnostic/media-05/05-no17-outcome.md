@@ -1,0 +1,20 @@
+# Media05 No17 handoff and bounded result
+
+## Execution and UI caveat
+
+The separate live guest display was invisible in desktop capture, but DuckStation's own screenshots, opened in ImageMagick, showed the guest image. The debugger window was readable. In this environment an accessibility-index click on the debugger's Pause/Continue checkbox changed its displayed check state without demonstrably processing the intended Qt action: the debugger's Step controls remained enabled and paused PC/counters did not move. A **window-relative physical coordinate click** on the visible Pause/Continue toolbar control did process it: Step controls became disabled while running; after another physical click they became enabled and the MAIN frame advanced from 0x8AE6 to 0x8C05. A single diagnostic Step Into was also accepted (PC changed from 0x80102B04 to the interrupt vector 0x80000084). No memory was edited.
+
+At the original handoff, No17 was selected with Next highlighted. While actually running and with the guest window focused, D-pad Left did not visibly move the icon; `a` (verified left analog binding) moved Next→Stop, and a second `a` moved Stop→Play. Each selection was verified in a fresh DuckStation screenshot. Circle (`l`) was sent **once** on the visually confirmed No17 Play control at approximately 11:44:31 UTC. The system was physically paused approximately 11 seconds later. After the first snapshot it was resumed once for a second bounded progress interval and paused again; no extra Play, Stop, retry, reset, or state load occurred. The game was then closed using **Close Game Without Saving**; main UI showed Start File enabled and Close/Pause disabled.
+
+## Findings
+
+* Two byte-identical paused aggregate screenshots `05-no17-aggregate.png` and `05-no17-aggregate-after.png`, SHA-256 `d4f96de307eff0dc78948c3fbfc87d8bdbeaf6beccbab61b4dc57b9b320019b4`, show even latest sequence 0x2CAD8, post phase, frame 0xB2B6, generation 2. Full raw bytes and decoded fields: `05-no17-independent-decode.md`.
+* MAIN closed/unpinned/ready each reached 2; latest dirty/tracked/force masks, error count and generic pending were zero. Historical last actual blocked record is generation 2, force/dirty 0x400; its later absence from latest is a progression, not proof that historical blocking never occurred.
+* Paused scalars documented in `05-no17-own-scalar-decode.md` show custom_active=0, lpr.bound=0, selected pin=0, RRA pin/failed/unknown=0, RR0 and generic fault values=0, and BGM queue/load-stage 0 with native state 0x81 (documented playing). The historical lpr.record remained 9 and must not be called native cue number.
+* Second paused aggregate `05b-progress-aggregate.png` and its identical `-after` (SHA-256 `681e013c7380e64705dbc01f9399683c296851a6abfd491c67381938967434b3`) show even post sequence 0x2D764, frame 0xB5D9. MAIN frame increased by 803 and OWN lpr ticks increased from 0xECF0 to 0xF013 (+803), while custom source_steps stayed at 0x4894A, bound0. Details: `05b-independent-decode.md` and `05b-progress-scalar-decode.md`.
+
+These observations support retirement/unpinning and custom teardown followed by native-playing state and continuing tail ticks during the No17 selection. They do **not** verify audible output or PCM quality; the live guest surface remained invisible and no audio recording/listening test was established. This is a bounded diagnostic, not a production fix or upload.
+
+## Unchanged baseline cleanup
+
+The prior family baseline `build-01/SRWF_family_7_8_9_14_61_technical.cue` and companion BIN were rehashed before cold boot: CUE `93ffbccc18c1b181e12f56a73670028fc00f4083f2db87c2f889bbefad83e032`, BIN `21b7c66f71b9e14209a3e9b5470e3c617230f3bcaad31d51d5ff3a17d91744f7`. Without any guest input, an official DuckStation screenshot showed the native title and `PRESS START BUTTON`. Desktop-view evidence `06-baseline-title.png` has SHA-256 `7e51ca9a0471a77a0e210c70cda45e405523006a67052053fd439eb37691143f`. Baseline was closed via Close Game Without Saving; DuckStation was exited, and window inventory showed no DuckStation or ImageMagick windows. GUI ownership released.

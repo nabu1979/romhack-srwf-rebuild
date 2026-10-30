@@ -1,0 +1,1328 @@
+{
+  "status": "PASS_NATIVE_VAB_FREE_AND_SAME_BANK_SEQCLOSE",
+  "seq_cases": 60,
+  "direct_vab_close_jals": [
+    "0x800541b8",
+    "0x800545f4",
+    "0x800548e8",
+    "0x800549c8",
+    "0x80054dfc",
+    "0x800556f0",
+    "0x80055fc4"
+  ],
+  "vab_cases": 54,
+  "occupied_open_cases": 34,
+  "executable_sha256": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d",
+  "cases": [
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 0,
+      "voice": 0,
+      "tracks": 0,
+      "instructions": 1659,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 0,
+      "voice": 0,
+      "tracks": 1,
+      "instructions": 1726,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 0,
+      "voice": 0,
+      "tracks": 3,
+      "instructions": 1846,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 0,
+      "voice": 15,
+      "tracks": 0,
+      "instructions": 1659,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 0,
+      "voice": 15,
+      "tracks": 1,
+      "instructions": 1726,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 0,
+      "voice": 15,
+      "tracks": 3,
+      "instructions": 1846,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 0,
+      "voice": 16,
+      "tracks": 0,
+      "instructions": 1660,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 0,
+      "voice": 16,
+      "tracks": 1,
+      "instructions": 1727,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 0,
+      "voice": 16,
+      "tracks": 3,
+      "instructions": 1847,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 0,
+      "voice": 23,
+      "tracks": 0,
+      "instructions": 1660,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 0,
+      "voice": 23,
+      "tracks": 1,
+      "instructions": 1727,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 0,
+      "voice": 23,
+      "tracks": 3,
+      "instructions": 1847,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 1,
+      "voice": 0,
+      "tracks": 0,
+      "instructions": 1659,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 1,
+      "voice": 0,
+      "tracks": 1,
+      "instructions": 1726,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 1,
+      "voice": 0,
+      "tracks": 3,
+      "instructions": 1846,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 1,
+      "voice": 15,
+      "tracks": 0,
+      "instructions": 1659,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 1,
+      "voice": 15,
+      "tracks": 1,
+      "instructions": 1726,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 1,
+      "voice": 15,
+      "tracks": 3,
+      "instructions": 1846,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 1,
+      "voice": 16,
+      "tracks": 0,
+      "instructions": 1660,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 1,
+      "voice": 16,
+      "tracks": 1,
+      "instructions": 1727,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 1,
+      "voice": 16,
+      "tracks": 3,
+      "instructions": 1847,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 1,
+      "voice": 23,
+      "tracks": 0,
+      "instructions": 1660,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 1,
+      "voice": 23,
+      "tracks": 1,
+      "instructions": 1727,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 1,
+      "voice": 23,
+      "tracks": 3,
+      "instructions": 1847,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 2,
+      "voice": 0,
+      "tracks": 0,
+      "instructions": 1659,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 2,
+      "voice": 0,
+      "tracks": 1,
+      "instructions": 1726,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 2,
+      "voice": 0,
+      "tracks": 3,
+      "instructions": 1846,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 2,
+      "voice": 15,
+      "tracks": 0,
+      "instructions": 1659,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 2,
+      "voice": 15,
+      "tracks": 1,
+      "instructions": 1726,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 2,
+      "voice": 15,
+      "tracks": 3,
+      "instructions": 1846,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 2,
+      "voice": 16,
+      "tracks": 0,
+      "instructions": 1660,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 2,
+      "voice": 16,
+      "tracks": 1,
+      "instructions": 1727,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 2,
+      "voice": 16,
+      "tracks": 3,
+      "instructions": 1847,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 2,
+      "voice": 23,
+      "tracks": 0,
+      "instructions": 1660,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 2,
+      "voice": 23,
+      "tracks": 1,
+      "instructions": 1727,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 2,
+      "voice": 23,
+      "tracks": 3,
+      "instructions": 1847,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 3,
+      "voice": 0,
+      "tracks": 0,
+      "instructions": 1659,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 3,
+      "voice": 0,
+      "tracks": 1,
+      "instructions": 1726,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 3,
+      "voice": 0,
+      "tracks": 3,
+      "instructions": 1846,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 3,
+      "voice": 15,
+      "tracks": 0,
+      "instructions": 1659,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 3,
+      "voice": 15,
+      "tracks": 1,
+      "instructions": 1726,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 3,
+      "voice": 15,
+      "tracks": 3,
+      "instructions": 1846,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 3,
+      "voice": 16,
+      "tracks": 0,
+      "instructions": 1660,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 3,
+      "voice": 16,
+      "tracks": 1,
+      "instructions": 1727,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 3,
+      "voice": 16,
+      "tracks": 3,
+      "instructions": 1847,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 3,
+      "voice": 23,
+      "tracks": 0,
+      "instructions": 1660,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 3,
+      "voice": 23,
+      "tracks": 1,
+      "instructions": 1727,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 3,
+      "voice": 23,
+      "tracks": 3,
+      "instructions": 1847,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 4,
+      "voice": 0,
+      "tracks": 0,
+      "instructions": 1659,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 4,
+      "voice": 0,
+      "tracks": 1,
+      "instructions": 1726,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 4,
+      "voice": 0,
+      "tracks": 3,
+      "instructions": 1846,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 4,
+      "voice": 15,
+      "tracks": 0,
+      "instructions": 1659,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 4,
+      "voice": 15,
+      "tracks": 1,
+      "instructions": 1726,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 4,
+      "voice": 15,
+      "tracks": 3,
+      "instructions": 1846,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 4,
+      "voice": 16,
+      "tracks": 0,
+      "instructions": 1660,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 4,
+      "voice": 16,
+      "tracks": 1,
+      "instructions": 1727,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 4,
+      "voice": 16,
+      "tracks": 3,
+      "instructions": 1847,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 4,
+      "voice": 23,
+      "tracks": 0,
+      "instructions": 1660,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 4,
+      "voice": 23,
+      "tracks": 1,
+      "instructions": 1727,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "same_VAB_SeqClose",
+      "owner": 4,
+      "voice": 23,
+      "tracks": 3,
+      "instructions": 1847,
+      "captured_record_preserved": true,
+      "spu_stores": 0,
+      "koff_still_queued": true
+    },
+    {
+      "kind": "VAB_close",
+      "id": 0,
+      "state": 0,
+      "instructions": 18,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 0,
+      "state": 1,
+      "instructions": 85,
+      "freed": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 0,
+      "state": 2,
+      "instructions": 18,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 1,
+      "state": 0,
+      "instructions": 18,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 1,
+      "state": 1,
+      "instructions": 85,
+      "freed": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 1,
+      "state": 2,
+      "instructions": 18,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 2,
+      "state": 0,
+      "instructions": 18,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 2,
+      "state": 1,
+      "instructions": 85,
+      "freed": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 2,
+      "state": 2,
+      "instructions": 18,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 3,
+      "state": 0,
+      "instructions": 18,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 3,
+      "state": 1,
+      "instructions": 85,
+      "freed": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 3,
+      "state": 2,
+      "instructions": 18,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 4,
+      "state": 0,
+      "instructions": 18,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 4,
+      "state": 1,
+      "instructions": 85,
+      "freed": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 4,
+      "state": 2,
+      "instructions": 18,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 5,
+      "state": 0,
+      "instructions": 18,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 5,
+      "state": 1,
+      "instructions": 85,
+      "freed": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 5,
+      "state": 2,
+      "instructions": 18,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 6,
+      "state": 0,
+      "instructions": 18,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 6,
+      "state": 1,
+      "instructions": 85,
+      "freed": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 6,
+      "state": 2,
+      "instructions": 18,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 7,
+      "state": 0,
+      "instructions": 18,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 7,
+      "state": 1,
+      "instructions": 85,
+      "freed": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 7,
+      "state": 2,
+      "instructions": 18,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 8,
+      "state": 0,
+      "instructions": 18,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 8,
+      "state": 1,
+      "instructions": 85,
+      "freed": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 8,
+      "state": 2,
+      "instructions": 18,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 9,
+      "state": 0,
+      "instructions": 18,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 9,
+      "state": 1,
+      "instructions": 85,
+      "freed": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 9,
+      "state": 2,
+      "instructions": 18,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 10,
+      "state": 0,
+      "instructions": 18,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 10,
+      "state": 1,
+      "instructions": 85,
+      "freed": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 10,
+      "state": 2,
+      "instructions": 18,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 11,
+      "state": 0,
+      "instructions": 18,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 11,
+      "state": 1,
+      "instructions": 85,
+      "freed": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 11,
+      "state": 2,
+      "instructions": 18,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 12,
+      "state": 0,
+      "instructions": 18,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 12,
+      "state": 1,
+      "instructions": 85,
+      "freed": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 12,
+      "state": 2,
+      "instructions": 18,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 13,
+      "state": 0,
+      "instructions": 18,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 13,
+      "state": 1,
+      "instructions": 85,
+      "freed": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 13,
+      "state": 2,
+      "instructions": 18,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 14,
+      "state": 0,
+      "instructions": 18,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 14,
+      "state": 1,
+      "instructions": 85,
+      "freed": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 14,
+      "state": 2,
+      "instructions": 18,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 15,
+      "state": 0,
+      "instructions": 18,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 15,
+      "state": 1,
+      "instructions": 85,
+      "freed": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 15,
+      "state": 2,
+      "instructions": 18,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 16,
+      "state": 0,
+      "instructions": 10,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 16,
+      "state": 1,
+      "instructions": 10,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 16,
+      "state": 2,
+      "instructions": 10,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 65535,
+      "state": 0,
+      "instructions": 10,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 65535,
+      "state": 1,
+      "instructions": 10,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "VAB_close",
+      "id": 65535,
+      "state": 2,
+      "instructions": 10,
+      "freed": false,
+      "spu_stores": 0
+    },
+    {
+      "kind": "occupied_VAB_open_rejected",
+      "id": 0,
+      "state": 1,
+      "instructions": 85,
+      "allocation_identity_preserved": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "occupied_VAB_open_rejected",
+      "id": 0,
+      "state": 2,
+      "instructions": 85,
+      "allocation_identity_preserved": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "occupied_VAB_open_rejected",
+      "id": 1,
+      "state": 1,
+      "instructions": 85,
+      "allocation_identity_preserved": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "occupied_VAB_open_rejected",
+      "id": 1,
+      "state": 2,
+      "instructions": 85,
+      "allocation_identity_preserved": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "occupied_VAB_open_rejected",
+      "id": 2,
+      "state": 1,
+      "instructions": 85,
+      "allocation_identity_preserved": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "occupied_VAB_open_rejected",
+      "id": 2,
+      "state": 2,
+      "instructions": 85,
+      "allocation_identity_preserved": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "occupied_VAB_open_rejected",
+      "id": 3,
+      "state": 1,
+      "instructions": 85,
+      "allocation_identity_preserved": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "occupied_VAB_open_rejected",
+      "id": 3,
+      "state": 2,
+      "instructions": 85,
+      "allocation_identity_preserved": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "occupied_VAB_open_rejected",
+      "id": 4,
+      "state": 1,
+      "instructions": 85,
+      "allocation_identity_preserved": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "occupied_VAB_open_rejected",
+      "id": 4,
+      "state": 2,
+      "instructions": 85,
+      "allocation_identity_preserved": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "occupied_VAB_open_rejected",
+      "id": 5,
+      "state": 1,
+      "instructions": 85,
+      "allocation_identity_preserved": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "occupied_VAB_open_rejected",
+      "id": 5,
+      "state": 2,
+      "instructions": 85,
+      "allocation_identity_preserved": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "occupied_VAB_open_rejected",
+      "id": 6,
+      "state": 1,
+      "instructions": 85,
+      "allocation_identity_preserved": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "occupied_VAB_open_rejected",
+      "id": 6,
+      "state": 2,
+      "instructions": 85,
+      "allocation_identity_preserved": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "occupied_VAB_open_rejected",
+      "id": 7,
+      "state": 1,
+      "instructions": 85,
+      "allocation_identity_preserved": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "occupied_VAB_open_rejected",
+      "id": 7,
+      "state": 2,
+      "instructions": 85,
+      "allocation_identity_preserved": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "occupied_VAB_open_rejected",
+      "id": 8,
+      "state": 1,
+      "instructions": 85,
+      "allocation_identity_preserved": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "occupied_VAB_open_rejected",
+      "id": 8,
+      "state": 2,
+      "instructions": 85,
+      "allocation_identity_preserved": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "occupied_VAB_open_rejected",
+      "id": 9,
+      "state": 1,
+      "instructions": 85,
+      "allocation_identity_preserved": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "occupied_VAB_open_rejected",
+      "id": 9,
+      "state": 2,
+      "instructions": 85,
+      "allocation_identity_preserved": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "occupied_VAB_open_rejected",
+      "id": 10,
+      "state": 1,
+      "instructions": 85,
+      "allocation_identity_preserved": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "occupied_VAB_open_rejected",
+      "id": 10,
+      "state": 2,
+      "instructions": 85,
+      "allocation_identity_preserved": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "occupied_VAB_open_rejected",
+      "id": 11,
+      "state": 1,
+      "instructions": 85,
+      "allocation_identity_preserved": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "occupied_VAB_open_rejected",
+      "id": 11,
+      "state": 2,
+      "instructions": 85,
+      "allocation_identity_preserved": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "occupied_VAB_open_rejected",
+      "id": 12,
+      "state": 1,
+      "instructions": 85,
+      "allocation_identity_preserved": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "occupied_VAB_open_rejected",
+      "id": 12,
+      "state": 2,
+      "instructions": 85,
+      "allocation_identity_preserved": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "occupied_VAB_open_rejected",
+      "id": 13,
+      "state": 1,
+      "instructions": 85,
+      "allocation_identity_preserved": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "occupied_VAB_open_rejected",
+      "id": 13,
+      "state": 2,
+      "instructions": 85,
+      "allocation_identity_preserved": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "occupied_VAB_open_rejected",
+      "id": 14,
+      "state": 1,
+      "instructions": 85,
+      "allocation_identity_preserved": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "occupied_VAB_open_rejected",
+      "id": 14,
+      "state": 2,
+      "instructions": 85,
+      "allocation_identity_preserved": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "occupied_VAB_open_rejected",
+      "id": 15,
+      "state": 1,
+      "instructions": 85,
+      "allocation_identity_preserved": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "occupied_VAB_open_rejected",
+      "id": 15,
+      "state": 2,
+      "instructions": 85,
+      "allocation_identity_preserved": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "occupied_VAB_open_rejected",
+      "id": 65535,
+      "state": 1,
+      "instructions": 240,
+      "allocation_identity_preserved": true,
+      "spu_stores": 0
+    },
+    {
+      "kind": "occupied_VAB_open_rejected",
+      "id": 65535,
+      "state": 2,
+      "instructions": 240,
+      "allocation_identity_preserved": true,
+      "spu_stores": 0
+    }
+  ],
+  "limits": [
+    "Original instruction subset on synthetic8MiBRAM; no cycle/audio/runtime claim",
+    "Synthetic valid sameVAB lookup tables exercise original volume helper; postStop record remains identical while shadow volumes/dirty may change",
+    "VAB allocator coalescing is skipped using synthetic maxindex-1, actual free mark/loadedflag/count path executes",
+    "VAB Close performs no SPU quiet check; delayed free requires allocation identity, not idalone"
+  ]
+}

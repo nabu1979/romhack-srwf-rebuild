@@ -1,0 +1,33 @@
+{
+  "status": "PASS_MAIN_ACTIVE_TYPE5_COMMAND_NATIVE_ABI_HILO_RAM_EQUIVALENCE",
+  "cases": [
+    {
+      "sp_mod8": 0,
+      "hi": 0,
+      "lo": 127,
+      "return_v0": 1,
+      "return_v1": 2148817208,
+      "native_RAM_sha256": "2190550ee6b7b02b24870de094e7fda5e3a10d398611b7e3bb2a9b4793b24e26",
+      "native_flags": 32,
+      "bgm_state": 131,
+      "countdown": 127
+    },
+    {
+      "sp_mod8": 4,
+      "hi": 0,
+      "lo": 127,
+      "return_v0": 1,
+      "return_v1": 2148817208,
+      "native_RAM_sha256": "2190550ee6b7b02b24870de094e7fda5e3a10d398611b7e3bb2a9b4793b24e26",
+      "native_flags": 32,
+      "bgm_state": 131,
+      "countdown": 127
+    }
+  ],
+  "resident_sha256": "09a9fa1f75e140ba187ec7dd025fb78f2682120caf32ba8befb899e9e1dda039",
+  "script_sha256": "b3bcd857a1add3bb869aa5a437e28abbfbda97e39aabf97e6d2e080cb4147d61",
+  "limits": [
+    "Synthetic cold native context; actual original queue/type5 and new entry wrapper. Control removes only2 MAIN hook words in its code dictionary.",
+    "No source/build/media changes or actual GUI/audio/timing/WCET claim. RAM comparison excludes only caller stacks and new28-byte diagnostic counters."
+  ]
+}

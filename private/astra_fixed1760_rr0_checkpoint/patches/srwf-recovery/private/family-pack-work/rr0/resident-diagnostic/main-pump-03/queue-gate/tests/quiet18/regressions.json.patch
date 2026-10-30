@@ -1,0 +1,27 @@
+--- base
++++ result
+@@ -1,5 +1,5 @@
+ {
+-  "status": "PASS_NEW_ENVX_BUILD_39_LINKED_REGRESSIONS",
++  "status": "PASS_QUIET_FALLBACK_BUILD_39_LINKED_REGRESSIONS",
+   "cases": [
+     {
+       "case": "musical_gate_exact_normal_flush_natural_ENDX",
+@@ -180,12 +180,13 @@
+       "synthetic_DMA_completion_BIOS_events": 2
+     }
+   ],
+-  "resident_sha256": "98426cc26850d3aa252edc83ef388bf6c89eab2777d0240277e08b4ae688f3d5",
++  "resident_sha256": "09a9fa1f75e140ba187ec7dd025fb78f2682120caf32ba8befb899e9e1dda039",
+   "candidate_identity": "4200bd389357d4648e44772d94210f1ca83b2ecd10fe19ccc84a0717d1c2e58f",
+-  "script_sha256": "f6da19474360b1206b6b199fc079bf4452bd568fdb9a4d67b4e03817a8db4baa",
++  "script_sha256": "f0382b036d5edad94cc1c5443c8cef43103bae235487fdb169627f0df139d2e4",
+   "baseline_test_sha256": "9604d43ba06af0dac6bb0ee517ba879842a7997bdb02a4d02143fea84bf2ce8a",
+   "limits": [
+-    "Explicit changing-positive release ENVX observations, actual native Flush and frozen/new linked predicates.",
+-    "Synthetic RAM/SPU/timer/BIOS endpoints; no actual DuckStation/audio/WCET evidence or media writes."
++    "Actual original SE owner33 frontend, native allocator, native SEoff, BGM type5 queue/dispatcher, native ordinary ticks/Flush and separately linked quiet-fallback build.",
++    "Synthetic native bank/context fixtures and positive/zero ENVX observations; stationary COUNT and two mask-restart inputs are explicit negative host scenarios.",
++    "No metadata-only/newKON-positive handoff, foreign write, media emission, GUI, audio, DMA, DuckStation timing or WCET claim."
+   ]
+ }

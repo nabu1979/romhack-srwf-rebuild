@@ -1,0 +1,14 @@
+--- base
++++ result
+@@ -21,8 +21,9 @@
+     "No actual instruction/CPU timing or emulator/audio proof"
+   ],
+   "source_sha256": {
+-    "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/host-tests/test_adapter.c": "d1de275da07243b7886587ca38928c67c07dfbd77f525f6cb58cdda358807f5a",
+-    "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/src/rr0_native_adapter.c": "d2d51ce3eea67c87718032e8fc022249221f814ccdf33169caa0364c7aafd49e",
++    "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/host-tests/test_adapter.c": "e170c31f29b9de937d7998bcc04a186c3190e744c53bc4ea6402241f825211b0",
++    "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/src/rr0_native_adapter.c": "a2e8fc7b1dee65e024202d01a3be175966aae242505c5aa7b34de519f3bb2621",
++    "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/generation-guard/rr0_bank_generations.c": "5e9ce0bdace3a1e8921a608e3ab9c7917d228a0acfeaf4a8767292089eef9bfc",
+     "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_natural.c": "380451a1e426ec0ddb282442f01c5a31fb4197ae3206806b364286a08b107faf",
+     "srwf-recovery/private/native-entry-reconstruction/src/srwf_layer_native.c": "9c76358c5224fb9dc639a15614d8245911c7066205693ba6b33c639ad03b2b38",
+     "srwf-recovery/private/native-entry-reconstruction/src/native_voice_fade.c": "966afd0cc392b84f8b6030eaca29a2e3b835958bfb5834816fd83daf6b29d506",

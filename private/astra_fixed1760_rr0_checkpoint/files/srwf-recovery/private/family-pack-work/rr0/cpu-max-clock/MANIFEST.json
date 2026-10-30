@@ -1,0 +1,19 @@
+{
+  "test_rr0_natural.py": "d07816dc2a333aa602065c11f41cc58dd136fa0b0b065040ef3928c175210653",
+  "cpu-max-tests.json": "00e9170fa751e0238ddd375273c4f41074dda77c315debcb7b0a5ccde626bc82",
+  "build_rr0_object.py": "df7a2b94c2665e74959a796819e29ea800ef4bf913a150e688df01a9c89a868c",
+  "DURABLE_STATUS.md": "5ccfe1d2be79782c2d669a21364c4d9aa5be709a9bdab74c607eb26f9fb62b81",
+  "cpu-max-tests.log": "00e9170fa751e0238ddd375273c4f41074dda77c315debcb7b0a5ccde626bc82",
+  "original-api-tests.log": "ca6af5700e1000cf4d3c1bf7d5113ec7dbfbe735d907b64cacfa1fde13204c57",
+  "extra-official-provenance.json": "1f104aef4840601807fa66512ed8defab89823cc55108ad392ccb180e3ce34d4",
+  "rr0_natural.h": "34ea4515e1b42201dd4d13079b41a91bd8e81ae269f2ab3c2d5af82a22b361ef",
+  "librr0_natural.so": "2dae8c24702d0ca5cd30c96461df16875eb9006f45dd46981becd4d259ebbf1e",
+  "test_original_apis.py": "e6b2eccb2b733e1d0c537f966461c585601d78f92c317c4b1cffcc5a2e8a4ecf",
+  "mips-build.log": "1ea7f11cec1d573872113201d9edba6b6cb64eae651b9b7833ff79c5245ed52b",
+  "fresh-main-census.json": "9649f2fe7202dd2df5dad770676567c3564ab0a93a2d5b49975070f121cac777",
+  "test_cpu_max.py": "088a5f87e1d716fef28772956aeb864c755bf429dfd97dca69142f5466f9a033",
+  "original-api-tests.json": "e6fff13ebd65e0ef10dd132c912ef4fd4958e5e33c4d7de3989976f7b902b7da",
+  "rr0-natural-tests.json": "08b5cbb820c01c67ca54b3e5546230dd3106f27f09333cc520e1170d5472318b",
+  "existing-regressions.log": "08b5cbb820c01c67ca54b3e5546230dd3106f27f09333cc520e1170d5472318b",
+  "rr0_natural.c": "380451a1e426ec0ddb282442f01c5a31fb4197ae3206806b364286a08b107faf"
+}

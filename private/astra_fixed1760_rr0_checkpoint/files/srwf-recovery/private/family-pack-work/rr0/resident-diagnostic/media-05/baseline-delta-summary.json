@@ -1,0 +1,31 @@
+{
+  "status": "PASS_MEDIA05_SAME_SELECTED_BANK_MAPPING_HOOK_SITES",
+  "previous_media04_bin_sha256": "a497ac167609702f5d354978a33beaeb863c834104b57e1d3d5e0d2a52f9fba4",
+  "new_core_sha256": "f3d8a28828ea4be7cc60d3cb4886e8e2ffdd02cfa1ab1f7e6c3f051289a58258",
+  "bgm_sha256": "ce6df71e0e648e347b39ccc15662c90b1180ee7c41e45365369dc1b455411bc7",
+  "bgm_byte_identical_to_media04": true,
+  "bank": {
+    "record": 9,
+    "vb_bytes": 110704,
+    "vh_bytes": 12832,
+    "sample_adpcm_sha256": "102c6205f33c5d7196062581e6dadb71621878d3ee83718606e68c34a1d446e3",
+    "staged_vh_sha256": "c3bd155930d378f29f261a2500ae9eb9515364bd211fbabf9decc2c11fa253da",
+    "capability": "owned-natural-completion-v1"
+  },
+  "displayed_route": {
+    "soundtest_no": 16,
+    "cursor": 15,
+    "logical": 7,
+    "archive": 7,
+    "source_record": 9,
+    "old_family_No20_archive16_not_used": true
+  },
+  "same36hook_locations_preimages": true,
+  "new_targets_authenticated_to_final_symbols": true,
+  "all79unselected_payloads_preserved": true,
+  "limits": [
+    "Media05 is diagnostic-only, not a No17 causal fix",
+    "Changes are own MAIN probe code/diagnostics and consequent linking/loader targets; archive bytes unchanged",
+    "This summary contains no original index preimage or asset bytes"
+  ]
+}

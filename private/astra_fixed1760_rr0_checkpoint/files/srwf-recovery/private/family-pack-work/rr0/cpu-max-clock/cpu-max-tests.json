@@ -1,0 +1,21 @@
+{
+  "status": "PASS_SCOPED_CPU_MAX_ARITHMETIC_NOT_RUNTIME_ACCEPTANCE",
+  "boundary_pair_cases": 983040,
+  "all_voice_source3_natural_gate_cases": 48,
+  "random_intervals": 240000,
+  "accumulated_observations": 240000,
+  "seed": "0x768100",
+  "counterexamples": [
+    "old /96 bound falsely warms 8 after 769 undivided ticks",
+    "forward COUNT write or mismatched state 0->6145 falsely credits 8 with zero time",
+    "stationary/reset-heavy timer can make safe natural completion wait forever"
+  ],
+  "model": "counter increments no faster than one master tick; arbitrary downward writes and wraps; /1,/8,stop",
+  "source_sha256": {
+    "rr0_natural.c": "380451a1e426ec0ddb282442f01c5a31fb4197ae3206806b364286a08b107faf",
+    "rr0_natural.h": "34ea4515e1b42201dd4d13079b41a91bd8e81ae269f2ab3c2d5af82a22b361ef",
+    "test_cpu_max.py": "088a5f87e1d716fef28772956aeb864c755bf429dfd97dca69142f5466f9a033"
+  },
+  "physical_timing_accepted": false,
+  "media_or_production_changes": false
+}

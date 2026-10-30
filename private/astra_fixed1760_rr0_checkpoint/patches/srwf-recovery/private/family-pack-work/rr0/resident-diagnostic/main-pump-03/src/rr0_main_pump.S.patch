@@ -1,0 +1,38 @@
+--- base
++++ result
+@@ -14,7 +14,6 @@
+  sw $t0,80($sp)
+  sw $ra,76($sp)
+  sw $gp,72($sp)
+- sw $v1,36($sp)
+  sw $a0,40($sp)
+  sw $a1,44($sp)
+  sw $a2,48($sp)
+@@ -26,7 +25,6 @@
+  move $a0,$zero
+  jal rmp_main_service
+  nop
+- sw $v0,68($sp)
+  lw $a0,40($sp)
+  lw $a1,44($sp)
+  lw $a2,48($sp)
+@@ -36,19 +34,8 @@
+  lw $t2,60($sp)
+  mthi $t1
+  mtlo $t2
+- lw $t0,68($sp)
+- nop
+- bne $t0,$zero,rmp_main_blocked
+- nop
+  jal rmp_native_main_original
+  nop
+- b rmp_main_finished
+- nop
+-rmp_main_blocked:
+- move $v0,$zero
+- lw $v1,36($sp)
+- nop
+-rmp_main_finished:
+  sw $v0,32($sp)
+  sw $v1,36($sp)
+  mfhi $t1

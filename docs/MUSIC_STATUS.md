@@ -16,11 +16,29 @@
 
 **音質改善の確定ではない。** 同一の元音源full参照との100ms RMS包絡相関は、行列あり／dryで0–2秒が0.956／0.943、8–12秒が0.715／0.881、0–20秒が0.808／0.901。悪化側の数値もあり、独立録音の位相・発音時刻・包絡の違いを含む。試聴による受入、戦闘ボイス／SE共存、SPU側の声部解放、再生先頭へのリセット、実際のSPU発音タイミングの条件の成立は別途未確認。
 
-## 高速LFO：時計方式は未採用
+## 高速LFO：時計方式は未採用、固定1760の有限経路を確認
 
-時計scout v3は目的の楽曲が有効になる前後で停止し、楽曲再生中の時刻性能を確定できなかった。v4は登録14が一致した373観測を得たが、32件が半周期の判定値以上で、後にoverflowで停止した。両方とも基準版へ戻して終了済み。**この観測では高速更新の成立を確認できず、このままの候補は採用していない。** ハードウェア方式一般が不可能という証明でもない。
+時計scout v3/v4は高速更新の成立を確認できず未採用のまま。方式一般が不可能という証明ではない。別候補として、登録14の高速PLFOを持つ3つの音符を、選択位相・名目時刻・保守的release尾部を含む固定フレーズへ変換した。新たな既定許可は行わず、診断版に限定する。
 
-現在は3つの固定フレーズによる別方式を調査中。44.1kHz＋保守的release尾部では容量が足りず、22.05kHz以下の帯域制限案を容量・音質から比較中。ゲーム内の空き領域・SEキャッシュ・断片化も確認する必要がある。共有SEを削除したり、releaseを勝手に短くして収めたりしない。この保存点には設計・容量／経路監査のみを含め、未完成の生成器・音源素材は含めない。
+1760候補は55/128の再標本化、18,949.21875Hz保存、SPU pitch1760。元95,088byteの音源bankを残した総量242,464byteで、共有SEやrelease尾部を削って収めていない。有限SoundSelect試験では、音楽bank・観測したSE bank・現在のreverb領域の非重複、Stop/Play後の再観測、録音、次登録への進行、基準版への復帰・終了を確認した。断片化履歴一般・戦闘ボイス／任意SE・全声部寿命の保証ではない。
+
+同じ媒体の別のdebugger中断試験でA/B/Cそれぞれがnative program17/18/19、VAB1、key78へ到達し、適用pitch1760、SPU開始アドレス5CEC/7C3A/9014、通常のdirect KON書込みと次Flush後のアドレス進行・Sustainを観測した。**DuckStation内の有限発音経路の証拠**であり、実機・全gate/release時間・別の連続録音の声部分離を意味しない。breakpointを全解除し、変更していない基準版をcold bootして終了済み。
+
+### 音の比較：機構の改善と音質受入は区別
+
+全mix録音の平均スペクトルだけでは改善を分離できなかった。そこで、同じ選択位相・名目bend軌跡、gain／時刻合わせなしの孤立scalar比較を追加した。PLFOだけを735frame保持しbendは毎frame正確に与える対照に対し、200–7600Hzの時間周波数power類似度はA/B/Cで0.446/0.448/0.439から固定1760の0.941/0.942/0.957へ改善した。5つの事前指定callback位相例も同傾向だった。これは保持更新によるalias機構を避ける根拠であり、実際のcallback時刻を測った結果ではない。
+
+一方、同帯域で対照より1.39/1.89/1.18dBの追加power低下があり、帯域制限・選択位相・ADPCM/Gaussian損失も残る。ADSR／gain／DSP／実際の演奏時刻を含む主観音質は未受入。全mixの小差を理由に候補を却下せず、有限経路と機構の証拠を保存し、必要な焦点比較を次段階とする。
+
+## RR0：媒体05で有限寿命・native切替を確認、全65の受入とは分ける
+
+通常FlushのKON消費、保守的warmup、所有権付きforce、KOFF/quietとbank保持、MAINからのcleanup・queued command保持を共有部品として実装した。media01のENVX snapshot guard、media02のSE再割当後quiet、media03のMAIN進行欠落はそれぞれ因果的な限定修正・回帰を記録した。media04は再Play成功後のnative切替が有限timeoutとなったが、原因を確定したとはしない。
+
+media05では診断aggregateを追加し、登録9の初期RR0消費／自然解放、1回fade、generation2の同曲rePlay、旧bankのretire／unpin、custom teardownを経て、実際のNo17 Play後にnative状態0x81・queue/load-stage0を観測した。最終probeの旧gen2 dirty/tracked/force0、RRA pin0、errors0、MAIN ready/closed/unpinned各2。次の区間ではMAIN/tailが803進みcustom source更新は不変だった。初期pauseがguestを止めなかった時間窓は合格時刻として扱わず、generic_pending0/native_busy1への転記訂正も保存する。基準版cold boot・終了済み。
+
+これは**有限のbank寿命とnative経路進行の合格**であり、media04原因の解明、No17のPCM／聴感、full song／全65、戦闘voice／任意SE、実機、WCETやproduction採用の合格ではない。証明書は登録9の2regionだけで、到達RR=0の追加登録は現censusでは0。51許可／14拒否は維持する。
+
+今回の保存候補は、以前の未承認105件と、その後に封印した273件のsource／技術文書／hash・scalar証拠を**1つへ統合**する。現在作業中のcapability registry、bus4、正式mappingは含めず、旧105件の別保存を重ねて求めない。各歴史資料の「承認待ち」「準備済み」は当時の状態として残し、現在の判定は本ページとmerged checkpointの入口に分ける。
 
 ## 残作業
 
@@ -33,5 +51,6 @@
 - [共通／ネイティブ再構成106](../private/astra_native_reconstruction_checkpoint106/files/srwf-recovery/private/native-reconstruction-closure-work/RECOVERY_AND_TEST_PLAN.md)
 - [5系統・RR0・LFO葉・scout v2・サウンドテスト案](../private/astra_family_technical_checkpoint/README.md)
 - [DSP2診断・時計scout v3/v4・容量監査](../private/astra_effect_clock_checkpoint/README.md)
+- [固定1760・RR0媒体01–05有限寿命・復元source](../private/astra_fixed1760_rr0_checkpoint/README.md)
 
 保存物は自作ソース、検査器、差分、入力／成果物のハッシュ、有限検証記録。原本・音声・生成媒体を含まない。復元してから別途承認された原本・ツールを配置し、本人環境で生成する。

@@ -1,0 +1,27 @@
+--- base
++++ result
+@@ -1,4 +1,5 @@
+ #include "rr0_native_adapter.h"
++#include "rr0_bank_generations.h"
+ static void zero(void*p,unsigned n){volatile uint8_t*d=p;while(n--)*d++=0;}
+ static uint16_t rd(const uint8_t*p){return (uint16_t)(p[0]|((uint16_t)p[1]<<8));}
+ static uint32_t masks(const uint8_t*p){return (uint32_t)rd(p)|((uint32_t)rd(p+2)<<16);}
+@@ -155,8 +156,16 @@
+   else if(action==RRN_NATURAL_RELEASE){if(release_locked(a,v,0))rc=-1;}
+   else if(action==RRN_ERROR){a->failed=1;count(&a->errors);rc=-1;}
+  }
+- for(v=0;v<24;v++)if(a->slots[v].force_pending&&a->slots[v].koff_consumed){
+-  struct rra_slot*s=&a->slots[v];uint32_t bit=1u<<v;
++ for(v=0;v<24;v++)if(a->slots[v].force_pending){
++  struct rra_slot*s=&a->slots[v];uint32_t bit=1u<<v;struct snv_binding*n=a->layer->native;
++  /* Observed allocator reuse is loss of the old tail-WRITE certificate, not
++   * itself a score error and NEVER authority to clear a bank hazard. A pending
++   * replacement KON can still leave the physical reader in the old bank. */
++  if(s->released.valid&&s->released.context==n->epochs&&s->released.adapter==n->shadow&&s->released.session==n->session&&n->epochs->session==n->session&&n->shadow->generation==n->session&&n->epochs->slots[v].epoch>s->released.epoch){
++   if(rbg_reassigned_quiet_locked(v,s->released.epoch)){s->force_pending=0;a->dirty_mask&=~bit;}
++   continue;
++  }
++  if(!s->koff_consumed)continue;
+   if(!released_same_bank(a,v)){a->failed=1;count(&a->errors);rc=-1;continue;}
+   if(rrn_clock_observe(&s->release_clock,stamp)>=8&&s->release_clock.valid&&!(on&bit)&&!(off&bit)&&!(pending(a)&bit)&&!(pending_off(a)&bit)&&!(a->io.read16(a->io.context,0x1f801daau)&0x40u)&&a->io.read16(a->io.context,0x1f801c0cu+16*v)==0){s->force_pending=0;a->dirty_mask&=~bit;}
+  }

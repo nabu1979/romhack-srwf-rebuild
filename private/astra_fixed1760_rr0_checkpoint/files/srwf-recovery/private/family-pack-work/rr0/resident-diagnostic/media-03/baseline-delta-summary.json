@@ -1,0 +1,31 @@
+{
+  "status": "PASS_QUIET_FALLBACK_SCOPE_DELTA_EMITTED_VERIFIED",
+  "previous_failed_media02_preserved": true,
+  "same_selected_archive_bank_bytes": true,
+  "same_BGM_archive_bytes": true,
+  "same_native_hook_locations_and_preimages": true,
+  "native_scalar_count": 33,
+  "total_scalar_count": 34,
+  "index_words": 160,
+  "core_bytes": 233472,
+  "core_sha256": "71e6e2a210fbc4c85236896b5c55f0c9f97e6488ffc6c676fa29e138fa13e864",
+  "core_bound_sha256": "96c997880172932c218ec89c601d5f51318883fa52a29b3534103c7b3c266cb8",
+  "expected_media_sha256": "0d6618ae81381cf50129362d620656eed39c475b3e35bb256b04fc9462d0e445",
+  "wrapper_bytes": 38912,
+  "wrapper_code_data_bytes": 3096,
+  "wrapper_extent": [
+    214264,
+    214283
+  ],
+  "core_extent": [
+    214283,
+    214397
+  ],
+  "remaining_verified_blank_sectors": 16,
+  "all79_other_archive_payloads_byte_identical": true,
+  "unchanged_original_executable": true,
+  "unchanged_CDDA_finalgap": true,
+  "changed_sector_count": 5960,
+  "scope": "Only two reviewed code objects/dependentlink+contractaddresses; coreadds2sectorsinsideinheritedblankspan; nootherassets/extentmove",
+  "actual_media_sha256": "0d6618ae81381cf50129362d620656eed39c475b3e35bb256b04fc9462d0e445"
+}

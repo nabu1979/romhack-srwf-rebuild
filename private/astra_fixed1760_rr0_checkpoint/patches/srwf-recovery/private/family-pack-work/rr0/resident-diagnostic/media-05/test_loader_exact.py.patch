@@ -1,0 +1,39 @@
+--- base
++++ result
+@@ -1,4 +1,4 @@
+-"""Exact corrected media04 RR0 diagnostic loader fault matrix, no media writes.
++"""Exact corrected media05 RR0 diagnostic loader fault matrix, no media writes.
+ 
+ Executes the unchanged saved MIPS-I loader runner with the prepared authentic
+ fixture and its actual index-source offset. BIOS I/O, CRC calls, and resident
+@@ -17,8 +17,8 @@
+ sys.path.insert(0, str(N / "loader"))
+ import test_loader as t
+ 
+-FROZEN_SHA = "09a9fa1f75e140ba187ec7dd025fb78f2682120caf32ba8befb899e9e1dda039"
+-FROZEN_BYTES = 233472
++FROZEN_SHA = "f3d8a28828ea4be7cc60d3cb4886e8e2ffdd02cfa1ab1f7e6c3f051289a58258"
++FROZEN_BYTES = 235520
+ sha = lambda b: hashlib.sha256(b).hexdigest()
+ FAULTS = (
+     "none", "missing_aux", "first_short", "short_aux", "corrupt_aux",
+@@ -31,8 +31,8 @@
+ 
+ def main():
+     prepared = json.loads((P / "preparation.json").read_text())
+-    build = json.loads((D / "main-pump-03/queue-gate/build-compact9/build.json").read_text())
+-    template = (D / "main-pump-03/queue-gate/build-compact9/FCORE.BIN").read_bytes()
++    build = json.loads((D / "native-switch-04/final/build-compact9/build.json").read_text())
++    template = (D / "native-switch-04/final/build-compact9/FCORE.BIN").read_bytes()
+     aux = (P / "FCORE.bound.BIN").read_bytes()
+     wrapper = (P / "SRWFMOD.EXE").read_bytes()
+     target = t.TARGET.read_bytes()
+@@ -66,7 +66,7 @@
+     replacement = "aux[c['index_block']['source']-c['aux_base']:c['index_block']['source']-c['aux_base']+640]"
+     assert saved_run.count(old) == 1
+     adapted_run = saved_run.replace(old, replacement)
+-    exec(compile(adapted_run, "<exact-corrected-media04-rr0-loader-run>", "exec"), t.__dict__)
++    exec(compile(adapted_run, "<exact-corrected-media05-rr0-loader-run>", "exec"), t.__dict__)
+     rows = []
+     for fault in FAULTS:
+         rows.append(t.run(len(aux), fault))

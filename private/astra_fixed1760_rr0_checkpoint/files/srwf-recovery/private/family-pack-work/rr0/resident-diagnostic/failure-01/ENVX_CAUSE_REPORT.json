@@ -1,0 +1,37 @@
+{
+  "status": "REPRODUCED_FROZEN_READONLY_ENVX_CERTIFICATE_FALSE_REJECTION",
+  "executable_sha256": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d",
+  "native_helper_entry": "0x800FE638",
+  "envx_read_instruction": "0x800FE648",
+  "record_snapshot_store_instruction": "0x800FE650",
+  "original_instruction_cases": 120,
+  "host_assertions": 168,
+  "host_runs": [
+    "O2",
+    "address+undefined sanitizers"
+  ],
+  "source_sha256": {
+    "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_native_adapter.c": "b6906f214aa5696818418104f7d084b32c6ce2f15ae71878cb83e97428b4ff77",
+    "srwf-code-recovery/driver/srwf_release_tail.c": "88951b9cbca553f262f5fbe162747e3a87ad2f116e675a617dcd6aa5979b2efc",
+    "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/lifetime-review/test_native_envx_snapshot.py": "4025c21fc7526423bbfbda1ecf1709320e3503206e2a213d22964602f6ee2023",
+    "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/lifetime-review/test_readonly_release_snapshot.c": "9ab18c6fa3a307ccc2aee0cf319692161d01c6c56e9cebc4d2fb84c8857262a3",
+    "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/src/rr0_native_adapter.c": "d2d51ce3eea67c87718032e8fc022249221f814ccdf33169caa0364c7aafd49e",
+    "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/host-tests/test_adapter.c": "d1de275da07243b7886587ca38928c67c07dfbd77f525f6cb58cdda358807f5a",
+    "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/lifetime-review/test_generic_envx_candidate.c": "159e4f1027540f28f2c79c236f52f16da42ee3c19964c7160ea2caf1a87bd143"
+  },
+  "limits": [
+    "Original-helper instructions use synthetic RAM/SPU read oracle",
+    "No frozen edit, new media/GUI/runtime/audio claim",
+    "Normalized comparison is read-only and must not grant native tail writes"
+  ],
+  "candidate_status": "PASS_BOUNDED_NARROW_READONLY_FIX_REVIEW",
+  "candidate_sha256": "d2d51ce3eea67c87718032e8fc022249221f814ccdf33169caa0364c7aafd49e",
+  "frozen_adapter_sha256": "b6906f214aa5696818418104f7d084b32c6ce2f15ae71878cb83e97428b4ff77",
+  "strict_srt_sha256": "88951b9cbca553f262f5fbe162747e3a87ad2f116e675a617dcd6aa5979b2efc",
+  "independent_corrected_matrix_cases": 1129,
+  "independent_generic_non_RR0_changing_envx_cases": 48,
+  "corrected_runs": [
+    "O2",
+    "address+undefined sanitizers"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "status": "FROZEN_ENVX_DEFECT_REPRODUCED",
+  "cases": 48,
+  "consumed_then_false_fault": 24,
+  "first_flush_positive_change_never_baselines": 24,
+  "source_sha256": {
+    "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/host-tests/reproduce_frozen.c": "1cf76552cfe91893d7119dece185194e5db7514f0feb0683515be75670c20f8c",
+    "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_native_adapter.c": "b6906f214aa5696818418104f7d084b32c6ce2f15ae71878cb83e97428b4ff77",
+    "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_natural.c": "380451a1e426ec0ddb282442f01c5a31fb4197ae3206806b364286a08b107faf",
+    "srwf-recovery/private/native-entry-reconstruction/src/srwf_layer_native.c": "9c76358c5224fb9dc639a15614d8245911c7066205693ba6b33c639ad03b2b38",
+    "srwf-recovery/private/native-entry-reconstruction/src/native_voice_fade.c": "966afd0cc392b84f8b6030eaca29a2e3b835958bfb5834816fd83daf6b29d506",
+    "srwf-code-recovery/driver/srwf_voice_lease.c": "67d8ad40255edbe9f9e2b0a8bd99857cf29bf2b8cac7b815996c3b8c10f5e23b",
+    "srwf-code-recovery/driver/srwf_voice_shadow.c": "5ae86b7c7bac8cf977d8c483a3cd202a939f967fd35133e2a93bd8abe67db574",
+    "srwf-code-recovery/driver/srwf_owned_voice.c": "1a660140eab777e84a4e13b11f0d67e6b5357ce1b3d30f5c73313c85ce83ef8e",
+    "srwf-code-recovery/driver/srwf_release_tail.c": "88951b9cbca553f262f5fbe162747e3a87ad2f116e675a617dcd6aa5979b2efc"
+  },
+  "sanitizers": [
+    "address",
+    "undefined"
+  ],
+  "leak_sanitizer": "NOT_RUN: executor ptrace compatibility; fixture and adapter allocate no heap"
+}

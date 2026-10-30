@@ -1,0 +1,42 @@
+{
+  "status": "PASS_EXACT_LINKED_CAUSAL_FROZEN_VS_FIXED_ENVX",
+  "frozen": {
+    "resident_sha256": "d95582aac360f8b537f6f4ec6bbfcd7a1e18ff4c1f31a3e65248521748820c74",
+    "status": "REPRODUCED_DYNAMIC_ENVX_FROZEN_FAILURE",
+    "first_error_native_tick": 10,
+    "failed_native_tick": 13,
+    "source_steps": 100,
+    "strict_failure": 2,
+    "failed_id": 5,
+    "differing_native_record_offsets": [
+      6,
+      7
+    ],
+    "native_fault": 0,
+    "unresolved": 0,
+    "dropped": 0
+  },
+  "corrected": {
+    "resident_sha256": "98426cc26850d3aa252edc83ef388bf6c89eab2777d0240277e08b4ae688f3d5",
+    "status": "PASS_DYNAMIC_ENVX_POSITIVE_HOLD_ZERO_QUIET",
+    "native_ticks": 40,
+    "source_steps": 334,
+    "fault": 0,
+    "positive_release_observations": 209,
+    "distinct_positive_envx": 97,
+    "pending_after_actual_zero": [],
+    "linked_regression_status": "PASS_NEW_ENVX_BUILD_39_LINKED_REGRESSIONS",
+    "linked_regression_cases": 39
+  },
+  "evidence_hashes": {
+    "failure-diagnosis/extended.py": "f6da19474360b1206b6b199fc079bf4452bd568fdb9a4d67b4e03817a8db4baa",
+    "failure-diagnosis/frozen-envx/dynamic-envx.json": "782011e368341a668600431227badb41ab8ce847ad0ff41bf7d8b5b521c5fc2b",
+    "failure-diagnosis/fixed-envx/dynamic-envx.json": "117eafa03b5f0e9b676958c1b6761e112c8149cdb828145a0c6ff2d57e1fd481",
+    "failure-diagnosis/fixed-envx/regressions.json": "d753ef85ebabe460e8ca9ac4237b810135a30532adb79b80670bf9a4b08396e8"
+  },
+  "limits": [
+    "Actual linked C/ASM and authenticated original native instructions with explicit changing-positive synthetic release observations",
+    "Not actual pinned-core ADSR/audio/WCET acceptance; failed real image never modified/retried",
+    "Corrected39-case actual linked/native matrix terminal PASS; actual newmedia/normalboot still NOT RUN"
+  ]
+}

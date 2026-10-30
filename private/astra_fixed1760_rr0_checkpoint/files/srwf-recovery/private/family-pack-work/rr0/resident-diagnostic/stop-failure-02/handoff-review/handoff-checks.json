@@ -1,0 +1,13 @@
+{
+  "status": "POSITIVE_HANDOFF_CONDITIONAL_ON_NEW_SAMPLE_ADDRESS_CONFINEMENT",
+  "core_revision": "dd4a0eb77",
+  "spu_sha256": "275e0971a5d5ce6bd04da98ef77eba5329be914a3d70a7605903edb8ebe8006d",
+  "native_original_hash_verified": true,
+  "native_flush_sets_start_but_not_repeat": true,
+  "unsafe_repeat_counterexample_first_old_bank_read_after_new_KON": 12,
+  "new_loop_start_confined_model_passes": true,
+  "limits": [
+    "Synthetic control-flow model and authenticated native instruction probe; not actual foreign bank sample content",
+    "No ROM/disassembly/sample/audio export; no GUI/media/state operations"
+  ]
+}

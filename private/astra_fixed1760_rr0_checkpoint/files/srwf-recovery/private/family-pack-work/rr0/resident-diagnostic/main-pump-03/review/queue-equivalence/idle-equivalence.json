@@ -1,0 +1,32 @@
+[
+  {
+    "sp_mod8": 0,
+    "native_body_entries": [
+      1,
+      1
+    ],
+    "return_v0": 0,
+    "return_v1": 2148816928,
+    "hi": 324508639,
+    "lo": 610839776,
+    "irq": 1,
+    "native_RAM_sha256": "922fdab3fd3fa19b75a2548f0d2ae055ca86c8bf32f14cce2f5543f8a6d6eedd",
+    "pumped_instructions": 2150,
+    "original_instructions": 22
+  },
+  {
+    "sp_mod8": 4,
+    "native_body_entries": [
+      1,
+      1
+    ],
+    "return_v0": 0,
+    "return_v1": 2148816928,
+    "hi": 324508639,
+    "lo": 610839776,
+    "irq": 1,
+    "native_RAM_sha256": "922fdab3fd3fa19b75a2548f0d2ae055ca86c8bf32f14cce2f5543f8a6d6eedd",
+    "pumped_instructions": 2150,
+    "original_instructions": 22
+  }
+]

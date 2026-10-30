@@ -1,0 +1,11 @@
+--- base
++++ result
+@@ -102,7 +102,7 @@
+  if(mode==0){assert(!f.rr.slots[v].koff_consumed);f.stamp.count+=6145;assert(!rra_service(&f.rr));assert(f.rr.slots[v].force_pending);assert(rra_close(&f.rr,7,stop_,close_,&f)==1);}
+  if(mode==1){f.envx[v]=1;f.stamp.count+=6145;assert(!rra_service(&f.rr));assert(f.rr.slots[v].force_pending);f.envx[v]=0;assert(!rra_service(&f.rr));assert(!f.rr.slots[v].force_pending);}
+  if(mode==2){f.spucnt=0x40;f.stamp.count+=6145;assert(!rra_service(&f.rr));assert(f.rr.slots[v].force_pending);f.spucnt=0;assert(!rra_service(&f.rr));assert(!f.rr.slots[v].force_pending);f.spucnt=0x40;assert(rra_close(&f.rr,7,stop_,close_,&f)==-1);assert(!f.close_calls&&!rra_can_unpin(&f.rr));}
+- if(mode==3){assert(!svl_observe(&f.epochs,v,SVL_ASSIGN));f.stamp.count+=6145;assert(rra_service(&f.rr)==-1);assert(f.rr.slots[v].force_pending);assert(rra_close(&f.rr,7,stop_,close_,&f)==1);}
++ if(mode==3){assert(!svl_observe(&f.epochs,v,SVL_ASSIGN));f.stamp.count+=6145;assert(!rra_service(&f.rr));assert(!f.rr.errors&&!f.rr.failed);assert(f.rr.slots[v].force_pending);assert(rra_close(&f.rr,7,stop_,close_,&f)==1);}
+  if(mode==4){f.stamp.domain=2;f.stamp.count+=6145;assert(!rra_service(&f.rr));assert(f.rr.slots[v].force_pending);f.stamp.count+=6145;assert(!rra_service(&f.rr));assert(!f.rr.slots[v].force_pending);}
+  assert(!f.close_calls&&!rra_can_unpin(&f.rr));cases++;
+ }}

@@ -1,0 +1,18 @@
+--- base
++++ result
+@@ -27,12 +27,9 @@
+  if(!t->valid||t->voice!=v)return 0;
+  r=n->shadow->records+54*v;
+  /* Read-only quiescence certificate, NOT tail-write authority. Authenticated
+-  * native Flush copies current hardware ENVX into record halfword+6 on every
+-  * voice, so it may evolve nonzero->different-nonzero during normal Release.
+-  * Allocator/Flush age uses+2. Ignore ONLY these two bookkeeping halfwords;
+-  * all original strict srt bytes/epochs/metadata/pointers still match. Actual
+-  * synchronized hardware ENVX0 remains mandatory after consumed KOFF and >=8
+-  * qualified samples; this certificate alone NEVER grants writes or bank free. */
++  * native Flush clears halfword+6 for all voices; allocator/Flush age uses+2.
++  * All other original strict srt bytes/epochs/metadata/pointers still match. */
++ if((r[6]!=t->record[6]||r[7]!=t->record[7])&&(r[6]||r[7]))return 0;
+  copy=*t;for(i=2;i<4;i++)copy.record[i]=r[i];for(i=6;i<8;i++)copy.record[i]=r[i];
+  return srt_owned_locked(n->epochs,n->shadow,n->masks,&copy);
+ }

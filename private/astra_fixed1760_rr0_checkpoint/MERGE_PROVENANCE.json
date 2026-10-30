@@ -1,0 +1,22 @@
+{
+  "status": "ONE_MERGED_LOCAL_CANDIDATE_SUPERSEDES_PENDING105_NOT_PUBLICATION_APPROVAL",
+  "base_commit": "b67c24980918225e235b6ef48e0a32914b12be1c",
+  "old_pending_manifest_sha256": "918d5120e6c6775cdd596cc31c5dd66f0d8eba4c178f3eaab33c22d1ae0efe2d",
+  "old_pending_payload_files": 103,
+  "old_pending_live_doc_operations": 2,
+  "sealed_inventory_sha256": "bdca752188c0304092f161ae1065e90a3d62ddac43221b58abf50331da8911f0",
+  "sealed_fileset_sha256": "ecf27a96d14b6985334516c43405ccc97781a2addc69c78631cbee24d141fe92",
+  "sealed_input_files": 273,
+  "sealed_input_bytes": 1524091,
+  "new_restore_aliases": 31,
+  "new_restore_diffs": 30,
+  "active_capability_registry_bus4_mapping_excluded": true,
+  "old_candidate_preserved_unchanged": true,
+  "restored_paths": 863,
+  "limits": [
+    "Historical references to the former pending105 request remain chronology, not a second approval request.",
+    "No original data, raw GUI rows, traces, image/audio/media or active unsealed work is supplied.",
+    "Media05 is bounded lifecycle/native-state progress, not audible No17 or all65 quality acceptance."
+  ],
+  "new_published_references": 1
+}

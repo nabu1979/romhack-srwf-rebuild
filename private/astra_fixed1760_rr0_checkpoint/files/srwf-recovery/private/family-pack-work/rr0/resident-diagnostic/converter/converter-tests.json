@@ -1,0 +1,97 @@
+{
+  "status": "PASS_ORIGINAL_STREAMS_ACTUAL_C_CLOCK_REPLAY",
+  "capability": "owned-natural-completion-v1",
+  "certificate_digest": "d65c418be1fbdebfc39ee3e7d2e83ddf27f3f4b356472b5ecbbdd8c507791a54",
+  "new_stream_replay": {
+    "events": 18395,
+    "source_steps": 119971,
+    "max_source_group_gates": 15,
+    "completed_note_loops": 3
+  },
+  "old_conditional_stream_replay": {
+    "events": 18395,
+    "source_steps": 119971,
+    "max_source_group_gates": 15,
+    "completed_note_loops": 3
+  },
+  "complete_first_plus_two_steady_onsets_and_controls_equal": true,
+  "new_onset_count": 8537,
+  "new_gate_off_count": 8536,
+  "capacity_scenarios": [
+    {
+      "ideal_samples_per_source_step": 88,
+      "onset_delivery_delay_samples": 0,
+      "gate_delivery_delay_samples": 0,
+      "service_delay_samples": 0,
+      "endx_extra_delay_samples": 0,
+      "max_retained_rr0": 3,
+      "max_rr0_after_musical_gate": 2,
+      "max_all_note_leases_ignoring_nonrr_release_tails": 15,
+      "boundary_note_offs_not_observed": 1,
+      "native_allocator_capacity_proved": false
+    },
+    {
+      "ideal_samples_per_source_step": 88,
+      "onset_delivery_delay_samples": 8,
+      "gate_delivery_delay_samples": 0,
+      "service_delay_samples": 8,
+      "endx_extra_delay_samples": 0,
+      "max_retained_rr0": 3,
+      "max_rr0_after_musical_gate": 2,
+      "max_all_note_leases_ignoring_nonrr_release_tails": 15,
+      "boundary_note_offs_not_observed": 1,
+      "native_allocator_capacity_proved": false
+    },
+    {
+      "ideal_samples_per_source_step": 88,
+      "onset_delivery_delay_samples": 735,
+      "gate_delivery_delay_samples": 0,
+      "service_delay_samples": 735,
+      "endx_extra_delay_samples": 0,
+      "max_retained_rr0": 3,
+      "max_rr0_after_musical_gate": 2,
+      "max_all_note_leases_ignoring_nonrr_release_tails": 15,
+      "boundary_note_offs_not_observed": 1,
+      "native_allocator_capacity_proved": false
+    },
+    {
+      "ideal_samples_per_source_step": 88,
+      "onset_delivery_delay_samples": 0,
+      "gate_delivery_delay_samples": 735,
+      "service_delay_samples": 735,
+      "endx_extra_delay_samples": 1536,
+      "max_retained_rr0": 3,
+      "max_rr0_after_musical_gate": 2,
+      "max_all_note_leases_ignoring_nonrr_release_tails": 19,
+      "boundary_note_offs_not_observed": 1,
+      "native_allocator_capacity_proved": false
+    },
+    {
+      "ideal_samples_per_source_step": 88,
+      "onset_delivery_delay_samples": 0,
+      "gate_delivery_delay_samples": 0,
+      "service_delay_samples": 0,
+      "endx_extra_delay_samples": null,
+      "max_retained_rr0": 411,
+      "max_rr0_after_musical_gate": 411,
+      "max_all_note_leases_ignoring_nonrr_release_tails": 418,
+      "boundary_note_offs_not_observed": 1,
+      "native_allocator_capacity_proved": false
+    }
+  ],
+  "source_sha256": {
+    "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/converter/build_converter.py": "69bcccf3509fdc0646743130f91ebdc0194ec803d93e53599183776502956ff5",
+    "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/converter/test_converter.py": "4d30fbc68fa11984f2924f68c2dbde802904625d1470dbbb264935b3e52a4b98",
+    "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/converter/trace_clock.c": "2bcaf25a998735b38ae386a58e26390988e4456d99dbd28ee041ba24a6db3cca",
+    "srwf-code-recovery/driver/srwf_layer_clock.c": "6a9ecec35f898cf7471acb5ef871067efa8705144416576d8e2111e1ce8922d8",
+    "srwf-code-recovery/driver/srwf_layer_stream.c": "8ee443d316b0b0a2f18553daaba93a6f01bd40902dbcce7b74ccf527d5a2c6ed",
+    "srwf-code-recovery/driver/srwf_source_tempo.c": "60ad1b54c4eb0e7b9837e2d1a5fda1e5042a5537bb708696762cb5d332cd0daf"
+  },
+  "limits": [
+    "C source-clock replay is real code, callbacks are synthetic; no native allocator/Flush/SPU instruction execution here.",
+    "88samples/source-step plus delivery/ENDX delays are explicit ideal scenarios, not timing facts or a universal <=24voice proof.",
+    "No-ENDX scenario deliberately exposes unbounded retained RR0 pressure; actual allocator steals and force recovery require independent integration.",
+    "Non-RR0 release tails and foreign SE/native voice contention are not included in modeled occupancy.",
+    "Source-derived streams/plans/traces remain private; report includes counts/hashes only."
+  ]
+}

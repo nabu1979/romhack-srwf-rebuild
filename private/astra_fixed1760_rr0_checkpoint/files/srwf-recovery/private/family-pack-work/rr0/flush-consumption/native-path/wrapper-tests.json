@@ -1,0 +1,472 @@
+{
+  "status": "PASS_INDEPENDENT_MIPS1_NATIVE_WRAPPER_ABI",
+  "source_sha256": "c4478470270700b805d69099cfeb3689de08aad9c3faaf475f67cedc3c2405be",
+  "elf_sha256": "6e81e4662160244f1afcc141aa6ad0e84ac4a235d37415d491a5886c76b89d24",
+  "toolchain_sha256": "2317bbb91798556d9d0f38aabdac23db83f0979b25f767259ae474546724087c",
+  "cases": 48,
+  "patched_ordinary_tick_cases": 2,
+  "voices": 24,
+  "stack_alignments": [
+    0,
+    4
+  ],
+  "callbacks": "Compiled C observers deliberately clobber caller registers, GP, v0/v1; preserve O32 callee registers",
+  "native_return_outputs_preserved": true,
+  "original_argument_forwarding": true,
+  "actual_callback_clobber_checks": 192,
+  "original_native_mmio_identical": true,
+  "native_mutable_ram_identical": true,
+  "load_hazards": 0,
+  "kernel_registers_used": false,
+  "opcode_scan": [
+    {
+      "path": "rr0_native_wrappers.o",
+      "executable_words": 62,
+      "nonfunction_alignment_trap_words": 0
+    },
+    {
+      "path": "callback_stubs.o",
+      "executable_words": 147,
+      "nonfunction_alignment_trap_words": 0
+    }
+  ],
+  "detail": [
+    {
+      "voice": 0,
+      "sp_mod8": 0,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 1,
+      "sp_mod8": 0,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 2,
+      "sp_mod8": 0,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 3,
+      "sp_mod8": 0,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 4,
+      "sp_mod8": 0,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 5,
+      "sp_mod8": 0,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 6,
+      "sp_mod8": 0,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 7,
+      "sp_mod8": 0,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 8,
+      "sp_mod8": 0,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 9,
+      "sp_mod8": 0,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 10,
+      "sp_mod8": 0,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 11,
+      "sp_mod8": 0,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 12,
+      "sp_mod8": 0,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 13,
+      "sp_mod8": 0,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 14,
+      "sp_mod8": 0,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 15,
+      "sp_mod8": 0,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 16,
+      "sp_mod8": 0,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 17,
+      "sp_mod8": 0,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 18,
+      "sp_mod8": 0,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 19,
+      "sp_mod8": 0,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 20,
+      "sp_mod8": 0,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 21,
+      "sp_mod8": 0,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 22,
+      "sp_mod8": 0,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 23,
+      "sp_mod8": 0,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 0,
+      "sp_mod8": 4,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 1,
+      "sp_mod8": 4,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 2,
+      "sp_mod8": 4,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 3,
+      "sp_mod8": 4,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 4,
+      "sp_mod8": 4,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 5,
+      "sp_mod8": 4,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 6,
+      "sp_mod8": 4,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 7,
+      "sp_mod8": 4,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 8,
+      "sp_mod8": 4,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 9,
+      "sp_mod8": 4,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 10,
+      "sp_mod8": 4,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 11,
+      "sp_mod8": 4,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 12,
+      "sp_mod8": 4,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 13,
+      "sp_mod8": 4,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 14,
+      "sp_mod8": 4,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 15,
+      "sp_mod8": 4,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 16,
+      "sp_mod8": 4,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 17,
+      "sp_mod8": 4,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 18,
+      "sp_mod8": 4,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 19,
+      "sp_mod8": 4,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 20,
+      "sp_mod8": 4,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 21,
+      "sp_mod8": 4,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 22,
+      "sp_mod8": 4,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    },
+    {
+      "voice": 23,
+      "sp_mod8": 4,
+      "instructions": 2768,
+      "original_instructions": 2478,
+      "outputs_equal": true,
+      "mmio_equal": true,
+      "load_hazards": 0
+    }
+  ],
+  "limits": [
+    "Original native Flush/helper instructions with synthetic RAM/MMIO; not emulator hardware or timing",
+    "Observer C bodies are explicit adversarial stubs, not full adapter integration",
+    "Only isolated private authored files changed; no media, GUI, upload or production adoption"
+  ]
+}

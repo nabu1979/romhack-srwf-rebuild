@@ -1,0 +1,52 @@
+{
+  "status": "PASS_DIAGNOSTIC_ONLY_CANDIDATE_NO_MEDIA_OR_GUI_RETRY",
+  "compact_sha256": "f3d8a28828ea4be7cc60d3cb4886e8e2ffdd02cfa1ab1f7e6c3f051289a58258",
+  "compact_bytes": 235520,
+  "full_bytes": 4069376,
+  "full_headroom_bytes": 126832,
+  "changed_objects_from09a": [
+    "MAIN C only"
+  ],
+  "unchanged_common_code_objects": 43,
+  "reports": [
+    {
+      "name": "frozen09a_gen2",
+      "path": "native-switch-04/report.json",
+      "status": "PASS_BOUNDED_GEN2_GATE_RELEASE_QUEUED_SWITCH_FLAGS_DIRTY_INVARIANT",
+      "sha256": "3595b6cd35af338b1522189784105b8288b3a713748d338f0447c4ab3eb9c346",
+      "case_counts": {
+        "cases": 13
+      }
+    },
+    {
+      "name": "final_probe",
+      "path": "native-switch-04/tests/probe-final.json",
+      "status": "PASS_FINAL_DIAGNOSTIC_CAPTURE_MASKS_PHASE_SEQUENCE_ABI_ONLY",
+      "sha256": "d49e454c28e816a88ec74d4408746a03573ace8087fe08974e0193d5e5dd2159",
+      "case_counts": {
+        "controlled_mask_cases": 49,
+        "old09a_vs_final_ABI_cases": 4
+      }
+    },
+    {
+      "name": "scalar_probe",
+      "path": "native-switch-04/final/tests/probe-scalar.json",
+      "status": "PASS_9_LINKED_ALL24_DIAGNOSTIC_CLASSIFICATIONS",
+      "sha256": "3447d13e7fc9de7382cc6e15be3fa07e7393bf92b9fb3746950a52e08d1dd73b",
+      "case_counts": {
+        "cases": 9
+      }
+    }
+  ],
+  "source_sha256": {
+    "native-switch-04/final/src/rr0_main_pump.c": "9d3081016dae4e8e4e74eb0ea844118770bf49088d5a7cd864edef6a61fab3a8",
+    "native-switch-04/final/src/rr0_main_probe.h": "d521e4fac5e97e2abb7d0e206dafa641ede03ba9f317c5955c6ba785d15f15b3"
+  },
+  "limits": [
+    "No causal GUI failure reproducer; reported dirty0 was not visually reverified",
+    "No behavioral free/dispatch fix, extra MMIO, timer/stamp, Flush or ownership permission",
+    "Actual compact init and changed diagnostic glue executed in synthetic instruction VM; no real DuckStation timing/audio/WCET or media claim",
+    "Frozen media01-04 and previous source inventories preserved",
+    "New media emission/GUI trial requires root authorization; not part of this pass"
+  ]
+}

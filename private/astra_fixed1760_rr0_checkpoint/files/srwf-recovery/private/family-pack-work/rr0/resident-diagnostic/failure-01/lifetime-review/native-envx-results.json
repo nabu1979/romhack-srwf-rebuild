@@ -1,0 +1,851 @@
+{
+  "status": "PASS_AUTHENTICATED_NATIVE_ENVX_SNAPSHOT_120",
+  "cases": 120,
+  "executable_sha256": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d",
+  "results": [
+    {
+      "voice": 0,
+      "envx": 0,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 0,
+      "envx": 1,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 0,
+      "envx": 4660,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 0,
+      "envx": 16384,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 0,
+      "envx": 32767,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 1,
+      "envx": 0,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 1,
+      "envx": 1,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 1,
+      "envx": 4660,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 1,
+      "envx": 16384,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 1,
+      "envx": 32767,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 2,
+      "envx": 0,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 2,
+      "envx": 1,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 2,
+      "envx": 4660,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 2,
+      "envx": 16384,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 2,
+      "envx": 32767,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 3,
+      "envx": 0,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 3,
+      "envx": 1,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 3,
+      "envx": 4660,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 3,
+      "envx": 16384,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 3,
+      "envx": 32767,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 4,
+      "envx": 0,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 4,
+      "envx": 1,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 4,
+      "envx": 4660,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 4,
+      "envx": 16384,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 4,
+      "envx": 32767,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 5,
+      "envx": 0,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 5,
+      "envx": 1,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 5,
+      "envx": 4660,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 5,
+      "envx": 16384,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 5,
+      "envx": 32767,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 6,
+      "envx": 0,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 6,
+      "envx": 1,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 6,
+      "envx": 4660,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 6,
+      "envx": 16384,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 6,
+      "envx": 32767,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 7,
+      "envx": 0,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 7,
+      "envx": 1,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 7,
+      "envx": 4660,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 7,
+      "envx": 16384,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 7,
+      "envx": 32767,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 8,
+      "envx": 0,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 8,
+      "envx": 1,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 8,
+      "envx": 4660,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 8,
+      "envx": 16384,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 8,
+      "envx": 32767,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 9,
+      "envx": 0,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 9,
+      "envx": 1,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 9,
+      "envx": 4660,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 9,
+      "envx": 16384,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 9,
+      "envx": 32767,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 10,
+      "envx": 0,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 10,
+      "envx": 1,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 10,
+      "envx": 4660,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 10,
+      "envx": 16384,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 10,
+      "envx": 32767,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 11,
+      "envx": 0,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 11,
+      "envx": 1,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 11,
+      "envx": 4660,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 11,
+      "envx": 16384,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 11,
+      "envx": 32767,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 12,
+      "envx": 0,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 12,
+      "envx": 1,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 12,
+      "envx": 4660,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 12,
+      "envx": 16384,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 12,
+      "envx": 32767,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 13,
+      "envx": 0,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 13,
+      "envx": 1,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 13,
+      "envx": 4660,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 13,
+      "envx": 16384,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 13,
+      "envx": 32767,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 14,
+      "envx": 0,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 14,
+      "envx": 1,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 14,
+      "envx": 4660,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 14,
+      "envx": 16384,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 14,
+      "envx": 32767,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 15,
+      "envx": 0,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 15,
+      "envx": 1,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 15,
+      "envx": 4660,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 15,
+      "envx": 16384,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 15,
+      "envx": 32767,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 16,
+      "envx": 0,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 16,
+      "envx": 1,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 16,
+      "envx": 4660,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 16,
+      "envx": 16384,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 16,
+      "envx": 32767,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 17,
+      "envx": 0,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 17,
+      "envx": 1,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 17,
+      "envx": 4660,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 17,
+      "envx": 16384,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 17,
+      "envx": 32767,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 18,
+      "envx": 0,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 18,
+      "envx": 1,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 18,
+      "envx": 4660,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 18,
+      "envx": 16384,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 18,
+      "envx": 32767,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 19,
+      "envx": 0,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 19,
+      "envx": 1,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 19,
+      "envx": 4660,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 19,
+      "envx": 16384,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 19,
+      "envx": 32767,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 20,
+      "envx": 0,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 20,
+      "envx": 1,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 20,
+      "envx": 4660,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 20,
+      "envx": 16384,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 20,
+      "envx": 32767,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 21,
+      "envx": 0,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 21,
+      "envx": 1,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 21,
+      "envx": 4660,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 21,
+      "envx": 16384,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 21,
+      "envx": 32767,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 22,
+      "envx": 0,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 22,
+      "envx": 1,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 22,
+      "envx": 4660,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 22,
+      "envx": 16384,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 22,
+      "envx": 32767,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 23,
+      "envx": 0,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 23,
+      "envx": 1,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 23,
+      "envx": 4660,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 23,
+      "envx": 16384,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    },
+    {
+      "voice": 23,
+      "envx": 32767,
+      "instructions": 7,
+      "record_plus6_matches_current_envx": true,
+      "spu_writes": 0
+    }
+  ],
+  "limits": [
+    "Original helper instructions, synthetic8MiBRAM/read-onlySPU oracle; not actual audio/core timing",
+    "Ordinary Flush passes record+6 pointer to this helper for every configured voice"
+  ]
+}

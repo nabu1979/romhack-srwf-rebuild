@@ -1,0 +1,75 @@
+{
+  "status": "PRIMARY_NORMAL_COLD_BOOT_FAILED_NO_RETRY",
+  "evidence_source": "GUI owner /root/verify_fixed_phrase_playback direct bounded read-only own counter report 2026-10-30",
+  "image_sha256": "8180cce7e85e1ded577e0b0bf3bbaa460434d1a3c95fe305d3a11344756be71b",
+  "resident_template_sha256": "d95582aac360f8b537f6f4ec6bbfcd7a1e18ff4c1f31a3e65248521748820c74",
+  "route": "normal title/options SoundTest No16 Play once",
+  "snapshot_delay_seconds_approx": [
+    6,
+    10
+  ],
+  "lpr": {
+    "record": 9,
+    "ticks": 27022,
+    "source_steps": 100,
+    "initialized": 1,
+    "bound": 0,
+    "busy": 0,
+    "fault": 1
+  },
+  "entry": {
+    "trial_fault": 0,
+    "custom_active": 1,
+    "session": 1
+  },
+  "rrd": {
+    "bound": 1,
+    "record": 9,
+    "generation": 1,
+    "session": 1,
+    "bank": 1,
+    "service_calls": 860,
+    "seq_closed": 0,
+    "vab_deferred": 0,
+    "vab_closed": 0,
+    "fault": 1,
+    "stop_requested": 0,
+    "native_generation": 5
+  },
+  "rra": {
+    "polls": 10,
+    "consumed": 0,
+    "releases": 0,
+    "forces": 5,
+    "errors": 32,
+    "pinned": 1,
+    "failed": 1,
+    "unknown_force": 0
+  },
+  "clock": {
+    "run_id": 638595073,
+    "reason": 0,
+    "active": 1,
+    "attempted": 1
+  },
+  "rbg": {
+    "pending": 0,
+    "poison_mask": 1,
+    "flush_serial": 26894,
+    "polls": 54726,
+    "free_calls": 5,
+    "completed": 5,
+    "faults": 0,
+    "generation0": 1,
+    "generation1": 5,
+    "bound": 1,
+    "producer_fault": 0
+  },
+  "limits": [
+    "Bounded own counters transcribed from GUI owner; rbg.bound1 corrected by reinspection of saved screenshot, no reopen/retry",
+    "Additional strict failure/id/native fault fields not read: ordinary Stop and candidate close/rollback had already occurred",
+    "No new trial, memory write, savestate, dump or workaround authorized/performed by diagnosing worker"
+  ],
+  "post_snapshot": "ordinary Stop, candidate closed without saving by GUI owner; no diagnostic retry",
+  "evidence_correction": "GUI owner rechecked existing screenshot only: row0x802359E0 bytes EC=1 ED=0. Earlier bound0 was transcription error, not observed native lifetime disable."
+}

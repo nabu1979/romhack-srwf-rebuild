@@ -1,0 +1,95 @@
+--- base
++++ result
+@@ -1,6 +1,7 @@
+ /* PSF original SHA guard lives in media/bootstrap generator. Uninstalled until
+  * all preimages and resident lifetime are checked. Native APIs are O32. */
+ #include "common_runtime.h"
++#include "rr0_resident_glue.h"
+ #include "srwf_owned_voice.h"
+ #include <stdint.h>
+ #include "song_route.h"
+@@ -41,7 +42,7 @@
+ 
+ int srwf_psf_init_impl(void){volatile uint8_t*p;for(p=__bss_start;p<__bss_end;p++)*p=0;active_owner=active_vab=-1;svl_init(&epochs);
+  if(svs_init(&shadow,(uint8_t*)0x80150a90u,1296,(uint8_t*)0x80150fc0u,384,(uint8_t*)0x80150fa0u,24)||sov_masks_init(&masks,(uint8_t*)0x80150a80u,4,(uint8_t*)0x80151188u,4))return 0;
+- snv_observer_bind(&epochs);
++ snv_observer_bind(&epochs);if(rrd_lifetime_init(&epochs))return 0;
+  {struct lp_ops ops={0,legacy_start,legacy_step,legacy_stop,unbind,retain_bank};
+  if(lpr_init(ops))return 0;}
+  routes_ready=1;return routes_ready;
+@@ -52,10 +53,14 @@
+  struct sr_resident_entry selected={0};int selection;
+  struct snv_api api={0,enter,leave,keyon};int enabled,vab,rc=-1;uint8_t*ctx;unsigned l,r;
+  if(!valid_owner(owner)){trial_fault=1;return;}
++ enabled=enter(0);lpr_rr0_main_service();if(enabled==1)leave(0);
++ /* A pending old sample bank is not a new session. Never invalidate its
++  * captured release tokens merely because native Play is requested early. */
++ if(rbg_pending()||(rrd_held()&&rrd_status()->seq_closed))return;
+  selection=route(&selected);
+  if(selection==SR_NATIVE){
+   if(owner==active_owner){enabled=enter(0);lpr_set_bound(0);if(lpr_stop())trial_fault=14;else active_owner=active_vab=-1;custom_active=0;f_native_stop(owner);if(enabled==1)leave(0);}
+-  f_native_play(owner,mode,loops);return;
++  if(!rrd_held())f_native_play(owner,mode,loops);return;
+  }
+  if(selection!=SR_SELECTED||selected.song->kind!=SR_LAYER_V2){
+   /* Recognized bad custom route must not continue the prior custom player or
+@@ -65,7 +70,9 @@
+  enabled=enter(0);vab=(int16_t)rd16(control()+0x14e);
+  if(owner<0||owner>=5||vab<0||vab>=16||session==UINT32_MAX)goto done;
+  lpr_set_bound(0);if(lpr_stop())goto done;
++ if(rrd_held()||rbg_pending()){rc=1;goto done;}
+  ctx=*(uint8_t**)(0x801501f8u+(unsigned)owner*4);if(!ctx)goto done;
++ if(rrd_prepare_restart(owner,vab,ctx))goto done;
+  ++session;if(svl_session(&epochs,session)||svs_generation(&shadow,session)||snv_init(&native,&epochs,&shadow,masks,api,ctx,session,(uint16_t)owner,(uint16_t)vab))goto done;
+  /* Tick remains unbound while immutable score validation scans all events.
+   * Do not hold the audio interrupt mask over that potentially long scan. */
+@@ -77,7 +84,7 @@
+  l=rd16(control()+0x144);r=rd16(control()+0x146);if(l>127||r>127){(void)lpr_stop();goto done;}
+  if(lpr_master(l,r)){(void)lpr_stop();goto done;}
+  if(lpr_set_bound(1)){(void)lpr_stop();goto done;}active_owner=owner;active_vab=vab;custom_active=1;rc=0;
+- done:if(rc){trial_fault=2;}if(enabled==1)leave(0);
++ done:if(rc<0){trial_fault=2;}if(enabled==1)leave(0);
+ }
+ void srwf_psf_volume_impl(int owner,int left,int right){int enabled;
+  if(!valid_owner(owner)){trial_fault=3;return;}
+@@ -87,15 +94,20 @@
+ }
+ void srwf_psf_stop_impl(int owner){int enabled;
+  if(!valid_owner(owner)){trial_fault=6;return;}
+- enabled=enter(0);if(owner==active_owner){if(lpr_stop())trial_fault=7;}
++ enabled=enter(0);lpr_rr0_main_service();if(owner==active_owner){if(lpr_stop())trial_fault=7;}
+  /* Native owner-wide stop remains authoritative even after custom failure.
+   * Preserve active identity until original Close; faulted tick emits nothing. */
+  f_native_stop(owner);if(enabled==1)leave(0);
+ }
+ void srwf_psf_close_impl(int owner){int enabled;
+  if(!valid_owner(owner)){trial_fault=8;return;}
+- enabled=enter(0);if(owner==active_owner){if(lpr_stop())trial_fault=9;f_native_stop(owner);}
+- f_native_close(owner);if(owner==active_owner){active_owner=active_vab=-1;custom_active=0;}
++ enabled=enter(0);lpr_rr0_main_service();if(owner==active_owner){
++  int held=rrd_held();uint8_t*old_context=*(uint8_t**)(0x801501f8u+(unsigned)owner*4);int old_vab=active_vab;
++  if(lpr_stop()){trial_fault=9;if(enabled==1)leave(0);return;}
++  f_native_stop(owner);f_native_close(owner);
++  if(held&&rrd_seq_close_checked(owner,old_vab,old_context)){trial_fault=9;if(enabled==1)leave(0);return;}
++  active_owner=active_vab=-1;custom_active=0;
++ }else f_native_close(owner);
+  if(enabled==1)leave(0);
+ }
+ 
+@@ -110,6 +122,7 @@
+ void srwf_native_tick_dispatch_impl(void){
+  uint8_t *ctx;uint32_t flags;unsigned l,r;
+  lpr_clock_tick();
++ lpr_rr0_service(); /* even idle, paused, stopped, unbound or faulted */
+  if(!lpr_status()->bound||lpr_status()->fault)return;
+  if(!custom_active||!valid_owner(active_owner)){trial_fault=15;lpr_set_bound(0);return;}
+  ctx=*(uint8_t**)(0x801501f8u+(unsigned)active_owner*4);
+@@ -122,3 +135,8 @@
+  }
+  srwf_layer_tick_dispatch();
+ }
++/* MAIN reload reaches this BEFORE native allocation, so a reconciled old bank
++ * does not consume a stale slot/block until a later Play retry. Keep native
++ * OpenHead arguments and return result unchanged; no sample transfer added. */
++extern int f_native_vab_open(uint8_t *,int);
++int srwf_psf_vab_open_impl(uint8_t*header,int vab){int enabled=enter(0);lpr_rr0_main_service();if(rbg_pending()||(rrd_held()&&rrd_status()->vab_deferred)){if(enabled==1)leave(0);return -1;}if(enabled==1)leave(0);return f_native_vab_open(header,vab);}

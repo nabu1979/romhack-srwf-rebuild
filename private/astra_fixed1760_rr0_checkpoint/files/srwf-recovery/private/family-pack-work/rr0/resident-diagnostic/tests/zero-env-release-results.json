@@ -1,0 +1,27 @@
+{
+  "status": "PASS_SCOPED_ZERO_ENV_RELEASE_TRANSITION_ORACLE",
+  "zero_envelope_release_cases": 150,
+  "infinite_release_counter_zero_included": true,
+  "old_pending_KON_override_counterexample": true,
+  "IRQ9_off_required": true,
+  "pinned_spu_sha256": "275e0971a5d5ce6bd04da98ef77eba5329be914a3d70a7605903edb8ebe8006d",
+  "source_sha256": "d983a4d8569982fcf0113d23eb4b97c60df2279f64d841dc749d714a0bc4a437",
+  "source_facts": [
+    "spu.cpp KeyOff1753ff setsRelease unlessalreadyOff/Release",
+    "TickADSR1970ff checksReleaseENVXtargetoutsidecounterTickcondition",
+    "SampleVoice2173ff handlesfourkeyondelaysamplesbeforefirstADPCMfetch",
+    "SPUpendingconsumer2710ff appliesKOFFthenKON"
+  ],
+  "required_guards": [
+    "ExactKOFFconsumptionwithoutsame-sampleorinterveningKON",
+    "Stablephysicalvoiceepochandbank/allocationgeneration",
+    "Atleast8qualifiedelapsedSPUsamples",
+    "SynchronizedENVX0andnoownnative/HWpendingKON",
+    "IRQ9offcontinuity"
+  ],
+  "limits": [
+    "Relevant transition oracle only; not compiled completeSPU/core or audio/cycle execution",
+    "DoesnotmintKOFFwitnessorsoftwarewriter/clockqualification",
+    "No claim that ENVX0 alone, recordpitch0 or nativeClose alone is bank-safe"
+  ]
+}

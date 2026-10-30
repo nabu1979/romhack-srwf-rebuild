@@ -1,0 +1,21 @@
+{
+  "status": "PASS_BOUNDED_SAME_CANDIDATE_LINKED_TEST_SUMMARY",
+  "resident_sha256": "71e6e2a210fbc4c85236896b5c55f0c9f97e6488ffc6c676fa29e138fa13e864",
+  "focused_cases": 18,
+  "prior_native_regressions": 39,
+  "dynamic_native_ticks": 40,
+  "dynamic_source_steps": 334,
+  "UI_fade_status": "PASS_ACTUAL_LINKED_FOREIGN_QUIET_THEN_ORIGINAL_UI_FADE_COMPLETION",
+  "UI_fade_semantics": "volume0/state81; noimplicitStop/Close/free; bound/pinsmayremainintentional",
+  "evidence_hashes": {
+    "focused.json": "2341dbcefb576966e2e02bda8bf9fa02d01a2615f44a4c4a1c369007ffc1b17b",
+    "regressions.json": "80764c4a2ff180a494df494aa4ad76b69c3f59c00eed84c8ce269e2abbdcaa14",
+    "dynamic-envx.json": "323ecf9b06ba797f77111e99d4cb39146ff5dc83c0d78250fb9dcf0edb850eb4",
+    "ui-linked-completion.json": "54380ed125602a81495ce9dfe43409389c2b47e698570bb9e45f638526dbfb47"
+  },
+  "limits": [
+    "Actual linked/native instructions, syntheticRAM/MMIO/BIOS endpoints",
+    "Not actualmedia03GUI/audio/decoder/WCET/full65execution",
+    "Full per-tick traces and sequence metadata excluded fromsource-onlyinventory"
+  ]
+}

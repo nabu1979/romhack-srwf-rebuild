@@ -1,0 +1,51 @@
+{
+  "revision": "dd4a0eb77",
+  "read_only_metadata_not_vendored": true,
+  "files": [
+    {
+      "path": "src/core/bus.cpp",
+      "git_blob": "f140793bb1bd6063cafae69ac2169e39a9713cfc",
+      "url": "https://github.com/stenzek/duckstation/blob/dd4a0eb77/src/core/bus.cpp",
+      "lines": [
+        {
+          "text": "u32 Bus::HWHandlers::TimersRead",
+          "line": 1950
+        },
+        {
+          "text": "void Bus::HWHandlers::TimersWrite",
+          "line": 1960
+        }
+      ]
+    },
+    {
+      "path": "src/core/cpu_core.cpp",
+      "git_blob": "3fb15868d564b9a2e62842f763702bbba2699131",
+      "url": "https://github.com/stenzek/duckstation/blob/dd4a0eb77/src/core/cpu_core.cpp",
+      "lines": [
+        {
+          "text": "void CPU::ExecuteImpl()",
+          "line": 2643
+        },
+        {
+          "text": "g_state.pending_ticks++;",
+          "line": 2655
+        }
+      ]
+    },
+    {
+      "path": "src/core/cpu_recompiler.cpp",
+      "git_blob": "e2a82875bcde16170335990bb14ee93a9eb0a53f",
+      "url": "https://github.com/stenzek/duckstation/blob/dd4a0eb77/src/core/cpu_recompiler.cpp",
+      "lines": [
+        {
+          "text": "void CPU::Recompiler::Recompiler::CompileInstruction()",
+          "line": 1204
+        },
+        {
+          "text": "m_cycles++;",
+          "line": 1213
+        }
+      ]
+    }
+  ]
+}

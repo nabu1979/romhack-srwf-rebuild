@@ -1,0 +1,93 @@
+{
+  "status": "ACTUAL_MEDIA02_RR0_PLAYBACK_PASS_THEN_STOP_INTERACTION_FAILURE",
+  "image_sha256": "76094dbf294974149583cda18744c92591f6d52e3bc5bf55ca9b559a243d662c",
+  "resident_template_sha256": "98426cc26850d3aa252edc83ef388bf6c89eab2777d0240277e08b4ae688f3d5",
+  "evidence_source": "GUIowner direct bounded owncounter report, corrected failedID fromsaved screenshot only",
+  "before_stop": {
+    "score_tick": 8740,
+    "source_steps": 43498,
+    "lpr_bound": 1,
+    "lpr_fault": 0,
+    "consumed": 153,
+    "natural_releases": 137,
+    "errors": 0,
+    "failed": 0,
+    "unknown_force": 0,
+    "dropped": 0,
+    "stolen": 58,
+    "rrd_fault": 0,
+    "session": 1,
+    "generation": 1
+  },
+  "after_two_stop_activations": {
+    "lpr": {
+      "record": 9,
+      "source_steps": 51399,
+      "ticks": 13956,
+      "bound": 0,
+      "busy": 0,
+      "fault": 1
+    },
+    "entry": {
+      "trial_fault": 0,
+      "custom_active": 1
+    },
+    "strict": {
+      "failure": 2,
+      "failed_id": 3628,
+      "failed_generation": 1
+    },
+    "native": {
+      "fault": 0,
+      "layer_fault": 1,
+      "unresolved": 0,
+      "dropped": 0,
+      "stolen": 83
+    },
+    "rrd": {
+      "bound": 1,
+      "record": 9,
+      "generation": 1,
+      "session": 1,
+      "bank": 1,
+      "seq_closed": 0,
+      "vab_deferred": 0,
+      "vab_closed": 0,
+      "fault": 1,
+      "stop_requested": 0,
+      "native_generation": 4
+    },
+    "rra": {
+      "consumed": 189,
+      "releases": 166,
+      "forces": 3379,
+      "errors": 199,
+      "pinned": 1,
+      "failed": 1,
+      "unknown_force": 0
+    },
+    "clock": {
+      "active": 1,
+      "reason": 0
+    },
+    "rbg": {
+      "pending": 0,
+      "poison_mask": 1,
+      "free_calls": 3,
+      "completed": 3,
+      "faults": 0,
+      "generation1": 4,
+      "bound": 1,
+      "producer_fault": 0
+    }
+  },
+  "ambiguities": [
+    "Two UIStopactivations occurred; continuing counters afterfirst do not establish missedinput because nativefade maycontinue score",
+    "No causalclaim yet that singleStop/repeatStop/nativefade/menuSE causedfault",
+    "No broad RAM state or failingforcepending slot identity exported; GUIcollectboundedfaultfields thenrollback no replay"
+  ],
+  "limits": [
+    "Preserve media01/media02 and all frozen source/build/test inventories",
+    "No newmedia pending causalfix/tests; noGUI/repo/upload/install/state bydiagnosingworker"
+  ]
+}

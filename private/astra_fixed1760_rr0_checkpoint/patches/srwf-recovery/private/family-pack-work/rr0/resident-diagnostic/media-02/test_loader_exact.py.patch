@@ -1,0 +1,37 @@
+--- base
++++ result
+@@ -1,4 +1,4 @@
+-"""Exact frozen RR0 diagnostic loader fault matrix, no media writes.
++"""Exact corrected media02 RR0 diagnostic loader fault matrix, no media writes.
+ 
+ Executes the unchanged saved MIPS-I loader runner with the prepared authentic
+ fixture and its actual index-source offset. BIOS I/O, CRC calls, and resident
+@@ -17,7 +17,7 @@
+ sys.path.insert(0, str(N / "loader"))
+ import test_loader as t
+ 
+-FROZEN_SHA = "d95582aac360f8b537f6f4ec6bbfcd7a1e18ff4c1f31a3e65248521748820c74"
++FROZEN_SHA = "98426cc26850d3aa252edc83ef388bf6c89eab2777d0240277e08b4ae688f3d5"
+ FROZEN_BYTES = 229376
+ sha = lambda b: hashlib.sha256(b).hexdigest()
+ FAULTS = (
+@@ -31,8 +31,8 @@
+ 
+ def main():
+     prepared = json.loads((P / "preparation.json").read_text())
+-    build = json.loads((D / "build-compact9-final/build.json").read_text())
+-    template = (D / "build-compact9-final/FCORE.BIN").read_bytes()
++    build = json.loads((D / "failure-01/build-compact9-envx/build.json").read_text())
++    template = (D / "failure-01/build-compact9-envx/FCORE.BIN").read_bytes()
+     aux = (P / "FCORE.bound.BIN").read_bytes()
+     wrapper = (P / "SRWFMOD.EXE").read_bytes()
+     target = t.TARGET.read_bytes()
+@@ -66,7 +66,7 @@
+     replacement = "aux[c['index_block']['source']-c['aux_base']:c['index_block']['source']-c['aux_base']+640]"
+     assert saved_run.count(old) == 1
+     adapted_run = saved_run.replace(old, replacement)
+-    exec(compile(adapted_run, "<exact-frozen-rr0-loader-run>", "exec"), t.__dict__)
++    exec(compile(adapted_run, "<exact-corrected-media02-rr0-loader-run>", "exec"), t.__dict__)
+     rows = []
+     for fault in FAULTS:
+         rows.append(t.run(len(aux), fault))

@@ -1,0 +1,429 @@
+{
+  "schema": "srwf-source-only-evidence-extract-v1",
+  "status": "LOCAL_PROPOSAL_NOT_PUBLICATION_CANDIDATE",
+  "provenance": {
+    "source_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/generated-final/manifest.json",
+    "bytes": 71556,
+    "sha256": "9f758d63ce63bc2158fc10379a09429608b5f9ad9fc7e0015f44b064ae0e5b43"
+  },
+  "source_report_not_included": true,
+  "omitted": [
+    "Original phrase route, note and post-gate control arrays",
+    "Raw samples, pitch arrays, decoder traces, fixtures and media"
+  ],
+  "claims": {
+    "policy": "record14_three_chosen_phase_full_source_tail_half_rate_diagnostic_v1",
+    "status": "PRIVATE_CHOSEN_PHASE_FULL_TAIL_HALF_RATE_WAVEFORM_DIAGNOSTIC_NOT_RUNTIME_OR_AUDIO_ACCEPTANCE",
+    "record": 14,
+    "source_rate": 44100,
+    "stored_rate": 22050,
+    "native_pitch": 2048,
+    "explicit_phase": {
+      "counter": 0,
+      "timer": 1,
+      "policy": "each phrase starts from this chosen state; not inferred free-running slot phase"
+    },
+    "source_sha256": {
+      "BGM.BIN": "97730ba414106bc115bc431be096371562e403b5214b3334d44b2acd424b7131",
+      "SDDRVS.TSK": "59301df626b9d2ed95f6dfe2ea7a9241f3602338cda00012bda6b8b397a76da8",
+      "shared-plans.json": "17a9c524359cf648fcdc7300a1c9272c3f0bd522a086818da9fc71ffa69a9e4b",
+      "first.sfsc": "3e9bbc985b0c77a5c8b5b90fbac23ef7d9c4380be6cba817f5dc2129db67fef2",
+      "steady.sfsc": "fdd5159a43019bcd5e002b8a1eb7567ebd065c48698f7b31aeb5796d4d10fa52",
+      "staged.vh": "197ec1a5c6efddb2f649af248e9efde91ede03b9d5ecba3937bf7abc9febaa7c"
+    },
+    "dependencies_sha256": {
+      "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/generate_phrases.py": "2c45220af56a2581d6c1725fb966cb40a4d0cab3e52cfa03b44f708145278ddf",
+      "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/source_oracle.py": "424ce11fe1eacf23c0fbf44af4135e89ca3fe1f8db8b7347c01145928a255872",
+      "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/route_plan.py": "485a3113443b6d4a4647abd44d93ca859cd1c693b26a0abb2d4ae2f0166ec852",
+      "srwf-recovery/private/astra-common-converter/lfo/scsp_lfo.py": "4ef1e7986ef61ce7721c6f75c00f58172210c194e708c7afac9ee600a5dc1d68",
+      "srwf-code-recovery/tools/scsp_loop_boundary.py": "e5f29ae048fb927b0ef89c6e63d3987e97dab07ea7c3e43a3b8b3c60c0909ddc",
+      "srwf-code-recovery/tools/spu_adpcm.py": "d820e8a5af02aa4bb296764893175e421a33413868bde339d35fd4d3788e2f24",
+      "srwf-code-recovery/tools/ss_envelope_plan.py": "c8ba0aaa6d857f731876eb98a13b1c491cd816181e33f7a8166e7dce3aa5bbe4"
+    },
+    "source_oracle": {
+      "core_sha256": "18cde759943a765a3466bac6724a363d4b225551e158df4200b5ff775615a243",
+      "boundary_block_sha256": "d51bf57294320b4070c1bff5952e782c83b96256aecad6ace8a1598a2bf8e0dd",
+      "waveform_block_sha256": "c21486469ded670ad6dca77de5ab054621288bd018562e7d4015bc3bdad966ea",
+      "plfo_methods_sha256": "e81691c873ba4d53e038405c24c921adb3aff4ae9901308b2d93161835bbcab6",
+      "fixture_sha256": "47819578962131d68c26eb3c6225603729e791c9cc5742c356a620ddd3ffe7e4",
+      "compiler_flags": [
+        "-std=c++17",
+        "-O2",
+        "-fsigned-char",
+        "-fwrapv",
+        "-fno-fast-math",
+        "-DHAVE_CONFIG_H=1",
+        "-DMDFN_DISABLE_PICPIE_ERRWARN=1",
+        "-DMDFN_DISABLE_NO_OPT_ERRWARN=1"
+      ],
+      "scope": "Untouched approved core boundary/fetch/PLFO blocks; explicit phase and nominal per-frame source pitch; no envelope/gain/DSP"
+    },
+    "filter": {
+      "method": "scipy.signal.resample_poly with explicit symmetric FIR",
+      "taps": 257,
+      "kernel_f64le_sha256": "0c4811b9fcd3e82cb3064728733d842bd081ac9f7060142ea6be6eb3fa619b04",
+      "cutoff_hz": 9500.0,
+      "window": "Kaiser",
+      "kaiser_beta": 8.6,
+      "source_rate": 44100,
+      "stored_rate": 22050,
+      "ratio": [
+        1,
+        2
+      ],
+      "padtype": "constant zero",
+      "nominal_group_delay_source_samples": 128,
+      "implementation_removes_group_delay": true,
+      "phase_alignment": "output j centered at source frame2j",
+      "max_stopband_amplitude_at_and_above_11025Hz": 1.4070092025060707e-05,
+      "passband_0_to_8000Hz_max_amplitude_error": 1.509564021306975e-05,
+      "boundary_limit": "Zero extension and centered filtering alter start/end; no timing slack or exact transparency claimed"
+    },
+    "numpy_version": "2.3.5",
+    "scipy_version": "1.17.0",
+    "retained_old_bank": {
+      "bytes": 95088,
+      "sha256": "d6d3a5b984bb2651648a97fd6578b37aedcafcdf82dd3427b2eefe81526820a0",
+      "rewritten": false
+    },
+    "appended_adpcm_bytes": 171488,
+    "total_with_old_bank_bytes": 266576,
+    "no_baked_amplitude": {
+      "ADSR": true,
+      "TL_velocity_master": true,
+      "pan": true,
+      "ALFO": true,
+      "DSP": true
+    },
+    "identity_sha256": "b114a6299e6ba3781b3729fba9efd61eb17982ac2c1f21161b493051e8b489ce",
+    "limits": [
+      "Three authenticated immutable source trajectories only, including post-KOFF bends; not generic high-rate LFO support",
+      "Chosen phase differs from source free-running per-slot phase and prior/idle history",
+      "Nominal original source score44100sample timeline; no late KOFF/pause/external control slack or physical clock qualification",
+      "Source full-release bound65474 retained; native ADSR/gain must be applied once, separately",
+      "Half-rate anti-alias/bandwidth and SPU Gaussian/ADPCM are lossy, no gain normalization or empirical tuning",
+      "Old sample bank is retained, not deleted; 266576bytes is not actual route free-space/allocation proof",
+      "No runtime/VAB/SFSC/media/default/frozen/original input mutation or whole-F/listening acceptance"
+    ],
+    "phrases": [
+      {
+        "name": "A",
+        "trajectory": {
+          "omitted_original_sequence_sha256": "07dd163bb4fec9ea2256ec5a66625712930d283d2f1e00d75762fd7095855f2d"
+        },
+        "source_oracle": {
+          "frames": 261034,
+          "mismatches": 0,
+          "trace_sha256": "5c553a080b20094c49697337030e0d4a033c8b9557b258e93e3a09ff8cb2b010",
+          "raw_waveform_sha256": "373750bdf14bd76f7b6a122a49f8d0b1fe4d66469cfcd0033c51401f8f9cd9f2"
+        },
+        "source_frames": 261034,
+        "stored_frames": 130517,
+        "native_pitch": 2048,
+        "encoding": {
+          "original_frames": 130517,
+          "padded_frames": 130536,
+          "silent_terminal_block": true,
+          "terminal_flags": 1,
+          "natural_stop": true,
+          "adpcm_bytes": 74608
+        },
+        "adpcm_bytes": 74608,
+        "gaussian": {
+          "source_sha256": "275e0971a5d5ce6bd04da98ef77eba5329be914a3d70a7605903edb8ebe8006d",
+          "coefficients_function": "GenerateInterpolationCoefficients",
+          "table_entries": 512,
+          "formula": "sum((signed16_sample_i*signed16_weight_i)>>14)>>1",
+          "source_key_on_silent_frames": 4,
+          "initial_counter": 12288,
+          "pitch": 2048,
+          "limit": "Scalar pinned-table waveform calculation; not full SPU ADSR, decoder timing, IRQ or captured audio"
+        },
+        "native_storage_duration_frames": 261128,
+        "terminal_padding_not_a_lifetime_or_VAB_close_witness": true,
+        "decoded_vs_filtered_half_rate": {
+          "frames": 130517,
+          "rms_error": 458.06610636973613,
+          "maximum_absolute_error": 5041.0,
+          "snr_db": 21.357818046003754,
+          "no_alignment_search": true,
+          "no_gain_normalization": true
+        },
+        "bandlimited_decoded_reconstruction_vs_source": {
+          "frames": 261034,
+          "rms_error": 1943.2040045564295,
+          "maximum_absolute_error": 23626.115177908345,
+          "snr_db": 9.350286645320821,
+          "no_alignment_search": true,
+          "no_gain_normalization": true
+        },
+        "pinned_gaussian_vs_source": {
+          "frames": 261034,
+          "rms_error": 6302.5178131613175,
+          "maximum_absolute_error": 40675.0,
+          "snr_db": -0.8696270552544609,
+          "no_alignment_search": true,
+          "no_gain_normalization": true
+        },
+        "files": {
+          "phrase-A-bandlimited-reconstruction-44100.f64le": {
+            "bytes": 2088272,
+            "sha256": "9b3430fa0335d3d47f511d7ea528fb76e498d7b9afcaaa4a863fb4887bda80c1"
+          },
+          "phrase-A-decoded-22050.pcm16le": {
+            "bytes": 261184,
+            "sha256": "94da06b1c02808a7bd02bb60be7dffbd2c2a8a7be23e6aa142a86f30b5def108"
+          },
+          "phrase-A-decoded-22050.wav": {
+            "bytes": 261228,
+            "sha256": "afa3d340f356827f8f776f583fdbb98966ec8ee5d863e09218636bbfcd199f46"
+          },
+          "phrase-A-gaussian-44100.pcm16le": {
+            "bytes": 522068,
+            "sha256": "c5364a394652f91e033af47b5f1202952f1424ed6c444e56dec1bcd3089fcc8d"
+          },
+          "phrase-A-gaussian-44100.wav": {
+            "bytes": 522112,
+            "sha256": "422e9aee1a389c326556912ce4da77fcac1c023fbf0fa2aec62dc59f57fc40fe"
+          },
+          "phrase-A-source-44100.pcm16le": {
+            "bytes": 522068,
+            "sha256": "373750bdf14bd76f7b6a122a49f8d0b1fe4d66469cfcd0033c51401f8f9cd9f2"
+          },
+          "phrase-A-source-44100.wav": {
+            "bytes": 522112,
+            "sha256": "366bd5a89eb7c279969255dc8609fa8fbb0d6e7ee59e942e697ea7bbeaa02345"
+          },
+          "phrase-A-stored-22050.pcm16le": {
+            "bytes": 261034,
+            "sha256": "3944cf3fdeed1647f2d7000b4f2443fd49db042bf2b99cc2d2b1177568da717c"
+          },
+          "phrase-A-stored-22050.wav": {
+            "bytes": 261078,
+            "sha256": "7fd5427547050073e8860f9caa3d8c7321db3a492866b83787e250195d12539c"
+          },
+          "phrase-A.adpcm": {
+            "bytes": 74608,
+            "sha256": "5b78a32be16e2e8229f7400a1889ab4f4f9df411bb7a2bb80d5c86b03cf551cb"
+          }
+        }
+      },
+      {
+        "name": "B",
+        "trajectory": {
+          "omitted_original_sequence_sha256": "15d80cec5fb6393b28027805d82a4dcd64fecf43408d111cfe24825092c9060d"
+        },
+        "source_oracle": {
+          "frames": 165474,
+          "mismatches": 0,
+          "trace_sha256": "cf4203363b1d28816637005384876fd131ed7e693c7e0e156144883060a4eafc",
+          "raw_waveform_sha256": "1c98bb8df8b9bdd715556d710419c9a5d642952d98776a3e789b1ad36d107351"
+        },
+        "source_frames": 165474,
+        "stored_frames": 82737,
+        "native_pitch": 2048,
+        "encoding": {
+          "original_frames": 82737,
+          "padded_frames": 82740,
+          "silent_terminal_block": true,
+          "terminal_flags": 1,
+          "natural_stop": true,
+          "adpcm_bytes": 47296
+        },
+        "adpcm_bytes": 47296,
+        "gaussian": {
+          "source_sha256": "275e0971a5d5ce6bd04da98ef77eba5329be914a3d70a7605903edb8ebe8006d",
+          "coefficients_function": "GenerateInterpolationCoefficients",
+          "table_entries": 512,
+          "formula": "sum((signed16_sample_i*signed16_weight_i)>>14)>>1",
+          "source_key_on_silent_frames": 4,
+          "initial_counter": 12288,
+          "pitch": 2048,
+          "limit": "Scalar pinned-table waveform calculation; not full SPU ADSR, decoder timing, IRQ or captured audio"
+        },
+        "native_storage_duration_frames": 165536,
+        "terminal_padding_not_a_lifetime_or_VAB_close_witness": true,
+        "decoded_vs_filtered_half_rate": {
+          "frames": 82737,
+          "rms_error": 398.6652241827982,
+          "maximum_absolute_error": 4782.0,
+          "snr_db": 22.98631570620507,
+          "no_alignment_search": true,
+          "no_gain_normalization": true
+        },
+        "bandlimited_decoded_reconstruction_vs_source": {
+          "frames": 165474,
+          "rms_error": 1138.5727928188876,
+          "maximum_absolute_error": 29880.842721362766,
+          "snr_db": 14.033223538220552,
+          "no_alignment_search": true,
+          "no_gain_normalization": true
+        },
+        "pinned_gaussian_vs_source": {
+          "frames": 165474,
+          "rms_error": 5637.211920097097,
+          "maximum_absolute_error": 37819.0,
+          "snr_db": 0.13915234157896336,
+          "no_alignment_search": true,
+          "no_gain_normalization": true
+        },
+        "files": {
+          "phrase-B-bandlimited-reconstruction-44100.f64le": {
+            "bytes": 1323792,
+            "sha256": "16643a9d670ce472285492f03bb0e9d7c83995a44f65a8f6e3ef1000d22b7c16"
+          },
+          "phrase-B-decoded-22050.pcm16le": {
+            "bytes": 165592,
+            "sha256": "2f4b9eb1654910ca10ef3dc1c98f5035d56fe7bb53144dc8bcd8112e7d7b92e0"
+          },
+          "phrase-B-decoded-22050.wav": {
+            "bytes": 165636,
+            "sha256": "36d58d9daa4e1b19968a704d4fc756d23f57e41ab762a12ac436098066c37dda"
+          },
+          "phrase-B-gaussian-44100.pcm16le": {
+            "bytes": 330948,
+            "sha256": "f0807954159e3d984afbad99e590b674bcf2c420afdad3a23468ac5a3539e2af"
+          },
+          "phrase-B-gaussian-44100.wav": {
+            "bytes": 330992,
+            "sha256": "148a9baa3025463100899d00608c12a5ed6eb553981f13d759ac2197ac653a6a"
+          },
+          "phrase-B-source-44100.pcm16le": {
+            "bytes": 330948,
+            "sha256": "1c98bb8df8b9bdd715556d710419c9a5d642952d98776a3e789b1ad36d107351"
+          },
+          "phrase-B-source-44100.wav": {
+            "bytes": 330992,
+            "sha256": "159b411025336d9d1793e9326a39f6d15510255c63e4bbb48188f4046d23e805"
+          },
+          "phrase-B-stored-22050.pcm16le": {
+            "bytes": 165474,
+            "sha256": "090983aba6e6f4cf47fc9f702490488fea1fe8d299497a81dccadcaa5447e191"
+          },
+          "phrase-B-stored-22050.wav": {
+            "bytes": 165518,
+            "sha256": "6b6b67ad1ee9d709bb8c3f38fe990928582595077a561dfcf278c731b31bd335"
+          },
+          "phrase-B.adpcm": {
+            "bytes": 47296,
+            "sha256": "454d1410e9621c15a75f47f364c59f759341d97de3dd4171bea187c44d787908"
+          }
+        }
+      },
+      {
+        "name": "C",
+        "trajectory": {
+          "omitted_original_sequence_sha256": "3f4ebcefe874783bc9b8da89219095361af3b23a767c9d72705ae4e5f6c045a0"
+        },
+        "source_oracle": {
+          "frames": 173460,
+          "mismatches": 0,
+          "trace_sha256": "ed1f90cb50621662807088461bc425b8f3605d03110b1075403074d07ad5f1b3",
+          "raw_waveform_sha256": "833bdfdc697c5003f117f98297673548e6d2cfcbfe648fbec1971af8a1fbba27"
+        },
+        "source_frames": 173460,
+        "stored_frames": 86730,
+        "native_pitch": 2048,
+        "encoding": {
+          "original_frames": 86730,
+          "padded_frames": 86744,
+          "silent_terminal_block": true,
+          "terminal_flags": 1,
+          "natural_stop": true,
+          "adpcm_bytes": 49584
+        },
+        "adpcm_bytes": 49584,
+        "gaussian": {
+          "source_sha256": "275e0971a5d5ce6bd04da98ef77eba5329be914a3d70a7605903edb8ebe8006d",
+          "coefficients_function": "GenerateInterpolationCoefficients",
+          "table_entries": 512,
+          "formula": "sum((signed16_sample_i*signed16_weight_i)>>14)>>1",
+          "source_key_on_silent_frames": 4,
+          "initial_counter": 12288,
+          "pitch": 2048,
+          "limit": "Scalar pinned-table waveform calculation; not full SPU ADSR, decoder timing, IRQ or captured audio"
+        },
+        "native_storage_duration_frames": 173544,
+        "terminal_padding_not_a_lifetime_or_VAB_close_witness": true,
+        "decoded_vs_filtered_half_rate": {
+          "frames": 86730,
+          "rms_error": 382.6116610581516,
+          "maximum_absolute_error": 5620.0,
+          "snr_db": 23.55071713922807,
+          "no_alignment_search": true,
+          "no_gain_normalization": true
+        },
+        "bandlimited_decoded_reconstruction_vs_source": {
+          "frames": 173460,
+          "rms_error": 481.0990176207998,
+          "maximum_absolute_error": 8415.347912047422,
+          "snr_db": 21.575074962656302,
+          "no_alignment_search": true,
+          "no_gain_normalization": true
+        },
+        "pinned_gaussian_vs_source": {
+          "frames": 173460,
+          "rms_error": 5387.4640295712325,
+          "maximum_absolute_error": 39215.0,
+          "snr_db": 0.5920766940159333,
+          "no_alignment_search": true,
+          "no_gain_normalization": true
+        },
+        "files": {
+          "phrase-C-bandlimited-reconstruction-44100.f64le": {
+            "bytes": 1387680,
+            "sha256": "e84d37c739ff4130bd4aeeac7f15d5566a5fcbba0833fb9cd7416af70062a46a"
+          },
+          "phrase-C-decoded-22050.pcm16le": {
+            "bytes": 173600,
+            "sha256": "d2b919cecc59c70f95298e2603e4482f60ccbb3eb50c94384cae05da06c44f46"
+          },
+          "phrase-C-decoded-22050.wav": {
+            "bytes": 173644,
+            "sha256": "f3ec01b9e75058294aec4e9a7585f81d2f1dc03d0e85ea23783340e771f1bc94"
+          },
+          "phrase-C-gaussian-44100.pcm16le": {
+            "bytes": 346920,
+            "sha256": "19a8c10782e9969fec0a03cfb294cb8b1f96445f2a26356ee43ec9814845f4d7"
+          },
+          "phrase-C-gaussian-44100.wav": {
+            "bytes": 346964,
+            "sha256": "f95aa4bd0e5d60f323fcdd16cad303f98b7b504f09c252fe0a00c3924faf06b4"
+          },
+          "phrase-C-source-44100.pcm16le": {
+            "bytes": 346920,
+            "sha256": "833bdfdc697c5003f117f98297673548e6d2cfcbfe648fbec1971af8a1fbba27"
+          },
+          "phrase-C-source-44100.wav": {
+            "bytes": 346964,
+            "sha256": "76f9c26da5a0cc64b5b648c909f37664d38be0bb4feb6262ab491af4b399d00e"
+          },
+          "phrase-C-stored-22050.pcm16le": {
+            "bytes": 173460,
+            "sha256": "2dbc4977dbc66a43545dff3f4f1c1ce314006b583bd367cddeaf4f28c01bef55"
+          },
+          "phrase-C-stored-22050.wav": {
+            "bytes": 173504,
+            "sha256": "2091757b39ef988a1313d45b93cd11f2dda436478306271cfe0095af88bd8928"
+          },
+          "phrase-C.adpcm": {
+            "bytes": 49584,
+            "sha256": "57984067e95a20084e0970bba3ca5871a438e5d707306dd5a4a211e4027c3ed0"
+          }
+        }
+      }
+    ],
+    "historical_decoder_estimates_not_exact_target": true,
+    "exact_target_correction": {
+      "source_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/generated-final/corrected-frozen2048/report.json",
+      "bytes": 7284,
+      "sha256": "46fafe132af8c194886c0f644207f5931a4e027ca3d3b1f79016daa71aba237a"
+    },
+    "decoder_correction_limit": "Original2048 decoder/Gaussian estimates used the shared encoder-model decoder; read the separate corrected frozen2048 evidence, not these historical labels, for exact target-decoder diagnostics. Frozen original outputs were not changed."
+  },
+  "limits": [
+    "Extraction of already-local finite evidence; no tests rerun by inventory preparation.",
+    "No original game/BIOS bytes, waveform data, score/control arrays or executable patch words supplied.",
+    "Host/model/build results are not actual allocation/lifetime/audio/listening or whole-F acceptance."
+  ]
+}

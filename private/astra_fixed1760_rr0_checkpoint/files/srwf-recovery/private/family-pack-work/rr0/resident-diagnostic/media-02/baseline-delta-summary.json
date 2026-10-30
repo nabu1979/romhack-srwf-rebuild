@@ -1,0 +1,25 @@
+{
+  "status": "PASS_CORRECTED_MEDIA_BASELINE_SCOPE_DELTA_EMITTED_VERIFIED",
+  "old_failed_image_sha256": "8180cce7e85e1ded577e0b0bf3bbaa460434d1a3c95fe305d3a11344756be71b",
+  "old_failed_media_preserved": true,
+  "new_core_sha256": "98426cc26850d3aa252edc83ef388bf6c89eab2777d0240277e08b4ae688f3d5",
+  "new_expected_image_sha256": "76094dbf294974149583cda18744c92591f6d52e3bc5bf55ca9b559a243d662c",
+  "same_hook_addresses_preimages": true,
+  "native_scalar_count": 33,
+  "total_scalar_count": 34,
+  "index_words": 160,
+  "same_selected_archive_bank_bytes": true,
+  "same_archive_byte_identity": true,
+  "same_mapping": true,
+  "same_owned_extents_and_layout": true,
+  "all_other_native_payloads_preserved": true,
+  "unchanged_disk_executable": true,
+  "unchanged_cdda_and_final_gap": true,
+  "changed_owned_sectors": 5958,
+  "limits": [
+    "Core only approved narrow ENVXread-certificate object delta; dependent linked addresses/loadercontracts naturally relocate",
+    "No actual normalboot/decoder/audio/WCET acceptance",
+    "No original raw/cue/failedmedia overwrite; no GUI performed by this worker"
+  ],
+  "new_actual_image_sha256": "76094dbf294974149583cda18744c92591f6d52e3bc5bf55ca9b559a243d662c"
+}

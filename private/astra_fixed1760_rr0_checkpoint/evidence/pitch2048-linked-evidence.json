@@ -1,0 +1,63 @@
+{
+  "schema": "srwf-source-only-evidence-extract-v1",
+  "status": "LOCAL_PROPOSAL_NOT_PUBLICATION_CANDIDATE",
+  "provenance": {
+    "source_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/linked-diagnostic-v1/build.json",
+    "bytes": 13647,
+    "sha256": "1d90b8869937e61755ced7e8fc2101b1b28ecb5856fa9892776142b213129849"
+  },
+  "source_report_not_included": true,
+  "omitted": [
+    "Symbol/address tables, route event indices and staged VAB structure",
+    "All generated C/profile/score/bank/object/executable files"
+  ],
+  "claims": {
+    "status": "PRIVATE_LINKED_NOT_RUNTIME_OR_MEDIA_VALIDATED",
+    "candidate_identity": "0f8bfe42bfeeea7fdb12a5edd08598837d5787e1837a00d6c3a6e4db2ec23e1e",
+    "identity_spec": {
+      "kind": "fixed3_private_diagnostic_not_canonical",
+      "canonical_parent": "2dd3eeb16d760df89f6ec44a3d83c34d2bebd87aefbfb52acd5c7a0b1ece56ab",
+      "waveform_identity": "b114a6299e6ba3781b3729fba9efd61eb17982ac2c1f21161b493051e8b489ce",
+      "route_plan_sha256": "42d5ece051e233968bb46b2dfd09530d00697ce41efba2be93041863caf059d5",
+      "source_sha256": {
+        "route_plan.py": "485a3113443b6d4a4647abd44d93ca859cd1c693b26a0abb2d4ae2f0166ec852",
+        "vab_stage.py": "b8a801e4ddb702cdb961f38bac950a80f49f6b243fed9773c9f2decd89ffe57a",
+        "derive_profile.py": "c9dbdb6f5dd8e830b92374437ae8bfa497eceea1c2b78b91b8bd09846f87de34",
+        "build_diagnostic.py": "d2859a3e9731b42259cc3bf6831260436924aba6fa2e2916006b010570d3c0f8"
+      },
+      "first_sha256": "a11008ff986a37b6325ad9a46a7834980e1edf1dc1a560d90a3d896e6cf8c5d5",
+      "steady_sha256": "e3b1c2250cf0363f8a8a9bb47e012f56b4321b6094b438a05ac3a3e7623e9a12",
+      "metadata_sha256": "bc414c6357559fb353c367e4c89f7209f4a5d20d7bf74db34308ee1263a27923",
+      "profile_sha256": "a828da33cd37303c18e31eb85da0e4eee9bf477a89f9c24de72491ebb4e229a8",
+      "vh_sha256": "b4320bf2704c5e61f5974cc994e838673cb32eb772ed159b15be8f11a33dbc7d",
+      "vb_sha256": "d78ee5101d25ec276dc3ff12d23e7c7d6694752bb3dd086f14b16fc01061e65d",
+      "baseline_linker_sha256": "c628a60576599b40b33abbf07cf3af84957a458f5c383b5b2ef392b3c7b51df6"
+    },
+    "descriptor_records": [
+      7,
+      8,
+      9,
+      14,
+      61
+    ],
+    "generic_driver_unchanged": true,
+    "unchanged_objects_verified": 35,
+    "resident_bytes": 370688,
+    "resident_sha256": "2df7bb3bd2a5e8dd50716cae2bd1a7ea6b06d35c96950f7d1e7533cb6b18f619",
+    "elf_sha256": "3495682e27249dabf87e15aa4ae8fc3be9fe02ef2778c2dddc6f5e20ec562805",
+    "immutable_bytes": 269788,
+    "phrase_manifest_sha256": "9f758d63ce63bc2158fc10379a09429608b5f9ad9fc7e0015f44b064ae0e5b43",
+    "limits": [
+      "Private link only, not loader/allocator/voice/audio or GUI qualification.",
+      "One bounded record14 chosen-phase 22.05k approximation, not whole-F or default adoption.",
+      "Original sample bank retained; intended SE/reverb coexistence still requires proof."
+    ],
+    "route_rewrites_sha256": "8c01cd5e639375b586df58b999e56fcfe15c54d73198dde2ba12bab364303dcd",
+    "bank_evidence_sha256": "42a262ecd8db806359b3c6b13be2f563491168182da7b17db21c1198a8bf5e01"
+  },
+  "limits": [
+    "Extraction of already-local finite evidence; no tests rerun by inventory preparation.",
+    "No original game/BIOS bytes, waveform data, score/control arrays or executable patch words supplied.",
+    "Host/model/build results are not actual allocation/lifetime/audio/listening or whole-F acceptance."
+  ]
+}

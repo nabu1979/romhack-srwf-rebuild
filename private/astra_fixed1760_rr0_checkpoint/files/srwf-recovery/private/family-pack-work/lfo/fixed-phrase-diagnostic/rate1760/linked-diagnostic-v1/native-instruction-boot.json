@@ -1,0 +1,17 @@
+{
+  "status": "PASS_ACTUAL_LINKED_INIT_IN_SYNTHETIC_VM",
+  "calls": [
+    {
+      "entry": "srwf_psf_init",
+      "result": 1,
+      "instructions": 59208450,
+      "seconds": 127.23,
+      "sp_mod8": 4
+    }
+  ],
+  "sha256": "5ffdbd8f1c27ec8ae9fc4c252ed25fc74ea3b8973fb69a80930d27f6744e4dfa",
+  "limitations": [
+    "Synthetic MIPS-I interpreter not emulator/hardware",
+    "Boot init only; lifecycle/audio separate"
+  ]
+}

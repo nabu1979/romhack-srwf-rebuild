@@ -1,0 +1,87 @@
+{
+  "status": "EMITTED_ONE_PRIVATE_VERIFIED_NOT_BOOTED",
+  "image_name": "SRWF_RR0_record9_SoundTestNo16_private.bin",
+  "cue_name": "SRWF_RR0_record9_SoundTestNo16_private.cue",
+  "media_sha256": "8180cce7e85e1ded577e0b0bf3bbaa460434d1a3c95fe305d3a11344756be71b",
+  "cue_sha256": "247dab2f84574765b33bf6fb905f794bf547bdc7dd22b6571e1461c49fb2d77b",
+  "raw_bytes": 536406528,
+  "source_raw_sha256": "4cba0996b97c40d0602019dfb1730697b0461388946d2270603c4efd2e385b25",
+  "source_executable_sha256": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d",
+  "displayed_route": {
+    "soundtest_no": 16,
+    "cursor": 15,
+    "logical": 7,
+    "archive": 7,
+    "source_record": 9,
+    "old_family_No20_archive16_not_used": true
+  },
+  "resident_template_sha256": "d95582aac360f8b537f6f4ec6bbfcd7a1e18ff4c1f31a3e65248521748820c74",
+  "resident_bound_sha256": "85234268e647565831ede08fe88f9cfb624dd448f54a1355784cd9ff7da0ef6a",
+  "wrapper_sha256": "8658d412e86150fed6e7ad1d55f34b7c5a4cead4ec5eaad0e46969e698ac7b61",
+  "wrapper_bytes": 38912,
+  "wrapper_code_data_bytes": 3092,
+  "native_scalar_patches": 33,
+  "total_scalar_patches": 34,
+  "index_words": 160,
+  "bank": {
+    "record": 9,
+    "vb_bytes": 110704,
+    "vh_bytes": 12832,
+    "sample_adpcm_sha256": "102c6205f33c5d7196062581e6dadb71621878d3ee83718606e68c34a1d446e3",
+    "staged_vh_sha256": "c3bd155930d378f29f261a2500ae9eb9515364bd211fbabf9decc2c11fa253da",
+    "capability": "owned-natural-completion-v1"
+  },
+  "layout": {
+    "bgm_extent": [
+      1330,
+      8031
+    ],
+    "bgm_directory_bytes": 13722844,
+    "fcore_extent": [
+      214283,
+      214395
+    ],
+    "fcore_directory_bytes": 229376,
+    "original_bgm_extent": [
+      1330,
+      8084
+    ],
+    "remaining_tail_sectors": 53,
+    "wrapper_extent": [
+      214264,
+      214283
+    ],
+    "verified_blank_span": [
+      214264,
+      214413
+    ],
+    "preserved_blank_after_core": [
+      214395,
+      214413
+    ],
+    "other_file_lbas_unchanged": true,
+    "track2_lba_unchanged": true,
+    "requires_explicit_directory_rewrite": true,
+    "media_emitted": false,
+    "scope": "FCORE and wrapper share ONLY the inherited authenticated blank span; no arbitrary free-sector scan"
+  },
+  "changed_sector_count": 5958,
+  "all_emitted_sectors_readback_equal": true,
+  "original_inputs_unchanged": true,
+  "original_executable_byte_identical": true,
+  "unselected_PS_archive_payloads_byte_identical": true,
+  "cdda_and_final_gap_byte_identical": true,
+  "loader_case_count": 19,
+  "normal_boot_tested": false,
+  "source_only_report": true,
+  "excluded_private_fields": [
+    "Raw image, archive, VH/VB/profile/score assets",
+    "Original640-byte index preimage hex and full boot contract remain private in emission/preparation reports"
+  ],
+  "limits": [
+    "Only local private preparation; one explicit SS9 technical replacement, no formal music mapping",
+    "No original raw/executable/audio/input edits",
+    "Loader/native actual normal boot/audio/setting/counter approval remains separate",
+    "No export/upload/GUI/production adoption"
+  ]
+}

@@ -1,0 +1,106 @@
+--- base
++++ result
+@@ -22,12 +22,40 @@
+  }
+  return 0;
+ }
++static int released_same_bank(struct rra_adapter*a,unsigned v){
++ struct snv_binding*n=a->layer->native;const struct srt_token*t=&a->slots[v].released;struct srt_token copy;const uint8_t*r;unsigned i;
++ if(!t->valid||t->voice!=v)return 0;
++ r=n->shadow->records+54*v;
++ /* Read-only quiescence certificate, NOT tail-write authority. Authenticated
++  * native Flush copies current hardware ENVX into record halfword+6 on every
++  * voice, so it may evolve nonzero->different-nonzero during normal Release.
++  * Allocator/Flush age uses+2. Ignore ONLY these two bookkeeping halfwords;
++  * all original strict srt bytes/epochs/metadata/pointers still match. Actual
++  * synchronized hardware ENVX0 remains mandatory after consumed KOFF and >=8
++  * qualified samples; this certificate alone NEVER grants writes or bank free. */
++ copy=*t;for(i=2;i<4;i++)copy.record[i]=r[i];for(i=6;i<8;i++)copy.record[i]=r[i];
++ return srt_owned_locked(n->epochs,n->shadow,n->masks,&copy);
++}
+ int rra_init(struct rra_adapter*a,struct sln_adapter*l,struct rra_io io,uint32_t bank){
+  unsigned i;if(!a||!l||!l->bound||l->fault||l->unresolved||!l->native||!bank||!io.read16||!io.read32||!io.stamp)return -1;
+  for(i=0;i<24;i++)if(l->notes[i].live||l->tails[i].token.valid)return -1;
+  if(sln_tail_mode(l,1))return -1;
+  zero(a,sizeof *a);a->layer=l;a->io=io;a->bank_generation=bank;a->pinned=1;return 0;
+ }
++int rra_commit_owned_locked(struct rra_adapter*a,uint32_t note){
++ unsigned v;struct snv_binding*n;struct rra_slot*s;
++ if(!a||!a->pinned||!note)return -1;
++ n=a->layer->native;
++ for(v=0;v<24;v++)if(n->valid[v]&&n->notes[v].note==note)break;
++ if(v==24||!svl_owned(n->epochs,n->notes[v])||!svs_owned(n->shadow,n->session,v,note)||!live_note(a->layer,note)){a->unknown_force=1;return -1;}
++ s=&a->slots[v];
++ /* A newly authenticated same-bank owned assignment may supersede a prior
++  * same-physical-voice hazard. Bank stays pinned; latest own Stop must quiet it.
++  * No permission is inferred for foreign/unobserved allocator reassignment. */
++ if(s->tracked){s->gate.phase=RRN_STALE;s->tracked=0;}
++ s->force_pending=s->koff_consumed=0;a->dirty_mask|=1u<<v;return 0;
++}
++int rra_bank_ready(const struct rra_adapter*a){unsigned v;if(!a||!a->pinned||a->unknown_force||a->dirty_mask)return 0;for(v=0;v<24;v++)if(a->slots[v].tracked||a->slots[v].force_pending)return 0;return 1;}
+ int rra_track_locked(struct rra_adapter*a,uint32_t note,uint32_t certificate,unsigned policy){
+  unsigned v;struct snv_binding*n;struct rrn_identity t;struct rra_slot*s;
+  if(!a||!a->pinned)return -1;
+@@ -81,7 +109,7 @@
+  /* Capture force KOFF separately; never mistake Stop return or Close for silence. */
+  for(v=0;v<24;v++)if(a->slots[v].force_pending&&!a->slots[v].koff_consumed){
+   struct rra_slot*s=&a->slots[v];uint32_t bit=1u<<v;
+-  if(a->koff_seen&&!a->emit_bad&&direct(a)&&(a->emitted_koff&bit)&&!(a->emitted&bit)&&srt_owned_locked(n->epochs,n->shadow,n->masks,&s->released)){
++  if(a->koff_seen&&!a->emit_bad&&direct(a)&&(a->emitted_koff&bit)&&!(a->emitted&bit)&&released_same_bank(a,v)){
+    if(wait_consumed(a,bit,bit,&budget)){stamp=a->io.stamp(a->io.context);if(stamp.source!=RRN_TIMER2_CPU_MAX)stamp.qualified=0;rrn_clock_begin(&s->release_clock,stamp);s->koff_consumed=1;}
+   }
+  }
+@@ -102,7 +130,7 @@
+  if(force){
+   count(&a->forces);s->force_pending=1;s->koff_consumed=0;s->released=a->layer->tails[v].token;
+   if(!s->released.valid){a->failed=1;count(&a->errors);}
+- }else count(&a->releases);
++ }else{count(&a->releases);a->dirty_mask&=~(1u<<v);}
+  s->tracked=0;return 0;
+ }
+ void rra_gate(void*context,uint32_t generation,uint32_t note){
+@@ -112,8 +140,7 @@
+   int rc=rrn_request_gate(&a->slots[v].gate,a->slots[v].serial,a->slots[v].gate.identity,owned(a,v));
+   if(rc==RRN_NO_AUTHORITY){a->unknown_force=1;a->slots[v].tracked=0;}else if(rc){a->failed=1;count(&a->errors);}unlock(a,cookie);return;
+  }
+- if(live_note(a->layer,note))a->unknown_force=1;
+- sln_off(a->layer,generation,note);unlock(a,cookie);
++ (void)rra_force_off(a,generation,note);unlock(a,cookie);
+ }
+ int rra_service(struct rra_adapter*a){
+  unsigned v;int cookie,rc=0;uint32_t x,on,off;struct rrn_stamp stamp;
+@@ -129,9 +156,9 @@
+   else if(action==RRN_ERROR){a->failed=1;count(&a->errors);rc=-1;}
+  }
+  for(v=0;v<24;v++)if(a->slots[v].force_pending&&a->slots[v].koff_consumed){
+-  struct rra_slot*s=&a->slots[v];struct snv_binding*n=a->layer->native;uint32_t bit=1u<<v;
+-  if(!srt_owned_locked(n->epochs,n->shadow,n->masks,&s->released)){a->failed=1;count(&a->errors);rc=-1;continue;}
+-  if(rrn_clock_observe(&s->release_clock,stamp)>=8&&s->release_clock.valid&&!(on&bit)&&!(off&bit)&&!(pending(a)&bit)&&!(pending_off(a)&bit)&&!(a->io.read16(a->io.context,0x1f801daau)&0x40u)&&a->io.read16(a->io.context,0x1f801c0cu+16*v)==0)s->force_pending=0;
++  struct rra_slot*s=&a->slots[v];uint32_t bit=1u<<v;
++  if(!released_same_bank(a,v)){a->failed=1;count(&a->errors);rc=-1;continue;}
++  if(rrn_clock_observe(&s->release_clock,stamp)>=8&&s->release_clock.valid&&!(on&bit)&&!(off&bit)&&!(pending(a)&bit)&&!(pending_off(a)&bit)&&!(a->io.read16(a->io.context,0x1f801daau)&0x40u)&&a->io.read16(a->io.context,0x1f801c0cu+16*v)==0){s->force_pending=0;a->dirty_mask&=~bit;}
+  }
+  unlock(a,cookie);return rc;
+ }
+@@ -139,8 +166,19 @@
+  unsigned v;int cookie,rc=0;if(!a||!a->pinned||g!=a->layer->generation)return -1;
+  cookie=locked(a);
+  for(v=0;v<24;v++)if(a->slots[v].tracked&&a->slots[v].gate.identity.note==note){rc=release_locked(a,v,1);unlock(a,cookie);return rc;}
+- if(live_note(a->layer,note))a->unknown_force=1;
+- sln_off(a->layer,g,note);if(live_note(a->layer,note))rc=-1;unlock(a,cookie);return rc;
++ {
++  struct snv_binding*n=a->layer->native;unsigned budget=0;int drained=0;
++  for(v=0;v<24;v++)if(n->valid[v]&&n->notes[v].note==note)break;
++  if(v<24&&svl_owned(n->epochs,n->notes[v])&&svs_owned(n->shadow,n->session,v,note)&&live_note(a->layer,note)){
++   /* Empty hardware KON before queueing KOFF removes KOFF-before-KON restart
++    * ambiguity for general non-RR0 voices without claiming their onset identity. */
++   drained=direct(a)&&wait_consumed(a,1u<<v,0,&budget);
++   sln_off(a->layer,g,note);rc=live_note(a->layer,note)?-1:0;
++   if(!rc){struct rra_slot*s=&a->slots[v];s->released=a->layer->tails[v].token;s->force_pending=1;s->koff_consumed=0;a->dirty_mask|=1u<<v;count(&a->forces);if(!drained||!s->released.valid)a->unknown_force=1;}
++   else a->unknown_force=1;
++  }else{if(live_note(a->layer,note))a->unknown_force=1;sln_off(a->layer,g,note);if(live_note(a->layer,note))rc=-1;}
++ }
++ unlock(a,cookie);return rc;
+ }
+ int rra_pause(struct rra_adapter*a,uint32_t g){
+  unsigned i;int rc=0,cookie;if(!a||!a->pinned||g!=a->layer->generation)return -1;

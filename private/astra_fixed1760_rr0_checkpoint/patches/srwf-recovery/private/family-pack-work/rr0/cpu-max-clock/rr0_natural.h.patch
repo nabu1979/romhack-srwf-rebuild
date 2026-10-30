@@ -1,0 +1,40 @@
+--- base
++++ result
+@@ -7,24 +7,35 @@
+  * as proof that a supplied ownership or post-Flush statement is true.
+  */
+ struct rrn_identity { uint64_t epoch,note; uint32_t session,bank_generation,sample_certificate; uint8_t voice; };
+-/* qualified means an externally authenticated pinned core at CPU100%, timer1
++/* For HBLANK, qualified means an externally authenticated pinned core at CPU100%, timer1
+  * MODE0x100 and zero-only COUNT resets. domain is nonzero and must change on
+  * EVERY timing-affecting GPU/timer/config write, not just when sampled GPUSTAT
+  * differs. Sampling equal endpoints cannot rule out ABA writes. Lack of such
+  * an observer means qualified MUST be zero. No read of timer MODE is needed.
+  */
+-enum rrn_clock_source { RRN_HBLANK=1, RRN_OWNED_TIMER2_DIV8=2 };
++enum rrn_clock_source { RRN_HBLANK=1, RRN_OWNED_TIMER2_DIV8=2, RRN_TIMER2_CPU_MAX=3 };
+ /* For OWNED_TIMER2_DIV8, domain is the exclusive lease epoch and qualification
+  * requires no sync/target reset and only zero COUNT resets. GPU timing is not
+  * relevant. Reads are synchronized; wraps/decreases earn zero, never modulo
+  * unwrap. Thus this lower bound does not assume a maximum observation gap.
+  * Caller must not qualify an unowned timer or continue after lease invalidation.
+  */
++/* TIMER2_CPU_MAX is a distinct, opt-in read-only candidate: CPU100%, pinned
++ * counter/SPU clock units, ordered fresh COUNT reads, no forward COUNT writes.
++ * domain is a configuration/run continuity identity, NOT a timer ownership lease.
++ * /1 or /8 mode, ordinary zero resets, downward COUNT writes and stops are
++ * allowed. No MODE read, IRQ or timer write is required. Qualification must
++ * separately establish software-writer scope and invalidate load/config mismatch.
++ * TARGET writes are qualified only via authenticated MODE-clear-before-TARGET
++ * APIs, or a separate proof of read-visible target-hold semantics. Arithmetic
++ * alone never proves native ownership, exact post-Flush KON or bank lifetime.
++ */
+ struct rrn_stamp { uint32_t domain; uint16_t count; uint8_t qualified,source; };
+ struct rrn_clock { uint32_t domain,elapsed_lower; uint16_t previous; uint8_t valid,source; };
+ /* Mathematical elapsed lower bound under the documented interval preconditions. */
+ uint32_t rrn_interval_lower(uint16_t previous,uint16_t current);
+ uint32_t rrn_timer2_lower(uint16_t previous,uint16_t current);
++uint32_t rrn_timer2_cpu_max_lower(uint16_t previous,uint16_t current);
+ void rrn_clock_begin(struct rrn_clock *,struct rrn_stamp);
+ /* A domain change/unqualified interval discards credit and rebaselines. */
+ uint32_t rrn_clock_observe(struct rrn_clock *,struct rrn_stamp);

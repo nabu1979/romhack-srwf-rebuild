@@ -1,0 +1,33 @@
+--- base
++++ result
+@@ -118,3 +118,30 @@
+  }
+  leave(c);
+ }
++
++/* Per-physical-current-epoch read-only proof, not an allocation/reset API.
++ * A different observed assignment invalidates only the old WRITE token. The
++ * old bank stays pinned until this independent proof observes current OFF. */
++static struct {
++ struct rrn_clock clock;
++ uint64_t epoch;
++ uint32_t on,off;
++ uint16_t owner,vab;
++ uint8_t baseline;
++} reassigned[24];
++int rbg_reassigned_quiet_locked(unsigned v,uint64_t old_epoch){
++ uint32_t bit,r,on,off;uint64_t ep;struct rrn_stamp s;
++ if(!rbg_diagnostics.bound||v>=24||!old_epoch)return 0;
++ ep=rbg_epochs->slots[v].epoch;bit=1u<<v;r=RECORDS+54*v;
++ if(ep<=old_epoch||rbg_diagnostics.producer_fault||rbg_epochs->poisoned||!direct()||(r16(0x1f801daau)&0x40u))goto wait;
++ sync_spu();on=pair(0x80150a80u)|pair(0x1f801d88u);off=pair(0x80151188u)|pair(0x1f801d8cu);
++ if((on|off)&bit||off_epoch[v]!=ep||!off_serial[v]||off_serial[v]<=on_serial[v]||byte(r+29)||r16(r)||r16(r+4)||r16(r+30)||r16(r+42))goto wait;
++ s=stamp();
++ if(!reassigned[v].baseline||reassigned[v].epoch!=ep||reassigned[v].on!=on_serial[v]||reassigned[v].off!=off_serial[v]||reassigned[v].owner!=r16(r+16)||reassigned[v].vab!=r16(r+24)){
++  reassigned[v].epoch=ep;reassigned[v].on=on_serial[v];reassigned[v].off=off_serial[v];reassigned[v].owner=r16(r+16);reassigned[v].vab=r16(r+24);
++  rrn_clock_begin(&reassigned[v].clock,s);reassigned[v].baseline=reassigned[v].clock.valid;return 0;
++ }
++ if(rrn_clock_observe(&reassigned[v].clock,s)<8||!reassigned[v].clock.valid)return 0;
++ return r16(0x1f801c0cu+16*v)==0;
++ wait:reassigned[v].baseline=0;return 0;
++}

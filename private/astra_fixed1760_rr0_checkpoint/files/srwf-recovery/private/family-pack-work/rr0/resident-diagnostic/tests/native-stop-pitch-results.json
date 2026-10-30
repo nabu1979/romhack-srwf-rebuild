@@ -1,0 +1,284 @@
+{
+  "status": "PASS_NEGATIVE_NATIVE_STOP_PITCH_ZERO_ASSUMPTION",
+  "cases": [
+    {
+      "owner": 0,
+      "key": 36,
+      "sequence_close": false,
+      "record_pitch_zero": true,
+      "shadow_pitch_unchanged_nonzero": true,
+      "hardware_pitch_unchanged_nonzero": true,
+      "next_Flush_pitch_writes": 0
+    },
+    {
+      "owner": 0,
+      "key": 36,
+      "sequence_close": true,
+      "record_pitch_zero": true,
+      "shadow_pitch_unchanged_nonzero": true,
+      "hardware_pitch_unchanged_nonzero": true,
+      "next_Flush_pitch_writes": 0
+    },
+    {
+      "owner": 0,
+      "key": 60,
+      "sequence_close": false,
+      "record_pitch_zero": true,
+      "shadow_pitch_unchanged_nonzero": true,
+      "hardware_pitch_unchanged_nonzero": true,
+      "next_Flush_pitch_writes": 0
+    },
+    {
+      "owner": 0,
+      "key": 60,
+      "sequence_close": true,
+      "record_pitch_zero": true,
+      "shadow_pitch_unchanged_nonzero": true,
+      "hardware_pitch_unchanged_nonzero": true,
+      "next_Flush_pitch_writes": 0
+    },
+    {
+      "owner": 0,
+      "key": 72,
+      "sequence_close": false,
+      "record_pitch_zero": true,
+      "shadow_pitch_unchanged_nonzero": true,
+      "hardware_pitch_unchanged_nonzero": true,
+      "next_Flush_pitch_writes": 0
+    },
+    {
+      "owner": 0,
+      "key": 72,
+      "sequence_close": true,
+      "record_pitch_zero": true,
+      "shadow_pitch_unchanged_nonzero": true,
+      "hardware_pitch_unchanged_nonzero": true,
+      "next_Flush_pitch_writes": 0
+    },
+    {
+      "owner": 1,
+      "key": 36,
+      "sequence_close": false,
+      "record_pitch_zero": true,
+      "shadow_pitch_unchanged_nonzero": true,
+      "hardware_pitch_unchanged_nonzero": true,
+      "next_Flush_pitch_writes": 0
+    },
+    {
+      "owner": 1,
+      "key": 36,
+      "sequence_close": true,
+      "record_pitch_zero": true,
+      "shadow_pitch_unchanged_nonzero": true,
+      "hardware_pitch_unchanged_nonzero": true,
+      "next_Flush_pitch_writes": 0
+    },
+    {
+      "owner": 1,
+      "key": 60,
+      "sequence_close": false,
+      "record_pitch_zero": true,
+      "shadow_pitch_unchanged_nonzero": true,
+      "hardware_pitch_unchanged_nonzero": true,
+      "next_Flush_pitch_writes": 0
+    },
+    {
+      "owner": 1,
+      "key": 60,
+      "sequence_close": true,
+      "record_pitch_zero": true,
+      "shadow_pitch_unchanged_nonzero": true,
+      "hardware_pitch_unchanged_nonzero": true,
+      "next_Flush_pitch_writes": 0
+    },
+    {
+      "owner": 1,
+      "key": 72,
+      "sequence_close": false,
+      "record_pitch_zero": true,
+      "shadow_pitch_unchanged_nonzero": true,
+      "hardware_pitch_unchanged_nonzero": true,
+      "next_Flush_pitch_writes": 0
+    },
+    {
+      "owner": 1,
+      "key": 72,
+      "sequence_close": true,
+      "record_pitch_zero": true,
+      "shadow_pitch_unchanged_nonzero": true,
+      "hardware_pitch_unchanged_nonzero": true,
+      "next_Flush_pitch_writes": 0
+    },
+    {
+      "owner": 2,
+      "key": 36,
+      "sequence_close": false,
+      "record_pitch_zero": true,
+      "shadow_pitch_unchanged_nonzero": true,
+      "hardware_pitch_unchanged_nonzero": true,
+      "next_Flush_pitch_writes": 0
+    },
+    {
+      "owner": 2,
+      "key": 36,
+      "sequence_close": true,
+      "record_pitch_zero": true,
+      "shadow_pitch_unchanged_nonzero": true,
+      "hardware_pitch_unchanged_nonzero": true,
+      "next_Flush_pitch_writes": 0
+    },
+    {
+      "owner": 2,
+      "key": 60,
+      "sequence_close": false,
+      "record_pitch_zero": true,
+      "shadow_pitch_unchanged_nonzero": true,
+      "hardware_pitch_unchanged_nonzero": true,
+      "next_Flush_pitch_writes": 0
+    },
+    {
+      "owner": 2,
+      "key": 60,
+      "sequence_close": true,
+      "record_pitch_zero": true,
+      "shadow_pitch_unchanged_nonzero": true,
+      "hardware_pitch_unchanged_nonzero": true,
+      "next_Flush_pitch_writes": 0
+    },
+    {
+      "owner": 2,
+      "key": 72,
+      "sequence_close": false,
+      "record_pitch_zero": true,
+      "shadow_pitch_unchanged_nonzero": true,
+      "hardware_pitch_unchanged_nonzero": true,
+      "next_Flush_pitch_writes": 0
+    },
+    {
+      "owner": 2,
+      "key": 72,
+      "sequence_close": true,
+      "record_pitch_zero": true,
+      "shadow_pitch_unchanged_nonzero": true,
+      "hardware_pitch_unchanged_nonzero": true,
+      "next_Flush_pitch_writes": 0
+    },
+    {
+      "owner": 3,
+      "key": 36,
+      "sequence_close": false,
+      "record_pitch_zero": true,
+      "shadow_pitch_unchanged_nonzero": true,
+      "hardware_pitch_unchanged_nonzero": true,
+      "next_Flush_pitch_writes": 0
+    },
+    {
+      "owner": 3,
+      "key": 36,
+      "sequence_close": true,
+      "record_pitch_zero": true,
+      "shadow_pitch_unchanged_nonzero": true,
+      "hardware_pitch_unchanged_nonzero": true,
+      "next_Flush_pitch_writes": 0
+    },
+    {
+      "owner": 3,
+      "key": 60,
+      "sequence_close": false,
+      "record_pitch_zero": true,
+      "shadow_pitch_unchanged_nonzero": true,
+      "hardware_pitch_unchanged_nonzero": true,
+      "next_Flush_pitch_writes": 0
+    },
+    {
+      "owner": 3,
+      "key": 60,
+      "sequence_close": true,
+      "record_pitch_zero": true,
+      "shadow_pitch_unchanged_nonzero": true,
+      "hardware_pitch_unchanged_nonzero": true,
+      "next_Flush_pitch_writes": 0
+    },
+    {
+      "owner": 3,
+      "key": 72,
+      "sequence_close": false,
+      "record_pitch_zero": true,
+      "shadow_pitch_unchanged_nonzero": true,
+      "hardware_pitch_unchanged_nonzero": true,
+      "next_Flush_pitch_writes": 0
+    },
+    {
+      "owner": 3,
+      "key": 72,
+      "sequence_close": true,
+      "record_pitch_zero": true,
+      "shadow_pitch_unchanged_nonzero": true,
+      "hardware_pitch_unchanged_nonzero": true,
+      "next_Flush_pitch_writes": 0
+    },
+    {
+      "owner": 4,
+      "key": 36,
+      "sequence_close": false,
+      "record_pitch_zero": true,
+      "shadow_pitch_unchanged_nonzero": true,
+      "hardware_pitch_unchanged_nonzero": true,
+      "next_Flush_pitch_writes": 0
+    },
+    {
+      "owner": 4,
+      "key": 36,
+      "sequence_close": true,
+      "record_pitch_zero": true,
+      "shadow_pitch_unchanged_nonzero": true,
+      "hardware_pitch_unchanged_nonzero": true,
+      "next_Flush_pitch_writes": 0
+    },
+    {
+      "owner": 4,
+      "key": 60,
+      "sequence_close": false,
+      "record_pitch_zero": true,
+      "shadow_pitch_unchanged_nonzero": true,
+      "hardware_pitch_unchanged_nonzero": true,
+      "next_Flush_pitch_writes": 0
+    },
+    {
+      "owner": 4,
+      "key": 60,
+      "sequence_close": true,
+      "record_pitch_zero": true,
+      "shadow_pitch_unchanged_nonzero": true,
+      "hardware_pitch_unchanged_nonzero": true,
+      "next_Flush_pitch_writes": 0
+    },
+    {
+      "owner": 4,
+      "key": 72,
+      "sequence_close": false,
+      "record_pitch_zero": true,
+      "shadow_pitch_unchanged_nonzero": true,
+      "hardware_pitch_unchanged_nonzero": true,
+      "next_Flush_pitch_writes": 0
+    },
+    {
+      "owner": 4,
+      "key": 72,
+      "sequence_close": true,
+      "record_pitch_zero": true,
+      "shadow_pitch_unchanged_nonzero": true,
+      "hardware_pitch_unchanged_nonzero": true,
+      "next_Flush_pitch_writes": 0
+    }
+  ],
+  "case_count": 30,
+  "executable_sha256": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d",
+  "source_sha256": "6375097a70702538a29cab3c36d13837501bb8e5dbf3ff394cc700a9c6dcfc66",
+  "conclusion": "Native Stop and SeqClose do not zero committed SPU pitch. PITCH0-only quiescence cannot establish ordinary bank-close liveness.",
+  "limits": [
+    "Original native instructions on synthetic8MiBRAM and register-map SPU, not emulator audio",
+    "No cycle, ADPCM decoder, native release-completion or bank-safe certificate",
+    "Report contains only hashes/counts/booleans and synthetic fixture identities"
+  ]
+}

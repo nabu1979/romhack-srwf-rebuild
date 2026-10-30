@@ -1,0 +1,18 @@
+{
+  "status": "FROZEN_ARTIFACTS_UNCHANGED_AFTER_CAUSAL_FIX",
+  "manifest_checks": [
+    {
+      "root": "resident-diagnostic",
+      "files": 69,
+      "drift": []
+    },
+    {
+      "root": "flush-consumption",
+      "files": 25,
+      "drift": []
+    }
+  ],
+  "failed_media_sha256": "8180cce7e85e1ded577e0b0bf3bbaa460434d1a3c95fe305d3a11344756be71b",
+  "failed_cue_sha256": "247dab2f84574765b33bf6fb905f794bf547bdc7dd22b6571e1461c49fb2d77b",
+  "new_media_emitted": false
+}

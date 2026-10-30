@@ -1,0 +1,28 @@
+{
+  "status": "PASS_NATIVE_FLUSH_AND_SYNTHETIC_PENDING_ORACLE",
+  "source_sha256": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d",
+  "groups": 9,
+  "voices": 24,
+  "phases": 1536,
+  "exact_emission_cases": 24,
+  "exact_koff_cases": 24,
+  "force_delay_bank_guards": true,
+  "pending_witness_cases": 36864,
+  "adversarial_overwrite_cases": 36840,
+  "flush_minimal_fixture_instructions": 1602,
+  "hook_words": {
+    "0x800fa9bc": "0xc03f732",
+    "0x800fa9c0": "0xb821",
+    "0x800fe088": "0xc03f91e",
+    "0x800fe08c": "0xa22825",
+    "0x800fe0a8": "0xc03f91e",
+    "0x800fe0ac": "0xa22825"
+  },
+  "limits": [
+    "Explicit synthetic MMIO, CPU and SPU event model; not actual emulator execution",
+    "Same-half competing writer adversary is not asserted reachable in supported original F",
+    "1602 is one minimal fixture measurement, not a complete reachable CFG/WCET proof",
+    "No original bytes exported; report contains hashes, hook preimage words and bounded counters only",
+    "No GUI, installation, ROM upload, state/RAM export, pack or production adoption"
+  ]
+}

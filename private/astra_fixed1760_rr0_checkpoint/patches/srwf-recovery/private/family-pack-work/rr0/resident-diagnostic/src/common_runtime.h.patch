@@ -1,0 +1,11 @@
+--- base
++++ result
+@@ -10,6 +10,8 @@
+ int lpr_pause(int);
+ int lpr_master(unsigned,unsigned);
+ void lpr_clock_tick(void);
++void lpr_rr0_service(void);
++void lpr_rr0_main_service(void);
+ void srwf_layer_tick_dispatch(void);
+ const struct lpr_diagnostics *lpr_status(void);
+ const struct lp2_player *lpr_player(void);

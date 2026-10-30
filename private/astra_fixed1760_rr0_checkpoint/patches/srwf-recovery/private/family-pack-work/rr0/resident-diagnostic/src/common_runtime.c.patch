@@ -1,0 +1,70 @@
+--- base
++++ result
+@@ -1,6 +1,8 @@
+ /* F-only static resident integration. The nominal60 callback clock is explicit,
+  * not a measurement of physical SPU time. No new IRQ, Flush, or tempo policy. */
+ #include "common_runtime.h"
++#include "rr0_resident_glue.h"
++#include "resident_bank_internal.h"
+ extern const struct sr_bank technical_bank;
+ extern const struct sr_resident_entry catalog_entries[65];
+ extern const uint8_t __start_srconst[],__stop_srconst[],catalog_build_id[32];
+@@ -36,13 +38,32 @@
+  if(status.bound||status.fault||player.base.selected.pinned){status.busy=0;return LP_BUSY;}
+  r=lp2_start(&workspace,&player,ticket,&technical_bank,e->song,e->assets,1,n,status.at_sample);
+  if(!r)r=sln_tail_mode(&player.base.layer,1);
++ if(!r&&record==9)r=rrd_bind(&player.base.layer,record,player.base.selected.generation);
+  if(!r){status.event_budget=budget;status.record=record;status.quality_flags=player.bridge.quality_flags;}
+  return leave(r);
+ }
+ int lpr_set_bound(int b){if(!status.initialized)return LP_INVALID;if(!b){status.bound=0;return 0;}if(status.busy||status.fault||player.base.fault||!player.base.active||!player.base.selected.pinned||player.base.unbound)return LP_BUSY;status.bound=1;return 0;}
+-int lpr_stop(void){int r=enter();if(r)return r;status.bound=0;if(!player.base.selected.pinned){status.busy=0;return status.fault?LP_FAILED:0;}r=lp2_stop(&player,player.base.selected.generation,status.at_sample);return leave(r);}
++int lpr_stop(void){int r=enter();unsigned i;if(r)return r;status.bound=0;
++ if(!player.base.selected.pinned){status.busy=0;return status.fault&&!(status.record==9&&rrd_status()->stop_requested&&!rrd_held())?LP_FAILED:0;}
++ if(rrd_is_layer(&player.base.layer)){
++  (void)lsp_stop(&player.base.strict,&player.base.clock,player.base.selected.generation);
++  /* slc_stop intentionally calls cancel only once; explicit recovery must still
++   * retry known owned tokens after a previous retained native-stop failure. */
++  rrd_cancel(&player.base.layer,player.base.selected.generation);
++  player.base.active=0;player.base.unbound=1;r=0;
++  if(player.base.layer.bound||player.base.layer.unresolved||player.base.native->fault)r=LP_FAILED;
++  for(i=0;i<24;i++)if(player.base.layer.notes[i].live||player.base.layer.tails[i].token.valid||player.base.native->valid[i])r=LP_FAILED;
++  player.base.stopped=(uint8_t)(r==0);
++  if(!r)rrd_request_stop();
++  /* Historical score/runtime faults stay latched but do not prevent an exact
++   * known-token cleanup/Close retry once actual ownership was reconciled. */
++  if(r<0)status.fault=1;status.busy=0;return r;
++ }
++ r=lp2_stop(&player,player.base.selected.generation,status.at_sample);return leave(r);
++}
+ int lpr_pause(int paused){int r=enter();unsigned i;if(r)return r;if(status.fault||!player.base.selected.pinned)return leave(LP_FAILED);
+- if(paused&&!player.base.paused){for(i=0;i<24;i++)if(player.base.layer.notes[i].live)sln_off(&player.base.layer,player.base.selected.generation,player.base.layer.notes[i].id);
++ if(paused&&!player.base.paused){if(rrd_is_layer(&player.base.layer)){if(rrd_pause(&player.base.layer,player.base.selected.generation))return leave(LP_FAILED);}
++ else for(i=0;i<24;i++)if(player.base.layer.notes[i].live)sln_off(&player.base.layer,player.base.selected.generation,player.base.layer.notes[i].id);
+  if(player.base.layer.fault||player.base.layer.unresolved||player.base.native->fault){player.base.fault=1;return leave(LP_FAILED);}}
+  return leave(lp2_pause(&player,player.base.selected.generation,paused));
+ }
+@@ -66,3 +87,23 @@
+ }
+ const struct lpr_diagnostics*lpr_status(void){return &status;}
+ const struct lp2_player*lpr_player(void){return &player;}
++
++void lpr_rr0_service(void){
++ if(!status.initialized)return;
++ rrd_service();
++ if(rrd_finish_bank()){
++  uint32_t g=player.base.selected.generation;
++  if(sr_release(&player.base.selected,g,1)){status.fault=1;return;}
++  player.base.assets=0;player.base.native=0;
++ }
++}
++
++void lpr_rr0_main_service(void){
++ if(!status.initialized)return;
++ rrd_main_service();
++ if(rrd_finish_bank()){
++  uint32_t g=player.base.selected.generation;
++  if(sr_release(&player.base.selected,g,1)){status.fault=1;return;}
++  player.base.assets=0;player.base.native=0;
++ }
++}

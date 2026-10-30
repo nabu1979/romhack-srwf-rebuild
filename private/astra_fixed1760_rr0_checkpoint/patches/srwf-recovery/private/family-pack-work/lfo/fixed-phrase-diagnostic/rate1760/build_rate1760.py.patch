@@ -1,0 +1,59 @@
+--- base
++++ result
+@@ -6,7 +6,9 @@
+ """
+ from pathlib import Path
+ import argparse, concurrent.futures, hashlib, json, os, struct, subprocess, sys
+-import route_plan as route, vab_stage, derive_profile as derive
++sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
++import route_plan as route, vab_stage, derive_profile as derive, build_diagnostic as parent_build
++import route1760 as rate
+ 
+ P=Path(__file__).resolve().parent;ROOT=route.ROOT;A=route.TOOLS
+ sys.path.insert(0,str(ROOT/'srwf-recovery/private/reconstruction-v5'))
+@@ -24,8 +26,11 @@
+  path=path.resolve();need(P.resolve() in path.parents and path.is_dir(),'private generated input')
+  mbytes=(path/'manifest.json').read_bytes();need(sha(mbytes)==expected_manifest_sha,'manifest file hash')
+  m=json.loads(mbytes);identity=m.pop('identity_sha256');need(sha(canon(m))==identity,'manifest internal identity');m['identity_sha256']=identity
+- need(m['policy']=='record14_three_chosen_phase_full_source_tail_half_rate_diagnostic_v1','policy')
+- need(m['native_pitch']==2048 and m['stored_rate']==22050 and m['source_sha256']==plan['source_sha256'],'policy/source identity')
++ need(m['policy']=='record14_three_chosen_phase_full_source_tail_rate1760_diagnostic_v1','policy')
++ need(m['native_pitch']==1760 and m['resample_ratio']==[55,128] and m['stored_rate']==[2425500,128],'rate identity')
++ need(m['frozen_source_manifest_sha256']=='9f758d63ce63bc2158fc10379a09429608b5f9ad9fc7e0015f44b064ae0e5b43','parent manifest identity')
++ parent,_=parent_build.verify_generated(P.parent/'generated-final',m['frozen_source_manifest_sha256'],route.load())
++ need(parent['identity_sha256']==m['frozen_source_identity'],'parent content identity')
+  for rel,h in m['dependencies_sha256'].items():
+   q=(ROOT/rel).resolve();need(ROOT.resolve() in q.parents and q.is_file() and sha(q.read_bytes())==h,'dependency identity '+rel)
+  clips=[]
+@@ -41,7 +46,7 @@
+  ap=argparse.ArgumentParser();ap.add_argument('--input',type=Path,required=True);ap.add_argument('--manifest-sha256',required=True);ap.add_argument('--out',type=Path,required=True);args=ap.parse_args()
+  out=args.out.resolve();need(P.resolve() in out.parents and not out.exists(),'fresh private output directory')
+  lock=suite.verify_sources();verify_candidate(PRIVATE/'reconstruction-v5/canonical-candidate-v3',CANONICAL)
+- plan=route.load();base=derive.load_base();manifest,clips=verify_generated(args.input,args.manifest_sha256,plan)
++ plan=rate.load();base=derive.load_base();manifest,clips=verify_generated(args.input,args.manifest_sha256,plan)
+  baseline=json.loads((BASE/'build.json').read_text());need(baseline['resident_sha256']=='e13c88e38a85f3c982368a9857fa620bb3858def1f936871927da6e312dac9fe','baseline identity')
+  need(sha((BASE/'FCORE.BIN').read_bytes())==baseline['resident_sha256'],'baseline core bytes')
+  need(sha((BASE/'resident.ld').read_bytes())=='c628a60576599b40b33abbf07cf3af84957a458f5c383b5b2ef392b3c7b51df6','baseline linker identity')
+@@ -51,10 +56,10 @@
+  first,fr=route.rewrite_stream((route.CACHE/'first.sfsc').read_bytes(),'first',plan)
+  steady,sr=route.rewrite_stream((route.CACHE/'steady.sfsc').read_bytes(),'loop',plan)
+  vh,vb,bank=vab_stage.stage((route.CACHE/'staged.vh').read_bytes(),(route.CACHE/'samples.adpcm').read_bytes(),clips,plan)
+- metadata=derive.derive_metadata(base['metadata-14.bin'],plan);profile=derive.derive_profile(base['profile-14.c'],plan)
+- identity_spec={'kind':'fixed3_private_diagnostic_not_canonical','canonical_parent':CANONICAL,
++ metadata=rate.metadata(base['metadata-14.bin'],plan);profile=derive.derive_profile(base['profile-14.c'],plan)
++ identity_spec={'kind':'fixed3_rate1760_private_diagnostic_not_canonical','canonical_parent':CANONICAL,
+    'waveform_identity':manifest['identity_sha256'],'route_plan_sha256':sha(canon(plan)),
+-   'source_sha256':{f:sha((P/f).read_bytes()) for f in ('route_plan.py','vab_stage.py','derive_profile.py','build_diagnostic.py')},
++   'source_sha256':{str(f.relative_to(ROOT)):sha(f.read_bytes()) for f in (P/'route1760.py',P/'build_rate1760.py',P.parent/'route_plan.py',P.parent/'vab_stage.py',P.parent/'derive_profile.py')},
+    'first_sha256':sha(first),'steady_sha256':sha(steady),'metadata_sha256':sha(metadata),'profile_sha256':sha(profile),
+    'vh_sha256':sha(vh),'vb_sha256':sha(vb),'baseline_linker_sha256':sha((BASE/'resident.ld').read_bytes())}
+  cid=hashlib.sha256(canon(identity_spec)).digest();need(cid.hex()!=CANONICAL,'diagnostic identity distinct')
+@@ -100,7 +105,7 @@
+   'zero_ranges':[[sy['__bss_start'],sy['__bss_end']]],'immutable_bytes':sy['__stop_srconst']-sy['__start_srconst'],
+   'phrase_manifest_sha256':args.manifest_sha256,'route_rewrites':{'first':fr,'steady':sr},'bank':bank,
+   'limits':['Private link only, not loader/allocator/voice/audio or GUI qualification.',
+-            'One bounded record14 chosen-phase 22.05k approximation, not whole-F or default adoption.',
++            'One bounded record14 chosen-phase 18949.21875Hz approximation, not whole-F or default adoption.',
+             'Original sample bank retained; intended SE/reverb coexistence still requires proof.']}
+  (out/'build.json').write_text(json.dumps(report,indent=2)+'\n')
+  print(json.dumps({k:report[k] for k in ('status','candidate_identity','resident_bytes','resident_sha256','unchanged_objects_verified')},indent=2))

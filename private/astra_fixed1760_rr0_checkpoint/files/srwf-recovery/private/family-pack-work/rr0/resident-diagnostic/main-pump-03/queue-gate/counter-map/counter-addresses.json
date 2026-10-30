@@ -1,0 +1,556 @@
+{
+  "status": "OWN_DIAGNOSTIC_ADDRESSES_NO_RUNTIME_READ",
+  "resident_template_sha256": "09a9fa1f75e140ba187ec7dd025fb78f2682120caf32ba8befb899e9e1dda039",
+  "fields": [
+    {
+      "name": "lpr.record",
+      "address": 2149785332,
+      "address_hex": "0x80231EF4",
+      "width": 4
+    },
+    {
+      "name": "lpr.source_steps",
+      "address": 2149785316,
+      "address_hex": "0x80231EE4",
+      "width": 4
+    },
+    {
+      "name": "lpr.ticks",
+      "address": 2149785312,
+      "address_hex": "0x80231EE0",
+      "width": 4
+    },
+    {
+      "name": "lpr.at_sample",
+      "address": 2149785320,
+      "address_hex": "0x80231EE8",
+      "width": 4
+    },
+    {
+      "name": "lpr.bound",
+      "address": 2149785341,
+      "address_hex": "0x80231EFD",
+      "width": 1
+    },
+    {
+      "name": "lpr.fault",
+      "address": 2149785343,
+      "address_hex": "0x80231EFF",
+      "width": 1
+    },
+    {
+      "name": "lpr.busy",
+      "address": 2149785342,
+      "address_hex": "0x80231EFE",
+      "width": 1
+    },
+    {
+      "name": "session",
+      "address": 2149797996,
+      "address_hex": "0x8023506C",
+      "width": 4
+    },
+    {
+      "name": "active_owner",
+      "address": 2149770532,
+      "address_hex": "0x8022E524",
+      "width": 4
+    },
+    {
+      "name": "active_vab",
+      "address": 2149770528,
+      "address_hex": "0x8022E520",
+      "width": 4
+    },
+    {
+      "name": "custom_active",
+      "address": 2149797992,
+      "address_hex": "0x80235068",
+      "width": 4
+    },
+    {
+      "name": "trial_fault",
+      "address": 2149797988,
+      "address_hex": "0x80235064",
+      "width": 4
+    },
+    {
+      "name": "rrd.bound",
+      "address": 2149798672,
+      "address_hex": "0x80235310",
+      "width": 4
+    },
+    {
+      "name": "rrd.record",
+      "address": 2149798676,
+      "address_hex": "0x80235314",
+      "width": 4
+    },
+    {
+      "name": "rrd.generation",
+      "address": 2149798680,
+      "address_hex": "0x80235318",
+      "width": 4
+    },
+    {
+      "name": "rrd.session",
+      "address": 2149798684,
+      "address_hex": "0x8023531C",
+      "width": 4
+    },
+    {
+      "name": "rrd.bank",
+      "address": 2149798688,
+      "address_hex": "0x80235320",
+      "width": 4
+    },
+    {
+      "name": "rrd.service_calls",
+      "address": 2149798700,
+      "address_hex": "0x8023532C",
+      "width": 4
+    },
+    {
+      "name": "rrd.seq_closed",
+      "address": 2149798704,
+      "address_hex": "0x80235330",
+      "width": 4
+    },
+    {
+      "name": "rrd.vab_deferred",
+      "address": 2149798708,
+      "address_hex": "0x80235334",
+      "width": 4
+    },
+    {
+      "name": "rrd.vab_closed",
+      "address": 2149798712,
+      "address_hex": "0x80235338",
+      "width": 4
+    },
+    {
+      "name": "rrd.fault",
+      "address": 2149798716,
+      "address_hex": "0x8023533C",
+      "width": 4
+    },
+    {
+      "name": "rrd.stop_requested",
+      "address": 2149798720,
+      "address_hex": "0x80235340",
+      "width": 4
+    },
+    {
+      "name": "rrd.native_generation",
+      "address": 2149798724,
+      "address_hex": "0x80235344",
+      "width": 4
+    },
+    {
+      "name": "rra.consumed",
+      "address": 2149803004,
+      "address_hex": "0x802363FC",
+      "width": 4
+    },
+    {
+      "name": "rra.releases",
+      "address": 2149803008,
+      "address_hex": "0x80236400",
+      "width": 4
+    },
+    {
+      "name": "rra.forces",
+      "address": 2149803012,
+      "address_hex": "0x80236404",
+      "width": 4
+    },
+    {
+      "name": "rra.errors",
+      "address": 2149803016,
+      "address_hex": "0x80236408",
+      "width": 4
+    },
+    {
+      "name": "rra.polls",
+      "address": 2149803000,
+      "address_hex": "0x802363F8",
+      "width": 4
+    },
+    {
+      "name": "rra.dirty_mask",
+      "address": 2149802976,
+      "address_hex": "0x802363E0",
+      "width": 4
+    },
+    {
+      "name": "rra.pinned",
+      "address": 2149803020,
+      "address_hex": "0x8023640C",
+      "width": 1
+    },
+    {
+      "name": "rra.failed",
+      "address": 2149803025,
+      "address_hex": "0x80236411",
+      "width": 1
+    },
+    {
+      "name": "rra.unknown_force",
+      "address": 2149803027,
+      "address_hex": "0x80236413",
+      "width": 1
+    },
+    {
+      "name": "rbg.pending_mask",
+      "address": 2149803248,
+      "address_hex": "0x802364F0",
+      "width": 4
+    },
+    {
+      "name": "rbg.poison_mask",
+      "address": 2149803252,
+      "address_hex": "0x802364F4",
+      "width": 4
+    },
+    {
+      "name": "rbg.flush_serial",
+      "address": 2149803256,
+      "address_hex": "0x802364F8",
+      "width": 4
+    },
+    {
+      "name": "rbg.polls",
+      "address": 2149803260,
+      "address_hex": "0x802364FC",
+      "width": 4
+    },
+    {
+      "name": "rbg.free_calls",
+      "address": 2149803264,
+      "address_hex": "0x80236500",
+      "width": 4
+    },
+    {
+      "name": "rbg.completed",
+      "address": 2149803268,
+      "address_hex": "0x80236504",
+      "width": 4
+    },
+    {
+      "name": "rbg.faults",
+      "address": 2149803272,
+      "address_hex": "0x80236508",
+      "width": 4
+    },
+    {
+      "name": "rbg.bound",
+      "address": 2149803404,
+      "address_hex": "0x8023658C",
+      "width": 1
+    },
+    {
+      "name": "rbg.producer_fault",
+      "address": 2149803405,
+      "address_hex": "0x8023658D",
+      "width": 1
+    },
+    {
+      "name": "clock.run_id",
+      "address": 2149803032,
+      "address_hex": "0x80236418",
+      "width": 4
+    },
+    {
+      "name": "clock.reason",
+      "address": 2149803036,
+      "address_hex": "0x8023641C",
+      "width": 4
+    },
+    {
+      "name": "clock.active",
+      "address": 2149803040,
+      "address_hex": "0x80236420",
+      "width": 1
+    },
+    {
+      "name": "clock.attempted",
+      "address": 2149803041,
+      "address_hex": "0x80236421",
+      "width": 1
+    },
+    {
+      "name": "player.selected.pinned",
+      "address": 2149786324,
+      "address_hex": "0x802322D4",
+      "width": 1
+    },
+    {
+      "name": "player.layer.dropped",
+      "address": 2149790992,
+      "address_hex": "0x80233510",
+      "width": 4
+    },
+    {
+      "name": "player.layer.stolen",
+      "address": 2149790996,
+      "address_hex": "0x80233514",
+      "width": 4
+    },
+    {
+      "name": "player.layer.fault",
+      "address": 2149791001,
+      "address_hex": "0x80233519",
+      "width": 1
+    },
+    {
+      "name": "player.layer.unresolved",
+      "address": 2149791003,
+      "address_hex": "0x8023351B",
+      "width": 1
+    },
+    {
+      "name": "rbg.generation[0]",
+      "address": 2149803276,
+      "address_hex": "0x8023650C",
+      "width": 4
+    },
+    {
+      "name": "rbg.generation[1]",
+      "address": 2149803280,
+      "address_hex": "0x80236510",
+      "width": 4
+    },
+    {
+      "name": "rbg.generation[2]",
+      "address": 2149803284,
+      "address_hex": "0x80236514",
+      "width": 4
+    },
+    {
+      "name": "rbg.generation[3]",
+      "address": 2149803288,
+      "address_hex": "0x80236518",
+      "width": 4
+    },
+    {
+      "name": "rbg.generation[4]",
+      "address": 2149803292,
+      "address_hex": "0x8023651C",
+      "width": 4
+    },
+    {
+      "name": "rbg.generation[5]",
+      "address": 2149803296,
+      "address_hex": "0x80236520",
+      "width": 4
+    },
+    {
+      "name": "rbg.generation[6]",
+      "address": 2149803300,
+      "address_hex": "0x80236524",
+      "width": 4
+    },
+    {
+      "name": "rbg.generation[7]",
+      "address": 2149803304,
+      "address_hex": "0x80236528",
+      "width": 4
+    },
+    {
+      "name": "rbg.generation[8]",
+      "address": 2149803308,
+      "address_hex": "0x8023652C",
+      "width": 4
+    },
+    {
+      "name": "rbg.generation[9]",
+      "address": 2149803312,
+      "address_hex": "0x80236530",
+      "width": 4
+    },
+    {
+      "name": "rbg.generation[10]",
+      "address": 2149803316,
+      "address_hex": "0x80236534",
+      "width": 4
+    },
+    {
+      "name": "rbg.generation[11]",
+      "address": 2149803320,
+      "address_hex": "0x80236538",
+      "width": 4
+    },
+    {
+      "name": "rbg.generation[12]",
+      "address": 2149803324,
+      "address_hex": "0x8023653C",
+      "width": 4
+    },
+    {
+      "name": "rbg.generation[13]",
+      "address": 2149803328,
+      "address_hex": "0x80236540",
+      "width": 4
+    },
+    {
+      "name": "rbg.generation[14]",
+      "address": 2149803332,
+      "address_hex": "0x80236544",
+      "width": 4
+    },
+    {
+      "name": "rbg.generation[15]",
+      "address": 2149803336,
+      "address_hex": "0x80236548",
+      "width": 4
+    },
+    {
+      "name": "player.base.strict.failure",
+      "address": 2149791160,
+      "address_hex": "0x802335B8",
+      "width": 1
+    },
+    {
+      "name": "player.base.fault",
+      "address": 2149791174,
+      "address_hex": "0x802335C6",
+      "width": 1
+    },
+    {
+      "name": "player.base.strict.failed_id",
+      "address": 2149791148,
+      "address_hex": "0x802335AC",
+      "width": 4
+    },
+    {
+      "name": "player.base.strict.failed_generation",
+      "address": 2149791152,
+      "address_hex": "0x802335B0",
+      "width": 4
+    },
+    {
+      "name": "player.base.clock.id",
+      "address": 2149787080,
+      "address_hex": "0x802325C8",
+      "width": 4
+    },
+    {
+      "name": "player.base.clock.last_tick",
+      "address": 2149787088,
+      "address_hex": "0x802325D0",
+      "width": 4
+    },
+    {
+      "name": "native.fault",
+      "address": 2149798048,
+      "address_hex": "0x802350A0",
+      "width": 1
+    },
+    {
+      "name": "native.seq_context",
+      "address": 2149798032,
+      "address_hex": "0x80235090",
+      "width": 4
+    },
+    {
+      "name": "mainpump.frames",
+      "address": 2149813152,
+      "address_hex": "0x80238BA0",
+      "width": 4
+    },
+    {
+      "name": "mainpump.pending_calls",
+      "address": 2149813156,
+      "address_hex": "0x80238BA4",
+      "width": 4
+    },
+    {
+      "name": "mainpump.ready_calls",
+      "address": 2149813160,
+      "address_hex": "0x80238BA8",
+      "width": 4
+    },
+    {
+      "name": "mainpump.busy_skips",
+      "address": 2149813164,
+      "address_hex": "0x80238BAC",
+      "width": 4
+    },
+    {
+      "name": "mainpump.closed",
+      "address": 2149813168,
+      "address_hex": "0x80238BB0",
+      "width": 4
+    },
+    {
+      "name": "mainpump.unpinned",
+      "address": 2149813172,
+      "address_hex": "0x80238BB4",
+      "width": 4
+    },
+    {
+      "name": "mainpump.blocked",
+      "address": 2149813176,
+      "address_hex": "0x80238BB8",
+      "width": 4
+    }
+  ],
+  "source_sha256": "f7252863ca53cfffc570cf85d1f8e536023fad9e7e365a58206f44e860596138",
+  "toolchain_sha256": "2317bbb91798556d9d0f38aabdac23db83f0979b25f767259ae474546724087c",
+  "native_bounded_optional": {
+    "vab_loaded_byte": "0x801512A8 + verified rrd.bank (0..15), read ONLY current own bank",
+    "vab_loaded_count": {
+      "address_hex": "0x80151300",
+      "width": 2
+    },
+    "BGM_control_state": {
+      "address_hex": "0x8014596B",
+      "width": 1,
+      "meaning": "native81playing,83fading,84paused"
+    },
+    "own_native_context_relative_fields": {
+      "base": "readverified native.seq_context ONLYwhilecustom_active1",
+      "offsets": {
+        "delta_left_s16": "0x48",
+        "delta_right_s16": "0x4A",
+        "volume_left_u16": "0x5C",
+        "volume_right_u16": "0x5E",
+        "flags_u32": "0x98",
+        "ramp_total_u32": "0x9C",
+        "ramp_elapsed_u32": "0xA0"
+      },
+      "limit": "Individual bounded own context fields only, noRAM/state dump"
+    },
+    "nativebusy": {
+      "address_hex": "0x8012D010",
+      "width": 4,
+      "free_requires": 1
+    },
+    "BGM_queue_count": {
+      "address_hex": "0x80145969",
+      "width": 1
+    },
+    "BGM_load_stage": {
+      "address_hex": "0x8014596A",
+      "width": 1
+    },
+    "BGM_queue_read_pointer": {
+      "address_hex": "0x80145834",
+      "width": 4
+    },
+    "BGM_last_dispatched_command": {
+      "address_hex": "0x8014582C",
+      "width": 4
+    },
+    "BGM_registered_MAIN_callback": {
+      "address_hex": "0x8014783C",
+      "width": 4,
+      "expected": "0x80054308"
+    }
+  },
+  "limits": [
+    "Read-only bounded own diagnostics, no memory write/dump/savestate",
+    "Addresses apply ONLY to NEW MAINgate09a9fa1f\u2026dda039 linked core (bound table copy retains addresses)",
+    "Clock/config attestation is not inferred from counters; verify host settings independently"
+  ]
+}

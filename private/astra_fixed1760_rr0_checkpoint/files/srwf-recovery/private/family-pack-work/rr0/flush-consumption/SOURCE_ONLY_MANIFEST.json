@@ -1,0 +1,114 @@
+{
+  "status": "SOURCE_ONLY_LOCAL_INVENTORY_NOT_SAVE_APPROVAL",
+  "files": {
+    "DURABLE_STATUS.md": {
+      "bytes": 10637,
+      "sha256": "966d7e3d7a73cf4a971201de14d302ba33c1159a0686eb17713e0b258d74f37f"
+    },
+    "build_adapter.py": {
+      "bytes": 2894,
+      "sha256": "f739c35402ad4bf15f31a8614d710c3bdc1aaebe315c8b9c868b28d3ec3acbdd"
+    },
+    "host-tests/report.json": {
+      "bytes": 1816,
+      "sha256": "24f19369821060557f6fc7ff83240454d02f2e3fe054c4987cc8e9eadd446636"
+    },
+    "host-tests/run.py": {
+      "bytes": 1707,
+      "sha256": "d31d0e92131fa6302fd60a40617b080780efd2d9ad7ddd1ec09da5ad3ba703fa"
+    },
+    "host-tests/sanitizer-report.json": {
+      "bytes": 1970,
+      "sha256": "e6438fe0d7672e54b88855fc20a760642ca19beb066f3150a85fac83c50b275b"
+    },
+    "host-tests/test_adapter.c": {
+      "bytes": 14944,
+      "sha256": "2d03c93c1845a490dde6282cd8f88d54f6612052e314d30e48456260d36c5519"
+    },
+    "lifetime-review/REVIEW.md": {
+      "bytes": 4422,
+      "sha256": "abaf7f42751467610846d56537ed0764de180955b8b64b644b7309b579bd7910"
+    },
+    "lifetime-review/native-close-results.json": {
+      "bytes": 13743,
+      "sha256": "d458f6e2241ee7eb3fff2ad97e1f5d354335fa8eb4f6adc5b62cb431c236e786"
+    },
+    "lifetime-review/test_native_close.py": {
+      "bytes": 2457,
+      "sha256": "cd7f5d149d9c29265934016ded1d7517d1b99606881c4944eba4852e2994e736"
+    },
+    "mips-link-final/report.json": {
+      "bytes": 6374,
+      "sha256": "6860a1d897e68c45dfc5f327090008bc6ff027e752c23ac07f5b776008bb58a0"
+    },
+    "native-path/NATIVE_PATH.md": {
+      "bytes": 9729,
+      "sha256": "c45726afc98fd12664bee0131272f132e8aa7ad229a7ab2536a37bc384bece12"
+    },
+    "native-path/native-path-tests.json": {
+      "bytes": 1094,
+      "sha256": "d94790159f01c0465c0a03e7ea6486123820b08d645e3a385b7210a9e45a44f5"
+    },
+    "native-path/test_native_flush.py": {
+      "bytes": 7952,
+      "sha256": "d5d91e93d0270199b07657cd9e8e2ef3b3538ca0891c5b39f441527dd3a45d2a"
+    },
+    "native-path/test_wrappers.py": {
+      "bytes": 8348,
+      "sha256": "2d35c5e35fe648e563a02eab11aadfa8cff243d6901d0d476f32c5c6708d5021"
+    },
+    "native-path/wrapper-build/callback_stubs.c": {
+      "bytes": 1001,
+      "sha256": "3ac733165f6c0fdfe8baf488824ac8961b9bab453db69f59f7798f93b49de49e"
+    },
+    "native-path/wrapper-build-v2/callback_stubs.c": {
+      "bytes": 1039,
+      "sha256": "9ce30b5405101e095b7d0fd568b35541cc32959276f1ab3210ba2f40d86705f0"
+    },
+    "native-path/wrapper-build-v3/callback_stubs.c": {
+      "bytes": 1039,
+      "sha256": "9ce30b5405101e095b7d0fd568b35541cc32959276f1ab3210ba2f40d86705f0"
+    },
+    "native-path/wrapper-tests.json": {
+      "bytes": 10795,
+      "sha256": "75ac3bd239b207db957ba3d78c4f087885057c00abcc9109e60d3d8dee6dad7e"
+    },
+    "rr0_native_adapter.c": {
+      "bytes": 11449,
+      "sha256": "dc6a5b56a4589078b495ae99ae53243e05c1d2f6a654ea78420fb1b0818f5903"
+    },
+    "rr0_native_adapter.h": {
+      "bytes": 3764,
+      "sha256": "d81b00b7c7cc31f541c09eb8a31e9ae05bff69d4d4ca281ead2452d9c856b97a"
+    },
+    "rr0_native_wrappers.S": {
+      "bytes": 1545,
+      "sha256": "c4478470270700b805d69099cfeb3689de08aad9c3faaf475f67cedc3c2405be"
+    },
+    "rr0_native_wrappers.c": {
+      "bytes": 364,
+      "sha256": "0c8a51eee6910903758cf114a9ada66822515574e321e206c5a75ae5d32a329a"
+    },
+    "rr0_native_wrappers.h": {
+      "bytes": 499,
+      "sha256": "27297ff8369b21a0bac67fd611dba74824aa3ed4269cfd86da7481c553abbc5c"
+    },
+    "rr0_natural.c": {
+      "bytes": 4317,
+      "sha256": "380451a1e426ec0ddb282442f01c5a31fb4197ae3206806b364286a08b107faf"
+    },
+    "rr0_natural.h": {
+      "bytes": 4975,
+      "sha256": "34ea4515e1b42201dd4d13079b41a91bd8e81ae269f2ab3c2d5af82a22b361ef"
+    }
+  },
+  "excluded": [
+    "Original game/BIOS bytes and vendored third-party source",
+    "Objects/ELFs/executables/caches/media",
+    "Failed/stale build artifacts and logs"
+  ],
+  "limits": [
+    "Source-only inventory, no repository/remote write authorization",
+    "Reports contain only own source hashes, bounded counters, addresses/necessary scalar hook preimages, no original dumps"
+  ]
+}

@@ -1,0 +1,1369 @@
+{
+  "status": "PASS_QUIET_FALLBACK_LINKED_OWNER33_FOCUSED",
+  "cases": [
+    {
+      "case": "consumed_foreign_metadata_and_new_KON_positive_ENVX_WAIT",
+      "voice": 3,
+      "episodes": 17,
+      "before": {
+        "lpr": {
+          "ticks": 41,
+          "source_steps": 342,
+          "at_sample": 30135,
+          "source_fraction": 2340,
+          "budget": 64,
+          "record": 9,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 0,
+          "busy": 0,
+          "fault": 0
+        },
+        "rrd": {
+          "bound": 1,
+          "record": 9,
+          "generation": 1,
+          "session": 1,
+          "bank": 1,
+          "bank_address": 4096,
+          "bank_header": 2153844736,
+          "service_calls": 41,
+          "seq_closed": 0,
+          "vab_deferred": 0,
+          "vab_closed": 0,
+          "fault": 0,
+          "stop_requested": 0,
+          "native_generation": 1
+        },
+        "state": {
+          "strict_failure": 0,
+          "failed_id": 0,
+          "failed_generation": 0,
+          "native_fault": 0,
+          "layer_fault": 0,
+          "layer_unresolved": 0,
+          "layer_dropped": 0,
+          "layer_last_id": 9,
+          "base_fault": 0,
+          "rrd_fault": 0,
+          "rra_errors": 0,
+          "rra_failed": 0,
+          "rra_unknown": 0,
+          "live_ids": {
+            "0": 1,
+            "1": 2,
+            "18": 8
+          },
+          "layer_live_ids": [
+            1,
+            2,
+            8
+          ]
+        },
+        "forces": 6,
+        "pending": [
+          {
+            "voice": 2,
+            "note": 3,
+            "differing_record_offsets": [
+              2,
+              6,
+              7
+            ],
+            "captured_envx": 16384,
+            "current_envx": 12145,
+            "koff_consumed": 1
+          },
+          {
+            "voice": 3,
+            "note": 4,
+            "differing_record_offsets": [
+              0,
+              5,
+              6,
+              7,
+              14,
+              16,
+              24,
+              29
+            ],
+            "captured_envx": 16384,
+            "current_envx": 32767,
+            "koff_consumed": 1
+          },
+          {
+            "voice": 6,
+            "note": 5,
+            "differing_record_offsets": [
+              2,
+              6,
+              7
+            ],
+            "captured_envx": 16384,
+            "current_envx": 12145,
+            "koff_consumed": 1
+          },
+          {
+            "voice": 11,
+            "note": 6,
+            "differing_record_offsets": [
+              2,
+              6,
+              7
+            ],
+            "captured_envx": 16384,
+            "current_envx": 12225,
+            "koff_consumed": 1
+          },
+          {
+            "voice": 12,
+            "note": 7,
+            "differing_record_offsets": [
+              2,
+              6,
+              7,
+              14,
+              16,
+              24
+            ],
+            "captured_envx": 0,
+            "current_envx": 12277,
+            "koff_consumed": 0
+          },
+          {
+            "voice": 19,
+            "note": 9,
+            "differing_record_offsets": [
+              2,
+              6,
+              7
+            ],
+            "captured_envx": 16384,
+            "current_envx": 12260,
+            "koff_consumed": 1
+          }
+        ],
+        "bgm_state": 131,
+        "queue_count": 0,
+        "native_context_flags": 32,
+        "master": [
+          127,
+          127
+        ],
+        "context_volumes": [
+          95,
+          95
+        ],
+        "native_kon": 8,
+        "native_koff": 0,
+        "hardware_pending_on": 0
+      },
+      "after": {
+        "lpr": {
+          "ticks": 44,
+          "source_steps": 342,
+          "at_sample": 32340,
+          "source_fraction": 2340,
+          "budget": 64,
+          "record": 9,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 0,
+          "busy": 0,
+          "fault": 0
+        },
+        "rrd": {
+          "bound": 1,
+          "record": 9,
+          "generation": 1,
+          "session": 1,
+          "bank": 1,
+          "bank_address": 4096,
+          "bank_header": 2153844736,
+          "service_calls": 44,
+          "seq_closed": 0,
+          "vab_deferred": 0,
+          "vab_closed": 0,
+          "fault": 0,
+          "stop_requested": 0,
+          "native_generation": 1
+        },
+        "state": {
+          "strict_failure": 0,
+          "failed_id": 0,
+          "failed_generation": 0,
+          "native_fault": 0,
+          "layer_fault": 0,
+          "layer_unresolved": 0,
+          "layer_dropped": 0,
+          "layer_last_id": 9,
+          "base_fault": 0,
+          "rrd_fault": 0,
+          "rra_errors": 0,
+          "rra_failed": 0,
+          "rra_unknown": 0,
+          "live_ids": {
+            "0": 1,
+            "1": 2,
+            "18": 8
+          },
+          "layer_live_ids": [
+            1,
+            2,
+            8
+          ]
+        },
+        "forces": 6,
+        "pending": [
+          {
+            "voice": 2,
+            "note": 3,
+            "differing_record_offsets": [
+              2,
+              6,
+              7
+            ],
+            "captured_envx": 16384,
+            "current_envx": 12132,
+            "koff_consumed": 1
+          },
+          {
+            "voice": 3,
+            "note": 4,
+            "differing_record_offsets": [
+              0,
+              5,
+              14,
+              16,
+              24,
+              29
+            ],
+            "captured_envx": 16384,
+            "current_envx": 16384,
+            "koff_consumed": 1
+          },
+          {
+            "voice": 6,
+            "note": 5,
+            "differing_record_offsets": [
+              2,
+              6,
+              7
+            ],
+            "captured_envx": 16384,
+            "current_envx": 12132,
+            "koff_consumed": 1
+          },
+          {
+            "voice": 11,
+            "note": 6,
+            "differing_record_offsets": [
+              2,
+              6,
+              7
+            ],
+            "captured_envx": 16384,
+            "current_envx": 12213,
+            "koff_consumed": 1
+          },
+          {
+            "voice": 12,
+            "note": 7,
+            "differing_record_offsets": [
+              2,
+              6,
+              7,
+              14,
+              16,
+              24
+            ],
+            "captured_envx": 0,
+            "current_envx": 12276,
+            "koff_consumed": 0
+          },
+          {
+            "voice": 19,
+            "note": 9,
+            "differing_record_offsets": [
+              2,
+              6,
+              7
+            ],
+            "captured_envx": 16384,
+            "current_envx": 12247,
+            "koff_consumed": 1
+          }
+        ],
+        "bgm_state": 131,
+        "queue_count": 0,
+        "native_context_flags": 32,
+        "master": [
+          127,
+          127
+        ],
+        "context_volumes": [
+          95,
+          95
+        ],
+        "native_kon": 0,
+        "native_koff": 0,
+        "hardware_pending_on": 0
+      }
+    },
+    {
+      "case": "consumed_actual_SEoff_consumed_positive_ENVX_retains",
+      "voice": 3,
+      "after": {
+        "lpr": {
+          "ticks": 47,
+          "source_steps": 342,
+          "at_sample": 34545,
+          "source_fraction": 2340,
+          "budget": 64,
+          "record": 9,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 0,
+          "busy": 0,
+          "fault": 0
+        },
+        "rrd": {
+          "bound": 1,
+          "record": 9,
+          "generation": 1,
+          "session": 1,
+          "bank": 1,
+          "bank_address": 4096,
+          "bank_header": 2153844736,
+          "service_calls": 48,
+          "seq_closed": 0,
+          "vab_deferred": 0,
+          "vab_closed": 0,
+          "fault": 0,
+          "stop_requested": 0,
+          "native_generation": 1
+        },
+        "state": {
+          "strict_failure": 0,
+          "failed_id": 0,
+          "failed_generation": 0,
+          "native_fault": 0,
+          "layer_fault": 0,
+          "layer_unresolved": 0,
+          "layer_dropped": 0,
+          "layer_last_id": 9,
+          "base_fault": 0,
+          "rrd_fault": 0,
+          "rra_errors": 0,
+          "rra_failed": 0,
+          "rra_unknown": 0,
+          "live_ids": {
+            "0": 1,
+            "1": 2,
+            "18": 8
+          },
+          "layer_live_ids": [
+            1,
+            2,
+            8
+          ]
+        },
+        "forces": 6,
+        "pending": [
+          {
+            "voice": 2,
+            "note": 3,
+            "differing_record_offsets": [
+              2,
+              6,
+              7
+            ],
+            "captured_envx": 16384,
+            "current_envx": 12123,
+            "koff_consumed": 1
+          },
+          {
+            "voice": 3,
+            "note": 4,
+            "differing_record_offsets": [
+              6,
+              7,
+              14,
+              16,
+              24
+            ],
+            "captured_envx": 16384,
+            "current_envx": 12283,
+            "koff_consumed": 1
+          },
+          {
+            "voice": 6,
+            "note": 5,
+            "differing_record_offsets": [
+              2,
+              6,
+              7
+            ],
+            "captured_envx": 16384,
+            "current_envx": 12123,
+            "koff_consumed": 1
+          },
+          {
+            "voice": 11,
+            "note": 6,
+            "differing_record_offsets": [
+              2,
+              6,
+              7
+            ],
+            "captured_envx": 16384,
+            "current_envx": 12203,
+            "koff_consumed": 1
+          },
+          {
+            "voice": 12,
+            "note": 7,
+            "differing_record_offsets": [
+              2,
+              6,
+              7,
+              14,
+              16,
+              24
+            ],
+            "captured_envx": 0,
+            "current_envx": 12283,
+            "koff_consumed": 0
+          },
+          {
+            "voice": 19,
+            "note": 9,
+            "differing_record_offsets": [
+              2,
+              6,
+              7
+            ],
+            "captured_envx": 16384,
+            "current_envx": 12238,
+            "koff_consumed": 1
+          }
+        ],
+        "bgm_state": 131,
+        "queue_count": 0,
+        "native_context_flags": 32,
+        "master": [
+          127,
+          127
+        ],
+        "context_volumes": [
+          95,
+          95
+        ],
+        "native_kon": 0,
+        "native_koff": 0,
+        "hardware_pending_on": 0
+      }
+    },
+    {
+      "case": "consumed_actual_SEoff_Flush_warm8_ENVX0_clears_old_hazard",
+      "voice": 3,
+      "after": {
+        "lpr": {
+          "ticks": 51,
+          "source_steps": 342,
+          "at_sample": 37485,
+          "source_fraction": 2340,
+          "budget": 64,
+          "record": 9,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 0,
+          "busy": 0,
+          "fault": 0
+        },
+        "rrd": {
+          "bound": 1,
+          "record": 9,
+          "generation": 1,
+          "session": 1,
+          "bank": 1,
+          "bank_address": 4096,
+          "bank_header": 2153844736,
+          "service_calls": 52,
+          "seq_closed": 0,
+          "vab_deferred": 0,
+          "vab_closed": 0,
+          "fault": 0,
+          "stop_requested": 0,
+          "native_generation": 1
+        },
+        "state": {
+          "strict_failure": 0,
+          "failed_id": 0,
+          "failed_generation": 0,
+          "native_fault": 0,
+          "layer_fault": 0,
+          "layer_unresolved": 0,
+          "layer_dropped": 0,
+          "layer_last_id": 9,
+          "base_fault": 0,
+          "rrd_fault": 0,
+          "rra_errors": 0,
+          "rra_failed": 0,
+          "rra_unknown": 0,
+          "live_ids": {
+            "0": 1,
+            "1": 2,
+            "18": 8
+          },
+          "layer_live_ids": [
+            1,
+            2,
+            8
+          ]
+        },
+        "forces": 6,
+        "pending": [],
+        "bgm_state": 131,
+        "queue_count": 0,
+        "native_context_flags": 32,
+        "master": [
+          127,
+          127
+        ],
+        "context_volumes": [
+          95,
+          95
+        ],
+        "native_kon": 0,
+        "native_koff": 0,
+        "hardware_pending_on": 0
+      }
+    },
+    {
+      "case": "consumed_resume_source_progress_after_foreign_quiet",
+      "source_steps": 359
+    },
+    {
+      "case": "consumed_Stop_SeqClose_deferredVabClose_actual_MAIN_free_after_foreign_quiet",
+      "after": {
+        "lpr": {
+          "ticks": 57,
+          "source_steps": 359,
+          "at_sample": 41895,
+          "source_fraction": 780,
+          "budget": 64,
+          "record": 9,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 0,
+          "busy": 0,
+          "fault": 0
+        },
+        "rrd": {
+          "bound": 0,
+          "record": 9,
+          "generation": 1,
+          "session": 1,
+          "bank": 1,
+          "bank_address": 4096,
+          "bank_header": 2153844736,
+          "service_calls": 58,
+          "seq_closed": 1,
+          "vab_deferred": 1,
+          "vab_closed": 1,
+          "fault": 0,
+          "stop_requested": 1,
+          "native_generation": 1
+        },
+        "state": {
+          "strict_failure": 0,
+          "failed_id": 0,
+          "failed_generation": 0,
+          "native_fault": 0,
+          "layer_fault": 0,
+          "layer_unresolved": 0,
+          "layer_dropped": 0,
+          "layer_last_id": 9,
+          "base_fault": 0,
+          "rrd_fault": 0,
+          "rra_errors": 0,
+          "rra_failed": 0,
+          "rra_unknown": 0,
+          "live_ids": {},
+          "layer_live_ids": []
+        },
+        "forces": 9,
+        "pending": [],
+        "bgm_state": 131,
+        "queue_count": 0,
+        "native_context_flags": 0,
+        "master": [
+          127,
+          127
+        ],
+        "context_volumes": [
+          127,
+          127
+        ],
+        "native_kon": 0,
+        "native_koff": 788551,
+        "hardware_pending_on": 0
+      }
+    },
+    {
+      "case": "consumed_stationaryCOUNT_ENVX0_retains",
+      "voice": 3,
+      "after": {
+        "lpr": {
+          "ticks": 49,
+          "source_steps": 342,
+          "at_sample": 36015,
+          "source_fraction": 2340,
+          "budget": 64,
+          "record": 9,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 0,
+          "busy": 0,
+          "fault": 0
+        },
+        "rrd": {
+          "bound": 1,
+          "record": 9,
+          "generation": 1,
+          "session": 1,
+          "bank": 1,
+          "bank_address": 4096,
+          "bank_header": 2153844736,
+          "service_calls": 49,
+          "seq_closed": 0,
+          "vab_deferred": 0,
+          "vab_closed": 0,
+          "fault": 0,
+          "stop_requested": 0,
+          "native_generation": 1
+        },
+        "state": {
+          "strict_failure": 0,
+          "failed_id": 0,
+          "failed_generation": 0,
+          "native_fault": 0,
+          "layer_fault": 0,
+          "layer_unresolved": 0,
+          "layer_dropped": 0,
+          "layer_last_id": 9,
+          "base_fault": 0,
+          "rrd_fault": 0,
+          "rra_errors": 0,
+          "rra_failed": 0,
+          "rra_unknown": 0,
+          "live_ids": {
+            "0": 1,
+            "1": 2,
+            "18": 8
+          },
+          "layer_live_ids": [
+            1,
+            2,
+            8
+          ]
+        },
+        "forces": 6,
+        "pending": [
+          {
+            "voice": 3,
+            "note": 4,
+            "differing_record_offsets": [
+              7,
+              14,
+              16,
+              24
+            ],
+            "captured_envx": 16384,
+            "current_envx": 0,
+            "koff_consumed": 1
+          },
+          {
+            "voice": 12,
+            "note": 7,
+            "differing_record_offsets": [
+              2,
+              14,
+              16,
+              24
+            ],
+            "captured_envx": 0,
+            "current_envx": 0,
+            "koff_consumed": 0
+          }
+        ],
+        "bgm_state": 131,
+        "queue_count": 0,
+        "native_context_flags": 32,
+        "master": [
+          127,
+          127
+        ],
+        "context_volumes": [
+          95,
+          95
+        ],
+        "native_kon": 0,
+        "native_koff": 0,
+        "hardware_pending_on": 0
+      }
+    },
+    {
+      "case": "consumed_native_pending_OFF_without_Flush_retains",
+      "voice": 3
+    },
+    {
+      "case": "consumed_adversarial_sameFlush_OFF_ON_ENVX0_retains",
+      "voice": 3
+    },
+    {
+      "case": "consumed_adversarial_new_ON_serial_ENVX0_retains",
+      "voice": 3
+    },
+    {
+      "case": "unconsumed_foreign_metadata_and_new_KON_positive_ENVX_WAIT",
+      "voice": 12,
+      "episodes": 7,
+      "before": {
+        "lpr": {
+          "ticks": 21,
+          "source_steps": 175,
+          "at_sample": 15435,
+          "source_fraction": 2100,
+          "budget": 64,
+          "record": 9,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 0,
+          "busy": 0,
+          "fault": 0
+        },
+        "rrd": {
+          "bound": 1,
+          "record": 9,
+          "generation": 1,
+          "session": 1,
+          "bank": 1,
+          "bank_address": 4096,
+          "bank_header": 2153844736,
+          "service_calls": 21,
+          "seq_closed": 0,
+          "vab_deferred": 0,
+          "vab_closed": 0,
+          "fault": 0,
+          "stop_requested": 0,
+          "native_generation": 1
+        },
+        "state": {
+          "strict_failure": 0,
+          "failed_id": 0,
+          "failed_generation": 0,
+          "native_fault": 0,
+          "layer_fault": 0,
+          "layer_unresolved": 0,
+          "layer_dropped": 0,
+          "layer_last_id": 7,
+          "base_fault": 0,
+          "rrd_fault": 0,
+          "rra_errors": 0,
+          "rra_failed": 0,
+          "rra_unknown": 0,
+          "live_ids": {
+            "0": 1,
+            "1": 2,
+            "11": 6
+          },
+          "layer_live_ids": [
+            1,
+            2,
+            6
+          ]
+        },
+        "forces": 4,
+        "pending": [
+          {
+            "voice": 2,
+            "note": 3,
+            "differing_record_offsets": [
+              2,
+              6,
+              7
+            ],
+            "captured_envx": 16384,
+            "current_envx": 12264,
+            "koff_consumed": 1
+          },
+          {
+            "voice": 3,
+            "note": 4,
+            "differing_record_offsets": [
+              2,
+              6,
+              7
+            ],
+            "captured_envx": 16384,
+            "current_envx": 12220,
+            "koff_consumed": 1
+          },
+          {
+            "voice": 6,
+            "note": 5,
+            "differing_record_offsets": [
+              2,
+              6,
+              7
+            ],
+            "captured_envx": 16384,
+            "current_envx": 12264,
+            "koff_consumed": 1
+          },
+          {
+            "voice": 12,
+            "note": 7,
+            "differing_record_offsets": [
+              0,
+              5,
+              6,
+              7,
+              14,
+              16,
+              24,
+              29
+            ],
+            "captured_envx": 0,
+            "current_envx": 32767,
+            "koff_consumed": 0
+          }
+        ],
+        "bgm_state": 131,
+        "queue_count": 0,
+        "native_context_flags": 32,
+        "master": [
+          127,
+          127
+        ],
+        "context_volumes": [
+          115,
+          115
+        ],
+        "native_kon": 4096,
+        "native_koff": 0,
+        "hardware_pending_on": 0
+      },
+      "after": {
+        "lpr": {
+          "ticks": 24,
+          "source_steps": 175,
+          "at_sample": 17640,
+          "source_fraction": 2100,
+          "budget": 64,
+          "record": 9,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 0,
+          "busy": 0,
+          "fault": 0
+        },
+        "rrd": {
+          "bound": 1,
+          "record": 9,
+          "generation": 1,
+          "session": 1,
+          "bank": 1,
+          "bank_address": 4096,
+          "bank_header": 2153844736,
+          "service_calls": 24,
+          "seq_closed": 0,
+          "vab_deferred": 0,
+          "vab_closed": 0,
+          "fault": 0,
+          "stop_requested": 0,
+          "native_generation": 1
+        },
+        "state": {
+          "strict_failure": 0,
+          "failed_id": 0,
+          "failed_generation": 0,
+          "native_fault": 0,
+          "layer_fault": 0,
+          "layer_unresolved": 0,
+          "layer_dropped": 0,
+          "layer_last_id": 7,
+          "base_fault": 0,
+          "rrd_fault": 0,
+          "rra_errors": 0,
+          "rra_failed": 0,
+          "rra_unknown": 0,
+          "live_ids": {
+            "0": 1,
+            "1": 2,
+            "11": 6
+          },
+          "layer_live_ids": [
+            1,
+            2,
+            6
+          ]
+        },
+        "forces": 4,
+        "pending": [
+          {
+            "voice": 2,
+            "note": 3,
+            "differing_record_offsets": [
+              2,
+              6,
+              7
+            ],
+            "captured_envx": 16384,
+            "current_envx": 12251,
+            "koff_consumed": 1
+          },
+          {
+            "voice": 3,
+            "note": 4,
+            "differing_record_offsets": [
+              2,
+              6,
+              7
+            ],
+            "captured_envx": 16384,
+            "current_envx": 12207,
+            "koff_consumed": 1
+          },
+          {
+            "voice": 6,
+            "note": 5,
+            "differing_record_offsets": [
+              2,
+              6,
+              7
+            ],
+            "captured_envx": 16384,
+            "current_envx": 12251,
+            "koff_consumed": 1
+          },
+          {
+            "voice": 12,
+            "note": 7,
+            "differing_record_offsets": [
+              0,
+              5,
+              7,
+              14,
+              16,
+              24,
+              29
+            ],
+            "captured_envx": 0,
+            "current_envx": 16384,
+            "koff_consumed": 0
+          }
+        ],
+        "bgm_state": 131,
+        "queue_count": 0,
+        "native_context_flags": 32,
+        "master": [
+          127,
+          127
+        ],
+        "context_volumes": [
+          115,
+          115
+        ],
+        "native_kon": 0,
+        "native_koff": 0,
+        "hardware_pending_on": 0
+      }
+    },
+    {
+      "case": "unconsumed_actual_SEoff_consumed_positive_ENVX_retains",
+      "voice": 12,
+      "after": {
+        "lpr": {
+          "ticks": 27,
+          "source_steps": 175,
+          "at_sample": 19845,
+          "source_fraction": 2100,
+          "budget": 64,
+          "record": 9,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 0,
+          "busy": 0,
+          "fault": 0
+        },
+        "rrd": {
+          "bound": 1,
+          "record": 9,
+          "generation": 1,
+          "session": 1,
+          "bank": 1,
+          "bank_address": 4096,
+          "bank_header": 2153844736,
+          "service_calls": 28,
+          "seq_closed": 0,
+          "vab_deferred": 0,
+          "vab_closed": 0,
+          "fault": 0,
+          "stop_requested": 0,
+          "native_generation": 1
+        },
+        "state": {
+          "strict_failure": 0,
+          "failed_id": 0,
+          "failed_generation": 0,
+          "native_fault": 0,
+          "layer_fault": 0,
+          "layer_unresolved": 0,
+          "layer_dropped": 0,
+          "layer_last_id": 7,
+          "base_fault": 0,
+          "rrd_fault": 0,
+          "rra_errors": 0,
+          "rra_failed": 0,
+          "rra_unknown": 0,
+          "live_ids": {
+            "0": 1,
+            "1": 2,
+            "11": 6
+          },
+          "layer_live_ids": [
+            1,
+            2,
+            6
+          ]
+        },
+        "forces": 4,
+        "pending": [
+          {
+            "voice": 2,
+            "note": 3,
+            "differing_record_offsets": [
+              2,
+              6,
+              7
+            ],
+            "captured_envx": 16384,
+            "current_envx": 12242,
+            "koff_consumed": 1
+          },
+          {
+            "voice": 3,
+            "note": 4,
+            "differing_record_offsets": [
+              2,
+              6,
+              7
+            ],
+            "captured_envx": 16384,
+            "current_envx": 12199,
+            "koff_consumed": 1
+          },
+          {
+            "voice": 6,
+            "note": 5,
+            "differing_record_offsets": [
+              2,
+              6,
+              7
+            ],
+            "captured_envx": 16384,
+            "current_envx": 12242,
+            "koff_consumed": 1
+          },
+          {
+            "voice": 12,
+            "note": 7,
+            "differing_record_offsets": [
+              6,
+              7,
+              14,
+              16,
+              24
+            ],
+            "captured_envx": 0,
+            "current_envx": 12284,
+            "koff_consumed": 0
+          }
+        ],
+        "bgm_state": 131,
+        "queue_count": 0,
+        "native_context_flags": 32,
+        "master": [
+          127,
+          127
+        ],
+        "context_volumes": [
+          115,
+          115
+        ],
+        "native_kon": 0,
+        "native_koff": 0,
+        "hardware_pending_on": 0
+      }
+    },
+    {
+      "case": "unconsumed_actual_SEoff_Flush_warm8_ENVX0_clears_old_hazard",
+      "voice": 12,
+      "after": {
+        "lpr": {
+          "ticks": 31,
+          "source_steps": 175,
+          "at_sample": 22785,
+          "source_fraction": 2100,
+          "budget": 64,
+          "record": 9,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 0,
+          "busy": 0,
+          "fault": 0
+        },
+        "rrd": {
+          "bound": 1,
+          "record": 9,
+          "generation": 1,
+          "session": 1,
+          "bank": 1,
+          "bank_address": 4096,
+          "bank_header": 2153844736,
+          "service_calls": 32,
+          "seq_closed": 0,
+          "vab_deferred": 0,
+          "vab_closed": 0,
+          "fault": 0,
+          "stop_requested": 0,
+          "native_generation": 1
+        },
+        "state": {
+          "strict_failure": 0,
+          "failed_id": 0,
+          "failed_generation": 0,
+          "native_fault": 0,
+          "layer_fault": 0,
+          "layer_unresolved": 0,
+          "layer_dropped": 0,
+          "layer_last_id": 7,
+          "base_fault": 0,
+          "rrd_fault": 0,
+          "rra_errors": 0,
+          "rra_failed": 0,
+          "rra_unknown": 0,
+          "live_ids": {
+            "0": 1,
+            "1": 2,
+            "11": 6
+          },
+          "layer_live_ids": [
+            1,
+            2,
+            6
+          ]
+        },
+        "forces": 4,
+        "pending": [],
+        "bgm_state": 131,
+        "queue_count": 0,
+        "native_context_flags": 32,
+        "master": [
+          127,
+          127
+        ],
+        "context_volumes": [
+          115,
+          115
+        ],
+        "native_kon": 0,
+        "native_koff": 0,
+        "hardware_pending_on": 0
+      }
+    },
+    {
+      "case": "unconsumed_resume_source_progress_after_foreign_quiet",
+      "source_steps": 192
+    },
+    {
+      "case": "unconsumed_Stop_SeqClose_deferredVabClose_actual_MAIN_free_after_foreign_quiet",
+      "after": {
+        "lpr": {
+          "ticks": 37,
+          "source_steps": 192,
+          "at_sample": 27195,
+          "source_fraction": 540,
+          "budget": 64,
+          "record": 9,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 0,
+          "busy": 0,
+          "fault": 0
+        },
+        "rrd": {
+          "bound": 0,
+          "record": 9,
+          "generation": 1,
+          "session": 1,
+          "bank": 1,
+          "bank_address": 4096,
+          "bank_header": 2153844736,
+          "service_calls": 38,
+          "seq_closed": 1,
+          "vab_deferred": 1,
+          "vab_closed": 1,
+          "fault": 0,
+          "stop_requested": 1,
+          "native_generation": 1
+        },
+        "state": {
+          "strict_failure": 0,
+          "failed_id": 0,
+          "failed_generation": 0,
+          "native_fault": 0,
+          "layer_fault": 0,
+          "layer_unresolved": 0,
+          "layer_dropped": 0,
+          "layer_last_id": 7,
+          "base_fault": 0,
+          "rrd_fault": 0,
+          "rra_errors": 0,
+          "rra_failed": 0,
+          "rra_unknown": 0,
+          "live_ids": {},
+          "layer_live_ids": []
+        },
+        "forces": 7,
+        "pending": [],
+        "bgm_state": 131,
+        "queue_count": 0,
+        "native_context_flags": 0,
+        "master": [
+          127,
+          127
+        ],
+        "context_volumes": [
+          127,
+          127
+        ],
+        "native_kon": 0,
+        "native_koff": 2127,
+        "hardware_pending_on": 0
+      }
+    },
+    {
+      "case": "unconsumed_stationaryCOUNT_ENVX0_retains",
+      "voice": 12,
+      "after": {
+        "lpr": {
+          "ticks": 29,
+          "source_steps": 175,
+          "at_sample": 21315,
+          "source_fraction": 2100,
+          "budget": 64,
+          "record": 9,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 0,
+          "busy": 0,
+          "fault": 0
+        },
+        "rrd": {
+          "bound": 1,
+          "record": 9,
+          "generation": 1,
+          "session": 1,
+          "bank": 1,
+          "bank_address": 4096,
+          "bank_header": 2153844736,
+          "service_calls": 29,
+          "seq_closed": 0,
+          "vab_deferred": 0,
+          "vab_closed": 0,
+          "fault": 0,
+          "stop_requested": 0,
+          "native_generation": 1
+        },
+        "state": {
+          "strict_failure": 0,
+          "failed_id": 0,
+          "failed_generation": 0,
+          "native_fault": 0,
+          "layer_fault": 0,
+          "layer_unresolved": 0,
+          "layer_dropped": 0,
+          "layer_last_id": 7,
+          "base_fault": 0,
+          "rrd_fault": 0,
+          "rra_errors": 0,
+          "rra_failed": 0,
+          "rra_unknown": 0,
+          "live_ids": {
+            "0": 1,
+            "1": 2,
+            "11": 6
+          },
+          "layer_live_ids": [
+            1,
+            2,
+            6
+          ]
+        },
+        "forces": 4,
+        "pending": [
+          {
+            "voice": 12,
+            "note": 7,
+            "differing_record_offsets": [
+              14,
+              16,
+              24
+            ],
+            "captured_envx": 0,
+            "current_envx": 0,
+            "koff_consumed": 0
+          }
+        ],
+        "bgm_state": 131,
+        "queue_count": 0,
+        "native_context_flags": 32,
+        "master": [
+          127,
+          127
+        ],
+        "context_volumes": [
+          115,
+          115
+        ],
+        "native_kon": 0,
+        "native_koff": 0,
+        "hardware_pending_on": 0
+      }
+    },
+    {
+      "case": "unconsumed_native_pending_OFF_without_Flush_retains",
+      "voice": 12
+    },
+    {
+      "case": "unconsumed_adversarial_sameFlush_OFF_ON_ENVX0_retains",
+      "voice": 12
+    },
+    {
+      "case": "unconsumed_adversarial_new_ON_serial_ENVX0_retains",
+      "voice": 12
+    }
+  ],
+  "resident_sha256": "09a9fa1f75e140ba187ec7dd025fb78f2682120caf32ba8befb899e9e1dda039",
+  "candidate_identity": "4200bd389357d4648e44772d94210f1ca83b2ecd10fe19ccc84a0717d1c2e58f",
+  "script_sha256": "f0382b036d5edad94cc1c5443c8cef43103bae235487fdb169627f0df139d2e4",
+  "limits": [
+    "Actual original SE owner33 frontend, native allocator, native SEoff, BGM type5 queue/dispatcher, native ordinary ticks/Flush and separately linked quiet-fallback build.",
+    "Synthetic native bank/context fixtures and positive/zero ENVX observations; stationary COUNT and two mask-restart inputs are explicit negative host scenarios.",
+    "No metadata-only/newKON-positive handoff, foreign write, media emission, GUI, audio, DMA, DuckStation timing or WCET claim."
+  ]
+}

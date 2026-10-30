@@ -1,0 +1,613 @@
+{
+  "status": "PASS_ORIGINAL_CLOSE_SYNTHETIC_POSTCONDITIONS",
+  "cases": 60,
+  "executable_sha256": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d",
+  "observations": [
+    {
+      "owner": 0,
+      "tracks": 0,
+      "voice": 0,
+      "instructions": 1402,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 0,
+      "tracks": 0,
+      "voice": 15,
+      "instructions": 1402,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 0,
+      "tracks": 0,
+      "voice": 16,
+      "instructions": 1403,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 0,
+      "tracks": 0,
+      "voice": 23,
+      "instructions": 1403,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 0,
+      "tracks": 1,
+      "voice": 0,
+      "instructions": 1469,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 0,
+      "tracks": 1,
+      "voice": 15,
+      "instructions": 1469,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 0,
+      "tracks": 1,
+      "voice": 16,
+      "instructions": 1470,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 0,
+      "tracks": 1,
+      "voice": 23,
+      "instructions": 1470,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 0,
+      "tracks": 3,
+      "voice": 0,
+      "instructions": 1589,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 0,
+      "tracks": 3,
+      "voice": 15,
+      "instructions": 1589,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 0,
+      "tracks": 3,
+      "voice": 16,
+      "instructions": 1590,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 0,
+      "tracks": 3,
+      "voice": 23,
+      "instructions": 1590,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 1,
+      "tracks": 0,
+      "voice": 0,
+      "instructions": 1402,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 1,
+      "tracks": 0,
+      "voice": 15,
+      "instructions": 1402,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 1,
+      "tracks": 0,
+      "voice": 16,
+      "instructions": 1403,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 1,
+      "tracks": 0,
+      "voice": 23,
+      "instructions": 1403,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 1,
+      "tracks": 1,
+      "voice": 0,
+      "instructions": 1469,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 1,
+      "tracks": 1,
+      "voice": 15,
+      "instructions": 1469,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 1,
+      "tracks": 1,
+      "voice": 16,
+      "instructions": 1470,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 1,
+      "tracks": 1,
+      "voice": 23,
+      "instructions": 1470,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 1,
+      "tracks": 3,
+      "voice": 0,
+      "instructions": 1589,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 1,
+      "tracks": 3,
+      "voice": 15,
+      "instructions": 1589,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 1,
+      "tracks": 3,
+      "voice": 16,
+      "instructions": 1590,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 1,
+      "tracks": 3,
+      "voice": 23,
+      "instructions": 1590,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 2,
+      "tracks": 0,
+      "voice": 0,
+      "instructions": 1402,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 2,
+      "tracks": 0,
+      "voice": 15,
+      "instructions": 1402,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 2,
+      "tracks": 0,
+      "voice": 16,
+      "instructions": 1403,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 2,
+      "tracks": 0,
+      "voice": 23,
+      "instructions": 1403,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 2,
+      "tracks": 1,
+      "voice": 0,
+      "instructions": 1469,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 2,
+      "tracks": 1,
+      "voice": 15,
+      "instructions": 1469,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 2,
+      "tracks": 1,
+      "voice": 16,
+      "instructions": 1470,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 2,
+      "tracks": 1,
+      "voice": 23,
+      "instructions": 1470,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 2,
+      "tracks": 3,
+      "voice": 0,
+      "instructions": 1589,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 2,
+      "tracks": 3,
+      "voice": 15,
+      "instructions": 1589,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 2,
+      "tracks": 3,
+      "voice": 16,
+      "instructions": 1590,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 2,
+      "tracks": 3,
+      "voice": 23,
+      "instructions": 1590,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 3,
+      "tracks": 0,
+      "voice": 0,
+      "instructions": 1402,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 3,
+      "tracks": 0,
+      "voice": 15,
+      "instructions": 1402,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 3,
+      "tracks": 0,
+      "voice": 16,
+      "instructions": 1403,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 3,
+      "tracks": 0,
+      "voice": 23,
+      "instructions": 1403,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 3,
+      "tracks": 1,
+      "voice": 0,
+      "instructions": 1469,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 3,
+      "tracks": 1,
+      "voice": 15,
+      "instructions": 1469,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 3,
+      "tracks": 1,
+      "voice": 16,
+      "instructions": 1470,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 3,
+      "tracks": 1,
+      "voice": 23,
+      "instructions": 1470,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 3,
+      "tracks": 3,
+      "voice": 0,
+      "instructions": 1589,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 3,
+      "tracks": 3,
+      "voice": 15,
+      "instructions": 1589,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 3,
+      "tracks": 3,
+      "voice": 16,
+      "instructions": 1590,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 3,
+      "tracks": 3,
+      "voice": 23,
+      "instructions": 1590,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 4,
+      "tracks": 0,
+      "voice": 0,
+      "instructions": 1402,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 4,
+      "tracks": 0,
+      "voice": 15,
+      "instructions": 1402,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 4,
+      "tracks": 0,
+      "voice": 16,
+      "instructions": 1403,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 4,
+      "tracks": 0,
+      "voice": 23,
+      "instructions": 1403,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 4,
+      "tracks": 1,
+      "voice": 0,
+      "instructions": 1469,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 4,
+      "tracks": 1,
+      "voice": 15,
+      "instructions": 1469,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 4,
+      "tracks": 1,
+      "voice": 16,
+      "instructions": 1470,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 4,
+      "tracks": 1,
+      "voice": 23,
+      "instructions": 1470,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 4,
+      "tracks": 3,
+      "voice": 0,
+      "instructions": 1589,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 4,
+      "tracks": 3,
+      "voice": 15,
+      "instructions": 1589,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 4,
+      "tracks": 3,
+      "voice": 16,
+      "instructions": 1590,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    },
+    {
+      "owner": 4,
+      "tracks": 3,
+      "voice": 23,
+      "instructions": 1590,
+      "pointer_retained": true,
+      "owner_active_cleared": true,
+      "koff_only_queued": true,
+      "spu_stores": 0
+    }
+  ],
+  "limits": [
+    "Authenticated original instruction subset executed on synthetic 8MiB RAM; no GUI/game runtime/audio/cycle claim",
+    "Synthetic distinct VAB makes original per-voice volume helper skip; native matching-owner stop body executes",
+    "Close retains context pointer: pointer-null is not a valid postcondition",
+    "Queued KOFF and native Close completion do not prove SPU consumption or bank silence"
+  ]
+}

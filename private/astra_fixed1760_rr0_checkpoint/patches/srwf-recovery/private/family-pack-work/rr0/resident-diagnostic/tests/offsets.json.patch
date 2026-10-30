@@ -1,0 +1,19 @@
+--- base
++++ result
+@@ -31,15 +31,5 @@
+   "io.context": 200,
+   "io.on": 204,
+   "io.off": 208,
+-  "io.cancel": 216,
+-  "strict.adapter": 0,
+-  "strict.failure": 16,
+-  "strict.failed_id": 4,
+-  "strict.failed_generation": 8,
+-  "native.fault": 48,
+-  "layer.fault": 3889,
+-  "layer.unresolved": 3891,
+-  "layer.dropped": 3880,
+-  "layer.last_id": 16,
+-  "base.fault": 4862
++  "io.cancel": 216
+ }

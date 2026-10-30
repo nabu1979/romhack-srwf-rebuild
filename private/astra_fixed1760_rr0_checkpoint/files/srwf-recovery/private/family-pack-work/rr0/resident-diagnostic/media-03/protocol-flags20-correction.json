@@ -1,0 +1,13 @@
+{
+  "status": "ORIGINAL_RETAINED_FLAG20_EXPECTED_PROTOCOL_CORRECTED_ONLY",
+  "original_protocol_sha256": "c132e92b475b22b39e6627c23512285a1300961b51ff55788d09793d1f0e3bde",
+  "corrected_protocol_sha256": "bffa529ec703ba36a25907a2ff9c8416425aaecce969693566ff8e0d2b1be00c",
+  "erratum_sha256": "36a3538a20a3fa5c488195324bcdb204c1d2b8a4b14206cf4448e6ce093b0f67",
+  "resident_unchanged": "71e6e2a210fbc4c85236896b5c55f0c9f97e6488ffc6c676fa29e138fa13e864",
+  "media_unchanged": "0d6618ae81381cf50129362d620656eed39c475b3e35bb256b04fc9462d0e445",
+  "action": "Continue previouslyauthorizedonePlay/noStoprepeat",
+  "evidence_hashes": {
+    "stop-failure-02/quiet-fix/tests/ui-original-components.json": "cc17ce2ff03cf82fb5746d7074a3adfdfddb33288b2c4c678f45c76a4a4a9bf3",
+    "stop-failure-02/quiet-fix/tests/ui-linked-completion.json": "54380ed125602a81495ce9dfe43409389c2b47e698570bb9e45f638526dbfb47"
+  }
+}

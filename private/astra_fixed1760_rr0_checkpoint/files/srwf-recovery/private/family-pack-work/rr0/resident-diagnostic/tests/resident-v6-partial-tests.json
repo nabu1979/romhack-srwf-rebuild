@@ -1,0 +1,180 @@
+{
+  "status": "PASS_34_FOCUSED_STOP_ONLY_REPLAY_BLOCKED",
+  "resident_sha256": "0906a5c4642e6b28bc84df444a58497edcc1ec083bba56e8fccde234e7bfad51",
+  "elf_sha256": "a7b86bf37294418df99f8bedc2648e359345217e8072a2e662c416ad6f1404c0",
+  "cases": [
+    {
+      "case": "musical_gate_exact_normal_flush_natural_ENDX",
+      "sp_mod8": 0,
+      "consumed": 1,
+      "native_release": 1
+    },
+    {
+      "case": "pause_force_bypasses_natural_wait",
+      "sp_mod8": 0,
+      "forces": 5
+    },
+    {
+      "case": "Stop_SeqClose_immediateVabClose_deferred_then_actual_free",
+      "sp_mod8": 0,
+      "native_free_calls": 1,
+      "service_after_stopped": true
+    },
+    {
+      "case": "MAIN_allocator_busy_defers_then_checked_retry_frees",
+      "sp_mod8": 0
+    },
+    {
+      "case": "nonzero_native_ENVX_holds_then_zero_allows_MAIN_free",
+      "sp_mod8": 0
+    },
+    {
+      "case": "stationary_COUNT_force_bounded_bank_held",
+      "sp_mod8": 0,
+      "services": 12
+    },
+    {
+      "case": "failed_owned_Close_retains_then_retry_closes",
+      "sp_mod8": 0,
+      "historical_fault_preserved": 1
+    },
+    {
+      "case": "observed_allocation_mismatch_no_free_no_ABA_recovery",
+      "sp_mod8": 0
+    },
+    {
+      "case": "observed_header_mismatch_no_free_no_ABA_recovery",
+      "sp_mod8": 0
+    },
+    {
+      "case": "observed_loaded_mismatch_no_free_no_ABA_recovery",
+      "sp_mod8": 0
+    },
+    {
+      "case": "observed_guest_counter_base_mismatch_no_free_no_ABA_recovery",
+      "sp_mod8": 0
+    },
+    {
+      "case": "observed_irq9_mismatch_no_free_no_ABA_recovery",
+      "sp_mod8": 0
+    },
+    {
+      "case": "observed_deferred_mode_mismatch_no_free_no_ABA_recovery",
+      "sp_mod8": 0
+    },
+    {
+      "case": "observed_foreign_same_vab_mismatch_no_free_no_ABA_recovery",
+      "sp_mod8": 0
+    },
+    {
+      "case": "actual_foreign_sameVAB_KeyOn_Stop_history_holds_bank",
+      "sp_mod8": 0
+    },
+    {
+      "case": "pending_Play_rejected_without_epoch_mutation_then_quiet_free",
+      "sp_mod8": 0
+    },
+    {
+      "case": "actual_occupied_VAB_open_rejects_reuse",
+      "sp_mod8": 0
+    },
+    {
+      "case": "musical_gate_exact_normal_flush_natural_ENDX",
+      "sp_mod8": 4,
+      "consumed": 1,
+      "native_release": 1
+    },
+    {
+      "case": "pause_force_bypasses_natural_wait",
+      "sp_mod8": 4,
+      "forces": 5
+    },
+    {
+      "case": "Stop_SeqClose_immediateVabClose_deferred_then_actual_free",
+      "sp_mod8": 4,
+      "native_free_calls": 1,
+      "service_after_stopped": true
+    },
+    {
+      "case": "MAIN_allocator_busy_defers_then_checked_retry_frees",
+      "sp_mod8": 4
+    },
+    {
+      "case": "nonzero_native_ENVX_holds_then_zero_allows_MAIN_free",
+      "sp_mod8": 4
+    },
+    {
+      "case": "stationary_COUNT_force_bounded_bank_held",
+      "sp_mod8": 4,
+      "services": 12
+    },
+    {
+      "case": "failed_owned_Close_retains_then_retry_closes",
+      "sp_mod8": 4,
+      "historical_fault_preserved": 1
+    },
+    {
+      "case": "observed_allocation_mismatch_no_free_no_ABA_recovery",
+      "sp_mod8": 4
+    },
+    {
+      "case": "observed_header_mismatch_no_free_no_ABA_recovery",
+      "sp_mod8": 4
+    },
+    {
+      "case": "observed_loaded_mismatch_no_free_no_ABA_recovery",
+      "sp_mod8": 4
+    },
+    {
+      "case": "observed_guest_counter_base_mismatch_no_free_no_ABA_recovery",
+      "sp_mod8": 4
+    },
+    {
+      "case": "observed_irq9_mismatch_no_free_no_ABA_recovery",
+      "sp_mod8": 4
+    },
+    {
+      "case": "observed_deferred_mode_mismatch_no_free_no_ABA_recovery",
+      "sp_mod8": 4
+    },
+    {
+      "case": "observed_foreign_same_vab_mismatch_no_free_no_ABA_recovery",
+      "sp_mod8": 4
+    },
+    {
+      "case": "actual_foreign_sameVAB_KeyOn_Stop_history_holds_bank",
+      "sp_mod8": 4
+    },
+    {
+      "case": "pending_Play_rejected_without_epoch_mutation_then_quiet_free",
+      "sp_mod8": 4
+    },
+    {
+      "case": "actual_occupied_VAB_open_rejects_reuse",
+      "sp_mod8": 4
+    }
+  ],
+  "case_count": 34,
+  "boot_calls": [
+    {
+      "entry": "srwf_psf_init",
+      "result": 1,
+      "instructions": 19556802,
+      "seconds": 44.835,
+      "sp_mod8": 4
+    },
+    {
+      "entry": "srwf_psf_play",
+      "result": 0,
+      "instructions": 34984553,
+      "seconds": 86.665,
+      "sp_mod8": 4
+    }
+  ],
+  "normal_start_source_steps": 66,
+  "known_blocker": "Stop-only quiet replay: native context flags4 rejected by snv_init after session advance; needs explicit authenticated restart preflight",
+  "limits": [
+    "Actual linked changed C/ASM plus original native instructions on synthetic8MiBRAM/SPU",
+    "Not whole-song, DuckStation timing, audio, media or production acceptance"
+  ]
+}

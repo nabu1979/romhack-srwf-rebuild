@@ -1,0 +1,464 @@
+{
+  "status": "OWN_DIAGNOSTIC_ADDRESSES_NO_RUNTIME_READ",
+  "resident_template_sha256": "98426cc26850d3aa252edc83ef388bf6c89eab2777d0240277e08b4ae688f3d5",
+  "fields": [
+    {
+      "name": "lpr.record",
+      "address": 2149782292,
+      "address_hex": "0x80231314",
+      "width": 4
+    },
+    {
+      "name": "lpr.source_steps",
+      "address": 2149782276,
+      "address_hex": "0x80231304",
+      "width": 4
+    },
+    {
+      "name": "lpr.ticks",
+      "address": 2149782272,
+      "address_hex": "0x80231300",
+      "width": 4
+    },
+    {
+      "name": "lpr.at_sample",
+      "address": 2149782280,
+      "address_hex": "0x80231308",
+      "width": 4
+    },
+    {
+      "name": "lpr.bound",
+      "address": 2149782301,
+      "address_hex": "0x8023131D",
+      "width": 1
+    },
+    {
+      "name": "lpr.fault",
+      "address": 2149782303,
+      "address_hex": "0x8023131F",
+      "width": 1
+    },
+    {
+      "name": "lpr.busy",
+      "address": 2149782302,
+      "address_hex": "0x8023131E",
+      "width": 1
+    },
+    {
+      "name": "session",
+      "address": 2149794956,
+      "address_hex": "0x8023448C",
+      "width": 4
+    },
+    {
+      "name": "active_owner",
+      "address": 2149767492,
+      "address_hex": "0x8022D944",
+      "width": 4
+    },
+    {
+      "name": "active_vab",
+      "address": 2149767488,
+      "address_hex": "0x8022D940",
+      "width": 4
+    },
+    {
+      "name": "custom_active",
+      "address": 2149794952,
+      "address_hex": "0x80234488",
+      "width": 4
+    },
+    {
+      "name": "trial_fault",
+      "address": 2149794948,
+      "address_hex": "0x80234484",
+      "width": 4
+    },
+    {
+      "name": "rrd.bound",
+      "address": 2149795632,
+      "address_hex": "0x80234730",
+      "width": 4
+    },
+    {
+      "name": "rrd.record",
+      "address": 2149795636,
+      "address_hex": "0x80234734",
+      "width": 4
+    },
+    {
+      "name": "rrd.generation",
+      "address": 2149795640,
+      "address_hex": "0x80234738",
+      "width": 4
+    },
+    {
+      "name": "rrd.session",
+      "address": 2149795644,
+      "address_hex": "0x8023473C",
+      "width": 4
+    },
+    {
+      "name": "rrd.bank",
+      "address": 2149795648,
+      "address_hex": "0x80234740",
+      "width": 4
+    },
+    {
+      "name": "rrd.service_calls",
+      "address": 2149795660,
+      "address_hex": "0x8023474C",
+      "width": 4
+    },
+    {
+      "name": "rrd.seq_closed",
+      "address": 2149795664,
+      "address_hex": "0x80234750",
+      "width": 4
+    },
+    {
+      "name": "rrd.vab_deferred",
+      "address": 2149795668,
+      "address_hex": "0x80234754",
+      "width": 4
+    },
+    {
+      "name": "rrd.vab_closed",
+      "address": 2149795672,
+      "address_hex": "0x80234758",
+      "width": 4
+    },
+    {
+      "name": "rrd.fault",
+      "address": 2149795676,
+      "address_hex": "0x8023475C",
+      "width": 4
+    },
+    {
+      "name": "rrd.stop_requested",
+      "address": 2149795680,
+      "address_hex": "0x80234760",
+      "width": 4
+    },
+    {
+      "name": "rrd.native_generation",
+      "address": 2149795684,
+      "address_hex": "0x80234764",
+      "width": 4
+    },
+    {
+      "name": "rra.consumed",
+      "address": 2149799964,
+      "address_hex": "0x8023581C",
+      "width": 4
+    },
+    {
+      "name": "rra.releases",
+      "address": 2149799968,
+      "address_hex": "0x80235820",
+      "width": 4
+    },
+    {
+      "name": "rra.forces",
+      "address": 2149799972,
+      "address_hex": "0x80235824",
+      "width": 4
+    },
+    {
+      "name": "rra.errors",
+      "address": 2149799976,
+      "address_hex": "0x80235828",
+      "width": 4
+    },
+    {
+      "name": "rra.polls",
+      "address": 2149799960,
+      "address_hex": "0x80235818",
+      "width": 4
+    },
+    {
+      "name": "rra.dirty_mask",
+      "address": 2149799936,
+      "address_hex": "0x80235800",
+      "width": 4
+    },
+    {
+      "name": "rra.pinned",
+      "address": 2149799980,
+      "address_hex": "0x8023582C",
+      "width": 1
+    },
+    {
+      "name": "rra.failed",
+      "address": 2149799985,
+      "address_hex": "0x80235831",
+      "width": 1
+    },
+    {
+      "name": "rra.unknown_force",
+      "address": 2149799987,
+      "address_hex": "0x80235833",
+      "width": 1
+    },
+    {
+      "name": "rbg.pending_mask",
+      "address": 2149800208,
+      "address_hex": "0x80235910",
+      "width": 4
+    },
+    {
+      "name": "rbg.poison_mask",
+      "address": 2149800212,
+      "address_hex": "0x80235914",
+      "width": 4
+    },
+    {
+      "name": "rbg.flush_serial",
+      "address": 2149800216,
+      "address_hex": "0x80235918",
+      "width": 4
+    },
+    {
+      "name": "rbg.polls",
+      "address": 2149800220,
+      "address_hex": "0x8023591C",
+      "width": 4
+    },
+    {
+      "name": "rbg.free_calls",
+      "address": 2149800224,
+      "address_hex": "0x80235920",
+      "width": 4
+    },
+    {
+      "name": "rbg.completed",
+      "address": 2149800228,
+      "address_hex": "0x80235924",
+      "width": 4
+    },
+    {
+      "name": "rbg.faults",
+      "address": 2149800232,
+      "address_hex": "0x80235928",
+      "width": 4
+    },
+    {
+      "name": "rbg.bound",
+      "address": 2149800364,
+      "address_hex": "0x802359AC",
+      "width": 1
+    },
+    {
+      "name": "rbg.producer_fault",
+      "address": 2149800365,
+      "address_hex": "0x802359AD",
+      "width": 1
+    },
+    {
+      "name": "clock.run_id",
+      "address": 2149799992,
+      "address_hex": "0x80235838",
+      "width": 4
+    },
+    {
+      "name": "clock.reason",
+      "address": 2149799996,
+      "address_hex": "0x8023583C",
+      "width": 4
+    },
+    {
+      "name": "clock.active",
+      "address": 2149800000,
+      "address_hex": "0x80235840",
+      "width": 1
+    },
+    {
+      "name": "clock.attempted",
+      "address": 2149800001,
+      "address_hex": "0x80235841",
+      "width": 1
+    },
+    {
+      "name": "player.selected.pinned",
+      "address": 2149783284,
+      "address_hex": "0x802316F4",
+      "width": 1
+    },
+    {
+      "name": "player.layer.dropped",
+      "address": 2149787952,
+      "address_hex": "0x80232930",
+      "width": 4
+    },
+    {
+      "name": "player.layer.stolen",
+      "address": 2149787956,
+      "address_hex": "0x80232934",
+      "width": 4
+    },
+    {
+      "name": "player.layer.fault",
+      "address": 2149787961,
+      "address_hex": "0x80232939",
+      "width": 1
+    },
+    {
+      "name": "player.layer.unresolved",
+      "address": 2149787963,
+      "address_hex": "0x8023293B",
+      "width": 1
+    },
+    {
+      "name": "rbg.generation[0]",
+      "address": 2149800236,
+      "address_hex": "0x8023592C",
+      "width": 4
+    },
+    {
+      "name": "rbg.generation[1]",
+      "address": 2149800240,
+      "address_hex": "0x80235930",
+      "width": 4
+    },
+    {
+      "name": "rbg.generation[2]",
+      "address": 2149800244,
+      "address_hex": "0x80235934",
+      "width": 4
+    },
+    {
+      "name": "rbg.generation[3]",
+      "address": 2149800248,
+      "address_hex": "0x80235938",
+      "width": 4
+    },
+    {
+      "name": "rbg.generation[4]",
+      "address": 2149800252,
+      "address_hex": "0x8023593C",
+      "width": 4
+    },
+    {
+      "name": "rbg.generation[5]",
+      "address": 2149800256,
+      "address_hex": "0x80235940",
+      "width": 4
+    },
+    {
+      "name": "rbg.generation[6]",
+      "address": 2149800260,
+      "address_hex": "0x80235944",
+      "width": 4
+    },
+    {
+      "name": "rbg.generation[7]",
+      "address": 2149800264,
+      "address_hex": "0x80235948",
+      "width": 4
+    },
+    {
+      "name": "rbg.generation[8]",
+      "address": 2149800268,
+      "address_hex": "0x8023594C",
+      "width": 4
+    },
+    {
+      "name": "rbg.generation[9]",
+      "address": 2149800272,
+      "address_hex": "0x80235950",
+      "width": 4
+    },
+    {
+      "name": "rbg.generation[10]",
+      "address": 2149800276,
+      "address_hex": "0x80235954",
+      "width": 4
+    },
+    {
+      "name": "rbg.generation[11]",
+      "address": 2149800280,
+      "address_hex": "0x80235958",
+      "width": 4
+    },
+    {
+      "name": "rbg.generation[12]",
+      "address": 2149800284,
+      "address_hex": "0x8023595C",
+      "width": 4
+    },
+    {
+      "name": "rbg.generation[13]",
+      "address": 2149800288,
+      "address_hex": "0x80235960",
+      "width": 4
+    },
+    {
+      "name": "rbg.generation[14]",
+      "address": 2149800292,
+      "address_hex": "0x80235964",
+      "width": 4
+    },
+    {
+      "name": "rbg.generation[15]",
+      "address": 2149800296,
+      "address_hex": "0x80235968",
+      "width": 4
+    },
+    {
+      "name": "player.base.strict.failure",
+      "address": 2149788120,
+      "address_hex": "0x802329D8",
+      "width": 1
+    },
+    {
+      "name": "player.base.fault",
+      "address": 2149788134,
+      "address_hex": "0x802329E6",
+      "width": 1
+    },
+    {
+      "name": "player.base.strict.failed_id",
+      "address": 2149788108,
+      "address_hex": "0x802329CC",
+      "width": 4
+    },
+    {
+      "name": "player.base.strict.failed_generation",
+      "address": 2149788112,
+      "address_hex": "0x802329D0",
+      "width": 4
+    },
+    {
+      "name": "player.base.clock.id",
+      "address": 2149784040,
+      "address_hex": "0x802319E8",
+      "width": 4
+    },
+    {
+      "name": "player.base.clock.last_tick",
+      "address": 2149784048,
+      "address_hex": "0x802319F0",
+      "width": 4
+    },
+    {
+      "name": "native.fault",
+      "address": 2149795008,
+      "address_hex": "0x802344C0",
+      "width": 1
+    }
+  ],
+  "source_sha256": "792b1458973b0200fd8de762fc5bbebb4df8fd47786ed876c53287cc90cf1368",
+  "toolchain_sha256": "2317bbb91798556d9d0f38aabdac23db83f0979b25f767259ae474546724087c",
+  "native_bounded_optional": {
+    "vab_loaded_byte": "0x801512A8 + verified rrd.bank (0..15), read ONLY current own bank",
+    "vab_loaded_count": {
+      "address_hex": "0x80151300",
+      "width": 2
+    }
+  },
+  "limits": [
+    "Read-only bounded own diagnostics, no memory write/dump/savestate",
+    "Addresses apply ONLY to NEW compact98426cc2\u2026f3d5 linked core (bound table copy retains addresses)",
+    "Clock/config attestation is not inferred from counters; verify host settings independently"
+  ]
+}

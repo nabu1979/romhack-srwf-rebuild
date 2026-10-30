@@ -1,0 +1,64 @@
+{
+  "status": "PASS_ONE_PRIVATE_MEDIA05_DIAGNOSTIC_NOT_BOOTED",
+  "media_sha256": "62ff6a8b234ef731f56074c9e70be94e717e802706e3066405912a3829dd2ec0",
+  "cue_sha256": "22a44275432f9e6b772e5fa0289435676102fba383c31a75728856643da81d1c",
+  "raw_bytes": 536406528,
+  "resident_template_sha256": "f3d8a28828ea4be7cc60d3cb4886e8e2ffdd02cfa1ab1f7e6c3f051289a58258",
+  "resident_bound_sha256": "62f2c2cbcfde51656dc9fabcd3a01d73af67ce3efc19260493aa855f84da7494",
+  "resident_bytes": 235520,
+  "wrapper_bytes": 38912,
+  "wrapper_code_data_bytes": 3120,
+  "changed_sectors": 5961,
+  "all_sectors_readback_equal": true,
+  "outside_patchmap_original": true,
+  "original_exe_exact": true,
+  "other_files_exact": true,
+  "unselected79_archive_payloads_exact": true,
+  "cdda_gap_exact": true,
+  "wrapper_lba": [
+    214264,
+    214283
+  ],
+  "core_lba": [
+    214283,
+    214398
+  ],
+  "preserved_blank_lba": [
+    214398,
+    214413
+  ],
+  "track2_index00": 214414,
+  "track2_index01": 214564,
+  "loader_fault_cases": 19,
+  "scalar_success": 36,
+  "index_success": 160,
+  "scalar_failure": 0,
+  "index_failure": 0,
+  "no_copy_acceleration": true,
+  "no_load_hazards": true,
+  "mapping": {
+    "soundtest_no": 16,
+    "cursor": 15,
+    "logical": 7,
+    "archive": 7,
+    "source_record": 9,
+    "old_family_No20_archive16_not_used": true
+  },
+  "bank": {
+    "record": 9,
+    "vb_bytes": 110704,
+    "vh_bytes": 12832,
+    "sample_adpcm_sha256": "102c6205f33c5d7196062581e6dadb71621878d3ee83718606e68c34a1d446e3",
+    "staged_vh_sha256": "c3bd155930d378f29f261a2500ae9eb9515364bd211fbabf9decc2c11fa253da",
+    "capability": "owned-natural-completion-v1"
+  },
+  "counter_map_sha256": "bd015bb45192d9b85187a6404e2f591fb73f38b620080e10c175afa5e452a70d",
+  "protocol_sha256": "5f138572ee1a309c012d56fdf7dc8ba5d438dfb1259b93cae7c40dfefa76a186",
+  "limits": [
+    "Diagnostic-only added OWN scalar capture; no No17 behavior fix or safe-free shortcut",
+    "Normal coldboot and actual No17 cause remain root-assigned GUI gates",
+    "Private local screenshot PNG plus immediately decoded table required for each paused counter snapshot",
+    "No assets, original index bytes, BIN/CUE/ELF/objects, audio, state, logs or screenshots belong in a source checkpoint",
+    "Full preparation/emission JSON contain original index preimages: PRIVATE, never publish"
+  ]
+}

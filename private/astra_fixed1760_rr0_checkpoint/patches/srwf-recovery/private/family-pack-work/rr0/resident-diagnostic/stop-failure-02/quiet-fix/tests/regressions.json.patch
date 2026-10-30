@@ -1,0 +1,11 @@
+--- base
++++ result
+@@ -180,7 +180,7 @@
+       "synthetic_DMA_completion_BIOS_events": 2
+     }
+   ],
+-  "resident_sha256": "09a9fa1f75e140ba187ec7dd025fb78f2682120caf32ba8befb899e9e1dda039",
++  "resident_sha256": "71e6e2a210fbc4c85236896b5c55f0c9f97e6488ffc6c676fa29e138fa13e864",
+   "candidate_identity": "4200bd389357d4648e44772d94210f1ca83b2ecd10fe19ccc84a0717d1c2e58f",
+   "script_sha256": "f0382b036d5edad94cc1c5443c8cef43103bae235487fdb169627f0df139d2e4",
+   "baseline_test_sha256": "9604d43ba06af0dac6bb0ee517ba879842a7997bdb02a4d02143fea84bf2ce8a",

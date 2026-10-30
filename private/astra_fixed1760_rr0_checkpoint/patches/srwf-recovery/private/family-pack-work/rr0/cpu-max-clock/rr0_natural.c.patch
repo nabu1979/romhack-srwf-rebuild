@@ -1,0 +1,22 @@
+--- base
++++ result
+@@ -8,14 +8,17 @@
+ uint32_t rrn_timer2_lower(uint16_t previous,uint16_t current){
+  return current>previous?((uint32_t)current-previous-1u)/96u:0;
+ }
++uint32_t rrn_timer2_cpu_max_lower(uint16_t previous,uint16_t current){
++ return current>previous?((uint32_t)current-previous-1u)/768u:0;
++}
+ void rrn_clock_begin(struct rrn_clock*c,struct rrn_stamp s){
+  if(!c)return;
+- c->previous=s.count;c->domain=s.domain;c->elapsed_lower=0;c->source=s.source;c->valid=(uint8_t)(s.qualified==1&&s.domain!=0&&(s.source==RRN_HBLANK||s.source==RRN_OWNED_TIMER2_DIV8));
++ c->previous=s.count;c->domain=s.domain;c->elapsed_lower=0;c->source=s.source;c->valid=(uint8_t)(s.qualified==1&&s.domain!=0&&(s.source==RRN_HBLANK||s.source==RRN_OWNED_TIMER2_DIV8||s.source==RRN_TIMER2_CPU_MAX));
+ }
+ uint32_t rrn_clock_observe(struct rrn_clock*c,struct rrn_stamp s){
+  uint32_t add;if(!c)return 0;
+  if(!c->valid||s.qualified!=1||!s.domain||s.domain!=c->domain||s.source!=c->source){rrn_clock_begin(c,s);return 0;}
+- add=c->source==RRN_HBLANK?rrn_interval_lower(c->previous,s.count):rrn_timer2_lower(c->previous,s.count);c->previous=s.count;
++ add=c->source==RRN_HBLANK?rrn_interval_lower(c->previous,s.count):c->source==RRN_TIMER2_CPU_MAX?rrn_timer2_cpu_max_lower(c->previous,s.count):rrn_timer2_lower(c->previous,s.count);c->previous=s.count;
+  c->elapsed_lower=UINT32_MAX-c->elapsed_lower<add?UINT32_MAX:c->elapsed_lower+add;return c->elapsed_lower;
+ }
+ static int same(struct rrn_identity a,struct rrn_identity b){return a.epoch==b.epoch&&a.note==b.note&&a.session==b.session&&a.bank_generation==b.bank_generation&&a.sample_certificate==b.sample_certificate&&a.voice==b.voice;}

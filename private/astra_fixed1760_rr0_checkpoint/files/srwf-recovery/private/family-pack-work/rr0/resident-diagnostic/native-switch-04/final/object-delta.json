@@ -1,0 +1,206 @@
+{
+  "status": "ONLY_MAIN_C_OBJECT_CHANGED_FROM_FROZEN_09A",
+  "variants": [
+    {
+      "variant": "build-compact9",
+      "objects": 46,
+      "changed": [
+        "44-rr0_main_pump.o"
+      ],
+      "resident_bytes": 235520,
+      "resident_sha256": "f3d8a28828ea4be7cc60d3cb4886e8e2ffdd02cfa1ab1f7e6c3f051289a58258",
+      "bss_end": "0x80239030",
+      "headroom": 3960784
+    },
+    {
+      "variant": "build-full",
+      "objects": 110,
+      "changed": [
+        "108-rr0_main_pump.o"
+      ],
+      "resident_bytes": 4069376,
+      "resident_sha256": "42a3cc4a488e77b677c49de68c906e02bb7039f56deda561f0a90b9e6203f3c1",
+      "bss_end": "0x805e1090",
+      "headroom": 126832
+    }
+  ],
+  "limits": [
+    "No full65longcoldinit repeated; all unchangedsourceobjects identitychecked",
+    "Same compact/full43commoncodeobjects; music/adapter/guard/ASM unchanged"
+  ],
+  "compact_full_identical_common_objects": 43,
+  "common_objects": [
+    {
+      "source": "srwf-code-recovery/driver/srwf_freestanding.c",
+      "object_sha256": "3411029a6207de99de3cf90e6e64f6d189e9646217cacc9635a9eac62e9293ee"
+    },
+    {
+      "source": "srwf-code-recovery/driver/srwf_layer_clock.c",
+      "object_sha256": "c44a186e5a1c0f37d4b8da41bba06ca0f036db67ce24fe8d6fffde855824f1f0"
+    },
+    {
+      "source": "srwf-code-recovery/driver/srwf_layer_profile.c",
+      "object_sha256": "a316c6ac31bf01d5aa68dfcb142375eaa2654dfc87f86927ee1ed4708e53d7fb"
+    },
+    {
+      "source": "srwf-code-recovery/driver/srwf_layer_stream.c",
+      "object_sha256": "b47c8d82d753ffc0399a4206b6b936fe951fb611926253df6768f9129adde45a"
+    },
+    {
+      "source": "srwf-code-recovery/driver/srwf_owned_voice.c",
+      "object_sha256": "c8ca653819ed954bedcea35e64c6e2fce38e8258fbc164efdd3613c8dfa78513"
+    },
+    {
+      "source": "srwf-code-recovery/driver/srwf_release_tail.c",
+      "object_sha256": "9ec72c36aa09a68bee203888c72aaf07ad3b67d0f5a8f8c72533f16c21a0aef3"
+    },
+    {
+      "source": "srwf-code-recovery/driver/srwf_score_stream.c",
+      "object_sha256": "b7d4defe2cd756aab365616466489a865ae812da44b5f530bdb70d0c4e6e359c"
+    },
+    {
+      "source": "srwf-code-recovery/driver/srwf_source_tempo.c",
+      "object_sha256": "d232bccbf388a7767f0b245db00cfc14a8796d9deec17f103b3e0fef55510469"
+    },
+    {
+      "source": "srwf-code-recovery/driver/srwf_voice_lease.c",
+      "object_sha256": "73cca7ad411fc138421e18b609b2bee45a1b4a56112ccb3488fee6a3ae087e97"
+    },
+    {
+      "source": "srwf-code-recovery/driver/srwf_voice_shadow.c",
+      "object_sha256": "91c3daa21e54fa121495f22c98bd33b354e52c117f648b8210b16a18221b327e"
+    },
+    {
+      "source": "srwf-recovery/private/astra-common-converter/immutable-bank-runtime/layer_player.c",
+      "object_sha256": "ceeed5b4b133921d5a5e2e3a8524121ec1b12093edc51f2218fbf1d200e2b5e7"
+    },
+    {
+      "source": "srwf-recovery/private/astra-common-converter/immutable-bank-runtime/resident_bank.c",
+      "object_sha256": "5c7fd0967f90cfd4b4d6c3f39c051edf5789aa82df929caf04a9cbd9271c2f68"
+    },
+    {
+      "source": "srwf-recovery/private/astra-common-converter/immutable-bank-runtime/song_route.c",
+      "object_sha256": "a83e7c6468e378a1c68a9f0e8a9caf078cd739e1cb0d2aafcdff43ef1e857632"
+    },
+    {
+      "source": "srwf-recovery/private/astra-common-converter/lfo/scsp_lfo.c",
+      "object_sha256": "6d2fe1865f4ab65fc6040ac0dae67e7b1bc168ab9bf329e7a7e4f115297e0dde"
+    },
+    {
+      "source": "srwf-recovery/private/astra-common-converter/runtime_lfo/lfo_runtime.c",
+      "object_sha256": "5da1bd7fb300524ca144cc1ce4cc52e12d7974a770490125f9b2ce872e5beb7a"
+    },
+    {
+      "source": "srwf-recovery/private/astra-common-converter/runtime_lfo/source_pitch.c",
+      "object_sha256": "a49a50c58d65f2028bcdce64069d306b820b65f4aae68954b708dc9947143655"
+    },
+    {
+      "source": "srwf-recovery/private/astra-common-converter/runtime_lfo_bridge/source_metadata.c",
+      "object_sha256": "c5649c2c08a9eb9b6586cc4c6949365aedcf18286b345f88c90902f64e3de2a5"
+    },
+    {
+      "source": "srwf-recovery/private/astra-common-converter/runtime_lfo_player/lfo_player.c",
+      "object_sha256": "e17379c2e5ae1e61c89623cb3cdb27eab800df741e268b7d61eb88a9396f9575"
+    },
+    {
+      "source": "srwf-recovery/private/astra-common-converter/runtime_lfo_player/srwf_layer_profile_native.c",
+      "object_sha256": "f14336a67448f7b5bcb70dfe7ffacb37df218e113c30596b898b4cb2849df5e1"
+    },
+    {
+      "source": "srwf-recovery/private/astra-common-converter/runtime_profile/layer_profile_v2.c",
+      "object_sha256": "cb09cb5050c87f7d92fb377f26ab5b6ea3247ad04c602cfc22bfe8650dd617ff"
+    },
+    {
+      "source": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/converter/generated/record9_capability.c",
+      "object_sha256": "ba8f3beeba176a91fe13c33bff1855891763eb6b51650237b292bcce97e1f5de"
+    },
+    {
+      "source": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/src/rr0_main_pump.S",
+      "object_sha256": "522bbb183bad89fda56ad74a87bbb187d0efe6068cab5a0e1e23a01803baff39"
+    },
+    {
+      "source": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/final/src/rr0_main_pump.c",
+      "object_sha256": "c37da39c71261c7f98d791112243e6e8ca518cf9302d2062a2353401313d2529"
+    },
+    {
+      "source": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/run-domain/rr0_run_domain.c",
+      "object_sha256": "584b47d22d7869ca6f3ad98113709040f647bbbcdd66b383daa9a96848fd728a"
+    },
+    {
+      "source": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/common_entry.c",
+      "object_sha256": "dde8c360df423edafddb11197c3cea9e479785adf2dc1e95825e8d9ec1e9b204"
+    },
+    {
+      "source": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/common_runtime.c",
+      "object_sha256": "e3c98c45743d60ced6f1ef8853be0fbe7ffaf0f75368a9d4cfa5d0720503c972"
+    },
+    {
+      "source": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/layer_strict.c",
+      "object_sha256": "da7ff68724cf0a7f1f55bb2074c8c373613c3e9fd83709ac7a9d1973e72c1af4"
+    },
+    {
+      "source": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/native_voice_fade.c",
+      "object_sha256": "f457c5ab8423a198787b08cada722e1df88df354bad517eade6df8bcb5b09dbc"
+    },
+    {
+      "source": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_keyon_seen.S",
+      "object_sha256": "ff4da6d0d5fb52a3590115b4a9139e1838e07a7289c9b104e4d1a5c05972074b"
+    },
+    {
+      "source": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_native_wrappers.S",
+      "object_sha256": "da12ac2daee565e4a047ee0bafab60e318c61212b3ee4a2fb3d2b1b8a9b6092f"
+    },
+    {
+      "source": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_native_wrappers.c",
+      "object_sha256": "a86b7fff263ebf1c461a0a854909c12d09a5f3f15319bd9a0f3daf90d28f6de2"
+    },
+    {
+      "source": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_natural.c",
+      "object_sha256": "15467684db6fde8993eff9e97af13198d0c563aec5461b60d594a099b7ae7ee1"
+    },
+    {
+      "source": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_resident_glue.c",
+      "object_sha256": "f7ebddda1519c2d6f794ba6547fa8572ae49a38de46563b8abc236968abc7da5"
+    },
+    {
+      "source": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_vab_api.S",
+      "object_sha256": "0a5562f432a5d938080cfc0a5d0efa6aedaa3c30cb36c319a1f95c0cd8fbe3d9"
+    },
+    {
+      "source": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/generation-guard/rr0_bank_generations.c",
+      "object_sha256": "76e001f71f9720013739c13b8d0464e682e277c1bfcacea441385e858322ef21"
+    },
+    {
+      "source": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/src/rr0_native_adapter.c",
+      "object_sha256": "7741a8ddcc91b2fd3595511ddb88bf1b6d824daace19be227cd245ef2e48f232"
+    },
+    {
+      "source": "srwf-recovery/private/native-entry-reconstruction/src/common_player_v2.c",
+      "object_sha256": "173a09bcd94b00024835c79b57a7704e3eb738d5d7305abcd3aa9fbd254dd2ad"
+    },
+    {
+      "source": "srwf-recovery/private/native-entry-reconstruction/src/native_api.S",
+      "object_sha256": "33335bdb775b5620d1dcfc102e5de32c8c399e9217387c25bb3c6c23eddb3c30"
+    },
+    {
+      "source": "srwf-recovery/private/native-entry-reconstruction/src/native_entry_shims.S",
+      "object_sha256": "1f7094964ed6521125f21e19e98a8ce175b65691e7c2cab8e641c4192e31f515"
+    },
+    {
+      "source": "srwf-recovery/private/native-entry-reconstruction/src/srwf_layer_native.c",
+      "object_sha256": "408d06c10271e467b8a6ff74b2d764dc95b884e1f14c0676173f29a02e433b57"
+    },
+    {
+      "source": "srwf-recovery/private/native-entry-reconstruction/src/srwf_native_alloc_exit.S",
+      "object_sha256": "c33ebafadb85f279be232691276c2e2ebd4edb5a7fe0d472e20898bc89b41b81"
+    },
+    {
+      "source": "srwf-recovery/private/native-entry-reconstruction/src/srwf_native_tick_tail.S",
+      "object_sha256": "83cc654ad79999e84f5409c0922b392b9ece8214d151ea93424c49980fac86f7"
+    },
+    {
+      "source": "srwf-recovery/private/native-entry-reconstruction/src/srwf_psf_critical.S",
+      "object_sha256": "b4e5f2afea97225b8a09e1e30fc6ec07867c3a8727719b8815b9e29a5821ba2c"
+    }
+  ]
+}

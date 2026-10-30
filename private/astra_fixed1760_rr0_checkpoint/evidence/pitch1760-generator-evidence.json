@@ -1,0 +1,515 @@
+{
+  "schema": "srwf-source-only-evidence-extract-v1",
+  "status": "LOCAL_PROPOSAL_NOT_PUBLICATION_CANDIDATE",
+  "provenance": {
+    "source_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/generated-final/manifest.json",
+    "bytes": 46934,
+    "sha256": "0b3fe3012d8e13970b5496622790fe4fb47142d51447b63035ce38e43c59e795"
+  },
+  "source_report_not_included": true,
+  "omitted": [
+    "Original phrase route, note and post-gate control arrays",
+    "Raw samples, pitch arrays, decoder traces, fixtures and media"
+  ],
+  "claims": {
+    "policy": "record14_three_chosen_phase_full_source_tail_rate1760_diagnostic_v1",
+    "status": "PRIVATE_RATE1760_CHOSEN_PHASE_FULL_TAIL_DIAGNOSTIC_NOT_RUNTIME_OR_AUDIO_ACCEPTANCE",
+    "record": 14,
+    "stored_rate": [
+      2425500,
+      128
+    ],
+    "native_pitch": 1760,
+    "resample_ratio": [
+      55,
+      128
+    ],
+    "explicit_phase": {
+      "counter": 0,
+      "timer": 1,
+      "policy": "each phrase starts from this chosen state; not inferred free-running slot phase"
+    },
+    "dependencies_sha256": {
+      "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/generate1760.py": "69f71f99c258fc104d2bd81cf0450f4146e660cc8f290cb2111a1e0699bc529f",
+      "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/pinned_spu1760.py": "5ba2dd2a0948bf5276085da7ad10e3a6d92b5e7ce756e06c9dc75e25a95a1035",
+      "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/route1760.py": "acad6e85597fff15a53c4a6872ee34853291f3ff3d77b647c43db08fcebf2238"
+    },
+    "pinned_target_oracle": {
+      "source_sha256": "275e0971a5d5ce6bd04da98ef77eba5329be914a3d70a7605903edb8ebe8006d",
+      "decode_block_sha256": "82daf1e3d1ae7f037d8c7599f0f52419489cc1f9c899af86aa9fb02a1e5c2442",
+      "release_reset_sha256": "41733cb80f640d717a0200790ffcf1eed5077c05cb33a28eb7b8c6d4a4e15775",
+      "release_tick_sha256": "ebe4ce86885cd7ac8b0b54d481f2e413a3dec10b1b9485bbeb4fee0e80ad66d7",
+      "getshift_sha256": "e5217b960c6b1dfbecbed65efcf815d579dc20d69b30efba537ab795c19fd78c",
+      "fixture_sha256": "09bbc5258701e0aae27673e801621e4664225f9e09cec58ac36f48d6226db5eb",
+      "compiler_flags": [
+        "-std=c++17",
+        "-O2",
+        "-fwrapv",
+        "-fno-fast-math"
+      ],
+      "native_release": {
+        "release_ticks": 22264,
+        "final_level": 0
+      },
+      "scope": "Unmodified pinned DecodeBlock and VolumeEnvelope Reset/Tick bodies; fixture supplies declared data structure fields"
+    },
+    "filter": {
+      "method": "scipy.signal.resample_poly explicit FIR",
+      "ratio": [
+        55,
+        128
+      ],
+      "source_rate": [
+        44100,
+        1
+      ],
+      "stored_rate": [
+        606375,
+        32
+      ],
+      "upsampled_rate": 2425500,
+      "taps": 14081,
+      "cutoff_hz": 8500.0,
+      "window": "Kaiser",
+      "beta": 8.6,
+      "passband_end_hz": 7600.0,
+      "stopband_start_hz": 9400.0,
+      "stored_nyquist_hz": 9474.609375,
+      "max_stopband_amplitude": 2.4149665165807202e-05,
+      "max_passband_amplitude_error": 2.5451958101774252e-05,
+      "kernel_f64le_sha256": "2729c605c95a62c11152e8e04beb15bb87b37b43af63c3a69d5846fbc735d38b",
+      "group_delay_upsampled_ticks": 7040,
+      "group_delay_source_frames": [
+        128,
+        1
+      ],
+      "group_delay_stored_frames": [
+        55,
+        1
+      ],
+      "scipy_prepad_upsampled_ticks": 128,
+      "scipy_removed_stored_frames": 56,
+      "phase_alignment": "output j centered at source j*128/55; nominal group delay removed",
+      "padtype": "constant zero; start/end transient explicitly approximate",
+      "gain": "unity DC filter only; no musical normalization or gain fit"
+    },
+    "numpy_version": "2.3.5",
+    "scipy_version": "1.17.0",
+    "frozen_source_manifest_sha256": "9f758d63ce63bc2158fc10379a09429608b5f9ad9fc7e0015f44b064ae0e5b43",
+    "frozen_source_identity": "b114a6299e6ba3781b3729fba9efd61eb17982ac2c1f21161b493051e8b489ce",
+    "source_oracle_reused_without_regeneration": true,
+    "source_raw_frames_reused": 599968,
+    "retained_old_bank": {
+      "bytes": 95088,
+      "sha256": "d6d3a5b984bb2651648a97fd6578b37aedcafcdf82dd3427b2eefe81526820a0",
+      "rewritten": false
+    },
+    "appended_adpcm_bytes": 147376,
+    "total_with_old_bank_bytes": 242464,
+    "frozen2048_before_after_sha256": {
+      "GENERATOR_MANIFEST.json": "f11dd14ef171c7577b93fb44221a5553f601bab9fb35bfc06e322712d5af5dc7",
+      "GENERATOR_README.md": "f8204530dceb9d9d3ecae388b00947ae41edf4519d9e88556033b8a7dd81a655",
+      "GENERATOR_STATUS.md": "5f2695bf33505bf2d3d646c20b59eb83e17e045e6c51849772a61b80d72ffdf5",
+      "generate_phrases.py": "2c45220af56a2581d6c1725fb966cb40a4d0cab3e52cfa03b44f708145278ddf",
+      "generated-final/manifest.json": "9f758d63ce63bc2158fc10379a09429608b5f9ad9fc7e0015f44b064ae0e5b43",
+      "generated-final/oracle-private/A-oracle-private.trace": "5c553a080b20094c49697337030e0d4a033c8b9557b258e93e3a09ff8cb2b010",
+      "generated-final/oracle-private/A-pitch-private.u16le": "a0000a97428c3e4899b728c8abb63f60b330af29afdd4abe14fe30aca53c583b",
+      "generated-final/oracle-private/A-source-private.pcm8": "fdc2ef740bdf18468d35e06c41115db6b5856ccb2fabbf6baf350ba435a91727",
+      "generated-final/oracle-private/B-oracle-private.trace": "cf4203363b1d28816637005384876fd131ed7e693c7e0e156144883060a4eafc",
+      "generated-final/oracle-private/B-pitch-private.u16le": "ad4ca989f9d8e54bfeed5e2538bfb8c126e2b6fdbf41027b96f634b539d3428a",
+      "generated-final/oracle-private/B-source-private.pcm8": "fdc2ef740bdf18468d35e06c41115db6b5856ccb2fabbf6baf350ba435a91727",
+      "generated-final/oracle-private/C-oracle-private.trace": "ed1f90cb50621662807088461bc425b8f3605d03110b1075403074d07ad5f1b3",
+      "generated-final/oracle-private/C-pitch-private.u16le": "76d11bcef9ed8b9accbf63d3638aa98cc4dd2c5de9554908aea099d453b7baef",
+      "generated-final/oracle-private/C-source-private.pcm8": "fdc2ef740bdf18468d35e06c41115db6b5856ccb2fabbf6baf350ba435a91727",
+      "generated-final/oracle-private/scsp-oracle-private": "fd2278181115d959d6d19e928a103e0b4753499ed9ebc3228668ce717aeb8716",
+      "generated-final/oracle-private/scsp-oracle-private.cpp": "47819578962131d68c26eb3c6225603729e791c9cc5742c356a620ddd3ffe7e4",
+      "generated-final/phrase-A-bandlimited-reconstruction-44100.f64le": "9b3430fa0335d3d47f511d7ea528fb76e498d7b9afcaaa4a863fb4887bda80c1",
+      "generated-final/phrase-A-decoded-22050.pcm16le": "94da06b1c02808a7bd02bb60be7dffbd2c2a8a7be23e6aa142a86f30b5def108",
+      "generated-final/phrase-A-decoded-22050.wav": "afa3d340f356827f8f776f583fdbb98966ec8ee5d863e09218636bbfcd199f46",
+      "generated-final/phrase-A-gaussian-44100.pcm16le": "c5364a394652f91e033af47b5f1202952f1424ed6c444e56dec1bcd3089fcc8d",
+      "generated-final/phrase-A-gaussian-44100.wav": "422e9aee1a389c326556912ce4da77fcac1c023fbf0fa2aec62dc59f57fc40fe",
+      "generated-final/phrase-A-source-44100.pcm16le": "373750bdf14bd76f7b6a122a49f8d0b1fe4d66469cfcd0033c51401f8f9cd9f2",
+      "generated-final/phrase-A-source-44100.wav": "366bd5a89eb7c279969255dc8609fa8fbb0d6e7ee59e942e697ea7bbeaa02345",
+      "generated-final/phrase-A-stored-22050.pcm16le": "3944cf3fdeed1647f2d7000b4f2443fd49db042bf2b99cc2d2b1177568da717c",
+      "generated-final/phrase-A-stored-22050.wav": "7fd5427547050073e8860f9caa3d8c7321db3a492866b83787e250195d12539c",
+      "generated-final/phrase-A.adpcm": "5b78a32be16e2e8229f7400a1889ab4f4f9df411bb7a2bb80d5c86b03cf551cb",
+      "generated-final/phrase-B-bandlimited-reconstruction-44100.f64le": "16643a9d670ce472285492f03bb0e9d7c83995a44f65a8f6e3ef1000d22b7c16",
+      "generated-final/phrase-B-decoded-22050.pcm16le": "2f4b9eb1654910ca10ef3dc1c98f5035d56fe7bb53144dc8bcd8112e7d7b92e0",
+      "generated-final/phrase-B-decoded-22050.wav": "36d58d9daa4e1b19968a704d4fc756d23f57e41ab762a12ac436098066c37dda",
+      "generated-final/phrase-B-gaussian-44100.pcm16le": "f0807954159e3d984afbad99e590b674bcf2c420afdad3a23468ac5a3539e2af",
+      "generated-final/phrase-B-gaussian-44100.wav": "148a9baa3025463100899d00608c12a5ed6eb553981f13d759ac2197ac653a6a",
+      "generated-final/phrase-B-source-44100.pcm16le": "1c98bb8df8b9bdd715556d710419c9a5d642952d98776a3e789b1ad36d107351",
+      "generated-final/phrase-B-source-44100.wav": "159b411025336d9d1793e9326a39f6d15510255c63e4bbb48188f4046d23e805",
+      "generated-final/phrase-B-stored-22050.pcm16le": "090983aba6e6f4cf47fc9f702490488fea1fe8d299497a81dccadcaa5447e191",
+      "generated-final/phrase-B-stored-22050.wav": "6b6b67ad1ee9d709bb8c3f38fe990928582595077a561dfcf278c731b31bd335",
+      "generated-final/phrase-B.adpcm": "454d1410e9621c15a75f47f364c59f759341d97de3dd4171bea187c44d787908",
+      "generated-final/phrase-C-bandlimited-reconstruction-44100.f64le": "e84d37c739ff4130bd4aeeac7f15d5566a5fcbba0833fb9cd7416af70062a46a",
+      "generated-final/phrase-C-decoded-22050.pcm16le": "d2b919cecc59c70f95298e2603e4482f60ccbb3eb50c94384cae05da06c44f46",
+      "generated-final/phrase-C-decoded-22050.wav": "f3ec01b9e75058294aec4e9a7585f81d2f1dc03d0e85ea23783340e771f1bc94",
+      "generated-final/phrase-C-gaussian-44100.pcm16le": "19a8c10782e9969fec0a03cfb294cb8b1f96445f2a26356ee43ec9814845f4d7",
+      "generated-final/phrase-C-gaussian-44100.wav": "f95aa4bd0e5d60f323fcdd16cad303f98b7b504f09c252fe0a00c3924faf06b4",
+      "generated-final/phrase-C-source-44100.pcm16le": "833bdfdc697c5003f117f98297673548e6d2cfcbfe648fbec1971af8a1fbba27",
+      "generated-final/phrase-C-source-44100.wav": "76f9c26da5a0cc64b5b648c909f37664d38be0bb4feb6262ab491af4b399d00e",
+      "generated-final/phrase-C-stored-22050.pcm16le": "2dbc4977dbc66a43545dff3f4f1c1ce314006b583bd367cddeaf4f28c01bef55",
+      "generated-final/phrase-C-stored-22050.wav": "2091757b39ef988a1313d45b93cd11f2dda436478306271cfe0095af88bd8928",
+      "generated-final/phrase-C.adpcm": "57984067e95a20084e0970bba3ca5871a438e5d707306dd5a4a211e4027c3ed0",
+      "generation-final-O.log": "93b0ca4db4ce7dd5513bf50734e496f5165fff7c25ef99ba8164f37c9068dbe3",
+      "generation-final.log": "93b0ca4db4ce7dd5513bf50734e496f5165fff7c25ef99ba8164f37c9068dbe3",
+      "generator-reproducibility.json": "55522b3e1a817412c3b2eac2944ca31c611c7a61c1f5da1c5486d1ddd67bef04",
+      "source_oracle.py": "424ce11fe1eacf23c0fbf44af4135e89ca3fe1f8db8b7347c01145928a255872",
+      "test_generate_phrases.py": "45fc73b86a115cfc823bb45f07c83c56aff64b868aa411157f8c0fd9d23aae1a",
+      "tests-generator-O.log": "3505a8c62022d6661ee6bf83e09cab3217b3370e5bf6b48e585c4bf414273ea3",
+      "tests-generator.log": "54295d4f1c6336b155d641c050d3d6dc030ff554f6f5f63afe48b6840d435057"
+    },
+    "frozen2048_unchanged": true,
+    "corrected2048_report_identity": "9b0166b633366846c7590d3418231d8ed1a092962671e9c3e8c3f2755d1be208",
+    "corrected2048_report_sha256": "46fafe132af8c194886c0f644207f5931a4e027ca3d3b1f79016daa71aba237a",
+    "identity_sha256": "70ea0cb08c50e39c1bfb3ac8d309273025a3a1c85b589df3396b53a7d81574b4",
+    "limits": [
+      "Exact resampling ratio55/128 is distinct from source metadata representation ratio110/181",
+      "Reused chosen phase/nominal source trajectories include full65474source release tail and all post-KOFF bends; not free-running physical source phase",
+      "Existing encoder model remains unchanged; exact target decoder and its separate errors are newly checked against pinned DecodeBlock",
+      "No ADSR/TL/velocity/pan/master/ALFO/DSP or empirical gain/phase fitting baked; native gain/envelope applied once separately",
+      "Lower bandwidth and integer ADPCM/Gaussian interpolation remain lossy diagnostic differences",
+      "242464bytes is a size, not actual SE/reverb/free-list/allocation proof; no media/GUI/runtime/prod/default change",
+      "22264native release and43210nominal surplus are conditional arithmetic, not permission to ignore late KOFF/pause/drift/steals/close"
+    ],
+    "phrases": [
+      {
+        "name": "A",
+        "source_frames": 261034,
+        "stored_frames": 112164,
+        "native_pitch": 1760,
+        "encoding": {
+          "original_frames": 112164,
+          "padded_frames": 112168,
+          "silent_terminal_block": true,
+          "terminal_flags": 1,
+          "natural_stop": true,
+          "adpcm_bytes": 64112
+        },
+        "adpcm_bytes": 64112,
+        "target_decoder_differential": {
+          "frames": 112196,
+          "mismatches": 0,
+          "decoded_pcm_sha256": "067f278ddb3d5ba94d59cf4090f6a27273d0e667762a3be1102ccdde28df06e9"
+        },
+        "encoder_model_decoded_vs_filtered": {
+          "frames": 112164,
+          "rms_error": 459.45763349122893,
+          "maximum_absolute_error": 5682.0,
+          "snr_db": 20.91525312377231,
+          "no_alignment_search": true,
+          "no_gain_normalization": true
+        },
+        "pinned_target_decoded_vs_filtered": {
+          "frames": 112164,
+          "rms_error": 459.5394576836879,
+          "maximum_absolute_error": 5682.0,
+          "snr_db": 20.913706403082713,
+          "no_alignment_search": true,
+          "no_gain_normalization": true
+        },
+        "encoder_model_vs_pinned_decoder": {
+          "frames": 112196,
+          "rms_error": 9.274674695979723,
+          "maximum_absolute_error": 76.0,
+          "snr_db": 54.78646914758468,
+          "no_alignment_search": true,
+          "no_gain_normalization": true
+        },
+        "pinned_gaussian_vs_source": {
+          "frames": 261034,
+          "rms_error": 5395.102153150581,
+          "maximum_absolute_error": 36491.0,
+          "snr_db": 0.48066113691829393,
+          "no_alignment_search": true,
+          "no_gain_normalization": true
+        },
+        "gaussian": {
+          "pinned_source_sha256": "275e0971a5d5ce6bd04da98ef77eba5329be914a3d70a7605903edb8ebe8006d",
+          "pitch": 1760,
+          "initial_counter": 12288,
+          "key_on_silent_frames": 4,
+          "formula": "sum((signed16_sample_i*signed16_weight_i)>>14)>>1",
+          "fractional_phase_period_frames": 128,
+          "limit": "Scalar pinned-table waveform only; no ADSR/gain/native block fetch clock, IRQ, allocation or audio capture"
+        },
+        "bandlimited_reconstruction_vs_source": {
+          "frames": 261034,
+          "rms_error": 2548.890182754897,
+          "maximum_absolute_error": 29997.52494056437,
+          "snr_db": 6.993632089523986,
+          "no_alignment_search": true,
+          "no_gain_normalization": true
+        },
+        "native_tail_timing": {
+          "source_release_frames": 65474,
+          "pinned_native_model_release_ticks": 22264,
+          "source_minus_native_release_nominal_frames": 43210,
+          "padded_data_duration_native_frames": [
+            14357504,
+            55
+          ],
+          "padded_data_surplus_after_gate_plus_native_release_frames": 43221.527272727275,
+          "caveat": "Nominal arithmetic only; not a bound on late KOFF, pause, drift, key-on skew or ownership lifetime"
+        },
+        "files": {
+          "phrase-A.adpcm": {
+            "bytes": 64112,
+            "sha256": "6c86ac393a303b8819c0e604eb2a6ef937f0c41ed4d1a98ddf28d9ca94969679"
+          },
+          "phrase-A-stored-rate1760.pcm16le": {
+            "bytes": 224328,
+            "sha256": "d7e54858f3e12e191a0152a0714ac30b9009914fcfba41b38991dfd05e39f408"
+          },
+          "phrase-A-pinned-decoded-rate1760.pcm16le": {
+            "bytes": 224392,
+            "sha256": "067f278ddb3d5ba94d59cf4090f6a27273d0e667762a3be1102ccdde28df06e9"
+          },
+          "phrase-A-encoder-model-decoded-rate1760.pcm16le": {
+            "bytes": 224392,
+            "sha256": "4c8c73fdc47592d4fb3000216e22391d03c279377c1e14b310fba8287a59cc49"
+          },
+          "phrase-A-gaussian-44100.pcm16le": {
+            "bytes": 522068,
+            "sha256": "022ee2b8b9beaec51cb5a6082bac2e895bffcaffb6172936be3c10fc050ece07"
+          },
+          "phrase-A-gaussian-44100.wav": {
+            "bytes": 522112,
+            "sha256": "db33e51b8b811ab5337deaf17f2b19247f9ca19b3d3412983a7e89df8b5abecd"
+          },
+          "phrase-A-bandlimited-reconstruction-44100.f64le": {
+            "bytes": 2088272,
+            "sha256": "2f1a2703edab45b3415a7bf1c5576bc1f8c88ca3be6065a71215982c962969b6"
+          }
+        }
+      },
+      {
+        "name": "B",
+        "source_frames": 165474,
+        "stored_frames": 71103,
+        "native_pitch": 1760,
+        "encoding": {
+          "original_frames": 71103,
+          "padded_frames": 71120,
+          "silent_terminal_block": true,
+          "terminal_flags": 1,
+          "natural_stop": true,
+          "adpcm_bytes": 40656
+        },
+        "adpcm_bytes": 40656,
+        "target_decoder_differential": {
+          "frames": 71148,
+          "mismatches": 0,
+          "decoded_pcm_sha256": "3afd89c307f4cbdd7ed42027d45c3bd6a8f2832c5cc588285fe487efbe652f1c"
+        },
+        "encoder_model_decoded_vs_filtered": {
+          "frames": 71103,
+          "rms_error": 433.131725199719,
+          "maximum_absolute_error": 5025.0,
+          "snr_db": 22.140919366489854,
+          "no_alignment_search": true,
+          "no_gain_normalization": true
+        },
+        "pinned_target_decoded_vs_filtered": {
+          "frames": 71103,
+          "rms_error": 433.31014429931594,
+          "maximum_absolute_error": 5025.0,
+          "snr_db": 22.137342141785275,
+          "no_alignment_search": true,
+          "no_gain_normalization": true
+        },
+        "encoder_model_vs_pinned_decoder": {
+          "frames": 71148,
+          "rms_error": 12.425711672330683,
+          "maximum_absolute_error": 80.0,
+          "snr_db": 52.9731813174635,
+          "no_alignment_search": true,
+          "no_gain_normalization": true
+        },
+        "pinned_gaussian_vs_source": {
+          "frames": 165474,
+          "rms_error": 4794.736385949798,
+          "maximum_absolute_error": 32124.0,
+          "snr_db": 1.5451448793132039,
+          "no_alignment_search": true,
+          "no_gain_normalization": true
+        },
+        "gaussian": {
+          "pinned_source_sha256": "275e0971a5d5ce6bd04da98ef77eba5329be914a3d70a7605903edb8ebe8006d",
+          "pitch": 1760,
+          "initial_counter": 12288,
+          "key_on_silent_frames": 4,
+          "formula": "sum((signed16_sample_i*signed16_weight_i)>>14)>>1",
+          "fractional_phase_period_frames": 128,
+          "limit": "Scalar pinned-table waveform only; no ADSR/gain/native block fetch clock, IRQ, allocation or audio capture"
+        },
+        "bandlimited_reconstruction_vs_source": {
+          "frames": 165474,
+          "rms_error": 1471.9291669069642,
+          "maximum_absolute_error": 30467.25734298591,
+          "snr_db": 11.802701351079348,
+          "no_alignment_search": true,
+          "no_gain_normalization": true
+        },
+        "native_tail_timing": {
+          "source_release_frames": 65474,
+          "pinned_native_model_release_ticks": 22264,
+          "source_minus_native_release_nominal_frames": 43210,
+          "padded_data_duration_native_frames": [
+            1820672,
+            11
+          ],
+          "padded_data_surplus_after_gate_plus_native_release_frames": 43251.63636363636,
+          "caveat": "Nominal arithmetic only; not a bound on late KOFF, pause, drift, key-on skew or ownership lifetime"
+        },
+        "files": {
+          "phrase-B.adpcm": {
+            "bytes": 40656,
+            "sha256": "4236ad5a8a48e702601b5ecbcd1a412db4efb56c30c1ea65f32c2f95f9ee189c"
+          },
+          "phrase-B-stored-rate1760.pcm16le": {
+            "bytes": 142206,
+            "sha256": "666f7f1e89c0d300fa31456df0ff4012228631e8ded99f709b56d9ccbeb41198"
+          },
+          "phrase-B-pinned-decoded-rate1760.pcm16le": {
+            "bytes": 142296,
+            "sha256": "3afd89c307f4cbdd7ed42027d45c3bd6a8f2832c5cc588285fe487efbe652f1c"
+          },
+          "phrase-B-encoder-model-decoded-rate1760.pcm16le": {
+            "bytes": 142296,
+            "sha256": "95c8ad90228288f2ed66f58904f68f1fbd98f029e8f6fb5ac305236109c09cc0"
+          },
+          "phrase-B-gaussian-44100.pcm16le": {
+            "bytes": 330948,
+            "sha256": "4a5286fa9257e4389ad54417cb959854b9226bbf590f71fce672530596913ebd"
+          },
+          "phrase-B-gaussian-44100.wav": {
+            "bytes": 330992,
+            "sha256": "c25d7b0832132baa74b6e9ae1c80dbffc54e4bf1ce2d1f5457ad0db32bc8f3a2"
+          },
+          "phrase-B-bandlimited-reconstruction-44100.f64le": {
+            "bytes": 1323792,
+            "sha256": "add79a8b81a17cbce6b2558fb67bd289ec404927e2b8ba446af6100b7567c11e"
+          }
+        }
+      },
+      {
+        "name": "C",
+        "source_frames": 173460,
+        "stored_frames": 74534,
+        "native_pitch": 1760,
+        "encoding": {
+          "original_frames": 74534,
+          "padded_frames": 74536,
+          "silent_terminal_block": true,
+          "terminal_flags": 1,
+          "natural_stop": true,
+          "adpcm_bytes": 42608
+        },
+        "adpcm_bytes": 42608,
+        "target_decoder_differential": {
+          "frames": 74564,
+          "mismatches": 0,
+          "decoded_pcm_sha256": "9c082bc5b6146075daf68f8ffab85b1c78322baaee9689a7d13ae4df204bd1ff"
+        },
+        "encoder_model_decoded_vs_filtered": {
+          "frames": 74534,
+          "rms_error": 437.2943869366781,
+          "maximum_absolute_error": 4990.0,
+          "snr_db": 22.388047134244,
+          "no_alignment_search": true,
+          "no_gain_normalization": true
+        },
+        "pinned_target_decoded_vs_filtered": {
+          "frames": 74534,
+          "rms_error": 437.5317090886012,
+          "maximum_absolute_error": 4990.0,
+          "snr_db": 22.383334531178765,
+          "no_alignment_search": true,
+          "no_gain_normalization": true
+        },
+        "encoder_model_vs_pinned_decoder": {
+          "frames": 74564,
+          "rms_error": 13.163983001880332,
+          "maximum_absolute_error": 79.0,
+          "snr_db": 52.807137459283226,
+          "no_alignment_search": true,
+          "no_gain_normalization": true
+        },
+        "pinned_gaussian_vs_source": {
+          "frames": 173460,
+          "rms_error": 4547.073908034673,
+          "maximum_absolute_error": 35449.0,
+          "snr_db": 2.0651240990904363,
+          "no_alignment_search": true,
+          "no_gain_normalization": true
+        },
+        "gaussian": {
+          "pinned_source_sha256": "275e0971a5d5ce6bd04da98ef77eba5329be914a3d70a7605903edb8ebe8006d",
+          "pitch": 1760,
+          "initial_counter": 12288,
+          "key_on_silent_frames": 4,
+          "formula": "sum((signed16_sample_i*signed16_weight_i)>>14)>>1",
+          "fractional_phase_period_frames": 128,
+          "limit": "Scalar pinned-table waveform only; no ADSR/gain/native block fetch clock, IRQ, allocation or audio capture"
+        },
+        "bandlimited_reconstruction_vs_source": {
+          "frames": 173460,
+          "rms_error": 541.452372721426,
+          "maximum_absolute_error": 8199.299805047338,
+          "snr_db": 20.548559140708356,
+          "no_alignment_search": true,
+          "no_gain_normalization": true
+        },
+        "native_tail_timing": {
+          "source_release_frames": 65474,
+          "pinned_native_model_release_ticks": 22264,
+          "source_minus_native_release_nominal_frames": 43210,
+          "padded_data_duration_native_frames": [
+            867328,
+            5
+          ],
+          "padded_data_surplus_after_gate_plus_native_release_frames": 43215.6,
+          "caveat": "Nominal arithmetic only; not a bound on late KOFF, pause, drift, key-on skew or ownership lifetime"
+        },
+        "files": {
+          "phrase-C.adpcm": {
+            "bytes": 42608,
+            "sha256": "d3ab223e2fd1d8ed1cc496da5fe5b6d67a1a5668ba552cf453842c3f69215382"
+          },
+          "phrase-C-stored-rate1760.pcm16le": {
+            "bytes": 149068,
+            "sha256": "14474132f3eaeb094037fa4c8e9f2a33bf05ac5ba5b1f564b8c923b9ab955be4"
+          },
+          "phrase-C-pinned-decoded-rate1760.pcm16le": {
+            "bytes": 149128,
+            "sha256": "9c082bc5b6146075daf68f8ffab85b1c78322baaee9689a7d13ae4df204bd1ff"
+          },
+          "phrase-C-encoder-model-decoded-rate1760.pcm16le": {
+            "bytes": 149128,
+            "sha256": "b7c420fa6759265224737bc34db231017b7c4cd2c132c131870a8b5ef14945d1"
+          },
+          "phrase-C-gaussian-44100.pcm16le": {
+            "bytes": 346920,
+            "sha256": "465f2ecbd4f0d1aceb276d14de2e437430e0c1e0b0c74c560151b75f59e477ce"
+          },
+          "phrase-C-gaussian-44100.wav": {
+            "bytes": 346964,
+            "sha256": "66a78d4946afa6c6f68c8515c14ef494211eac2656e3c24af7a254f5fc93da67"
+          },
+          "phrase-C-bandlimited-reconstruction-44100.f64le": {
+            "bytes": 1387680,
+            "sha256": "a13fbd440ed567793529d2b558209962a3db9a4a7025296f22cdaa913b77ae83"
+          }
+        }
+      }
+    ]
+  },
+  "limits": [
+    "Extraction of already-local finite evidence; no tests rerun by inventory preparation.",
+    "No original game/BIOS bytes, waveform data, score/control arrays or executable patch words supplied.",
+    "Host/model/build results are not actual allocation/lifetime/audio/listening or whole-F acceptance."
+  ]
+}

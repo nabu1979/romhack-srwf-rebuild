@@ -1,0 +1,28 @@
+--- base
++++ result
+@@ -164,6 +164,16 @@
+             "captured_envx": 16384,
+             "current_envx": 16384,
+             "koff_consumed": 0
++          },
++          {
++            "voice": 3,
++            "note": 27,
++            "differing_record_offsets": [
++              7
++            ],
++            "captured_envx": 16384,
++            "current_envx": 0,
++            "koff_consumed": 1
+           }
+         ],
+         "bgm_state": 129,
+@@ -183,7 +193,7 @@
+       }
+     }
+   ],
+-  "resident_sha256": "09a9fa1f75e140ba187ec7dd025fb78f2682120caf32ba8befb899e9e1dda039",
++  "resident_sha256": "71e6e2a210fbc4c85236896b5c55f0c9f97e6488ffc6c676fa29e138fa13e864",
+   "actual_SE_reuse_episode": 17,
+   "script_sha256": "5e95f757cabb6a50a1c7a6f598a9b011d82f375992700f4500741a655cfb6938",
+   "limits": [

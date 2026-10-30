@@ -1,0 +1,44 @@
+{
+  "schema": "srwf-source-only-evidence-extract-v1",
+  "status": "LOCAL_PROPOSAL_NOT_PUBLICATION_CANDIDATE",
+  "provenance": {
+    "source_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/runtime-media-v1/media-validation.json",
+    "bytes": 52973,
+    "sha256": "f3dcbd65f49143a5151fa95637a13e1967402374fcbb14bf452b96c0cd5ceff9"
+  },
+  "source_report_not_included": true,
+  "omitted": [
+    "All full media/CUE bytes, sector arrays, archive/track mapping and file tables"
+  ],
+  "claims": {
+    "status": "PASS_IN_MEMORY_SECTOR_AND_BOOT_BINDING",
+    "source_sha256": "4cba0996b97c40d0602019dfb1730697b0461388946d2270603c4efd2e385b25",
+    "source_cue_sha256": "18ff65c0990e1abcbe8edcc9e071928dd94eb325ea77730b7e417ac1cb413eca",
+    "changed_sector_count": 4977,
+    "preserved_outside_patchmap": true,
+    "original_executable_byte_identical": true,
+    "all_other_file_lbas_and_bytes_unchanged": true,
+    "cdda_and_final_gap_byte_identical": true,
+    "iso_volume_size_unchanged": true,
+    "raw_image_bytes_unchanged": 536406528,
+    "unselected_archive_payloads_byte_identical": true,
+    "generated_media_saved": true,
+    "normal_boot_tested": false,
+    "saved_bytes_independently_reread": true,
+    "output_sha256": "e1bfff0c90c3478a152c587c055fe5f95e06ddb8f29c8bd6ce82a720bd6f817a",
+    "output_bytes": 536406528,
+    "candidate_identity": "a641ad30e8e3b2921a7ff84457e8a2befd5665248b272047ffd33c3908e4934e",
+    "generator_manifest_sha256": "0b3fe3012d8e13970b5496622790fe4fb47142d51447b63035ce38e43c59e795",
+    "builder_source_sha256": "7c0b6335c61c6b1aa41ff910bb595c61339b7d87cf5ad0c1683ef74110fc8e03",
+    "gui_activated": false,
+    "baseline_files_modified": false,
+    "limitations": [
+      "Private temporary diagnostic, no approval of sound, SPU allocation, SE/reverb, lifetime or production."
+    ]
+  },
+  "limits": [
+    "Extraction of already-local finite evidence; no tests rerun by inventory preparation.",
+    "No original game/BIOS bytes, waveform data, score/control arrays or executable patch words supplied.",
+    "Host/model/build results are not actual allocation/lifetime/audio/listening or whole-F acceptance."
+  ]
+}

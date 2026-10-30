@@ -1,0 +1,2037 @@
+{
+  "schema": "srwf-merged-fixed1760-rr0-source-checkpoint-v1",
+  "status": "LOCAL_MERGED_CANDIDATE_REQUIRES_NEW_EXACT_APPROVAL",
+  "base_commit": "b67c24980918225e235b6ef48e0a32914b12be1c",
+  "manifest_excluded_from_files": true,
+  "files": [
+    {
+      "path": "BASE_SOURCE_REFERENCES.json",
+      "bytes": 109456,
+      "sha256": "42f5af628563cad53cec8ee0b6e0a45da7ceca87348690e29dfb13b2f5207dd7"
+    },
+    {
+      "path": "MERGE_PROVENANCE.json",
+      "bytes": 1140,
+      "sha256": "c95a93556072c180a3572db37c5175440ac96aac0b8c24417ecc0957e259cfbc"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5760,
+      "sha256": "dcfd8dd1836659c815c97088b23e0384412826c4b45d7ba67b7de4e444d12583"
+    },
+    {
+      "path": "RESTORE_VALIDATION.json",
+      "bytes": 13439,
+      "sha256": "0cc56fca03b7a85ac08195013ad902a73b44e169cac073972c23b82cf903bf74"
+    },
+    {
+      "path": "RR0_SEALED_INVENTORY.json",
+      "bytes": 102233,
+      "sha256": "bdca752188c0304092f161ae1065e90a3d62ddac43221b58abf50331da8911f0"
+    },
+    {
+      "path": "SOURCE_TRANSFORMS.json",
+      "bytes": 32988,
+      "sha256": "174990d856369600c5713289092cd40266fa1ef99ca89783a276156a73077ed7"
+    },
+    {
+      "path": "evidence/pitch1760-dry-media-evidence.json",
+      "bytes": 1867,
+      "sha256": "423e296a912f20f63f67e4a924b9bce97e3d84a6327c978641c2074db7a2cc03"
+    },
+    {
+      "path": "evidence/pitch1760-emitted-media-evidence.json",
+      "bytes": 2188,
+      "sha256": "12b5d6b62a2f82c83ef537469b6772a3f02fc686ff1bc72418a1e4465a2f8f4f"
+    },
+    {
+      "path": "evidence/pitch1760-generator-evidence.json",
+      "bytes": 25360,
+      "sha256": "f57d5eaafb49da3cb31b3299c0bc704460f26542486f0a378aa2336666c9fee1"
+    },
+    {
+      "path": "evidence/pitch1760-linked-evidence.json",
+      "bytes": 3928,
+      "sha256": "eb6f8d00914411a6aed910775231730bcb614af5f539707046a7b41052e7d75c"
+    },
+    {
+      "path": "evidence/pitch2048-generator-evidence.json",
+      "bytes": 19154,
+      "sha256": "7c9b53efb66de5b8f5737bf61c0c7a4f1075bd064b2c6f514c311e14211c1f0f"
+    },
+    {
+      "path": "evidence/pitch2048-linked-evidence.json",
+      "bytes": 3460,
+      "sha256": "86cc840c79de8554e051ddac8e6a31095e56bb176f44f37a5cf42d7b30a00cca"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/GENERATOR_MANIFEST.json",
+      "bytes": 2200,
+      "sha256": "f11dd14ef171c7577b93fb44221a5553f601bab9fb35bfc06e322712d5af5dc7",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/GENERATOR_MANIFEST.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/GENERATOR_README.md",
+      "bytes": 8525,
+      "sha256": "f8204530dceb9d9d3ecae388b00947ae41edf4519d9e88556033b8a7dd81a655",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/GENERATOR_README.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/GENERATOR_STATUS.md",
+      "bytes": 2009,
+      "sha256": "5f2695bf33505bf2d3d646c20b59eb83e17e045e6c51849772a61b80d72ffdf5",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/GENERATOR_STATUS.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/INDEPENDENT_CONVERTER_REVIEW.md",
+      "bytes": 5878,
+      "sha256": "0a069b451e7b316a7451df7097906af07ee7c2736709e7bb6052d2963d920be2",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/INDEPENDENT_CONVERTER_REVIEW.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/INDEPENDENT_GENERATOR_REVIEW.md",
+      "bytes": 4001,
+      "sha256": "e63d8826e2b70468dc8ae287b1873cdae75ec222bf0e318af0bbc340f8f40fa2",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/INDEPENDENT_GENERATOR_REVIEW.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/INDEPENDENT_LINK_REVIEW_2048.md",
+      "bytes": 4928,
+      "sha256": "6c4d49d25c1274807f6daa65f7f784b7a5fefa9074b6fbe8886d81939e01602b",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/INDEPENDENT_LINK_REVIEW_2048.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/ONSCREEN_ALLOCATION_PROTOCOL.md",
+      "bytes": 6855,
+      "sha256": "f6762bd4bf53244dd03adbf7bdbbaebff4a61137b335d568a01d486f5d99f2d1",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/ONSCREEN_ALLOCATION_PROTOCOL.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/build_diagnostic.py",
+      "bytes": 8804,
+      "sha256": "d2859a3e9731b42259cc3bf6831260436924aba6fa2e2916006b010570d3c0f8",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/build_diagnostic.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/derive_profile.py",
+      "bytes": 5316,
+      "sha256": "c9dbdb6f5dd8e830b92374437ae8bfa497eceea1c2b78b91b8bd09846f87de34",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/derive_profile.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/generate_phrases.py",
+      "bytes": 18673,
+      "sha256": "2c45220af56a2581d6c1725fb966cb40a4d0cab3e52cfa03b44f708145278ddf",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/generate_phrases.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/generator-reproducibility.json",
+      "bytes": 108,
+      "sha256": "55522b3e1a817412c3b2eac2944ca31c611c7a61c1f5da1c5486d1ddd67bef04",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/generator-reproducibility.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/linked-diagnostic-v1/host-loop-test.json",
+      "bytes": 2170,
+      "sha256": "783f71ec200c638e3fb964e976615904848c2e605fd459402f42baef00aaf4b6",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/linked-diagnostic-v1/host-loop-test.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/linked-diagnostic-v1/native-instruction-boot.json",
+      "bytes": 425,
+      "sha256": "a2dee1343e30a785ad2f2a9d7b3759da1a2759d8108221a0a8c69acc0e3074e5",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/linked-diagnostic-v1/native-instruction-boot.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/GENERATOR_MANIFEST.json",
+      "bytes": 2343,
+      "sha256": "8ef6730c9d14574767d0a4f246119bf346ca73cac2fa67dce90a61a2c7b0437a",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/GENERATOR_MANIFEST.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/GENERATOR_README.md",
+      "bytes": 8222,
+      "sha256": "0ebdd153aa2884bbeeb8e65e74b19068ec1dde7c69829eb8d9bb476fdd7d8098",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/GENERATOR_README.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/GENERATOR_STATUS.md",
+      "bytes": 1724,
+      "sha256": "1a24d81c8fdfb63a3a24060a489c2920dab5b2af6eeaf4bfcc07a45650a7935c",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/GENERATOR_STATUS.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/GUI_RUNTIME_RESULT.md",
+      "bytes": 4241,
+      "sha256": "b2c5796d571674eaf95e2242d4eb5e3c5554d0c413aea4e9c3b3ad546b7105a0",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/GUI_RUNTIME_RESULT.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/INDEPENDENT_DRY_REVIEW.md",
+      "bytes": 5156,
+      "sha256": "a124ac63a32a945d7ba752b4f77d6d360942382e2804f87428d1ea055618f562",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/INDEPENDENT_DRY_REVIEW.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/INDEPENDENT_EMITTER_REVIEW.md",
+      "bytes": 2351,
+      "sha256": "4ff1fa8ff42e75aca1ac1559c673b7462359fbdba58b42c70042c8fe4eee384a",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/INDEPENDENT_EMITTER_REVIEW.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/INDEPENDENT_LINK_REVIEW.md",
+      "bytes": 4447,
+      "sha256": "0eca8f70c63d6ac2f46efa7e397858b6bb0eaafd6f02d6cac5baf051e9210cd7",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/INDEPENDENT_LINK_REVIEW.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/INDEPENDENT_ROUTE_REVIEW.md",
+      "bytes": 2632,
+      "sha256": "8b7c9a73571a2dbc964dbc2d9ae059f83ef3b3b671a617f69022e86cf95724ce",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/INDEPENDENT_ROUTE_REVIEW.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/INDEPENDENT_WAVEFORM_REVIEW.md",
+      "bytes": 5091,
+      "sha256": "a95e5e611f8f6eba904d2044ccf9bc8ee8279a6f1f982f27323941e2620ec539",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/INDEPENDENT_WAVEFORM_REVIEW.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/PHYSICAL_ROUTING_RESULT.md",
+      "bytes": 3238,
+      "sha256": "23acb6efa7d91ae1cd96b3e62c0658b51de298d4589d018c5cae3162fcdc0640",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/PHYSICAL_ROUTING_RESULT.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/capture-analysis/REVIEW.md",
+      "bytes": 5251,
+      "sha256": "6206157e1a9e85f2cbffac8e75ff956261106ebf9d2eccf719c70aa1dcdbf57e",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/capture-analysis/REVIEW.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/capture-analysis/STANDALONE_UPDATE.md",
+      "bytes": 4541,
+      "sha256": "1536208208b0dc27656f9ecc5fd566cbe86b55cdbdef470d8ad751e708669384",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/capture-analysis/STANDALONE_UPDATE.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/capture-analysis/capture-review.json",
+      "bytes": 27040,
+      "sha256": "e0b930c2643fe6cdf895ee1e45c6b3c9b0bf737b7eca0f802f0621b3e4e36822",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/capture-analysis/capture-review.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/capture-analysis/compare_standalone_models.py",
+      "bytes": 8344,
+      "sha256": "49f8d0fe73d29f9c0aec7493f14ce0182ffb5977bba64da18c8a345db05cc811",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/capture-analysis/compare_standalone_models.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/capture-analysis/review_capture.py",
+      "bytes": 8422,
+      "sha256": "33d8e3007bf0e34f53592119eda7755e00f54287fccf922256844a603aa489b8",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/capture-analysis/review_capture.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/capture-analysis/standalone-model-review.json",
+      "bytes": 9661,
+      "sha256": "4f3dda32c7f6649aec1135e3f1e298919c2c45eb3887653066993380cbc2c297",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/capture-analysis/standalone-model-review.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/dry-v1/loader-test-report.json",
+      "bytes": 7239,
+      "sha256": "d2e6fd6c185634087d632cc4ead579563524f17d123477ddfe49bf3099e07b69",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/dry-v1/loader-test-report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/emit_media1760.py",
+      "bytes": 6276,
+      "sha256": "7c0b6335c61c6b1aa41ff910bb595c61339b7d87cf5ad0c1683ef74110fc8e03",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/emit_media1760.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/generate1760.py",
+      "bytes": 14666,
+      "sha256": "69f71f99c258fc104d2bd81cf0450f4146e660cc8f290cb2111a1e0699bc529f",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/generate1760.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/generated-final/corrected-frozen2048/report.json",
+      "bytes": 7284,
+      "sha256": "46fafe132af8c194886c0f644207f5931a4e027ca3d3b1f79016daa71aba237a",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/generated-final/corrected-frozen2048/report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/generator-reproducibility.json",
+      "bytes": 118,
+      "sha256": "ae88592e9670e3e80083f2488e39e1cf09979d90733419125a6df622d8e3c622",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/generator-reproducibility.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/linked-diagnostic-v1/host-loop-test.json",
+      "bytes": 2170,
+      "sha256": "62583526ae887a3c976689c391b65dd2f9be07835f9adeca94a6f82f0d72b030",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/linked-diagnostic-v1/host-loop-test.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/linked-diagnostic-v1/native-instruction-boot.json",
+      "bytes": 424,
+      "sha256": "10391ecdbcf6dcae9d46230da8b369bbfc2c2824bfc8448485e0d8fab3c7a778",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/linked-diagnostic-v1/native-instruction-boot.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/pinned_spu1760.py",
+      "bytes": 8123,
+      "sha256": "5ba2dd2a0948bf5276085da7ad10e3a6d92b5e7ce756e06c9dc75e25a95a1035",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/pinned_spu1760.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/prepare_dry1760.py",
+      "bytes": 6676,
+      "sha256": "94f06bc11ee1befb2c4c6b17d3eae1a1264e3adc31d188d0aa0d0bf21f9e8aed",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/prepare_dry1760.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/route1760.py",
+      "bytes": 1669,
+      "sha256": "acad6e85597fff15a53c4a6872ee34853291f3ff3d77b647c43db08fcebf2238",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/route1760.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/test_generator1760.py",
+      "bytes": 9084,
+      "sha256": "e331c62912d12b0d5ccf10c6071034933d7e5fa9e0ba1c8086e895b718c062d6",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/test_generator1760.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/test_rate1760.py",
+      "bytes": 3292,
+      "sha256": "6cfac170fe835b71b8107b53b27898673359eab8a9460cd3f306297a30771bcd",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/test_rate1760.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/route_plan.py",
+      "bytes": 13019,
+      "sha256": "485a3113443b6d4a4647abd44d93ca859cd1c693b26a0abb2d4ae2f0166ec852",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/route_plan.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/source_oracle.py",
+      "bytes": 5956,
+      "sha256": "424ce11fe1eacf23c0fbf44af4135e89ca3fe1f8db8b7347c01145928a255872",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/source_oracle.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/test_converter_only.py",
+      "bytes": 7967,
+      "sha256": "340c65ae4622f8e918d845a24a225b8f73b2a38e17170f194ea34b3484bac7fe",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/test_converter_only.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/test_derive_profile.py",
+      "bytes": 4335,
+      "sha256": "c124f592e341876aeabbdf8bdcc31ae30c1d86a7727877c9215afb3c1709e1ff",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/test_derive_profile.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/test_generate_phrases.py",
+      "bytes": 10646,
+      "sha256": "45fc73b86a115cfc823bb45f07c83c56aff64b868aa411157f8c0fd9d23aae1a",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/test_generate_phrases.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/test_linked_host_loop.py",
+      "bytes": 5609,
+      "sha256": "7d2e9e27dcd338ad8c7314697fb0bc0f5fe712413c1b80918d3f2f47d2fc1f38",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/test_linked_host_loop.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/test_route_plan.py",
+      "bytes": 3689,
+      "sha256": "1b8ba6c82099ba74d48ee66da4390e0d9e15cc9fc006a9b0f58a72f9cb4d055e",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/test_route_plan.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/test_vab_stage.py",
+      "bytes": 2038,
+      "sha256": "1485a157d6e39c6eada82d59cc1f309c09901359d2f8a7ade3286fd1c682d180",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/test_vab_stage.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/vab_stage.py",
+      "bytes": 3378,
+      "sha256": "b8a801e4ddb702cdb961f38bac950a80f49f6b243fed9773c9f2decd89ffe57a",
+      "restore_path": "srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/vab_stage.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/cpu-max-clock/DURABLE_STATUS.md",
+      "bytes": 9715,
+      "sha256": "5ccfe1d2be79782c2d669a21364c4d9aa5be709a9bdab74c607eb26f9fb62b81",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/cpu-max-clock/DURABLE_STATUS.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/cpu-max-clock/MANIFEST.json",
+      "bytes": 1587,
+      "sha256": "84dd0e35abaa8d92c6e6b3ea4a2a4977cd582c94bb89b241c799a1581568427c",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/cpu-max-clock/MANIFEST.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/cpu-max-clock/cpu-max-tests.json",
+      "bytes": 985,
+      "sha256": "00e9170fa751e0238ddd375273c4f41074dda77c315debcb7b0a5ccde626bc82",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/cpu-max-clock/cpu-max-tests.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/cpu-max-clock/extra-official-provenance.json",
+      "bytes": 1354,
+      "sha256": "1f104aef4840601807fa66512ed8defab89823cc55108ad392ccb180e3ce34d4",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/cpu-max-clock/extra-official-provenance.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/cpu-max-clock/fresh-main-census.json",
+      "bytes": 15895,
+      "sha256": "9649f2fe7202dd2df5dad770676567c3564ab0a93a2d5b49975070f121cac777",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/cpu-max-clock/fresh-main-census.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/cpu-max-clock/mips-object/report.json",
+      "bytes": 755,
+      "sha256": "feeb1f527a295c4fd889980a515bf0cce4297897208d33c5a4e169a590ef380b",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/cpu-max-clock/mips-object/report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/cpu-max-clock/original-api-tests.json",
+      "bytes": 39953,
+      "sha256": "e6fff13ebd65e0ef10dd132c912ef4fd4958e5e33c4d7de3989976f7b902b7da",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/cpu-max-clock/original-api-tests.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/cpu-max-clock/rr0-natural-tests.json",
+      "bytes": 1027,
+      "sha256": "08b5cbb820c01c67ca54b3e5546230dd3106f27f09333cc520e1170d5472318b",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/cpu-max-clock/rr0-natural-tests.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/cpu-max-clock/test_cpu_max.py",
+      "bytes": 5418,
+      "sha256": "088a5f87e1d716fef28772956aeb864c755bf429dfd97dca69142f5466f9a033",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/cpu-max-clock/test_cpu_max.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/cpu-max-clock/test_original_apis.py",
+      "bytes": 3529,
+      "sha256": "e6b2eccb2b733e1d0c537f966461c585601d78f92c317c4b1cffcc5a2e8a4ecf",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/cpu-max-clock/test_original_apis.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/flush-consumption/DURABLE_STATUS.md",
+      "bytes": 10637,
+      "sha256": "966d7e3d7a73cf4a971201de14d302ba33c1159a0686eb17713e0b258d74f37f",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/flush-consumption/DURABLE_STATUS.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/flush-consumption/SOURCE_ONLY_MANIFEST.json",
+      "bytes": 4167,
+      "sha256": "9ba263230ff0d53c0ba71409e9bddd53b8ee3a3f6428a9bc2246eb7f2ce21059",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/flush-consumption/SOURCE_ONLY_MANIFEST.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/flush-consumption/build_adapter.py",
+      "bytes": 2894,
+      "sha256": "f739c35402ad4bf15f31a8614d710c3bdc1aaebe315c8b9c868b28d3ec3acbdd",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/flush-consumption/build_adapter.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/flush-consumption/host-tests/report.json",
+      "bytes": 1816,
+      "sha256": "24f19369821060557f6fc7ff83240454d02f2e3fe054c4987cc8e9eadd446636",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/flush-consumption/host-tests/report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/flush-consumption/host-tests/run.py",
+      "bytes": 1707,
+      "sha256": "d31d0e92131fa6302fd60a40617b080780efd2d9ad7ddd1ec09da5ad3ba703fa",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/flush-consumption/host-tests/run.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/flush-consumption/host-tests/sanitizer-report.json",
+      "bytes": 1970,
+      "sha256": "e6438fe0d7672e54b88855fc20a760642ca19beb066f3150a85fac83c50b275b",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/flush-consumption/host-tests/sanitizer-report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/flush-consumption/host-tests/test_adapter.c",
+      "bytes": 14944,
+      "sha256": "2d03c93c1845a490dde6282cd8f88d54f6612052e314d30e48456260d36c5519",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/flush-consumption/host-tests/test_adapter.c"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/flush-consumption/lifetime-review/REVIEW.md",
+      "bytes": 4422,
+      "sha256": "abaf7f42751467610846d56537ed0764de180955b8b64b644b7309b579bd7910",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/flush-consumption/lifetime-review/REVIEW.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/flush-consumption/lifetime-review/native-close-results.json",
+      "bytes": 13743,
+      "sha256": "d458f6e2241ee7eb3fff2ad97e1f5d354335fa8eb4f6adc5b62cb431c236e786",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/flush-consumption/lifetime-review/native-close-results.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/flush-consumption/lifetime-review/test_native_close.py",
+      "bytes": 2457,
+      "sha256": "cd7f5d149d9c29265934016ded1d7517d1b99606881c4944eba4852e2994e736",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/flush-consumption/lifetime-review/test_native_close.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/flush-consumption/mips-link-final/report.json",
+      "bytes": 6374,
+      "sha256": "6860a1d897e68c45dfc5f327090008bc6ff027e752c23ac07f5b776008bb58a0",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/flush-consumption/mips-link-final/report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/flush-consumption/native-path/NATIVE_PATH.md",
+      "bytes": 9729,
+      "sha256": "c45726afc98fd12664bee0131272f132e8aa7ad229a7ab2536a37bc384bece12",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/flush-consumption/native-path/NATIVE_PATH.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/flush-consumption/native-path/native-path-tests.json",
+      "bytes": 1094,
+      "sha256": "d94790159f01c0465c0a03e7ea6486123820b08d645e3a385b7210a9e45a44f5",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/flush-consumption/native-path/native-path-tests.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/flush-consumption/native-path/test_native_flush.py",
+      "bytes": 7952,
+      "sha256": "d5d91e93d0270199b07657cd9e8e2ef3b3538ca0891c5b39f441527dd3a45d2a",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/flush-consumption/native-path/test_native_flush.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/flush-consumption/native-path/test_wrappers.py",
+      "bytes": 8348,
+      "sha256": "2d35c5e35fe648e563a02eab11aadfa8cff243d6901d0d476f32c5c6708d5021",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/flush-consumption/native-path/test_wrappers.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/flush-consumption/native-path/wrapper-build/callback_stubs.c",
+      "bytes": 1001,
+      "sha256": "3ac733165f6c0fdfe8baf488824ac8961b9bab453db69f59f7798f93b49de49e",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/flush-consumption/native-path/wrapper-build/callback_stubs.c"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/flush-consumption/native-path/wrapper-build-v2/callback_stubs.c",
+      "bytes": 1039,
+      "sha256": "9ce30b5405101e095b7d0fd568b35541cc32959276f1ab3210ba2f40d86705f0",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/flush-consumption/native-path/wrapper-build-v2/callback_stubs.c"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/flush-consumption/native-path/wrapper-tests.json",
+      "bytes": 10795,
+      "sha256": "75ac3bd239b207db957ba3d78c4f087885057c00abcc9109e60d3d8dee6dad7e",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/flush-consumption/native-path/wrapper-tests.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/flush-consumption/rr0_native_adapter.c",
+      "bytes": 11449,
+      "sha256": "dc6a5b56a4589078b495ae99ae53243e05c1d2f6a654ea78420fb1b0818f5903",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/flush-consumption/rr0_native_adapter.c"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/flush-consumption/rr0_native_adapter.h",
+      "bytes": 3764,
+      "sha256": "d81b00b7c7cc31f541c09eb8a31e9ae05bff69d4d4ca281ead2452d9c856b97a",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/flush-consumption/rr0_native_adapter.h"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/flush-consumption/rr0_native_wrappers.S",
+      "bytes": 1545,
+      "sha256": "c4478470270700b805d69099cfeb3689de08aad9c3faaf475f67cedc3c2405be",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/flush-consumption/rr0_native_wrappers.S"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/flush-consumption/rr0_native_wrappers.c",
+      "bytes": 364,
+      "sha256": "0c8a51eee6910903758cf114a9ada66822515574e321e206c5a75ae5d32a329a",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/flush-consumption/rr0_native_wrappers.c"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/flush-consumption/rr0_native_wrappers.h",
+      "bytes": 499,
+      "sha256": "27297ff8369b21a0bac67fd611dba74824aa3ed4269cfd86da7481c553abbc5c",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/flush-consumption/rr0_native_wrappers.h"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/DURABLE_STATUS.md",
+      "bytes": 12700,
+      "sha256": "f0e32d9e72875920803a1255e6fd603e9cf1a0c6e4f9dc8ccd1ed85dd419b3da",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/DURABLE_STATUS.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/build_resident.py",
+      "bytes": 8546,
+      "sha256": "e60e1cbcc6bc482891b726a23b74323e38dc5b010eaf0d8ffea42d7cda56ce32",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/build_resident.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/converter/README.md",
+      "bytes": 2802,
+      "sha256": "40b62b8c4a7a69b6cb2e13162ad3e3d2cb9bbd8addddc005eb99faf6717030b9",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/converter/README.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/converter/build_converter.py",
+      "bytes": 13673,
+      "sha256": "69bcccf3509fdc0646743130f91ebdc0194ec803d93e53599183776502956ff5",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/converter/build_converter.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/converter/converter-tests.json",
+      "bytes": 4339,
+      "sha256": "716c643a8b2c5577e5b12a7b4bf88e7266a543bb10f9c60d80fd97f46734188a",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/converter/converter-tests.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/converter/test_converter.py",
+      "bytes": 7189,
+      "sha256": "4d30fbc68fa11984f2924f68c2dbde802904625d1470dbbb264935b3e52a4b98",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/converter/test_converter.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/converter/trace_clock.c",
+      "bytes": 2663,
+      "sha256": "2bcaf25a998735b38ae386a58e26390988e4456d99dbd28ee041ba24a6db3cca",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/converter/trace_clock.c"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/counter_map.py",
+      "bytes": 4441,
+      "sha256": "3691610074183745a59d1b70975b93aa8665e943dfd6729a7ca7f886606094d3",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/counter_map.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/current-music-plan/CURRENT_MUSIC_PLAN.md",
+      "bytes": 11272,
+      "sha256": "e3672038299b8a5d0e3fde78d0a8e891c235fee14199c3101bba9b1aed378165",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/current-music-plan/CURRENT_MUSIC_PLAN.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/current-music-plan/INDEPENDENT_PLAN_REVIEW.md",
+      "bytes": 1484,
+      "sha256": "5188aef89bb10210d08bc23301204a032a4f5adc8b4b8b3919e466b989594f8f",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/current-music-plan/INDEPENDENT_PLAN_REVIEW.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/current-music-plan/census.json",
+      "bytes": 58409,
+      "sha256": "5298f41919edec35d629d412f925787ab7532190ee7542f153168e901614b4d2",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/current-music-plan/census.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/current-music-plan/census.py",
+      "bytes": 4061,
+      "sha256": "b0112486e61af254ff7dd695dbfffecf9432710aa0b0c8b9c67d771344fa031b",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/current-music-plan/census.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/current-music-plan/conditional-effects-review.md",
+      "bytes": 4471,
+      "sha256": "562f48433b2b24dcabc309198868db192965e68cf5ee0da2d5e8a46480b1cc11",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/current-music-plan/conditional-effects-review.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/current-music-plan/remote-provenance.json",
+      "bytes": 457,
+      "sha256": "c5b95374ba395110cf509b4610390862d444cb97583b89ff7e96a653e6fc86e4",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/current-music-plan/remote-provenance.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/DURABLE_STATUS.md",
+      "bytes": 6141,
+      "sha256": "62c0636f2639a6bb80b59612e048f6d12d1ed6ad8de30c0182074bfcf2d8aca4",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/DURABLE_STATUS.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/ENVX_CAUSE_REPORT.json",
+      "bytes": 2418,
+      "sha256": "cf6916dc298949013e79744a52e866ab4a0ca31616d019b3152cdf8f834b5b8a",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/ENVX_CAUSE_REPORT.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/ENVX_CAUSE_REVIEW.md",
+      "bytes": 3887,
+      "sha256": "7dfa91b1c2e099d1a0e01caa12acf254b9f370be640d82c75ef0caf77aeefdb5",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/ENVX_CAUSE_REVIEW.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/actual-failure-counters.json",
+      "bytes": 2147,
+      "sha256": "cb66f490aa7d422d635560c7093b5cfa8460b484bb4be20b209eb3c665eebd66",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/actual-failure-counters.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/build_envx_fix.py",
+      "bytes": 8830,
+      "sha256": "2aa8778d9810e5324c65a94dd6fbeb386aa619407083f714eb5370c539bd0b03",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/build_envx_fix.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/causal-summary.json",
+      "bytes": 1813,
+      "sha256": "83d8c03dd4a7df205d3932c685e1b0ca6f8f1a0cf9f4f657dceca3e49999f8e1",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/causal-summary.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/counter-map/counter-addresses.json",
+      "bytes": 10261,
+      "sha256": "3f97da81779f8e48013df07eb8f6d6e075127bba0536817eb076a148b5efa890",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/counter-map/counter-addresses.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/counter_map_envx.py",
+      "bytes": 5011,
+      "sha256": "d08e5f6c0befcc0335822849aabf23bcc3b35c3a763c779506ff6243066ebe2c",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/counter_map_envx.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/host-tests/frozen-report.json",
+      "bytes": 1454,
+      "sha256": "d22213a74a3cc0128f69c9f495938cff8f02fa923c3c952fd03d39086f35967e",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/host-tests/frozen-report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/host-tests/frozen-sanitizer-report.json",
+      "bytes": 1608,
+      "sha256": "fd0428764abc6131202a35777d137f83334a48576627f35d14b991e8616b40f9",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/host-tests/frozen-sanitizer-report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/host-tests/report.json",
+      "bytes": 1936,
+      "sha256": "14dac0f43a690655670040dfc6b8442118458d5de9df8e7e7f4f913cb987d48e",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/host-tests/report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/host-tests/reproduce_frozen.c",
+      "bytes": 16649,
+      "sha256": "1cf76552cfe91893d7119dece185194e5db7514f0feb0683515be75670c20f8c",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/host-tests/reproduce_frozen.c"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/host-tests/run.py",
+      "bytes": 1920,
+      "sha256": "a62749b0b9cfec8664b014ddbed089a541ae25d47cd0fc82c582942d26300b98",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/host-tests/run.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/host-tests/run_frozen.py",
+      "bytes": 2061,
+      "sha256": "914d14365aa2ac695ac610dff11d0cebb817cbe3c18dde7eb7b96ae4d5aa3af2",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/host-tests/run_frozen.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/host-tests/sanitizer-report.json",
+      "bytes": 2090,
+      "sha256": "591b32f61285b0f51a6559728b3505eff15c71b70c4a8f5f5b3b733b1a186465",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/host-tests/sanitizer-report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/lifetime-review/candidate-matrix-normal.json",
+      "bytes": 540,
+      "sha256": "115815c7dc0fa34698160633049450ce9679723214b22459dbe8c2ceb93da961",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/lifetime-review/candidate-matrix-normal.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/lifetime-review/native-envx-results.json",
+      "bytes": 18012,
+      "sha256": "a7c0d4fc001a846f1023d07d8f6250bc0d6d9b7af27fdfcf176ac82d52a79028",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/lifetime-review/native-envx-results.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/lifetime-review/test_generic_envx_candidate.c",
+      "bytes": 1455,
+      "sha256": "159e4f1027540f28f2c79c236f52f16da42ee3c19964c7160ea2caf1a87bd143",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/lifetime-review/test_generic_envx_candidate.c"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/lifetime-review/test_native_envx_snapshot.py",
+      "bytes": 1346,
+      "sha256": "4025c21fc7526423bbfbda1ecf1709320e3503206e2a213d22964602f6ee2023",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/lifetime-review/test_native_envx_snapshot.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/lifetime-review/test_readonly_release_snapshot.c",
+      "bytes": 1894,
+      "sha256": "9ab18c6fa3a307ccc2aee0cf319692161d01c6c56e9cebc4d2fb84c8857262a3",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/lifetime-review/test_readonly_release_snapshot.c"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/make_source_inventory.py",
+      "bytes": 2934,
+      "sha256": "d35917f1489fba994c3f17886537b3261a3d88abff6f133a8c0a91c5c6ec883f",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/make_source_inventory.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/object-delta.json",
+      "bytes": 10779,
+      "sha256": "c2754d676df189e88c0e7ce05bf54e1f5d631823994bfa86568bc0b8953ac63a",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/object-delta.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/prepare_media_envx.py",
+      "bytes": 9305,
+      "sha256": "b815dbcc0b86dd10f1d8b595e4cdae8d7218db8824544c7437978404a7bcd4ac",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/prepare_media_envx.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/preservation-report.json",
+      "bytes": 475,
+      "sha256": "8c989f1426746bbc446ca3a566eea6c80f3cdd0a178d569f865559ce837c086d",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/preservation-report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/same-code-objects.json",
+      "bytes": 6809,
+      "sha256": "06aac71491e96a1835282145bd31dc6d21e7b9a22be8d2236ab9744f3be51fd5",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/same-code-objects.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/README.md",
+      "bytes": 2837,
+      "sha256": "3556de50701f4b4703d3ad1ad78996795a8ec41d8be9008bc3e4df55954b0706",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/README.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/delayed_envx.py",
+      "bytes": 1861,
+      "sha256": "10883aecd244f6812b755f8045e5a547931ebaaa4728fa2348e2515b35080c12",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/delayed_envx.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/diagnose.py",
+      "bytes": 7125,
+      "sha256": "0d4773843d8f9e9c3cd10a1e8c80be54450fb2e0718f5fc8dda57cfa556d845e",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/diagnose.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/extended.py",
+      "bytes": 8301,
+      "sha256": "f6da19474360b1206b6b199fc079bf4452bd568fdb9a4d67b4e03817a8db4baa",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/extended.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/fixed-envx/offsets.c",
+      "bytes": 2412,
+      "sha256": "21f8760277fa4e0e2e933fd007bcd8f5c8a581f84efbf81101e7a20876dc9deb",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/fixed-envx/offsets.c"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/fixed-envx/offsets.json",
+      "bytes": 1028,
+      "sha256": "b0173a58b0d16a565cdb2e5375f574d63e03db827fd332da90ed5a89305f51f9",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/fixed-envx/offsets.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/fixed-envx/regressions.json",
+      "bytes": 5329,
+      "sha256": "d753ef85ebabe460e8ca9ac4237b810135a30532adb79b80670bf9a4b08396e8",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/fixed-envx/regressions.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/offsets.c",
+      "bytes": 2243,
+      "sha256": "d9e5fffab1379ac425e67585d0d30e531a0e4ec94d04e9bf4e0c4f8208a3de08",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/offsets.c"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/generation-guard/README.md",
+      "bytes": 4351,
+      "sha256": "beb06185984e8b0f6b091c1bec837661eb2d87dc78f135bf33f6563ef1de666f",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/generation-guard/README.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/generation-guard/report.json",
+      "bytes": 1758,
+      "sha256": "68ac2d53470eceb155e2183b9cf2a6783bc5725befa62aa59d3c11fc96c45afb",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/generation-guard/report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/generation-guard/rr0_bank_generations.c",
+      "bytes": 8558,
+      "sha256": "3b57de3a4750a51acb696e6c0e89b654fe56d0cf728c0509e6661676ac35c066",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/generation-guard/rr0_bank_generations.c"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/generation-guard/rr0_bank_generations.h",
+      "bytes": 1636,
+      "sha256": "d3d1c663456f4fe6cfd35b6ecc8ea1bf7c74ae133600850cf4b96d293b941f69",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/generation-guard/rr0_bank_generations.h"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/generation-guard/run_tests.py",
+      "bytes": 2091,
+      "sha256": "516ed20b6b7bd1e89f6111eef8fee88f03f49daa483da020e5855f967b7453de",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/generation-guard/run_tests.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/generation-guard/sanitizer-report.json",
+      "bytes": 1305,
+      "sha256": "e8e42dfb66d63bf50fbd968057c2466801954a0985ebb1a9b94ff367a22f101e",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/generation-guard/sanitizer-report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/generation-guard/test_bank_generations.c",
+      "bytes": 6601,
+      "sha256": "7a2d6ac2ca4163a638b63255d314f9fb2c298f7d9a7df5244c017c684e93bf89",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/generation-guard/test_bank_generations.c"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/host-tests/report.json",
+      "bytes": 1891,
+      "sha256": "31a42b270018bc3f1967d741c8f2f5147ddaacd1cd19bc11fe606ad19faac2c8",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/host-tests/report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/host-tests/run.py",
+      "bytes": 1721,
+      "sha256": "21e55605c9b3b5c4d3b0bd0b093acfb24ea728d01bac7a8ec5cfd31b31273057",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/host-tests/run.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/host-tests/sanitizer-report.json",
+      "bytes": 2045,
+      "sha256": "9e2c0fa3553e6f27176f38825f06af4f6bdcd11ef46fdbb59cbc283a18d9686e",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/host-tests/sanitizer-report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/build_main_pump.py",
+      "bytes": 9956,
+      "sha256": "aed210de52047f59282bde959cf90ac70fe5adbbf557a37ce8aa94453e3dab42",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/build_main_pump.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/DURABLE_STATUS.md",
+      "bytes": 5691,
+      "sha256": "a795e0ebeffe19e71e00cbd863ee7a70b42ed334600ea5783c5b9dda05a60950",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/DURABLE_STATUS.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/build_main_gate.py",
+      "bytes": 9978,
+      "sha256": "a4baa56d6fcb257f325aec33cba36919d6da8fcb984cee78b8132a67effb477d",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/build_main_gate.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/counter-map/counter-addresses.json",
+      "bytes": 12498,
+      "sha256": "05df404cbb6fcddc6fc738d73397dd17436a1edb4aa0433bf163b20456314691",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/counter-map/counter-addresses.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/counter_map_main.py",
+      "bytes": 5846,
+      "sha256": "c94ecba71c51b08293d8a9fd94e72ea218ead3773e275f5e79956bc571d2610f",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/counter_map_main.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/make_source_inventory.py",
+      "bytes": 2618,
+      "sha256": "74fcef7eb219133b5e21634090674ae08f2b39cdae8bfa58d1d9fa43e42695ec",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/make_source_inventory.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/object-delta.json",
+      "bytes": 14262,
+      "sha256": "8234d695731321aaa8088434e0435eba4e847f885551a056ba2422094f12f14d",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/object-delta.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/plan_hooks_gate.py",
+      "bytes": 3168,
+      "sha256": "8299063c650f58a0d8433c187503429b94bf44384f73db80da78f723b351517c",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/plan_hooks_gate.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/prepare_media_main.py",
+      "bytes": 9307,
+      "sha256": "413d3543bd66a0ef61b85c4988cc5d1aa307a670911b4790c2198b5df85ce026",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/prepare_media_main.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/src/rr0_main_pump.S",
+      "bytes": 1526,
+      "sha256": "8d527260079568c875f6f7910ae85c7bdd884e3e7c6b88deab3fce250056ccf0",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/src/rr0_main_pump.S"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/src/rr0_main_pump.c",
+      "bytes": 1645,
+      "sha256": "a5c984203644f1f5c0736e88848eb505e4736771ff6bb2c8842c16c4109b42ec",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/src/rr0_main_pump.c"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/tests/README.md",
+      "bytes": 2768,
+      "sha256": "c80e6e1da57b47e0fd6ae32d1766c6595008432a1fd379d717d9f6c8d5052249",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/tests/README.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/tests/boot.py",
+      "bytes": 601,
+      "sha256": "277c307dc537836788f5e28fc3df437661959f304f45a58442fe0a5b41bdc36a",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/tests/boot.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/tests/queue-gate.json",
+      "bytes": 12952,
+      "sha256": "0d644484618d168f3fd86a46f02728950a31426ea179f3560bf925037cb94a34",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/tests/queue-gate.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/tests/queue_cases.py",
+      "bytes": 5913,
+      "sha256": "de86b977ec82a90201935c87ebd698d7ca81e28979c31402c630c98d8a8f21eb",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/tests/queue_cases.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/tests/quiet18/focused.json",
+      "bytes": 32553,
+      "sha256": "a97b5031fb731367dad2452297d75bc93bec2a2e56ec873632bfed9d2d71e157",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/tests/quiet18/focused.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/tests/quiet18/ui-linked-completion.json",
+      "bytes": 4813,
+      "sha256": "b7ed3f37be9233b031c1a2018e2d885d7ee08decfd0a456f90e6e275b9fad276",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/tests/quiet18/ui-linked-completion.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/write_protocol.py",
+      "bytes": 8283,
+      "sha256": "d87805baee0b7670d4ca248278f2a3949a423b91d02cf7058e31ba6f67f9b492",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/write_protocol.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/review/queue-equivalence/active-equivalence.json",
+      "bytes": 1170,
+      "sha256": "0e4829a686da90577c3e24189a436dc8dd03bb79630a5373ddd64ee058c88342",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/review/queue-equivalence/active-equivalence.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/review/queue-equivalence/idle-equivalence.json",
+      "bytes": 689,
+      "sha256": "eb4ada144a6b5aa6846de837b83f7aec2db44aecb7d9d2992cd8145e3612a237",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/review/queue-equivalence/idle-equivalence.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/src/rr0_main_pump.c",
+      "bytes": 1181,
+      "sha256": "7de3f3740406e2e415c4f90e6131a0a6bb86e733d030c4a71beb961c1a3fbb71",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/src/rr0_main_pump.c"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/tests/README.md",
+      "bytes": 3355,
+      "sha256": "45cffb1a7784559d00000a174f7f47431e9d78784760bbe22428db88b321b6dc",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/tests/README.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/tests/active_abi.py",
+      "bytes": 1949,
+      "sha256": "a1f197d456dc9a5c88f5c5d481c18d923a98561f8f999e11c5b2759579a0593d",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/tests/active_abi.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/tests/boot_new.py",
+      "bytes": 1167,
+      "sha256": "69a91ca3f615dd050292c79dbbfc3501d5ca52050144bf4f97ae0f5279d67e52",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/tests/boot_new.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/tests/new/active-equivalence.json",
+      "bytes": 1170,
+      "sha256": "69e5d78225ec40c95b121723beb4c903737ea675ab8d57fd430d07a8ba3d5455",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/tests/new/active-equivalence.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/tests/new/idle-equivalence.json",
+      "bytes": 1341,
+      "sha256": "4736c712cd10a88a0a640785416632dbffe5d7789cdf074b9e9276a37960a4f9",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/tests/new/idle-equivalence.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/tests/new/main-pump.json",
+      "bytes": 7601,
+      "sha256": "e6425fc2be283b44d87c76d896b609bb75bd81f91f814625adf31857ec3d773e",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/tests/new/main-pump.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/tests/old71/main-pump.json",
+      "bytes": 2787,
+      "sha256": "15d4d2e63b2af2571702ff57b87ba299eff62d6f0798c34bf388b94b778cd501",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/tests/old71/main-pump.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/tests/regressions.py",
+      "bytes": 2492,
+      "sha256": "757059b56dc739debd85684ca6c4e208c37d2730c93340e5cc549112db6f0054",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/tests/regressions.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/tests/test_main_pump.py",
+      "bytes": 4174,
+      "sha256": "425708b8b6215ab5164aaa40a30c583b755e1a91c3b0f47d4108f09a46f278a9",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/tests/test_main_pump.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-01/NORMAL_BOOT_FAILURE_RESULT.md",
+      "bytes": 3006,
+      "sha256": "57a1c33859b067f2e5e0a1d844b260e25945e6a5e9e9afae08d9edee7669e8e3",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-01/NORMAL_BOOT_FAILURE_RESULT.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-01/NORMAL_BOOT_PROTOCOL.md",
+      "bytes": 6411,
+      "sha256": "d8ed771253620cc6e8d2019ae910a3681fcb45112dce32da685fb999da015d14",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-01/NORMAL_BOOT_PROTOCOL.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-01/counter-addresses.json",
+      "bytes": 9307,
+      "sha256": "e14eb4e8d2f588aa8b3b746dd361a0df9b8f28c733d3a1f9be04ecd140743cee",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-01/counter-addresses.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-01/counter_offsets.c",
+      "bytes": 2762,
+      "sha256": "4721a9be6edec1bd5fc590e1aa26ce6b6835a91d6918a391e1a0469baf98c209",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-01/counter_offsets.c"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-01/loader-tests.json",
+      "bytes": 8006,
+      "sha256": "bd44398891541674eee36ff6915cbbb304a15210123cff819253cbc9dbfa0fc4",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-01/loader-tests.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-01/test_loader_exact.py",
+      "bytes": 5093,
+      "sha256": "9df6516b924bfc46f9262b56b9f7b722f842a4a1b6fcba78911b0ee36029cf18",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-01/test_loader_exact.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-01/verification-summary.json",
+      "bytes": 3092,
+      "sha256": "f38bfe0ee9224e413c781f9817a5f39aba9251db0a72c4da44d482e5c9f589ac",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-01/verification-summary.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-02/NORMAL_BOOT_PROTOCOL.md",
+      "bytes": 6685,
+      "sha256": "e2221ce2b9135d362718e415490b794f162e586f722f0e7cb1397c7be6a68e8e",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-02/NORMAL_BOOT_PROTOCOL.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-02/NORMAL_BOOT_RESULT.md",
+      "bytes": 3505,
+      "sha256": "d191f6218e2bcc9399063b2bd98c88592d920f093f35e6e08a8cc63f24da381b",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-02/NORMAL_BOOT_RESULT.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-02/baseline-delta-summary.json",
+      "bytes": 1209,
+      "sha256": "653b8d434d243e452298c0c330ada77b7b022d8797dd678f2e0cfc79b6ac5983",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-02/baseline-delta-summary.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-02/verification-summary.json",
+      "bytes": 2867,
+      "sha256": "438492d6b520a16842d2a1ce3a77c4294cc7e668bd077fe700336caedb35e5d0",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-02/verification-summary.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-03/NORMAL_BOOT_PROTOCOL.md",
+      "bytes": 7160,
+      "sha256": "c132e92b475b22b39e6627c23512285a1300961b51ff55788d09793d1f0e3bde",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-03/NORMAL_BOOT_PROTOCOL.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-03/NORMAL_BOOT_PROTOCOL_CORRECTED.md",
+      "bytes": 7434,
+      "sha256": "bffa529ec703ba36a25907a2ff9c8416425aaecce969693566ff8e0d2b1be00c",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-03/NORMAL_BOOT_PROTOCOL_CORRECTED.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-03/NORMAL_BOOT_RESULT.md",
+      "bytes": 3796,
+      "sha256": "1476372d9b068b368ee48df61d78f62dced9db9abd95460352c58b7a101d33b3",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-03/NORMAL_BOOT_RESULT.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-03/PROTOCOL_ERRATUM_FLAGS20.md",
+      "bytes": 1542,
+      "sha256": "36a3538a20a3fa5c488195324bcdb204c1d2b8a4b14206cf4448e6ce093b0f67",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-03/PROTOCOL_ERRATUM_FLAGS20.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-03/baseline-delta-summary.json",
+      "bytes": 1217,
+      "sha256": "35210cc25bd3f4368eadac47d2b5e6437296c1a374bdd7126aaf9abe95152c14",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-03/baseline-delta-summary.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-03/counter-addresses.json",
+      "bytes": 11006,
+      "sha256": "b0d725bd937b0a1158b88e2081e0043efe5190c5af2e9dad88ab8d2af195d762",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-03/counter-addresses.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-03/loader-tests.json",
+      "bytes": 8006,
+      "sha256": "d714775b1bca8bfa7a21be54112c3ee9e352d3de013ec8817105ed7c72d52b75",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-03/loader-tests.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-03/protocol-flags20-correction.json",
+      "bytes": 902,
+      "sha256": "2a457d0829d6731073ac3dc7e1b84bef38ac9f824585df6d3491c098d79659d9",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-03/protocol-flags20-correction.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-03/verification-summary.json",
+      "bytes": 2852,
+      "sha256": "7273ca15faa96c82b10a867337578d6c0b2ea224663e606d3b16e4248dd25770",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-03/verification-summary.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-04/NORMAL_BOOT_PROTOCOL.md",
+      "bytes": 7905,
+      "sha256": "99e9167950838a9fa7bbe8c66682f38fcc7ccedba43d488c2417c82d808c6312",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-04/NORMAL_BOOT_PROTOCOL.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-04/NORMAL_BOOT_RESULT.md",
+      "bytes": 3904,
+      "sha256": "22e3fe4b05072c34e87b3bf73ec24f6acadd94cb547cbae8e3fc7c9b11ecdeee",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-04/NORMAL_BOOT_RESULT.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-04/baseline-delta-summary.json",
+      "bytes": 928,
+      "sha256": "b4d071c2dc07cc30174596879542a06320ab03cdb35d6806bd61fd06de73a146",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-04/baseline-delta-summary.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-04/loader-tests.json",
+      "bytes": 8006,
+      "sha256": "c3699f41fd39d510a5362ea26e5ac91c9628f707d588f13526619e6aea789ebd",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-04/loader-tests.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-04/test_loader_exact.py",
+      "bytes": 5151,
+      "sha256": "6fc8e381822489b886820089c03803ef245b0fe012de8111b93671bb292bea25",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-04/test_loader_exact.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-04/verification-summary.json",
+      "bytes": 2844,
+      "sha256": "8bd42a3c3783655dc1c7b096db1aaad4c60909ecec5d757c799a1586bb5a2210",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-04/verification-summary.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-05/05-no17-outcome.md",
+      "bytes": 4130,
+      "sha256": "f301ef0d6379d9779fe89ee5bfead8845cb2669b9a7bc58f54ce5d0237e9f91a",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-05/05-no17-outcome.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-05/NORMAL_BOOT_PROTOCOL.md",
+      "bytes": 10339,
+      "sha256": "5f138572ee1a309c012d56fdf7dc8ba5d438dfb1259b93cae7c40dfefa76a186",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-05/NORMAL_BOOT_PROTOCOL.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-05/baseline-delta-summary.json",
+      "bytes": 1279,
+      "sha256": "8f0e369f27f0e3c604528e86ed42078ff1be347d4dcdd637d558ede816817c33",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-05/baseline-delta-summary.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-05/counter-addresses.json",
+      "bytes": 16263,
+      "sha256": "bd015bb45192d9b85187a6404e2f591fb73f38b620080e10c175afa5e452a70d",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-05/counter-addresses.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-05/loader-tests.json",
+      "bytes": 8006,
+      "sha256": "9529b5b1744798d209a0e85afd11812fdb08ef982b6acfa71f17ea19f6c19a43",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-05/loader-tests.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-05/verification-summary.json",
+      "bytes": 2340,
+      "sha256": "1a85d4ee06f4b801c63a046389721844fe7340cc3281867f91a5eee762eda8b5",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-05/verification-summary.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/CAUSAL_BOUNDARY.md",
+      "bytes": 3487,
+      "sha256": "e6f3dd561d1da337430d4215774d8df5a4b056351352d152a147e1768656b63a",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/CAUSAL_BOUNDARY.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/boot.py",
+      "bytes": 1056,
+      "sha256": "85204091fc2111e50d3a5a0629ed9afbad0b965024f585b0a3cdf47e8bc575c6",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/boot.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/exercise.py",
+      "bytes": 4611,
+      "sha256": "ad663927a079fa755520cdbd9eb95d06f7345bb7d1801140bbb5180dd21cf0e4",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/exercise.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/final/DIAGNOSTIC_PROTOCOL_DELTA.md",
+      "bytes": 3316,
+      "sha256": "c431b779923efe2347e4e2b0782f9c372b4f6663e6aea90f62fb724f8f9b3c43",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/final/DIAGNOSTIC_PROTOCOL_DELTA.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/final/DURABLE_STATUS.md",
+      "bytes": 3194,
+      "sha256": "5720e0069ed09fecf8f0935a0f489aa74d240c0bc5827b18b5396c58320242df",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/final/DURABLE_STATUS.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/final/INDEPENDENT_REVIEW.md",
+      "bytes": 1022,
+      "sha256": "2cbad525ca36ce94495a368f2efad72e410d997cf4b80579b8f9575989beb0d4",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/final/INDEPENDENT_REVIEW.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/final/build_probe.py",
+      "bytes": 9990,
+      "sha256": "5fd2bdb90ce36d55051320e39299830c9c29b120bac4ea321e63f624d6e46109",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/final/build_probe.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/final/counter-map/counter_offsets.c",
+      "bytes": 4667,
+      "sha256": "d2a3b186726869ea5e6c894b2ea1aa31f7792e7f93086096e5062560ed5bedc0",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/final/counter-map/counter_offsets.c"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/final/counter_map_probe.py",
+      "bytes": 6227,
+      "sha256": "7a73897aa68ef9b2a4de4f626192a2dfb9eaf80ee2da11efd45fff06cbe5ff73",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/final/counter_map_probe.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/final/make_source_inventory.py",
+      "bytes": 2275,
+      "sha256": "4d2a36f6205a97cd85f32ff1021e20511e86e9eff7278c3f754ae65514a7d476",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/final/make_source_inventory.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/final/object-delta.json",
+      "bytes": 9450,
+      "sha256": "5fa9316d4d8d4eda14f709552dce7d7a627a6bb63f336b027515705528c58d50",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/final/object-delta.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/final/prepare_media_probe.py",
+      "bytes": 9307,
+      "sha256": "bd68a7bf3250be985fada87d3e10d4e08b3c2b47ae77622807f48ca87e867d6a",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/final/prepare_media_probe.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/final/qualification-summary.json",
+      "bytes": 2104,
+      "sha256": "328abc135f5644f32a7be40d8eb6c72e38ff83e26c588b034fc3be5d4ab5c7a2",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/final/qualification-summary.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/final/src/rr0_main_probe.h",
+      "bytes": 1170,
+      "sha256": "d521e4fac5e97e2abb7d0e206dafa641ede03ba9f317c5955c6ba785d15f15b3",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/final/src/rr0_main_probe.h"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/final/src/rr0_main_pump.c",
+      "bytes": 3494,
+      "sha256": "9d3081016dae4e8e4e74eb0ea844118770bf49088d5a7cd864edef6a61fab3a8",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/final/src/rr0_main_pump.c"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/final/tests/probe_scalar.py",
+      "bytes": 4108,
+      "sha256": "8c037e85744763af43a20713938d2cae066405e5c314db329b541ea69e51ef9b",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/final/tests/probe_scalar.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/tests/README.md",
+      "bytes": 2709,
+      "sha256": "4825f3b5e8571b553f8b418b8cad6ecf98bcb107843e7a965969fc21a4a100bb",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/tests/README.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/tests/probe-final.json",
+      "bytes": 26385,
+      "sha256": "d49e454c28e816a88ec74d4408746a03573ace8087fe08974e0193d5e5dd2159",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/tests/probe-final.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/tests/probe_final.py",
+      "bytes": 7512,
+      "sha256": "7b8219f689d65e677fb823d684b90cd1b83e1fecd538061046327aa57276985a",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/tests/probe_final.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/plan_hooks.py",
+      "bytes": 3079,
+      "sha256": "d41bdc51a19fe3e0d1abd6f290195fcad690a4482e412fd1095d1ea0648e649e",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/plan_hooks.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/prepare_media.py",
+      "bytes": 9160,
+      "sha256": "aae9e134219edc728a20ce1b17e438a0323b290bddcf76b1cd28121caa32e248",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/prepare_media.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/review/GENERATION_REVIEW.md",
+      "bytes": 3603,
+      "sha256": "1ef7dd37d727a800ae5580590a2cb881821314a1a5814f1c053e3b921f693a3b",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/review/GENERATION_REVIEW.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/review/generation-independent-test-results.json",
+      "bytes": 1447,
+      "sha256": "e448c846c9a2fa7b300d69019679e11578e674c354b18e91717a8ff702eb4795",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/review/generation-independent-test-results.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/review/generation-reviewed-source-hashes.json",
+      "bytes": 728,
+      "sha256": "d709371efb22042400891a48261a245cfbb86bd94302a705dae1d6c9412fa795",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/review/generation-reviewed-source-hashes.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/review/native-bank-close-results.json",
+      "bytes": 28517,
+      "sha256": "a72899c788393fda4f60cd530916ae03791689f5ce2a14a2600f3a6e227435d2",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/review/native-bank-close-results.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/review/test_generation_reuse_independent.c",
+      "bytes": 984,
+      "sha256": "971fb26c94cd5575e11ffcce949e4c1acf67112d43d0b8489b503790714e4d99",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/review/test_generation_reuse_independent.c"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/review/test_native_bank_close.py",
+      "bytes": 4532,
+      "sha256": "399350ddeec6da82b8d6f547401c99911ec5d9061f93337da7d7d47970a5df70",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/review/test_native_bank_close.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/run-domain/DURABLE_STATUS.md",
+      "bytes": 9053,
+      "sha256": "d85ffd1e2010b92dbdf152b2f1c870758541df90b8ba9c4e96edd5f2433601c5",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/run-domain/DURABLE_STATUS.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/run-domain/build_run_domain.py",
+      "bytes": 1575,
+      "sha256": "2853f1e6c6a2207232a0d0fabc39d22b191e772ddf5129bd39e22ded6c131840",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/run-domain/build_run_domain.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/run-domain/mips-qualification.json",
+      "bytes": 774,
+      "sha256": "53b6261ca5ff21b5dd209d904bec07357d8f5e681da1f8ef8bb44d2b5f783ed5",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/run-domain/mips-qualification.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/run-domain/rr0_run_domain.c",
+      "bytes": 1483,
+      "sha256": "07ef0cd84eb993fae4167d9f5965c6a4e38a6d6dc37c1c996f6f397362a697b0",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/run-domain/rr0_run_domain.c"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/run-domain/rr0_run_domain.h",
+      "bytes": 2139,
+      "sha256": "2b8569c325fea78ae74b1859d56c2875f6504b985a7ec88f269fb0a9a081ad67",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/run-domain/rr0_run_domain.h"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/run-domain/source-qualification.json",
+      "bytes": 742,
+      "sha256": "4484e022181c2fb529ab9598fc677a861c39775d9e25b0e5dd0659ecc05f3985",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/run-domain/source-qualification.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/run-domain/test-results.json",
+      "bytes": 463,
+      "sha256": "534a163deb2a9f4afe41fe0171e5fdd32002f1633ba432a712a6ccdeacbd98f0",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/run-domain/test-results.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/run-domain/test_original_domain.py",
+      "bytes": 4672,
+      "sha256": "69904d4f9f7a3dd3aed6ca02a488f833b7296096afa5794b5f3d5e94c741d521",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/run-domain/test_original_domain.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/run-domain/test_run_domain.c",
+      "bytes": 2599,
+      "sha256": "4197f28b381ddc4af77f8369ac7a5b2eceffe5c0b048ff4a0f910874d88c72a9",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/run-domain/test_run_domain.c"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/same-code-objects-final.json",
+      "bytes": 7118,
+      "sha256": "93e74847fe45f9dd3e17d8ea989b5456cd012c3732ae0cb9a416d0cbc446b13b",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/same-code-objects-final.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/source-snapshot-20261030/collect_inventory.py",
+      "bytes": 13673,
+      "sha256": "85cd77bc2fc49dd93712579f33a0e4b9e3e620b7304af68b1b85dcc67f3ea699",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/source-snapshot-20261030/collect_inventory.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/source-snapshot-20261030/gui-summary.md",
+      "bytes": 4264,
+      "sha256": "72d80b50da9571a107b95f2586104d5a94711e080199a7e7c4d3d7f49316acd5",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/source-snapshot-20261030/gui-summary.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/source-snapshot-20261030/hygiene.md",
+      "bytes": 5825,
+      "sha256": "1a3687d20f1c8d3eff729e4ddca3d95ad8cd838a08ffc2931f17a4f1c4aa5c1e",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/source-snapshot-20261030/hygiene.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/layer_strict.c",
+      "bytes": 2883,
+      "sha256": "a6cf85e23b8d92afc803c85874b4bce12cb7cfd75e2a2f6b6ee3c0df455e4285",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/layer_strict.c"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_keyon_seen.S",
+      "bytes": 941,
+      "sha256": "f894bfbe6d519a8f9ec33aedfcf345991c3266c41ce2c925c600abce45733285",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_keyon_seen.S"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_native_wrappers.c",
+      "bytes": 460,
+      "sha256": "39e4bc0d8c6f5616d091fb4d1c178d65d823951be7047e9622ef43f807f62ad8",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_native_wrappers.c"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_resident_glue.c",
+      "bytes": 12075,
+      "sha256": "974567619dcf03962e23323bc7d51f98f95bc1909e16aa8ea92620daf6f9c0be",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_resident_glue.c"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_resident_glue.h",
+      "bytes": 1592,
+      "sha256": "067f55b188ad911a3485b4cd046470f0ba483f92db2f828a39b47f4056007d03",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_resident_glue.h"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_vab_api.S",
+      "bytes": 1228,
+      "sha256": "849a19fa8d8a8b2723c74067bf582ff36cc4c9506987d24a952e49056de85884",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_vab_api.S"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/README.md",
+      "bytes": 3429,
+      "sha256": "2f4d26714eea687a3f19741473623aeb0950e7ee0851f8becf37a07e1b3f0249",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/README.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/actual-counters.json",
+      "bytes": 2415,
+      "sha256": "9eb881201b3b9965411bb84f9598d99f17401e0c14f437c50039a85647f67b3c",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/actual-counters.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/check_menu_seq_liveness.py",
+      "bytes": 2968,
+      "sha256": "d4d618b58b3d2f61dc557cf7c0f07b3188f6fdad6ccb433ac68e597dd6eaa078",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/check_menu_seq_liveness.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/handoff-review/HANDOFF_PROOF.md",
+      "bytes": 6141,
+      "sha256": "1265a054e3a3b824f20a0ae605536e91ba3e1bdf952eca4acb53843f3cde97bb",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/handoff-review/HANDOFF_PROOF.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/handoff-review/check_handoff.py",
+      "bytes": 1995,
+      "sha256": "c98fa153f43cd502d967cee21060ede46f023eb7d23543e41fb2929237b2ab3d",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/handoff-review/check_handoff.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/handoff-review/check_menu_bank.py",
+      "bytes": 3523,
+      "sha256": "5f15e3b881b6f142b05f8fceedafd5234a2f756985c322ba5667fcc6e7828427",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/handoff-review/check_menu_bank.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/handoff-review/handoff-checks.json",
+      "bytes": 622,
+      "sha256": "be95b9da2b358e03e680f360c99e21d55a4afa614cffd42d162256223d3825b4",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/handoff-review/handoff-checks.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/lifetime-review/SOURCE_REVIEW.md",
+      "bytes": 3381,
+      "sha256": "127c6e87a2ba0437895e420551515ae979f57850a1150917043c0b4e918d2d8c",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/lifetime-review/SOURCE_REVIEW.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/lifetime-review/SOURCE_REVIEW_HASHES.json",
+      "bytes": 582,
+      "sha256": "e8c5239c15e9cc6323184023cc824799f835901d7ede4ee7d9496626b0c3be5c",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/lifetime-review/SOURCE_REVIEW_HASHES.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/lifetime-review/original-ui-stop-record-results.json",
+      "bytes": 5528,
+      "sha256": "415e4782d0ab3c88f5c0633fe0d485aad958ecc9e8ea508be0969d9254d164d4",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/lifetime-review/original-ui-stop-record-results.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/lifetime-review/report.json",
+      "bytes": 14754,
+      "sha256": "cdfd3611b213dc6d4e332fbc50b9e7dbb4218cdaf51f045ac1258ad68a6d9f18",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/lifetime-review/report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/lifetime-review/reproduce_foreign_capacity.py",
+      "bytes": 2075,
+      "sha256": "6436bde9c2661cefb52fa3499e635668336929d3c9510e6e40b078851f5de4d2",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/lifetime-review/reproduce_foreign_capacity.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/lifetime-review/test_original_ui_stop_record.py",
+      "bytes": 2794,
+      "sha256": "6fc28abe4e6f1250dcabfcbb4ef6fdb4134160cbfe4e8079c9be5cf188a9fd7c",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/lifetime-review/test_original_ui_stop_record.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/menu-se-liveness-summary.json",
+      "bytes": 1270,
+      "sha256": "776503d85ae6bb008623b41362ad29286795aa981c4caee5ea6b247bde895c47",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/menu-se-liveness-summary.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/native-ingress.json",
+      "bytes": 1977,
+      "sha256": "9aace26afc8c8563007e23d879a1952b211fecc9690fd934bfa6556b430baa88",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/native-ingress.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/native_ingress.py",
+      "bytes": 2431,
+      "sha256": "de5ba6fe5dd6c151797aaccccd4ba04f0742fb8b5786ebef4e79476966070593",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/native_ingress.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/owner33.py",
+      "bytes": 3333,
+      "sha256": "e1dae9a8263321a11af1675cb61d506ddf706fc5d6b6fcbcfdaa31f7daaf9330",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/owner33.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/DURABLE_STATUS.md",
+      "bytes": 7033,
+      "sha256": "9e70cca2cd9cfbe1486516eda21a02ed45fc75131e7b38e49f15eed222179e52",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/DURABLE_STATUS.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/build_quiet_fix.py",
+      "bytes": 9336,
+      "sha256": "115bd19795a3231a82d981d1ee83e3d959ef5b4f323ca713a6f7df93a834d2eb",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/build_quiet_fix.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/counter_map_quiet.py",
+      "bytes": 5611,
+      "sha256": "99fa6daf65ce0ee2822fd9124c517442dcb33e0791c9b8fd4b8c5e633a3bae55",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/counter_map_quiet.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/host-tests/run.py",
+      "bytes": 2353,
+      "sha256": "e8a9a2d4c6d7826573001be148b87e4353dde1b55a2e70bf3f8ee76ac5e3665f",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/host-tests/run.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/make_source_inventory.py",
+      "bytes": 2402,
+      "sha256": "dfc11cd8b75d404f18094f67ea9cf0e4c9fb5997225efa7d8c078add824b8b66",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/make_source_inventory.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/object-delta.json",
+      "bytes": 6707,
+      "sha256": "b268777e0fd9e49abd78a0b811ad1df2cce0ae6b4cc18a6faa38c1d80e315ae4",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/object-delta.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/prepare_media_quiet.py",
+      "bytes": 9323,
+      "sha256": "b486c40a85144cb19dd96e2cb6fdf968200fb3ca2f78c997fb7e814c42fa3f9f",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/prepare_media_quiet.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/preservation-report.json",
+      "bytes": 1122,
+      "sha256": "42306f7e0bd5ce06b8519ba3ac8fff4ae87956c8dadee494e18094a9f6faa15f",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/preservation-report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/review/REVIEW.md",
+      "bytes": 1169,
+      "sha256": "96bb9df38a0f83ad6a404ece79c179a400aef7e44330b7fbd9eb6347ec79ae1c",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/review/REVIEW.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/review/report.json",
+      "bytes": 1266,
+      "sha256": "f802c2b574758b9288bfe6c74bd1f6a87c7cc0c1f95b390f811b9e157b5aa827",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/review/report.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/review/test_generic.c",
+      "bytes": 6621,
+      "sha256": "b103fa25486fe984c73e609069350dd99f25a2184611979ee522e49d68f6a9b6",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/review/test_generic.c"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/review/test_quiet.c",
+      "bytes": 4916,
+      "sha256": "96aa4053c6554fca9057652ae62b51da319d9eb47581c3d7fe38a8ccd74da22e",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/review/test_quiet.c"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/tests/README.md",
+      "bytes": 3567,
+      "sha256": "7508213ccf91d7566555faf96aaaaa31a3e61db334e3fd5dbd8f5222d4bc9d69",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/tests/README.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/tests/boot.py",
+      "bytes": 690,
+      "sha256": "36d2ad9c328ad9c7e0e31e3a2f86cd546c2e3266245396c25b31be7e7a9d8c34",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/tests/boot.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/tests/quiet_cases.py",
+      "bytes": 7494,
+      "sha256": "f0382b036d5edad94cc1c5443c8cef43103bae235487fdb169627f0df139d2e4",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/tests/quiet_cases.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/tests/test-summary.json",
+      "bytes": 1104,
+      "sha256": "0d0323b9446a76cc791c4f09a6bd6c28b59c0150a250921e595d58cb6c4eb3cc",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/tests/test-summary.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/tests/ui-original-components.json",
+      "bytes": 2202,
+      "sha256": "cc17ce2ff03cf82fb5746d7074a3adfdfddb33288b2c4c678f45c76a4a4a9bf3",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/tests/ui-original-components.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/tests/ui_fade_completion.py",
+      "bytes": 3360,
+      "sha256": "5e95f757cabb6a50a1c7a6f598a9b011d82f375992700f4500741a655cfb6938",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/tests/ui_fade_completion.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/reproduce.py",
+      "bytes": 4717,
+      "sha256": "e291fa364f21ea19a29df95de84e05916c7cbf138084f45809eecc71ef9fb291",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/reproduce.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/reuse.py",
+      "bytes": 3538,
+      "sha256": "fdf7aab783237fbd2b15008cf75b02371096cc1cca2d823151a95e5c65f11202",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/reuse.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/tests/README.md",
+      "bytes": 4113,
+      "sha256": "4abc623ca9a8f7ebc1f28b47f852e1c537d04223fccc84c2d6c97a4ca9e1c887",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/tests/README.md"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/tests/native-stop-pitch-results.json",
+      "bytes": 7925,
+      "sha256": "d069c899c3941bb0e51d950b88930307827657d32ceafa489d122d154baf3380",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/tests/native-stop-pitch-results.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/tests/offsets.c",
+      "bytes": 1837,
+      "sha256": "e333dafe09ea0fe4209cb9fac34c2cd204890d6a5cb6a6f3835782b9dfaaf7fe",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/tests/offsets.c"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/tests/resident-tests.json",
+      "bytes": 7068,
+      "sha256": "2ee177f65a5c4e1059125f6d243de1baabf42c586e8fb2caa9cd76dc72a20642",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/tests/resident-tests.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/tests/resident-v6-partial-tests.json",
+      "bytes": 4723,
+      "sha256": "6bb3d36fa733b0008a183428cefa174c45129c83d30378b5624da61224c0987a",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/tests/resident-v6-partial-tests.json"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/tests/test_native_stop_pitch.py",
+      "bytes": 3454,
+      "sha256": "6375097a70702538a29cab3c36d13837501bb8e5dbf3ff394cc700a9c6dcfc66",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/tests/test_native_stop_pitch.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/tests/test_resident.py",
+      "bytes": 29358,
+      "sha256": "9604d43ba06af0dac6bb0ee517ba879842a7997bdb02a4d02143fea84bf2ce8a",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/tests/test_resident.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/tests/test_zero_env_release.py",
+      "bytes": 3391,
+      "sha256": "d983a4d8569982fcf0113d23eb4b97c60df2279f64d841dc749d714a0bc4a437",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/tests/test_zero_env_release.py"
+    },
+    {
+      "path": "files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/tests/zero-env-release-results.json",
+      "bytes": 1226,
+      "sha256": "c0c1d6a63b9a5a2a37144a49c822faa794bfd76ff9b7bccd4e6a87ce5bb7fede",
+      "restore_path": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/tests/zero-env-release-results.json"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/build_rate1760.py.patch",
+      "bytes": 5354,
+      "sha256": "a4a5b6346098985a046247d95944827fb537e14c76fe541da81a816c3abe4c0b"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/lfo/fixed-phrase-diagnostic/rate1760/test_linked_host_loop1760.py.patch",
+      "bytes": 4014,
+      "sha256": "8c560d6dc72aaee8b31be660376a9dd92f22677d28e0c3d1e23fd9caa2ff8193"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/rr0/cpu-max-clock/build_rr0_object.py.patch",
+      "bytes": 442,
+      "sha256": "3f45602190668015654bf2f69ba9524101a6d96295e6e5e107f2eacc4801494d"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/rr0/cpu-max-clock/rr0_natural.c.patch",
+      "bytes": 1675,
+      "sha256": "52dae6e608153c1c8b817b6fe892cc4f49648321831ab1b650187fe65c858e29"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/rr0/cpu-max-clock/rr0_natural.h.patch",
+      "bytes": 2675,
+      "sha256": "9e1224830d136f6c5374dc431ff6da4eda57373ed27b029821e7c757d9067248"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/rr0/cpu-max-clock/test_rr0_natural.py.patch",
+      "bytes": 1984,
+      "sha256": "5fa10513dc18d709d69d9f0901e192c8c01eba5ab971c435bde3da4edc806383"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/host-tests/test_adapter.c.patch",
+      "bytes": 6457,
+      "sha256": "58df25e9fbbf817adf96f6ea8c67077d7e1f5354445edbb4d23ead9f88b403e7"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/src/rr0_native_adapter.c.patch",
+      "bytes": 6788,
+      "sha256": "53e25d3d30770f8d059ddd5b7970a61a47a913d81ce2d79e4c9ea94e3e1277b2"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/offsets.json.patch",
+      "bytes": 269,
+      "sha256": "c4e7f964b1bc23348180115c2ff8ad1f431b23c7b60f9c99177df632c3084bcb"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/host-tests/test_adapter.c.patch",
+      "bytes": 3602,
+      "sha256": "6c44261019e779b5bd7d8688126c5a50f654aeeb8d0d5b2056faf1d45ff2fefb"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/tests/quiet18/regressions.json.patch",
+      "bytes": 1593,
+      "sha256": "3818506d01744c67f84c57d1e34f2332d476a3ab3dbedc835864908e10ca5916"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/src/rr0_main_pump.S.patch",
+      "bytes": 598,
+      "sha256": "2ee8d1e08ff4f38321e9338b3f62e93e35a09d45443a882f6d3718c62e9c0d44"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/tests/new/quiet18/focused.json.patch",
+      "bytes": 1117,
+      "sha256": "d8edf62ca182276b07360195d9ee1da866720a454e02d02497407d18d01b47e5"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/tests/new/quiet18/regressions.json.patch",
+      "bytes": 558,
+      "sha256": "770da8ea1587324d96f4866b29739d2beb10e15b332404264d2c532be22b00ef"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/tests/new/quiet18/ui-linked-completion.json.patch",
+      "bytes": 379,
+      "sha256": "966337333eb8c83540d8801d6c8972208bad084f606b6416453da85f7b020532"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-02/loader-tests.json.patch",
+      "bytes": 1712,
+      "sha256": "585919e88e50edfca2105fe3ecc8022911270fa8aab7449875244927b6df7401"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-02/test_loader_exact.py.patch",
+      "bytes": 1705,
+      "sha256": "b6d86ac1543059d68ed5f2849a75e81fc64ed31a0180c8d81402a71b5aacafc9"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-03/test_loader_exact.py.patch",
+      "bytes": 1819,
+      "sha256": "54895228d56639943e90e8bd9768b474bc16a29621e9ee5ea55596fa72a71f50"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-05/test_loader_exact.py.patch",
+      "bytes": 1871,
+      "sha256": "382407b9ec9c28388ee5ae009b880869befab5ac25fdc63500988a0d0d61f52c"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/final/write_protocol.py.patch",
+      "bytes": 7286,
+      "sha256": "19775a6eba1db601cddd133a28fa5e7dfc38648c94b5b979085fc19072b07cb2"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/common_entry.c.patch",
+      "bytes": 5389,
+      "sha256": "868064f827bab20d72f589d8abb2d87fa54901062a3cd933e5ba03f01fa5de05"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/common_runtime.c.patch",
+      "bytes": 4236,
+      "sha256": "9cc216d28f638c0689b3572205adf2633238f03fb1c9f7473b98eca4918e0d7d"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/common_runtime.h.patch",
+      "bytes": 317,
+      "sha256": "7ddc5166d128cdd72317831604cde2ace7b867b1e139c7c54ee3f77846d25858"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/native_voice_fade.c.patch",
+      "bytes": 2843,
+      "sha256": "79a8f5a952c7ed97f31f658cd09db0c1bd939c362ca0048c6f1d9379e85f3cf3"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_native_adapter.c.patch",
+      "bytes": 1045,
+      "sha256": "c587cd8cd70da62396c69d579804d03d60daa36ad8ad8de7f0f1845b9f64c357"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_native_adapter.h.patch",
+      "bytes": 1287,
+      "sha256": "b0be3d13cfb1a57a59addc8b73174e01eed9bfda3a20303930b31b8ed73beb50"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/generation-guard/rr0_bank_generations.c.patch",
+      "bytes": 1649,
+      "sha256": "5a3f0b4e2a78a51a569ecf25b4fabbf82ca8e083b1f9f606e1b07632abf33df2"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/generation-guard/rr0_bank_generations.h.patch",
+      "bytes": 657,
+      "sha256": "e1f9b47451a9799618dd010a52341e75c58c1acbf2f928114a2a8198cf0b1eb5"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/host-tests/report.json.patch",
+      "bytes": 1524,
+      "sha256": "f9a78f05b838456b0ba1038be29cee30443e9fd4903ccc1082aa324425877745"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/host-tests/sanitizer-report.json.patch",
+      "bytes": 1524,
+      "sha256": "f9a78f05b838456b0ba1038be29cee30443e9fd4903ccc1082aa324425877745"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/host-tests/test_adapter.c.patch",
+      "bytes": 1392,
+      "sha256": "1953dd6834b2fe41611d8da00091194b87afa7d8411a323efb7e22e24924b938"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/src/rr0_native_adapter.c.patch",
+      "bytes": 1780,
+      "sha256": "a877ae611f708bc861acfa21331fda40642d06bfb967efc7922560a8b9b18101"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/tests/focused.json.patch",
+      "bytes": 5965,
+      "sha256": "dcb426a53478d25c86166f7137da3a50032c1ffea2ad4f7179a01a343de81a4d"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/tests/regressions.json.patch",
+      "bytes": 558,
+      "sha256": "6f17c508c08b25fd109c174b8112b6109fc676c8fd0c287dd04ddc3376e99d30"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/tests/ui-linked-completion.json.patch",
+      "bytes": 811,
+      "sha256": "908ad1aef57064e0f1afa9b7c6d7b1a0c1034ce7a76538bc065d4dce2961ed1c"
+    },
+    {
+      "path": "patches/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/tests/offsets.json.patch",
+      "bytes": 397,
+      "sha256": "02362b9cf2055604a662b4f85a69e2c2d510ba699923694546913b6fa8fccb0b"
+    },
+    {
+      "path": "restore_sources.py",
+      "bytes": 3982,
+      "sha256": "895bcd68667cf47f4ab5c7b796a4ef7acad562b7f0c74291bef2ff6f800eb520"
+    },
+    {
+      "path": "test_merged_smoke.py",
+      "bytes": 3243,
+      "sha256": "eafde2149a7777238f163dd69b60acae823507e7c08d492394b3315df1f0ac91"
+    },
+    {
+      "path": "test_restore_sources.py",
+      "bytes": 867,
+      "sha256": "8d90d10bbb69c8c4b895a49873d9bab5741ad9fafe049a75bf6494770aa32fb7"
+    },
+    {
+      "path": "test_restored_rr0_hosts.py",
+      "bytes": 3457,
+      "sha256": "ddb38f62c639e68542e21f7e146dc99659d7c86721e11ecd9af0feea24ca5232"
+    },
+    {
+      "path": "test_source_smoke.py",
+      "bytes": 4189,
+      "sha256": "555f280f18852c907b3753ba6da6b9488b1b01a071cce90aef98762efbba0a3b"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+--- base
++++ result
+@@ -7,6 +7,7 @@
+ """
+ from pathlib import Path
+ import json, os, subprocess, sys, tempfile, hashlib
++sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
+ import route_plan as r
+ P=Path(__file__).resolve().parent;BUILD=P/'linked-diagnostic-v1'
+ sys.path.insert(0,str(r.TOOLS/'common-current'));import suite
+@@ -19,13 +20,13 @@
+ def main():
+  if not __debug__:raise RuntimeError('assertions required')
+  meta=json.loads((BUILD/'build.json').read_text())
+- if meta['resident_sha256']!='2df7bb3bd2a5e8dd50716cae2bd1a7ea6b06d35c96950f7d1e7533cb6b18f619':raise ValueError('linked identity')
++ if meta['resident_sha256']!='5ffdbd8f1c27ec8ae9fc4c252ed25fc74ea3b8973fb69a80930d27f6744e4dfa':raise ValueError('linked identity')
+  source=(Q/'catalog_diff.c').read_text()
+  source=source.replace('#include "common_player_v2.h"','#include "common_player_v2.h"\nvoid srwf_native_alloc_observe_impl(unsigned);\nvoid srwf_native_alloc_observe(unsigned v){srwf_native_alloc_observe_impl(v);}')
+  source=replace(source,'static uint32_t now,callback_index,cadence_fraction;', 'static uint32_t fixed_ids[3],fixed_counts[3];static uint32_t now,callback_index,cadence_fraction;')
+- source=replace(source,'assert(v<24);value_calls++;','assert(v<24);for(unsigned j=0;j<3;j++)if(fixed_ids[j]&&fixed_ids[j]==note)assert(x.pitch==2048);value_calls++;')
++ source=replace(source,'assert(v<24);value_calls++;','assert(v<24);for(unsigned j=0;j<3;j++)if(fixed_ids[j]&&fixed_ids[j]==note)assert(x.pitch==1760);value_calls++;')
+  old='int __wrap_sln_on(void*c,uint32_t g,uint32_t id,const struct sfl_event*e){assert(e->kind<6);events[e->kind]++;trace_header(1,g,id);event(&event_hash,e);return __real_sln_on(c,g,id,e);}'
+- new='int __wrap_sln_on(void*c,uint32_t g,uint32_t id,const struct sfl_event*e){assert(e->kind<6);if(e->region>=17&&e->region<20){unsigned k=e->region-17;assert(e->channel==12&&e->key==78&&e->program==11&&e->sample==e->region&&e->pitch==2048);fixed_ids[k]=id;fixed_counts[k]++;}events[e->kind]++;trace_header(1,g,id);event(&event_hash,e);return __real_sln_on(c,g,id,e);}'
++ new='int __wrap_sln_on(void*c,uint32_t g,uint32_t id,const struct sfl_event*e){assert(e->kind<6);if(e->region>=17&&e->region<20){unsigned k=e->region-17;assert(e->channel==12&&e->key==78&&e->program==11&&e->sample==e->region&&e->pitch==1760);fixed_ids[k]=id;fixed_counts[k]++;}events[e->kind]++;trace_header(1,g,id);event(&event_hash,e);return __real_sln_on(c,g,id,e);}'
+  source=replace(source,old,new)
+  source=replace(source,'unsigned v=calls++%24;unsigned char*r=records+v*54;(void)c;assert(velocity==127&&pan==64);','unsigned v=calls++%24;unsigned char*r=records+v*54;(void)c;assert(velocity==127&&pan==64);if(program>=17&&program<=19)assert(key==78);')
+  source=replace(source,'assert(technical_bank.count==65);','assert(technical_bank.count==5);')
+@@ -57,7 +58,7 @@
+   if rows[1]['record']!=3 or rows[1]['loops']<2 or not rows[1]['pause_resume'] or not rows[1]['quality_flags']&8:raise ValueError('incomplete traversal/quality warning')
+   result={'status':'PASS_HOST_FIRST_PLUS_STEADY_CALLBACK_DIFFERENTIAL','resident_sha256':meta['resident_sha256'],
+     'fixture':'native keyon/allocator/physical ADSR and SPU replaced with 24-voice round-robin fake; actual C player/control/leases',
+-    'coverage':'first + at least one steady traversal; pause/resume and logical stop; three mapped phrase onsets each >=2; every retained mapped live/tail update pitch2048',
++    'coverage':'first + at least one steady traversal; pause/resume and logical stop; three mapped phrase onsets each >=2; every retained mapped live/tail update pitch1760',
+     'rows':rows,'harness_sha256':hashlib.sha256(source.encode()).hexdigest(),'limits':['Host ASan/UBSan, not original MIPS dispatcher or actual audio.',
+       'No SPU sample end, reverb/SE/allocator overlap, physical voice retirement or scheduler-clock qualification.',
+       'Pitch stream is nominal selected-phase approximation; high-LFO warning intentionally remains.']}

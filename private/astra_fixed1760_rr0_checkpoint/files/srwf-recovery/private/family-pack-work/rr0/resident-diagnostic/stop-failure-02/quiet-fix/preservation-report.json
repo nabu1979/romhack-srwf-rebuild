@@ -1,0 +1,33 @@
+{
+  "status": "FROZEN_SOURCE_INVENTORIES_ZERO_DRIFT",
+  "checks": [
+    {
+      "manifest": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/SOURCE_ONLY_MANIFEST.json",
+      "files": 69,
+      "drift": []
+    },
+    {
+      "manifest": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-01/SOURCE_ONLY_MANIFEST.json",
+      "files": 37,
+      "drift": []
+    },
+    {
+      "manifest": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/failure-diagnosis/SOURCE_ONLY_MANIFEST.json",
+      "files": 17,
+      "drift": []
+    },
+    {
+      "manifest": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/SOURCE_ONLY_MANIFEST.json",
+      "files": 27,
+      "drift": []
+    },
+    {
+      "manifest": "srwf-recovery/private/family-pack-work/rr0/flush-consumption/SOURCE_ONLY_MANIFEST.json",
+      "files": 25,
+      "drift": []
+    }
+  ],
+  "media01_sha256": "8180cce7e85e1ded577e0b0bf3bbaa460434d1a3c95fe305d3a11344756be71b",
+  "media02_sha256": "76094dbf294974149583cda18744c92591f6d52e3bc5bf55ca9b559a243d662c",
+  "new_media_emitted": false
+}

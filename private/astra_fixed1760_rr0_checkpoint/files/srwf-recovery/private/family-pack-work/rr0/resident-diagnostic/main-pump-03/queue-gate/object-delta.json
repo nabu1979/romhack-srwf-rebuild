@@ -1,0 +1,325 @@
+{
+  "status": "PASS_MAIN_GATE_SAME_MUSICAL_OBJECTS_AND_COMPACT_FULL_CODE",
+  "compact_resident_sha256": "09a9fa1f75e140ba187ec7dd025fb78f2682120caf32ba8befb899e9e1dda039",
+  "compact_bytes": 233472,
+  "full_resident_sha256": "bf73fe528b22f4026e177250e0cffe9c12644be75a82c2199dfcea616d5f1f9e",
+  "full_bytes": 4067328,
+  "full_headroom_bytes": 126976,
+  "same_code_objects": [
+    {
+      "source": "srwf-recovery/private/native-entry-reconstruction/src/common_player_v2.c",
+      "compact_object": "0-common_player_v2.o",
+      "full_object": "0-common_player_v2.o",
+      "sha256": "173a09bcd94b00024835c79b57a7704e3eb738d5d7305abcd3aa9fbd254dd2ad"
+    },
+    {
+      "source": "srwf-recovery/private/astra-common-converter/immutable-bank-runtime/resident_bank.c",
+      "compact_object": "1-resident_bank.o",
+      "full_object": "1-resident_bank.o",
+      "sha256": "5c7fd0967f90cfd4b4d6c3f39c051edf5789aa82df929caf04a9cbd9271c2f68"
+    },
+    {
+      "source": "srwf-recovery/private/astra-common-converter/immutable-bank-runtime/layer_player.c",
+      "compact_object": "2-layer_player.o",
+      "full_object": "2-layer_player.o",
+      "sha256": "ceeed5b4b133921d5a5e2e3a8524121ec1b12093edc51f2218fbf1d200e2b5e7"
+    },
+    {
+      "source": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/layer_strict.c",
+      "compact_object": "3-layer_strict.o",
+      "full_object": "3-layer_strict.o",
+      "sha256": "da7ff68724cf0a7f1f55bb2074c8c373613c3e9fd83709ac7a9d1973e72c1af4"
+    },
+    {
+      "source": "srwf-recovery/private/astra-common-converter/immutable-bank-runtime/song_route.c",
+      "compact_object": "4-song_route.o",
+      "full_object": "4-song_route.o",
+      "sha256": "a83e7c6468e378a1c68a9f0e8a9caf078cd739e1cb0d2aafcdff43ef1e857632"
+    },
+    {
+      "source": "srwf-code-recovery/driver/srwf_score_stream.c",
+      "compact_object": "5-srwf_score_stream.o",
+      "full_object": "5-srwf_score_stream.o",
+      "sha256": "b7d4defe2cd756aab365616466489a865ae812da44b5f530bdb70d0c4e6e359c"
+    },
+    {
+      "source": "srwf-recovery/private/native-entry-reconstruction/src/srwf_layer_native.c",
+      "compact_object": "6-srwf_layer_native.o",
+      "full_object": "6-srwf_layer_native.o",
+      "sha256": "408d06c10271e467b8a6ff74b2d764dc95b884e1f14c0676173f29a02e433b57"
+    },
+    {
+      "source": "srwf-recovery/private/astra-common-converter/runtime_lfo_player/srwf_layer_profile_native.c",
+      "compact_object": "7-srwf_layer_profile_native.o",
+      "full_object": "7-srwf_layer_profile_native.o",
+      "sha256": "f14336a67448f7b5bcb70dfe7ffacb37df218e113c30596b898b4cb2849df5e1"
+    },
+    {
+      "source": "srwf-recovery/private/astra-common-converter/runtime_lfo_player/lfo_player.c",
+      "compact_object": "8-lfo_player.o",
+      "full_object": "8-lfo_player.o",
+      "sha256": "e17379c2e5ae1e61c89623cb3cdb27eab800df741e268b7d61eb88a9396f9575"
+    },
+    {
+      "source": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/native_voice_fade.c",
+      "compact_object": "9-native_voice_fade.o",
+      "full_object": "9-native_voice_fade.o",
+      "sha256": "f457c5ab8423a198787b08cada722e1df88df354bad517eade6df8bcb5b09dbc"
+    },
+    {
+      "source": "srwf-recovery/private/astra-common-converter/runtime_lfo/lfo_runtime.c",
+      "compact_object": "10-lfo_runtime.o",
+      "full_object": "10-lfo_runtime.o",
+      "sha256": "5da1bd7fb300524ca144cc1ce4cc52e12d7974a770490125f9b2ce872e5beb7a"
+    },
+    {
+      "source": "srwf-recovery/private/astra-common-converter/runtime_lfo/source_pitch.c",
+      "compact_object": "11-source_pitch.o",
+      "full_object": "11-source_pitch.o",
+      "sha256": "a49a50c58d65f2028bcdce64069d306b820b65f4aae68954b708dc9947143655"
+    },
+    {
+      "source": "srwf-recovery/private/astra-common-converter/runtime_lfo_bridge/source_metadata.c",
+      "compact_object": "12-source_metadata.o",
+      "full_object": "12-source_metadata.o",
+      "sha256": "c5649c2c08a9eb9b6586cc4c6949365aedcf18286b345f88c90902f64e3de2a5"
+    },
+    {
+      "source": "srwf-recovery/private/astra-common-converter/runtime_profile/layer_profile_v2.c",
+      "compact_object": "13-layer_profile_v2.o",
+      "full_object": "13-layer_profile_v2.o",
+      "sha256": "cb09cb5050c87f7d92fb377f26ab5b6ea3247ad04c602cfc22bfe8650dd617ff"
+    },
+    {
+      "source": "srwf-recovery/private/astra-common-converter/lfo/scsp_lfo.c",
+      "compact_object": "14-scsp_lfo.o",
+      "full_object": "14-scsp_lfo.o",
+      "sha256": "6d2fe1865f4ab65fc6040ac0dae67e7b1bc168ab9bf329e7a7e4f115297e0dde"
+    },
+    {
+      "source": "srwf-code-recovery/driver/srwf_voice_lease.c",
+      "compact_object": "15-srwf_voice_lease.o",
+      "full_object": "15-srwf_voice_lease.o",
+      "sha256": "73cca7ad411fc138421e18b609b2bee45a1b4a56112ccb3488fee6a3ae087e97"
+    },
+    {
+      "source": "srwf-code-recovery/driver/srwf_voice_shadow.c",
+      "compact_object": "16-srwf_voice_shadow.o",
+      "full_object": "16-srwf_voice_shadow.o",
+      "sha256": "91c3daa21e54fa121495f22c98bd33b354e52c117f648b8210b16a18221b327e"
+    },
+    {
+      "source": "srwf-code-recovery/driver/srwf_owned_voice.c",
+      "compact_object": "17-srwf_owned_voice.o",
+      "full_object": "17-srwf_owned_voice.o",
+      "sha256": "c8ca653819ed954bedcea35e64c6e2fce38e8258fbc164efdd3613c8dfa78513"
+    },
+    {
+      "source": "srwf-code-recovery/driver/srwf_release_tail.c",
+      "compact_object": "18-srwf_release_tail.o",
+      "full_object": "18-srwf_release_tail.o",
+      "sha256": "9ec72c36aa09a68bee203888c72aaf07ad3b67d0f5a8f8c72533f16c21a0aef3"
+    },
+    {
+      "source": "srwf-code-recovery/driver/srwf_layer_profile.c",
+      "compact_object": "19-srwf_layer_profile.o",
+      "full_object": "19-srwf_layer_profile.o",
+      "sha256": "a316c6ac31bf01d5aa68dfcb142375eaa2654dfc87f86927ee1ed4708e53d7fb"
+    },
+    {
+      "source": "srwf-code-recovery/driver/srwf_layer_stream.c",
+      "compact_object": "20-srwf_layer_stream.o",
+      "full_object": "20-srwf_layer_stream.o",
+      "sha256": "b47c8d82d753ffc0399a4206b6b936fe951fb611926253df6768f9129adde45a"
+    },
+    {
+      "source": "srwf-code-recovery/driver/srwf_layer_clock.c",
+      "compact_object": "21-srwf_layer_clock.o",
+      "full_object": "21-srwf_layer_clock.o",
+      "sha256": "c44a186e5a1c0f37d4b8da41bba06ca0f036db67ce24fe8d6fffde855824f1f0"
+    },
+    {
+      "source": "srwf-code-recovery/driver/srwf_source_tempo.c",
+      "compact_object": "22-srwf_source_tempo.o",
+      "full_object": "22-srwf_source_tempo.o",
+      "sha256": "d232bccbf388a7767f0b245db00cfc14a8796d9deec17f103b3e0fef55510469"
+    },
+    {
+      "source": "srwf-code-recovery/driver/srwf_freestanding.c",
+      "compact_object": "23-srwf_freestanding.o",
+      "full_object": "23-srwf_freestanding.o",
+      "sha256": "3411029a6207de99de3cf90e6e64f6d189e9646217cacc9635a9eac62e9293ee"
+    },
+    {
+      "source": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/common_runtime.c",
+      "compact_object": "24-common_runtime.o",
+      "full_object": "24-common_runtime.o",
+      "sha256": "e3c98c45743d60ced6f1ef8853be0fbe7ffaf0f75368a9d4cfa5d0720503c972"
+    },
+    {
+      "source": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/common_entry.c",
+      "compact_object": "25-common_entry.o",
+      "full_object": "25-common_entry.o",
+      "sha256": "dde8c360df423edafddb11197c3cea9e479785adf2dc1e95825e8d9ec1e9b204"
+    },
+    {
+      "source": "srwf-recovery/private/native-entry-reconstruction/src/native_api.S",
+      "compact_object": "26-native_api.o",
+      "full_object": "26-native_api.o",
+      "sha256": "33335bdb775b5620d1dcfc102e5de32c8c399e9217387c25bb3c6c23eddb3c30"
+    },
+    {
+      "source": "srwf-recovery/private/native-entry-reconstruction/src/native_entry_shims.S",
+      "compact_object": "27-native_entry_shims.o",
+      "full_object": "27-native_entry_shims.o",
+      "sha256": "1f7094964ed6521125f21e19e98a8ce175b65691e7c2cab8e641c4192e31f515"
+    },
+    {
+      "source": "srwf-recovery/private/native-entry-reconstruction/src/srwf_native_alloc_exit.S",
+      "compact_object": "28-srwf_native_alloc_exit.o",
+      "full_object": "28-srwf_native_alloc_exit.o",
+      "sha256": "c33ebafadb85f279be232691276c2e2ebd4edb5a7fe0d472e20898bc89b41b81"
+    },
+    {
+      "source": "srwf-recovery/private/native-entry-reconstruction/src/srwf_native_tick_tail.S",
+      "compact_object": "29-srwf_native_tick_tail.o",
+      "full_object": "29-srwf_native_tick_tail.o",
+      "sha256": "83cc654ad79999e84f5409c0922b392b9ece8214d151ea93424c49980fac86f7"
+    },
+    {
+      "source": "srwf-recovery/private/native-entry-reconstruction/src/srwf_psf_critical.S",
+      "compact_object": "30-srwf_psf_critical.o",
+      "full_object": "30-srwf_psf_critical.o",
+      "sha256": "b4e5f2afea97225b8a09e1e30fc6ec07867c3a8727719b8815b9e29a5821ba2c"
+    },
+    {
+      "source": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_natural.c",
+      "compact_object": "31-rr0_natural.o",
+      "full_object": "31-rr0_natural.o",
+      "sha256": "15467684db6fde8993eff9e97af13198d0c563aec5461b60d594a099b7ae7ee1"
+    },
+    {
+      "source": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/src/rr0_native_adapter.c",
+      "compact_object": "32-rr0_native_adapter.o",
+      "full_object": "32-rr0_native_adapter.o",
+      "sha256": "7741a8ddcc91b2fd3595511ddb88bf1b6d824daace19be227cd245ef2e48f232"
+    },
+    {
+      "source": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_native_wrappers.c",
+      "compact_object": "33-rr0_native_wrappers.o",
+      "full_object": "33-rr0_native_wrappers.o",
+      "sha256": "a86b7fff263ebf1c461a0a854909c12d09a5f3f15319bd9a0f3daf90d28f6de2"
+    },
+    {
+      "source": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_native_wrappers.S",
+      "compact_object": "34-rr0_native_wrappers.o",
+      "full_object": "34-rr0_native_wrappers.o",
+      "sha256": "da12ac2daee565e4a047ee0bafab60e318c61212b3ee4a2fb3d2b1b8a9b6092f"
+    },
+    {
+      "source": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_resident_glue.c",
+      "compact_object": "35-rr0_resident_glue.o",
+      "full_object": "35-rr0_resident_glue.o",
+      "sha256": "f7ebddda1519c2d6f794ba6547fa8572ae49a38de46563b8abc236968abc7da5"
+    },
+    {
+      "source": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_vab_api.S",
+      "compact_object": "36-rr0_vab_api.o",
+      "full_object": "36-rr0_vab_api.o",
+      "sha256": "0a5562f432a5d938080cfc0a5d0efa6aedaa3c30cb36c319a1f95c0cd8fbe3d9"
+    },
+    {
+      "source": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_keyon_seen.S",
+      "compact_object": "37-rr0_keyon_seen.o",
+      "full_object": "37-rr0_keyon_seen.o",
+      "sha256": "ff4da6d0d5fb52a3590115b4a9139e1838e07a7289c9b104e4d1a5c05972074b"
+    },
+    {
+      "source": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/generation-guard/rr0_bank_generations.c",
+      "compact_object": "38-rr0_bank_generations.o",
+      "full_object": "38-rr0_bank_generations.o",
+      "sha256": "76e001f71f9720013739c13b8d0464e682e277c1bfcacea441385e858322ef21"
+    },
+    {
+      "source": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/run-domain/rr0_run_domain.c",
+      "compact_object": "39-rr0_run_domain.o",
+      "full_object": "39-rr0_run_domain.o",
+      "sha256": "584b47d22d7869ca6f3ad98113709040f647bbbcdd66b383daa9a96848fd728a"
+    },
+    {
+      "source": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/converter/generated/record9_capability.c",
+      "compact_object": "40-record9_capability.o",
+      "full_object": "40-record9_capability.o",
+      "sha256": "ba8f3beeba176a91fe13c33bff1855891763eb6b51650237b292bcce97e1f5de"
+    },
+    {
+      "source": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/src/rr0_main_pump.c",
+      "compact_object": "44-rr0_main_pump.o",
+      "full_object": "108-rr0_main_pump.o",
+      "sha256": "5482bbbf102605ee8c559cbb689949cb18d7479e4710e842bfa10860bda52cb1"
+    },
+    {
+      "source": "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/src/rr0_main_pump.S",
+      "compact_object": "45-rr0_main_pump.o",
+      "full_object": "109-rr0_main_pump.o",
+      "sha256": "522bbb183bad89fda56ad74a87bbb187d0efe6068cab5a0e1e23a01803baff39"
+    }
+  ],
+  "unchanged_media03_object_count": 44,
+  "unchanged_media03_objects": [
+    "40-record9_capability.o",
+    "0-common_player_v2.o",
+    "33-rr0_native_wrappers.o",
+    "34-rr0_native_wrappers.o",
+    "30-srwf_psf_critical.o",
+    "35-rr0_resident_glue.o",
+    "12-source_metadata.o",
+    "14-scsp_lfo.o",
+    "36-rr0_vab_api.o",
+    "20-srwf_layer_stream.o",
+    "24-common_runtime.o",
+    "23-srwf_freestanding.o",
+    "31-rr0_natural.o",
+    "8-lfo_player.o",
+    "37-rr0_keyon_seen.o",
+    "32-rr0_native_adapter.o",
+    "13-layer_profile_v2.o",
+    "2-layer_player.o",
+    "29-srwf_native_tick_tail.o",
+    "43-profile-9.o",
+    "38-rr0_bank_generations.o",
+    "28-srwf_native_alloc_exit.o",
+    "21-srwf_layer_clock.o",
+    "22-srwf_source_tempo.o",
+    "17-srwf_owned_voice.o",
+    "39-rr0_run_domain.o",
+    "19-srwf_layer_profile.o",
+    "11-source_pitch.o",
+    "7-srwf_layer_profile_native.o",
+    "10-lfo_runtime.o",
+    "18-srwf_release_tail.o",
+    "15-srwf_voice_lease.o",
+    "9-native_voice_fade.o",
+    "4-song_route.o",
+    "42-streams.o",
+    "16-srwf_voice_shadow.o",
+    "26-native_api.o",
+    "1-resident_bank.o",
+    "3-layer_strict.o",
+    "5-srwf_score_stream.o",
+    "27-native_entry_shims.o",
+    "25-common_entry.o",
+    "6-srwf_layer_native.o",
+    "41-assets.o"
+  ],
+  "new_objects": [
+    "45-rr0_main_pump.o",
+    "44-rr0_main_pump.o"
+  ],
+  "limits": [
+    "No full65coldinit32minrerun; samecodeidentitypluscompactlive used",
+    "No assets/music/lifetimeguard/freeimplementation changes; only two MAINpump+queuegate objects added",
+    "ActualnormalGUIreplay/nativecue stillseparategate"
+  ],
+  "same_code_objects_count": 43
+}

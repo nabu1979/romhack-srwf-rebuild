@@ -1,0 +1,114 @@
+{
+  "status": "ORIGINAL_TYPE5_FADE_COMPLETES_TO_STATE81_NO_IMPLICIT_STOP_CLOSE_FREE",
+  "rows": [
+    {
+      "callback": 0,
+      "bgm_state": 131,
+      "delay": 127,
+      "queue_count": 0,
+      "volumes": [
+        127,
+        127
+      ],
+      "flags": 32,
+      "native_stop": 0,
+      "native_close": 0,
+      "native_vab_close": 0,
+      "loaded": 1
+    },
+    {
+      "callback": 1,
+      "bgm_state": 131,
+      "delay": 126,
+      "queue_count": 0,
+      "volumes": [
+        126,
+        126
+      ],
+      "flags": 32,
+      "native_stop": 0,
+      "native_close": 0,
+      "native_vab_close": 0,
+      "loaded": 1
+    },
+    {
+      "callback": 126,
+      "bgm_state": 131,
+      "delay": 1,
+      "queue_count": 0,
+      "volumes": [
+        1,
+        1
+      ],
+      "flags": 32,
+      "native_stop": 0,
+      "native_close": 0,
+      "native_vab_close": 0,
+      "loaded": 1
+    },
+    {
+      "callback": 127,
+      "bgm_state": 131,
+      "delay": 0,
+      "queue_count": 0,
+      "volumes": [
+        0,
+        0
+      ],
+      "flags": 32,
+      "native_stop": 0,
+      "native_close": 0,
+      "native_vab_close": 0,
+      "loaded": 1
+    },
+    {
+      "callback": 128,
+      "bgm_state": 129,
+      "delay": 0,
+      "queue_count": 0,
+      "volumes": [
+        0,
+        0
+      ],
+      "flags": 32,
+      "native_stop": 0,
+      "native_close": 0,
+      "native_vab_close": 0,
+      "loaded": 1
+    },
+    {
+      "callback": 129,
+      "bgm_state": 129,
+      "delay": 0,
+      "queue_count": 0,
+      "volumes": [
+        0,
+        0
+      ],
+      "flags": 32,
+      "native_stop": 0,
+      "native_close": 0,
+      "native_vab_close": 0,
+      "loaded": 1
+    },
+    {
+      "callback": 132,
+      "bgm_state": 129,
+      "delay": 0,
+      "queue_count": 0,
+      "volumes": [
+        0,
+        0
+      ],
+      "flags": 32,
+      "native_stop": 0,
+      "native_close": 0,
+      "native_vab_close": 0,
+      "loaded": 1
+    }
+  ],
+  "script_sha256": "5e95f757cabb6a50a1c7a6f598a9b011d82f375992700f4500741a655cfb6938",
+  "limits": [
+    "Original queue/MAIN/ramp components execute under synthetic context; not yet actual linked ordinary-tick completion."
+  ]
+}

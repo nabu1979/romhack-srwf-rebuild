@@ -1,0 +1,20 @@
+--- base
++++ result
+@@ -21,7 +21,7 @@
+ struct rra_slot {struct rrn_gate gate;struct srt_token released;struct rrn_clock release_clock;uint32_t serial;uint8_t tracked,force_pending,koff_consumed;};
+ struct rra_adapter {
+  struct sln_adapter *layer;struct rra_io io;struct rra_slot slots[24];
+- uint32_t depth,bank_generation,flush_serial,emitted,emitted_koff,polls,consumed,releases,forces,errors;
++ uint32_t dirty_mask,depth,bank_generation,flush_serial,emitted,emitted_koff,polls,consumed,releases,forces,errors;
+  uint8_t pinned,active,emit_seen,koff_seen,emit_bad,failed,stopped,unknown_force;int irq_cookie;
+ };
+ /* Initial idle opt-in. Selected bank must already be pinned; no authority made.
+@@ -31,6 +31,8 @@
+  * caller-authenticated; a nonzero certificate number is not self-authenticating.
+  */
+ int rra_init(struct rra_adapter *,struct sln_adapter *,struct rra_io,uint32_t bank_generation);
++int rra_commit_owned_locked(struct rra_adapter *,uint32_t note);
++int rra_bank_ready(const struct rra_adapter *);
+ int rra_track_locked(struct rra_adapter *,uint32_t note,uint32_t sample_certificate,unsigned force_policy);
+ /* Called from the TWO optional ABI wrappers; flush_enter obtains exclusion.
+  * emit observes exact final a1 at native JAL0x800FE0A8, never a guessed pre-mask.

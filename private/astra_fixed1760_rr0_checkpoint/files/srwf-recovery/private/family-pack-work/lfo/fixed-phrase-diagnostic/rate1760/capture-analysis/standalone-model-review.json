@@ -1,0 +1,210 @@
+{
+  "status": "PAIRED_IDEALIZED_STANDALONE_SCALAR_MODELS_NOT_RUNTIME_OR_LISTENING_ACCEPTANCE",
+  "origin": "Same source chosen counter0/timer1 and supplied nominal bend trajectory; zero fixed model origin; no fit or normalization",
+  "old": "Authenticated baseline sample13ADPCM, exact pinned stateful decoder+loop,840/839 pitch conversion; source pitch targets sampled/held every735frames from noteorigin; ideal60Hzhold, NOT captured physical callback/control timing",
+  "new": "Authenticated saved exact pinned decoded+Gaussian1760waveform",
+  "excluded": [
+    "ADSR",
+    "velocity/TL/master/pan/gain",
+    "reverb/DSP",
+    "actual SPU execution",
+    "free-running source phase",
+    "physical Flush and score callback phase",
+    "captured control-onset timing"
+  ],
+  "cadence_only_variant": "Same held oscillator counter but current exact source pitch/bend on every frame; generous isolated PLFO-cadence comparison, not physical native implementation",
+  "constant_pitch_1760_10000_frame_gaussian_differential_mismatches": 0,
+  "source_sample13_adpcm_sha256": "97da0aab5ad284efe0aa9c87573f5a833a780307ffd35084655fd14edb79619f",
+  "pinned_spu_source_sha256": "275e0971a5d5ce6bd04da98ef77eba5329be914a3d70a7605903edb8ebe8006d",
+  "rows": [
+    {
+      "phrase": "A",
+      "gate_frames": 195560,
+      "source_raw_sha256": "373750bdf14bd76f7b6a122a49f8d0b1fe4d66469cfcd0033c51401f8f9cd9f2",
+      "native_alias_model_sha256": "12dc87f910d7183ae2e30a9f0a8456380de309b12f0e972b932be60ee84bec5f",
+      "fixed1760_model_sha256": "022ee2b8b9beaec51cb5a6082bac2e895bffcaffb6172936be3c10fc050ece07",
+      "ideal735_hold_unequal_pitch_fraction": 0.5786101452239721,
+      "old_alias_scalar_native_vs_raw_source": {
+        "frames": 195560,
+        "rms_source": 5719.506142982579,
+        "rms_actual": 4808.841818754194,
+        "unaligned_waveform_snr_db": -2.3525453996870613,
+        "welch200_7600_power_cosine": 0.9499193718062506,
+        "timefrequency200_7600_power_cosine": 0.4359448460318178,
+        "power_band200_7600_actual_over_source_db": -1.474692300097393
+      },
+      "cadence_only_exact_bends_alias_vs_raw_source": {
+        "frames": 195560,
+        "rms_source": 5719.506142982579,
+        "rms_actual": 4809.699569908889,
+        "unaligned_waveform_snr_db": -2.3146193544904565,
+        "welch200_7600_power_cosine": 0.9451990344125338,
+        "timefrequency200_7600_power_cosine": 0.44577932828643724,
+        "power_band200_7600_actual_over_source_db": -1.4869138892094358
+      },
+      "cadence_only_unequal_pitch_fraction": 0.5163479239108202,
+      "fixed1760_scalar_native_vs_raw_source": {
+        "frames": 195560,
+        "rms_source": 5719.506142982579,
+        "rms_actual": 3912.9096862884153,
+        "unaligned_waveform_snr_db": 0.8097708088675171,
+        "welch200_7600_power_cosine": 0.951297498571982,
+        "timefrequency200_7600_power_cosine": 0.9408673418784347,
+        "power_band200_7600_actual_over_source_db": -2.877272591644442
+      },
+      "cadence_only_predeclared_callback_phase_variants": [
+        {
+          "first_post_onset_callback_frame": 1,
+          "timefrequency200_7600_power_cosine": 0.462555724498652,
+          "unaligned_waveform_snr_db": -2.3361423786229314
+        },
+        {
+          "first_post_onset_callback_frame": 184,
+          "timefrequency200_7600_power_cosine": 0.4679385043341024,
+          "unaligned_waveform_snr_db": -2.306699972477309
+        },
+        {
+          "first_post_onset_callback_frame": 368,
+          "timefrequency200_7600_power_cosine": 0.4573937209366199,
+          "unaligned_waveform_snr_db": -2.290216562433955
+        },
+        {
+          "first_post_onset_callback_frame": 552,
+          "timefrequency200_7600_power_cosine": 0.43723585719687985,
+          "unaligned_waveform_snr_db": -2.314695448018001
+        },
+        {
+          "first_post_onset_callback_frame": 735,
+          "timefrequency200_7600_power_cosine": 0.44577932828643724,
+          "unaligned_waveform_snr_db": -2.3146193544904565
+        }
+      ]
+    },
+    {
+      "phrase": "B",
+      "gate_frames": 100000,
+      "source_raw_sha256": "1c98bb8df8b9bdd715556d710419c9a5d642952d98776a3e789b1ad36d107351",
+      "native_alias_model_sha256": "c686af4d7d681079bf4b87481e025981a597ac411b3e0e6ef12c38a5770e201d",
+      "fixed1760_model_sha256": "4a5286fa9257e4389ad54417cb959854b9226bbf590f71fce672530596913ebd",
+      "ideal735_hold_unequal_pitch_fraction": 0.6048,
+      "old_alias_scalar_native_vs_raw_source": {
+        "frames": 100000,
+        "rms_source": 5787.591058780847,
+        "rms_actual": 4854.3208920023,
+        "unaligned_waveform_snr_db": -2.3064215500674594,
+        "welch200_7600_power_cosine": 0.9124878278848176,
+        "timefrequency200_7600_power_cosine": 0.430321910556533,
+        "power_band200_7600_actual_over_source_db": -1.514679866721553
+      },
+      "cadence_only_exact_bends_alias_vs_raw_source": {
+        "frames": 100000,
+        "rms_source": 5787.591058780847,
+        "rms_actual": 4858.064914480868,
+        "unaligned_waveform_snr_db": -2.3543192940070474,
+        "welch200_7600_power_cosine": 0.9117271978881315,
+        "timefrequency200_7600_power_cosine": 0.4479943796607637,
+        "power_band200_7600_actual_over_source_db": -1.4949772938436203
+      },
+      "cadence_only_unequal_pitch_fraction": 0.5165,
+      "fixed1760_scalar_native_vs_raw_source": {
+        "frames": 100000,
+        "rms_source": 5787.591058780847,
+        "rms_actual": 3674.977945507973,
+        "unaligned_waveform_snr_db": 0.43922471346539427,
+        "welch200_7600_power_cosine": 0.9449247154595872,
+        "timefrequency200_7600_power_cosine": 0.9423149329756938,
+        "power_band200_7600_actual_over_source_db": -3.388485462307668
+      },
+      "cadence_only_predeclared_callback_phase_variants": [
+        {
+          "first_post_onset_callback_frame": 1,
+          "timefrequency200_7600_power_cosine": 0.45418626616832275,
+          "unaligned_waveform_snr_db": -2.278685648563895
+        },
+        {
+          "first_post_onset_callback_frame": 184,
+          "timefrequency200_7600_power_cosine": 0.4531789255827299,
+          "unaligned_waveform_snr_db": -2.3159437281339295
+        },
+        {
+          "first_post_onset_callback_frame": 368,
+          "timefrequency200_7600_power_cosine": 0.4600799021636774,
+          "unaligned_waveform_snr_db": -2.380950794148102
+        },
+        {
+          "first_post_onset_callback_frame": 552,
+          "timefrequency200_7600_power_cosine": 0.44340815750684964,
+          "unaligned_waveform_snr_db": -2.1912515436301745
+        },
+        {
+          "first_post_onset_callback_frame": 735,
+          "timefrequency200_7600_power_cosine": 0.4479943796607637,
+          "unaligned_waveform_snr_db": -2.3543192940070474
+        }
+      ]
+    },
+    {
+      "phrase": "C",
+      "gate_frames": 107986,
+      "source_raw_sha256": "833bdfdc697c5003f117f98297673548e6d2cfcbfe648fbec1971af8a1fbba27",
+      "native_alias_model_sha256": "86bf7883afcabfeda03e135ac03db167d518b9e43f3171ad0deb6c41390a11d2",
+      "fixed1760_model_sha256": "465f2ecbd4f0d1aceb276d14de2e437430e0c1e0b0c74c560151b75f59e477ce",
+      "ideal735_hold_unequal_pitch_fraction": 0.5776304335747227,
+      "old_alias_scalar_native_vs_raw_source": {
+        "frames": 107986,
+        "rms_source": 5844.7884523773755,
+        "rms_actual": 4899.361363305195,
+        "unaligned_waveform_snr_db": -2.3488779970328735,
+        "welch200_7600_power_cosine": 0.9304049188615471,
+        "timefrequency200_7600_power_cosine": 0.42969580074803587,
+        "power_band200_7600_actual_over_source_db": -1.5016134869103757
+      },
+      "cadence_only_exact_bends_alias_vs_raw_source": {
+        "frames": 107986,
+        "rms_source": 5844.7884523773755,
+        "rms_actual": 4908.843952011166,
+        "unaligned_waveform_snr_db": -2.365022030199057,
+        "welch200_7600_power_cosine": 0.9296197289551326,
+        "timefrequency200_7600_power_cosine": 0.4391487603597636,
+        "power_band200_7600_actual_over_source_db": -1.4972467714008992
+      },
+      "cadence_only_unequal_pitch_fraction": 0.5164373159483637,
+      "fixed1760_scalar_native_vs_raw_source": {
+        "frames": 107986,
+        "rms_source": 5844.7884523773755,
+        "rms_actual": 4274.682821040738,
+        "unaligned_waveform_snr_db": 1.1757184943108296,
+        "welch200_7600_power_cosine": 0.9768693096473337,
+        "timefrequency200_7600_power_cosine": 0.9574132643462854,
+        "power_band200_7600_actual_over_source_db": -2.675900605060828
+      },
+      "cadence_only_predeclared_callback_phase_variants": [
+        {
+          "first_post_onset_callback_frame": 1,
+          "timefrequency200_7600_power_cosine": 0.44491190391630214,
+          "unaligned_waveform_snr_db": -2.3506148263016757
+        },
+        {
+          "first_post_onset_callback_frame": 184,
+          "timefrequency200_7600_power_cosine": 0.4433805495532257,
+          "unaligned_waveform_snr_db": -2.3271027927599337
+        },
+        {
+          "first_post_onset_callback_frame": 368,
+          "timefrequency200_7600_power_cosine": 0.4672228939423002,
+          "unaligned_waveform_snr_db": -2.259433690336749
+        },
+        {
+          "first_post_onset_callback_frame": 552,
+          "timefrequency200_7600_power_cosine": 0.4596102250725021,
+          "unaligned_waveform_snr_db": -2.2709852878490566
+        },
+        {
+          "first_post_onset_callback_frame": 735,
+          "timefrequency200_7600_power_cosine": 0.4391487603597636,
+          "unaligned_waveform_snr_db": -2.365022030199057
+        }
+      ]
+    }
+  ]
+}

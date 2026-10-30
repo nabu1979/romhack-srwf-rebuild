@@ -1,0 +1,159 @@
+{
+  "status": "PASS_MERGED_SOURCE_RESTORE_SCHEMA_AND_FOCUSED_HOST_CHECKS",
+  "base_commit": "b67c24980918225e235b6ef48e0a32914b12be1c",
+  "restored_paths": 863,
+  "exact_diffs": 36,
+  "aliases": 34,
+  "published_reference_count": 2,
+  "sealed273_restored_byte_exact": true,
+  "old_pending105_preserved_unchanged": true,
+  "old_fixed_isolated_checks": {
+    "status": "PASS_FRESH_SOURCE_ONLY_FOCUSED_CHECKS",
+    "python_sources_ast_parsed": 291,
+    "synthetic_fixed_route_transform_decoder_checks": "PASS",
+    "cpu_max_boundary_pairs": 983040,
+    "cpu_max_variable_intervals": 240000,
+    "cpu_max_accumulated_observations": 240000,
+    "legacy_interval_equivalence_cases": 508752,
+    "legacy_timer2_cases": 131072,
+    "legacy_lifecycle_groups": 170,
+    "rr0_host_adapter_cases": 937,
+    "rr0_asan_ubsan_cases": 937,
+    "leak_sanitizer": "NOT_RUN; executor ptrace compatibility, not leak-check acceptance",
+    "original_game_bios_audio_supplied": false,
+    "limits": [
+      "Focused host/source checks only; prior MIPS/native/GUI reports preserved, not rerun here.",
+      "No private waveform generation, game playback, subjective quality or fullresident qualification."
+    ]
+  },
+  "new_host_checks": {
+    "status": "PASS_MERGED_RESTORE_SCHEMAS_AND_FOCUSED_HOSTS",
+    "exact_diff_results": 36,
+    "exact_alias_results": 34,
+    "sealed273_restored_byte_exact": true,
+    "python_ast_parsed": 291,
+    "json_parsed": 278,
+    "host_runs": [
+      {
+        "test": "run_domain",
+        "sanitized": false,
+        "status": "PASS",
+        "stdout": "PASS 65566 run-domain cases; read-only IO whitelist; all low16 counts; permanent invalidation",
+        "source_sha256": {
+          "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/run-domain/test_run_domain.c": "4197f28b381ddc4af77f8369ac7a5b2eceffe5c0b048ff4a0f910874d88c72a9",
+          "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/run-domain/rr0_run_domain.c": "07ef0cd84eb993fae4167d9f5965c6a4e38a6d6dc37c1c996f6f397362a697b0"
+        }
+      },
+      {
+        "test": "run_domain",
+        "sanitized": true,
+        "status": "PASS",
+        "stdout": "PASS 65566 run-domain cases; read-only IO whitelist; all low16 counts; permanent invalidation",
+        "source_sha256": {
+          "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/run-domain/test_run_domain.c": "4197f28b381ddc4af77f8369ac7a5b2eceffe5c0b048ff4a0f910874d88c72a9",
+          "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/run-domain/rr0_run_domain.c": "07ef0cd84eb993fae4167d9f5965c6a4e38a6d6dc37c1c996f6f397362a697b0"
+        }
+      },
+      {
+        "test": "bank_generations",
+        "sanitized": false,
+        "status": "PASS",
+        "stdout": "{\"status\":\"PASS_BOUNDED_BANK_GENERATION_GUARD_HOST\",\"assertion_groups\":46,\"no_irq_free\":true,\"shared_poll_cap\":4096,\"synthetic_MMIO_not_core_timing\":true}",
+        "source_sha256": {
+          "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/generation-guard/test_bank_generations.c": "7a2d6ac2ca4163a638b63255d314f9fb2c298f7d9a7df5244c017c684e93bf89",
+          "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_natural.c": "380451a1e426ec0ddb282442f01c5a31fb4197ae3206806b364286a08b107faf"
+        }
+      },
+      {
+        "test": "bank_generations",
+        "sanitized": true,
+        "status": "PASS",
+        "stdout": "{\"status\":\"PASS_BOUNDED_BANK_GENERATION_GUARD_HOST\",\"assertion_groups\":46,\"no_irq_free\":true,\"shared_poll_cap\":4096,\"synthetic_MMIO_not_core_timing\":true}",
+        "source_sha256": {
+          "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/generation-guard/test_bank_generations.c": "7a2d6ac2ca4163a638b63255d314f9fb2c298f7d9a7df5244c017c684e93bf89",
+          "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_natural.c": "380451a1e426ec0ddb282442f01c5a31fb4197ae3206806b364286a08b107faf"
+        }
+      },
+      {
+        "test": "resident_adapter",
+        "sanitized": false,
+        "status": "PASS",
+        "stdout": "{\"status\":\"PASS_RESIDENT_FORK_NATIVE_ADAPTER\",\"cases\":1081,\"natural_all_voice_gate_orders\":48,\"negative_emission\":144,\"stationary_force_lifecycle\":120,\"release_and_close_failures\":48,\"stale_bank_foreign\":48,\"same_key_overlap\":23,\"reentrant\":24,\"force_quiet_guards\":120,\"generic_force\":24,\"admission\":240,\"later_close_guards\":96,\"simultaneous24\":2,\"owned_supersession\":24,\"release_bookkeeping\":120,\"limits\":[\"Actual C native ownership/Stop; synthetic RAM/MMIO\",\"No actual instruction/CPU timing or emulator/audio proof\"]}",
+        "source_sha256": {
+          "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/host-tests/test_adapter.c": "1e022a85bb847a1ff444b6d013de6c8c0508328d1f0eee5fc4dd6661813ecda4",
+          "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_native_adapter.c": "b6906f214aa5696818418104f7d084b32c6ce2f15ae71878cb83e97428b4ff77",
+          "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_natural.c": "380451a1e426ec0ddb282442f01c5a31fb4197ae3206806b364286a08b107faf",
+          "srwf-recovery/private/native-entry-reconstruction/src/srwf_layer_native.c": "9c76358c5224fb9dc639a15614d8245911c7066205693ba6b33c639ad03b2b38",
+          "srwf-recovery/private/native-entry-reconstruction/src/native_voice_fade.c": "966afd0cc392b84f8b6030eaca29a2e3b835958bfb5834816fd83daf6b29d506",
+          "srwf-code-recovery/driver/srwf_voice_lease.c": "67d8ad40255edbe9f9e2b0a8bd99857cf29bf2b8cac7b815996c3b8c10f5e23b",
+          "srwf-code-recovery/driver/srwf_voice_shadow.c": "5ae86b7c7bac8cf977d8c483a3cd202a939f967fd35133e2a93bd8abe67db574",
+          "srwf-code-recovery/driver/srwf_owned_voice.c": "1a660140eab777e84a4e13b11f0d67e6b5357ce1b3d30f5c73313c85ce83ef8e",
+          "srwf-code-recovery/driver/srwf_release_tail.c": "88951b9cbca553f262f5fbe162747e3a87ad2f116e675a617dcd6aa5979b2efc"
+        }
+      },
+      {
+        "test": "resident_adapter",
+        "sanitized": true,
+        "status": "PASS",
+        "stdout": "{\"status\":\"PASS_RESIDENT_FORK_NATIVE_ADAPTER\",\"cases\":1081,\"natural_all_voice_gate_orders\":48,\"negative_emission\":144,\"stationary_force_lifecycle\":120,\"release_and_close_failures\":48,\"stale_bank_foreign\":48,\"same_key_overlap\":23,\"reentrant\":24,\"force_quiet_guards\":120,\"generic_force\":24,\"admission\":240,\"later_close_guards\":96,\"simultaneous24\":2,\"owned_supersession\":24,\"release_bookkeeping\":120,\"limits\":[\"Actual C native ownership/Stop; synthetic RAM/MMIO\",\"No actual instruction/CPU timing or emulator/audio proof\"]}",
+        "source_sha256": {
+          "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/host-tests/test_adapter.c": "1e022a85bb847a1ff444b6d013de6c8c0508328d1f0eee5fc4dd6661813ecda4",
+          "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_native_adapter.c": "b6906f214aa5696818418104f7d084b32c6ce2f15ae71878cb83e97428b4ff77",
+          "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_natural.c": "380451a1e426ec0ddb282442f01c5a31fb4197ae3206806b364286a08b107faf",
+          "srwf-recovery/private/native-entry-reconstruction/src/srwf_layer_native.c": "9c76358c5224fb9dc639a15614d8245911c7066205693ba6b33c639ad03b2b38",
+          "srwf-recovery/private/native-entry-reconstruction/src/native_voice_fade.c": "966afd0cc392b84f8b6030eaca29a2e3b835958bfb5834816fd83daf6b29d506",
+          "srwf-code-recovery/driver/srwf_voice_lease.c": "67d8ad40255edbe9f9e2b0a8bd99857cf29bf2b8cac7b815996c3b8c10f5e23b",
+          "srwf-code-recovery/driver/srwf_voice_shadow.c": "5ae86b7c7bac8cf977d8c483a3cd202a939f967fd35133e2a93bd8abe67db574",
+          "srwf-code-recovery/driver/srwf_owned_voice.c": "1a660140eab777e84a4e13b11f0d67e6b5357ce1b3d30f5c73313c85ce83ef8e",
+          "srwf-code-recovery/driver/srwf_release_tail.c": "88951b9cbca553f262f5fbe162747e3a87ad2f116e675a617dcd6aa5979b2efc"
+        }
+      },
+      {
+        "test": "quiet_fix_adapter",
+        "sanitized": false,
+        "status": "PASS",
+        "stdout": "{\"status\":\"PASS_RESIDENT_FORK_NATIVE_ADAPTER\",\"cases\":1129,\"natural_all_voice_gate_orders\":48,\"negative_emission\":144,\"stationary_force_lifecycle\":120,\"release_and_close_failures\":48,\"stale_bank_foreign\":48,\"same_key_overlap\":23,\"reentrant\":24,\"force_quiet_guards\":120,\"generic_force\":24,\"admission\":240,\"later_close_guards\":96,\"simultaneous24\":2,\"owned_supersession\":24,\"release_bookkeeping\":120,\"changing_envx\":48,\"limits\":[\"Actual C native ownership/Stop; synthetic RAM/MMIO\",\"No actual instruction/CPU timing or emulator/audio proof\"]}",
+        "source_sha256": {
+          "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/host-tests/test_adapter.c": "e170c31f29b9de937d7998bcc04a186c3190e744c53bc4ea6402241f825211b0",
+          "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/src/rr0_native_adapter.c": "a2e8fc7b1dee65e024202d01a3be175966aae242505c5aa7b34de519f3bb2621",
+          "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/generation-guard/rr0_bank_generations.c": "5e9ce0bdace3a1e8921a608e3ab9c7917d228a0acfeaf4a8767292089eef9bfc",
+          "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_natural.c": "380451a1e426ec0ddb282442f01c5a31fb4197ae3206806b364286a08b107faf",
+          "srwf-recovery/private/native-entry-reconstruction/src/srwf_layer_native.c": "9c76358c5224fb9dc639a15614d8245911c7066205693ba6b33c639ad03b2b38",
+          "srwf-recovery/private/native-entry-reconstruction/src/native_voice_fade.c": "966afd0cc392b84f8b6030eaca29a2e3b835958bfb5834816fd83daf6b29d506",
+          "srwf-code-recovery/driver/srwf_voice_lease.c": "67d8ad40255edbe9f9e2b0a8bd99857cf29bf2b8cac7b815996c3b8c10f5e23b",
+          "srwf-code-recovery/driver/srwf_voice_shadow.c": "5ae86b7c7bac8cf977d8c483a3cd202a939f967fd35133e2a93bd8abe67db574",
+          "srwf-code-recovery/driver/srwf_owned_voice.c": "1a660140eab777e84a4e13b11f0d67e6b5357ce1b3d30f5c73313c85ce83ef8e",
+          "srwf-code-recovery/driver/srwf_release_tail.c": "88951b9cbca553f262f5fbe162747e3a87ad2f116e675a617dcd6aa5979b2efc"
+        }
+      },
+      {
+        "test": "quiet_fix_adapter",
+        "sanitized": true,
+        "status": "PASS",
+        "stdout": "{\"status\":\"PASS_RESIDENT_FORK_NATIVE_ADAPTER\",\"cases\":1129,\"natural_all_voice_gate_orders\":48,\"negative_emission\":144,\"stationary_force_lifecycle\":120,\"release_and_close_failures\":48,\"stale_bank_foreign\":48,\"same_key_overlap\":23,\"reentrant\":24,\"force_quiet_guards\":120,\"generic_force\":24,\"admission\":240,\"later_close_guards\":96,\"simultaneous24\":2,\"owned_supersession\":24,\"release_bookkeeping\":120,\"changing_envx\":48,\"limits\":[\"Actual C native ownership/Stop; synthetic RAM/MMIO\",\"No actual instruction/CPU timing or emulator/audio proof\"]}",
+        "source_sha256": {
+          "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/host-tests/test_adapter.c": "e170c31f29b9de937d7998bcc04a186c3190e744c53bc4ea6402241f825211b0",
+          "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/src/rr0_native_adapter.c": "a2e8fc7b1dee65e024202d01a3be175966aae242505c5aa7b34de519f3bb2621",
+          "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/generation-guard/rr0_bank_generations.c": "5e9ce0bdace3a1e8921a608e3ab9c7917d228a0acfeaf4a8767292089eef9bfc",
+          "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_natural.c": "380451a1e426ec0ddb282442f01c5a31fb4197ae3206806b364286a08b107faf",
+          "srwf-recovery/private/native-entry-reconstruction/src/srwf_layer_native.c": "9c76358c5224fb9dc639a15614d8245911c7066205693ba6b33c639ad03b2b38",
+          "srwf-recovery/private/native-entry-reconstruction/src/native_voice_fade.c": "966afd0cc392b84f8b6030eaca29a2e3b835958bfb5834816fd83daf6b29d506",
+          "srwf-code-recovery/driver/srwf_voice_lease.c": "67d8ad40255edbe9f9e2b0a8bd99857cf29bf2b8cac7b815996c3b8c10f5e23b",
+          "srwf-code-recovery/driver/srwf_voice_shadow.c": "5ae86b7c7bac8cf977d8c483a3cd202a939f967fd35133e2a93bd8abe67db574",
+          "srwf-code-recovery/driver/srwf_owned_voice.c": "1a660140eab777e84a4e13b11f0d67e6b5357ce1b3d30f5c73313c85ce83ef8e",
+          "srwf-code-recovery/driver/srwf_release_tail.c": "88951b9cbca553f262f5fbe162747e3a87ad2f116e675a617dcd6aa5979b2efc"
+        }
+      }
+    ],
+    "original_game_bios_audio_supplied": false,
+    "limits": [
+      "Host/synthetic memory tests, not actual native game/MMIO/GUI/audio/WCET.",
+      "No pinned MIPS/compiler/original-dependent runner executed.",
+      "Leak sanitizer disabled for ptrace compatibility; not a leak-check pass.",
+      "Historical MIPS/linked/loader/converter/GUI procedures require excluded private inputs and were not repeated."
+    ]
+  },
+  "prior_historical_MIPS_loader_converter_GUI_reports": "PRESERVED_NOT_FRESHLY_RERUN",
+  "original_game_bios_audio_supplied": false,
+  "scope": "Complete source reconstruction plus focused schemas/synthetic hosts; no full media/game/listening/production acceptance"
+}

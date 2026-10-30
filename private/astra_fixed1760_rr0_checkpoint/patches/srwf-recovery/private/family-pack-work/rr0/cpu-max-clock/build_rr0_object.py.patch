@@ -1,0 +1,11 @@
+--- base
++++ result
+@@ -1,7 +1,7 @@
+ """Compile only the unconnected helper using the already approved pinned toolchain."""
+ from pathlib import Path
+ import sys,subprocess,json,os,hashlib,argparse
+-P=Path(__file__).resolve().parent;ROOT=P.parents[3]
++P=Path(__file__).resolve().parent;ROOT=P.parents[4]
+ sys.path.insert(0,str(ROOT/'srwf-recovery/private/reconstruction-v5'))
+ from build_mips import FLAGS,suite
+ from mips import opcode_scan
