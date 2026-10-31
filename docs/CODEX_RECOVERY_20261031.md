@@ -1006,3 +1006,48 @@ reporting those bounded counts. Save-state capture can synchronize with
 guest or emulator scheduling; these are not random samples, execution-time
 percentages, or a basis for assigning the slowdown to `_SsVmFlush`. Direct
 timing or a calibrated profiler is still needed before optimizing.
+
+A follow-up debugger pause/resume sample concentrated near the same native
+sound code both with converted No.16 (98 of 120 samples) and with native No.29
+(120 of 120). The native MAIN counter continued advancing; the converted score
+also advanced. Each sample pauses execution, host-time intervals do not establish
+random guest-cycle timing, and the songs/builds differ. This control reinforces
+that these PC counts cannot diagnose the slowdown. The identities and counts
+can be checked with [`compare_f22_gdb_samples.py`](../tools/compare_f22_gdb_samples.py);
+the local socket-pair bridge only provided debugger connectivity, with no
+modification of the DuckStation binary. Stop using this sampling method as a
+performance profiler without further calibration.
+
+## Three additional full-F mapping candidates
+
+The existing phrase and inventory reports contain three further candidates
+with the same single best SS registration in both strict and octave-tolerant
+analyses, and with canonically admitted banks:
+
+| Sound Test | PS archive | SS record candidate | Existing short-phrase evidence |
+|---|---:|---:|---|
+| No.20 | 16 | 16 | 77 coherent notes, longest run 24, one PS channel |
+| No.27 | 21 | 21 | 51 coherent notes, longest run 16, three PS channels |
+| No.39 | 34 | 38 | 91 coherent notes, longest run 30, one PS channel |
+
+Their earlier long-phrase classification remains **limited or conflicting**;
+the short matches cover only 3.8%, 2.6% and 6.8% of PS notes respectively.
+Reverse-pitch controls had no qualifying matches for these rows, but that is
+not a calibrated false-positive probability. Existing inventory features
+designate the No.27 and No.39 rows as multi-feature candidates and No.20 as
+weak or conflicting. These are candidates, not confirmed identities.
+
+`short41-eon` adds those three mappings to the prior 38-candidate profile,
+requires the hash-identified phrase reports and verifies the reported limits,
+best candidates, reverse controls and distinct competitors. It retains the
+same experimental effect policy, SS33/60 ambiguity and the five remaining VAB
+refusals. The private build was made with the stale-voice overlay; its unbound
+core SHA-256 is
+`36c984338e7c7e81b38fd665c23f45e9274bb6cf540e372fa0e4e91ca7b150de`.
+The private raw medium was fully sector-readback verified and has SHA-256
+`53e777f1a3a9ed591f9e3be0a9441ea6c1dcb9122f6aa32a23c9a007a703ca4a`;
+the bound core is
+`94cc9c2e406d7ade124ca2f2b6a54820362c4d9e4d4b3d5fd46c657df9472f0a`.
+The linked SoundSelect label hook passed 14 synthetic MIPS cases. No actual
+playback, audio acceptance, full transition test or all-F completion is implied;
+the private image is not a distributed trial.
