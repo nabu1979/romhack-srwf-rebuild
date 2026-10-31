@@ -682,3 +682,43 @@ diagnostic report, and this observation is not a corruption diagnosis.
 The comparison uses our locally verified F22 image. The user's Android CHD
 bytes have not themselves been hashed or read back; the state filename and
 matching code windows are not a full-disc identity proof.
+
+The native read worker has a timeout and a retry path. In the snapshot the
+native frame counter is 29433 and the read's recorded start is 28276, a
+difference of 1157 frames. The worker's `0x87` jump-table entry is
+`0x800594d0` (the similar `0x80059264` case is for `0x88`). A bounded model
+executes the original `0x80106858` instructions against a private copy of the
+snapshot. It explicitly stubs the three called helpers, including the frame
+counter and their side effects: at the captured frame and at a synthetic
+advance of 43 frames it returns 96; at an advance of 44 it returns `-1`.
+The strict timeout comparison explains this one-frame distinction. In a
+separate bounded model of the `0x87` worker, an explicitly stubbed 96 leaves
+the slot at `0x87` with counter 2, whereas a stubbed `-1` changes it to `0x82`
+and counter 3. The next `0x82` dispatch changes it to `0x83`. This establishes
+the code's conditional response, not that time advanced in the supplied state,
+that the read retried successfully, or that an unlimited retry loop exists.
+The model and counterfactual cases are included in the bounded inspector; it
+does not publish state or game bytes. Actual read callbacks and why the saved
+operation had not completed remain unverified.
+
+The state was subsequently resumed in the standard PC DuckStation build
+`0.1-12442-gdd4a0eb77`, with 8 MiB RAM and CPU overclock disabled. The
+original state's Android content URI was unavailable; DuckStation displayed a
+warning and continued using the already-booted local F22 CHD. This was the
+actual delivery CHD, verified as SHA-256
+`f688877702105947845e3c026eec8e2d487c06d5a3739a06c22a881d02423e8a`.
+Save-state format changed from Android version 82 to desktop version 92.
+An early private re-save has frame 29794, slot `0x8a`, counter 3, empty queue
+and load stage 0. A later re-save has frame 30693 and the same completed slot,
+empty queue and stage 0; no trial fault was recorded in these bounded fields.
+The local raw BIN also gave the same early counters in a separate run. These
+are observations of a resumed, media-substituted session, not uninterrupted
+Android execution; state restoration, media substitution and emulator version
+may change device behavior. They do not establish audio correctness, successful
+playback by ear, the original freeze's cause, or a repair.
+
+[`compare_f22_freeze_resume.py`](../tools/compare_f22_freeze_resume.py) checks
+all three private state hashes, the F22 core identity and the bounded counters
+without exporting state or media. The early and late save hashes are
+`607e8dddce5a953c5cd074581005f029faaedeb5f7137f1f2ac3f6fdde11e736` and
+`01075e496a2a9566d777d9d5b1b2ea9f0bb1f925267153a49e612aa50e9d2b43`.

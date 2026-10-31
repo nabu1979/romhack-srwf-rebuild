@@ -18,6 +18,102 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def model_native_read_timeout(exe, snapshot):
+    """Bounded instruction experiments; helpers and frame changes are stubs."""
+    from test_psf_resident_loader import Machine
+
+    class SnapshotMachine(Machine):
+        def __init__(self, code, entry):
+            super().__init__(code, entry, [0] * 32)
+            self.ram = bytearray(snapshot)
+
+        @staticmethod
+        def offset(address, size):
+            address &= 0x1fffffff
+            if address % size or address + size > 0x800000:
+                raise ValueError('model address outside aligned RAM')
+            return address
+
+        def get(self, address, size=4):
+            off = self.offset(address, size)
+            return int.from_bytes(self.ram[off:off + size], 'little')
+
+        def put(self, address, value, size=4):
+            off = self.offset(address, size)
+            self.ram[off:off + size] = (value & ((1 << (8 * size)) - 1)).to_bytes(size, 'little')
+
+    def code(start, end):
+        return {a: struct.unpack_from('<I', exe, 2048 + a - 0x80010000)[0]
+                for a in range(start, end, 4)}
+
+    frame = int.from_bytes(snapshot[0x12eba4:0x12eba8], 'little')
+    started = int.from_bytes(snapshot[0x12efe0:0x12efe4], 'little')
+    if (frame, started) != (29433, 28276):
+        raise ValueError('unexpected read timeout counters')
+    jump_table = struct.unpack_from('<13I', snapshot, 0x102bc)
+    if jump_table[7] != 0x800594d0 or jump_table[2] != 0x800595e4:
+        raise ValueError('unexpected native state dispatch table')
+    results = []
+    for advance in (0, 43, 44):
+        m = SnapshotMachine(code(0x80106858, 0x80106998), 0x80106858)
+        m.r[4], m.r[5], m.r[29], m.r[31] = 1, 0x801466aa, 0x801f0000, 0x80002000
+        for count in range(300):
+            if m.pc == 0x80002000:
+                break
+            if m.pc in (0x8010291c, 0x80106334, 0x801038c0):
+                m.r[2] = frame + advance if m.pc == 0x8010291c else 0
+                m.pc, m.next_pc = m.r[31], m.r[31] + 4
+            else:
+                m.step()
+        else:
+            raise ValueError('native read model exceeded its instruction bound')
+        if m.load_hazards:
+            raise ValueError('native read model encountered a load hazard')
+        results.append({'synthetic_frame_advance': advance, 'return': m.r[2], 'instructions': count})
+    if [x['return'] for x in results] != [96, 96, 0xffffffff]:
+        raise ValueError('unexpected native read timeout behavior')
+
+    transitions = []
+    for value in (96, 0xffffffff):
+        # Jump-table entry 0x87 selects this case; 0x80059264 is the
+        # superficially similar but different case 0x88.
+        m = SnapshotMachine(code(0x800594d0, 0x80059530), 0x800594d0)
+        m.r[16], m.r[29], m.r[31] = 0x801466aa, 0x801f0000, 0x80002000
+        for count in range(200):
+            if m.pc == 0x800597e8:
+                break
+            if m.pc == 0x80106858:
+                m.r[2], m.pc, m.next_pc = value, m.r[31], m.r[31] + 4
+            else:
+                m.step()
+        else:
+            raise ValueError('native worker model exceeded its instruction bound')
+        if m.load_hazards:
+            raise ValueError('native worker model encountered a load hazard')
+        transitions.append({'stubbed_read_return': value, 'slot_state': m.get(0x80146818),
+                            'slot_retry_counter': m.get(0x80146820), 'instructions': count})
+    if [(x['slot_state'], x['slot_retry_counter']) for x in transitions] != [(0x87, 2), (0x82, 3)]:
+        raise ValueError('unexpected native load worker transition')
+    # The next dispatcher iteration for 0x82 uses this separate case.
+    # Model its input after the previous case's timeout.
+    m = SnapshotMachine(code(0x800595e4, 0x80059610), 0x800595e4)
+    m.put(0x80146818, 0x82)
+    m.put(0x80146820, 3)
+    for _ in range(200):
+        if m.pc == 0x800597e8:
+            break
+        m.step()
+    else:
+        raise ValueError('native retry transition exceeded its instruction bound')
+    if m.load_hazards or (m.get(0x80146818), m.get(0x80146820)) != (0x83, 3):
+        raise ValueError('unexpected retry transition')
+    return {'snapshot_frame': frame, 'read_start_frame': started,
+            'synthetic_timeout_cases': results, 'stubbed_worker_cases': transitions,
+            'synthetic_next_slot_state': 0x83,
+            'limits': ['Explicit helper stubs omit CD hardware, interrupts and helper side effects.',
+                       'Frame changes are counterfactual; this does not resume the state or prove recovery.']}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--state', type=Path, required=True)
@@ -138,6 +234,7 @@ def main():
               'trial_fault': word(0x80371e44), 'custom_active': word(0x80371e48),
               'cpu': {'pc': pc_words[0], 'npc': pc_words[1], 'epc': pc_words[8],
                       'cause': pc_words[11], 'current_instruction_pc': pc_words[15]},
+              'native_timeout_model': model_native_read_timeout(exe, data[ram:ram + 0x800000]),
               'limits': ['One snapshot cannot prove that a counter or device state remains stuck.',
                          'Code identity checked at five windows, not the entire mutable resident.',
                          'State is user-provided; no full RAM, screenshot or original game data is emitted.',
