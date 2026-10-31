@@ -93,3 +93,27 @@ Driveに保存された名前は正しい`.z01/.z02/.z03/.zip`だが、分割3�
 ## PACK02への作り直し
 
 本人の再作成指示を受け、旧ZIPと分割ファイルを入力に使わず、元CHDから7-Zip 25.01で通常ZIPを新規作成し、90MiB単位の`.zip.001`〜`.zip.004`へ分割した。新しい4ファイルは旧`.z01`等と混ぜない。`.zip.001`を入口として検査・実展開に成功し、CHD SHA256は元と一致。4ファイルを単純結合した通常ZIPについてPython zipfileの全entry CRC検査も成功した。ゲーム内容の変更はない。配布先と各分割hashは`manifests/redesign01-pack02-drive.json`へ記録する。
+
+## REDESIGN01受領後の無音・切替異音（2026-10-31）
+
+本人はPACK02を展開し、戦闘デモの動作は大きく改善して違和感がなくなったと報告。一方、Sound Testで数曲切り替えると全曲無音になり、1→2と3→4では切替中に強い音が出る（2→3では出ない）。No.4自体は最初に選ぶと再生できる。曲数追加よりこの残件を修正する。
+
+添付ステートSHA256 `f340bafe1de090fef740ae64bf836b7ca81dbfcbf8bd7b40b7575a17ad13da91` はREDESIGN01の固定core/buildと5コード窓が一致。CD読込みとqueueは完了、playerはunbound、bank1がpending。24声のうちvoice0だけnative ENVX観測値32647が残る。shadow左右音量は0、ADSR2=0x5fde（Release shift30）、停止・ピッチ・自動更新フラグは0。現epoch98に対するOFF serial1769はON1328より新しい。customの最後の停止receiptはepoch89/session3で、現session4では書込み権限を持たない。
+
+通常DuckStationで元ステートを再開し、MAINを781フレーム進めてもpending=2、completed=3のまま。診断用コピーでvoice0のshadow ADSR2のRelease部分だけを0にし、対応dirtyを立てると、同じ媒体・同じエミュレータの通常Flushと解放処理でpending=0、completed=4になった。コード、bank状態、SPU ENVX、allocatorは編集していない。これは解放阻害原因を絞る介入試験であり、配布版での修正合格や、既に拒否された選曲の自動再生とは区別する。[状態hashと比較値](../manifests/redesign01-mute-investigation.json)。
+
+修正候補は、既存の同一epoch・消費済みOFF・8sample経過・停止状態の検査を通った閉鎖予定bankについて、**そのbankに属し左右音量0の残存声のみ**Releaseを速める。旧custom receiptがないnative割当ても対象にできるが、生きたlease、別bank、再発音、非zero音量は拒否する。次の観測で実SPU ENVX0を確認するまでbankは解放しない。
+
+異音については、元のvolume rampがowner/bank一致の声のshadow音量を再計算する一方、customの余韻tokenが通常Flushによるage(+2)・ENVX観測(+6)の変化で失効する問題を確認。失効すると移植側の音量補正・fadeから外れる。
+
+最初のstage9案はtokenを維持して毎フレーム余韻の演奏値を再計算したが、cold boot後のタイトル→オプションでMAIN進行が遅くなったため棄却。画面は黒く、record49のままで、後続の1→2等の入力試行を選曲成功とは数えない。この案のCHD/ZIPは未配布で削除済み。負荷増のある案をREDESIGN02として公開しない。
+
+採用候補stage10では毎フレームの演奏処理をREDESIGN01のままにし、音量変更時だけ補正する。nativeのramp前に所有権が残る解放済みの声のshadow左右音量を保存し、native rampとcustom live更新の後、master音量の変化率を掛けて戻す。epoch/session/ポインタ/record（ageとENVXを除く）/再KONを照合し、再割当て後の声には書かない。LFOや音色の再計算・ADSR更新・bank解放は行わない。UBSan付きhost試験でnative gainの跳上がりを補正し、fade到達0と再割当て拒否を確認。聴感上の完全解消は別の受入項目。
+
+再構築は上記stage7フラグに `--retire-release --fade-tails` を追加。host検査は `test_rebuild_async_bank.py --scope-bank --retire-release` と `test_rebuild_async_rr0.py`（それぞれ `--workspace` 指定）。非公開の `rebuild-stage10-core01` / `rebuild-stage10-media01` を新候補として作成。古いステートへ新コードを混入せずcold bootから確認する。
+
+最終候補stage10はcold bootから **1→2→3→4→1→3→4→2** を確認。No.1=record49、No.3=record50、No.4=record57はbound=1、元PS曲No.2はbound=0で正常。各到達状態はqueue/pending/player fault/trial fault/待機期限発動が0。続いて同版の保存状態から **13→14→13→4** の実再生を確認した。ただし13→14はnative CD/load stage1の長い待ちがあり、全切替の高速化は未達。読込み中に次操作を入れた最初の追加試行は成功列に含めない。[固定版・状態hash・観測値](../manifests/redesign02-runtime-checks.json)。102.45秒の非公開PCM録音で再生継続を確認したが、異音の聴感合格とはしない。
+
+REDESIGN02の状態読取は `tools/inspect_redesign02_state.py` を使用する。旧ステートには旧コードが含まれるため、旧版ステートを新CHDへロードする試験は新コードの検証にならない。本人の旧状態は原因調査用として保持する。
+
+REDESIGN02試験版はCHDを通常ZIPの90MiB volume `.zip.001`〜`.zip.004`に格納する。展開入口は`.zip.001`。配布先・hashは[配布manifest](../manifests/redesign02-trial01-drive.json)。旧ステートを使わず、新しいCHDを起動し直す。

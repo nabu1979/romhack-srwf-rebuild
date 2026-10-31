@@ -9,6 +9,10 @@ static int close_custom(int b){
  return rbg_close_or_defer(b);
 }
 static void flush_idle(void){produce(0,0);}
+#ifdef SRB_RETIRE
+static unsigned releases;
+void srwf_retiring_release(unsigned b,unsigned v){assert(!f.irq&&b==1&&v==3);++releases;}
+#endif
 int main(void){unsigned before;
  prepare();assert(!off_serial[3]);assert(rbg_flush_state.submitted_off==8);
  before=f.reads;flush_idle();assert(f.reads-before<100);assert(off_serial[3]==2);
@@ -33,6 +37,16 @@ int main(void){unsigned before;
  assert(!rbg_poisoned(1)&&rbg_diagnostics.generation[1]==2);
  loaded(1);rbg_mark_custom(1);assert(rbg_close_or_defer(1));
  rbg_native_closed(1);assert(rbg_pending()&&custom_banks==2); /* no pretend close */
+#endif
+#ifdef SRB_RETIRE
+ prepare();flush_idle();hw(0x1f801c0cu+16*3,32647);close_custom(1);
+ releases=0;aged();rbg_main_service();assert(releases&&!f.closes&&rbg_pending());
+ /* A shadow write cannot substitute for actual SPU silence. */
+ hw(0x1f801c0cu+16*3,0);rbg_main_service();assert(f.closes==1&&!rbg_pending());
+ prepare();flush_idle();hw(0x1f801c0cu+16*3,32647);w16(0x80150fc0u+16*3,1);
+ releases=0;close_custom(1);aged();rbg_main_service();assert(!releases&&!f.closes);
+ prepare();flush_idle();hw(0x1f801c0cu+16*3,32647);w16(RECORDS+54*3+24,2);
+ releases=0;close_custom(1);aged();rbg_main_service();assert(!releases&&!f.closes);
 #endif
  puts("PASS: deferred OFF proof, pending hardware, captured epoch, rekey, ambiguous batch; zero busy polling");return 0;
 }

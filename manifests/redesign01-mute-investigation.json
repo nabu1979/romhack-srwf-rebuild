@@ -1,0 +1,200 @@
+{
+  "status": "CAUSE_LOCALIZED_FIX_UNDER_GAME_TEST",
+  "release": "REDESIGN01_TRIAL01 / PACK02 (same CHD)",
+  "user_observation": {
+    "battle_demo": "improved, no perceived slowdown",
+    "transitions_with_noise": [
+      "1->2",
+      "3->4"
+    ],
+    "transition_without_noise": "2->3",
+    "mute": "after several tracks; No.4 plays when first selected"
+  },
+  "snapshots": {
+    "user_original": {
+      "state_sha256": "f340bafe1de090fef740ae64bf836b7ca81dbfcbf8bd7b40b7575a17ad13da91",
+      "version": 82,
+      "core_sha256": "5351d5b6646c05b20c073f209ca13333836ec4fb7250e4f543c824f953cd859d",
+      "player": {
+        "ticks": 3777,
+        "source_steps": 14666,
+        "at_sample": 2776095,
+        "source_fraction": 3120,
+        "event_budget": 64,
+        "record": 50,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 0,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 2,
+        "poison_mask": 3,
+        "flush_serial": 2030,
+        "polls": 0,
+        "free_calls": 3,
+        "completed": 3,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 128,
+        "load_handle": 1,
+        "vsync": 3951,
+        "read_started": 3555,
+        "load_slot_state": 138
+      },
+      "trial_fault": 0,
+      "main_frames": 3361,
+      "cpu": {
+        "pc": 2148543236,
+        "epc": 2148580844,
+        "status": 1073742849,
+        "cause": 1024
+      },
+      "limits": [
+        "One snapshot identifies state, not permanent non-progress or root cause.",
+        "Five code windows match; not full media or RAM integrity.",
+        "CPU interrupt-time PC and cumulative counters are not a timing profile."
+      ]
+    },
+    "unchanged_after_resume": {
+      "state_sha256": "0a1ceb239bf739add2258eb7ece616ef7d4ff45ed91aef006b4dc77bd18d7e3d",
+      "version": 92,
+      "core_sha256": "5351d5b6646c05b20c073f209ca13333836ec4fb7250e4f543c824f953cd859d",
+      "player": {
+        "ticks": 4558,
+        "source_steps": 14666,
+        "at_sample": 3350130,
+        "source_fraction": 3120,
+        "event_budget": 64,
+        "record": 50,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 0,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 2,
+        "poison_mask": 3,
+        "flush_serial": 2811,
+        "polls": 0,
+        "free_calls": 3,
+        "completed": 3,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 128,
+        "load_handle": 1,
+        "vsync": 4732,
+        "read_started": 3555,
+        "load_slot_state": 138
+      },
+      "trial_fault": 0,
+      "main_frames": 4142,
+      "cpu": {
+        "pc": 2148543236,
+        "epc": 2148580844,
+        "status": 1073742849,
+        "cause": 1024
+      },
+      "limits": [
+        "One snapshot identifies state, not permanent non-progress or root cause.",
+        "Five code windows match; not full media or RAM integrity.",
+        "CPU interrupt-time PC and cumulative counters are not a timing profile."
+      ]
+    },
+    "diagnostic_intervention_after_resume": {
+      "state_sha256": "993821f8dd36886a3a28a65c1b013a43940e81164b5533296106ffb07292f37c",
+      "version": 92,
+      "core_sha256": "5351d5b6646c05b20c073f209ca13333836ec4fb7250e4f543c824f953cd859d",
+      "player": {
+        "ticks": 4558,
+        "source_steps": 14666,
+        "at_sample": 3350130,
+        "source_fraction": 3120,
+        "event_budget": 64,
+        "record": 50,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 0,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 1,
+        "flush_serial": 2031,
+        "polls": 0,
+        "free_calls": 4,
+        "completed": 4,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 128,
+        "load_handle": 1,
+        "vsync": 4732,
+        "read_started": 3555,
+        "load_slot_state": 138
+      },
+      "trial_fault": 0,
+      "main_frames": 4142,
+      "cpu": {
+        "pc": 2148543164,
+        "epc": 2148542844,
+        "status": 1073742849,
+        "cause": 805307392
+      },
+      "limits": [
+        "One snapshot identifies state, not permanent non-progress or root cause.",
+        "Five code windows match; not full media or RAM integrity.",
+        "CPU interrupt-time PC and cumulative counters are not a timing profile."
+      ]
+    }
+  },
+  "original_voice0": {
+    "native_record_envx_sample": 32647,
+    "shadow_left": 0,
+    "shadow_right": 0,
+    "shadow_adsr2": "0x5fde",
+    "current_epoch": 98,
+    "receipt_epoch": 89,
+    "receipt_session": 3,
+    "current_session": 4,
+    "off_serial": 1769,
+    "on_serial": 1328,
+    "off_epoch": 98,
+    "bank": 1,
+    "native_running_flags": 0
+  },
+  "diagnostic_intervention": {
+    "description": "Private copy only; voice0 shadow ADSR2 0x5fde -> 0x5fc0, dirty 0 -> 0x30. No code, bank flags, counters, SPU state or ENVX edited. Resume same unmodified DuckStation and published media.",
+    "original_result": "pending=2; completed=3 after 781 more main frames",
+    "intervention_result": "pending=0; completed=4 after 781 more main frames",
+    "limits": "Shows cause of retained bank in this snapshot; does not establish every freeze cause or automatic replay of already rejected selection.",
+    "after_resume_voice0_envx_samples": {
+      "unchanged": 32511,
+      "intervention": 0
+    }
+  },
+  "fade_mechanism": {
+    "status": "source-level defect and host regression; audio acceptance pending",
+    "description": "Native volume ramp rewrites shadow volumes for owner/bank, including released voices. Custom refresh drops release-tail tokens on ordinary allocator-age and sampled-ENVX changes, leaving those voices without custom correction.",
+    "fix": "Capture still-owned released voices before native volume update; restore their custom levels scaled by master-volume change, with epoch/session/record/KON guards. No continuous release-tail LFO recalculation."
+  },
+  "privacy": "State, PCM, media and intervention copy remain private.",
+  "rejected_candidate": {
+    "build": "rebuild-stage9-core01",
+    "reason": "Keeping release tails in per-frame calculated refresh slowed MAIN during title-to-options. Never delivered; intended selection inputs did not reach Sound Test and are not passes."
+  }
+}

@@ -6,6 +6,23 @@ existing pending-mask, ownership, elapsed-sample and ENVX guards still apply.
 No proof is granted for a post that still has hardware KON/KOFF pending.
 """
 import hashlib
+
+def retire_silent_release(s):
+ """Finish a silent native tail only after the existing consumed-OFF proof.
+
+ The callback queues an ADSR shadow update, not a free or ENVX reset. A later
+ service must still observe actual SPU ENVX zero before closing the bank.
+ """
+ s='extern void srwf_retiring_release(unsigned, unsigned);\n'+s
+ old='for(v=0;v<24;v++)if((e->mask&(1u<<v))&&r16(0x1f801c0cu+16*v))return;'
+ new='''for(v=0;v<24;v++)if((e->mask&(1u<<v))&&r16(0x1f801c0cu+16*v)){
+  /* Historical masks can include voices now belonging to another bank. */
+  if(r16(RECORDS+54*v+24)==b && !r16(0x80150fc0u+16*v) && !r16(0x80150fc2u+16*v))
+   srwf_retiring_release(b,v);
+  return;
+ }'''
+ if s.count(old)!=1:raise ValueError('retiring release source shape')
+ return s.replace(old,new)
 SOURCE_SHA='5e9ce0bdace3a1e8921a608e3ab9c7917d228a0acfeaf4a8767292089eef9bfc'
 def generate(data):
  if hashlib.sha256(data).hexdigest()!=SOURCE_SHA:raise ValueError('bank source identity')

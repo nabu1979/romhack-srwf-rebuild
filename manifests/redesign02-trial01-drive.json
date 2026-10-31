@@ -1,0 +1,63 @@
+{
+  "release": "SRWF_F_SS_REDESIGN02_TRIAL01",
+  "status": "UPLOADED_METADATA_VERIFIED_TRIAL_NOT_FULL_ACCEPTANCE",
+  "folder_id": "1WuBMHe5fUsBwLhB5Fv4bX7IPAtwdkL7X",
+  "folder_url": "https://drive.google.com/drive/folders/1WuBMHe5fUsBwLhB5Fv4bX7IPAtwdkL7X",
+  "chd": {
+    "name": "SRWF_F_SS_REDESIGN02_TRIAL01.chd",
+    "bytes": 326112667,
+    "sha256": "564441a9080b64acf0dfb85025af9fd9e22e5058eb170af1de58f13c7f92892a"
+  },
+  "files": [
+    {
+      "name": "SRWF_F_SS_REDESIGN02_TRIAL01.zip.001",
+      "bytes": 94371840,
+      "sha256": "70e8a2a30d6ca2e938946d9f7357fdcc57c838d115331780a0ecfb8218a566d1",
+      "drive_id": "1EWlhsj8n2TjnJkIfubbwyrkq6yEAV7W8",
+      "drive_url": "https://drive.google.com/file/d/1EWlhsj8n2TjnJkIfubbwyrkq6yEAV7W8/view?usp=drivesdk",
+      "drive_mime_type": "application/x-zip"
+    },
+    {
+      "name": "SRWF_F_SS_REDESIGN02_TRIAL01.zip.002",
+      "bytes": 94371840,
+      "sha256": "c33537c3418d2714f75c19c883d75f68ac22222e039f9f68a79b9cc8d8eee6c8",
+      "drive_id": "1JzLrgNcDjLWQ2Wu_IdVPJbL3kovQZOOY",
+      "drive_url": "https://drive.google.com/file/d/1JzLrgNcDjLWQ2Wu_IdVPJbL3kovQZOOY/view?usp=drivesdk",
+      "drive_mime_type": "application/octet-stream"
+    },
+    {
+      "name": "SRWF_F_SS_REDESIGN02_TRIAL01.zip.003",
+      "bytes": 94371840,
+      "sha256": "49b9fe1440e7a19dd960c1316256b42e7e2195c1bb94845aa01d5b5c522d10e8",
+      "drive_id": "130scatbVWb62tHC0oWjK_Jp8HF2Nk7oN",
+      "drive_url": "https://drive.google.com/file/d/130scatbVWb62tHC0oWjK_Jp8HF2Nk7oN/view?usp=drivesdk",
+      "drive_mime_type": "application/octet-stream"
+    },
+    {
+      "name": "SRWF_F_SS_REDESIGN02_TRIAL01.zip.004",
+      "bytes": 42998838,
+      "sha256": "76484df7d17f0f615f623da4ec5b096e7e184774272cc77700d4db45b93d8da0",
+      "drive_id": "1Q8TtscIxYoqIskU6pAddV-WujoEPkOdr",
+      "drive_url": "https://drive.google.com/file/d/1Q8TtscIxYoqIskU6pAddV-WujoEPkOdr/view?usp=drivesdk",
+      "drive_mime_type": "application/octet-stream"
+    }
+  ],
+  "archive": "7-Zip25.01 ordinary ZIP binary volumes; actual extraction and CHD SHA256 match",
+  "core_sha256": "7084ea243b804d1049a12f0f7172e748c5e7ba8167630d68f16566941492501f",
+  "build_sha256": "b0b179eea870cf4ad41882ad74b993b282ef3c6a249811fcf3c25a4db2016c44",
+  "verification": [
+    "CHD raw and overall SHA1 verification succeeded",
+    "7-Zip25.01 actual extraction from .zip.001 succeeded; extracted CHD SHA256 equals original",
+    "Drive names, sizes and parent folder read back; remote bytes not downloaded again",
+    "Public runtime and generator sources match the built candidate"
+  ],
+  "instructions_ja": "4ファイルを同じフォルダに保存し.zip.001から展開。旧版の分割ファイルと混ぜない。通常DuckStation・8MiB・CPU100%。古いステートをロードせず新CHDを起動する。",
+  "runtime_evidence": "manifests/redesign02-runtime-checks.json",
+  "cause_evidence": "manifests/redesign01-mute-investigation.json",
+  "limits": [
+    "No.13 to 14 long loading waits remain",
+    "Transition-noise auditory acceptance pending",
+    "42 mappings/assets unchanged; not full F conversion",
+    "Battle/long-session/all-transition acceptance for this version pending"
+  ]
+}

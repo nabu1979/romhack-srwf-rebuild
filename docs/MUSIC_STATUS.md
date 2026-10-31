@@ -12,6 +12,10 @@
 
 ミオv006/v007のcoreをbyte一致で復元。楽譜検査のビルド時移行、時計処理のまとめ実行、SPU待ちの非同期化、明示的Stopの高速Release、BGM queue待機の期限を実装中。新診断版のタイトル曲停止で、長いReleaseのENVX残存が切替を保留する具体例を確認した。本人の停止状態と同一原因とは断定しない。[再設計・再現手順](F_RUNTIME_REDESIGN.md)。[再設計試験版 REDESIGN01_TRIAL01](../manifests/redesign01-pack02-drive.json)をDriveへ配布。PCで1→2→3→1、13→14→13を確認。戦闘性能・Android・全遷移・音質の受入は未完了で、安定版ではない。
 
+## REDESIGN01への本人評価と残件
+
+本人はPACK02の展開・試用を確認し、「とても改善した」「デモの戦闘シーンは違和感なく動作」と報告。一方、数曲切替後の全曲無音と、1→2・3→4等の切替異音が残る。添付無音ステートを配布coreに照合し、音量0のnative残存声の非常に長いReleaseがbank解放を阻害すると確認。診断用コピーの限定介入で通常の解放が完了した。[証拠](../manifests/redesign01-mute-investigation.json)。無音対策と、フェード時の解放済み音量補正を実装。新候補で1→2→3→4→1→3→4→2の連続再生と、13→14→13→4の到達を確認。13→14の長い読込み待ちと異音の聴感確認は残件。毎フレーム余韻を再計算するstage9案は動作が遅くなったため未配布で棄却。戦闘デモの肯定を全戦闘・音質・次版の受入へ拡大しない。新候補は[REDESIGN02_TRIAL01](../manifests/redesign02-trial01-drive.json)として別版に識別し、[確認範囲](../manifests/redesign02-runtime-checks.json)を保存する。
+
 ## 最新：Preview08配布・本人報告・Codex引継ぎ
 
 7曲の試聴版 `SRWF_F7_SS_PREVIEW08.chd` を10月30日にDriveへ4分割で納品し、本人は10月31日にAndroidで結合・試聴した。置換はSound Test No.8、15、16、17、19、47、53。No.13とミオは今回の置換対象ではない。

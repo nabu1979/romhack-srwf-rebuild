@@ -20,6 +20,8 @@ def main():
  ap.add_argument('--fast-stop',action='store_true')
  ap.add_argument('--bounded-queue',action='store_true')
  ap.add_argument('--scope-bank',action='store_true')
+ ap.add_argument('--retire-release',action='store_true')
+ ap.add_argument('--fade-tails',action='store_true')
  a=ap.parse_args();root=a.workspace.resolve();base=a.baseline.resolve();out=a.out.resolve()
  if out.exists() or not out.is_relative_to(root):raise ValueError('fresh private output required')
  meta=json.loads((base/'build.json').read_text())
@@ -49,12 +51,27 @@ def main():
   t=replace(t,'if(!rbg_close_or_defer(vab))f_native_vab_close(vab);', 'if(!rbg_close_or_defer(vab)){f_native_vab_close(vab);rbg_native_closed((unsigned)vab);}')
   t=replace(t,'if(*(volatile uint8_t*)(0x801512a8u+rrd_diagnostics.bank)==0)rrd_diagnostics.vab_closed=1;', 'if(*(volatile uint8_t*)(0x801512a8u+rrd_diagnostics.bank)==0){rrd_diagnostics.vab_closed=1;rbg_native_closed(rrd_diagnostics.bank);}')
   changed['rr0_resident_glue.c']=t
+ if a.retire_release:
+  if not (a.scope_bank and a.fast_stop):raise ValueError('--retire-release requires scoped bank and fast stop')
+  from rebuild_async_bank import retire_silent_release
+  changed['rr0_bank_generations.c']=retire_silent_release(changed['rr0_bank_generations.c'])
+  changed['common_entry.c']='#include "fast_stop.h"\n'+changed['common_entry.c']+'''
+/* Called with native exclusion held, after the bank observer has proved a
+ * consumed OFF in this epoch and >=8 elapsed samples. It never frees memory. */
+void srwf_retiring_release(unsigned b,unsigned v){
+ srf_retire_silent_locked(&epochs,&shadow,masks,b,v);
+}
+'''
  if a.async_rr0:
   from rebuild_async_rr0 import generate
   rr=next(p for p in originals if p.name=='rr0_native_adapter.c')
   header=root/'srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_native_adapter.h'
   changed['rr0_native_adapter.c'],h=generate(rr.read_bytes(),header.read_bytes())
   (srcdir/'rr0_native_adapter.h').write_text(h)
+ if a.fade_tails:
+  if not a.fast_stop:raise ValueError('--fade-tails requires --fast-stop receipts')
+  from rebuild_fade import generate
+  changed['common_entry.c']=generate(changed.get('common_entry.c',source('common_entry.c')))
  if a.fast_stop:
   t=source('srwf_layer_native.c')
   t='#include \"fast_stop.h\"\n'+t
@@ -148,10 +165,10 @@ def main():
  limits=['Old polling and bank lifecycle deliberately retained in stage1 comparison.', 'Prepared cache relies on immutable resident payload after boot.', 'Native callback ownership equivalence and real guest time not yet verified.'])
  (out/'stage1-build.json').write_text(json.dumps(report,indent=2)+'\n')
  # Authenticated loader/assembler metadata for this separate diagnostic build.
- stage='stage7-scoped-lifecycle' if a.scope_bank else 'stage6-bounded-queue' if a.bounded_queue else 'stage5-explicit-fast-stop' if a.fast_stop else 'stage4-async-rr0' if a.async_rr0 else 'stage3-build-time-validation' if a.compile_prepared else ('stage2-async-bank' if a.async_bank else 'stage1-clock')
+ stage='stage10-transition-fade' if a.fade_tails else 'stage8-silent-retirement' if a.retire_release else 'stage7-scoped-lifecycle' if a.scope_bank else 'stage6-bounded-queue' if a.bounded_queue else 'stage5-explicit-fast-stop' if a.fast_stop else 'stage4-async-rr0' if a.async_rr0 else 'stage3-build-time-validation' if a.compile_prepared else ('stage2-async-bank' if a.async_bank else 'stage1-clock')
  report['stage']=stage
  report['generated_header_sha256']={p.name:sha(p) for p in sorted(srcdir.glob('*.h'))}
- report['generator_sha256']={str(p.relative_to(repo)):sha(p) for p in [Path(__file__).resolve(),repo/'driver/rebuild/emit_prepared_clocks.c',repo/'tools/rebuild_async_bank.py',repo/'tools/rebuild_async_rr0.py']}
+ report['generator_sha256']={str(p.relative_to(repo)):sha(p) for p in [Path(__file__).resolve(),repo/'driver/rebuild/emit_prepared_clocks.c',repo/'tools/rebuild_async_bank.py',repo/'tools/rebuild_async_rr0.py',repo/'tools/rebuild_fade.py']}
  if a.bounded_queue:report['limits'][0]='Retained bank blocks BGM queue for at most 120 MAIN frames, then native failure path may consume request; no unsafe free or automatic retry.'
  elif a.async_rr0:report['limits'][0]='Generic and record9 observers are asynchronous; old MAIN queue gate remains pending migration.'
  elif a.async_bank:report['limits'][0]='Generic bank observer is asynchronous; record9 adapter and old MAIN gate remain pending migration.'
