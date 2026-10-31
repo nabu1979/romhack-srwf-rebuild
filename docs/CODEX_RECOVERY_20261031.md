@@ -722,3 +722,85 @@ all three private state hashes, the F22 core identity and the bounded counters
 without exporting state or media. The early and late save hashes are
 `607e8dddce5a953c5cd074581005f029faaedeb5f7137f1f2ac3f6fdde11e736` and
 `01075e496a2a9566d777d9d5b1b2ea9f0bb1f925267153a49e612aa50e9d2b43`.
+
+In a further control run with the unmodified user state and local CHD, a Right
+input during the early load-wait left the Play highlight unchanged, while a
+later Right input after the queue cleared moved the highlight to Stop. Another
+early re-save at frame 29461 still showed slot `0x87`, counter 2, queue 3 and
+stage 1. Thus this particular observed wait can appear frozen to the user even
+while the frame counter advances. These are two resumed PC observations and
+do not establish Android input behavior or a permanent hang.
+
+One private counterfactual tested whether shortening the native read timeout
+alone is a promising fix. [`experiment_f22_timeout.py`](../tools/experiment_f22_timeout.py)
+copies the exact state locally and retimes the original read-start frame from
+28276 to 29433 in *all* cases; the only difference among the three synthetic
+states is the native timeout immediate (1200, 300 or 60 frames). The copies are
+private experimental states, not a disc patch or release candidate. In one
+PC DuckStation run per case, after 12 seconds all had slot `0x8a`, empty queue
+and stage 0. The slot counter remained 2 with both 1200 and 300, but became 3
+with 60. At that point their frames were respectively 30152, 30154 and 30153;
+their new recorded read-start frames were 29711, 29711 and 29713. These
+endpoints do not measure the exact completion times. The 300-frame variant
+has no demonstrated advantage in this setup and the 60-frame variant caused
+an extra retry. The retimed state, substituted media, emulator change and
+single runs all limit the result. Do not apply or advertise a timeout patch on
+this evidence; investigate why the native recovery/read path is entered and
+test transitions without retiming.
+
+## No.10 sample and effect controls
+
+[`analyze_f_no10_sample8.py`](../tools/analyze_f_no10_sample8.py) verifies the
+SS archive, source plan and candidate cache identities, and finds the entire
+encoded sample 8 byte-for-byte in the verified F22 raw image. The first-pass
+plan uses this sample for 400 events on channels 5 and 13, keys 55–79; planned
+events are not an actual SPU voice trace. Comparing loop-only Welch band powers
+at an assumed 44.1 kHz source clock, the converter's linear loop resampling
+changes 8–16 kHz by -2.13 dB; the subsequent ADPCM decode changes that band by
++0.73 dB, for -1.40 dB source to decode. The actual sounding frequencies vary
+with note pitch. These measurements do not include either chip's interpolation,
+envelope, effects, voice allocation or full mix, and the ADPCM change can also
+include quantization noise. They do not explain the entire reported imbalance.
+
+[`experiment_f_no10_sample8.py`](../tools/experiment_f_no10_sample8.py)
+creates a private diagnostic by retaining that sample's original linear attack
+and replacing only its loop with a phase-aligned periodic Fourier resampling.
+It checks PCM range, loop repeat, unchanged sample length, original media
+preimage, sector EDC/ECC and the two modified raw-sector locations. A full
+comparison found no changed physical sectors beyond 1892 and 1893. Its raw
+image SHA-256 is
+`bdfe2f221d7e855f2428db1b08e5b7e6f300f3d2dc56f4724a078e44f8d07d8b`;
+it is not a release or general converter change. The new pre-ADPCM loop's
+8–16 kHz difference is -0.01 dB, and the decoded loop's is +0.54 dB. The
+attack/loop join changes and still requires auditory evaluation.
+
+Using the user state, local F22 and the private one-sample image, separate PC
+DuckStation runs selected No.10 and recorded about 36 seconds of audio/video
+each. The original Android media URI was unavailable and each run used its
+locally booted medium. In both later states the player was bound to record5
+with no player fault; only the expected old or new whole sample appeared in
+each 8 MiB RAM. [`compare_f_no10_sample8_audio.py`](../tools/compare_f_no10_sample8_audio.py)
+verifies those private state and recording identities and uses one shared
+shift to align the AAC-decoded mixes (correlation 0.9834). Across four
+overlapping 5–10-second windows, the 8–16 kHz candidate-minus-base differences
+were -0.049, -0.010, +0.049 and +0.174 dB. Other bands were similarly small
+in these windows. AAC, mixed voices and the single-run histories confound such
+small differences; the data do not establish an audible improvement or that
+the sample sounded at any particular level. Do not distribute or promote the
+experiment as a fix.
+
+A separate SS control retained the same reconstructed isolated record5
+driver setup but muted all 16 DSP effect returns via the prevalidated harness
+plan; the monitor recorded zero mute violations over 30 seconds. The dry WAV
+SHA-256 is `11fd5187d8bcd46e16f5cb6bdd52d875263d2527ff314dbc62a4b18f7d83eb76`;
+the wet WAV remains the previously pinned reference. In three 10-second
+source windows the dry-minus-wet difference was -3.90 to -4.82 dB at
+200–1000 Hz, -4.65 to -6.86 dB at 1–3 kHz, and -0.29 to -0.56 dB at
+8–16 kHz. In a shift-aligned first 10-second comparison, the baseline PS mix
+was -9.26 dB against wet and -8.83 dB against dry at 8–16 kHz;
+[`analyze_f_no10_effects.py`](../tools/analyze_f_no10_effects.py) records the
+full bands and identities. The isolated source effect returns clearly affect
+the middle bands in this setup, while this high-band mismatch persists in the
+dry comparison. Capture gain, codec, mixing, emulator state and spectral
+harmonics remain confounders. This is not proof of the user's missing pitch or
+of the cause of the high-band difference.
