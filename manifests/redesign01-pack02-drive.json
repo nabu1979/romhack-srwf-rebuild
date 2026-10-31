@@ -1,0 +1,44 @@
+{
+  "chd_sha256": "ac7320aef09d9fc12c3b29a7e7a146b294eaa0ae0e0c13bd9d4083cb5677efa3",
+  "parts": [
+    {
+      "name": "SRWF_F_SS_REDESIGN01_PACK02.zip.001",
+      "bytes": 94371840,
+      "sha256": "bfed0c37fa8a77ab36524e649bbbd3cd4cd6bc67b2d1637f86944d21b6669c5b",
+      "id": "1n2yp50qHBPbXheiC75ys70yWoC7aAaum",
+      "url": "https://drive.google.com/file/d/1n2yp50qHBPbXheiC75ys70yWoC7aAaum/view?usp=drivesdk"
+    },
+    {
+      "name": "SRWF_F_SS_REDESIGN01_PACK02.zip.002",
+      "bytes": 94371840,
+      "sha256": "10a59d5e19f5143dde2c35385ee42dc1b132a30169a03e847ea8592636b00aa2",
+      "id": "1csrIFZmqAtGgdKnc3DlvXDYbpv-YXJul",
+      "url": "https://drive.google.com/file/d/1csrIFZmqAtGgdKnc3DlvXDYbpv-YXJul/view?usp=drivesdk"
+    },
+    {
+      "name": "SRWF_F_SS_REDESIGN01_PACK02.zip.003",
+      "bytes": 94371840,
+      "sha256": "2a982a601e6c08f192a20fe8aa2dbc6373b7731de92f757dc3b43bf4aaeb704d",
+      "id": "1xOSqCbFoM-U6E9jjn0c-E9fYhT1Hpi-M",
+      "url": "https://drive.google.com/file/d/1xOSqCbFoM-U6E9jjn0c-E9fYhT1Hpi-M/view?usp=drivesdk"
+    },
+    {
+      "name": "SRWF_F_SS_REDESIGN01_PACK02.zip.004",
+      "bytes": 42998622,
+      "sha256": "f3d06f5ded5497793e881bbdd2d0f7dca7e94c7fd98cf6160b2986dc0057c4b0",
+      "id": "1Rfckk4Tp_BqW6Gg6myChg-SkMBkN5784",
+      "url": "https://drive.google.com/file/d/1Rfckk4Tp_BqW6Gg6myChg-SkMBkN5784/view?usp=drivesdk"
+    }
+  ],
+  "package": "SRWF_F_SS_REDESIGN01_PACK02",
+  "folder_url": "https://drive.google.com/drive/folders/1V2Ki4iAkrcYM8kOTPfqkttf2o2-E30Nv",
+  "format": "Fresh ZIP created with 7-Zip 25.01, binary split into zip.001 through zip.004",
+  "instructions": "Keep all four files together and extract zip.001. Do not mix with original z01/z02/z03/zip.",
+  "verification": [
+    "7-Zip test and extraction succeeded",
+    "CHD SHA256 matched original",
+    "Joined ZIP passed Python zipfile CRC checks",
+    "Drive names, sizes and parents read back"
+  ],
+  "game_contents": "Unchanged REDESIGN01_TRIAL01"
+}

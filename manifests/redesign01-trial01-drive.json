@@ -175,5 +175,7 @@
     "Unmodified DuckStation PC 8MiB CPU100% finite checks only; Android, battle speed, shared SE/voice and all transitions are not accepted.",
     "Same 42 candidate audio assets and mappings; No.10 fidelity and all-F song completion remain separate work.",
     "Cold boot required for this version: restoring an older state restores its old runtime."
-  ]
+  ],
+  "replacement_package_manifest": "redesign01-pack02-drive.json",
+  "package_notice": "User requested a fresh package after extraction failure; use PACK02 instead of these original volumes."
 }

@@ -89,3 +89,7 @@ python tools/test_rebuild_source_batch.py \
 本人から解凍失敗の報告を受け、Drive上の4ファイルを実際に取得し直した。全4ファイルのSHA256が配布manifestのローカルhashと一致。7-Zip 25.01で4 volumeとして認識され、全4 entryの検査・展開が成功した。展開したCHDは326,113,198 bytes、SHA256 `ac7320aef09d9fc12c3b29a7e7a146b294eaa0ae0e0c13bd9d4083cb5677efa3` で元と一致した。従来のlibarchiveの順次読取りに加えて、ZIP目録からの展開も確認した。
 
 Driveに保存された名前は正しい`.z01/.z02/.z03/.zip`だが、分割3ファイルもMIMEが`application/zip`であり、コネクタの取得用file_nameは`.z01.zip`等へ補正されていた。端末でも同じ補正が起きたかは未確認。これを原因と断定せず、アプリ名・エラー文・端末上の実ファイル名を照合する。MIME指定だけのmetadata更新では値が変わらなかった。配布4ファイルの実データは変更していない。
+
+## PACK02への作り直し
+
+本人の再作成指示を受け、旧ZIPと分割ファイルを入力に使わず、元CHDから7-Zip 25.01で通常ZIPを新規作成し、90MiB単位の`.zip.001`〜`.zip.004`へ分割した。新しい4ファイルは旧`.z01`等と混ぜない。`.zip.001`を入口として検査・実展開に成功し、CHD SHA256は元と一致。4ファイルを単純結合した通常ZIPについてPython zipfileの全entry CRC検査も成功した。ゲーム内容の変更はない。配布先と各分割hashは`manifests/redesign01-pack02-drive.json`へ記録する。

@@ -10,7 +10,7 @@
 
 ## 全面改変の進捗
 
-ミオv006/v007のcoreをbyte一致で復元。楽譜検査のビルド時移行、時計処理のまとめ実行、SPU待ちの非同期化、明示的Stopの高速Release、BGM queue待機の期限を実装中。新診断版のタイトル曲停止で、長いReleaseのENVX残存が切替を保留する具体例を確認した。本人の停止状態と同一原因とは断定しない。[再設計・再現手順](F_RUNTIME_REDESIGN.md)。[再設計試験版 REDESIGN01_TRIAL01](../manifests/redesign01-trial01-drive.json)をDriveへ配布。PCで1→2→3→1、13→14→13を確認。戦闘性能・Android・全遷移・音質の受入は未完了で、安定版ではない。
+ミオv006/v007のcoreをbyte一致で復元。楽譜検査のビルド時移行、時計処理のまとめ実行、SPU待ちの非同期化、明示的Stopの高速Release、BGM queue待機の期限を実装中。新診断版のタイトル曲停止で、長いReleaseのENVX残存が切替を保留する具体例を確認した。本人の停止状態と同一原因とは断定しない。[再設計・再現手順](F_RUNTIME_REDESIGN.md)。[再設計試験版 REDESIGN01_TRIAL01](../manifests/redesign01-pack02-drive.json)をDriveへ配布。PCで1→2→3→1、13→14→13を確認。戦闘性能・Android・全遷移・音質の受入は未完了で、安定版ではない。
 
 ## 最新：Preview08配布・本人報告・Codex引継ぎ
 
