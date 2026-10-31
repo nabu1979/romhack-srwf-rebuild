@@ -1,0 +1,108 @@
+{
+  "schema": "srwf-codex-handoff-artifacts-v1",
+  "recorded_at_utc": "2026-10-31T02:32:00Z",
+  "source_checkpoint": {
+    "repository": "nabu1979/romhack-srwf-rebuild",
+    "commit": "f7503ed7f5715f41851bef7f7ec5b4bc4cfb3ba2",
+    "relation_to_preview08": "Earlier saved source checkpoint; not a verified source match or reproducible build of Preview08."
+  },
+  "preview08": {
+    "filename": "SRWF_F7_SS_PREVIEW08.chd",
+    "bytes": 327087748,
+    "sha256": "7321679d732d6ba51f4dd45abe125f18a466ab5c6e68e7805bf160a34c562d29",
+    "sha256_evidence": "Delivery report dated 2026-10-30: all remote bytes read back and joined hash verified. Not freshly downloaded or hashed during this handoff.",
+    "format": "Raw sequential CHD byte slices, not ZIP",
+    "drive_folder": {
+      "name": "SRWF / agent-work",
+      "id": "1hAWYu3fKoarjhxe4nhbB4DJm8jvRSer0",
+      "url": "https://drive.google.com/drive/folders/1hAWYu3fKoarjhxe4nhbB4DJm8jvRSer0"
+    },
+    "parts": [
+      {
+        "order": 1,
+        "filename": "SRWF_F7_SS_PREVIEW08.chd.001",
+        "drive_file_id": "1i4HCTA-cHMJxuh_eMxzRGTaN23pD-htZ",
+        "url": "https://drive.google.com/file/d/1i4HCTA-cHMJxuh_eMxzRGTaN23pD-htZ/view?usp=drivesdk",
+        "bytes": 94371840,
+        "sha256": null,
+        "sha256_status": "Not available in the inspected handoff records",
+        "metadata_verified_at_utc": "2026-10-31T02:31:48Z"
+      },
+      {
+        "order": 2,
+        "filename": "SRWF_F7_SS_PREVIEW08.chd.002",
+        "drive_file_id": "15NR-yXgZOBXPz_65oPGeoDDDp8S3-Jby",
+        "url": "https://drive.google.com/file/d/15NR-yXgZOBXPz_65oPGeoDDDp8S3-Jby/view?usp=drivesdk",
+        "bytes": 94371840,
+        "sha256": null,
+        "sha256_status": "Not available in the inspected handoff records",
+        "metadata_verified_at_utc": "2026-10-31T02:31:48Z"
+      },
+      {
+        "order": 3,
+        "filename": "SRWF_F7_SS_PREVIEW08.chd.003",
+        "drive_file_id": "1KetcHdAkfsD00wPlQWTCV9smsgTA0oKP",
+        "url": "https://drive.google.com/file/d/1KetcHdAkfsD00wPlQWTCV9smsgTA0oKP/view?usp=drivesdk",
+        "bytes": 94371840,
+        "sha256": null,
+        "sha256_status": "Not available in the inspected handoff records",
+        "metadata_verified_at_utc": "2026-10-31T02:31:48Z"
+      },
+      {
+        "order": 4,
+        "filename": "SRWF_F7_SS_PREVIEW08.chd.004",
+        "drive_file_id": "1uy6kOqp6UwsUarkVqU07GPPN73mH0Wy5",
+        "url": "https://drive.google.com/file/d/1uy6kOqp6UwsUarkVqU07GPPN73mH0Wy5/view?usp=drivesdk",
+        "bytes": 43972228,
+        "sha256": null,
+        "sha256_status": "Not available in the inspected handoff records",
+        "metadata_verified_at_utc": "2026-10-31T02:31:48Z"
+      }
+    ],
+    "sound_test_replacements": [
+      {
+        "no": 8,
+        "title": "FLYING IN THE SKY"
+      },
+      {
+        "no": 15,
+        "title": "明鏡止水"
+      },
+      {
+        "no": 16,
+        "title": "燃え上がれ闘志"
+      },
+      {
+        "no": 17,
+        "title": "ゲッターロボ！"
+      },
+      {
+        "no": 19,
+        "title": "Zのテーマ"
+      },
+      {
+        "no": 47,
+        "title": "THE LAST JUDGMENT"
+      },
+      {
+        "no": 53,
+        "title": "レクイエム"
+      }
+    ],
+    "source_match_status": "Unverified: newer 54-file source/evidence package and Preview08 build manifest were not found in inspected local workspace, GitHub main, or listed Drive artifact folders."
+  },
+  "older_media05": {
+    "purpose": "Diagnostic history, not Preview08 or final product",
+    "manifest_drive_file_id": "1EBciOp6uZCFKbWrhjZhkm9IGsHb4EHG2",
+    "manifest_url": "https://drive.google.com/file/d/1EBciOp6uZCFKbWrhjZhkm9IGsHb4EHG2/view?usp=drivesdk",
+    "reported_joined_sha256": "62ff6a8b234ef731f56074c9e70be94e717e802706e3066405912a3829dd2ec0",
+    "current_verification": "Metadata listing only; previous delivery report records full byte readback."
+  },
+  "next_delivery": {
+    "content": "CHD",
+    "packaging": "ZIP; Android-extractable split ZIP if size limits require splitting",
+    "user_device_for_current_workflow": "Android",
+    "unnecessary_join_notebook": false
+  },
+  "verification_scope": "Documentation, GitHub source metadata and Drive artifact metadata only. No fresh game execution, CHD reconstruction, audio comparison or binary readback in this handoff."
+}

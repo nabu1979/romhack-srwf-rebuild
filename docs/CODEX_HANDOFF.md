@@ -1,0 +1,122 @@
+# Codex 引継ぎ：F SS版BGM移植・Preview08
+
+更新：2026-10-31。本人の「きりがいいところでrepoと成果物まとめて」という依頼により、**7曲試聴版の配布と本人の不具合・試聴報告**を区切りとして整理した。今回行ったのは記録と成果物入口の整備。再構成・修正・ゲーム内再検証はまだ行っていない。
+
+## 1. 最初に把握すること
+
+- 目標は **PS1版FへのSS版F全曲移植**。F完結編は後段。サウンドテストから置換曲を聴けることも要件。
+- 方式は独自BGMドライバと共通コンバーター。通常のDuckStation本体、**8 MiB RAM設定、CPU 100%**が現行試験条件。8 MiBは本人承認済み。古い「全設定が標準」という説明に戻さない。
+- 戦闘スキップの確定要件は[README](../README.md)を維持する。今回の音楽引継ぎ整理で実装完了とはしていない。
+- **配布済みCHDと、保存済みソースの世代が一致していない。** ここを解消してから再現・修正の対象版を固定する。
+- 65登録のホスト／初期化検証、51許可・14拒否は、全曲のゲーム内再生・音質完成数ではない。
+
+## 2. 手元に残っている成果
+
+### 配布済み Preview08
+
+- ファイル：`SRWF_F7_SS_PREVIEW08.chd`
+- 結合後サイズ：**327,087,748 bytes**
+- SHA-256：`7321679d732d6ba51f4dd45abe125f18a466ab5c6e68e7805bf160a34c562d29`
+- 保管先：[非公開DriveのSRWF / agent-work](https://drive.google.com/drive/folders/1hAWYu3fKoarjhxe4nhbB4DJm8jvRSer0)
+- 現物は `.001` ～ `.004` の**生バイト分割**。ZIPではない。番号順の連結で上記CHDになる。
+- ファイルID・サイズ・順番は[成果物manifest](../manifests/codex-handoff-20261031.json)。2026-10-31の直接一覧で存在を再確認した。結合ハッシュは10月30日の全リモート読戻し検証記録による値で、今回の整理時にバイナリを再取得して計算した値ではない。
+- 本人は10月31日にAndroid上で結合でき、以下の試聴・不具合を報告した。
+
+| Sound Test No. | SS版へ置換した曲 |
+| --- | --- |
+| 8 | FLYING IN THE SKY |
+| 15 | 明鏡止水 |
+| 16 | 燃え上がれ闘志 |
+| 17 | ゲッターロボ！ |
+| 19 | Zのテーマ |
+| 47 | THE LAST JUDGMENT |
+| 53 | レクイエム |
+
+No.13「JUST COMMUNICATION」は切替・解放待ちが未解決のため**PS原曲のまま**。その他の一覧項目もPS原曲。ミオはこの7登録版には入っていない。
+
+### 保存済みソース
+
+引継ぎ整理直前のmainは [`f7503ed7f5715f41851bef7f7ec5b4bc4cfb3ba2`](https://github.com/nabu1979/romhack-srwf-rebuild/commit/f7503ed7f5715f41851bef7f7ec5b4bc4cfb3ba2)。自作ソース・診断・復元用manifestは存在するが、**このcommitからPreview08と同じCHDを生成できるとは確認できていない**。
+
+10月30日16:41 UTCに保存候補として報告した「7曲版のコード・検証記録54ファイル、約283 KB」は、今回確認したローカル作業場、GitHub main、Drive成果物フォルダーに見つからなかった。完全なPreview08 build manifestや一致するリンクmapも確認できていない。全保存先で消失したという断定ではなく、調査範囲内での未発見。
+
+旧media05のBIN分割・manifest、10月28日のミオ試験版もDriveにあるが、Preview08の代替ソースではない。既存成果はそのまま保持した。
+
+## 3. 本人の再現報告と受入状況
+
+2026-10-31、本人のAndroidでの観察。以下は本人報告であり、今回の担当が再現した実験結果ではない。
+
+| 遷移 | 観察 |
+| --- | --- |
+| 起動後 No.8 → No.15 | 切替時にフリーズ |
+| 再起動後 No.15 → No.16 | 切替時にフリーズ |
+| 未変換曲 → 変換曲 | 再生できたが読込みに時間がかかった。曲番号・秒数は未指定 |
+| 未変換曲 → 未変換曲 | 通常どおり再生できた |
+| 変換曲 → 未変換曲 | 本人側ではまだ報告なし |
+
+No.15は再起動後の1曲目なら再生できた。したがって、曲単体の初期化不能だけでなく、**旧custom音源の終了・退役から次custom音源の読込みへの引継ぎ**を優先して調べるのが妥当。ただし原因未確定。無期限の停止か非常に長い待機かも、経過時間・MAIN進行などで区別する必要がある。
+
+音質の本人所感は「変換した曲は概ねSS版に近いけど鳴らない音が所々あるようだ」。音抜けの曲・時刻は未指定。実際の発音欠落か、音量・音色の差で埋もれるのかは未確定。切替不具合とは別の課題として比較する。全曲の忠実度を受け入れたという意味ではない。
+
+配布時の開発側記録にはNo.8／53の再生、No.13のPS原曲への切替、非ゼロPCMの有限確認がある。ただし全7曲の全遷移・ループ・聴感の合格ではなく、今回の本人報告を打ち消さない。
+
+本人報告の出典：
+- [8→15、再起動15→16](https://app.slack.com/archives/D0CB4KXATJS/p1793412310775529)
+- [未変換→変換は遅いが成功](https://app.slack.com/archives/D0CB4KXATJS/p1793412643369259)
+- [未変換同士は正常](https://app.slack.com/archives/D0CB4KXATJS/p1793412793749999)
+- [SS版への近さと音抜け](https://app.slack.com/archives/D0CB4KXATJS/p1793412867260549)
+
+## 4. 復元と診断の入口
+
+### 保存済みソースを読む順序
+
+1. [共通再構成33](../private/astra_f_common_reconstruction_checkpoint33/files/srwf-recovery/private/reconstruction-v5/FROZEN_RECOVERY.md)
+2. [ネイティブ再構成106](../private/astra_native_reconstruction_checkpoint106/files/srwf-recovery/private/native-reconstruction-closure-work/RECOVERY_AND_TEST_PLAN.md)
+3. [系統別technical checkpoint](../private/astra_family_technical_checkpoint/README.md)
+4. [DSP2・clock checkpoint](../private/astra_effect_clock_checkpoint/README.md)
+5. [fixed1760・RR0 checkpoint](../private/astra_fixed1760_rr0_checkpoint/README.md)
+
+各README、`CHECKPOINT_MANIFEST.json`、`BASE_SOURCE_REFERENCES.json`、`SOURCE_TRANSFORMS.json`、`RESTORE_VALIDATION.json`が依存・入力hash・復元範囲を示す。依存順に新しい出力先へ復元し、各段階のhashを照合する。歴史資料内の「未承認／未公開」は保存時点の文言で、上記f7503ed7へ実際に保存されたソースの存在を否定するものではない。固定bundleの本文やhashを現状説明のために書き換えていない。
+
+復元スクリプトの完了は**自作ソースの復元**であり、ゲーム・音源素材・BIOS・toolchainの配置やPreview08再現の完了ではない。過去の絶対パスは元作業場の記録なので、新環境にそのまま存在するとは扱わない。
+
+[PS入力復元の識別記録](../private/astra_native_reconstruction_checkpoint106/files/srwf-recovery/private/reconstruction-v5/mapping-inventory/INPUT_RECOVERY.json)：
+- 元PS F CHD SHA-256：`4ec1cda36f4ae69394ca8e6a54ac759737bc059dd4d3432524afdc7caeda2937`
+- 元 `SLPS_017.27`：1,269,760 bytes、SHA-256 `8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d`
+- 元 `BGM.BIN`：13,831,376 bytes、SHA-256 `300343dea35f96a1787fcd37d2880bd4553698b0cdb33307e7087cef7581b5fb`
+
+これらは原本識別用の既存記録。元PS/SSイメージと必要な生成入力を対応させる。Preview08のhashと混同しない。
+
+保存時の復元手順にはPython 3.12.14／NumPy 2.3.5、SciPy、C/C++ toolchain・binutils、固定Zig 0.16.0、必要時のlibchdr・SS参照rendererが記載されている。実際に使う版・hashは上記の再構成106手順と各source lockを照合する。ソースbundleにはそれらの実行ファイルやゲーム由来入力は含まれていない。
+
+### 切替問題で先に読む箇所
+
+- [MAIN queue gateの過去の因果記録](../private/astra_fixed1760_rr0_checkpoint/files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/DURABLE_STATUS.md)
+- [MAIN pump実装](../private/astra_fixed1760_rr0_checkpoint/files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/final/src/rr0_main_pump.c)
+- [Stopとquietの過去の切分け](../private/astra_fixed1760_rr0_checkpoint/files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/DURABLE_STATUS.md)
+- [media04の原因未確定境界](../private/astra_fixed1760_rr0_checkpoint/files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/CAUSAL_BOUNDARY.md)
+- [media05の有限結果](../private/astra_fixed1760_rr0_checkpoint/files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-05/05-no17-outcome.md)
+- [診断値の意味と適用媒体](../private/astra_fixed1760_rr0_checkpoint/files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/final/DIAGNOSTIC_PROTOCOL_DELTA.md)
+
+保存済み実装では、deferred teardownやheld/seq_closedに応じて次のqueue処理を待たせる。元OpenHead失敗経路は単純な「次回再試行」ではなくqueueをpopするため、割当失敗だけ返す変更では解決しない可能性がある。Sound TestのStopはfadeであり、Close/freeとは異なる。これらは**調査の手掛かり**で、Preview08の原因や同じコードが実際に入っている証明ではない。旧媒体の診断アドレスは、対象版のリンクmapとの一致確認が必要。
+
+## 5. Codex側の最初の到達点
+
+1. この文書とmanifestを読み、ソース・原本・配布物・必要toolchainを一覧化する。
+2. Preview08を4分割から復元し、サイズとSHA-256を照合して、変更前の基準媒体として固定する。
+3. 元のPreview08作業場や54ファイルが見つかれば、build manifestとcore/hashを照合する。見つからない場合は、保存済みソースから作る版を**新しい再構成版**と識別し、どの差分が未復元かを記録する。
+4. 対象版と環境を固定したうえで、起動から8→15、再起動から15→16を再現する。MAIN進行、旧bankのheld/closed/deferred/quiet、pending queue、load-stage、次sessionの初期化を対応させ、停止と長時間待機を区別する。
+5. 修正後はnative→native、native→custom、custom→native、custom→custom、同曲再選択、Stop→再選択を確認し、選択から発音までの実測時間を残す。
+6. SS原曲との同区間比較で音抜けを調べる。発音イベント、声部のdrop/steal、音量・音色、ループを分けて評価する。曲切替が直っただけで音質完了にしない。
+
+この整理依頼時点ではCodex実行はまだ開始していない。先に提案した再構成作業も未着手で、現在の区切りは引継ぎ準備。次の実装開始時に担当・対象版を明確にする。
+
+## 6. 続く目標と次回納品
+
+- ミオ：共通方式で扱うデータがあるとの作業報告はあるが、現在の53項目への割当・追加枠統合と実再生は未完了。既存53件を保持したNo.54–60への低コスト追加案は系統別checkpointに保存されている。
+- No.13：旧RR0／SS9の切替・解放待ちが残る。今回のcustom→custom停止と同一原因だとは決めない。
+- F全曲：正式なPS/SS曲対応、14拒否の扱い、音質・ループ、SE／ボイス共存、場面遷移、資源寿命を詰める。詳細な技術結果は[MUSIC_STATUS](MUSIC_STATUS.md)。
+- 本人の現行受取・試聴端末はAndroid。次回の成果は**CHDをZIPにまとめる**。容量制限で分割する場合もAndroidで展開できる分割ZIPとし、展開後のCHD hashを検証する。不要な結合notebookは付けない。
+- 保存場所は自作ソース・manifest・検証記録がGitHub、原本・ゲーム由来素材・改修媒体は既存の非公開Drive。今回の既存分割CHDはそのまま保存し、リンクとmanifestで整理した。
+
+引継ぎを終えたと判断する条件は、ソースの復元可能範囲、配布物の場所と識別、再現手順、未完了項目が次担当に伝わること。**不具合修正や全曲完成は今回の整理の完了条件とは別**。
