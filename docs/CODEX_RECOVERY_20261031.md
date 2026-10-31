@@ -611,3 +611,27 @@ and is not a fix or a subjective fidelity judgement. The private comparison
 report SHA-256 is
 `4213a6162096b309cf8c68fafb8cd9f5130d0c736bd212f9899dfc2432e43839`.
 Source media, generated references and audio captures remain private.
+
+## User confirmation and intermittent fade noise
+
+The user confirmed that the No.10 high-frequency balance description is
+consistent with what they hear. They additionally report that choosing another
+song without stopping the current one can produce an intermittent unusual
+sound during the fade-out. No particular transition or exact sound character
+was specified. The currently distributed evidence22 trial is the working
+interpretation; the user's report is not proof of a specific code path or of
+the earlier Preview08 freeze having the same cause.
+
+An existing 44.1 kHz stereo AAC capture of the evidence22 No.4→No.10 request
+was reviewed as a bounded signal check. Its decoded PCM WAV SHA-256 is
+`73b9498acbaebeedf3422081ff5fa2a25c077fee99c5555cfe06311952845f8b`.
+The request was made around 30 seconds
+into that recording. Its half-second overall RMS changed from approximately
+0.0451 at 30.0 s to 0.0156 at 30.5 s, 0.0023 at 31.0 s and 0.0006 at
+31.5 s; No.10 aligns from approximately 37.14 s. These figures only show the
+observed fade and subsequent silence/loading interval in this one capture.
+They do not establish whether the intermittent noise occurred or was audible.
+The saved source services the original native ramp and mirrors its volume to
+the custom player, but fade, voice ownership, pending register writes and VAB
+retirement still require actual transition-specific investigation. Do not
+declare a fade fix or attribute this report to any one mechanism yet.
