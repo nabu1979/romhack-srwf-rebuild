@@ -80,7 +80,7 @@ def main():
         raise ValueError("build records or candidate mapping differ from reviewed profile")
     if profile != "preview7" and manifest["phrase_report_sha256"] != profiles.PHRASE_REPORT_HASH:
         raise ValueError("phrase-evidence identity mismatch")
-    if profile in ("short38-eon", "short41-eon"):
+    if profile in ("short38-eon", "short41-eon", "short42-eon"):
         if args.short_report is None or digest(args.short_report.read_bytes()) != profiles.SHORT_REPORT_HASH or manifest["short_report_sha256"] != profiles.SHORT_REPORT_HASH:
             raise ValueError("short phrase report identity mismatch")
     core = (build / "FCORE.BIN").read_bytes()

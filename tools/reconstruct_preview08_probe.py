@@ -34,6 +34,10 @@ SHORT38_PAIRS = {**SHORT_PAIRS, 19: 19, 23: 23, 26: 26, 29: 33, 32: 36}
 # These three have only limited phrase evidence and remain diagnostic candidates.
 SHORT41_NEW = {16: 16, 21: 21, 34: 38}
 SHORT41_PAIRS = {**SHORT38_PAIRS, **SHORT41_NEW}
+# No.49: limited two-channel phrase evidence plus a separate audio comparison;
+# SS46 uses the same explicit experimental bus4 policy as other diagnostic rows.
+SHORT42_NEW = {42: 46}
+SHORT42_PAIRS = {**SHORT41_PAIRS, **SHORT42_NEW}
 EFFECT_RECORDS = set(EFFECT_PAIRS.values()) - set(EVIDENCE_PAIRS.values())
 EFFECT_POLICIES = ("live_bus4_binary_native_eon_diagnostic_v1",
                    "live_bus4_dry_control_diagnostic_v1")
@@ -58,6 +62,7 @@ PROFILES = {
     "short33-eon": SHORT_PAIRS,
     "short38-eon": SHORT38_PAIRS,
     "short41-eon": SHORT41_PAIRS,
+    "short42-eon": SHORT42_PAIRS,
 }
 
 
@@ -139,7 +144,7 @@ def main():
     pairs = PROFILES[args.profile]
     effects = effect_records(args.profile)
     short_hash = None
-    if args.profile in ("short38-eon", "short41-eon"):
+    if args.profile in ("short38-eon", "short41-eon", "short42-eon"):
         if args.short_report is None:
             ap.error("short38-eon requires --short-report")
         short_data = args.short_report.read_bytes()
@@ -163,7 +168,7 @@ def main():
         ties = short["actual"]["29"]
         if len(ties) < 2 or ties[0]["ss_index"] != 33 or ties[1]["ss_index"] != 60 or ties[0]["ss_payload_sha256"] != ties[1]["ss_payload_sha256"]:
             raise ValueError("expected SS33/SS60 same-payload ambiguity missing")
-        if args.profile == "short41-eon":
+        if args.profile in ("short41-eon", "short42-eon"):
             for ps, ss in SHORT41_NEW.items():
                 candidates = short["actual"][str(ps)]
                 best = candidates[0]
@@ -175,6 +180,17 @@ def main():
                                and row["ss_payload_sha256"] != best["ss_payload_sha256"]
                                for row in candidates[1:])):
                     raise ValueError(f"unsupported limited diagnostic candidate: {ps} -> {ss}")
+        if args.profile == "short42-eon":
+            candidates = short["actual"]["42"]
+            best = candidates[0]
+            if (best["ss_index"] != 46 or best["coherent_notes"] < 45 or best["longest_run"] < 20
+                    or best["ps_channels"] < 2 or best["ps_time_fraction"] < 0.25
+                    or any(row.get("ss_index") == 46 for row in short["reverse_pitch_control"]["42"])
+                    or any("status" in row for row in candidates)
+                    or any(row["coherent_notes"] * 2 >= best["coherent_notes"]
+                           and row["ss_payload_sha256"] != best["ss_payload_sha256"]
+                           for row in candidates[1:])):
+                raise ValueError("unsupported limited diagnostic candidate: 42 -> 46")
         short_hash = digest(short_data)
     RECORDS = tuple(sorted(set(pairs.values())))
     if args.profile != "preview7":
@@ -191,22 +207,29 @@ def main():
         allowed_labels = {"strong_structurally_distributed_correspondence",
                           "long_phrase_shortlist_incomplete_structure"}
         for ps, ss in pairs.items():
-            if args.profile in ("short38-eon", "short41-eon") and ps in (19, 23, 26, 29, 32):
+            if args.profile in ("short38-eon", "short41-eon", "short42-eon") and ps in (19, 23, 26, 29, 32):
                 continue  # Explicitly checked against the separate eight-note report above.
-            if args.profile == "short41-eon" and ps in SHORT41_NEW:
+            if args.profile in ("short41-eon", "short42-eon") and ps in SHORT41_NEW:
                 if (rows[ps]["best_indices"] != [ss] or octave_rows[ps]["best_indices"] != [ss]
                         or rows[ps]["label"] != "limited_or_conflicting_long_phrase"
                         or octave_rows[ps]["label"] != "limited_or_conflicting_long_phrase"):
                     raise ValueError(f"unexpected limited phrase candidate: {ps} -> {ss}")
                 continue
-            if args.profile in ("octave32-eon", "short33-eon", "short38-eon", "short41-eon") and ps in (20, 47):
+            if args.profile == "short42-eon" and ps in SHORT42_NEW:
+                if (rows[ps]["best_indices"] != [ss] or octave_rows[ps]["best_indices"] != [ss]
+                        or rows[ps]["label"] != "limited_or_conflicting_long_phrase"
+                        or octave_rows[ps]["label"] != "limited_or_conflicting_long_phrase"
+                        or ss not in effects):
+                    raise ValueError(f"unexpected bus4 diagnostic candidate: {ps} -> {ss}")
+                continue
+            if args.profile in ("octave32-eon", "short33-eon", "short38-eon", "short41-eon", "short42-eon") and ps in (20, 47):
                 octave = octave_rows[ps]
                 if (ss in REFUSED_RECORDS or rows[ps]["best_indices"] != [ss]
                         or rows[ps]["label"] != "limited_or_conflicting_long_phrase"
                         or octave["best_indices"] != [ss] or octave["label"] not in allowed_labels):
                     raise ValueError(f"unsupported octave-tolerant candidate: {ps} -> {ss}")
                 continue
-            if args.profile in ("short33-eon", "short38-eon", "short41-eon") and ps == 52:
+            if args.profile in ("short33-eon", "short38-eon", "short41-eon", "short42-eon") and ps == 52:
                 row, octave = rows[ps], octave_rows[ps]
                 candidate = row["candidates"][0]
                 coverage = candidate["ps_coverage"]
@@ -229,7 +252,7 @@ def main():
         stale_overlay_sha = digest(stale_overlay.read_bytes())
         if stale_overlay_sha != OVERLAY_SHA:
             raise ValueError('unexpected stale-voice overlay identity')
-    if args.profile in ("short38-eon", "short41-eon"):
+    if args.profile in ("short38-eon", "short41-eon", "short42-eon"):
         cache = workspace / "srwf-recovery/private/reconstruction-v5/canonical-candidate-v3/cache"
         for name in ("first.sfsc", "steady.sfsc", "samples.adpcm", "staged.vh", "stream-profile.json"):
             if (cache / "record-33" / name).read_bytes() != (cache / "record-60" / name).read_bytes():
@@ -395,7 +418,7 @@ def main():
                    "LFO need further evidence before acceptance.",
                    "Octave-tolerant and short multi-channel additions remain candidate mappings.",
                    "Eight-note matches and the SS33/60 distinction remain experimental.",
-                   "Effect profiles explicitly permit eight non-canonical diagnostic buses; "
+                   f"This profile permits {len(effects)} non-canonical diagnostic buses; "
                    "neither policy reproduces the independent Saturn DSP."],
     }
     (out / "reconstruction-seven-report.json").write_text(json.dumps(report, indent=2) + "\n")

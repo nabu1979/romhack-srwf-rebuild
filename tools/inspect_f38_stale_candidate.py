@@ -30,7 +30,7 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def fields(raw, core, baseline=False, f22=False, f41=False):
+def fields(raw, core, baseline=False, f22=False, f41=False, f42=False):
     if raw[:4] != b'DUCC' or struct.unpack_from('<I', raw, 4)[0] != 92:
         raise ValueError('unexpected state format')
     kind, compressed, length, offset = struct.unpack_from('<4I', raw, 200)
@@ -58,9 +58,9 @@ def fields(raw, core, baseline=False, f22=False, f41=False):
             raise ValueError('address outside 8 MiB RAM')
         return struct.unpack_from(fmt, data, ram + off)
 
-    if sum((baseline, f22, f41)) > 1:
+    if sum((baseline, f22, f41, f42)) > 1:
         raise ValueError('select a single core layout')
-    delta = 0x70 if baseline else (0xfd0a0 if f22 else (-0x30550 if f41 else 0))
+    delta = 0x70 if baseline else (0xfd0a0 if f22 else (-0x30550 if f41 else (-0x32b20 if f42 else 0)))
     s = at(0x8046bdd0 - delta, '<7I4B')
     trial_fault, active = at(0x8046ef54 - delta, '<II')
     return {'ticks': s[0], 'source_steps': s[1], 'record': s[5], 'initialized': s[7],

@@ -1,0 +1,26 @@
+{
+  "schema": "srwf-codex-drive-delivery-v1",
+  "recorded_at_utc": "2026-10-31",
+  "name": "SRWF_F_SS_CANDIDATE42_TRIAL01",
+  "scope": "Experimental 42-candidate reconstruction; distinct from Preview08 and the distributed evidence22 build. Not a full-F release or proven freeze fix.",
+  "folder": "https://drive.google.com/drive/folders/1hAWYu3fKoarjhxe4nhbB4DJm8jvRSer0",
+  "format": "Standard four-volume split ZIP, .z01/.z02/.z03/.zip; save all parts together and open .zip in an Android app that supports split ZIP, such as ZArchiver.",
+  "parts": [
+    {"name": "SRWF_F_SS_CANDIDATE42_TRIAL01.z01", "id": "1JrrX5G-xDvxUmMg3iKCSQKlZRfU8x2qu", "size": 94371840, "local_sha256": "5521b40021925d501e6da24b719cac070f6c784b69a2761e55bea4a75d7c0b87"},
+    {"name": "SRWF_F_SS_CANDIDATE42_TRIAL01.z02", "id": "1TtPoQ5uEWLummJZMn6cs-lFKKmF9MVJB", "size": 94371840, "local_sha256": "a7cf22100f31658f59c747290ffebdf455117b40b811ca41dfbb3f76b8217016"},
+    {"name": "SRWF_F_SS_CANDIDATE42_TRIAL01.z03", "id": "1xoOJzlfnfgp-wOmGXt1WfGVlzLX7VSCi", "size": 94371840, "local_sha256": "82cf2aeeb69cc2e23527db3960ef137672153182f2364532f6ed7b768bbbebb8"},
+    {"name": "SRWF_F_SS_CANDIDATE42_TRIAL01.zip", "id": "1LF-6gKg-zjC3TfqpbESDlBSaPVE_Tbpk", "size": 43070370, "local_sha256": "d0f0649303df9839688f1c3c58f187621bfbf9b1aee71d9b6d81d21ecd3a2ac7"}
+  ],
+  "instructions_id": "11V2iFw6oxOxb7x_x1iC0s_IMHcKmSe6z",
+  "chd_sha256": "cdaf7509e734cd74c48c346d119717fc9a8f16b391de40635c7ddd267d8b75e4",
+  "raw_image_sha256": "33ba794e628e300f2d8cd3bd2913c40a0dd6a13f1edf53d57d17167a776e455a",
+  "bound_core_sha256": "3eb123e9f7b8c35c8225e4b32a790a770656494a46f1340a1325b2b7a65fdbad",
+  "checks": {
+    "drive": "All four part names, sizes and parent folder were verified through Drive metadata. Remote byte hashes were not returned by the connector.",
+    "local_split": "Libarchive read all four volumes sequentially and reproduced the CHD SHA-256; Android extraction was not directly tested.",
+    "chd": "chdman verify passed; the source raw image passed full sector readback.",
+    "runtime": "One No.49 PC DuckStation playback reached record46 with no player/trial fault and was recorded; No.20/27/39 were checked in the separate 41-candidate diagnostic. Other mappings and transitions remain unaccepted."
+  },
+  "limits": ["Nine non-canonical SS effect buses use an experimental binary EON policy.", "Some mappings remain provisional.", "Reported freezes, intermittent fade noise, missing parts and game-speed reduction are not proven resolved."],
+  "future_user_file_exchange": "Google Drive"
+}

@@ -1064,3 +1064,62 @@ they do not establish that those registrations are the correct counterparts
 of the original PS songs, nor do AAC captures establish audio fidelity or
 absence of missing notes. No full transition, Android or all-F acceptance is
 implied; this private image is not a distributed trial.
+
+## No.49 candidate and further original-audio comparison
+
+The same private 41-candidate medium leaves Sound Test No.5, 6, 7, 30, 35,
+45 and 49 on the original PS playback path. A PC DuckStation run selected and
+recorded those seven original tracks; saved observations show the custom player
+unbound and trial fault zero. The UI displayed No.49 「増援部隊出現」. Its PS
+archive42 has a limited long-phrase best candidate SS46 in both strict and
+octave-tolerant reports; the eight-note analysis found 49 coherent notes over
+two PS channels, longest run 25, with 24 notes for the next distinct candidate
+SS62. The saved reverse-pitch control has no SS46 result.
+
+For the original PS No.49 capture, the first eight seconds of ten isolated SS
+references were searched with one shift, no time warp. SS46 ranked first:
+envelope/chroma 0.9894/0.7476, combined objective 0.8685; SS62 scored 0.7306.
+Among those ten, SS1 was next at 0.7862. This is supporting evidence for
+PS42→SS46, not a complete 65-way identification or subjective audio verdict.
+PS loading/fades, AAC, timing and arrangement affect the comparison.
+
+The same comparison gave first-place SS0, 0, 27, 3, 27 and 43 for No.5, 6,
+7, 30, 35 and 45 respectively. Several disagree with the weak sequence-based
+best candidate or have close competitors, so no new mapping is adopted for
+those six on this evidence. [`compare_f_remaining_audio.py`](../tools/compare_f_remaining_audio.py)
+checks all seven private states, media/capture/reference hashes and repeats
+the limited comparison without exporting game data or audio.
+
+`short42-eon` adds only PS42→SS46 to `short41-eon`, guarded by both phrase
+reports and the verified diagnostic effect-pair report. SS46 is one of the
+original canonical refusals: this uses an experimental binary bus4-to-EON
+policy, not independent Saturn DSP emulation or canonical admission. Four
+other refused SS records remain outside this diagnostic. The private unbound
+core SHA-256 is
+`6bf1c4176fb92e3836c316dc6425ed635f6a34cf4037325b0cb0ea512c050cab`,
+and the sector-readback-verified raw image SHA-256 is
+`33ba794e628e300f2d8cd3bd2913c40a0dd6a13f1edf53d57d17167a776e455a`.
+The corresponding bound core SHA-256 is
+`3eb123e9f7b8c35c8225e4b32a790a770656494a46f1340a1325b2b7a65fdbad`.
+This is a separate diagnostic, not a completed release of F.
+
+The 42-candidate image was subsequently cold-booted in PC DuckStation with
+8 MiB and CPU overclock disabled. In one Sound Test run, No.49 reached record46,
+bound, with player/trial faults zero. An approximately 30-second AAC capture
+was compared with the isolated SS46 reference: shift-only eight-second
+envelope/chroma scores were 0.9928/0.8856. The comparison supports that the
+selected SS material played; this does not accept full sound or effect fidelity.
+[`inspect_f42_no49.py`](../tools/inspect_f42_no49.py) verifies the identities,
+state, core windows and comparison. The first navigation attempt accidentally
+entered a new game; it was discarded, and this observation comes from the
+subsequent confirmed Sound Test run.
+
+An explicitly experimental audition package
+`SRWF_F_SS_CANDIDATE42_TRIAL01` was delivered to Drive. Its exact file IDs,
+hashes, Android split-ZIP instructions and limitations are recorded in
+[`candidate42-trial01-drive.json`](../manifests/candidate42-trial01-drive.json).
+The CHD passed `chdman verify`, the original diagnostic image passed sector
+readback, and libarchive reproduced the CHD hash from all four ZIP volumes.
+Drive metadata confirmed each part's name, size and parent; it did not return
+remote byte hashes. Android extraction was not directly tested. No claim is
+made that this resolves the user's earlier freezes or intermittent fade noise.
