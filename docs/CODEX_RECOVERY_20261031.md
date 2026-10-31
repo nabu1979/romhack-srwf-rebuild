@@ -1048,6 +1048,19 @@ The private raw medium was fully sector-readback verified and has SHA-256
 `53e777f1a3a9ed591f9e3be0a9441ea6c1dcb9122f6aa32a23c9a007a703ca4a`;
 the bound core is
 `94cc9c2e406d7ade124ca2f2b6a54820362c4d9e4d4b3d5fd46c657df9472f0a`.
-The linked SoundSelect label hook passed 14 synthetic MIPS cases. No actual
-playback, audio acceptance, full transition test or all-F completion is implied;
-the private image is not a distributed trial.
+The linked SoundSelect label hook passed 14 synthetic MIPS cases. The private
+image was then cold-booted in PC DuckStation with 8 MiB and CPU overclock
+disabled. In one continuous Sound Test sequence No.20 「空飛ぶマジンガーZ」,
+No.27 「復活のイデオン」 and No.39 「力と技」 each reached SS records 16,
+21 and 38 respectively, with bound=1 and both player and trial faults zero.
+Each was recorded for approximately 19 seconds. A shift-only comparison of
+the first eight seconds of each isolated SS reference against its corresponding
+capture gave envelope/chroma scores 0.9983/0.9175, 0.8021/0.8828 and
+0.9943/0.8707. Each selected reference scored higher than the other two in
+this limited three-way comparison. [`inspect_f41_new_songs.py`](../tools/inspect_f41_new_songs.py)
+verifies the private states, core, captures, reference identities and the
+comparison. These results confirm playback of the selected SS recordings;
+they do not establish that those registrations are the correct counterparts
+of the original PS songs, nor do AAC captures establish audio fidelity or
+absence of missing notes. No full transition, Android or all-F acceptance is
+implied; this private image is not a distributed trial.
