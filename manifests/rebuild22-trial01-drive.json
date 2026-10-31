@@ -1,0 +1,43 @@
+{
+  "schema": "srwf-codex-drive-delivery-v1",
+  "recorded_at_utc": "2026-10-31",
+  "name": "SRWF_F_SS_REBUILD22_TRIAL01",
+  "scope": "Source-reconstructed evidence22 audition, distinct from Preview08; not a freeze fix or full-song release.",
+  "folder": "https://drive.google.com/drive/folders/1hAWYu3fKoarjhxe4nhbB4DJm8jvRSer0",
+  "format": "Standard four-volume split ZIP, .z01/.z02/.z03/.zip; extract .zip with a multi-volume-capable Android app.",
+  "parts": [
+    {
+      "name": "SRWF_F_SS_REBUILD22_TRIAL01.z01",
+      "id": "1HRTJADcUEKWwnPSQt1Amf0SdQmw2RFu6",
+      "size": 94371840,
+      "local_sha256": "52953cf367a7c7c20009e774ee0e75bdf7afac5c29143f08ab9f1cebf0933fd2"
+    },
+    {
+      "name": "SRWF_F_SS_REBUILD22_TRIAL01.z02",
+      "id": "1YJcQE8qrqI4Lkgly4cTC8J-gSBdlpNl7",
+      "size": 94371840,
+      "local_sha256": "7db10bb3aefd9523704270decf19da9a6c8bbab9402a1eeb6f5a41ded93acf9f"
+    },
+    {
+      "name": "SRWF_F_SS_REBUILD22_TRIAL01.z03",
+      "id": "1e6psyZe2sLMpoYtCV857CCvqoHx6obOY",
+      "size": 94371840,
+      "local_sha256": "2c125004d1089f7b4fc5785735f646bfddda8e52a1227543426892ad64fc8562"
+    },
+    {
+      "name": "SRWF_F_SS_REBUILD22_TRIAL01.zip",
+      "id": "1C63QMRxKMl-N_gCZuZSv7-c3n5vgJYXt",
+      "size": 43566704,
+      "local_sha256": "0a67f4b38f4e6d545a3759df7f7b5f75c444a6179030cc915e494a3324adecb9"
+    }
+  ],
+  "instructions_id": "1vgpCTvcm_CO68mqbyeAdN4WeYsL09P73",
+  "chd_sha256": "f688877702105947845e3c026eec8e2d487c06d5a3739a06c22a881d02423e8a",
+  "checks": {
+    "drive": "Upload successful; each Drive file name, size and parent verified. Full remote-byte hash comparison was not available in this session.",
+    "local_split": "Libarchive sequentially read all four volumes, recovered all three entries, and produced the exact expected CHD SHA-256. Android device extraction not directly tested.",
+    "known_tool_limit": "Info-ZIP 3.0 `zip -s 0` produced a truncated rejoined archive; do not use that method. Libarchive sequential multi-volume reading did succeed.",
+    "chd": "chdman verification passed; extracting the CHD reproduced the exact diagnostic BIN and track/index geometry."
+  },
+  "future_user_file_exchange": "Google Drive"
+}

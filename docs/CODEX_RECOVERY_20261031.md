@@ -1,0 +1,540 @@
+# Codex recovery and Preview08 investigation — 2026-10-31
+
+This is a work record, not a repair or acceptance report. The distribution
+baseline is Preview08, not a build claimed to come from the saved source.
+
+## Identity and recovered inputs
+
+- Repository checkout: `443f9b0` (handoff); the source checkpoint `f7503ed`
+  is not a proven Preview08 source match.
+- The four Drive parts were downloaded and concatenated in manifest order.
+  The resulting 327,087,748-byte CHD has SHA-256
+  `7321679d732d6ba51f4dd45abe125f18a466ab5c6e68e7805bf160a34c562d29`.
+  This independently confirms the previously recorded joined hash.
+- Preview08's ISO directory identifies `FCORE.BIN` (608,256 bytes, SHA-256
+  `f9a51778a7c4604a4ca8d199dde5b071a4ab72d04f199cae6600317ed99a3011`)
+  and `SRWFMOD.EXE` (38,912 bytes, SHA-256
+  `addfe735eb83fa338b69d86bacf086af7b904ae59294a1cd6f15856e8954d0c1`).
+  Neither hash was found in the checked-out repository. `SYSTEM.CNF` boots
+  the wrapper. The original `SLPS_017.27` remains byte-identical; the Preview08
+  `BGM.BIN` is 13,102,252 bytes and SHA-256
+  `180b3a6715dd888397b804967b1e0b5423c9249b102eb5745ab07ff117179665`.
+  These component identities do not supply a matching link map or source.
+- The PS and SS originals were recovered from their Drive byte-split ZIPs;
+  ZIP CRC checks passed. Their CHD SHA-256 values matched the existing manifest:
+  PS `4ec1cda36f4ae69394ca8e6a54ac759737bc059dd4d3432524afdc7caeda2937`,
+  SS `221f113e260f0ef443184461d2b6f65255dd92f88c809af55ce3423b71f25e6b`.
+  Both raw images and the four required extracted PS/SS files also matched
+  the identities in `profiles/local-build.json`.
+
+## Source recovery
+
+The hash-checked 33 -> 106 -> family -> effect -> fixed1760/RR0 source restore
+completed, ending with 863 restored paths. The fixed checkpoint's restore,
+focused host, and merged source/host tests passed, including its sanitized host
+variants; leak sanitizer was not run. These tests are not gameplay or audio.
+
+Using the verified SS originals, Python 3.12.14 and NumPy 2.3.5, the frozen
+**new candidate** recovery passed: all 1,186 final record files matched
+authority `2dd3eeb16d760df89f6ec44a3d83c34d2bebd87aefbfb52acd5c7a0b1ece56ab`.
+The historical converter returned its documented whole-record mismatch; the
+recovery runner handled only that known boundary, canonicalized 51 report
+orderings and independently verified the final authority. This is not recovery
+of the missing old unpublished set or Preview08's later 54-file package.
+
+Zig 0.16.0 was checked against binary SHA-256
+`2317bbb91798556d9d0f38aabdac23db83f0979b25f767259ae474546724087c`.
+The saved native replay built full65, compact31 and compact32 with the recorded
+resident identities and 31 generic objects matching full65. This does not prove
+that any of those cores is Preview08, or that they pass the game or sound test.
+
+### Seven Preview08 sample identities recovered
+
+The verified original executable's Sound Test routing tables identify the
+logical and archive entries below. Comparing each changed Preview08 archive
+extent's sample bytes to all available regenerated candidate sample files
+yielded exactly the listed match in each case:
+
+| Sound Test No. | Logical ID | PS archive entry | Matching candidate sample |
+| --- | ---: | ---: | ---: |
+| 8 | 6 | 6 | record 6 |
+| 15 | 8 | 8 | record 8 |
+| 16 | 7 | 7 | record 7 |
+| 17 | 17 | 17 | record 17 |
+| 19 | 15 | 15 | record 15 |
+| 47 | 47 | 43 | record 47 |
+| 53 | 58 | 54 | record 58 |
+
+The full sample byte strings and staged bank headers matched. Repacking the
+verified original PS archive with these seven mappings, the regenerated banks,
+and the saved 4-byte-alignment repacker yielded **all 13,102,252 bytes of the
+Preview08 BGM.BIN exactly**, SHA-256
+`180b3a6715dd888397b804967b1e0b5423c9249b102eb5745ab07ff117179665`.
+That includes its index and each unchanged original entry. The BGM archive's
+small SEQ marker is a dispatch marker; equality does not prove the resident
+score streams, profiles, runtime core or build settings match. Nor does it
+independently prove the original song titles.
+
+The reproducible component reconstruction entry point is
+[`reconstruct_preview08_seven.py`](../tools/reconstruct_preview08_seven.py).
+It verifies the regenerated archive and links the older family driver against
+the seven identified records. Its unbound 557,056-byte core has SHA-256
+`fe7f117e74490903205d76f507ae48d3eeff20329881e2323ab7336e2717a564`;
+after binding the index it is
+`80fac2044adaecd9c73f5c68be958cf4b805091e0ae0b87eba34e3ad26d6e1fe`.
+Both differ from Preview08's 608,256-byte bound core. The selected source has
+19 native scalar hooks; it must not be represented as the later RR0/MAIN-pump
+implementation or as a fix. The build was repeated independently with identical
+component hashes.
+
+An internal diagnostic BIN assembled from this distinct core and the verified
+original raw image has SHA-256
+`8b81e8af7ab3ff85a33cb8bafc339ef41d6fbb5d2b71dc0ed56dcea759f84430`.
+Its planned sectors were validated and the entire emitted image was reread
+against the plan. The exact wrapper/payload passed the inherited 19-case loader
+instruction model, with BIOS I/O, CRC and native init stubbed. That is not a
+gameplay test. The diagnostic is private, not a new distribution or fix.
+
+## Initial bounded Preview08 observation
+
+One exploratory run used normal DuckStation Linux `0.1-12442-gdd4a0eb77`,
+the verified Preview08 CHD, SCPH7000 BIOS SHA-256
+`e900504d1755f021f861b82c8258c5e6658c7b592f800cccd91f5d32ea380d28`,
+8 MiB RAM and CPU overclock disabled (100%). It used software graphics and a
+Null audio backend in Xvfb; Fast Boot was enabled for the initial launch, and
+the attract demo occurred before entering the title menu. No savestate was
+loaded. The host logged missed CD sectors during this run.
+
+No.8 was selected and Play requested; then No.15 was selected and Play
+requested once. At about 44 seconds after the No.15 request the cursor moved
+from Play to Stop on a Right input, so this run did not demonstrate a frozen UI.
+An approximately 21-second internal audio capture after this interval had
+nonzero samples (mean -18.5 dBFS, peak -2.1 dBFS), but neither its tune nor
+successful No.8/15 binding has been independently established. Therefore this
+is neither a verified successful custom-to-custom transition nor a refutation
+of the user's report. The screenshot and private capture are local working
+evidence, not source or a user-facing deliverable.
+
+A second exploratory run used the emulator's Restart Game action, then normal
+title/options navigation. No.15 Play was requested at 03:25:07 UTC, followed
+by No.16 Play at 03:25:35 UTC. At 03:26:18 a Right input moved the highlight
+from Play to Stop. Internal audio was captured continuously across the requests;
+it contains nonzero audio before and after the second request. A further restart
+and standalone No.16 Play produced an independent reference capture. After
+decoding both captures to mono 11,025 Hz, four 3-second reference windows at
+30, 35, 40 and 45 seconds matched consecutive post-switch windows at 48.974,
+53.974, 58.974 and 63.974 seconds with normalized waveform correlations of
+0.858, 0.953, 0.937 and 0.859 respectively. The strongest pre-switch matches
+for those same windows were at most 0.189. This supports actual transition to
+the audio produced by the standalone No.16 request in this one trial, not merely
+continued No.15 audio. It does not establish source-song fidelity or observe
+custom-session/bank state. Both later runs were emulator restarts, not
+independently documented cold process launches. Video and audio settings
+differed from the user's Android setup; the user's observations remain valid and
+their exact wait durations and actions are not known here.
+
+No diagnosis follows from old media05 counter addresses without demonstrating
+that the Preview08 map matches. Preserve the user's reports and distinguish
+guest progress, queue/bank state, and actual audio on a properly instrumented
+target. The `54-file` later source package and matching Preview08 build manifest
+and map remain unlocated; finding them is still the preferred repair route.
+The user reported no other known location for that source package. Continue
+from the recovered source as a separately identified reconstruction.
+Until then, treat any source-built medium as a separately named reconstruction.
+Do not distribute it as Preview08 or as a fix without the transition matrix,
+timings, and separate fidelity checks described in `CODEX_HANDOFF.md`.
+
+The later saved diagnostic implementation was also linked against the seven
+recovered records, with explicit run ID 1, using
+[`reconstruct_preview08_probe.py`](../tools/reconstruct_preview08_probe.py).
+Its unbound core is 608,256 bytes, SHA-256
+`b934925e0898380ced48b1f2edb8bc1b6a5103fe8229b82b7b69d74189204fae`.
+After binding the recovered index, SHA-256 is
+`97a8f568d05d4303a74dea28aa086b33b57a1a053f199f15f6b6eb2fc5ea1fa4`;
+it does not match Preview08. All 35 planned native hook addresses and original
+preimages match the ordered Preview08 wrapper entries, but only three
+replacement words match; relocated targets and other differences remain.
+An independently repeated build produced the same unbound core hash.
+
+The unmodified historical converter initially rejected the regenerated
+candidate's path-specific descriptor references. A bounded in-memory adapter
+checked the old and restored record-9 inputs byte for byte and changed exactly
+four descriptor path strings before invoking the original conversion. The
+canonical candidate and saved scripts were not edited; the adapter is part of
+the reproducible entry point. Inherited `compact9` and single-record labels in
+historical reports do not describe this seven-record build.
+
+The later-core private BIN was sector-planned, independently validated and
+fully reread, SHA-256
+`fd17d78cdd3988cf913c7b228b5a5ab8f40cc1b5dba40b9678d30522a8fd175c`.
+Its bound core and exact wrapper passed the inherited 19-case loader instruction
+model with BIOS, CRC and native init stubbed. It is a diagnostic, not a fix or
+a distribution. The current seven-record builders do not yet assemble the
+entire final media end to end from a single command.
+
+In one fast-boot/attract-demo run in the same DuckStation/Xvfb environment,
+No.8 Play was requested at 04:10:56 UTC and No.15 Play at 04:11:28. At 04:11:45
+the new core's own probe showed frame 13917, blocked count 260, current
+`generic_pending=0`, and a historical last-blocked frame 13349 with
+`generic_pending=2`. At 04:11:56 it showed frame 14503, blocked count still
+260, current pending 0, and error count 0; both latest probes had stable even
+sequences and the expected phase tag. A later Right input moved the UI from
+Play to Stop. The debugger briefly paused the guest for these reads.
+
+Four 3-second windows at 20, 25, 30 and 34 seconds of the Preview08 standalone
+No.15-request capture matched the new diagnostic's post-switch audio at
+57.381, 62.380, 67.380 and 71.380 seconds, with normalized correlations 0.897,
+0.958, 0.936 and 0.939; pre-switch maxima were at most 0.144. This supports
+the same No.15-request audio and continued MAIN/UI progress for this one
+transition only. No.8's audio, other transition directions, loops, game
+coexistence, loading latency, and sound fidelity are not accepted here.
+
+## Preview08 MAIN-hook correspondence
+
+The Preview08 `SRWFMOD.EXE` contains a table of 36 original-EXE preimage,
+replacement tuples, including the SetMem8 tuple. Each preimage was checked
+against the verified original `SLPS_017.27`. The entries for `0x80054308` and
+`0x8005430c` replace the original callback prologue with a jump to `0x80219ff0`
+and a delay-slot NOP. At that target, the 264-byte Preview08 core sequence
+matches the separately assembled saved `main-pump-03/queue-gate/src/rr0_main_pump.S`
+word for word except its three `jal` relocation fields. Those three resolve to
+one shared service target, the original callback trampoline, and the same
+service target respectively. The saved wrapper branches on the service return
+to skip or dispatch the native callback. This establishes the wrapper's
+structural correspondence, not the identity of the linked service function,
+queue state, counters, full link map, or cause of the user's report. Do not use
+the old media05 diagnostic addresses without further binding to this core.
+
+The wrapper's service call resolves to `0x80219970`. Compiling the saved
+`native-switch-04/final/src/rr0_main_pump.c` with the pinned Zig and saved
+flags yielded 1,652 bytes whose non-relocated instructions all match the
+Preview08 core there. The 50 MIPS relocations also preserve their opcode and
+register bits; repeated calls to each named external resolve consistently.
+This is strong code correspondence, not a complete proof that all linked
+callees are identical. The linked HI16/LO16 references identify MAIN counters
+at `0x80294710`, `rmp_latest` at `0x8029472c` and `rmp_last_blocked` at
+`0x8029476c`. The running guest's service first 16 bytes matched the extracted
+Preview08 core before using these addresses. The probe layout and sequence/tag
+rules are in the saved `rr0_main_probe.h`; unrelated media05 addresses remain
+inapplicable.
+
+An additional fast-boot/attract-demo run used the same environment and a GDB
+connection which briefly pauses the guest on connect and resumes it on the last
+disconnect. After No.8 Play, a bounded own-counter read at 03:59:36 UTC showed
+MAIN frame 14619, blocked count 271, current `generic_pending=0`, and a
+historical last-blocked `generic_pending=2` at frame 14141. After No.15 Play at
+03:59:50, the 03:59:58 read showed frame 15589, blocked count 368, current
+`generic_pending=0`, and last-blocked frame 15515 with `generic_pending=2`.
+The next read at 04:00:05 showed frame 15986, blocked count still 368 and
+current `generic_pending=0`. Both latest snapshots had even sequence values,
+the expected phase tag, native_busy=1, and zero error count. These observations
+show a historical block followed by MAIN progress and a cleared pending value
+in this particular run. They do not identify the cleared command, establish
+the next song's binding, or explain the user's failure. The debugger pauses
+also mean this run is not a timing measurement.
+
+## Internal source-built seven-record diagnostic
+
+The private raw BIN identified above was fast-booted in the same Linux
+DuckStation/Xvfb setup. After the title/options route, No.8 Play was requested
+at 03:48:04 UTC, then No.15 Play at 03:48:35. At 03:49:18 a Right input moved
+the highlight from Play to Stop. Audio was captured across the transition.
+Four 3-second windows at 20, 25, 30 and 34 seconds in the earlier Preview08
+standalone No.15 capture matched the diagnostic post-switch capture at 55.240,
+60.241, 65.241 and 69.241 seconds with normalized waveform correlations
+0.835, 0.978, 0.990 and 0.974; maxima before the switch were at most 0.156.
+Thus this particular diagnostic transition produced the same No.15-request
+audio, and the UI remained responsive. No.8's audio and the broader transition
+matrix have not been independently verified. This older-core medium has no
+identified Preview08 lifecycle fix and is not ready for distribution.
+
+## F-wide work after the user's direction to move forward
+
+The full long-phrase evidence report was freshly regenerated from the verified
+PS and SS originals. Its SHA-256 matches the saved report identity
+`0ea4bbb571e022157ca67a741dfb422e32071890913111958b00a6162717d399`;
+all 454 witnesses were re-audited. The 22 phrase tests and 15 earlier inventory
+tests passed after regenerating the deliberately omitted report files. Their
+initial runs each had one missing-report error; those errors were not treated
+as passes. The evidence has 12 strong/distributed, 19 long-phrase/partial,
+14 limited/conflicting, one identical-payload tie and 14 no-distinctive-phrase
+PS rows. It is composition evidence, not completed audio or voice coverage.
+
+The `evidence22` diagnostic profile stages the 22 single-best strong or partial
+phrase candidates whose SS banks pass the existing admission rule. This is an
+internal candidate set, not a declaration that all 22 are formally matched or
+sound complete. It includes the seven Preview08 replacements, No.13/record 9
+with its separate original-duration RR0 capability, and 14 partial-phrase
+candidates. Record 14's fast LFO remains unresolved. The profile is tied to the
+regenerated full-report hash and checks every candidate and the 14-record refusal
+set before building. Remaining candidates and all refused buses still require
+evidence; `evidence22` is not a full-F replacement.
+
+The 22-record unbound core was built twice with the same 1,531,904-byte SHA-256
+`6cf48e4453193d519ecf93edff84fc31be61a2785f41483a0b6c4671500945e0`.
+The repacked archive is 11,117,152 bytes, leaving 1,325 original BGM sectors;
+the core uses 748, leaving 577 sectors in this specific layout calculation.
+This says nothing about capacity for a complete F mapping or all 65 descriptors.
+
+[`assemble_f_diagnostic.py`](../tools/assemble_f_diagnostic.py) checks the
+candidate, source hashes, mapping, original media, loader contract and sector
+plan before emitting a fresh private BIN/CUE and rereading every sector. The
+22-candidate diagnostic BIN is SHA-256
+`14c38dbe03539b4e021ce65589ad4b75c2702f7de60fd939f315a635c8d76051`.
+Its initial loader instruction-model run hit the inherited 2,000,000-instruction
+limit on the normal case and failed. With only that finite cap raised to
+8,000,000, all 19 cases passed; the normal path used 3,072,202 instructions,
+36 scalar hook stores and 160 index stores. BIOS I/O, CRC and native init were
+stubbed; this is not a physical timing or game acceptance result.
+
+In the same Linux DuckStation/Xvfb setup (8 MiB, CPU 100%), limited Sound Test
+checks on this 22-candidate image observed the following. No.4 bound record 57;
+the source-step counter increased from 105898 to 111469, and the final ten
+seconds of captured mono audio had RMS 0.1192. No.10 bound record 5 after an
+initial busy period; source steps increased from 182413 to 186848 and the final
+ten-second RMS was 0.1120. No.13 bound record 9, the original-duration RR0
+candidate; steps increased from 319708 to 325454, the MAIN service consumed and
+released voices, and the final ten-second RMS was 0.09962. Each observed bound
+state had fault zero. Debugger connections briefly paused the guest, so these
+are neither timing tests nor verification of a full loop, composition identity,
+fidelity, voice coverage, sound-effect coexistence, or arbitrary transitions.
+
+### Isolated bus4 comparisons and 30-candidate media
+
+The restored `effect-diagnostic/effect_diagnostic.py` (SHA-256
+`2b8fb2460f5a49ef7bfaf4f02c21f533556408a9247b5f4a352da937ebdd813f`)
+regenerated 13 pairs of private comparison banks for live source bus4. The
+report SHA-256 is
+`fe6ce1b332690acce9514716df9c45ef5fa61ce2e398160bff684fc88c645b3f`.
+Its ten routing tests passed. All 51 previously admitted banks remained
+byte-identical under both policies; each of the 13 pairs differs only in the
+identified native EON mode bytes. Source record 10's live bus2 remains refused.
+One comparison policy maps bus4 to the shared native binary effect; the other
+removes that bus's effect send as a dry control. Neither reproduces the Saturn
+DSP's separate paths, send gains, timing or feedback. No canonical acceptance
+or independent audio comparison is implied.
+
+Eight of those 13 bus4 records also have a single-best strong or partial phrase
+candidate: PS archive to SS record `18:18, 28:32, 31:35, 36:40, 37:41, 41:45,
+45:49, 48:52`. The `effect30-eon` and `effect30-dry` profiles add them to the
+22 candidates solely as explicit comparisons, and retain the other six VAB
+refusals. Both build and assembly verify the frozen phrase report, paired bank
+report and actual bank bytes. The build identity incorporates the effect
+profile and report hash. The original executable maps the eight additions as
+Sound Test No. 1→PS45→SS49, 24→18→18, 34→31→35, 36→28→32, 38→48→52,
+41→36→40, 43→37→41 and 46→41→45; none is yet accepted as a song match.
+
+The unbound resident cores are 2,054,144 bytes and have SHA-256
+`abffe101443d046ba20c520d9c7ca5f5b28c21de745155b4972bc6a7be27277f`
+(EON) and `9e35a7e9ebddd29bdc99ec2e16afe80563de012285f383f7e02b7e6a9cec3216`
+(dry). Their private source-built raw images passed the independent layout
+validation and full sector readback, and are identified by SHA-256
+`dd76824a88df44cb442d7259e5debcf0c9ab700577bcbc9839b6512e4d2ad9ff`
+and `b6f8f33732c67a7d0f278a2d60adfa549e84ba0d29c16b2a730c45c48543174a`.
+These 30-candidate media have not been game-booted or compared to SS audio;
+they are not distribution artifacts. All other unresolved mappings, bus2,
+effect fidelity, missing notes and lifecycle behavior remain open.
+
+The EON medium's actual bound core and wrapper passed 19 cases in
+[`test_f_diagnostic_loader.py`](../tools/test_f_diagnostic_loader.py), using
+the saved instruction model with the index location adapted to the linked image
+and its finite instruction cap raised from two to eight million. The normal
+case executed 4,117,354 instructions, 36 hook stores and 160 index stores with
+no modelled load hazards. BIOS reads, CRC and native init remain stubs. This
+is not a substitute for booting the image or listening to it.
+
+### SoundSelect extension and full resident capacity
+
+The saved `soundselect-extension` planner adds seven neutral PS archive-index
+labels after the existing 53 menu entries without altering their table or
+order. Its five structural tests passed against the authenticated original
+executable. The optional `--soundselect-extension` build compiles this source
+inside the private resident and adds its seven authenticated patches. This
+only exposes the original cues; it does not determine their Saturn mapping,
+and it does not by itself add seven converted songs.
+
+The first assembly correctly refused the extension because 35 existing hooks,
+seven extra hooks and the loader's own SetMem hook total 43, above the saved
+contract's limit of 40. The separate experimental assembly adapts that one
+count to 43 in memory only for the extension, after checking the exact loader
+source hash; all hook preimage, ownership, uniqueness and 4,096-byte wrapper
+bounds remain enforced. The resulting wrapper uses 3,424 bytes. Independent
+layout validation and all-sector readback passed for the private extended image,
+SHA-256 `8759741feb157cb7d2e76912895d9168e78809ad803b48054d30583287db27fc`.
+The wrapper and bound core passed the 19-case loader instruction model; normal
+execution used 4,117,585 instructions, 43 hook stores and 160 index stores,
+with the same BIOS/CRC/init stubs. A separate synthetic MIPS model executed the
+linked label function for all seven added labels and seven other values,
+checking original-label delegation, return values and callee-saved registers.
+Original label rendering was stubbed. GUI navigation, bounds, actual title
+appearance, cue requests and audio have not been validated on this image.
+The attempt to start a separate sandboxed X server for this further GUI check
+failed because the environment could not create its local listening socket.
+
+A separate full65 later-source capacity probe linked all 65 descriptor
+registrations, with the original 14 VAB refusals intact, into 4,069,376 bytes
+(SHA-256 `3df4b3cfe9e65bda1dc3ca1ab6d91523fb00ea8d2f2b92fc54566a7f535723df`).
+That leaves 124,928 bytes within the loader's 4 MiB resident limit. This is a
+link/size observation: it does not establish a complete archive layout, mapped
+tracks, successful startup, timing or fidelity.
+
+For example, the 30-candidate archive occupies 10,081,992 bytes and frees 1,831
+sectors relative to the original archive. Its 2,054,144-byte core occupies
+1,003 sectors, leaving 828 in that particular authenticated tail extent. The
+full65 probe would occupy 1,987 sectors, so substituting it unchanged into this
+30-candidate layout would be short by 156 sectors. Additional replacements may
+free space, but a full mapping and a separately validated disc layout are needed;
+the high-RAM size result is not a full-disc feasibility proof.
+
+### Two more phrase candidates and one short multi-channel candidate
+
+The regenerated report also offers PS20→SS20 and PS47→SS51. Both are the
+single best in the strict and octave-tolerant analyses; strict results are
+limited, whereas octave-tolerant evidence rates the former strong/distributed
+and the latter a partial long-phrase shortlist. The `octave32-eon` profile
+checks those specific report facts before adding them. These are candidates,
+not title identifications. The verified original executable routes them from
+Sound Test No.23 and No.51. The private extended-menu medium passed full-sector
+readback and has SHA-256
+`cf69966fd971276795bd2f12e09252471f626696053f1d9f58dbf9de7b76ea1b`.
+
+PS52→SS56 is a separate short candidate: strict and octave-tolerant best
+indices agree; the strict witness covers 46 of 74 PS notes across three
+channels and 96% of the PS time span. Both analyses still classify it as
+limited. The `short33-eon` profile checks those coverage facts and preserves
+that qualification. The original Sound Test routes No.52 to PS52. Its private
+extended-menu medium passed full-sector readback and has SHA-256
+`d7dea9604692d3b489fbb5016ad78ae9515106ad56594394e692038736ec50ef`.
+Both linked menu hooks passed 14 cases in the synthetic MIPS label model.
+Both actual wrappers and bound cores passed the 19-case loader model with
+BIOS/CRC/init stubbed: the normal path executed 4,306,127 and 4,318,415
+instructions respectively, with 43 scalar stores, 160 index stores and no
+modelled load hazards. The 33-candidate unbound core was rebuilt independently
+with identical SHA-256
+`c27b7d4025543e8d09167642da9a1fb95d8d5948944aff749f863f990e073013`.
+The paired effect report was also independently regenerated with the same
+hash. Neither medium has been booted, audio-compared or distributed.
+
+For this local workspace, the restored source and private diagnostic inputs
+are under `/workspace/scratch/restored-rr0`; the latest medium and reports are
+under `srwf-recovery/private/short33-media`, and its resident and hook plan are
+under `srwf-recovery/private/short33-build`. The verified phrase report is
+`/workspace/scratch/f-phrase-20261031/PHRASE_EVIDENCE.json`. Scratch is not the
+GitHub repository or a delivery. Do not commit game-derived files. The local
+repository changes contain only authored tools and this recovery record.
+
+An important layout detail is that replacing one more entry need not free
+space: the 32-candidate archive uses 9,798,156 bytes, and the 33-candidate
+archive grows to 9,826,320 bytes. Relative to the authenticated original,
+their available tail extents are 1,969 and 1,955 sectors, respectively. The
+existing full65 capacity-probe core alone would exceed those extents by 18 and
+32 sectors; this is before any future changes to its menu integration or the
+remaining archive mapping. A complete layout must be calculated rather than
+assuming each additional replacement releases space.
+
+The older `preview7` and `evidence22` diagnostic profiles inherit the saved
+builder's same embedded catalog identity despite their different record sets.
+Their actual core hashes and media loader CRCs differ; use those hashes and the
+explicit profile/mapping in their reports, not the inherited ID alone. The
+new effect and SoundSelect profiles include the profile and effect/extension
+identities in their embedded build ID.
+
+## Further source research and 38-candidate diagnostic
+
+[`analyze_f_short_phrases.py`](../tools/analyze_f_short_phrases.py) reuses the
+hash-verified original parsers and searches unresolved PS records plus seven
+Preview08 positive controls against all 65 SS registrations. It lowers the
+seed to eight consecutive notes and four pitch classes, while retaining the
+strict semitone/affine-rhythm rules. The result is research evidence only;
+short matches are more vulnerable to common phrases than the earlier 12-note
+study. It re-audits 278 actual witnesses, records all candidate pairs and
+checks that all seven Preview08 controls remain detectable.
+
+One negative control reverses pitches within each PS channel while retaining
+onset times. For PS19, 23, 26, 29 and 32, a second control shuffles each
+channel's pitches 20 times and searches all SS records. Those five cases were
+chosen after inspecting the shorter-match results. The largest shuffled
+coherent scores were 0, 0, 0, 0 and 9 notes, respectively; actual best scores
+were 104, 76, 94, 106 and 80. These controls do not constitute calibrated
+probabilities or independent title identifications. The exact report was
+regenerated byte-for-byte; its SHA-256 is
+`5764196cb8ee226ee70c9b7a7dba3acbddea7dceda73b566f46b8cfb3be9fa76`.
+
+The separate `short38-eon` diagnostic adds candidate PS19→SS19, PS23→SS23,
+PS26→SS26, PS29→SS33 and PS32→SS36. The original Sound Test routes these as
+No.22, 29, 31, 25 and 37, respectively. PS29 has equal-scoring SS33/60 results
+whose source payloads are byte-identical; the build checks the generated score,
+sample, staged bank and normalized profile equality and chooses 33 only as a
+diagnostic representative. Their original caller/bank semantics are not
+resolved. SS23 uses the explicit experimental bus4 EON policy, not canonical
+effect admission. Five other SS VAB refusals remain unchanged.
+
+The private extended-menu 38-candidate image passed all-sector readback,
+SHA-256 `329ea199d40f26c1ef07df2af15d598aa9baa2a9d61ee55224772c9237148282`.
+The linked menu hook passed 14 synthetic MIPS cases, and the bound core/wrapper
+passed the 19-case loader instruction model with BIOS, CRC and native init
+stubbed; the normal path used 5,146,353 instructions and 43 hook stores. The
+unbound core was independently rebuilt with identical SHA-256
+`e76266f1ac197689bb138a984a2120d9117f3991ac8c7b447b63815ba51f04a9`.
+The archive frees 2,324 sectors relative to the original, while the separate
+full65 core occupies 1,987 sectors. This arithmetic is not a full65 media
+plan or a boot, timing, song-identity or audio test. The 38-candidate medium
+has not been booted or distributed.
+
+## Source-gate pressure screen
+
+[`analyze_f_voice_pressure.py`](../tools/analyze_f_voice_pressure.py) counts
+planned source-layer gates by score tick for the authenticated 65-record
+candidate. It explicitly reports both start-before-end and end-before-start
+ordering on the same tick. It does not model actual SPU voice allocation,
+sample ends, release tails, source stealing, sound effects or dialogue; first
+traversal and loop are examined separately. Consequently a high count is a
+test priority, not proof of an audible drop. Its first synthetic test run
+exposed that the initial counter also counted end-only boundaries; the metric
+was corrected to count onset ticks and all four boundary tests then passed.
+
+Among the 38 candidates, SS22 reaches 25 overlapping planned gates in its
+first traversal under both boundary orders. SS36 reaches 23 or 26 depending on
+the boundary order; SS23, 26, 39 and 40 reach 24. Preview08 record8 reaches
+23 or 24. These rows warrant real runtime/SE coexistence measurements; the
+same-tick ambiguity and missing tails prevent inferring the user's issue.
+Preview08 record58 has 33 planned silent events in its loop. Their source-note
+objects retain parser metadata from the first traversal, but loop planning
+actually carries channel 9's final program 0; original-driver loop-handler
+analysis supports program carry. No evidence yet establishes those events as
+incorrectly omitted, so they are not labelled a bug or patched.
+
+## User-facing 22-candidate audition ZIP
+
+After the limited actual DuckStation tests documented above, the separately
+reconstructed `evidence22` medium was packaged as an explicitly unfinished
+audition, distinct from Preview08. This is not the unbooted 38-candidate
+medium and does not claim to fix the reported freeze. Its 22 archive entries
+include one that is not accessible through the original 53-entry Sound Test;
+21 displayed Sound Test numbers and all relevant limits are listed in the
+included Japanese readme.
+
+The local user-facing file is
+`/workspace/artifacts/SRWF_F_SS_REBUILD22_TRIAL01.zip` (326,682,220 bytes),
+SHA-256 `ac5ed0a732b98d0c16cda1465bbb9e0806a910f8f88275d054b3252b3c591382`.
+Its single CHD is SHA-256
+`f688877702105947845e3c026eec8e2d487c06d5a3739a06c22a881d02423e8a`.
+MAME chdman 0.276 verified the CHD's raw and overall SHA-1; re-extraction
+recovered the exact original diagnostic BIN SHA-256
+`14c38dbe03539b4e021ce65589ad4b75c2702f7de60fd939f315a635c8d76051`
+and identical track/index geometry. Both Python's ZIP CRC check and `unzip -t`
+passed. The ZIP uses the standard stored method, needs no multipart joining,
+and contains the CHD, a UTF-8 Japanese readme and CHD SHA-256 text.
+
+The user could not download the workspace file and requested that future file
+exchanges use Google Drive. The Drive connector rejected the single ZIP because
+it exceeds its 100 MiB per-file limit. A standard four-volume split ZIP was
+therefore uploaded to the existing private `SRWF / agent-work` folder, together
+with a Japanese extraction guide. Drive file IDs, local hashes, size checks and
+remaining verification limits are in
+[`rebuild22-trial01-drive.json`](../manifests/rebuild22-trial01-drive.json).
+Libarchive read the four local volumes in order and reproduced the CHD hash;
+Info-ZIP's `zip -s 0` produced a truncated output and must not be used for
+verification. Direct Android extraction and post-upload full-byte hashes have
+not been tested. Do not confuse the local single ZIP with the final `.zip`
+volume of the split ZIP, despite their identical names.
