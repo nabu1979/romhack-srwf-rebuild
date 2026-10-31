@@ -22,6 +22,13 @@ class Layers(unittest.TestCase):
   b=bank([region(10,0,127)]);b['instrument_count']=2;b['instruments'].append(dict(program=1,pitchbend_range=2,regions=[region(42,0,127,200)]))
   q=seq([note(1)],[dict(event_order=0,type='loop_start'),dict(event_order=2,type='program',channel=0,value=1),dict(event_order=3,type='loop_end')]);q['status']='validated_first_loop'
   x=plan_loop_carry(q,b);self.assertEqual(x['first']['notes'][0]['program'],0);self.assertEqual(x['loop']['notes'][0]['program'],1)
+ def test_silent_note_uses_carried_program_not_first_traversal_metadata(self):
+  b=bank([region(10,0,60)]);b['instrument_count']=2;b['instruments'].append(dict(program=1,pitchbend_range=2,regions=[region(42,61,127,200)]))
+  n=note(2,67);n['program']=1
+  events=[dict(event_order=0,type='program',channel=0,value=1),dict(event_order=1,type='loop_start'),dict(event_order=3,type='program',channel=0,value=0),dict(event_order=4,type='loop_end')]
+  q=seq([n],events);q['status']='validated_first_loop'
+  x=plan_loop_carry(q,b);self.assertEqual(x['first']['notes'][0]['program'],1)
+  self.assertEqual(x['loop']['silent_notes'][0]['program'],0);self.assertEqual(n['program'],1)
  def test_bad_initial_program(self):
   with self.assertRaises(ValueError):plan(seq([]),bank([]),[1]*16)
  def test_layer_limit(self):

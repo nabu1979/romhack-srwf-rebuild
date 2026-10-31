@@ -43,5 +43,8 @@ class NoteStreams(unittest.TestCase):
         self.assertEqual([x['before_event_index']for x in p['first_silent']],[0,1])
         self.assertEqual([x['key']for x in p['first_silent']],[100,100])
         self.assertEqual(len(decode(p['first'],profile=p['profile'])[1]),2)
+        # Diagnostic program metadata must not alter the emitted silent timer.
+        plans['first']['silent_notes'][0]['program']=99
+        self.assertEqual(pack(plans,{(0,60):4096},program_count=1,ppqn=480,loop_start_tick=None,end_tick=30),p)
 
 if __name__=='__main__':unittest.main()

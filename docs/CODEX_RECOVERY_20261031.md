@@ -518,6 +518,19 @@ SHA-256 `6e038d10346700772921e936349e16520c26d8cd03c83e453c77e3bd38b81753`.
 This static audit does not establish what the delivered Preview08 core does,
 or rule out missing notes, voice stealing, effects or timing during playback.
 
+The current `tools/ss_layer_plan.py` now records the effective carried program
+for silent notes, instead of copying the source parser's first-traversal
+metadata. A source differential rebuilt all 65 first/loop plans from the
+verified SS data and found precisely 33 program-field changes: record58 loop,
+from parser value 5 to effective value 0. Every other plan field matched.
+The private differential report SHA-256 is
+`602aa249bb6c1c743a0c63f98033474238db8e0ebe79973f73f4c2e064739703`.
+Twenty-nine unit tests passed, including a synthetic loop-carry case and a
+check that silent-note program metadata is not emitted in silent-timer output.
+Frozen reconstruction inputs and distributed media were not rewritten. This
+fix corrects diagnostics and future source-plan metadata; it does not restore
+an audible note or resolve the user's reported audio issue.
+
 ## User-facing 22-candidate audition ZIP
 
 After the limited actual DuckStation tests documented above, the separately

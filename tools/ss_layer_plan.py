@@ -49,7 +49,9 @@ def plan(seq,bank,initial_programs=None):
   if ins['pitchbend_range']&0x70:raise ValueError('source rejects instrument mode')
   rr=[r for r in ins['regions']if r['key_low']<=x['key']<=r['key_high']]
   if len(rr)>32:raise ValueError('native layer collection overflow')
-  if not rr:diagnostics.append({'event_order':x['event_order'],'kind':'source_no_matching_region_no_voice'});silent_notes.append(copy.deepcopy(x));continue
+  if not rr:
+   diagnostics.append({'event_order':x['event_order'],'kind':'source_no_matching_region_no_voice'})
+   silent=copy.deepcopy(x);silent['program']=p;silent_notes.append(silent);continue
   if rr[0]['unity_key']&128:raise ValueError('FM layer allocation unsupported')
   for layer,r in enumerate(rr):
    if not r['valid'] or not r['sample_in_bounds']:raise ValueError('unsupported source region')
