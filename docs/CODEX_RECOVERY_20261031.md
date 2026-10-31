@@ -804,3 +804,59 @@ the middle bands in this setup, while this high-band mismatch persists in the
 dry comparison. Capture gain, codec, mixing, emulator state and spectral
 harmonics remain confounders. This is not proof of the user's missing pitch or
 of the cause of the high-band difference.
+
+## 38-candidate smoke and performance investigation
+
+The previously unbooted private `short38-eon` image
+`329ea199d40f26c1ef07df2af15d598aa9baa2a9d61ee55224772c9237148282`
+was cold-booted in normal PC DuckStation `0.1-12442-gdd4a0eb77`, 8 MiB and
+CPU overclock disabled, with software graphics and Null audio. Initial media
+loading and core CRC/initialization made the black startup long; save states
+showed progress through the original file load, wrapper checksum and resident
+init before the game copyright and title screens appeared. Using states from
+this same boot to continue, Sound Test No.1, No.1→22, and No.22→29 reached
+the corresponding SS records 49, 19 and 23, respectively. Player bound and
+fault fields were 1 and 0 in the three saved observations, and AAC recordings
+were non-silent. In 10-second shift-only mixed comparisons against isolated
+SS driver references, envelope/chroma scores were 0.9947/0.8634,
+0.9885/0.8954 and 0.8461/0.8848, respectively. The No.29 candidate uses an
+experimental bus4-to-EON policy. These are limited playback checks, not
+song-identity, effect fidelity, seamless fade, all-transition or hardware
+acceptance. [`inspect_f38_smoke.py`](../tools/inspect_f38_smoke.py) verifies
+the exact private state, bound-core windows and recording/reference hashes.
+
+Without recording, a No.29 converted interval advanced 798 native MAIN frames
+over 1078 VSyncs, approximately 44.42 game frames per nominal 60 Hz second;
+the F22 native No.29 control advanced 1198 over 1198. Two captured FPS labels
+for the converted music showed 37 and 49 while video showed 60 FPS/100%.
+[`compare_f29_frame_progress.py`](../tools/compare_f29_frame_progress.py)
+verifies the bounded counters. These are different builds and musical phases,
+one short interval each, on PC rather than Android; the counts demonstrate a
+performance issue to investigate, not a proven bottleneck or full benchmark.
+
+When starting No.29 directly from a saved 38-candidate Sound Test state with
+the title music (record50) active, the custom player became unbound and faulted;
+the trial fault ended at 2. Two attempts starting from the *same* saved state
+and similar inputs reproduced this. A private copy with a synthetic breakpoint
+at the play-error handler found its last return address immediately after
+`lpr_stop`; a second breakpoint at the close-error handler captured
+`lpr_stop` returning `-4`, with trial fault already 7 before it was overwritten
+by close fault 9 and then start fault 2. A breakpoint at one `lpr_stop` fault
+write was not reached, so do not claim where the first player fault arose or
+that this is the Android Preview08 freeze. Breakpoint copies and all states
+remain private; they are not patches or releases.
+
+An exploratory rebuild with identical mapping/archive and `-O2` in place of
+`-Os` has bound core SHA-256
+`c898427ca1fc8cad6dcbeffb022591c52a8599a5a3559611eabbdf34fe9bc49b`
+and raw image SHA-256
+`2c2ed283d9f5241a8ff23cecc0eb2df4c1ee29bcb7f6b80ed53f5483bfb8c27a`.
+It passed the 19-case loader instruction model with explicit BIOS/CRC/init
+stubs, booted to Sound Test and played record23 with bound=1/fault=0 in one
+trial. An interval advanced 996 MAIN frames over 1198 VSyncs, about 49.88
+nominal FPS, but its music phase and route differ from the 44.42 observation;
+no optimization benefit or equivalence is established. The experimental
+compiler flag was not incorporated into the inherited catalog build ID, which
+collides with the `-Os` build despite different core bytes. Identify by the
+full core/image hashes; do not distribute or treat it as a release. Further
+matched-phase measurements and a build identity fix are required.

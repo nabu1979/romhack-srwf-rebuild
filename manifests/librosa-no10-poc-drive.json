@@ -1,0 +1,17 @@
+{
+  "schema": "srwf-librosa-no10-poc-drive-v1",
+  "recorded_at_utc": "2026-10-31",
+  "file_id": "1UReU5iVGnsB5UgiEwVVyQT6yueZPF8U7",
+  "url": "https://drive.google.com/file/d/1UReU5iVGnsB5UgiEwVVyQT6yueZPF8U7/view?usp=drivesdk",
+  "folder_id": "1hAWYu3fKoarjhxe4nhbB4DJm8jvRSer0",
+  "bytes": 3099943,
+  "local_sha256": "71d33d1c8b2d8547f900c1d4ea77975ba008c23564bd75cad5daed07036352f1",
+  "contents": "Japanese report, three derived PNG figures, numerical CSV/JSON, internal SHA-256 manifest",
+  "verification": "Local ZIP CRC check passed; Drive metadata confirms name, size and parent. Raw Drive download SHA-256 matches local SHA-256.",
+  "excluded": [
+    "source audio",
+    "generated PCM",
+    "game images",
+    "save states"
+  ]
+}
