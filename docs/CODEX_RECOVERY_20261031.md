@@ -565,3 +565,49 @@ Info-ZIP's `zip -s 0` produced a truncated output and must not be used for
 verification. Direct Android extraction and post-upload full-byte hashes have
 not been tested. Do not confuse the local single ZIP with the final `.zip`
 volume of the split ZIP, despite their identical names.
+
+## No.10 feedback: bounded source/reference comparison
+
+The user reports that on No.10 (THE WINNER), an entire pitch range or voice
+may be absent or very quiet and the result sounds substantially different.
+This is a general balance observation, not a claim tied to a timestamp. The
+delivered evidence22 image routes PS archive5 to SS record5. Its candidate
+plan contains 1,741 first-traversal layer events and no no-region silent
+events; all 3,363 first-plus-loop planned events passed staged-bank note checks.
+These structural facts do not exclude runtime drops or quiet/masked voices.
+
+For an initial comparison, the fixed SSF source at commit `a28e0d7e14a3dc04a486ea26f30bc52edad3dc4d`
+was freshly rebuilt locally. 135 regular Git blobs and one symlink matched the
+saved manifest; three large unrelated video font files could not be recovered
+through the connector and were explicitly excluded from that source check.
+The fixed sound core `scsp.inc` and authored harness source matched their
+previously pinned hashes. The resulting fresh harness binary SHA-256 is
+`ffe99cecbddcbb59e2d1afb0328d7ee103bae0a7802cfc8cdebf0508bfcd54bd`;
+it is not claimed byte-identical to the historical binary. The untouched SS
+record5, driver and original executable produced a 30-second isolated-driver
+reference with the reconstructed bank0 mixer and no SE bank. Its start plan
+contains 614 positive register barriers; the queue, DSP busy and four loaded
+flags were verified. This remains an isolated emulator reference, not full
+Saturn gameplay or hardware.
+
+[`analyze_f_no10_audio.py`](../tools/analyze_f_no10_audio.py) aligns one
+10-second interval from that reference to the actual earlier evidence22
+DuckStation AAC capture by a single 20 ms-step offset, using the existing
+envelope/chroma protocol. The best offset is 37.14 seconds in the capture;
+envelope correlation is 0.948 and chroma cosine 0.909. No time warp or gain
+normalization is applied. Raw PS-to-SS band RMS differences are approximately
+-1.76 dB at 0–200 Hz, -4.86 dB at 200–1000 Hz, -6.69 dB at 1–3 kHz,
+-5.45 dB at 3–8 kHz and -10.73 dB at 8–16 kHz. Overall RMS is 0.0843 vs
+0.1144, approximately -2.66 dB. Thus the 8–16 kHz band is about 8.1 dB lower
+relative to the overall level in this window. An AAC control made from the SS
+reference at a similar 126 kbps changed these band RMS values by at most
+0.06 dB. The control does not replicate every DuckStation encoder setting.
+
+The measurement supports investigating a high-frequency balance difference,
+but frequency bands include harmonics and do not identify an absent high note
+or instrument. Mixer/DSP settings, different capture gain, codec settings,
+phase and allocator behavior remain confounders; it covers one mixed interval
+and is not a fix or a subjective fidelity judgement. The private comparison
+report SHA-256 is
+`4213a6162096b309cf8c68fafb8cd9f5130d0c736bd212f9899dfc2432e43839`.
+Source media, generated references and audio captures remain private.
