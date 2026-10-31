@@ -635,3 +635,50 @@ The saved source services the original native ramp and mirrors its volume to
 the custom player, but fade, voice ownership, pending register writes and VAB
 retirement still require actual transition-specific investigation. Do not
 declare a fade fix or attribute this report to any one mechanism yet.
+
+## User-provided F22 freeze state
+
+The user supplied `SRWFMODEXE_2.sav` (SHA-256
+`63d014e8c98dfc75474cdea85e096096da0e273382a52af1417fa2abac8b3319`)
+after a song-switch freeze. It is a DuckStation version-82 save state with
+8 MiB RAM. Its title identifies `SRWF_F_SS_REBUILD22_TRIAL01`; five separate
+4 KiB resident-code windows match the actual evidence22 bound core, rather
+than Preview08. The state screenshot shows Sound Test No.22 selected. Do not
+publish the state, screenshot, RAM or original assets.
+
+[`inspect_f22_freeze_state.py`](../tools/inspect_f22_freeze_state.py) verifies
+the exact state, exact candidate and original executable, decompresses locally,
+checks the RAM and core, and emits bounded diagnostic fields only. It finds
+the custom player bound to SS record13, zero player/trial fault, native BGM
+state `0x81`, three queued commands `0x01000000`, `0x02000000`, `0x03005858`,
+and load stage 1. The native load handle is slot2, whose state is `0x87`.
+Slot2's archive offset `0x301800` is the 2,048-byte-aligned start of PS
+archive entry19 (`0x301e58`), the original unconverted Sound Test No.22 cue.
+The old RR0 record9 status is unbound; do not treat that stale sidecar as the
+currently bound record13. Native busy is 1 and generic deferred-bank pending is
+0 in the latest MAIN probe. MAIN's last-blocked frame 16671 predates its latest
+frame 18526 by 1855 frames; counters are historical snapshots and do not by
+themselves show what advanced after the user saved this state.
+
+The original game's load-stage path at `0x8005452c` calls `0x80059b38`; a
+bounded MIPS instruction model using the actual original code, state handle 2
+and slot state `0x87` returns `0xffffffff` in 18 instructions without modeled
+load hazards, so the caller retains its load wait at this snapshot. CPU cause
+is an interrupt with EPC `0x80102abc`; an isolated interrupt-time PC is not a
+proof of a permanent loop. The snapshot narrows the observed wait to the native
+file-load completion path. It does not establish why slot2 is in `0x87`, whether
+it would remain there, or whether a particular custom hook caused it. Original
+CD/file handling, its callback and subsequent progress must be investigated;
+do not claim a fix from this snapshot alone.
+
+The slot's destination is `0x801c0000` with a 96-sector buffer. Comparing it
+to the independently verified F22 image's expected sectors at LBA2869 gives
+65 same-position sector matches out of 96; the remainder differs. A bounded
+search found that some later buffer sectors match earlier disc LBAs, consistent
+with retained prior data or an incomplete transfer. A frozen snapshot cannot
+establish whether the other differences are bad reads, in-flight transfers,
+intentional writes or stale data. No raw buffer bytes are exported in the
+diagnostic report, and this observation is not a corruption diagnosis.
+The comparison uses our locally verified F22 image. The user's Android CHD
+bytes have not themselves been hashed or read back; the state filename and
+matching code windows are not a full-disc identity proof.
