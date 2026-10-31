@@ -83,3 +83,9 @@ python tools/test_rebuild_source_batch.py \
 ## 納品
 
 [REDESIGN01_TRIAL01のDrive配置・hash](../manifests/redesign01-trial01-drive.json)。CHDとREADME、観測値、SHA256を標準分割ZIP（4ファイル）に格納。libarchiveで全volumeを読み戻し、CHDのSHA256一致を確認。Drive上の名前・サイズ・格納先も照合した。Android側の展開実機確認とゲーム受入は未実施。
+
+## 配布ZIPの再取得検査（2026-10-31）
+
+本人から解凍失敗の報告を受け、Drive上の4ファイルを実際に取得し直した。全4ファイルのSHA256が配布manifestのローカルhashと一致。7-Zip 25.01で4 volumeとして認識され、全4 entryの検査・展開が成功した。展開したCHDは326,113,198 bytes、SHA256 `ac7320aef09d9fc12c3b29a7e7a146b294eaa0ae0e0c13bd9d4083cb5677efa3` で元と一致した。従来のlibarchiveの順次読取りに加えて、ZIP目録からの展開も確認した。
+
+Driveに保存された名前は正しい`.z01/.z02/.z03/.zip`だが、分割3ファイルもMIMEが`application/zip`であり、コネクタの取得用file_nameは`.z01.zip`等へ補正されていた。端末でも同じ補正が起きたかは未確認。これを原因と断定せず、アプリ名・エラー文・端末上の実ファイル名を照合する。MIME指定だけのmetadata更新では値が変わらなかった。配布4ファイルの実データは変更していない。
