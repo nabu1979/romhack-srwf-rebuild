@@ -1,0 +1,68 @@
+# F 音楽ランタイムの再設計（2026-10-31）
+
+ユーザーの「全面改変」指示に基づく作業記録。42候補版を安定版とする判断は撤回済み。曲数追加より、通常のDuckStation・8MiB RAM・CPU100%でゲームが進むことを優先する。**実装・統合試験中。配布版の全フリーズ解消や戦闘性能の合格はまだ宣言しない。**
+
+## 比較基準の回収
+
+Drive上のミオv006をmanifestの分割hash、結合ZIP、CHD hashで照合し、非公開領域に復元した。保存ソースからv006/v007のFCORE全体がbyte一致するところまで復元済み。
+
+- v006 CHD SHA256: `21f7ac9efe7885e747b16d592850f87619caed80948dc89fbfe2c0dee0d9b539`
+- v006 FCORE（45,056 bytes）: `eae3ae608af8be25a9eacc98123a0868d35cd75f9965481a8ed3a70142dda6cc`
+- v007 FCORE（45,056 bytes）: `0c182d5388d6539936c2f2fa05346c69beab8acf1e4450cc2d6325c420f86cc1`
+
+旧版は設計・負荷の比較基準。旧版の代表戦闘での受入を、新しい42曲版の受入に流用しない。
+
+## 実装した変更
+
+1. 楽譜・音色・演奏初期状態の詳細検査をビルド側へ移動。ゲーム内の起動時全曲走査と選曲時の再走査を除く。媒体検査、範囲・識別情報の確認は残す。初期状態は検査済みの不変データからコピーする。
+2. 音源時計の8/9回呼出しを、イベント・ゲート終了・テンポ境界のない区間だけまとめて進める方式へ変更。時間伸縮や音符削減ではない。境界では元の処理を実行する。
+3. 汎用bankとrecord9専用処理のSPU同期待ちを廃止。元のFlushで送ったON/OFFを記録し、次回Flush入口で1回観測する。送信時の世代・serialと所有権を照合する。OFFの消費、経過時間、ENVX0などの解放条件は残す。
+4. 通常の音符終了と、曲全体のStopを分離。明示的Stopでは、自分が現在所有する声と、再割当てされていない解放済みの声だけ、Releaseを速める。通常演奏のADSRは変更しない。音源bankを早期にfreeする処理ではない。
+5. 保留bankによるBGMコマンドの受付停止を120 MAINフレームに制限。期限後も不確かなbankは保持し、既存のOpenHead失敗経路を通せるようにする。待機期限を「解放済み」の証明にしない。失敗した選曲は無音になり得る。完全な自動復旧は未実装。
+
+公開実装は `driver/rebuild/` と `tools/build_rebuild_stage1.py`。スクリプト名のstage1は初期の比較段階名で、フラグにより後続段階も生成する。生成媒体は毎回別ディレクトリで識別する。古い診断版のステートを異なるcoreへ差し替えて試験しない。
+
+## 今回得た具体的な停止待ちの証拠
+
+stage3診断版を通常DuckStationで起動し、タイトルからオプションへ進めた時の保存状態：
+
+- 再生record49は停止済み、player fault=0、bank producer fault=0、poll=0。
+- BGM queue=3、bank1 close pending。旧MAIN gateが後続コマンドを保留。
+- 当該bankの全24声はOFF serialがON serialより新しく、nativeの稼働・ピッチ・自動更新フラグは停止状態。
+- quiescence clockは3,216 sample相当の下限を既に得ているが、voice 1/3/8/15/22の直前Flush時ENVXが1783/3074/1783/3074/3302と残存。
+- その5声のADSR2はすべてRelease shift14・exponential。音符の長い余韻を曲切替でも待つ設計になっていた。
+
+この証拠を受けて明示的Stopの高速Releaseを追加した。診断版状態のSHA256は `1d7619b802eee3bc79358117feba9d29441526ff0aad3623fa37eb8eaaf1d99c`。これは新診断版で観測した機構の説明であり、本人提供のF42状態（pending=0）と同一原因と断定しない。
+
+## 検証と限界
+
+- 元F42の88ソースのhashを照合してから構築。
+- 全42曲で旧時計と新時計を2ループ境界まで比較（非ループ曲は終了まで）。各callbackの演奏イベント件数/hashと時計の全フィールドを照合。検査済み初期状態も一致。UBSanで合格。
+- 比較したsource steps 2,573,155のうち2,334,624（90.73%）は境界のないまとめ処理が可能だった。**CPU負荷90.73%削減やFPS改善を意味しない。**
+- 汎用bank：遅延したOFF確認、未消費MMIO、古い世代、再発音、ON/OFF同時の解放拒否を合成fixtureで確認。
+- record9：24声の遅延ON確認・未消費・所有権失効・Release待ち・ENVX非zeroの保持を確認。高速Stopは失効した世代への書込みを拒否する。
+- queue deadline：期限前後、保留継続、再開、frame wrapを確認。
+- stage3でロゴ・タイトルの進行とrecord49演奏を実ゲーム状態から確認。poll=0を確認。後続統合版のSound Test・戦闘性能は別途確認する。
+
+合成MMIO試験は実SPUの時間保証ではない。最終coreの切替・音の継続・SE/ボイス共存・ゲーム進行を確認し、ミオ基準との負荷比較が済むまで安定版にはしない。
+
+## 再現手順
+
+既存の非公開復元workspaceとF42 `short42-build` が必要。媒体・生成PCM・生成初期状態Cはrepoに含めない。
+
+```sh
+python tools/test_rebuild_async_bank.py --workspace /path/to/private-workspace
+python tools/test_rebuild_async_rr0.py --workspace /path/to/private-workspace
+python tools/build_rebuild_stage1.py \
+  --workspace /path/to/private-workspace \
+  --baseline /path/to/private-workspace/srwf-recovery/private/short42-build \
+  --out /path/to/private-workspace/srwf-recovery/private/rebuild-new \
+  --async-bank --compile-prepared --async-rr0 --fast-stop --bounded-queue
+python tools/test_rebuild_source_batch.py \
+  --workspace /path/to/private-workspace \
+  --build /path/to/private-workspace/srwf-recovery/private/short42-build \
+  --out /path/to/private-workspace/srwf-recovery/private/rebuild-test-new \
+  --prepared /path/to/private-workspace/srwf-recovery/private/rebuild-new/src/prepared.c
+```
+
+新headerの構造体配置が全C翻訳単位で一致するよう、record9改変時は生成headerを明示的にincludeする。build reportにソースと生成headerのhashを保存する。MIPS未解決symbolなし・resident4MiB以内を確認する。媒体生成は既存 `assemble_f_diagnostic.py` を用いる。次の納品はCHDをAndroid対応ZIPにまとめ、Driveを介して行う。
