@@ -1,0 +1,179 @@
+{
+  "artifact": "SRWF_F_SS_REDESIGN01_TRIAL01",
+  "status": "DELIVERED_RUNTIME_REDESIGN_TRIAL_NOT_BATTLE_ACCEPTED",
+  "folder_id": "1IUC6CzmWE5a_apkWghxzQZVxae0lheHJ",
+  "folder_url": "https://drive.google.com/drive/folders/1IUC6CzmWE5a_apkWghxzQZVxae0lheHJ",
+  "format": "Standard split ZIP: keep all four files together; open .zip in ZArchiver or equivalent",
+  "files": [
+    {
+      "name": "SRWF_F_SS_REDESIGN01_TRIAL01.z01",
+      "id": "1lBCc5FkSeFZ4W9KAk2WsDKzmRjTu_LJw",
+      "bytes": 94371840,
+      "local_sha256": "2ee87a9538d08095877d15636cf2a9a1c973b85234cd72b880524c7b1da756b1"
+    },
+    {
+      "name": "SRWF_F_SS_REDESIGN01_TRIAL01.z02",
+      "id": "1JZhcjMBFGkqGChc0Q8IRMVRQ8kwwd1Iv",
+      "bytes": 94371840,
+      "local_sha256": "0c8cf6c67b8ded781a5efda9074b86d91cde87253e4bc876cd08cb5fcd1805bb"
+    },
+    {
+      "name": "SRWF_F_SS_REDESIGN01_TRIAL01.z03",
+      "id": "1Gq-l5BlClrUcEII851ilQw7rveLo4G-_",
+      "bytes": 94371840,
+      "local_sha256": "82f413d198f62fcd7815ff03deca9c277b5f7024a6bdd5cce0cdb658a6b66e73"
+    },
+    {
+      "name": "SRWF_F_SS_REDESIGN01_TRIAL01.zip",
+      "id": "19gYgIWUjPBXX9Ha2t1WbN6NvPXAcVNLl",
+      "bytes": 43016331,
+      "local_sha256": "87959f67f1e5e6a832aa81da780e100a58506d7c6a9f7a27c5481e28e5f7c069"
+    }
+  ],
+  "chd_sha256": "ac7320aef09d9fc12c3b29a7e7a146b294eaa0ae0e0c13bd9d4083cb5677efa3",
+  "chd_bytes": 326113198,
+  "unbound_core_sha256": "bce7fb058260064fca9fecd4b0910d2c7c3494d5f232aa4c9cde13aac6cb8e60",
+  "bound_core_sha256": "5351d5b6646c05b20c073f209ca13333836ec4fb7250e4f543c824f953cd859d",
+  "build_sha256": "3ad8a258b6a5fa323e1ca50b834535ac4eb921c821c932454e6bc39bd493dd64",
+  "generator_sha256": {
+    "tools/build_rebuild_stage1.py": "2adbf4a01c83a46bb228ede07e80f5ffc8dcb8206925878fa84679f4a45af52f",
+    "driver/rebuild/emit_prepared_clocks.c": "8dfe12fbd3f4926e305d2084912415d3f23180e94de1dc6a57c80ea1fcaffd2e",
+    "tools/rebuild_async_bank.py": "3567a92fb47c336d72262aa5e1641c172537ebe14ff16d780760119b91414731",
+    "tools/rebuild_async_rr0.py": "63e187dd9733e80bcb8a9ed75f143aa117c88b9380c39805635ea844e60bc40c"
+  },
+  "source_sha256": {
+    "srwf-recovery/private/rebuild-stage7-core02/src/common_player_v2.c": "f62671e0cf0ceabcd325da9c20fecee16852325b188ffe8cf5d3655109ca5098",
+    "srwf-recovery/private/rebuild-stage7-core02/src/resident_bank.c": "bf3cbb66cb254b867c6cf690a774ccdc10f40722306d367aa14ffd0ba277acb7",
+    "srwf-recovery/private/astra-common-converter/immutable-bank-runtime/layer_player.c": "8e6752f9491746a48e3133ca55f490b18eecbbc03e995aae38582e5e5c3ac920",
+    "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/layer_strict.c": "a6cf85e23b8d92afc803c85874b4bce12cb7cfd75e2a2f6b6ee3c0df455e4285",
+    "srwf-recovery/private/astra-common-converter/immutable-bank-runtime/song_route.c": "d0f907fb2c40dbed207237f3ffe83dc33d5d1001c68918134cfc6fde873ec539",
+    "srwf-code-recovery/driver/srwf_score_stream.c": "d66b1fa1523be82626a84b31f78e66c1f7c005215a77880c54762bde7b1d4b13",
+    "srwf-recovery/private/rebuild-stage7-core02/src/srwf_layer_native.c": "cbe26b5a78b24d3793a88c331e86e7f9dcae5aa9dc97d0afe2c956f2f063173d",
+    "srwf-recovery/private/astra-common-converter/runtime_lfo_player/srwf_layer_profile_native.c": "847519e7427cbd2105e93fdbd38f377b2a53308181fb480884c090690c3d8708",
+    "srwf-recovery/private/rebuild-stage7-core02/src/lfo_player.c": "abd4fbdcff6b91303672b371c63b05ed8e0431d9f6ca4b59a38f7a2530c4c832",
+    "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/native_voice_fade.c": "7047e548e1753e751836661ee5004feb4b49896c3f987b9a32ecc0a494b54cea",
+    "srwf-recovery/private/astra-common-converter/runtime_lfo/lfo_runtime.c": "25cbe5193823ff272ceadf5b7fe99fc6615ba04f66275047cf37f56462bb9938",
+    "srwf-recovery/private/astra-common-converter/runtime_lfo/source_pitch.c": "2a82906ee22257f505dcfbbc461da389f0b46898c8b39004b4050f04f62a08d0",
+    "srwf-recovery/private/astra-common-converter/runtime_lfo_bridge/source_metadata.c": "a228d99e6b68cdb15d2f0e4299ede837cbfc32f87a425a08b881203b645cdbc5",
+    "srwf-recovery/private/astra-common-converter/runtime_profile/layer_profile_v2.c": "2a5fd99eba1f5dd7e4565433c300a8557d23908103272bcc005797cf1381b11d",
+    "srwf-recovery/private/astra-common-converter/lfo/scsp_lfo.c": "0a1526f24c624bde65422dc675ca7133bdd036dabeeaf670f04fd2be8606f8de",
+    "srwf-code-recovery/driver/srwf_voice_lease.c": "67d8ad40255edbe9f9e2b0a8bd99857cf29bf2b8cac7b815996c3b8c10f5e23b",
+    "srwf-code-recovery/driver/srwf_voice_shadow.c": "5ae86b7c7bac8cf977d8c483a3cd202a939f967fd35133e2a93bd8abe67db574",
+    "srwf-code-recovery/driver/srwf_owned_voice.c": "1a660140eab777e84a4e13b11f0d67e6b5357ce1b3d30f5c73313c85ce83ef8e",
+    "srwf-code-recovery/driver/srwf_release_tail.c": "88951b9cbca553f262f5fbe162747e3a87ad2f116e675a617dcd6aa5979b2efc",
+    "srwf-code-recovery/driver/srwf_layer_profile.c": "fe903714a8b290704de10cc7b097be8e45bd0a1ef9c5c6e076ef0f5d2befa8bf",
+    "srwf-code-recovery/driver/srwf_layer_stream.c": "8ee443d316b0b0a2f18553daaba93a6f01bd40902dbcce7b74ccf527d5a2c6ed",
+    "srwf-code-recovery/driver/srwf_layer_clock.c": "6a9ecec35f898cf7471acb5ef871067efa8705144416576d8e2111e1ce8922d8",
+    "srwf-code-recovery/driver/srwf_source_tempo.c": "60ad1b54c4eb0e7b9837e2d1a5fda1e5042a5537bb708696762cb5d332cd0daf",
+    "srwf-code-recovery/driver/srwf_freestanding.c": "e1b3cbc9b100f5e76270cec46a051b013c3e7a9b6386e179156b0ed8e7c16fe3",
+    "srwf-recovery/private/rebuild-stage7-core02/src/common_runtime.c": "a299735d58928dc70e7e5c0e8773fdbb61f85b7b1d09832ddcc5509ec327debb",
+    "srwf-recovery/private/rebuild-stage7-core02/src/common_entry.c": "321f402114d142a22d39e047755fe69588274bf6d60dd3c82fab3661bff96554",
+    "srwf-recovery/private/native-entry-reconstruction/src/native_api.S": "ab0ffc9d7d163efc666f5b74e013b9efddfaf3be4bd5ab3b8cbdd0f8d7b47d50",
+    "srwf-recovery/private/native-entry-reconstruction/src/native_entry_shims.S": "ef359fba017bd3d0ec5aee6201768471287dbd608e2e93ce57120511722bccb9",
+    "srwf-recovery/private/native-entry-reconstruction/src/srwf_native_alloc_exit.S": "ef3a8a86ba74c6645a58082cc242b3fa0e17bf92f175b44a3fb0f9c26ba88d95",
+    "srwf-recovery/private/native-entry-reconstruction/src/srwf_native_tick_tail.S": "bd83d9368156f9bc9fdd6d93cb82193ffcd91df6427ffeba5e3570a36c7b16ac",
+    "srwf-recovery/private/native-entry-reconstruction/src/srwf_psf_critical.S": "9895458bbf6f7ea1de9eccd416322ee9cc24b17a4e078c057b32cd93ad299f13",
+    "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_natural.c": "380451a1e426ec0ddb282442f01c5a31fb4197ae3206806b364286a08b107faf",
+    "srwf-recovery/private/rebuild-stage7-core02/src/rr0_native_adapter.c": "86bcaca8c8730d0ecb384a3e2a87ed1a7f370dfab3b30c840b6b7949fe99f3ca",
+    "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_native_wrappers.c": "39e4bc0d8c6f5616d091fb4d1c178d65d823951be7047e9622ef43f807f62ad8",
+    "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_native_wrappers.S": "c4478470270700b805d69099cfeb3689de08aad9c3faaf475f67cedc3c2405be",
+    "srwf-recovery/private/rebuild-stage7-core02/src/rr0_resident_glue.c": "f9a6a084448256d2fadca1da6e568afb6f0c918b041bbe3e43e6feea5ce72102",
+    "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_vab_api.S": "849a19fa8d8a8b2723c74067bf582ff36cc4c9506987d24a952e49056de85884",
+    "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/src/rr0_keyon_seen.S": "f894bfbe6d519a8f9ec33aedfcf345991c3266c41ce2c925c600abce45733285",
+    "srwf-recovery/private/rebuild-stage7-core02/src/rr0_bank_generations.c": "a949bf8ffa01d74dc4b2187878445e720c14de7de7a9c83ef14f03cad49dba13",
+    "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/run-domain/rr0_run_domain.c": "07ef0cd84eb993fae4167d9f5965c6a4e38a6d6dc37c1c996f6f397362a697b0",
+    "srwf-recovery/private/short42-converted/record9_capability.c": "922f592b4a769d45b952980c5bce31c2445f31d21d73cef9073a36238d79ab3f",
+    "srwf-recovery/private/short42-build/assets.c": "2bc483ceb07173548f068720a6edcb2a2b0f30d7d46ab2af584fc9fbea7e0d8e",
+    "srwf-recovery/private/short42-build/streams.S": "69c5b799130d24fc705aaa54cf8df5fced598908854e99b7cbcbe6637d7e9843",
+    "srwf-recovery/private/short42-build/profile-4.c": "855ddc99df6ab5ae475d74bacd39b99fc0dab7b9b7d47421d3aea8ada5bbba81",
+    "srwf-recovery/private/short42-build/profile-5.c": "dfedf733ab64a64855b00fbcd55e71170b373d6a001d1f864b2df9d35930c2a7",
+    "srwf-recovery/private/short42-build/profile-6.c": "36509f4737223828af459ebfa56e85c2ed79000e84868a518806b636142ccc68",
+    "srwf-recovery/private/short42-build/profile-7.c": "137739bdd91f262a5bce66b3edfbe42128470c05176813cdc611de69a68e516b",
+    "srwf-recovery/private/short42-build/profile-8.c": "7aa26d6795bf75caf8701ca4b2c3edc6247b6576641ceffd6c5a029753b3de0c",
+    "srwf-recovery/private/short42-build/profile-9.c": "a7efa17b67cd98b08931d93fed1dc709a47a521a91ad704b9f08e3b1ac0fea53",
+    "srwf-recovery/private/short42-build/profile-11.c": "f4f04e65e1f476fe4d003658ad65f826c28d6c94d83a00ea77a589cf07cd4da9",
+    "srwf-recovery/private/short42-build/profile-12.c": "0b9d72dbb78f255eb421c9b3bb4ffca4484d8ffb519fcbfec62e6e199241d420",
+    "srwf-recovery/private/short42-build/profile-13.c": "f83c4f6ce1abb9e6170826a95f48e3ce2b4b004a07ed609090382db376085423",
+    "srwf-recovery/private/short42-build/profile-14.c": "25834627c43b7b0a2ddf144cd46395d519e4523d890d5aed23ff954fe1349c16",
+    "srwf-recovery/private/short42-build/profile-15.c": "059ad41355744b70fbae36f27fc226a2ae7ec835e41700199c23e9b1fd445952",
+    "srwf-recovery/private/short42-build/profile-16.c": "519c0e1a98ef121fb8bedc5366436d6d199184d9fdeaa5917dde0133ee5fedc2",
+    "srwf-recovery/private/short42-build/profile-17.c": "1dfc55b6e3f084f03b0acde4ca3fe96f62e8b26bb78f61cef577c43d5a0fcaec",
+    "srwf-recovery/private/short42-build/profile-18.c": "72fc6f8e88e93916bafe510ccb96b181c91d65558fa07eebc1c70417ec22a07f",
+    "srwf-recovery/private/short42-build/profile-19.c": "6cc05f05add3122ff148a5bc0c9e1709a98a71711b721ec558e14d2cce51267c",
+    "srwf-recovery/private/short42-build/profile-20.c": "a2271e6f45aa0a4196819584494a2b0fa0cc27dcceefb5b0f707805782a19dbd",
+    "srwf-recovery/private/short42-build/profile-21.c": "055ebca220829f865cceb8a97fe7ce3e338cc34beb13461a5a25673eacc60a2e",
+    "srwf-recovery/private/short42-build/profile-22.c": "b616c60286f427b92348f7219800dda45b611854999696ab512823f6fc042734",
+    "srwf-recovery/private/short42-build/profile-23.c": "5367c1fb1fd375f3409c6444977b121bc2cd818979e932248cdb6cdda9239e52",
+    "srwf-recovery/private/short42-build/profile-25.c": "7b00f3b20c857ba707711761c42933bced9fc4b44b43f588a53e9690c25a40ea",
+    "srwf-recovery/private/short42-build/profile-26.c": "3e20d61c383c4f6bc8471eb7c9def68ba271590eac263dabe124ffd6dd9fccf2",
+    "srwf-recovery/private/short42-build/profile-32.c": "dec8a1cb7420697a956c42893c43c12dd6da693eeee28f8ceb045db2794453df",
+    "srwf-recovery/private/short42-build/profile-33.c": "d67b35e57ae44d98a065869295d0410fc952fa9233ee8c4f3918e5d4f6afc6c1",
+    "srwf-recovery/private/short42-build/profile-35.c": "f74d421e47d76c8e1ff6438238eb642a4c7aa78cc9862a3d3d98fdfb14ab7f0d",
+    "srwf-recovery/private/short42-build/profile-36.c": "554e9c54b70d374f03e1bf77353f5eaa78c6b5282862bba0830953f23f8392b2",
+    "srwf-recovery/private/short42-build/profile-37.c": "d20d80fdb26b22ee21ecd907a8c1a29272ff01e6646dd0229af9e184b0e3cad0",
+    "srwf-recovery/private/short42-build/profile-38.c": "65c15a8cdb243aa9e3f3ad28d122e2b5b81f7b7e229bfb466faecc2713fba16b",
+    "srwf-recovery/private/short42-build/profile-39.c": "437d2d985582e3fc79ee58e3095b1bebab2e37d8f5859ee4f3bb24b12b3c8362",
+    "srwf-recovery/private/short42-build/profile-40.c": "0f4e2dcb22319a2c1dee963fe4f1c3787402f344b12da986134434749792a11c",
+    "srwf-recovery/private/short42-build/profile-41.c": "8253645295c7b4309fff39e1dbe19e934926931231b52cf7914f0a7df06d8faa",
+    "srwf-recovery/private/short42-build/profile-44.c": "a0e923388c1481b64bc0d5f279a7c8e5394e6ccd4242587a148169df8d887a8e",
+    "srwf-recovery/private/short42-build/profile-45.c": "c3240877de8d250011cd99f3c115cf5b4370b423e84c4f8c703562deb28c197d",
+    "srwf-recovery/private/short42-build/profile-46.c": "5e4cfe0e4cf47cd9faa258f3cda3662934fccada4a9b3bdee2de5c97af1cbd96",
+    "srwf-recovery/private/short42-build/profile-47.c": "9f3ffa24938bd3c178ac08f4719c69e856af87c3b2f034170e0e95132c90f5ee",
+    "srwf-recovery/private/short42-build/profile-49.c": "6fb10c88171c7204eed40cac9a34f9536ea242610d4911110441172435fabc97",
+    "srwf-recovery/private/short42-build/profile-50.c": "85b28c3a9ef23aff2aa492a335f8903ca859899349bcea1e3f1ce8e94cbadd7b",
+    "srwf-recovery/private/short42-build/profile-51.c": "da7ae809c23711e02c644da5cb5c1d18443284cd59eef56a764b3addcaf72ceb",
+    "srwf-recovery/private/short42-build/profile-52.c": "d4529103303aabe1c72298126e9ce612cfb689c6e44907c302ce3186189941ba",
+    "srwf-recovery/private/short42-build/profile-55.c": "01164bc9170765ba14d28434a609ba8e99e2162a430ab1c2be3c14e460835d05",
+    "srwf-recovery/private/short42-build/profile-56.c": "6cc253b9e4751f81bdfdf45d9c8b1cbcec34f3b6a70c6e1b92a8bf03c33295b1",
+    "srwf-recovery/private/short42-build/profile-57.c": "576774d9b0d516c1a1bbe9a2946499a57b01f418fd09d182a9fcf73f700478e3",
+    "srwf-recovery/private/short42-build/profile-58.c": "74a2b9b772958a6e8e7b5bfdd3660cb9fa4eb38c3931a0a5516621de1e466dfe",
+    "srwf-recovery/private/rebuild-stage7-core02/src/rr0_main_pump.c": "a89393b00a40bc815bd90d40cb7e648cbb2f25101d5fd2e61f0a62a43871646f",
+    "srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/src/rr0_main_pump.S": "8d527260079568c875f6f7910ae85c7bdd884e3e7c6b88deab3fce250056ccf0",
+    "srwf-recovery/private/short42-build/soundselect-generated.c": "8cc481aa4f99c70723871af9279657774218e330539012ee8ba913e1212521db",
+    "srwf-recovery/private/rebuild-stage7-core02/src/source_batch.c": "9f7e4974416e97be0601797b2e6cecff38f637f90c2796ef25a2b51e35fe5ea0",
+    "srwf-recovery/private/rebuild-stage7-core02/src/fast_stop.c": "c9726e16ea2ec59f1e03fa9956faf9e29458379eb87ccb732ed6d6062888add9",
+    "srwf-recovery/private/rebuild-stage7-core02/src/queue_deadline.c": "bb09faab7a3fb1ed332463878b1f9a844fd16755db8ced998593374c758d84c0",
+    "srwf-recovery/private/rebuild-stage7-core02/src/prepared.c": "30d9590060717d765a2c5770f106ad51ffefe4e621790fd05cc792a62fc67f7e"
+  },
+  "generated_header_sha256": {
+    "fast_stop.h": "707e3805b147cb9de4cda6da4cc0052e77257b8e67dabfa6fa0a97fe770d168f",
+    "queue_deadline.h": "2a822236e633fa26308f3ebe2611812869adcef9065ddd9404d87a44d5d2bcd6",
+    "rr0_native_adapter.h": "d3bb01b45dfb8ddf9693fed29d6a83affd855c29af21d80267b27b19abaec212",
+    "source_batch.h": "75eda9457c4af57cefde51c300e9903a8059963602e2a672bc0df42fdbf8faf2"
+  },
+  "validation": {
+    "chd": "chdman raw/overall SHA1 verified",
+    "split_zip": {
+      "status": "SPLIT_ZIP_READBACK",
+      "entries": [
+        {
+          "name": "SRWF_F_SS_REDESIGN01_TRIAL01.chd",
+          "bytes": 326113198,
+          "sha256": "ac7320aef09d9fc12c3b29a7e7a146b294eaa0ae0e0c13bd9d4083cb5677efa3"
+        },
+        {
+          "name": "README_JA.txt",
+          "bytes": 2150,
+          "sha256": "c414ccd52757a41e1403677470724214cae8c3ce3f5baf8a4f7c7044b7ca6b7e"
+        },
+        {
+          "name": "runtime-checks.json",
+          "bytes": 15710,
+          "sha256": "a47c51975298931220eac0fa1e48c4cf803dd970755202d166bf232e1156fc21"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "bytes": 99,
+          "sha256": "addc66c64668ad169c12b123d4d8be2cb64cc1195cb7719f5792f05db33aa2d1"
+        }
+      ]
+    },
+    "drive": "All four names, sizes and destination parents read back. Connector did not expose remote checksum fields.",
+    "runtime": "redesign01-runtime-checks.json"
+  },
+  "limits": [
+    "Unmodified DuckStation PC 8MiB CPU100% finite checks only; Android, battle speed, shared SE/voice and all transitions are not accepted.",
+    "Same 42 candidate audio assets and mappings; No.10 fidelity and all-F song completion remain separate work.",
+    "Cold boot required for this version: restoring an older state restores its old runtime."
+  ]
+}

@@ -53,3 +53,39 @@ static void observe_submitted(void){unsigned v;uint32_t pending,ready;
 '''+s[end:]
  if 'while(' in s or 'poll(' in s:raise ValueError('poll loop remains')
  return s
+
+def scope_custom(s):
+ """Only banks actually used by generic custom playback need this guard."""
+ needle='static struct rbg_entry rbg_banks[16];'
+ assert s.count(needle)==1
+ s=s.replace(needle,needle+'''
+static uint32_t custom_banks;
+void rbg_mark_custom(unsigned b){int c;if(!rbg_diagnostics.bound||b>=16)return;c=enter();custom_banks|=1u<<b;leave(c);}
+''')
+ # Move functions below enter/leave declarations.
+ s=s.replace('void rbg_mark_custom(unsigned b){int c;if(!rbg_diagnostics.bound||b>=16)return;c=enter();custom_banks|=1u<<b;leave(c);}\n','')
+ pos=s.index('static uint32_t pair(')
+ s=s[:pos]+'''void rbg_mark_custom(unsigned b){int c;if(!rbg_diagnostics.bound||b>=16)return;c=enter();custom_banks|=1u<<b;leave(c);}
+/* Caller has observed successful ORIGINAL native Close. No pending custom
+ * allocation can be forgotten through this native-only completion path. */
+void rbg_native_closed(unsigned b){int c;if(!rbg_diagnostics.bound||b>=16)return;c=enter();
+ if(!rbg_banks[b].pending&&byte(0x801512a8u+b)==0){
+  custom_banks&=~(1u<<b);rbg_diagnostics.historical_mask[b]=0;
+  if(rbg_diagnostics.generation[b]!=UINT32_MAX){++rbg_diagnostics.generation[b];rbg_diagnostics.poison_mask&=~(1u<<b);}
+ }
+ leave(c);
+}
+'''+s[pos:]
+ a='b=(unsigned)vab;c=enter();e=&rbg_banks[b];'
+ assert s.count(a)==1
+ s=s.replace(a,a+'if(!(custom_banks&(1u<<b))&&!e->pending){leave(c);return 0;}')
+ a='e->pending=e->ready=e->baseline=0;rbg_diagnostics.pending_mask&=~(1u<<b);'
+ assert s.count(a)==1
+ s=s.replace(a,'custom_banks&=~(1u<<b);'+a)
+ # Original native-only audio does not need custom SPU observation.
+ a='if(!rbg_diagnostics.bound)return;\n if(rbg_flush_state.active)'
+ assert s.count(a)==1
+ s=s.replace(a,'if(!rbg_diagnostics.bound||(!custom_banks&&!rbg_diagnostics.pending_mask))return;\n if(rbg_flush_state.active)')
+ s=s.replace('if(!rbg_diagnostics.bound)return;c=enter();for(b=0;b<16;b++)service(b);', 'if(!rbg_diagnostics.bound||!rbg_diagnostics.pending_mask)return;c=enter();for(b=0;b<16;b++)service(b);')
+ s=s.replace('void rbg_main_service(void){unsigned b;int c;if(!rbg_diagnostics.bound)return;', 'void rbg_main_service(void){unsigned b;int c;if(!rbg_diagnostics.bound||!rbg_diagnostics.pending_mask)return;')
+ return s

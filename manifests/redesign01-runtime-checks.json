@@ -1,0 +1,542 @@
+{
+  "artifact": "SRWF_F_SS_REDESIGN01_TRIAL01",
+  "status": "FINITE_PC_SWITCH_CHECKS_PASSED_BATTLE_NOT_ACCEPTED",
+  "unbound_core_sha256": "bce7fb058260064fca9fecd4b0910d2c7c3494d5f232aa4c9cde13aac6cb8e60",
+  "bound_core_sha256": "5351d5b6646c05b20c073f209ca13333836ec4fb7250e4f543c824f953cd859d",
+  "build_sha256": "3ad8a258b6a5fa323e1ca50b834535ac4eb921c821c932454e6bc39bd493dd64",
+  "environment": {
+    "emulator": "unmodified DuckStation PC",
+    "ram_mib": 8,
+    "cpu_percent": 100,
+    "overclock_enabled": false
+  },
+  "observations": [
+    {
+      "state_sha256": "4e11e58fdad569244e971e8386d20a277f05f3b4d59f7db58ea78704fa8a9bf3",
+      "version": 92,
+      "core_sha256": "5351d5b6646c05b20c073f209ca13333836ec4fb7250e4f543c824f953cd859d",
+      "player": {
+        "ticks": 4092,
+        "source_steps": 22676,
+        "at_sample": 3007620,
+        "source_fraction": 2220,
+        "event_budget": 64,
+        "record": 50,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 2720,
+        "polls": 0,
+        "free_calls": 1,
+        "completed": 1,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 5,
+        "vsync": 4266,
+        "read_started": 3905,
+        "load_slot_state": 138
+      },
+      "trial_fault": 0,
+      "main_frames": 3672,
+      "cpu": {
+        "pc": 2148543236,
+        "epc": 2148542816,
+        "status": 1073742849,
+        "cause": 805307392
+      },
+      "limits": [
+        "One snapshot identifies state, not permanent non-progress or root cause.",
+        "Five code windows match; not full media or RAM integrity.",
+        "CPU interrupt-time PC and cumulative counters are not a timing profile."
+      ],
+      "queue_deadline_expirations": 0,
+      "observation": "option"
+    },
+    {
+      "state_sha256": "582a236591cade1324e6d2ef5981d4ac13f99138e309a1c1691b33ca9a0cc4b4",
+      "version": 92,
+      "core_sha256": "5351d5b6646c05b20c073f209ca13333836ec4fb7250e4f543c824f953cd859d",
+      "player": {
+        "ticks": 4800,
+        "source_steps": 28548,
+        "at_sample": 3528000,
+        "source_fraction": 360,
+        "event_budget": 64,
+        "record": 49,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 3426,
+        "polls": 0,
+        "free_calls": 2,
+        "completed": 2,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 6,
+        "vsync": 4974,
+        "read_started": 4789,
+        "load_slot_state": 138
+      },
+      "trial_fault": 0,
+      "main_frames": 4354,
+      "cpu": {
+        "pc": 2148543236,
+        "epc": 2148580844,
+        "status": 1073742849,
+        "cause": 1024
+      },
+      "limits": [
+        "One snapshot identifies state, not permanent non-progress or root cause.",
+        "Five code windows match; not full media or RAM integrity.",
+        "CPU interrupt-time PC and cumulative counters are not a timing profile."
+      ],
+      "queue_deadline_expirations": 0,
+      "observation": "play1"
+    },
+    {
+      "state_sha256": "8b5611bf19664b55113c27682cbe24d0ef3269bcdbd84d590988e18ed28a8e1a",
+      "version": 92,
+      "core_sha256": "5351d5b6646c05b20c073f209ca13333836ec4fb7250e4f543c824f953cd859d",
+      "player": {
+        "ticks": 5111,
+        "source_steps": 30794,
+        "at_sample": 3756585,
+        "source_fraction": 4380,
+        "event_budget": 64,
+        "record": 49,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 0,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 1,
+        "flush_serial": 3701,
+        "polls": 0,
+        "free_calls": 3,
+        "completed": 3,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 7,
+        "vsync": 5285,
+        "read_started": 5096,
+        "load_slot_state": 138
+      },
+      "trial_fault": 0,
+      "main_frames": 4627,
+      "cpu": {
+        "pc": 2148543164,
+        "epc": 2148580844,
+        "status": 1073742849,
+        "cause": 1024
+      },
+      "limits": [
+        "One snapshot identifies state, not permanent non-progress or root cause.",
+        "Five code windows match; not full media or RAM integrity.",
+        "CPU interrupt-time PC and cumulative counters are not a timing profile."
+      ],
+      "queue_deadline_expirations": 0,
+      "observation": "play2"
+    },
+    {
+      "state_sha256": "5a826b2d3b569756a0442d216c9c2b146855e2f789a8c62d5964adec41148297",
+      "version": 92,
+      "core_sha256": "5351d5b6646c05b20c073f209ca13333836ec4fb7250e4f543c824f953cd859d",
+      "player": {
+        "ticks": 5421,
+        "source_steps": 31287,
+        "at_sample": 3984435,
+        "source_fraction": 3240,
+        "event_budget": 64,
+        "record": 50,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 3760,
+        "polls": 0,
+        "free_calls": 3,
+        "completed": 3,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 0,
+        "vsync": 5595,
+        "read_started": 5407,
+        "load_slot_state": 138
+      },
+      "trial_fault": 0,
+      "main_frames": 4934,
+      "cpu": {
+        "pc": 2148543236,
+        "epc": 2148543104,
+        "status": 1073742849,
+        "cause": 805307392
+      },
+      "limits": [
+        "One snapshot identifies state, not permanent non-progress or root cause.",
+        "Five code windows match; not full media or RAM integrity.",
+        "CPU interrupt-time PC and cumulative counters are not a timing profile."
+      ],
+      "queue_deadline_expirations": 0,
+      "observation": "play3"
+    },
+    {
+      "state_sha256": "c8f90a1c6d288a371b138986538e37bdb8a8cffa0ea42fc923ce1a63a7bd0c66",
+      "version": 92,
+      "core_sha256": "5351d5b6646c05b20c073f209ca13333836ec4fb7250e4f543c824f953cd859d",
+      "player": {
+        "ticks": 5706,
+        "source_steps": 33634,
+        "at_sample": 4193910,
+        "source_fraction": 3180,
+        "event_budget": 64,
+        "record": 49,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 4043,
+        "polls": 0,
+        "free_calls": 4,
+        "completed": 4,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 1,
+        "vsync": 5880,
+        "read_started": 5692,
+        "load_slot_state": 138
+      },
+      "trial_fault": 0,
+      "main_frames": 5218,
+      "cpu": {
+        "pc": 2148543236,
+        "epc": 2148543104,
+        "status": 1073742849,
+        "cause": 805307392
+      },
+      "limits": [
+        "One snapshot identifies state, not permanent non-progress or root cause.",
+        "Five code windows match; not full media or RAM integrity.",
+        "CPU interrupt-time PC and cumulative counters are not a timing profile."
+      ],
+      "queue_deadline_expirations": 0,
+      "observation": "back1"
+    },
+    {
+      "state_sha256": "8993f3cd95a21fcf3fa6b94fe2dc32da915b4d469d5bd222728740a65edca7ac",
+      "version": 92,
+      "core_sha256": "5351d5b6646c05b20c073f209ca13333836ec4fb7250e4f543c824f953cd859d",
+      "player": {
+        "ticks": 6066,
+        "source_steps": 36641,
+        "at_sample": 4458510,
+        "source_fraction": 2220,
+        "event_budget": 64,
+        "record": 49,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 4403,
+        "polls": 0,
+        "free_calls": 4,
+        "completed": 4,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 1,
+        "vsync": 6240,
+        "read_started": 5692,
+        "load_slot_state": 138
+      },
+      "trial_fault": 0,
+      "main_frames": 5555,
+      "cpu": {
+        "pc": 2148543164,
+        "epc": 2148580556,
+        "status": 1073742849,
+        "cause": 805307392
+      },
+      "limits": [
+        "One snapshot identifies state, not permanent non-progress or root cause.",
+        "Five code windows match; not full media or RAM integrity.",
+        "CPU interrupt-time PC and cumulative counters are not a timing profile."
+      ],
+      "queue_deadline_expirations": 0,
+      "observation": "back1-later"
+    },
+    {
+      "state_sha256": "bc79eeb9b323d4d6d916b2b2f6ee67e23158bd23101e37f8aa884de9eb277b49",
+      "version": 92,
+      "core_sha256": "5351d5b6646c05b20c073f209ca13333836ec4fb7250e4f543c824f953cd859d",
+      "player": {
+        "ticks": 7021,
+        "source_steps": 44576,
+        "at_sample": 5160435,
+        "source_fraction": 420,
+        "event_budget": 64,
+        "record": 9,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 1,
+        "flush_serial": 5355,
+        "polls": 0,
+        "free_calls": 5,
+        "completed": 5,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 2,
+        "vsync": 7195,
+        "read_started": 6591,
+        "load_slot_state": 138
+      },
+      "trial_fault": 0,
+      "main_frames": 6427,
+      "cpu": {
+        "pc": 2148543164,
+        "epc": 2148542844,
+        "status": 1073742849,
+        "cause": 805307392
+      },
+      "limits": [
+        "One snapshot identifies state, not permanent non-progress or root cause.",
+        "Five code windows match; not full media or RAM integrity.",
+        "CPU interrupt-time PC and cumulative counters are not a timing profile."
+      ],
+      "queue_deadline_expirations": 0,
+      "observation": "play13"
+    },
+    {
+      "state_sha256": "0ee29cdd6bc407a405bfd8f5ce0cfc219584ae770edc2d6caae0c6118e774468",
+      "version": 92,
+      "core_sha256": "5351d5b6646c05b20c073f209ca13333836ec4fb7250e4f543c824f953cd859d",
+      "player": {
+        "ticks": 8157,
+        "source_steps": 46889,
+        "at_sample": 5995395,
+        "source_fraction": 3480,
+        "event_budget": 64,
+        "record": 4,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 6448,
+        "polls": 0,
+        "free_calls": 6,
+        "completed": 6,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 3,
+        "vsync": 8331,
+        "read_started": 8143,
+        "load_slot_state": 138
+      },
+      "trial_fault": 0,
+      "main_frames": 7547,
+      "cpu": {
+        "pc": 2148543236,
+        "epc": 2148580844,
+        "status": 1073742849,
+        "cause": 1024
+      },
+      "limits": [
+        "One snapshot identifies state, not permanent non-progress or root cause.",
+        "Five code windows match; not full media or RAM integrity.",
+        "CPU interrupt-time PC and cumulative counters are not a timing profile."
+      ],
+      "queue_deadline_expirations": 0,
+      "observation": "rr0-to14"
+    },
+    {
+      "state_sha256": "ff75bb58b9eb9426d662c55548419f16e11fa13ee3ed8c891020927dc5976aa2",
+      "version": 92,
+      "core_sha256": "5351d5b6646c05b20c073f209ca13333836ec4fb7250e4f543c824f953cd859d",
+      "player": {
+        "ticks": 8461,
+        "source_steps": 49386,
+        "at_sample": 6218835,
+        "source_fraction": 5220,
+        "event_budget": 64,
+        "record": 9,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 1,
+        "flush_serial": 6749,
+        "polls": 0,
+        "free_calls": 7,
+        "completed": 7,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 4,
+        "vsync": 8635,
+        "read_started": 8445,
+        "load_slot_state": 138
+      },
+      "trial_fault": 0,
+      "main_frames": 7842,
+      "cpu": {
+        "pc": 2148543236,
+        "epc": 2148542816,
+        "status": 1073742849,
+        "cause": 805307392
+      },
+      "limits": [
+        "One snapshot identifies state, not permanent non-progress or root cause.",
+        "Five code windows match; not full media or RAM integrity.",
+        "CPU interrupt-time PC and cumulative counters are not a timing profile."
+      ],
+      "queue_deadline_expirations": 0,
+      "observation": "back13"
+    },
+    {
+      "state_sha256": "a7fb0f67316ac22ded8c70bd33285d1b63c89ef931b7ef98b43e67aa372baa9c",
+      "version": 92,
+      "core_sha256": "5351d5b6646c05b20c073f209ca13333836ec4fb7250e4f543c824f953cd859d",
+      "player": {
+        "ticks": 8821,
+        "source_steps": 52393,
+        "at_sample": 6483435,
+        "source_fraction": 4260,
+        "event_budget": 64,
+        "record": 9,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 1,
+        "flush_serial": 7109,
+        "polls": 0,
+        "free_calls": 7,
+        "completed": 7,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 4,
+        "vsync": 8995,
+        "read_started": 8445,
+        "load_slot_state": 138
+      },
+      "trial_fault": 0,
+      "main_frames": 8177,
+      "cpu": {
+        "pc": 2148543164,
+        "epc": 2148580844,
+        "status": 1073742849,
+        "cause": 1024
+      },
+      "limits": [
+        "One snapshot identifies state, not permanent non-progress or root cause.",
+        "Five code windows match; not full media or RAM integrity.",
+        "CPU interrupt-time PC and cumulative counters are not a timing profile."
+      ],
+      "queue_deadline_expirations": 0,
+      "observation": "back13-later"
+    }
+  ],
+  "limits": [
+    "Finite UI inputs, not exhaustive transitions or a battle performance acceptance.",
+    "No.2 is native PS audio in this mapping; bound=0 there is expected.",
+    "Earlier attempted 13-to-1 input actually paused No.13; excluded from switch successes. Explicit held-key 13-to-14-to-13 operation succeeded.",
+    "Poll counter zero is not a CPU-cycle benchmark.",
+    "Existing No.10 fidelity defects and all-song completion are not fixed by this runtime rewrite."
+  ]
+}

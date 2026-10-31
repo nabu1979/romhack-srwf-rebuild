@@ -18,7 +18,8 @@ Drive上のミオv006をmanifestの分割hash、結合ZIP、CHD hashで照合し
 2. 音源時計の8/9回呼出しを、イベント・ゲート終了・テンポ境界のない区間だけまとめて進める方式へ変更。時間伸縮や音符削減ではない。境界では元の処理を実行する。
 3. 汎用bankとrecord9専用処理のSPU同期待ちを廃止。元のFlushで送ったON/OFFを記録し、次回Flush入口で1回観測する。送信時の世代・serialと所有権を照合する。OFFの消費、経過時間、ENVX0などの解放条件は残す。
 4. 通常の音符終了と、曲全体のStopを分離。明示的Stopでは、自分が現在所有する声と、再割当てされていない解放済みの声だけ、Releaseを速める。通常演奏のADSRは変更しない。音源bankを早期にfreeする処理ではない。
-5. 保留bankによるBGMコマンドの受付停止を120 MAINフレームに制限。期限後も不確かなbankは保持し、既存のOpenHead失敗経路を通せるようにする。待機期限を「解放済み」の証明にしない。失敗した選曲は無音になり得る。完全な自動復旧は未実装。
+5. 追加のbank管理は、実際に移植曲を再生したbankに限定する。元のPS曲だけに使うbankは元のCloseを通し、成功した解放後に世代・履歴を更新する。移植bankも保留もない間は追加Flush監視を実行しない。
+6. 保留bankによるBGMコマンドの受付停止を120 MAINフレームに制限。期限後も不確かなbankは保持し、既存のOpenHead失敗経路を通せるようにする。待機期限を「解放済み」の証明にしない。失敗した選曲は無音になり得る。完全な自動復旧は未実装。
 
 公開実装は `driver/rebuild/` と `tools/build_rebuild_stage1.py`。スクリプト名のstage1は初期の比較段階名で、フラグにより後続段階も生成する。生成媒体は毎回別ディレクトリで識別する。古い診断版のステートを異なるcoreへ差し替えて試験しない。
 
@@ -46,18 +47,28 @@ stage3診断版を通常DuckStationで起動し、タイトルからオプショ
 
 合成MMIO試験は実SPUの時間保証ではない。最終coreの切替・音の継続・SE/ボイス共存・ゲーム進行を確認し、ミオ基準との負荷比較が済むまで安定版にはしない。
 
+## 後続の実ゲーム確認
+
+stage6統合版でタイトル→オプションへ進み、record50の再生を確認。bank pending=0、queue=0、player/trial fault=0、待機期限の発動=0。タイトルの長い消音待ちはこの経路で解消した。Sound Testの1→2でも元のPS曲への切替とMAIN進行を確認した。No.2はこの媒体では非変換曲である。
+
+一方、No.2→No.3ではnative曲のbankにも汎用ガードが掛かり、待ちを増やしていた。これを受けてstage7では上記のbank範囲限定とnative-only時の監視停止を追加。stage6の確認をstage7や全遷移の合格へ流用しない。戦闘性能の合格は未確認。
+
+最終stage7（REDESIGN01_TRIAL01）で、通常DuckStation・8MiB・CPU100%のcold bootからオプションへ進み、Sound Test **1→2→3→1** と **13→14→13** を確認。13はrecord9専用処理の実ゲーム経路。各成功観測でbank pending・queue・player/trial fault・待機期限発動はいずれも0。元の曲No.2はcustom bound=0、それ以外は対応recordのbound=1を確認。復帰後の別時点でも演奏時計とMAINが進んだ。[版・状態hashと観測値](../manifests/redesign01-runtime-checks.json)。
+
+13→1の最初の入力試行は選曲にならずNo.13を一時停止したため、成功例に数えない。その後キーを十分保持した13→14→13を確認した。Sound Test試験を戦闘性能・全遷移・音質合格に拡大しない。
+
 ## 再現手順
 
 既存の非公開復元workspaceとF42 `short42-build` が必要。媒体・生成PCM・生成初期状態Cはrepoに含めない。
 
 ```sh
-python tools/test_rebuild_async_bank.py --workspace /path/to/private-workspace
+python tools/test_rebuild_async_bank.py --workspace /path/to/private-workspace --scope-bank
 python tools/test_rebuild_async_rr0.py --workspace /path/to/private-workspace
 python tools/build_rebuild_stage1.py \
   --workspace /path/to/private-workspace \
   --baseline /path/to/private-workspace/srwf-recovery/private/short42-build \
   --out /path/to/private-workspace/srwf-recovery/private/rebuild-new \
-  --async-bank --compile-prepared --async-rr0 --fast-stop --bounded-queue
+  --async-bank --compile-prepared --async-rr0 --fast-stop --bounded-queue --scope-bank
 python tools/test_rebuild_source_batch.py \
   --workspace /path/to/private-workspace \
   --build /path/to/private-workspace/srwf-recovery/private/short42-build \
@@ -66,3 +77,9 @@ python tools/test_rebuild_source_batch.py \
 ```
 
 新headerの構造体配置が全C翻訳単位で一致するよう、record9改変時は生成headerを明示的にincludeする。build reportにソースと生成headerのhashを保存する。MIPS未解決symbolなし・resident4MiB以内を確認する。媒体生成は既存 `assemble_f_diagnostic.py` を用いる。次の納品はCHDをAndroid対応ZIPにまとめ、Driveを介して行う。
+
+状態の読取は `python tools/inspect_redesign01_state.py --state <private.sav> --core <FCORE.bound.BIN> --build <build.json>`。この納品版のcore/build hashを固定して検査する。
+
+## 納品
+
+[REDESIGN01_TRIAL01のDrive配置・hash](../manifests/redesign01-trial01-drive.json)。CHDとREADME、観測値、SHA256を標準分割ZIP（4ファイル）に格納。libarchiveで全volumeを読み戻し、CHDのSHA256一致を確認。Drive上の名前・サイズ・格納先も照合した。Android側の展開実機確認とゲーム受入は未実施。

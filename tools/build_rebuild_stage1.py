@@ -19,6 +19,7 @@ def main():
  ap.add_argument('--async-rr0',action='store_true')
  ap.add_argument('--fast-stop',action='store_true')
  ap.add_argument('--bounded-queue',action='store_true')
+ ap.add_argument('--scope-bank',action='store_true')
  a=ap.parse_args();root=a.workspace.resolve();base=a.baseline.resolve();out=a.out.resolve()
  if out.exists() or not out.is_relative_to(root):raise ValueError('fresh private output required')
  meta=json.loads((base/'build.json').read_text())
@@ -37,6 +38,17 @@ def main():
   from rebuild_async_bank import generate
   bank=next(p for p in originals if p.name=='rr0_bank_generations.c')
   changed['rr0_bank_generations.c']=generate(bank.read_bytes())
+ if a.scope_bank:
+  if not a.async_bank:raise ValueError('--scope-bank requires --async-bank')
+  from rebuild_async_bank import scope_custom
+  changed['rr0_bank_generations.c']=scope_custom(changed['rr0_bank_generations.c'])
+  t='extern void rbg_mark_custom(unsigned);\n'+source('common_entry.c')
+  t=replace(t,' rc=lpr_start(&selected,&native,64);', ' rbg_mark_custom((unsigned)vab);\n rc=lpr_start(&selected,&native,64);')
+  changed['common_entry.c']=t
+  t='extern void rbg_native_closed(unsigned);\n'+source('rr0_resident_glue.c')
+  t=replace(t,'if(!rbg_close_or_defer(vab))f_native_vab_close(vab);', 'if(!rbg_close_or_defer(vab)){f_native_vab_close(vab);rbg_native_closed((unsigned)vab);}')
+  t=replace(t,'if(*(volatile uint8_t*)(0x801512a8u+rrd_diagnostics.bank)==0)rrd_diagnostics.vab_closed=1;', 'if(*(volatile uint8_t*)(0x801512a8u+rrd_diagnostics.bank)==0){rrd_diagnostics.vab_closed=1;rbg_native_closed(rrd_diagnostics.bank);}')
+  changed['rr0_resident_glue.c']=t
  if a.async_rr0:
   from rebuild_async_rr0 import generate
   rr=next(p for p in originals if p.name=='rr0_native_adapter.c')
@@ -136,7 +148,7 @@ def main():
  limits=['Old polling and bank lifecycle deliberately retained in stage1 comparison.', 'Prepared cache relies on immutable resident payload after boot.', 'Native callback ownership equivalence and real guest time not yet verified.'])
  (out/'stage1-build.json').write_text(json.dumps(report,indent=2)+'\n')
  # Authenticated loader/assembler metadata for this separate diagnostic build.
- stage='stage6-bounded-queue' if a.bounded_queue else 'stage5-explicit-fast-stop' if a.fast_stop else 'stage4-async-rr0' if a.async_rr0 else 'stage3-build-time-validation' if a.compile_prepared else ('stage2-async-bank' if a.async_bank else 'stage1-clock')
+ stage='stage7-scoped-lifecycle' if a.scope_bank else 'stage6-bounded-queue' if a.bounded_queue else 'stage5-explicit-fast-stop' if a.fast_stop else 'stage4-async-rr0' if a.async_rr0 else 'stage3-build-time-validation' if a.compile_prepared else ('stage2-async-bank' if a.async_bank else 'stage1-clock')
  report['stage']=stage
  report['generated_header_sha256']={p.name:sha(p) for p in sorted(srcdir.glob('*.h'))}
  report['generator_sha256']={str(p.relative_to(repo)):sha(p) for p in [Path(__file__).resolve(),repo/'driver/rebuild/emit_prepared_clocks.c',repo/'tools/rebuild_async_bank.py',repo/'tools/rebuild_async_rr0.py']}
