@@ -36,6 +36,11 @@ def inspect(raw, core, build):
         off=addr&0x1fffffff
         if off+struct.calcsize(fmt)>len(ram): raise ValueError('address bounds')
         return struct.unpack_from(fmt,ram,off)
+    cpu_marker=b'\x03\0\0\0CPU'
+    if data.count(cpu_marker)!=1: raise ValueError('CPU marker mismatch')
+    cpu_offset=data.index(cpu_marker)+len(cpu_marker)+16+34*4
+    cpu_words=struct.unpack_from('<16I',data,cpu_offset)
+    cpu=dict(pc=cpu_words[0],epc=cpu_words[8],status=cpu_words[10],cause=cpu_words[11])
     symbols=json.loads(build)['symbols']
     player=dict(zip(('ticks','source_steps','at_sample','source_fraction','event_budget','record','quality','initialized','bound','busy','fault'),at(symbols['status'],'<7I4B')))
     bank=dict(zip(('pending_mask','poison_mask','flush_serial','polls','free_calls','completed','faults'),at(symbols['rbg_diagnostics'],'<7I')))
@@ -44,10 +49,10 @@ def inspect(raw, core, build):
     native=dict(queue_count=at(0x80145969,'<B')[0],load_stage=at(0x8014596a,'<B')[0],bgm_state=at(0x8014596b,'<B')[0],load_handle=handle,vsync=at(0x8012eba4)[0],read_started=at(0x8012efe0)[0])
     if handle<8: native['load_slot_state']=at(0x801467d0+36*handle)[0]
     return dict(state_sha256=sha(raw),version=version,core_sha256=CORE_SHA,player=player,bank=bank,native=native,
-                trial_fault=at(symbols['trial_fault'])[0],main_frames=at(symbols['rmp_diagnostics'])[0],
+                trial_fault=at(symbols['trial_fault'])[0],main_frames=at(symbols['rmp_diagnostics'])[0],cpu=cpu,
                 limits=['One snapshot identifies state, not permanent non-progress or root cause.',
                         'Five code windows match; not full media or RAM integrity.',
-                        'v82 layout follows the earlier verified F22 parser; F42 Android input still awaited.'])
+                        'CPU interrupt-time PC and cumulative counters are not a timing profile.'])
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

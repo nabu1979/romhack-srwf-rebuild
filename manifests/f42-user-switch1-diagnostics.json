@@ -1,0 +1,50 @@
+{
+  "state_sha256": "8eb9c1a47dc99382f7b680ddc46bc8ee1cfe32d5cd50042281f23eadd5eed57d",
+  "version": 82,
+  "core_sha256": "3eb123e9f7b8c35c8225e4b32a790a770656494a46f1340a1325b2b7a65fdbad",
+  "player": {
+    "ticks": 4125,
+    "source_steps": 20930,
+    "at_sample": 3031875,
+    "source_fraction": 4200,
+    "event_budget": 64,
+    "record": 50,
+    "quality": 7,
+    "initialized": 1,
+    "bound": 1,
+    "busy": 0,
+    "fault": 0
+  },
+  "bank": {
+    "pending_mask": 0,
+    "poison_mask": 3,
+    "flush_serial": 4125,
+    "polls": 599054,
+    "free_calls": 3,
+    "completed": 3,
+    "faults": 0,
+    "producer_fault": 0
+  },
+  "native": {
+    "queue_count": 0,
+    "load_stage": 0,
+    "bgm_state": 129,
+    "load_handle": 5,
+    "vsync": 4299,
+    "read_started": 3896,
+    "load_slot_state": 138
+  },
+  "trial_fault": 0,
+  "main_frames": 2887,
+  "cpu": {
+    "pc": 2148543236,
+    "epc": 2148542816,
+    "status": 1073742849,
+    "cause": 805307392
+  },
+  "limits": [
+    "One snapshot identifies state, not permanent non-progress or root cause.",
+    "Five code windows match; not full media or RAM integrity.",
+    "CPU interrupt-time PC and cumulative counters are not a timing profile."
+  ]
+}
