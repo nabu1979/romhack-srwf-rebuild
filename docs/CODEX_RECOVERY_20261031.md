@@ -994,3 +994,15 @@ state. The successful route does not compare an identical baseline history.
 The resumed No.16 interval also advanced 588 MAIN frames over 720 VSyncs,
 49.0 frames per nominal 60 Hz second. This is one PC interval, not a matched
 baseline performance comparison; the game-speed issue remains open.
+
+An exploratory follow-up requested 40 saves while that No.16 candidate state
+was running and confirmed the recorded source-step counter advanced from
+45,118 to 56,018. The serialized PC field fell in native game code for 38
+samples (33 at three addresses near or just after `_SsVmFlush`) and in the
+resident tempo/reap functions once each. The script
+[`inspect_f22_pc_samples.py`](../tools/inspect_f22_pc_samples.py) checks the
+40 private-state hashes, core windows, ELF identity and player state before
+reporting those bounded counts. Save-state capture can synchronize with
+guest or emulator scheduling; these are not random samples, execution-time
+percentages, or a basis for assigning the slowdown to `_SsVmFlush`. Direct
+timing or a calibrated profiler is still needed before optimizing.
