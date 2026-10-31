@@ -860,3 +860,106 @@ compiler flag was not incorporated into the inherited catalog build ID, which
 collides with the `-Os` build despite different core bytes. Identify by the
 full core/image hashes; do not distribute or treat it as a release. Further
 matched-phase measurements and a build identity fix are required.
+
+## F38 lost-voice bookkeeping investigation and private candidate
+
+An identified state from the failing title-record50 → No.29 attempt has SHA-256
+`b7f131cf98c35596459ce2632fdfa55dba289ebc4e7150a1696358b52deb571f`.
+[`inspect_f38_stale_state.py`](../tools/inspect_f38_stale_state.py) checks that
+state, the baseline bound core hash above, five resident code windows and the
+8 MiB state geometry. It reports only bounded fields. The old player's selected
+bank remains pinned, inactive and unbound, with `stopped=0`; layer bound,
+fault, unresolved and native fault are zero. Native voice 22 still has valid
+token `(epoch=88, note=528, session=2)`, while the current epoch slot is
+`(epoch=89, note=0, active=1, leased=0)`. Its old shadow lease refers to note
+528, but the current voice record has a different owner/program/key. Both
+ownership guards reject the old token. This is evidence of stale bookkeeping,
+not proof of the particular execution path that created it or of the original
+Android freeze's cause.
+
+In the hash-identified reconstructed source, `reap()` retires an old live
+layer note when no voice passes both ownership guards, but previously left its
+matching `native.valid` entry set. A later `lp_stop` requires that the native
+entries have cleared before completing. A candidate deletes only the local
+valid flags whose note matches that retired layer note within the existing
+critical section; it does not write the voice records, SPU shadow, lease or
+epoch. It preserves flags belonging to a newer note. This targets one concrete
+failure mechanism, not all possible causes of a stop failure.
+
+[`build_f38_stale_overlay.py`](../tools/build_f38_stale_overlay.py) requires
+the exact restored source SHA-256
+`9c76358c5224fb9dc639a15614d8245911c7066205693ba6b33c639ad03b2b38`
+and creates only a private overlay of SHA-256
+`5d95d2374c5788ddfb38e83665c3748df7d6f413577c7f13834ec0ea3d97abaa`.
+[`test_f38_stale_overlay.py`](../tools/test_f38_stale_overlay.py) compiles the
+same [host fixture](../driver/test_f38_stale_reap.c) against both versions:
+the baseline fails its stale-token assertion and the candidate passes it, plus
+checks that owned and newer notes remain valid and that voice, SPU shadow,
+dirty, lease and epoch structures are unchanged. This is a synthetic C test,
+not an interrupt-race, audible or hardware test. The optional
+`--stale-voice-overlay` reconstruction argument hash-checks the private source
+and includes its identity in the generated catalog identity. Default builds
+remain unchanged.
+
+The experimental `short38-eon` medium built with this candidate has raw image
+SHA-256 `56a19a6d4c2f8b9929f91f418f445885131b16256f26ce2baee95f3e870394c5`,
+bound core `5f7e0ee0f392c367349eb5e619b559eb59e30e59f13f8751551ee037b5335fc8`,
+and the same archive hash as its baseline,
+`846cc5de558c8867547b1602fde6860d8bead01859641723181374d329d8177b`.
+The medium is private and diagnostic only; experimental mappings, effect
+policy, performance and the broader transition matrix still need validation.
+The loader instruction model passed 19 normal/fault/interrupt-state cases,
+with BIOS I/O, CRC and native initialization stubbed; this is not a real-game
+or timing acceptance test. To reproduce the private overlay and host test
+after restoring the same workspace, choose a fresh private directory under
+`WORK` and run:
+
+```sh
+python tools/build_f38_stale_overlay.py --workspace "$WORK" \
+  --out "$WORK/srwf-recovery/private/my-stale-test/srwf_layer_native.c"
+python tools/test_f38_stale_overlay.py --workspace "$WORK" \
+  --overlay "$WORK/srwf-recovery/private/my-stale-test/srwf_layer_native.c" \
+  --out "$WORK/srwf-recovery/private/my-stale-test/test-report.json"
+```
+
+The F38 media are assembled with the existing `short38-eon` reconstruction
+and media commands described earlier in this record, adding
+`--stale-voice-overlay` pointing at this exact overlay when reconstructing.
+
+In ordinary PC DuckStation with 8 MiB RAM and CPU overclock disabled, the
+candidate was cold-booted to Sound Test. One saved state had title record50
+bound without fault. From that same state, two attempts with slightly different
+input timing selected No.29; each later reached record23, bound, with player
+fault and trial fault both zero. In one of them, later snapshots show the
+source-step counter advancing from 36,290 to 46,279. The audio backend was
+Null, and these observations do not demonstrate audio fidelity, fade quality,
+the original user's failure, or a full transition matrix. The title state and
+musical phase differ from the baseline failure, so the observations do not
+isolate the candidate as the reason for the successful transitions.
+In a separate continuous trial, Sound Test No.8 → 15 → 16 reached records
+6 → 8 → 7 with bound=1 and both fault fields zero at the saved observations.
+The No.16 snapshot happened while `busy=1`; after loading that state and
+running further, `busy=0` and source steps advanced from 53,112 to 59,150.
+The test used one sequence of timings, not a restart between No.15 and No.16,
+and does not reproduce the original Android report's media or history.
+The same No.8 → 15 → 16 sequence was also run once with the baseline F38
+core, from its separately saved title state: records 6 → 8 → 7 were bound,
+with player and trial fault zero. Thus that successful route does not establish
+that the overlay fixed a failure; the title-to-No.29 attempts also started from
+different saved musical phases. Both cores used unmodified desktop DuckStation.
+[`inspect_f38_stale_candidate.py`](../tools/inspect_f38_stale_candidate.py)
+verifies all eleven private state hashes, both cores and five resident code
+windows per state. In the observed No.29 interval the main counter advanced 995 times
+over 1196 VSyncs, about 49.92 nominal FPS; the unmatched previous baseline
+interval cannot establish whether performance improved or regressed.
+
+The same overlay has also been built into a separate `evidence22` diagnostic
+core and private medium, closer in mapping scope to the distributed trial.
+The unbound core SHA-256 is
+`77fa1c1dd06e59593159c6e668651942f5dd63647db34dbf1d987b7927f94e54`,
+bound core `ef5c1ed18ed2849829a604444cf271e27f35ca9d4414229162c8117491f5cab2`,
+and raw image `ea4dd0504eff30f32b93861908b456c2795a057cf85dff73c79d207563583126`.
+It is a new build, not the distributed F22 image or Preview08, and is not a
+deliverable. Its loader instruction model also passed 19 cases with BIOS I/O,
+CRC and native initialization stubbed. Do not carry over the F38 observations
+to this medium.

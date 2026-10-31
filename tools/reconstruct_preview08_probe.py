@@ -128,6 +128,8 @@ def main():
     ap.add_argument("--short-report", type=Path, help="verified eight-note source research report")
     ap.add_argument("--soundselect-extension", action="store_true",
                     help="experimental seven original cue menu entries; not a song map")
+    ap.add_argument("--stale-voice-overlay", type=Path,
+                    help="private, hash-checked experimental stale-token source overlay")
     args = ap.parse_args()
     is_effect = uses_effect(args.profile)
     pairs = PROFILES[args.profile]
@@ -196,6 +198,15 @@ def main():
                     or rows[ps]["label"] not in allowed_labels):
                 raise ValueError(f"unsupported candidate mapping: {ps} -> {ss}")
     workspace = args.workspace.resolve(strict=True)
+    stale_overlay, stale_overlay_sha = None, None
+    if args.stale_voice_overlay is not None:
+        from build_f38_stale_overlay import OVERLAY_SHA
+        stale_overlay = args.stale_voice_overlay.resolve(strict=True)
+        if not stale_overlay.is_relative_to(workspace) or 'private' not in stale_overlay.parts:
+            ap.error('stale-voice overlay must be inside the private workspace')
+        stale_overlay_sha = digest(stale_overlay.read_bytes())
+        if stale_overlay_sha != OVERLAY_SHA:
+            raise ValueError('unexpected stale-voice overlay identity')
     if args.profile == "short38-eon":
         cache = workspace / "srwf-recovery/private/reconstruction-v5/canonical-candidate-v3/cache"
         for name in ("first.sfsc", "steady.sfsc", "samples.adpcm", "staged.vh", "stream-profile.json"):
@@ -273,12 +284,17 @@ def main():
     source = replace_checked(source, "G=P/'converter/generated'", f"G=Path({str(generated)!r})", 1)
     source = replace_checked(source, "compact.RECORDS=(9,)", f"compact.RECORDS={RECORDS!r}", 1)
     source = replace_checked(source, "[9]if args.compact9 else", f"{list(RECORDS)!r}if args.compact9 else", 3)
+    if stale_overlay:
+        source = replace_checked(source,
+                                 "elif src.name=='srwf_layer_native.c':src=N/'src'/src.name",
+                                 f"elif src.name=='srwf_layer_native.c':src=Path({str(stale_overlay)!r})", 1)
     if is_effect:
         original_refusals = "refused={10,18,23,32,35,40,41,45,46,49,52,53,54,62}"
         source = replace_checked(source, original_refusals,
                                  f"refused={sorted(REFUSED_RECORDS - effects)!r}", 1)
-    if is_effect or soundselect:
+    if is_effect or soundselect or stale_overlay:
         identity_scope = (args.profile if is_effect else "") + (effect_hash or "") + (short_hash or "")
+        identity_scope += stale_overlay_sha or ""
         if soundselect:
             identity_scope += SOUNDSELECT_SOURCE_HASH + digest(soundselect_c.encode())
         source = replace_checked(source, "str(args.compact9)).encode()",
@@ -342,6 +358,7 @@ def main():
         "effect_policy": EFFECT_POLICIES[1 if args.profile == "effect30-dry" else 0] if is_effect else None,
         "soundselect_extension": bool(soundselect),
         "soundselect_source_sha256": SOUNDSELECT_SOURCE_HASH if soundselect else None,
+        "stale_voice_overlay_sha256": stale_overlay_sha,
         "source_sha256": SOURCE_HASHES,
         "family_builder_sha256": FAMILY_BUILDER_HASH,
         "descriptor_path_adaptations": adaptations,
