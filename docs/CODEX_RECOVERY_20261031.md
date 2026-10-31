@@ -504,6 +504,20 @@ actually carries channel 9's final program 0; original-driver loop-handler
 analysis supports program carry. No evidence yet establishes those events as
 incorrectly omitted, so they are not labelled a bug or patched.
 
+The subsequent [`audit_f_silent_notes.py`](../tools/audit_f_silent_notes.py)
+reconstructed effective program state in event order and checked all 65
+authenticated candidate records against the original SS tone-bank regions.
+All planned audible layers matched their effective source program and regions;
+all silent events had no matching region, and their emitted silent-timer
+sidecars matched the plan. There were eight silent events on first traversals
+and 38 in loops. The parser's stored program metadata differed from effective
+carried state for 33 loop events, all in record58; this is a metadata ambiguity,
+not evidence those notes should sound. Three synthetic tests verify carry,
+incorrect silence and incorrect sidecar rejection. The private report has
+SHA-256 `6e038d10346700772921e936349e16520c26d8cd03c83e453c77e3bd38b81753`.
+This static audit does not establish what the delivered Preview08 core does,
+or rule out missing notes, voice stealing, effects or timing during playback.
+
 ## User-facing 22-candidate audition ZIP
 
 After the limited actual DuckStation tests documented above, the separately
