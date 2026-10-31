@@ -959,7 +959,38 @@ The unbound core SHA-256 is
 `77fa1c1dd06e59593159c6e668651942f5dd63647db34dbf1d987b7927f94e54`,
 bound core `ef5c1ed18ed2849829a604444cf271e27f35ca9d4414229162c8117491f5cab2`,
 and raw image `ea4dd0504eff30f32b93861908b456c2795a057cf85dff73c79d207563583126`.
+Its mapped archive matches the previous F22 diagnostic archive SHA-256
+`a358c5679708fdb852fe928d2c2f70c13bf77c675ffe9bf6a82bafa3b3d4a9cd`.
 It is a new build, not the distributed F22 image or Preview08, and is not a
 deliverable. Its loader instruction model also passed 19 cases with BIOS I/O,
 CRC and native initialization stubbed. Do not carry over the F38 observations
 to this medium.
+
+The F22 candidate was independently cold-booted in the same PC DuckStation
+configuration and taken to Sound Test. In one continuous title → No.8 → 15 →
+16 attempt, the saved observations show records 50 → 6 → 8 → 7, bound and
+with player and trial faults zero. After resuming the No.16 state, source steps
+advanced from 43,590 to 49,604 and the same record remained bound without
+fault. A second No.8 → 15 → 16 attempt recorded approximately 61 seconds of
+H.264/AAC video and audio; its three saved states also show records 6 → 8 → 7,
+bound with faults zero. After decoding AAC to stereo 44.1 kHz PCM, the 5–10,
+25–30 and 45–50 second windows have RMS 0.043473, 0.091595 and 0.048965.
+These values establish non-silent capture only, not a diagnosis of intermittent
+fade noise. The private MP4 SHA-256 is
+`6765f2e23ef404bade75b1f9c227fb34cfc7bca6eadf1e3c6dccc8b79c95514c`;
+the decoded private WAV SHA-256 is
+`143bb7cf475476d70f77acc1033a1df607fadd2e3d7a62559e9176b02415436c`.
+The WAV was decoded with `ffmpeg -v error -i INPUT.mp4 -map 0:a:0 -ar 44100
+-ac 2 -c:a pcm_s16le OUTPUT.wav` into the private workspace.
+[`inspect_f22_stale_candidate.py`](../tools/inspect_f22_stale_candidate.py)
+verifies eight private states, the candidate bound core and code windows,
+and the capture, decoded-audio identities and non-silent windows. The test did
+not use the reported Android state, did not restart
+between No.15 and No.16, and cannot establish sound quality, sporadic fade
+noise, general transition safety, or the cause of the distributed build's
+reported freezes. A first navigation attempt had already entered the game's
+automatic demo; it was discarded and the route repeated from an earlier boot
+state. The successful route does not compare an identical baseline history.
+The resumed No.16 interval also advanced 588 MAIN frames over 720 VSyncs,
+49.0 frames per nominal 60 Hz second. This is one PC interval, not a matched
+baseline performance comparison; the game-speed issue remains open.
