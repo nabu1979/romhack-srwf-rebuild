@@ -1,0 +1,1188 @@
+{
+  "schema": "srwf-transition-clock-investigation-v1",
+  "target": "SRWF_F_SS_BATTLE_SKIP01_TRIAL01",
+  "user_reports": [
+    "Intermission portraits sometimes missing",
+    "New scene BGM becomes audible after its opening has already passed",
+    "Some transitions substantially slower than original"
+  ],
+  "findings": {
+    "clock": "Confirmed cross-song stale tick replay in matched live trace; deadline4 prototype prevents multi-second catch-up",
+    "portraits": "FACE.BIN SHA256 matches original; runtime cause not established; affected state requested",
+    "other_waits": "One captured transition improved under the same-input probe; not all transition waits resolved"
+  },
+  "cases": {
+    "control01": {
+      "build": {
+        "symbols": {
+          "take": 2154823680,
+          "count": 2154824080,
+          "rows": 2154824084,
+          "_gp": 2154856816,
+          "mode": 2154889620,
+          "coalesced": 2154889624
+        },
+        "source_state_sha256": "98906e9f69612d1f1c9bda8c17456f119ae63f3a355338c70f81e2650ba3ceba",
+        "source_sha256": "5d6bef9a4f74fb169568055b2a364a8e872b8a8b2c5069f9a9b4f06d9ea28cff",
+        "image_sha256": "44e68d3c694c17f02ea7a0b180f75dfe6b1e5103e7d7088274a1f53c32ecd8bf",
+        "bytes": 65948,
+        "mode": 0,
+        "patch": [
+          2149653468,
+          201879268,
+          203161600
+        ]
+      },
+      "observation": {
+        "state_sha256": "0f26a57fb7fd034389c11bf732664e0048317843b55c97603fdcdd3a1671f734",
+        "image_sha256": "44e68d3c694c17f02ea7a0b180f75dfe6b1e5103e7d7088274a1f53c32ecd8bf",
+        "mode": 0,
+        "record": 38,
+        "rows": 2048,
+        "trace_full": true,
+        "source_state_sha256": "98906e9f69612d1f1c9bda8c17456f119ae63f3a355338c70f81e2650ba3ceba",
+        "trace_payload_sha256": "e1cdc4ee32719043d51c23fa330f49ba1fff8e80d9e084d029721c1899f7c2aa",
+        "first_target_vsync": 17305,
+        "vsync_until_target": 1365,
+        "first_target_pending": 117,
+        "maximum_callbacks_one_vsync": 8,
+        "expired_physical_ticks": 0,
+        "samples": [
+          {
+            "requested_vsync": 1,
+            "observed_vsync": 1,
+            "source_steps": 9,
+            "source_seconds": 0.017959183673469388,
+            "pending": 117
+          },
+          {
+            "requested_vsync": 10,
+            "observed_vsync": 10,
+            "source_steps": 343,
+            "source_seconds": 0.6844444444444444,
+            "pending": 86
+          },
+          {
+            "requested_vsync": 30,
+            "observed_vsync": 30,
+            "source_steps": 769,
+            "source_seconds": 1.534512471655329,
+            "pending": 55
+          },
+          {
+            "requested_vsync": 60,
+            "observed_vsync": 61,
+            "source_steps": 1470,
+            "source_seconds": 2.933333333333333,
+            "pending": 2
+          },
+          {
+            "requested_vsync": 120,
+            "observed_vsync": 120,
+            "source_steps": 1972,
+            "source_seconds": 3.9350566893424035,
+            "pending": 1
+          }
+        ],
+        "limits": [
+          "Instrumentation has nonzero overhead; VSync/60 is a nominal conversion, not a wall-clock benchmark.",
+          "Source-step progression is not an audio capture or proof that every voice sounded.",
+          "Target start is the first observed take with that record; the native Play call precedes it.",
+          "This reader authenticates the probe image/caller only; the input state is separately hash pinned."
+        ]
+      }
+    },
+    "coalesced01": {
+      "build": {
+        "symbols": {
+          "take": 2154823680,
+          "count": 2154824080,
+          "rows": 2154824084,
+          "_gp": 2154856816,
+          "mode": 2154889620,
+          "coalesced": 2154889624
+        },
+        "source_state_sha256": "98906e9f69612d1f1c9bda8c17456f119ae63f3a355338c70f81e2650ba3ceba",
+        "source_sha256": "5d6bef9a4f74fb169568055b2a364a8e872b8a8b2c5069f9a9b4f06d9ea28cff",
+        "image_sha256": "a6867b45c1aa5f5e0301296b4a25c1d5286b48355599e7a233f52c7c21b9d045",
+        "bytes": 65948,
+        "mode": 1,
+        "patch": [
+          2149653468,
+          201879268,
+          203161600
+        ]
+      },
+      "observation": {
+        "state_sha256": "8ee57c6f0ebc711a427f7271e0ec2da71f8e2e0512f794cfb37d87b1910ade3d",
+        "image_sha256": "a6867b45c1aa5f5e0301296b4a25c1d5286b48355599e7a233f52c7c21b9d045",
+        "mode": 1,
+        "record": 38,
+        "rows": 1633,
+        "trace_full": false,
+        "source_state_sha256": "98906e9f69612d1f1c9bda8c17456f119ae63f3a355338c70f81e2650ba3ceba",
+        "trace_payload_sha256": "f4232de9d0de548e7780027a19534186a6a089833125781f831b0ff8d295e911",
+        "first_target_vsync": 16447,
+        "vsync_until_target": 507,
+        "first_target_pending": 1,
+        "maximum_callbacks_one_vsync": 1,
+        "expired_physical_ticks": 640,
+        "samples": [
+          {
+            "requested_vsync": 1,
+            "observed_vsync": 2,
+            "source_steps": 8,
+            "source_seconds": 0.01596371882086168,
+            "pending": 2
+          },
+          {
+            "requested_vsync": 10,
+            "observed_vsync": 10,
+            "source_steps": 75,
+            "source_seconds": 0.14965986394557823,
+            "pending": 1
+          },
+          {
+            "requested_vsync": 30,
+            "observed_vsync": 30,
+            "source_steps": 233,
+            "source_seconds": 0.46494331065759636,
+            "pending": 1
+          },
+          {
+            "requested_vsync": 60,
+            "observed_vsync": 60,
+            "source_steps": 484,
+            "source_seconds": 0.9658049886621315,
+            "pending": 1
+          },
+          {
+            "requested_vsync": 120,
+            "observed_vsync": 120,
+            "source_steps": 952,
+            "source_seconds": 1.8996825396825396,
+            "pending": 1
+          }
+        ],
+        "limits": [
+          "Instrumentation has nonzero overhead; VSync/60 is a nominal conversion, not a wall-clock benchmark.",
+          "Source-step progression is not an audio capture or proof that every voice sounded.",
+          "Target start is the first observed take with that record; the native Play call precedes it.",
+          "This reader authenticates the probe image/caller only; the input state is separately hash pinned."
+        ]
+      }
+    },
+    "deadline04": {
+      "build": {
+        "symbols": {
+          "take": 2154823680,
+          "count": 2154824080,
+          "rows": 2154824084,
+          "_gp": 2154856816,
+          "mode": 2154889620,
+          "coalesced": 2154889624
+        },
+        "source_state_sha256": "98906e9f69612d1f1c9bda8c17456f119ae63f3a355338c70f81e2650ba3ceba",
+        "source_sha256": "e592ffcf1fd64257522394e2cb0918f3b80a448999232e8692f9a6680b993063",
+        "image_sha256": "46a065f8ebe4312ad4a968f5b40830630125f3b743451a98884ec165a778ac0c",
+        "bytes": 65948,
+        "mode": 4,
+        "patch": [
+          2149653468,
+          201879268,
+          203161600
+        ]
+      },
+      "observation": {
+        "state_sha256": "17117ba39c0b7018c6217326687afb39a4f7f449f951fec1b511077fc70a556b",
+        "image_sha256": "46a065f8ebe4312ad4a968f5b40830630125f3b743451a98884ec165a778ac0c",
+        "mode": 4,
+        "record": 38,
+        "rows": 2048,
+        "trace_full": true,
+        "source_state_sha256": "98906e9f69612d1f1c9bda8c17456f119ae63f3a355338c70f81e2650ba3ceba",
+        "trace_payload_sha256": "3cea5fb4c88f23712a491e55f7f9b24c72e1d40c89996e305991c98dd0e8bbf7",
+        "first_target_vsync": 16703,
+        "vsync_until_target": 763,
+        "first_target_pending": 1,
+        "maximum_callbacks_one_vsync": 2,
+        "expired_physical_ticks": 468,
+        "samples": [
+          {
+            "requested_vsync": 1,
+            "observed_vsync": 2,
+            "source_steps": 8,
+            "source_seconds": 0.01596371882086168,
+            "pending": 2
+          },
+          {
+            "requested_vsync": 10,
+            "observed_vsync": 10,
+            "source_steps": 84,
+            "source_seconds": 0.1676190476190476,
+            "pending": 1
+          },
+          {
+            "requested_vsync": 30,
+            "observed_vsync": 30,
+            "source_steps": 251,
+            "source_seconds": 0.5008616780045352,
+            "pending": 1
+          },
+          {
+            "requested_vsync": 60,
+            "observed_vsync": 60,
+            "source_steps": 501,
+            "source_seconds": 0.9997278911564625,
+            "pending": 1
+          },
+          {
+            "requested_vsync": 120,
+            "observed_vsync": 120,
+            "source_steps": 1002,
+            "source_seconds": 1.999455782312925,
+            "pending": 1
+          }
+        ],
+        "limits": [
+          "Instrumentation has nonzero overhead; VSync/60 is a nominal conversion, not a wall-clock benchmark.",
+          "Source-step progression is not an audio capture or proof that every voice sounded.",
+          "Target start is the first observed take with that record; the native Play call precedes it.",
+          "This reader authenticates the probe image/caller only; the input state is separately hash pinned."
+        ]
+      }
+    }
+  },
+  "face_media": [
+    {
+      "image": "ps.bin",
+      "file": "FACE.BIN",
+      "lba": 12451,
+      "bytes": 362647,
+      "sha256": "44d1aa64a9e6bef0bf812ca5892e76eee599c0ac3cb41229f10d2177bed7e902"
+    },
+    {
+      "image": "SRWF_F_SKIP_DIAGNOSTIC.bin",
+      "file": "FACE.BIN",
+      "lba": 12451,
+      "bytes": 362647,
+      "sha256": "44d1aa64a9e6bef0bf812ca5892e76eee599c0ac3cb41229f10d2177bed7e902"
+    }
+  ],
+  "integrated_candidate": {
+    "combined_core_sha256": "b878ce78d367de3abd639eca8307003f222e78c1b26b084974cd46e7cc9e05d8",
+    "combined_core_bytes": 3725312,
+    "baseline_prefix_patch_bytes": 8,
+    "skip": {
+      "base": 2153267200,
+      "fresh_ticks": true,
+      "resident_patches": [
+        [
+          2149653784,
+          201867729,
+          202772480
+        ],
+        [
+          2149653468,
+          201879268,
+          202772510
+        ]
+      ],
+      "code_ranges": [
+        [
+          2153267200,
+          2153275876
+        ]
+      ],
+      "zero_ranges": [
+        [
+          2153276000,
+          2153281120
+        ]
+      ],
+      "symbols": {
+        "f_card_music_step": 2153267200,
+        "f_fresh_tick_take": 2153267320,
+        "f_skip_player": 2153267564,
+        "owner": 2153268104,
+        "f_skip_enemy": 2153268260,
+        "f_skip_condition": 2153268872,
+        "f_skip_calculation": 2153270136,
+        "snapshot": 2153270240,
+        "f_skip_commit": 2153270656,
+        "commit_owner": 2153273836,
+        "preflight": 2153274040,
+        "lease_globals": 2153274372,
+        "start_side": 2153274668,
+        "enqueue": 2153275604,
+        "srft_take": 2153275776,
+        "leases": 2153275876,
+        "miss_script": 2153275948,
+        "miss_rows": 2153275960,
+        "f_card_gate": 2153276000,
+        "f_fresh_ticks": 2153276008,
+        "f_skip": 2153276020,
+        "f_skip_pause": 2153276120,
+        "f_display": 2153276124,
+        "f_skip_trace": 2153280628,
+        "_gp": 2153308736
+      },
+      "bytes": 37646,
+      "pause_before_commit": false,
+      "display": true,
+      "assets": {
+        "script": "7d3d06526bb6d72e379249f1818ff722dfb03f245b6888eb6cfd32d7a1355a80",
+        "metadata": "97cf3ed6c712958f6ec3ed1126f54d04b218e93f7cbd5b5baa8b285b8893ab7b"
+      },
+      "sha256": "1aea66485b760d771b3eb369637a27242fb5a4c4733e3b51c22c1ecd49bdfa86",
+      "patches": [
+        [
+          1212404,
+          2147916740,
+          "f_skip_player"
+        ],
+        [
+          1212364,
+          2147913380,
+          "f_skip_enemy"
+        ],
+        [
+          1229352,
+          2148275028,
+          "f_skip_condition"
+        ],
+        [
+          1228316,
+          2148090072,
+          "f_skip_calculation"
+        ],
+        [
+          1228320,
+          2148095912,
+          "f_skip_commit"
+        ]
+      ],
+      "source_sha256": "e1736dd845525f5d734d8d03263dfc8dc2a5db47e72923f6519e705cc8e4177f",
+      "input_state_sha256": "1ad48b2f28ae99c5a011c9d345dc143e3a84ada8e7c61c600e586af73107f72f",
+      "fixed_gp_verified": true,
+      "source_files_sha256": {
+        "f_skip_probe.c": "e1736dd845525f5d734d8d03263dfc8dc2a5db47e72923f6519e705cc8e4177f",
+        "f_skip_display.c": "60ee7e7e497884dbc1ec818a410d084a7b02618b75a5a0b2709068f1fc0a304c",
+        "fresh_ticks.c": "e2fd8a835e230945d45f1c88a1b7f0b9ba70ec505d85886cf662d6716099064f",
+        "fresh_ticks.h": "f6e621c51cd6aa250eecc6bafaa4a20f408914522820420a734ef7262384ac18",
+        "main_ticks.h": "683b2c917b376326895754b8f8e738d88332996ea7a48a1600ed8f810ee82047"
+      },
+      "limits": [
+        "Fixed-state injection only; no cold-boot loader or media integration.",
+        "Placement is isolated for this diagnostic; a zero span alone is not a general lifetime proof."
+      ]
+    },
+    "transition": {
+      "state_sha256": "566b9f722c0dcb3f149d1a896a53979e338bb8a2d7871621696ba8a54ea8a987",
+      "image_sha256": "1aea66485b760d771b3eb369637a27242fb5a4c4733e3b51c22c1ecd49bdfa86",
+      "phase": 0,
+      "depth": 0,
+      "prefix": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "accepted": 0,
+      "bypassed": 0,
+      "cancelled": 0,
+      "calculations": 0,
+      "commits": 0,
+      "input_kind": 0,
+      "commit_depth": 0,
+      "commit_prefix": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "snapshots": [
+        {
+          "boundary": "before_calculation",
+          "valid": 0,
+          "actors": [
+            0,
+            0
+          ],
+          "hp_en": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "actor_record_sha256": [
+            "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+            "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+          ],
+          "unit_record_sha256": [
+            "0679246d6c4216de0daa08e5523fb2674db2b6599c3b72ff946b488a15290b62",
+            "0679246d6c4216de0daa08e5523fb2674db2b6599c3b72ff946b488a15290b62"
+          ],
+          "flags_damage": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "boundary": "after_calculation",
+          "valid": 0,
+          "actors": [
+            0,
+            0
+          ],
+          "hp_en": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "actor_record_sha256": [
+            "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+            "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+          ],
+          "unit_record_sha256": [
+            "0679246d6c4216de0daa08e5523fb2674db2b6599c3b72ff946b488a15290b62",
+            "0679246d6c4216de0daa08e5523fb2674db2b6599c3b72ff946b488a15290b62"
+          ],
+          "flags_damage": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "boundary": "before_commit",
+          "valid": 0,
+          "actors": [
+            0,
+            0
+          ],
+          "hp_en": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "actor_record_sha256": [
+            "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+            "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+          ],
+          "unit_record_sha256": [
+            "0679246d6c4216de0daa08e5523fb2674db2b6599c3b72ff946b488a15290b62",
+            "0679246d6c4216de0daa08e5523fb2674db2b6599c3b72ff946b488a15290b62"
+          ],
+          "flags_damage": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "boundary": "after_commit",
+          "valid": 0,
+          "actors": [
+            0,
+            0
+          ],
+          "hp_en": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "actor_record_sha256": [
+            "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+            "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+          ],
+          "unit_record_sha256": [
+            "0679246d6c4216de0daa08e5523fb2674db2b6599c3b72ff946b488a15290b62",
+            "0679246d6c4216de0daa08e5523fb2674db2b6599c3b72ff946b488a15290b62"
+          ],
+          "flags_damage": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "display": {
+        "phase": 0,
+        "ticks": 0,
+        "seen": 0,
+        "side": 0,
+        "mask": 0,
+        "delay": 0,
+        "fault": 0,
+        "prepared": 0
+      },
+      "renderer": {
+        "callback": 0,
+        "signal": 0,
+        "pending": 0
+      },
+      "vm_operand": 2147551830,
+      "cpu": {
+        "gp": 2148815236,
+        "pc": 2148543236
+      },
+      "limits": [
+        "A receipt is a bounded observation, not a campaign-wide correctness proof.",
+        "Code and hooks match the supplied hash-identified build; mutable data and all other RAM are not authenticated.",
+        "The stage22 music status ABI is required; remeasure offsets for other ABIs.",
+        "CPU PC is an interrupt-time snapshot, not a timing profile.",
+        "Queue peak includes idle and startup; only a timed trace locates its effect on a new song.",
+        "CD error and slot snapshots do not by themselves prove a missing portrait or retry cause.",
+        "A stale bank identity is reported, never treated as permission to free or reuse resources."
+      ],
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "card_gate": {
+        "calls": 1655,
+        "deferred": 0
+      },
+      "card_info_state": 0,
+      "music": {
+        "ticks": 17583,
+        "source_steps": 130621,
+        "at_sample": 12923505,
+        "source_fraction": 1020,
+        "event_budget": 64,
+        "record": 38,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "main_ticks": {
+        "posted": 17583,
+        "taken": 17583,
+        "pending": 0,
+        "peak": 364
+      },
+      "queue_wait": {
+        "since": 9114,
+        "expirations": 0,
+        "armed": 0,
+        "expired": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 16198,
+        "polls": 0,
+        "free_calls": 5,
+        "completed": 5,
+        "faults": 0
+      },
+      "pending_banks": [],
+      "cd": {
+        "requested_sectors": 10,
+        "destination": 2149318656,
+        "write_pointer": 2149339136,
+        "mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 16730,
+        "started_vsync": 16725,
+        "next_expected_lba": 13016
+      },
+      "load_slots": [
+        {
+          "slot": 0,
+          "words": [
+            138,
+            1,
+            0,
+            16390,
+            5269504,
+            4294967295,
+            124220,
+            2149318656,
+            2149318656
+          ]
+        },
+        {
+          "slot": 1,
+          "words": [
+            138,
+            1,
+            0,
+            17,
+            2205428,
+            4294967295,
+            24586,
+            2149470208,
+            2149384192
+          ]
+        },
+        {
+          "slot": 2,
+          "words": [
+            138,
+            1,
+            0,
+            17,
+            2230014,
+            4294967295,
+            15178,
+            2149470208,
+            2149384192
+          ]
+        },
+        {
+          "slot": 3,
+          "words": [
+            138,
+            1,
+            0,
+            17,
+            2245192,
+            4294967295,
+            3909,
+            2149470208,
+            2149384192
+          ]
+        },
+        {
+          "slot": 4,
+          "words": [
+            138,
+            1,
+            0,
+            16390,
+            4024320,
+            4294967295,
+            120668,
+            2149318656,
+            2149318656
+          ]
+        },
+        {
+          "slot": 5,
+          "words": [
+            138,
+            1,
+            0,
+            22,
+            0,
+            0,
+            33,
+            2149318656,
+            2149384192
+          ]
+        },
+        {
+          "slot": 6,
+          "words": [
+            128,
+            2,
+            0,
+            9,
+            245,
+            14,
+            4714,
+            2149318656,
+            2149384194
+          ]
+        },
+        {
+          "slot": 7,
+          "words": [
+            128,
+            2,
+            0,
+            9,
+            2,
+            59,
+            20678,
+            2149318656,
+            2149384194
+          ]
+        }
+      ],
+      "fresh_ticks": {
+        "calls": 4010,
+        "expired_physical_ticks": 468,
+        "largest_debt": 310
+      }
+    },
+    "battle_skip": {
+      "state_sha256": "58e15ed5af4c73965a800f00c004d99d07b8357f7d0ad660965921ecae4e995b",
+      "image_sha256": "1aea66485b760d771b3eb369637a27242fb5a4c4733e3b51c22c1ecd49bdfa86",
+      "phase": 0,
+      "depth": 1,
+      "prefix": [
+        2147553112,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "accepted": 1,
+      "bypassed": 1,
+      "cancelled": 0,
+      "calculations": 1,
+      "commits": 1,
+      "input_kind": 2,
+      "commit_depth": 2,
+      "commit_prefix": [
+        2147553112,
+        2147556235,
+        0,
+        0,
+        2147574915,
+        2147578548,
+        0
+      ],
+      "snapshots": [
+        {
+          "boundary": "before_calculation",
+          "valid": 1,
+          "actors": [
+            0,
+            70
+          ],
+          "hp_en": [
+            [
+              3500,
+              80
+            ],
+            [
+              5000,
+              60
+            ]
+          ],
+          "actor_record_sha256": [
+            "e7f041d54d778e57cb1fbe2d5c4d9f9522d19b9cb547c1207a50b236f2c06ba4",
+            "e6826f603b8dbc4166df552320fb25828c5dc1430f977cd39ead17963ad038fc"
+          ],
+          "unit_record_sha256": [
+            "458439491ff6e54911fd6e80afb086f5b7659df357ceab281471961de33577ff",
+            "25545da6e511bd15a5940641107917b2718af437833a680b830ac414bcc7e863"
+          ],
+          "flags_damage": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "boundary": "after_calculation",
+          "valid": 1,
+          "actors": [
+            0,
+            70
+          ],
+          "hp_en": [
+            [
+              3500,
+              80
+            ],
+            [
+              5000,
+              60
+            ]
+          ],
+          "actor_record_sha256": [
+            "e7f041d54d778e57cb1fbe2d5c4d9f9522d19b9cb547c1207a50b236f2c06ba4",
+            "e6826f603b8dbc4166df552320fb25828c5dc1430f977cd39ead17963ad038fc"
+          ],
+          "unit_record_sha256": [
+            "458439491ff6e54911fd6e80afb086f5b7659df357ceab281471961de33577ff",
+            "25545da6e511bd15a5940641107917b2718af437833a680b830ac414bcc7e863"
+          ],
+          "flags_damage": [
+            [
+              8195,
+              646
+            ],
+            [
+              8195,
+              964
+            ]
+          ]
+        },
+        {
+          "boundary": "before_commit",
+          "valid": 1,
+          "actors": [
+            0,
+            70
+          ],
+          "hp_en": [
+            [
+              3500,
+              80
+            ],
+            [
+              5000,
+              60
+            ]
+          ],
+          "actor_record_sha256": [
+            "e7f041d54d778e57cb1fbe2d5c4d9f9522d19b9cb547c1207a50b236f2c06ba4",
+            "e6826f603b8dbc4166df552320fb25828c5dc1430f977cd39ead17963ad038fc"
+          ],
+          "unit_record_sha256": [
+            "458439491ff6e54911fd6e80afb086f5b7659df357ceab281471961de33577ff",
+            "25545da6e511bd15a5940641107917b2718af437833a680b830ac414bcc7e863"
+          ],
+          "flags_damage": [
+            [
+              8195,
+              646
+            ],
+            [
+              8195,
+              964
+            ]
+          ]
+        },
+        {
+          "boundary": "after_commit",
+          "valid": 1,
+          "actors": [
+            0,
+            70
+          ],
+          "hp_en": [
+            [
+              2854,
+              80
+            ],
+            [
+              4036,
+              60
+            ]
+          ],
+          "actor_record_sha256": [
+            "e7f041d54d778e57cb1fbe2d5c4d9f9522d19b9cb547c1207a50b236f2c06ba4",
+            "a9ddefb92b59e06adf3f8cdc8b771777caf6cf9b9fe3a53e75506d341b56d885"
+          ],
+          "unit_record_sha256": [
+            "9d79418e49c6847f493107aa0eb4bebdbca7b61f6062e477636c546023fa42c0",
+            "a36488ecad0403eb032edce588ddd9a44d8b5f18d64c393f1eeba0a27d67aa70"
+          ],
+          "flags_damage": [
+            [
+              8195,
+              646
+            ],
+            [
+              8195,
+              964
+            ]
+          ]
+        }
+      ],
+      "display": {
+        "phase": 7,
+        "ticks": 176,
+        "seen": 3,
+        "side": 1,
+        "mask": 3,
+        "delay": 10,
+        "fault": 0,
+        "prepared": 1
+      },
+      "renderer": {
+        "callback": 0,
+        "signal": 6,
+        "pending": 0
+      },
+      "vm_operand": 2147551830,
+      "cpu": {
+        "gp": 2148815236,
+        "pc": 2148543236
+      },
+      "limits": [
+        "A receipt is a bounded observation, not a campaign-wide correctness proof.",
+        "Code and hooks match the supplied hash-identified build; mutable data and all other RAM are not authenticated.",
+        "The stage22 music status ABI is required; remeasure offsets for other ABIs.",
+        "CPU PC is an interrupt-time snapshot, not a timing profile.",
+        "Queue peak includes idle and startup; only a timed trace locates its effect on a new song.",
+        "CD error and slot snapshots do not by themselves prove a missing portrait or retry cause.",
+        "A stale bank identity is reported, never treated as permission to free or reuse resources."
+      ],
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "card_gate": {
+        "calls": 3648,
+        "deferred": 0
+      },
+      "card_info_state": 0,
+      "music": {
+        "ticks": 85248,
+        "source_steps": 449820,
+        "at_sample": 62657280,
+        "source_fraction": 0,
+        "event_budget": 64,
+        "record": 14,
+        "quality": 15,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "main_ticks": {
+        "posted": 85248,
+        "taken": 85248,
+        "pending": 0,
+        "peak": 1818
+      },
+      "queue_wait": {
+        "since": 70099,
+        "expirations": 0,
+        "armed": 0,
+        "expired": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 83799,
+        "polls": 0,
+        "free_calls": 16,
+        "completed": 16,
+        "faults": 0
+      },
+      "pending_banks": [],
+      "cd": {
+        "requested_sectors": 53,
+        "destination": 2149318656,
+        "write_pointer": 2149427200,
+        "mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 80839,
+        "started_vsync": 80816,
+        "next_expected_lba": 2205
+      },
+      "load_slots": [
+        {
+          "slot": 0,
+          "words": [
+            138,
+            1,
+            0,
+            5,
+            106113,
+            4294967295,
+            1168,
+            2149318656,
+            2149384192
+          ]
+        },
+        {
+          "slot": 1,
+          "words": [
+            138,
+            1,
+            0,
+            5,
+            86978,
+            4294967295,
+            1538,
+            2149318656,
+            2149384192
+          ]
+        },
+        {
+          "slot": 2,
+          "words": [
+            138,
+            1,
+            0,
+            5,
+            106113,
+            4294967295,
+            1168,
+            2149318656,
+            2149384192
+          ]
+        },
+        {
+          "slot": 3,
+          "words": [
+            138,
+            1,
+            0,
+            5,
+            104285,
+            4294967295,
+            574,
+            2149318656,
+            2149384192
+          ]
+        },
+        {
+          "slot": 4,
+          "words": [
+            138,
+            1,
+            0,
+            5,
+            106113,
+            4294967295,
+            1168,
+            2149318656,
+            2149384192
+          ]
+        },
+        {
+          "slot": 5,
+          "words": [
+            138,
+            1,
+            0,
+            5,
+            86978,
+            4294967295,
+            1538,
+            2149318656,
+            2149384192
+          ]
+        },
+        {
+          "slot": 6,
+          "words": [
+            138,
+            1,
+            0,
+            16390,
+            1683456,
+            4294967295,
+            106876,
+            2149318656,
+            2149318656
+          ]
+        },
+        {
+          "slot": 7,
+          "words": [
+            138,
+            1,
+            0,
+            16390,
+            4024320,
+            4294967295,
+            120668,
+            2149318656,
+            2149318656
+          ]
+        }
+      ],
+      "fresh_ticks": {
+        "calls": 9955,
+        "expired_physical_ticks": 0,
+        "largest_debt": 2
+      }
+    }
+  },
+  "prior_demo_bank_failure": {
+    "state_sha256": "847724c84c55a38229bf10f9c271cff50458b3ecb136e43374eab1f58afdc979",
+    "bank": {
+      "pending_mask": 2,
+      "poison_mask": 1,
+      "flush_serial": 139839,
+      "polls": 0,
+      "free_calls": 19,
+      "completed": 19,
+      "faults": 1
+    },
+    "pending_banks": [
+      {
+        "bank": 1,
+        "saved_address": 95216,
+        "saved_header": 2149187620,
+        "voice_mask": 16777215,
+        "flags": {
+          "pending": 1,
+          "baseline": 0,
+          "ready": 0,
+          "attempted": 0,
+          "failed": 1
+        },
+        "native_active": 0,
+        "native_address": 95216,
+        "native_header": 2149187620,
+        "identity_matches": false
+      }
+    ],
+    "queue_wait": {
+      "since": 27794,
+      "expirations": 1,
+      "armed": 1,
+      "expired": 1
+    }
+  },
+  "checks": [
+    "UBSan fresh tick test: 117 historical tickets do not become 117 new-song callbacks; 1-4 jitter ticks preserved; 32-bit wrap; legacy control",
+    "Existing skip C UBSan and three Python contract tests passed",
+    "Public trace builder reproduced both observed control and deadline4 images AND input states byte for byte",
+    "Integrated candidate live code and hook checks passed; BGM bound=1/fault=0; skip calculate/commit each once"
+  ],
+  "limits": [
+    "No new CHD distributed; integrated candidate tested through identified private state copies, not cold boot",
+    "Instrumented VSync trace; no claim of original PS end-to-end load-time parity or audio acceptance",
+    "All-debt coalescing prototype was rejected: it slowed normal score progression to about1.90 seconds per2 seconds",
+    "Deadline4 pauses score progression through long service gaps; physical oscillator time still advances; no score events are removed",
+    "Portrait root cause and complete set of long waits remain open",
+    "Prior demo bank failure remains open; no unsafe clearing of pending bank state"
+  ]
+}

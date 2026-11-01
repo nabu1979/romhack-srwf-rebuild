@@ -29,13 +29,17 @@ def main():
     offset=build['base']-0x80200000;need(len(oldcore)<=offset,'append outside the entire accepted BGM image')
     core=bytearray(oldcore+bytes(offset-len(oldcore))+image);core+=bytes((-len(core))%2048)
     resident_patches=build.get('resident_patches',[])
-    need(len(resident_patches)==1,'one declared card-info score gate')
-    address,before,after=resident_patches[0]
-    need(address==0x80211d18 and before==0x0c0841d1 and after==0x0c000000|((build['symbols']['f_card_music_step']>>2)&0x03ffffff),'card gate identity')
-    gate_offset=address-0x80200000
-    need(struct.unpack_from('<I',core,gate_offset)[0]==before,'accepted score-call preimage')
-    struct.pack_into('<I',core,gate_offset,after)
-    need(core[:gate_offset]==oldcore[:gate_offset] and core[gate_offset+4:len(oldcore)]==oldcore[gate_offset+4:] and len(core)<=0x400000,'only declared four-byte BGM change and loader capacity')
+    expected=[(0x80211d18,0x0c0841d1,'f_card_music_step')]
+    if build.get('fresh_ticks'):expected.append((0x80211bdc,0x0c086ee4,'f_fresh_tick_take'))
+    need(len(resident_patches)==len(expected),'declared resident call gates')
+    for (address,before,after),(wanted,original,symbol) in zip(resident_patches,expected):
+        need(address==wanted and before==original and after==(0x0c000000|((build['symbols'][symbol]>>2)&0x03ffffff)),'resident gate identity')
+        gate_offset=address-0x80200000
+        need(struct.unpack_from('<I',core,gate_offset)[0]==before,'accepted resident call preimage')
+        struct.pack_into('<I',core,gate_offset,after)
+    restored=bytearray(core[:len(oldcore)])
+    for address,before,_ in resident_patches:struct.pack_into('<I',restored,address-0x80200000,before)
+    need(restored==oldcore and len(core)<=0x400000,'only declared BGM calls changed and loader capacity')
     core=bytes(core)
     target=(private/'reconstruction-v5/mapping-inventory/inputs/ps-f/files/SLPS_017.27').read_bytes()
     patches=[tuple(p) for p in old['patches'] if p[0]!=0x800671b0]
@@ -78,6 +82,6 @@ def main():
                 need(not check.read(1),'media extent')
             cue=(baseline/'SRWF_F_DIAGNOSTIC.cue').read_bytes();oldname=disc.cue_geometry(cue)['file'].encode();need(cue.count(oldname)==1,'CUE filename')
             (out/'SRWF_F_SKIP_DIAGNOSTIC.cue').write_bytes(cue.replace(oldname,image_path.name.encode()))
-    report=dict(schema='srwf-skip-private-media-v1',baseline_raw_sha256=BASE_RAW_SHA,baseline_core_sha256=BASE_CORE_SHA,baseline_prefix_bytes=len(oldcore),baseline_prefix_unchanged=False,baseline_prefix_patch_bytes=4,resident_patches=resident_patches,skip=build,combined_core_sha256=sha(core),combined_core_bytes=len(core),wrapper_sha256=sha(wrapper),wrapper_code_data_bytes=generated['code_data_bytes'],patch_count=len(contract['patches']),changed_sectors=sorted(patchmap),image_sha256=image_sha,contract=contract,limits=['Private diagnostic, not a distributed release.','Cold boot and in-game behavior must be checked independently.','Supported result categories are defined by the recorded source; unclassified outcomes retain original animation.','Old emulator states replace resident RAM and hooks; loading one does not exercise this media build.'])
+    report=dict(schema='srwf-skip-private-media-v1',baseline_raw_sha256=BASE_RAW_SHA,baseline_core_sha256=BASE_CORE_SHA,baseline_prefix_bytes=len(oldcore),baseline_prefix_unchanged=False,baseline_prefix_patch_bytes=4*len(resident_patches),resident_patches=resident_patches,skip=build,combined_core_sha256=sha(core),combined_core_bytes=len(core),wrapper_sha256=sha(wrapper),wrapper_code_data_bytes=generated['code_data_bytes'],patch_count=len(contract['patches']),changed_sectors=sorted(patchmap),image_sha256=image_sha,contract=contract,limits=['Private diagnostic, not a distributed release.','Cold boot and in-game behavior must be checked independently.','Supported result categories are defined by the recorded source; unclassified outcomes retain original animation.','Old emulator states replace resident RAM and hooks; loading one does not exercise this media build.'])
     (out/'build.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps({k:report[k] for k in ['combined_core_sha256','combined_core_bytes','wrapper_code_data_bytes','patch_count','image_sha256']}))
 if __name__=='__main__':main()

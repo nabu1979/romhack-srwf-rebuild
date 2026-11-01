@@ -20,6 +20,7 @@ def main():
         ap.add_argument('--' + n, type=Path, required=True)
     ap.add_argument('--pause-before-commit', action='store_true', help='diagnostic only: hold the owned VM at 89/05')
     ap.add_argument('--display', action='store_true', help='experimental native MAP display, fixed states only')
+    ap.add_argument('--fresh-ticks', action='store_true', help='experimental: expire score debt beyond the four-ticket service budget')
     ap.add_argument('--base',type=lambda s:int(s,0),default=0x80700000,choices=(0x80700000,0x80584000))
     a = ap.parse_args()
     base=a.base
@@ -35,11 +36,16 @@ def main():
     out.mkdir(parents=True)
     FLAGS = ['-target', 'mipsel-freestanding', '-mcpu=mips1+noabicalls', '-msoft-float', '-std=c11', '-ffreestanding', '-fno-builtin', '-fno-stack-protector', '-Os', '-G0', '-mno-abicalls', '-fno-pic', '-fno-unwind-tables', '-fno-asynchronous-unwind-tables', '-mno-check-zero-division', '-Wall', '-Wextra', '-Werror', '-mllvm', '-disable-mips-delay-filler']
     if a.display:FLAGS += ['-DF_SKIP_DISPLAY',f'-DMAP_SCRIPT={base+0x4000}u',f'-DMAP_META={base+0x9000}u']
+    if a.fresh_ticks:FLAGS += ['-DF_FRESH_TICKS']
     z = root / 'sfc-live-contract-20261009/toolchain/zig-x86_64-linux-0.16.0/zig'
     env = dict(os.environ, ZIG_GLOBAL_CACHE_DIR=str(out / 'cache'), ZIG_LOCAL_CACHE_DIR=str(out / 'local'))
     subprocess.run([str(z), 'cc', *FLAGS, '-c', str(repo / 'driver/skip/f_skip_probe.c'), '-o', str(out / 'skip.o')], env=env, check=True)
+    objects=[out/'skip.o']
+    if a.fresh_ticks:
+        subprocess.run([str(z),'cc',*FLAGS,'-c',str(repo/'driver/rebuild/fresh_ticks.c'),'-o',str(out/'fresh_ticks.o')],env=env,check=True)
+        objects.append(out/'fresh_ticks.o')
     (out / 'skip.ld').write_text(('SECTIONS { . = BASE_ADDRESS; .text : { *(.text*) } .rodata : { *(.rodata*) } .data : { *(.data*) } .bss : { *(.bss*) *(COMMON) } /DISCARD/ : { *(.MIPS.abiflags) *(.reginfo) *(.pdr) *(.comment) } }').replace('BASE_ADDRESS',hex(base)))
-    subprocess.run([str(z), 'cc', '-target', 'mipsel-freestanding', '-mcpu=mips1+noabicalls', '-msoft-float', '-nostdlib', '-Wl,-e,f_skip_enemy', '-Wl,-T,' + str(out / 'skip.ld'), str(out / 'skip.o'), '-o', str(out / 'skip.elf')], env=env, check=True)
+    subprocess.run([str(z), 'cc', '-target', 'mipsel-freestanding', '-mcpu=mips1+noabicalls', '-msoft-float', '-nostdlib', '-Wl,-e,f_skip_enemy', '-Wl,-T,' + str(out / 'skip.ld'), *map(str,objects), '-o', str(out / 'skip.elf')], env=env, check=True)
     symbols = {x[2]: int(x[0], 16) for l in subprocess.check_output(['nm', '-n', str(out / 'skip.elf')], text=True).splitlines() if len((x := l.split())) == 3}
     if not not subprocess.check_output(['nm', '-u', str(out / 'skip.elf')]).strip():
         raise ValueError("Failed build check: not subprocess.check_output(['nm', '-u', str(out / 'skip.elf')]).strip()")
@@ -92,6 +98,7 @@ def main():
             raise ValueError("Failed build check: struct.unpack_from('<I', data, start + address)[0] == old")
         struct.pack_into('<I', data, start + address, symbols[name])
     resident_patches=[(0x80211d18,0x0c0841d1,0x0c000000|((symbols['f_card_music_step']>>2)&0x03ffffff))]
+    if a.fresh_ticks:resident_patches.append((0x80211bdc,0x0c086ee4,0x0c000000|((symbols['f_fresh_tick_take']>>2)&0x03ffffff)))
     for address,old,new in resident_patches:
         if struct.unpack_from('<I',data,start+(address&0x7fffff))[0]!=old:raise ValueError('REDESIGN05 score call preimage')
         struct.pack_into('<I',data,start+(address&0x7fffff),new)
@@ -107,7 +114,7 @@ def main():
     struct.pack_into('<I', h, 204, l)
     (out / 'input.sav').write_bytes(h + dst.raw[:l])
     (out / 'skip.bin').write_bytes(image)
-    (out / 'build.json').write_text(json.dumps(dict(base=base,resident_patches=resident_patches,code_ranges=[[r[3],r[3]+r[5]] for r in rows if r[2]&4],zero_ranges=[[r[3],r[3]+r[5]] for r in rows if r[1]==8],symbols=symbols, bytes=len(image), pause_before_commit=a.pause_before_commit, display=a.display, assets=asset_hashes, sha256=hashlib.sha256(image).hexdigest(), patches=patches, source_sha256=hashlib.sha256((repo / 'driver/skip/f_skip_probe.c').read_bytes()).hexdigest(), input_state_sha256=state_sha, fixed_gp_verified=True, source_files_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [repo/'driver/skip/f_skip_probe.c',repo/'driver/skip/f_skip_display.c']}, limits=['Fixed-state injection only; no cold-boot loader or media integration.', 'Placement is isolated for this diagnostic; a zero span alone is not a general lifetime proof.']), indent=2))
+    (out / 'build.json').write_text(json.dumps(dict(base=base,fresh_ticks=a.fresh_ticks,resident_patches=resident_patches,code_ranges=[[r[3],r[3]+r[5]] for r in rows if r[2]&4],zero_ranges=[[r[3],r[3]+r[5]] for r in rows if r[1]==8],symbols=symbols, bytes=len(image), pause_before_commit=a.pause_before_commit, display=a.display, assets=asset_hashes, sha256=hashlib.sha256(image).hexdigest(), patches=patches, source_sha256=hashlib.sha256((repo / 'driver/skip/f_skip_probe.c').read_bytes()).hexdigest(), input_state_sha256=state_sha, fixed_gp_verified=True, source_files_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [repo/'driver/skip/f_skip_probe.c',repo/'driver/skip/f_skip_display.c']+([repo/'driver/rebuild/fresh_ticks.c',repo/'driver/rebuild/fresh_ticks.h',repo/'driver/rebuild/main_ticks.h'] if a.fresh_ticks else [])}, limits=['Fixed-state injection only; no cold-boot loader or media integration.', 'Placement is isolated for this diagnostic; a zero span alone is not a general lifetime proof.']), indent=2))
     print(symbols)
 
 if __name__ == "__main__":

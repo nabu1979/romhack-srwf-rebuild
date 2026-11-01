@@ -29,6 +29,26 @@ void f_card_music_step(void){
  if(state==1 || state==3){f_card_gate[1]++;return;}
  ((void(*)(void))0x80210744u)();
 }
+#ifdef F_FRESH_TICKS
+#include "../rebuild/fresh_ticks.h"
+/* stage22's original caller holds native exclusion around this call. Four
+ * tickets are its existing per-hook work budget. Keep that much scheduling
+ * jitter, but never play seconds of historical notes in a catch-up burst. */
+volatile u32 f_fresh_ticks[3]; /* calls, expired physical ticks, largest debt */
+int f_fresh_tick_take(struct srmt_queue *q){
+ u32 skipped,delta=q->posted-q->taken;
+ int ready=srft_take(q,4,&skipped);
+ f_fresh_ticks[0]++;
+ if(delta>f_fresh_ticks[2])f_fresh_ticks[2]=delta;
+ f_fresh_ticks[1]+=skipped;
+ if(skipped && M(0x8057a73c,u8)){
+  u32 ticks=M(0x8057a720,u32);
+  M(0x8057a728,u32)+=735u*skipped;
+  M(0x8057a720,u32)=skipped>0xffffffffu-ticks?0xffffffffu:ticks+skipped;
+ }
+ return ready;
+}
+#endif
 static int owner(void) {
  u32 i;
  if(M(0x80145418,u32)!=f_skip.depth) return 0;
