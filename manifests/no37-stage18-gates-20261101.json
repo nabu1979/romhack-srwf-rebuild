@@ -1,0 +1,190 @@
+{
+  "state_sha256": "9441ae70048c0d600f968a7dc4d737f5a4f1200d6cae3b26d289178e5b593308",
+  "core_sha256": "181524b3180e08de35c7d69dab33e87855856e1e84f318b477d6978df9b023c1",
+  "build_sha256": "9d3f52d0c2c87b6abe96587c68c310a26fd185660d3135be21b6d797c46aee12",
+  "plans_sha256": "05beacc633288367eee9d5c756d971aa0e19e08ae4d68ca2ad94d4387f098d69",
+  "instruments_sha256": "c9dad575e92eacec3a9a26966add379de8380480d9edca2fb685e01862f04404",
+  "clock_tick": 20940,
+  "logical_gates": [
+    {
+      "id": 703,
+      "key": 62,
+      "channel": 2,
+      "sample": 7,
+      "tick": 20860,
+      "duration": 120,
+      "remaining_q8": 7601,
+      "source_loop": "forward",
+      "native_live": true
+    },
+    {
+      "id": 709,
+      "key": 78,
+      "channel": 8,
+      "sample": 7,
+      "tick": 20900,
+      "duration": 140,
+      "remaining_q8": 22961,
+      "source_loop": "forward",
+      "native_live": true
+    },
+    {
+      "id": 252,
+      "key": 36,
+      "channel": 15,
+      "sample": 4,
+      "tick": 10392,
+      "duration": 22375,
+      "remaining_q8": 3025073,
+      "source_loop": "forward",
+      "native_live": true
+    },
+    {
+      "id": 704,
+      "key": 83,
+      "channel": 1,
+      "sample": 7,
+      "tick": 20870,
+      "duration": 110,
+      "remaining_q8": 7601,
+      "source_loop": "forward",
+      "native_live": true
+    },
+    {
+      "id": 714,
+      "key": 85,
+      "channel": 0,
+      "sample": 0,
+      "tick": 20940,
+      "duration": 120,
+      "remaining_q8": 28081,
+      "source_loop": "forward",
+      "native_live": true
+    },
+    {
+      "id": 715,
+      "key": 85,
+      "channel": 0,
+      "sample": 1,
+      "tick": 20940,
+      "duration": 120,
+      "remaining_q8": 28081,
+      "source_loop": "forward",
+      "native_live": true
+    },
+    {
+      "id": 713,
+      "key": 54,
+      "channel": 11,
+      "sample": 2,
+      "tick": 20920,
+      "duration": 100,
+      "remaining_q8": 17841,
+      "source_loop": "forward",
+      "native_live": true
+    },
+    {
+      "id": 705,
+      "key": 83,
+      "channel": 13,
+      "sample": 10,
+      "tick": 20870,
+      "duration": 90,
+      "remaining_q8": 2481,
+      "source_loop": "off",
+      "native_live": true
+    },
+    {
+      "id": 706,
+      "key": 83,
+      "channel": 0,
+      "sample": 0,
+      "tick": 20880,
+      "duration": 120,
+      "remaining_q8": 12721,
+      "source_loop": "forward",
+      "native_live": true
+    },
+    {
+      "id": 707,
+      "key": 83,
+      "channel": 0,
+      "sample": 1,
+      "tick": 20880,
+      "duration": 120,
+      "remaining_q8": 12721,
+      "source_loop": "forward",
+      "native_live": true
+    },
+    {
+      "id": 708,
+      "key": 54,
+      "channel": 7,
+      "sample": 13,
+      "tick": 20880,
+      "duration": 120,
+      "remaining_q8": 12721,
+      "source_loop": "forward",
+      "native_live": true
+    },
+    {
+      "id": 710,
+      "key": 62,
+      "channel": 14,
+      "sample": 10,
+      "tick": 20900,
+      "duration": 90,
+      "remaining_q8": 10161,
+      "source_loop": "off",
+      "native_live": true
+    },
+    {
+      "id": 711,
+      "key": 83,
+      "channel": 9,
+      "sample": 7,
+      "tick": 20910,
+      "duration": 60,
+      "remaining_q8": 5041,
+      "source_loop": "forward",
+      "native_live": true
+    },
+    {
+      "id": 712,
+      "key": 78,
+      "channel": 10,
+      "sample": 7,
+      "tick": 20910,
+      "duration": 131,
+      "remaining_q8": 23217,
+      "source_loop": "forward",
+      "native_live": true
+    }
+  ],
+  "live_layer_note_ids": [
+    252,
+    703,
+    704,
+    705,
+    706,
+    707,
+    708,
+    709,
+    710,
+    711,
+    712,
+    713,
+    714,
+    715
+  ],
+  "missing_forward": [],
+  "cumulative_counters": {
+    "dropped": 0,
+    "stolen": 6
+  },
+  "limits": [
+    "Counters include earlier songs and ownership losses; stolen alone is not a missing-note count.",
+    "A logical gate is not proof of audible amplitude; one-shot samples may legitimately finish before gate-off.",
+    "Forward-loop absence identifies lost ownership at this instant, not the event that caused it."
+  ]
+}

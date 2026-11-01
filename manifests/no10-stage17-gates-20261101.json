@@ -1,0 +1,70 @@
+{
+  "state_sha256": "95dd82ce32af03fa6dcdc48d6840f572a306389e9c6a19295632fa66d5c5c61e",
+  "core_sha256": "78a4e3d9836378088d7e873545104d57110d9762e088076b87adecc6618c0ca3",
+  "build_sha256": "8915e22816916f1f87786f07dcd851e79988a219a8c67eda6222e8663ddce302",
+  "plans_sha256": "78d545545d9cee81983e3cb44352c632650c9955fb5906634b507a89985e1fd7",
+  "instruments_sha256": "08574e99a336cfa1c47e5b19a0d407780dd9cbf5a7fe658909fbf303a4c8aaab",
+  "clock_tick": 23330,
+  "logical_gates": [
+    {
+      "id": 410,
+      "key": 43,
+      "channel": 4,
+      "sample": 7,
+      "tick": 23090,
+      "duration": 468,
+      "remaining_q8": 24968,
+      "source_loop": "off",
+      "native_live": true
+    },
+    {
+      "id": 414,
+      "key": 62,
+      "channel": 5,
+      "sample": 8,
+      "tick": 23330,
+      "duration": 201,
+      "remaining_q8": 18056,
+      "source_loop": "forward",
+      "native_live": true
+    },
+    {
+      "id": 415,
+      "key": 42,
+      "channel": 15,
+      "sample": 2,
+      "tick": 23330,
+      "duration": 228,
+      "remaining_q8": 24968,
+      "source_loop": "off",
+      "native_live": true
+    },
+    {
+      "id": 375,
+      "key": 79,
+      "channel": 11,
+      "sample": 14,
+      "tick": 21186,
+      "duration": 3510,
+      "remaining_q8": 316296,
+      "source_loop": "forward",
+      "native_live": true
+    }
+  ],
+  "live_layer_note_ids": [
+    375,
+    410,
+    414,
+    415
+  ],
+  "missing_forward": [],
+  "cumulative_counters": {
+    "dropped": 0,
+    "stolen": 222
+  },
+  "limits": [
+    "Counters include earlier songs and ownership losses; stolen alone is not a missing-note count.",
+    "A logical gate is not proof of audible amplitude; one-shot samples may legitimately finish before gate-off.",
+    "Forward-loop absence identifies lost ownership at this instant, not the event that caused it."
+  ]
+}

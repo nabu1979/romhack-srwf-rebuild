@@ -13,15 +13,22 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('reference-dir','instruments','harness','out'):
         p.add_argument('--'+name,type=Path,required=True)
+    p.add_argument('--record',type=int,default=5)
+    p.add_argument('--reference-name',default='ss-record5.wav')
+    p.add_argument('--samples',type=int,nargs='+')
     a=p.parse_args();src=a.reference_dir.resolve();out=a.out.resolve()
     if out.exists() or 'private' not in out.parts:raise ValueError('fresh private output required')
     image=src/'initial_batches.ssf';plan=(src/'positive-plan.bin').read_bytes()
     if plan[:8]!=b'SRHP'+struct.pack('<I',1):raise ValueError('plan revision')
     contract=json.loads((src/'contract.json').read_text())
-    if contract['bgm_sha256']!='97730ba414106bc115bc431be096371562e403b5214b3334d44b2acd424b7131' or contract['archive_record']!=5:
+    if contract['bgm_sha256']!='97730ba414106bc115bc431be096371562e403b5214b3334d44b2acd424b7131' or contract['archive_record']!=a.record:
         raise ValueError('source record identity')
     count=struct.unpack_from('<I',plan,8)[0];tone=next(x for x in contract['copies']if x['name']=='tone_bank0')
     samples=json.loads(a.instruments.read_text())['samples'];sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+    if a.samples is not None:
+        requested=set(a.samples)
+        if not requested <= {s['sample_id'] for s in samples}:raise ValueError('unknown sample ID')
+        samples=[s for s in samples if s['sample_id'] in requested]
     out.mkdir(parents=True)
     def render(label,new):
         pp=out/(label+'.plan.bin');wav=out/(label+'.wav');pp.write_bytes(new)
@@ -30,7 +37,7 @@ def main():
         if rate!=44100 or x.shape!=(441000,2) or x.dtype!=np.int16:raise ValueError('PCM geometry')
         return x.astype(float),sha(wav),sha(pp)
     full,full_sha,_=render('control',plan)
-    rate,original=wavfile.read(src/'ss-record5.wav')
+    rate,original=wavfile.read(src/a.reference_name)
     if rate!=44100 or not np.array_equal(full,original[:len(full)]):raise ValueError('control differs from existing reference')
     bands=[(0,200),(200,1000),(1000,3000),(3000,8000),(8000,16000)]
     def energy(x):
@@ -49,8 +56,8 @@ def main():
                              difference_energy_over_full=d/f)for b,f,r,d in zip(bands,ref,rem,difference)])
         rows.append(row);print(sid,round(row['bands'][-1]['difference_energy_over_full'],5),flush=True)
     result=dict(status='ORIGINAL_DRIVER_PCM_RANGE_COUNTERFACTUAL_NOT_LINEAR_STEMS',
-                inputs={name:sha(path)for name,path in [('image',image),('plan',src/'positive-plan.bin'),('reference',src/'ss-record5.wav'),('instruments',a.instruments),('harness',a.harness)]},
-                control_sha256=full_sha,control_exact_reference_prefix=True,seconds=10,rows=rows,
+                inputs={name:sha(path)for name,path in [('image',image),('plan',src/'positive-plan.bin'),('reference',src/a.reference_name),('instruments',a.instruments),('harness',a.harness)]},
+                record=a.record,control_sha256=full_sha,control_exact_reference_prefix=True,seconds=10,rows=rows,
                 limits=['Source note events, timing, tone settings and DSP code remain unchanged; one PCM range is replaced with signed zero.',
                         'Difference includes downstream DSP/mixing interactions, not an independently additive instrument stem.',
                         'A source contribution does not itself prove PS note loss or the cause of spectral attenuation.'])

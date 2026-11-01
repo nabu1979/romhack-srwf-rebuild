@@ -27,6 +27,7 @@ def main():
  ap.add_argument('--main-ticks',action='store_true')
  ap.add_argument('--asset-variant',type=Path,help='explicit private sample-density diagnostic manifest')
  ap.add_argument('--protect-pending-keyon',action='store_true')
+ ap.add_argument('--protect-active-keyon',action='store_true')
  a=ap.parse_args();root=a.workspace.resolve();base=a.baseline.resolve();out=a.out.resolve()
  if out.exists() or not out.is_relative_to(root):raise ValueError('fresh private output required')
  meta=json.loads((base/'build.json').read_text())
@@ -151,8 +152,9 @@ void srwf_retiring_release(unsigned b,unsigned v){
   for name in ('main_ticks.c','main_ticks.h'):(srcdir/name).write_bytes((repo/'driver/rebuild'/name).read_bytes())
  if a.protect_pending_keyon:
   from rebuild_pending_keyon import generate as pending_keyon
-  changed['common_entry.c']=pending_keyon(changed.get('common_entry.c',source('common_entry.c')))
+  changed['common_entry.c']=pending_keyon(changed.get('common_entry.c',source('common_entry.c')),active=a.protect_active_keyon)
   for name in ('pending_keyon.c','pending_keyon.h'):(srcdir/name).write_bytes((repo/'driver/rebuild'/name).read_bytes())
+ elif a.protect_active_keyon:raise ValueError('--protect-active-keyon requires --protect-pending-keyon')
  for name,s in changed.items():(srcdir/name).write_text(s)
  sources=[srcdir/p.name if p.name in changed else p for p in originals]+[srcdir/'source_batch.c']
  if a.fast_stop:sources.append(srcdir/'fast_stop.c')
@@ -202,6 +204,7 @@ void srwf_retiring_release(unsigned b,unsigned v){
  if a.voice_index:stage+='-voice-index'
  if a.main_ticks:stage+='-main-ticks'
  if a.protect_pending_keyon:stage+='-pending-keyon'
+ if a.protect_active_keyon:stage+='-active-keyon'
  report['stage']=stage
  report['generated_header_sha256']={p.name:sha(p) for p in sorted(srcdir.glob('*.h'))}
  report['generator_sha256']={str(p.relative_to(repo)):sha(p) for p in [Path(__file__).resolve(),repo/'driver/rebuild/emit_prepared_clocks.c',repo/'tools/rebuild_async_bank.py',repo/'tools/rebuild_async_rr0.py',repo/'tools/rebuild_fade.py']}

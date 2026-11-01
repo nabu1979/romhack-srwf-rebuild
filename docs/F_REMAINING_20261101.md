@@ -90,6 +90,22 @@ PS録音先頭20秒に対して、SS full参照は開始4.88秒、dry参照は4.
 
 PSはSS fullより約9.29dB小さく、SS dryとは約0.84dB差。SS側のDSP戻りが大きく、PSはdryに近い。ただしSS full/dryも単純な定数倍では一致しない。sourceのsend量をPS側binary EONで近似している点は有力な調査対象。これだけで全差異の原因や発音欠落の不存在を断定しない。PS master88とSS側128等の音量条件も別途区別する。
 
+### No.10：主対象sample5の再変換で高域差が縮小
+
+元波形からsample5だけを4倍密度へ変換したstage17を、pending KON保護のstage16と比較。SS先頭10秒・元音量のままで、8〜16kHz差は−10.8198→−7.9214dBへ約2.90dB改善した。包絡相関0.96869、クロマ0.92568、録音clipping0。[入力hashと比較結果](../manifests/no10-stage17-audio-20261101.json)。sample14/8の試験と異なり、原演奏の限定介入で選んだsample5には全mixでも測定可能な効果があった。なお約7.92dBの不足が残り、完成とはしない。
+
+音量・EQを変えず、保存密度と再生pitchを対で変更する。sample5は実譜面のkey57/59、PLFO depth0、mod flags0。固定bend range12を含む最大pitch約15488は16383以内。bankは103376→142784byte、増分39408byte。追加容量と発音枠の変更を含む連続切替確認は別に行う。
+
+### No.37：pending保護だけでは継続音の消失が残る
+
+stage16で全60項目の連続到達を確認したが、No.37のsource tick22000では8つの論理gate層のうち3層（channel0/key86/sample0・1、channel9/key91/sample7）がnative live noteに対応しなかった。いずれもforward loop音源。[状態照合](../manifests/no37-stage16-gates-20261101.json)。単層だけの検査を避けるため、監査器はgate.layersに従ってnote IDを展開し、各層のchannel/keyを元譜面と照合するよう修正した。
+
+SSの6〜16秒に比較区間を揃えると、stage10→16の包絡相関は0.6054→0.5529、クロマは0.9125→0.9070で、pending保護だけによるNo.37音質改善は認められない。選曲履歴・発音時刻も異なるため、悪化原因を一つに断定しない。[stage10](../manifests/no37-stage10-matched-audio-20261101.json)／[stage16](../manifests/no37-stage16-matched-audio-20261101.json)。No.20のstage16録音も冒頭音声改善の根拠にはならない。[比較](../manifests/no20-stage16-audio-20261101.json)。
+
+追加候補stage18は `--protect-active-keyon` を実装。custom native keyonの呼出し中だけ、pendingに加え、現在のepoch/session/note所有権が一致する継続声を予約maskへ加える。空き・release声を先に使い、失敗かつKON未追加のときだけpending保護へ戻して1回再試行する。既存予約maskは全returnで復元する。予約声はnative allocatorのage加算からも除かれるため、ageの推移まで元と同一とは主張しない。UBSan付き単体試験は既存予約bit保持、pending出力保持、成功／失敗、最大1回fallback、失敗時KON追加なら再試行禁止を確認。実ゲームは検証中で未配布。stage18のNo.10先頭10秒は同じsample5素材のstage17に対し8〜16kHz差が−7.9214→−2.4968dB、包絡相関0.96869→0.97202、クロマ0.92568→0.92705となり、clipping0。素材を変えない発音枠保護にも大きな改善効果があった。[stage18音声](../manifests/no10-stage18-audio-20261101.json)。20秒保存時点（source tick23330）はstage17/18とも4つの継続gateが全てliveであり、この時点だけでは先頭10秒の差の発生箇所は特定できない。[stage17 gate](../manifests/no10-stage17-gates-20261101.json)／[stage18 gate](../manifests/no10-stage18-gates-20261101.json)。
+
+stage18のNo.37はsource tick20940で14層すべてlive、欠落0。[状態](../manifests/no37-stage18-gates-20261101.json)。stage16の保存tick22000とは異なるため、同じ瞬間の介入比較ではない。SS6〜16秒に揃えた音声比較では包絡相関0.5529→0.7770、クロマ0.9070→0.9167、PS RMS0.01947→0.02238へ改善した。[比較](../manifests/no37-stage18-matched-audio-20261101.json)。SS RMS0.05368との差は残り、DSP／ミックスの課題や聴感の受入を完了扱いにしない。最初のNo.37操作は自動操作ツールの30秒timeout（選曲27回と20秒録音を合算）で中断し、次の操作試行はX接続番号の誤りを修正した。採用録音は同一stage18の保存から再開し、record36を検査した03:08:24のPCMだけ。これら操作失敗をゲームフリーズとして数えない。
+
 ## 完了へ向けた残件
 
 1. CD読込み対策はstage13で19→20・全60項目の有限確認を通過。通常戦闘・長時間へ確認範囲を広げる。
