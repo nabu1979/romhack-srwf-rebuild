@@ -1,0 +1,76 @@
+{
+  "chd_sha256": "daada7e0378415b0bbdbf74d987264286026c57ff15d361169c3b35a45706419",
+  "chd_bytes": 325773464,
+  "raw_sha256": "3978da6304863c3a91ee9ab00ca6fe8147e4a77d2da5624bf89f99ac849d982d",
+  "core_sha256": "56a8134f27bbb2c5bae6e7ded02ef0e087824d7d1989f97fb94753e8fb177467",
+  "build_sha256": "05349c75bf61351fb3fa97e62fb9c87c60e3da6c1c4de996f13e29e9a8f9f03f",
+  "verify": "chdman raw and overall SHA1 passed; extracted BIN SHA256 equals built raw",
+  "zip_extracted_chd_sha256": "daada7e0378415b0bbdbf74d987264286026c57ff15d361169c3b35a45706419",
+  "files": [
+    {
+      "name": "SRWF_F_SS_REDESIGN05_TRIAL01.zip.001",
+      "bytes": 94371840,
+      "sha256": "08526dd817f74bfa0c9be8153f5c10ec8e83b425521fba7074bb4496ce2d0fed",
+      "drive_id": "1EJYQyxRL1HzRC2cmCEumMYPZFibfkask",
+      "url": "https://drive.google.com/file/d/1EJYQyxRL1HzRC2cmCEumMYPZFibfkask/view?usp=drivesdk"
+    },
+    {
+      "name": "SRWF_F_SS_REDESIGN05_TRIAL01.zip.002",
+      "bytes": 94371840,
+      "sha256": "6985ea365e316841a6acad3076d413136bd8379109b9d810fa0506ed49139f1b",
+      "drive_id": "1b7QV9O01nLD7GJYK-SozmCZljnd3j4dc",
+      "url": "https://drive.google.com/file/d/1b7QV9O01nLD7GJYK-SozmCZljnd3j4dc/view?usp=drivesdk"
+    },
+    {
+      "name": "SRWF_F_SS_REDESIGN05_TRIAL01.zip.003",
+      "bytes": 94371840,
+      "sha256": "48a448a1db234378159c3f90e4de767fd506b6aec6fb4de2d4532bfd9b7f8e51",
+      "drive_id": "1Qn7AhEHBECIuyCo7ae0zG7RcEwIiemhz",
+      "url": "https://drive.google.com/file/d/1Qn7AhEHBECIuyCo7ae0zG7RcEwIiemhz/view?usp=drivesdk"
+    },
+    {
+      "name": "SRWF_F_SS_REDESIGN05_TRIAL01.zip.004",
+      "bytes": 42659794,
+      "sha256": "44a769f8403fc478b740c91d4c8128bcfa8c041c708fabad42e9a85746c4493a",
+      "drive_id": "1ImRU9nACYfER0TG3rSvekYMnm3RNPkZs",
+      "url": "https://drive.google.com/file/d/1ImRU9nACYfER0TG3rSvekYMnm3RNPkZs/view?usp=drivesdk"
+    },
+    {
+      "name": "README.txt",
+      "bytes": 1289,
+      "sha256": "f7ffbd8be5739e02d9ba2664b2f2cd92d035376fc3abe8050a7ea5ed715d38e0",
+      "drive_id": "1gCFBQiS_PkUcNQWXSa07fn3BU2OVEx0Q",
+      "url": "https://drive.google.com/file/d/1gCFBQiS_PkUcNQWXSa07fn3BU2OVEx0Q/view?usp=drivesdk"
+    },
+    {
+      "name": "SHA256.txt",
+      "bytes": 99,
+      "sha256": "bad8275871f5c37a6e81fcb37c487533ea7c1ef955ce1e606eaefd6a12961577",
+      "drive_id": "1wU4Fa0UneNScvSSX2d5swq-SP40t36hE",
+      "url": "https://drive.google.com/file/d/1wU4Fa0UneNScvSSX2d5swq-SP40t36hE/view?usp=drivesdk"
+    }
+  ],
+  "release": "SRWF_F_SS_REDESIGN05_TRIAL01",
+  "source_commit": "5df6c0c7cffc38221916d11d8b9ea401bb63b21d",
+  "folder_url": "https://drive.google.com/drive/folders/1Q-HtwdvwM7e8MzEnj9AC8JR0Y29QXxOn",
+  "profile": "menu54-version-pair",
+  "native_sound_test": [
+    55,
+    56,
+    57,
+    58,
+    59,
+    60
+  ],
+  "no12": "PS archive3 νガンダム -> SS record3 メインテーマ: same menu slot version pair, not composition identity",
+  "drive_verification": "All six names, sizes and parent IDs checked. Local SHA256 values; remote digest not returned.",
+  "limits": [
+    "52-route stage20 traversed all60; stage21 tested new No9; stage22 tested new No12. These are distinct identified builds.",
+    "No20 opening voice, No37 effects/mix, all loops, long gameplay and Android acceptance remain open.",
+    "No12 intentionally replaces the PS version's composition with the SS version's same menu slot."
+  ],
+  "converted_sound_test_range_inclusive": [
+    1,
+    54
+  ]
+}

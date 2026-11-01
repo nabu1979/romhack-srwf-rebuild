@@ -1,0 +1,106 @@
+{
+  "state_sha256": "198555661b9dfed600d0dc4cab45c838e1378ab9c13113b094b7529855f45f57",
+  "core_sha256": "c4626dfea2c291292934094254c8fedfe74595393cda04764806e8e21c0592ef",
+  "build_sha256": "2d032ad5b4f875e9411cd31030fc42d8f9c2dc4eda9376cb201196a29bfd4724",
+  "plans_sha256": "3586f51da381c22fbf15ea89e63b2dd55b4381a6d00992b9f37de6558a767405",
+  "instruments_sha256": "5b55baf2c62b7505444ed71af3a2501615c97db20617dde7949d282a477e6965",
+  "clock_tick": 18724,
+  "logical_gates": [
+    {
+      "id": 872,
+      "key": 82,
+      "channel": 2,
+      "sample": 4,
+      "tick": 18720,
+      "duration": 114,
+      "remaining_q8": 22864,
+      "source_loop": "off",
+      "native_live": true
+    },
+    {
+      "id": 873,
+      "key": 42,
+      "channel": 3,
+      "sample": 2,
+      "tick": 18720,
+      "duration": 114,
+      "remaining_q8": 22864,
+      "source_loop": "off",
+      "native_live": true
+    },
+    {
+      "id": 854,
+      "key": 62,
+      "channel": 5,
+      "sample": 7,
+      "tick": 18240,
+      "duration": 594,
+      "remaining_q8": 22864,
+      "source_loop": "forward",
+      "native_live": true
+    },
+    {
+      "id": 855,
+      "key": 43,
+      "channel": 5,
+      "sample": 7,
+      "tick": 18240,
+      "duration": 1914,
+      "remaining_q8": 360784,
+      "source_loop": "forward",
+      "native_live": true
+    },
+    {
+      "id": 856,
+      "key": 53,
+      "channel": 5,
+      "sample": 7,
+      "tick": 18240,
+      "duration": 594,
+      "remaining_q8": 22864,
+      "source_loop": "forward",
+      "native_live": true
+    },
+    {
+      "id": 874,
+      "key": 57,
+      "channel": 8,
+      "sample": 9,
+      "tick": 18720,
+      "duration": 354,
+      "remaining_q8": 84304,
+      "source_loop": "forward",
+      "native_live": true
+    },
+    {
+      "id": 860,
+      "key": 58,
+      "channel": 5,
+      "sample": 7,
+      "tick": 18252,
+      "duration": 594,
+      "remaining_q8": 25936,
+      "source_loop": "forward",
+      "native_live": true
+    }
+  ],
+  "live_layer_note_ids": [
+    854,
+    855,
+    856,
+    860,
+    872,
+    873,
+    874
+  ],
+  "missing_forward": [],
+  "cumulative_counters": {
+    "dropped": 0,
+    "stolen": 49
+  },
+  "limits": [
+    "Counters include earlier songs and ownership losses; stolen alone is not a missing-note count.",
+    "A logical gate is not proof of audible amplitude; one-shot samples may legitimately finish before gate-off.",
+    "Forward-loop absence identifies lost ownership at this instant, not the event that caused it."
+  ]
+}
