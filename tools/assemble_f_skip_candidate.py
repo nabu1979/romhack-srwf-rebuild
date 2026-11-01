@@ -20,7 +20,7 @@ def main():
     import disc_layout_compact as disc
     need(sha(Path(loader.__file__).read_bytes())==LOADER_SHA,'original loader source')
     source=inspect.getsource(loader._scalar_contract);need(source.count('1<=len(out)<=40')==1,'loader hook boundary')
-    exec(compile(source.replace('1<=len(out)<=40','1<=len(out)<=48'),'<skip-48-hooks>', 'exec'),loader.__dict__)
+    exec(compile(source.replace('1<=len(out)<=40','1<=len(out)<=52'),'<skip-52-hooks>', 'exec'),loader.__dict__)
     old=json.loads((baseline/'media-preparation.json').read_text())['contract']
     oldcore=(baseline/'FCORE.bound.BIN').read_bytes();need(sha(oldcore)==BASE_CORE_SHA and old['aux_sha256']==BASE_CORE_SHA,'accepted BGM core')
     build=json.loads((a.skip/'build.json').read_text());image=(a.skip/'skip.bin').read_bytes()
@@ -45,6 +45,14 @@ def main():
     patches=[tuple(p) for p in old['patches'] if p[0]!=0x800671b0]
     need(len(patches)==42 and len(build['patches'])==5,'known hook sets')
     patches += [(0x80000000+p,b,build['symbols'][name]) for p,b,name in build['patches']]
+    portrait_patches=build.get('portrait_patches',[])
+    expected_portrait=[]
+    if build.get('portrait_reuse'):
+        expected_portrait=[(0x80073150,0x27bdffc8,0x08000000|((build['symbols']['f_portrait_request']>>2)&0x03ffffff)),
+                           (0x80073154,0xafb00018,0),
+                           (0x80127ffc,0x8006a090,build['symbols']['f_portrait_finish'])]
+    need([tuple(p) for p in portrait_patches]==expected_portrait,'portrait hook contract')
+    patches += expected_portrait
     code=old['code_ranges']+build['code_ranges'];zero=old['zero_ranges']+build['zero_ranges']
     contract=loader.make_contract(target,core,patches,init_entry=old['init_entry'],code_ranges=code,zero_ranges=zero,index_source=old['index_block']['source'],index_archive_size=old['index_block']['new_archive_size'],archive_policy='repacked-stop')
     generated=loader.generate(contract);wrapper=generated['exe'];need(generated['code_data_bytes']<=4096,'wrapper capacity')

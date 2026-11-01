@@ -156,3 +156,6 @@ u32 f_skip_commit(void) {
  if(f_skip.phase==3)f_skip.phase=0;
  result=native_call(0x800957a8);snapshot(3);return result;
 }
+#ifdef F_PORTRAIT_REUSE
+#include "f_portrait.c"
+#endif

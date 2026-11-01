@@ -21,6 +21,7 @@ def main():
     ap.add_argument('--pause-before-commit', action='store_true', help='diagnostic only: hold the owned VM at 89/05')
     ap.add_argument('--display', action='store_true', help='experimental native MAP display, fixed states only')
     ap.add_argument('--fresh-ticks', action='store_true', help='experimental: expire score debt beyond the four-ticket service budget')
+    ap.add_argument('--portrait-reuse', action='store_true', help='experimental: retain a visible dialogue portrait on record-zero reuse')
     ap.add_argument('--base',type=lambda s:int(s,0),default=0x80700000,choices=(0x80700000,0x80584000))
     a = ap.parse_args()
     base=a.base
@@ -37,6 +38,7 @@ def main():
     FLAGS = ['-target', 'mipsel-freestanding', '-mcpu=mips1+noabicalls', '-msoft-float', '-std=c11', '-ffreestanding', '-fno-builtin', '-fno-stack-protector', '-Os', '-G0', '-mno-abicalls', '-fno-pic', '-fno-unwind-tables', '-fno-asynchronous-unwind-tables', '-mno-check-zero-division', '-Wall', '-Wextra', '-Werror', '-mllvm', '-disable-mips-delay-filler']
     if a.display:FLAGS += ['-DF_SKIP_DISPLAY',f'-DMAP_SCRIPT={base+0x4000}u',f'-DMAP_META={base+0x9000}u']
     if a.fresh_ticks:FLAGS += ['-DF_FRESH_TICKS']
+    if a.portrait_reuse:FLAGS += ['-DF_PORTRAIT_REUSE']
     z = root / 'sfc-live-contract-20261009/toolchain/zig-x86_64-linux-0.16.0/zig'
     env = dict(os.environ, ZIG_GLOBAL_CACHE_DIR=str(out / 'cache'), ZIG_LOCAL_CACHE_DIR=str(out / 'local'))
     subprocess.run([str(z), 'cc', *FLAGS, '-c', str(repo / 'driver/skip/f_skip_probe.c'), '-o', str(out / 'skip.o')], env=env, check=True)
@@ -63,6 +65,10 @@ def main():
     for r in rows:
         if r[1] != 8:
             image[r[3] - base:r[3] - base + r[5]] = e[r[4]:r[4] + r[5]]
+    if a.portrait_reuse:
+        offset=symbols['portrait_request_native']-base
+        if image[offset:offset+16]!=struct.pack('<4I',0x27bdffc8,0xafb00018,0x0801cc56,0):
+            raise ValueError('portrait request trampoline ABI')
     if a.pause_before_commit:
         struct.pack_into('<I', image, symbols['f_skip_pause']-base, 1)
     raw = a.state.read_bytes()
@@ -102,6 +108,14 @@ def main():
     for address,old,new in resident_patches:
         if struct.unpack_from('<I',data,start+(address&0x7fffff))[0]!=old:raise ValueError('REDESIGN05 score call preimage')
         struct.pack_into('<I',data,start+(address&0x7fffff),new)
+    portrait_patches=[]
+    if a.portrait_reuse:
+        portrait_patches=[(0x80073150,0x27bdffc8,0x08000000|((symbols['f_portrait_request']>>2)&0x03ffffff)),
+                          (0x80073154,0xafb00018,0),
+                          (0x80127ffc,0x8006a090,symbols['f_portrait_finish'])]
+        for address,old,new in portrait_patches:
+            if struct.unpack_from('<I',data,start+(address&0x7fffff))[0]!=old:raise ValueError('portrait hook preimage')
+            struct.pack_into('<I',data,start+(address&0x7fffff),new)
     lib.ZSTD_compressBound.argtypes = [ctypes.c_size_t]
     lib.ZSTD_compressBound.restype = ctypes.c_size_t
     lib.ZSTD_compress.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_void_p, ctypes.c_size_t, ctypes.c_int]
@@ -115,6 +129,11 @@ def main():
     (out / 'input.sav').write_bytes(h + dst.raw[:l])
     (out / 'skip.bin').write_bytes(image)
     (out / 'build.json').write_text(json.dumps(dict(base=base,fresh_ticks=a.fresh_ticks,resident_patches=resident_patches,code_ranges=[[r[3],r[3]+r[5]] for r in rows if r[2]&4],zero_ranges=[[r[3],r[3]+r[5]] for r in rows if r[1]==8],symbols=symbols, bytes=len(image), pause_before_commit=a.pause_before_commit, display=a.display, assets=asset_hashes, sha256=hashlib.sha256(image).hexdigest(), patches=patches, source_sha256=hashlib.sha256((repo / 'driver/skip/f_skip_probe.c').read_bytes()).hexdigest(), input_state_sha256=state_sha, fixed_gp_verified=True, source_files_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [repo/'driver/skip/f_skip_probe.c',repo/'driver/skip/f_skip_display.c']+([repo/'driver/rebuild/fresh_ticks.c',repo/'driver/rebuild/fresh_ticks.h',repo/'driver/rebuild/main_ticks.h'] if a.fresh_ticks else [])}, limits=['Fixed-state injection only; no cold-boot loader or media integration.', 'Placement is isolated for this diagnostic; a zero span alone is not a general lifetime proof.']), indent=2))
+    if a.portrait_reuse:
+        report=json.loads((out/'build.json').read_text())
+        report.update(portrait_reuse=True,portrait_patches=portrait_patches)
+        report['source_files_sha256']['f_portrait.c']=hashlib.sha256((repo/'driver/skip/f_portrait.c').read_bytes()).hexdigest()
+        (out/'build.json').write_text(json.dumps(report,indent=2))
     print(symbols)
 
 if __name__ == "__main__":

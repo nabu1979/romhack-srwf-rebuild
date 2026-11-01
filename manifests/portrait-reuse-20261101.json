@@ -1,0 +1,850 @@
+{
+  "schema": "srwf-portrait-reuse-investigation-v1",
+  "date": "2026-11-01",
+  "status": "opt-in candidate; no new CHD or Drive release",
+  "affected_release": "SRWF_F_SS_BATTLE_SKIP01_TRIAL01",
+  "release_core_sha256": "6a72417f42f8cfd0ea21c9d3c2b331e3cda8d763e4474957920f97a5e76a819a",
+  "inputs": [
+    {
+      "state_sha256": "a6f59f13273007ed36b2f98f14d1e46e942135b7bbac156e23123903d53a826b",
+      "state_version": 82,
+      "sprites": [
+        {
+          "address": 2148833016,
+          "xy": [
+            8,
+            20
+          ],
+          "size": [
+            40,
+            40
+          ]
+        },
+        {
+          "address": 2148833036,
+          "xy": [
+            8,
+            20
+          ],
+          "size": [
+            40,
+            40
+          ]
+        },
+        {
+          "address": 2148828964,
+          "xy": [
+            24,
+            72
+          ],
+          "size": [
+            40,
+            40
+          ]
+        },
+        {
+          "address": 2148828984,
+          "xy": [
+            24,
+            72
+          ],
+          "size": [
+            40,
+            40
+          ]
+        }
+      ],
+      "window_flags": [
+        0,
+        39
+      ],
+      "upper_texture_sha256": "03714c62b21006aa4e910f857ef8ad529f18a5e890f8f565e2fd8ef613ac9226",
+      "upper_clut_sha256": "aaa8fc10b6fc8c3595857760a0c2ffde486d3960875af1cccafbe79da9c30e5e",
+      "limits": [
+        "Fixed dialogue coordinates, not a general image validator.",
+        "Does not authenticate executable code; pair with inspect_f_transition_state.py."
+      ],
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "accepted": 0,
+      "bypassed": 0,
+      "calculations": 0,
+      "commits": 0,
+      "display": {
+        "phase": 0,
+        "ticks": 0,
+        "seen": 0,
+        "side": 0,
+        "mask": 0,
+        "delay": 0,
+        "fault": 0,
+        "prepared": 0
+      },
+      "music": {
+        "ticks": 4086,
+        "source_steps": 21882,
+        "at_sample": 3003210,
+        "source_fraction": 5040,
+        "event_budget": 64,
+        "record": 53,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "filename": "SRWFMODEXE_1.sav",
+      "bytes": 1588787,
+      "role": "before"
+    },
+    {
+      "state_sha256": "3b1553c4219cddb8af4a1a9d8bed4478fea598b981539b2a2d5442181bd7221c",
+      "state_version": 82,
+      "sprites": [
+        {
+          "address": 2148833016,
+          "xy": [
+            8,
+            20
+          ],
+          "size": [
+            0,
+            0
+          ]
+        },
+        {
+          "address": 2148833036,
+          "xy": [
+            8,
+            20
+          ],
+          "size": [
+            0,
+            0
+          ]
+        },
+        {
+          "address": 2148828964,
+          "xy": [
+            8,
+            164
+          ],
+          "size": [
+            40,
+            40
+          ]
+        },
+        {
+          "address": 2148828984,
+          "xy": [
+            8,
+            164
+          ],
+          "size": [
+            40,
+            40
+          ]
+        }
+      ],
+      "window_flags": [
+        1,
+        35
+      ],
+      "upper_texture_sha256": "03714c62b21006aa4e910f857ef8ad529f18a5e890f8f565e2fd8ef613ac9226",
+      "upper_clut_sha256": "aaa8fc10b6fc8c3595857760a0c2ffde486d3960875af1cccafbe79da9c30e5e",
+      "limits": [
+        "Fixed dialogue coordinates, not a general image validator.",
+        "Does not authenticate executable code; pair with inspect_f_transition_state.py."
+      ],
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "accepted": 0,
+      "bypassed": 0,
+      "calculations": 0,
+      "commits": 0,
+      "display": {
+        "phase": 0,
+        "ticks": 0,
+        "seen": 0,
+        "side": 0,
+        "mask": 0,
+        "delay": 0,
+        "fault": 0,
+        "prepared": 0
+      },
+      "music": {
+        "ticks": 4414,
+        "source_steps": 24622,
+        "at_sample": 3244290,
+        "source_fraction": 2640,
+        "event_budget": 64,
+        "record": 53,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "filename": "SRWFMODEXE_2.sav",
+      "bytes": 1592683,
+      "role": "missing"
+    }
+  ],
+  "unmodified_replay": {
+    "state_sha256": "52ac2e179ea3744612ed2b7bbea4e61c66a9183e4ad1df714f1dbafe8f2128bf",
+    "state_version": 92,
+    "sprites": [
+      {
+        "address": 2148833016,
+        "xy": [
+          8,
+          20
+        ],
+        "size": [
+          21,
+          0
+        ]
+      },
+      {
+        "address": 2148833036,
+        "xy": [
+          8,
+          20
+        ],
+        "size": [
+          21,
+          0
+        ]
+      },
+      {
+        "address": 2148828964,
+        "xy": [
+          8,
+          164
+        ],
+        "size": [
+          40,
+          40
+        ]
+      },
+      {
+        "address": 2148828984,
+        "xy": [
+          8,
+          164
+        ],
+        "size": [
+          40,
+          40
+        ]
+      }
+    ],
+    "window_flags": [
+      1,
+      35
+    ],
+    "upper_texture_sha256": "03714c62b21006aa4e910f857ef8ad529f18a5e890f8f565e2fd8ef613ac9226",
+    "upper_clut_sha256": "aaa8fc10b6fc8c3595857760a0c2ffde486d3960875af1cccafbe79da9c30e5e",
+    "limits": [
+      "Fixed dialogue coordinates, not a general image validator.",
+      "Does not authenticate executable code; pair with inspect_f_transition_state.py."
+    ],
+    "live_code_ranges_match": true,
+    "all_skip_hooks_match": true,
+    "accepted": 0,
+    "bypassed": 0,
+    "calculations": 0,
+    "commits": 0,
+    "display": {
+      "phase": 0,
+      "ticks": 0,
+      "seen": 0,
+      "side": 0,
+      "mask": 0,
+      "delay": 0,
+      "fault": 0,
+      "prepared": 0
+    },
+    "music": {
+      "ticks": 5984,
+      "source_steps": 37735,
+      "at_sample": 4398240,
+      "source_fraction": 3000,
+      "event_budget": 64,
+      "record": 53,
+      "quality": 7,
+      "initialized": 1,
+      "bound": 1,
+      "busy": 0,
+      "fault": 0
+    },
+    "trial_fault": 0
+  },
+  "trace": {
+    "source_sha256": "9a6faeeb8b228017fdb4d70ece1b34a0d0ae872b8479d54f74785bf2f5531be4",
+    "image_sha256": "449ed510a28641a2bf964ff00f8d18d3e796a5af7d8051bf66206b9f3885f2ac",
+    "state_sha256": "393c46f82e46918d6e06e038c0b4c9c8540eed1eef4ed4c8a40b844e99be03c6",
+    "observations": {
+      "count": 8,
+      "capacity": 128,
+      "rows": [
+        {
+          "kind": 4,
+          "vsync": [
+            6392,
+            6392
+          ],
+          "arguments": [
+            2,
+            0,
+            85,
+            0,
+            2149580520,
+            0,
+            0,
+            0,
+            0
+          ],
+          "return_value": 2148827192,
+          "caller": 2148347164
+        },
+        {
+          "kind": 3,
+          "vsync": [
+            6401,
+            6401
+          ],
+          "arguments": [
+            2149318656,
+            2149319618,
+            1538,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "return_value": 2149318656,
+          "caller": 2147849628
+        },
+        {
+          "kind": 1,
+          "vsync": [
+            6404,
+            6404
+          ],
+          "arguments": [
+            128,
+            1,
+            20,
+            2149318656,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "return_value": 0,
+          "caller": 2147918224
+        },
+        {
+          "kind": 2,
+          "vsync": [
+            6404,
+            6404
+          ],
+          "arguments": [
+            2149579416,
+            2149318656,
+            2149384192,
+            0,
+            1,
+            464,
+            256,
+            2149579456,
+            2149176320
+          ],
+          "return_value": 1,
+          "caller": 0,
+          "source_kind_valid": true,
+          "source_codec_valid": true,
+          "output_size": [
+            40,
+            40
+          ]
+        },
+        {
+          "kind": 4,
+          "vsync": [
+            6518,
+            6518
+          ],
+          "arguments": [
+            2,
+            1,
+            0,
+            0,
+            2149580528,
+            0,
+            0,
+            0,
+            0
+          ],
+          "return_value": 2148831244,
+          "caller": 2148347164
+        },
+        {
+          "kind": 1,
+          "vsync": [
+            6518,
+            6518
+          ],
+          "arguments": [
+            129,
+            1,
+            2,
+            2149318656,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "return_value": 0,
+          "caller": 2147918224
+        },
+        {
+          "kind": 2,
+          "vsync": [
+            6518,
+            6518
+          ],
+          "arguments": [
+            2149579416,
+            2149318656,
+            2149384192,
+            0,
+            1,
+            464,
+            376,
+            2149579456,
+            2149176832
+          ],
+          "return_value": 4294967295,
+          "caller": 0,
+          "source_kind_valid": false,
+          "source_codec_valid": false,
+          "output_size": null
+        },
+        {
+          "kind": 2,
+          "vsync": [
+            6518,
+            6518
+          ],
+          "arguments": [
+            2149579416,
+            2149318656,
+            2149384192,
+            0,
+            1,
+            464,
+            376,
+            2149579456,
+            2149176832
+          ],
+          "return_value": 4294967295,
+          "caller": 0,
+          "source_kind_valid": false,
+          "source_codec_valid": false,
+          "output_size": null
+        }
+      ]
+    },
+    "private_directory": "portrait-20261101/private/trace04",
+    "limits": [
+      "Fixed dialogue coordinates, not a general image validator.",
+      "Does not authenticate executable code; pair with inspect_f_transition_state.py.",
+      "Tracing changes stack layout/timing; failure output_size may be uninitialized and must not be treated as an asset dimension."
+    ]
+  },
+  "controls": [
+    {
+      "name": "portrait-no-score",
+      "state_sha256": "bbc3650d120e021d08cba80db83ed27d96f97a2908c1efed4725a55954a4e4e8",
+      "music_ticks": 4086,
+      "source_steps": 21882,
+      "decode_returns": [
+        1,
+        4294967295,
+        4294967295
+      ],
+      "limit": "Copy of modified-game state, not an independent original-game cold boot."
+    },
+    {
+      "name": "portrait-native-control",
+      "state_sha256": "14b2fac74110b93b10d78fcbb9fb4de52bb6d7fdff173d33f60d482f07c2f949",
+      "music_ticks": 4086,
+      "source_steps": 21882,
+      "decode_returns": [
+        1,
+        4294967295,
+        4294967295
+      ],
+      "limit": "Copy of modified-game state, not an independent original-game cold boot."
+    }
+  ],
+  "candidate": {
+    "core_sha256": "562b05eeb65beee35ab9e2570d07a8f93f9b594a78dbc27aafbaf49d0957a15d",
+    "core_bytes": 3725312,
+    "component_sha256": "3ffe8c96d0b2ba352b888d78acbd3956e85d4fbce10e0cd86a68a02ce3f06239",
+    "wrapper_sha256": "5cab856cd2b4a27e313dc8c523d5722a55e3b8cf4b3b2ab5d33bcb5e0fb2a55c",
+    "wrapper_code_data_bytes": 3724,
+    "patch_count": 51,
+    "resident_patch_bytes": 8,
+    "portrait_patches": [
+      [
+        2147955024,
+        666763208,
+        135665330
+      ],
+      [
+        2147955028,
+        2947547160,
+        0
+      ],
+      [
+        2148696060,
+        2147917968,
+        2153274232
+      ]
+    ],
+    "fresh_ticks": true,
+    "input_state_sha256": "4883b0268641e26601d4af51a45e6556e739417869100a432ceb261e0b920ab7",
+    "public_injection_reproduces_input_exactly": true,
+    "private_directory": "portrait-20261101/private/package01"
+  },
+  "runs": {
+    "same_dialogue": {
+      "state_sha256": "d5bf6f6817b7194834e57384759e15c2dde12c85f1b0c215667df7046421a9c6",
+      "state_version": 92,
+      "sprites": [
+        {
+          "address": 2148833016,
+          "xy": [
+            8,
+            20
+          ],
+          "size": [
+            40,
+            40
+          ]
+        },
+        {
+          "address": 2148833036,
+          "xy": [
+            8,
+            20
+          ],
+          "size": [
+            40,
+            40
+          ]
+        },
+        {
+          "address": 2148828964,
+          "xy": [
+            8,
+            164
+          ],
+          "size": [
+            40,
+            40
+          ]
+        },
+        {
+          "address": 2148828984,
+          "xy": [
+            8,
+            164
+          ],
+          "size": [
+            40,
+            40
+          ]
+        }
+      ],
+      "window_flags": [
+        1,
+        35
+      ],
+      "upper_texture_sha256": "03714c62b21006aa4e910f857ef8ad529f18a5e890f8f565e2fd8ef613ac9226",
+      "upper_clut_sha256": "aaa8fc10b6fc8c3595857760a0c2ffde486d3960875af1cccafbe79da9c30e5e",
+      "limits": [
+        "Fixed dialogue coordinates, not a general image validator.",
+        "Does not authenticate executable code; pair with inspect_f_transition_state.py."
+      ],
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "accepted": 0,
+      "bypassed": 0,
+      "calculations": 0,
+      "commits": 0,
+      "display": {
+        "phase": 0,
+        "ticks": 0,
+        "seen": 0,
+        "side": 0,
+        "mask": 0,
+        "delay": 0,
+        "fault": 0,
+        "prepared": 0
+      },
+      "music": {
+        "ticks": 5699,
+        "source_steps": 35355,
+        "at_sample": 4188765,
+        "source_fraction": 900,
+        "event_budget": 64,
+        "record": 53,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "portrait": {
+        "reuse_window": 0,
+        "requests": 2,
+        "retained": 1,
+        "forwarded": 1
+      }
+    },
+    "eight_requests": {
+      "state_sha256": "859e0f332cfd38ecc4b421bae0d972fea40366c7b8c44af9db590b4bce6c052e",
+      "state_version": 92,
+      "sprites": [
+        {
+          "address": 2148833016,
+          "xy": [
+            8,
+            20
+          ],
+          "size": [
+            40,
+            40
+          ]
+        },
+        {
+          "address": 2148833036,
+          "xy": [
+            8,
+            20
+          ],
+          "size": [
+            40,
+            40
+          ]
+        },
+        {
+          "address": 2148828964,
+          "xy": [
+            8,
+            164
+          ],
+          "size": [
+            40,
+            40
+          ]
+        },
+        {
+          "address": 2148828984,
+          "xy": [
+            8,
+            164
+          ],
+          "size": [
+            40,
+            40
+          ]
+        }
+      ],
+      "window_flags": [
+        39,
+        0
+      ],
+      "upper_texture_sha256": "03714c62b21006aa4e910f857ef8ad529f18a5e890f8f565e2fd8ef613ac9226",
+      "upper_clut_sha256": "aaa8fc10b6fc8c3595857760a0c2ffde486d3960875af1cccafbe79da9c30e5e",
+      "limits": [
+        "Fixed dialogue coordinates, not a general image validator.",
+        "Does not authenticate executable code; pair with inspect_f_transition_state.py."
+      ],
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "accepted": 0,
+      "bypassed": 0,
+      "calculations": 0,
+      "commits": 0,
+      "display": {
+        "phase": 0,
+        "ticks": 0,
+        "seen": 0,
+        "side": 0,
+        "mask": 0,
+        "delay": 0,
+        "fault": 0,
+        "prepared": 0
+      },
+      "music": {
+        "ticks": 11705,
+        "source_steps": 85518,
+        "at_sample": 8603175,
+        "source_fraction": 4860,
+        "event_budget": 64,
+        "record": 53,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "portrait": {
+        "reuse_window": 0,
+        "requests": 8,
+        "retained": 6,
+        "forwarded": 2
+      }
+    },
+    "square_battle": {
+      "state_sha256": "fceaeee09f0b1785c71162ca19b39325aba58d5db37606eac31932e02cc49514",
+      "state_version": 92,
+      "sprites": [
+        {
+          "address": 2148833016,
+          "xy": [
+            8,
+            20
+          ],
+          "size": [
+            65535,
+            65535
+          ]
+        },
+        {
+          "address": 2148833036,
+          "xy": [
+            8,
+            20
+          ],
+          "size": [
+            65535,
+            65535
+          ]
+        },
+        {
+          "address": 2148828964,
+          "xy": [
+            8,
+            164
+          ],
+          "size": [
+            40,
+            40
+          ]
+        },
+        {
+          "address": 2148828984,
+          "xy": [
+            8,
+            164
+          ],
+          "size": [
+            40,
+            40
+          ]
+        }
+      ],
+      "window_flags": [
+        38,
+        0
+      ],
+      "upper_texture_sha256": "ad19505e2c23ed15e5fa55d18e9ef18b4db1177d59b3df806da22a3bc8ccec3f",
+      "upper_clut_sha256": "a5c2c520a27b43667aa775e98980ae7753ff6651fe80e16c0c8ee9935b6a864e",
+      "limits": [
+        "Fixed dialogue coordinates, not a general image validator.",
+        "Does not authenticate executable code; pair with inspect_f_transition_state.py."
+      ],
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "accepted": 1,
+      "bypassed": 1,
+      "calculations": 1,
+      "commits": 1,
+      "display": {
+        "phase": 7,
+        "ticks": 176,
+        "seen": 3,
+        "side": 1,
+        "mask": 3,
+        "delay": 10,
+        "fault": 0,
+        "prepared": 1
+      },
+      "music": {
+        "ticks": 82787,
+        "source_steps": 429265,
+        "at_sample": 60848445,
+        "source_fraction": 300,
+        "event_budget": 64,
+        "record": 14,
+        "quality": 15,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "portrait": {
+        "reuse_window": 0,
+        "requests": 0,
+        "retained": 0,
+        "forwarded": 0
+      }
+    }
+  },
+  "checks": [
+    "C/UBSan: portrait reuse, fresh/closed/sentinel windows, receipt cancellation and single use",
+    "C/UBSan: existing skip contracts",
+    "C/UBSan: fresh-tick contracts",
+    "Python: existing battle-skip contracts, 3 passed",
+    "MIPS fixed GP and native request trampoline ABI",
+    "All resident code ranges, all 51 native hooks and resident call gates in candidate captures",
+    "Without the new options, component, combined core and wrapper reproduce released BATTLE_SKIP01 byte-for-byte"
+  ],
+  "source_files_sha256": {
+    "driver/skip/f_portrait.c": "fe5c1ea2685f66c029c4cb8f2710addc2395f3fa3c97cc98dba752bae9ac95c7",
+    "driver/skip/f_skip_probe.c": "e924ed588c2fca47f10b3c6903e483826e231b648581342aedbe1c01316fff71",
+    "driver/skip/test_f_portrait.c": "b943fde3a0b0433fa8455aa3e03610f71ba918239caf167e1ca5e05fe48f9993",
+    "driver/skip/trace_f_portrait.c": "9a6faeeb8b228017fdb4d70ece1b34a0d0ae872b8479d54f74785bf2f5531be4",
+    "tools/build_f_skip_input_probe.py": "879bf786a2614f76c8b628b8c802205a530795404be45bc2dd411ab979d0628b",
+    "tools/assemble_f_skip_candidate.py": "afa27d3d4687a06fe9571e8c3ffab2a4de4b503c57dfb1821c3f18e131685f9c",
+    "tools/inspect_f_skip_state.py": "88f75c381238f03093fb00afca1f0b1aa512b68c5cd742ac09dd4799c15ee765",
+    "tools/inspect_f_skip_media_state.py": "cef3532f27200330f645ab2652e7e4d0593a074b7e22589f28792378888de8e6",
+    "tools/probe_f_portrait.py": "085e7cbd0c44217f6e5964258dabc84424b93a3abbd2acf467fb2a4c6430600f",
+    "tools/prepare_f_portrait_candidate.py": "0fdf75ec14eb841b89041d7f5cee510cfff261b4e0f867082b3106faa3ee2fe8",
+    "tools/inspect_f_portrait_state.py": "618166b44498ae46849d496131ad6f59cec1b5a7ea58bc4b6143849467076947"
+  },
+  "remaining": [
+    "Candidate media cold boot and Android acceptance",
+    "Other dialogue forms, expressions and long sessions",
+    "Combined fresh-tick fade/stop-audio regression",
+    "Independent original-PS cold-boot comparison: origin of the condition is not established",
+    "Transition waits and demo/title/Continue stale-bank case remain separate"
+  ],
+  "privacy": "No original media, state, image, raw RAM or dialogue text is included."
+}

@@ -4,7 +4,7 @@ import argparse, ctypes, hashlib, json, struct
 from pathlib import Path
 
 def read_state(raw):
-    if len(raw)<216 or raw[:4]!=b'DUCC' or struct.unpack_from('<I',raw,4)[0]!=92:raise ValueError('DuckStation state 92 required')
+    if len(raw)<216 or raw[:4]!=b'DUCC' or struct.unpack_from('<I',raw,4)[0] not in (82,92):raise ValueError('DuckStation state 82 or 92 required')
     kind,n,size,off=struct.unpack_from('<4I',raw,200)
     if kind!=2 or not 0<size<=32*1024*1024 or off<216 or off+n!=len(raw):raise ValueError('state bounds')
     lib=ctypes.CDLL('libzstd.so.1');lib.ZSTD_decompress.argtypes=[ctypes.c_void_p,ctypes.c_size_t,ctypes.c_void_p,ctypes.c_size_t];lib.ZSTD_decompress.restype=ctypes.c_size_t
@@ -22,7 +22,7 @@ def inspect(raw,build):
         if not 0x80000000<=addr<=0x80800000-4*n:raise ValueError('symbol bounds')
         return struct.unpack_from('<'+'I'*n,ram,addr-0x80000000)
     v=words(sym['f_skip'],25)
-    result=dict(state_sha256=hashlib.sha256(raw).hexdigest(),image_sha256=build['sha256'],
+    result=dict(state_sha256=hashlib.sha256(raw).hexdigest(),state_version=struct.unpack_from('<I',raw,4)[0],image_sha256=build['sha256'],
         phase=v[0],depth=v[1],prefix=list(v[2:8]),accepted=v[8],bypassed=v[9],cancelled=v[10],calculations=v[11],commits=v[12],input_kind=v[16],commit_depth=v[17],commit_prefix=list(v[18:25]),snapshots=[])
     for i,label in enumerate(('before_calculation','after_calculation','before_commit','after_commit')):
         a=sym['f_skip_trace']-0x80000000+i*120;b=ram[a:a+120]

@@ -10,6 +10,8 @@ PS1版『スーパーロボット大戦F』『スーパーロボット大戦F完
 
 **最新試験版：[BATTLE_SKIP01_TRIAL01（Drive）](https://drive.google.com/drive/folders/1YhAiV1rRaQ2TcEa3-kdhm86s154pH0e4)**。最終確認で□を押すとマップ上で結果表示、○は通常演出。REDESIGN05の54曲を維持。[操作・検証範囲・残件](docs/F_BATTLE_SKIP01.md)。通常DuckStation・8MiB・CPU100%。
 
+**追加不具合への対応：[顔欠落の再現・修正候補](docs/F_PORTRAIT_20261101.md)／[場面切替のBGM早送り・待機](docs/F_TRANSITIONS_20261101.md)**。本人の2ステートから顔再利用時の描画サイズ破損を確認し、候補では同じ会話位置を正常表示。新CHDは未配布。
+
 **現在の主作業：戦闘スキップ実装。** REDESIGN05の変換済み曲は本人が暫定受入。未対応曲を残件として維持し、第3次の実装を参照してF固有の戦闘経路を接続する。[進捗](docs/F_BATTLE_SKIP.md)。
 
 ## 対象・入力・現在地

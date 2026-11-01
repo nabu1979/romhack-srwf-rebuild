@@ -19,12 +19,18 @@ def inspect_media(raw, core, media, music):
         if ram[low-0x80000000:high-0x80000000] != core[low-0x80200000:high-0x80200000]:
             raise ValueError('live executable code mismatch')
     skip = media['skip']
+    for address, _, after in media['contract']['patches']:
+        if at(address)[0] != after:
+            raise ValueError('live native hook mismatch')
     for offset, _, name in skip['patches']:
         if at(0x80000000 + offset)[0] != skip['symbols'][name]:
             raise ValueError('live skip hook mismatch')
     for address, _, after in media['resident_patches']:
         if at(address)[0] != after:
             raise ValueError('live card gate mismatch')
+    for address, _, after in skip.get('portrait_patches',[]):
+        if at(address)[0] != after:
+            raise ValueError('live portrait hook mismatch')
     result = inspect(raw, skip)
     symbols = music['symbols']
     result.update(live_code_ranges_match=True, all_skip_hooks_match=True,
@@ -34,6 +40,8 @@ def inspect_media(raw, core, media, music):
                                   'record','quality','initialized','bound','busy','fault'),
                                  at(symbols['status'], '<7I4B'))),
                   trial_fault=at(symbols['trial_fault'])[0])
+    if skip.get('portrait_reuse'):
+        result['portrait']=dict(zip(('reuse_window','requests','retained','forwarded'),at(skip['symbols']['f_portrait'],'<4I')))
     result['limits'] = [
         'A receipt is a bounded observation, not a campaign-wide correctness proof.',
         'Code and hooks match the supplied hash-identified build; mutable data and all other RAM are not authenticated.',
