@@ -22,12 +22,15 @@ def main():
     ap.add_argument('--display', action='store_true', help='experimental native MAP display, fixed states only')
     ap.add_argument('--fresh-ticks', action='store_true', help='experimental: expire score debt beyond the four-ticket service budget')
     ap.add_argument('--song-clock', action='store_true', help='discard pre-start debt once per successful Play; preserve all playing-song ticks')
+    ap.add_argument('--main-yield', action='store_true', help='bounded foreground audio service during native wait/poll calls; requires song-clock')
+    ap.add_argument('--fastmem', action='store_true', help='word-based cached native-RAM copies/clears; preserve BIOS fallback')
     ap.add_argument('--portrait-reuse', action='store_true', help='experimental: retain a visible dialogue portrait on record-zero reuse')
     ap.add_argument('--base',type=lambda s:int(s,0),default=0x80700000,choices=(0x80700000,0x80584000))
     a = ap.parse_args()
     base=a.base
     if a.display and a.pause_before_commit:raise ValueError('choose one diagnostic mode')
     if a.fresh_ticks and a.song_clock:raise ValueError('choose one clock policy')
+    if a.main_yield and not a.song_clock:raise ValueError('main-yield requires song-clock')
     repo = Path(__file__).resolve().parents[1]
     root = a.workspace.resolve()
     out = a.out.resolve()
@@ -41,6 +44,8 @@ def main():
     if a.display:FLAGS += ['-DF_SKIP_DISPLAY',f'-DMAP_SCRIPT={base+0x4000}u',f'-DMAP_META={base+0x9000}u']
     if a.fresh_ticks:FLAGS += ['-DF_FRESH_TICKS']
     if a.song_clock:FLAGS += ['-DF_SONG_CLOCK']
+    if a.main_yield:FLAGS += ['-DF_MAIN_YIELD']
+    if a.fastmem:FLAGS += ['-DF_FASTMEM']
     if a.portrait_reuse:FLAGS += ['-DF_PORTRAIT_REUSE']
     z = root / 'sfc-live-contract-20261009/toolchain/zig-x86_64-linux-0.16.0/zig'
     env = dict(os.environ, ZIG_GLOBAL_CACHE_DIR=str(out / 'cache'), ZIG_LOCAL_CACHE_DIR=str(out / 'local'))
@@ -75,6 +80,10 @@ def main():
         offset=symbols['portrait_request_native']-base
         if image[offset:offset+16]!=struct.pack('<4I',0x27bdffc8,0xafb00018,0x0801cc56,0):
             raise ValueError('portrait request trampoline ABI')
+    if a.main_yield:
+        offset=symbols['main_wait_native']-base
+        if image[offset:offset+16]!=struct.pack('<4I',0x3c028013,0x8c42da6c,0x08040a49,0):
+            raise ValueError('VSync trampoline ABI')
     if a.pause_before_commit:
         struct.pack_into('<I', image, symbols['f_skip_pause']-base, 1)
     raw = a.state.read_bytes()
@@ -126,6 +135,19 @@ def main():
         for address,old,new in portrait_patches:
             if struct.unpack_from('<I',data,start+(address&0x7fffff))[0]!=old:raise ValueError('portrait hook preimage')
             struct.pack_into('<I',data,start+(address&0x7fffff),new)
+    wait_patches=[]
+    if a.main_yield:
+        wait_patches=[(0x8010291c,0x3c028013,0x08000000|((symbols['f_main_wait']>>2)&0x03ffffff)),
+                      (0x80102920,0x8c42da6c,0)]
+        for address,old,new in wait_patches:
+            if struct.unpack_from('<I',data,start+(address&0x7fffff))[0]!=old:raise ValueError('VSync entry preimage')
+            struct.pack_into('<I',data,start+(address&0x7fffff),new)
+    memory_patches=[]
+    if a.fastmem:
+        for address,name,service in ((0x8010ec1c,'f_memcpy',42),(0x8010ec2c,'f_memset',43)):
+            if struct.unpack_from('<3I',data,start+(address&0x7fffff))!=(0x240a00a0,0x01400008,0x24090000|service):raise ValueError('BIOS memory veneer ABI')
+            memory_patches += [(address,0x240a00a0,0x08000000|((symbols[name]>>2)&0x03ffffff)),(address+4,0x01400008,0)]
+        for address,old,new in memory_patches:struct.pack_into('<I',data,start+(address&0x7fffff),new)
     lib.ZSTD_compressBound.argtypes = [ctypes.c_size_t]
     lib.ZSTD_compressBound.restype = ctypes.c_size_t
     lib.ZSTD_compress.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_void_p, ctypes.c_size_t, ctypes.c_int]
@@ -148,6 +170,15 @@ def main():
         report=json.loads((out/'build.json').read_text());report['song_clock']=True
         for name in ('song_clock.c','song_clock.h','main_ticks.h'):
             report['source_files_sha256'][name]=hashlib.sha256((repo/'driver/rebuild'/name).read_bytes()).hexdigest()
+        (out/'build.json').write_text(json.dumps(report,indent=2))
+    if a.main_yield:
+        report=json.loads((out/'build.json').read_text())
+        report.update(main_yield=True,wait_patches=wait_patches)
+        report['source_files_sha256']['f_main_yield.c']=hashlib.sha256((repo/'driver/skip/f_main_yield.c').read_bytes()).hexdigest()
+        (out/'build.json').write_text(json.dumps(report,indent=2))
+    if a.fastmem:
+        report=json.loads((out/'build.json').read_text());report.update(fastmem=True,memory_patches=memory_patches)
+        report['source_files_sha256']['f_fastmem.c']=hashlib.sha256((repo/'driver/skip/f_fastmem.c').read_bytes()).hexdigest()
         (out/'build.json').write_text(json.dumps(report,indent=2))
     print(symbols)
 

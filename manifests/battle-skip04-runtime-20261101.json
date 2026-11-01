@@ -1,0 +1,4137 @@
+{
+  "schema": "srwf-main-yield-runtime-v1",
+  "release": "BATTLE_SKIP04_TRIAL01",
+  "settings": {
+    "duckstation": "unmodified",
+    "ram_mib": 8,
+    "cpu_percent": 100
+  },
+  "core_sha256": "982650041356ad033c09704c4de4efa58f263ac7250832c0eefb4d7be1f7c79b",
+  "raw_sha256": "4e2b2f4023b4882c2bf741ace8523d07bf29d0442b80e0c9397f848b03c7c2b4",
+  "chd_sha256": "d80aae71bc5ab2c52ca5906f22b995f0105afb8b3f2c541b130012384a8d5309",
+  "patch_count": 57,
+  "wrapper_bytes": 3796,
+  "source_files": {
+    "f_skip_probe.c": "a7803b0b42b45d538bb12258d41b5b056fffdfefcb3979b6c312142b47aed6e6",
+    "f_skip_display.c": "60ee7e7e497884dbc1ec818a410d084a7b02618b75a5a0b2709068f1fc0a304c",
+    "f_portrait.c": "fe5c1ea2685f66c029c4cb8f2710addc2395f3fa3c97cc98dba752bae9ac95c7",
+    "song_clock.c": "5b88b8687ad7fbf30b1b2fbac0d98de38b3711c52b775bfee1e96b55e5b0f98d",
+    "song_clock.h": "e46e7a93d1bb7391e6006a5e2ce9a80d719dc261b227a3653c0009b76d44bf51",
+    "main_ticks.h": "683b2c917b376326895754b8f8e738d88332996ea7a48a1600ed8f810ee82047",
+    "f_main_yield.c": "6ff71f88488f602b1454caa4f74d8c653734121a61cf3822cc0914dddbb0a0e2",
+    "f_fastmem.c": "11090648c39c4a965cc5c18746f80b20e881c957705570582f471ec351348486"
+  },
+  "transition_and_battle": [
+    {
+      "state_sha256": "f0eef6854f87743a45c9ff8335c43115340f2bf1e1cd58b8f4c69e67d4d6e1d2",
+      "image_sha256": "d2e3733a86d63ae418a254a256370609a6cd80391abd81637c10e3e338bd60bd",
+      "mode": 0,
+      "record": 38,
+      "rows": 2048,
+      "trace_full": true,
+      "source_state_sha256": "14bc8d625c5c01ae5adfd304692238107be0cbc4dea0af0975dcfcd3765f3039",
+      "trace_payload_sha256": "3b7929cde0ca11d425a0e18cc57b6b58b375e15def886e2cc21661195c45b165",
+      "first_target_vsync": 17306,
+      "vsync_until_target": 1366,
+      "first_target_pending": 118,
+      "maximum_callbacks_one_vsync": 8,
+      "expired_physical_ticks": 117,
+      "samples": [
+        {
+          "requested_vsync": 1,
+          "observed_vsync": 1,
+          "source_steps": 9,
+          "source_seconds": 0.017959183673469388,
+          "pending": 1
+        },
+        {
+          "requested_vsync": 10,
+          "observed_vsync": 10,
+          "source_steps": 84,
+          "source_seconds": 0.1676190476190476,
+          "pending": 1
+        },
+        {
+          "requested_vsync": 30,
+          "observed_vsync": 30,
+          "source_steps": 251,
+          "source_seconds": 0.5008616780045352,
+          "pending": 1
+        },
+        {
+          "requested_vsync": 60,
+          "observed_vsync": 60,
+          "source_steps": 502,
+          "source_seconds": 1.0017233560090704,
+          "pending": 1
+        },
+        {
+          "requested_vsync": 120,
+          "observed_vsync": 120,
+          "source_steps": 1003,
+          "source_seconds": 2.001451247165533,
+          "pending": 1
+        }
+      ],
+      "limits": [
+        "Instrumentation has nonzero overhead; VSync/60 is a nominal conversion, not a wall-clock benchmark.",
+        "Source-step progression is not an audio capture or proof that every voice sounded.",
+        "Target start is the first observed take with that record; the native Play call precedes it.",
+        "This reader authenticates the probe image/caller only; the input state is separately hash pinned."
+      ],
+      "label": "transition03",
+      "max_callback_gap_vsync": 145,
+      "max_callback_gap_seconds": 2.4166666666666665,
+      "max_gap_before_vsync": 15979,
+      "max_gap_after_vsync": 16124
+    },
+    {
+      "state_sha256": "b81b68dfa595bb284e3fdece29f5f81848cfc95bcbc2476acdd33bc97a2a3da1",
+      "image_sha256": "d2e3733a86d63ae418a254a256370609a6cd80391abd81637c10e3e338bd60bd",
+      "mode": 0,
+      "record": 38,
+      "rows": 2048,
+      "trace_full": true,
+      "source_state_sha256": "88808e56bb9313e36785a4d3c4e862722d42fccb3768a9fe6f9f6679b87d227f",
+      "trace_payload_sha256": "c3760eecb25dfb5928621c6dd19b0af634979cb7fadcb29ddafdc0b5b9d06059",
+      "first_target_vsync": 17146,
+      "vsync_until_target": 1206,
+      "first_target_pending": 1,
+      "maximum_callbacks_one_vsync": 6,
+      "expired_physical_ticks": 0,
+      "samples": [
+        {
+          "requested_vsync": 1,
+          "observed_vsync": 1,
+          "source_steps": 9,
+          "source_seconds": 0.017959183673469388,
+          "pending": 1
+        },
+        {
+          "requested_vsync": 10,
+          "observed_vsync": 10,
+          "source_steps": 84,
+          "source_seconds": 0.1676190476190476,
+          "pending": 1
+        },
+        {
+          "requested_vsync": 30,
+          "observed_vsync": 30,
+          "source_steps": 251,
+          "source_seconds": 0.5008616780045352,
+          "pending": 1
+        },
+        {
+          "requested_vsync": 60,
+          "observed_vsync": 60,
+          "source_steps": 501,
+          "source_seconds": 0.9997278911564625,
+          "pending": 1
+        },
+        {
+          "requested_vsync": 120,
+          "observed_vsync": 120,
+          "source_steps": 1002,
+          "source_seconds": 1.999455782312925,
+          "pending": 1
+        }
+      ],
+      "limits": [
+        "Instrumentation has nonzero overhead; VSync/60 is a nominal conversion, not a wall-clock benchmark.",
+        "Source-step progression is not an audio capture or proof that every voice sounded.",
+        "Target start is the first observed take with that record; the native Play call precedes it.",
+        "This reader authenticates the probe image/caller only; the input state is separately hash pinned."
+      ],
+      "label": "transition04_wait_only",
+      "max_callback_gap_vsync": 26,
+      "max_callback_gap_seconds": 0.43333333333333335,
+      "max_gap_before_vsync": 16569,
+      "max_gap_after_vsync": 16595
+    },
+    {
+      "state_sha256": "5665efb675f269acd8997396677d376e86d9e1b5436b65500989ea4168a86274",
+      "image_sha256": "d2e3733a86d63ae418a254a256370609a6cd80391abd81637c10e3e338bd60bd",
+      "mode": 0,
+      "record": 38,
+      "rows": 2048,
+      "trace_full": true,
+      "source_state_sha256": "a201e208770d36c9f4b44a8269544194185582fb64dbc54b072031dddc01f59f",
+      "trace_payload_sha256": "b1d69b86715a3e71b274b1f14c89879b73e0386fe03a4f4ebb49c59cf8b108c5",
+      "first_target_vsync": 16966,
+      "vsync_until_target": 1026,
+      "first_target_pending": 1,
+      "maximum_callbacks_one_vsync": 5,
+      "expired_physical_ticks": 0,
+      "samples": [
+        {
+          "requested_vsync": 1,
+          "observed_vsync": 1,
+          "source_steps": 8,
+          "source_seconds": 0.01596371882086168,
+          "pending": 1
+        },
+        {
+          "requested_vsync": 10,
+          "observed_vsync": 10,
+          "source_steps": 83,
+          "source_seconds": 0.1656235827664399,
+          "pending": 1
+        },
+        {
+          "requested_vsync": 30,
+          "observed_vsync": 30,
+          "source_steps": 250,
+          "source_seconds": 0.4988662131519274,
+          "pending": 1
+        },
+        {
+          "requested_vsync": 60,
+          "observed_vsync": 60,
+          "source_steps": 501,
+          "source_seconds": 0.9997278911564625,
+          "pending": 1
+        },
+        {
+          "requested_vsync": 120,
+          "observed_vsync": 120,
+          "source_steps": 1002,
+          "source_seconds": 1.999455782312925,
+          "pending": 1
+        },
+        {
+          "requested_vsync": 600,
+          "observed_vsync": 600,
+          "source_steps": 5011,
+          "source_seconds": 9.999274376417233,
+          "pending": 1
+        }
+      ],
+      "limits": [
+        "Instrumentation has nonzero overhead; VSync/60 is a nominal conversion, not a wall-clock benchmark.",
+        "Source-step progression is not an audio capture or proof that every voice sounded.",
+        "Target start is the first observed take with that record; the native Play call precedes it.",
+        "This reader authenticates the probe image/caller only; the input state is separately hash pinned."
+      ],
+      "label": "transition04",
+      "max_callback_gap_vsync": 5,
+      "max_callback_gap_seconds": 0.08333333333333333,
+      "max_gap_before_vsync": 16454,
+      "max_gap_after_vsync": 16459
+    },
+    {
+      "state_sha256": "8aa2eb2fb38adb887b5b421e9cb470e34aac35a59fd56093eb5fe8aec4b03979",
+      "image_sha256": "d2e3733a86d63ae418a254a256370609a6cd80391abd81637c10e3e338bd60bd",
+      "mode": 0,
+      "record": 14,
+      "rows": 2048,
+      "trace_full": true,
+      "source_state_sha256": "2a3e601a2ce95c3162274dace6a3865f702a8570a9a7a24399fdc3693fddbc63",
+      "trace_payload_sha256": "e454ae9a568749f091cafb3d239d3591720f5ed6dc6d6eb09bfb0c1e5062b72b",
+      "first_target_vsync": 66422,
+      "vsync_until_target": 0,
+      "first_target_pending": 2,
+      "maximum_callbacks_one_vsync": 6,
+      "expired_physical_ticks": 0,
+      "samples": [
+        {
+          "requested_vsync": 1,
+          "observed_vsync": 2,
+          "source_steps": 17,
+          "source_seconds": 0.03392290249433107,
+          "pending": 2
+        },
+        {
+          "requested_vsync": 10,
+          "observed_vsync": 10,
+          "source_steps": 84,
+          "source_seconds": 0.1676190476190476,
+          "pending": 2
+        },
+        {
+          "requested_vsync": 30,
+          "observed_vsync": 31,
+          "source_steps": 259,
+          "source_seconds": 0.5168253968253969,
+          "pending": 2
+        },
+        {
+          "requested_vsync": 60,
+          "observed_vsync": 61,
+          "source_steps": 510,
+          "source_seconds": 1.017687074829932,
+          "pending": 2
+        },
+        {
+          "requested_vsync": 120,
+          "observed_vsync": 122,
+          "source_steps": 986,
+          "source_seconds": 1.9675283446712017,
+          "pending": 6
+        },
+        {
+          "requested_vsync": 600,
+          "observed_vsync": 601,
+          "source_steps": 5020,
+          "source_seconds": 10.017233560090704,
+          "pending": 2
+        },
+        {
+          "requested_vsync": 1200,
+          "observed_vsync": 1200,
+          "source_steps": 10031,
+          "source_seconds": 20.016507936507935,
+          "pending": 1
+        },
+        {
+          "requested_vsync": 1800,
+          "observed_vsync": 1800,
+          "source_steps": 15043,
+          "source_seconds": 30.017777777777777,
+          "pending": 1
+        }
+      ],
+      "limits": [
+        "Instrumentation has nonzero overhead; VSync/60 is a nominal conversion, not a wall-clock benchmark.",
+        "Source-step progression is not an audio capture or proof that every voice sounded.",
+        "Target start is the first observed take with that record; the native Play call precedes it.",
+        "This reader authenticates the probe image/caller only; the input state is separately hash pinned."
+      ],
+      "label": "battle03",
+      "max_callback_gap_vsync": 170,
+      "max_callback_gap_seconds": 2.8333333333333335,
+      "max_gap_before_vsync": 67179,
+      "max_gap_after_vsync": 67349
+    },
+    {
+      "state_sha256": "7c9d6f0b31cc99b3d7dcef1cd1e675a7a294d86937a7e311b3e0f9d63ad404ab",
+      "image_sha256": "d2e3733a86d63ae418a254a256370609a6cd80391abd81637c10e3e338bd60bd",
+      "mode": 0,
+      "record": 14,
+      "rows": 1666,
+      "trace_full": false,
+      "source_state_sha256": "deb284efde6f482a628423c5719b1442dfe4b955cec898a2eef3adcc1badf1e0",
+      "trace_payload_sha256": "b1aa0ff39c6bc6c700071e92041c5641d6937c381731e328cb5bacd68e0f4d56",
+      "first_target_vsync": 66421,
+      "vsync_until_target": 0,
+      "first_target_pending": 1,
+      "maximum_callbacks_one_vsync": 4,
+      "expired_physical_ticks": 0,
+      "samples": [
+        {
+          "requested_vsync": 1,
+          "observed_vsync": 1,
+          "source_steps": 9,
+          "source_seconds": 0.017959183673469388,
+          "pending": 1
+        },
+        {
+          "requested_vsync": 10,
+          "observed_vsync": 10,
+          "source_steps": 84,
+          "source_seconds": 0.1676190476190476,
+          "pending": 1
+        },
+        {
+          "requested_vsync": 30,
+          "observed_vsync": 30,
+          "source_steps": 251,
+          "source_seconds": 0.5008616780045352,
+          "pending": 1
+        },
+        {
+          "requested_vsync": 60,
+          "observed_vsync": 61,
+          "source_steps": 493,
+          "source_seconds": 0.9837641723356009,
+          "pending": 3
+        },
+        {
+          "requested_vsync": 120,
+          "observed_vsync": 120,
+          "source_steps": 1002,
+          "source_seconds": 1.999455782312925,
+          "pending": 1
+        },
+        {
+          "requested_vsync": 600,
+          "observed_vsync": 600,
+          "source_steps": 5012,
+          "source_seconds": 10.001269841269842,
+          "pending": 1
+        },
+        {
+          "requested_vsync": 1200,
+          "observed_vsync": 1200,
+          "source_steps": 10023,
+          "source_seconds": 20.000544217687075,
+          "pending": 1
+        }
+      ],
+      "limits": [
+        "Instrumentation has nonzero overhead; VSync/60 is a nominal conversion, not a wall-clock benchmark.",
+        "Source-step progression is not an audio capture or proof that every voice sounded.",
+        "Target start is the first observed take with that record; the native Play call precedes it.",
+        "This reader authenticates the probe image/caller only; the input state is separately hash pinned."
+      ],
+      "label": "battle04",
+      "max_callback_gap_vsync": 5,
+      "max_callback_gap_seconds": 0.08333333333333333,
+      "max_gap_before_vsync": 67254,
+      "max_gap_after_vsync": 67259
+    }
+  ],
+  "real_first_stage": [
+    {
+      "state_sha256": "ab12a9a16f4a12ef398811097fd4315e7d1643f517d18adbc2d6d50e519a7a87",
+      "source_state_sha256": "d98e8c2a796e46083866f4f1e4a49140b6f5c6740821d84eb5e00065bd447c1e",
+      "probe_sha256": "89effe4e74049a52daa82231cacc195bd91f687d8571ab289296a475857cdf19",
+      "trace_sha256": "baee52772eae9fd5028891d215385d24d002b815d03448ddc2d99c64bccb0638",
+      "rows": 1294,
+      "full": false,
+      "first_vsync": 34157,
+      "last_vsync": 35450,
+      "max_pending": 10,
+      "bios_copy_samples": 3,
+      "bios_clear_samples": 8,
+      "epc_histogram": [
+        {
+          "pc": "0x80102b04",
+          "samples": 585
+        },
+        {
+          "pc": "0x80102abc",
+          "samples": 355
+        },
+        {
+          "pc": "0x8010dbec",
+          "samples": 107
+        },
+        {
+          "pc": "0x8010f6a4",
+          "samples": 53
+        },
+        {
+          "pc": "0x80073e48",
+          "samples": 17
+        },
+        {
+          "pc": "0x80073fdc",
+          "samples": 12
+        },
+        {
+          "pc": "0x80073f7c",
+          "samples": 12
+        },
+        {
+          "pc": "0x80073f20",
+          "samples": 10
+        },
+        {
+          "pc": "0x80073b88",
+          "samples": 9
+        },
+        {
+          "pc": "0x80073bf0",
+          "samples": 8
+        },
+        {
+          "pc": "0xbfc02bac",
+          "samples": 8
+        },
+        {
+          "pc": "0x80073fd4",
+          "samples": 7
+        },
+        {
+          "pc": "0x80074000",
+          "samples": 7
+        },
+        {
+          "pc": "0x80073ad8",
+          "samples": 6
+        },
+        {
+          "pc": "0x80073bac",
+          "samples": 5
+        },
+        {
+          "pc": "0x80073ec4",
+          "samples": 5
+        },
+        {
+          "pc": "0x8020fa80",
+          "samples": 4
+        },
+        {
+          "pc": "0xbfc02b68",
+          "samples": 3
+        },
+        {
+          "pc": "0x8010aa08",
+          "samples": 3
+        },
+        {
+          "pc": "0x8010aac0",
+          "samples": 3
+        }
+      ],
+      "phases": [
+        {
+          "vm_operand": 2147574966,
+          "first_vsync": 34157,
+          "last_vsync": 34167,
+          "samples": 11,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2147574995,
+          "first_vsync": 34168,
+          "last_vsync": 34169,
+          "samples": 2,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2147574998,
+          "first_vsync": 34170,
+          "last_vsync": 34171,
+          "samples": 2,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147575001,
+          "first_vsync": 34172,
+          "last_vsync": 34172,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574902,
+          "first_vsync": 34173,
+          "last_vsync": 34173,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147575271,
+          "first_vsync": 34174,
+          "last_vsync": 34334,
+          "samples": 161,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2147574966,
+          "first_vsync": 34335,
+          "last_vsync": 34348,
+          "samples": 14,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2147574995,
+          "first_vsync": 34349,
+          "last_vsync": 34350,
+          "samples": 2,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574998,
+          "first_vsync": 34351,
+          "last_vsync": 34352,
+          "samples": 2,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147575001,
+          "first_vsync": 34353,
+          "last_vsync": 34353,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574902,
+          "first_vsync": 34354,
+          "last_vsync": 34354,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147575271,
+          "first_vsync": 34355,
+          "last_vsync": 34355,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574966,
+          "first_vsync": 34356,
+          "last_vsync": 34366,
+          "samples": 11,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2147574995,
+          "first_vsync": 34367,
+          "last_vsync": 34368,
+          "samples": 2,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2147574998,
+          "first_vsync": 34369,
+          "last_vsync": 34370,
+          "samples": 2,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147575001,
+          "first_vsync": 34371,
+          "last_vsync": 34371,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574902,
+          "first_vsync": 34372,
+          "last_vsync": 34372,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147575271,
+          "first_vsync": 34373,
+          "last_vsync": 34376,
+          "samples": 4,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574966,
+          "first_vsync": 34377,
+          "last_vsync": 34388,
+          "samples": 12,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2147574995,
+          "first_vsync": 34389,
+          "last_vsync": 34391,
+          "samples": 3,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2147574998,
+          "first_vsync": 34392,
+          "last_vsync": 34394,
+          "samples": 3,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2147575001,
+          "first_vsync": 34395,
+          "last_vsync": 34395,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574902,
+          "first_vsync": 34396,
+          "last_vsync": 34396,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147575271,
+          "first_vsync": 34397,
+          "last_vsync": 34397,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574966,
+          "first_vsync": 34398,
+          "last_vsync": 34411,
+          "samples": 14,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574995,
+          "first_vsync": 34412,
+          "last_vsync": 34413,
+          "samples": 2,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2147574998,
+          "first_vsync": 34414,
+          "last_vsync": 34416,
+          "samples": 3,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2147575001,
+          "first_vsync": 34417,
+          "last_vsync": 34417,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574902,
+          "first_vsync": 34418,
+          "last_vsync": 34418,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147575271,
+          "first_vsync": 34419,
+          "last_vsync": 34419,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149130053,
+          "first_vsync": 34420,
+          "last_vsync": 34420,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149130056,
+          "first_vsync": 34421,
+          "last_vsync": 34421,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149130060,
+          "first_vsync": 34422,
+          "last_vsync": 34452,
+          "samples": 31,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2149130063,
+          "first_vsync": 34453,
+          "last_vsync": 34453,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149130077,
+          "first_vsync": 34454,
+          "last_vsync": 34454,
+          "samples": 1,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2147555270,
+          "first_vsync": 34455,
+          "last_vsync": 34456,
+          "samples": 2,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2147555273,
+          "first_vsync": 34457,
+          "last_vsync": 34457,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147555315,
+          "first_vsync": 34458,
+          "last_vsync": 34481,
+          "samples": 24,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2147555369,
+          "first_vsync": 34482,
+          "last_vsync": 34482,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147578522,
+          "first_vsync": 34483,
+          "last_vsync": 34483,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147578525,
+          "first_vsync": 34484,
+          "last_vsync": 34485,
+          "samples": 2,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149130096,
+          "first_vsync": 34486,
+          "last_vsync": 34515,
+          "samples": 30,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2149130099,
+          "first_vsync": 34516,
+          "last_vsync": 34516,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149130106,
+          "first_vsync": 34517,
+          "last_vsync": 34550,
+          "samples": 34,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2149130109,
+          "first_vsync": 34551,
+          "last_vsync": 34551,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149130123,
+          "first_vsync": 34552,
+          "last_vsync": 34552,
+          "samples": 1,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2147555270,
+          "first_vsync": 34553,
+          "last_vsync": 34555,
+          "samples": 3,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2147555273,
+          "first_vsync": 34556,
+          "last_vsync": 34556,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147555315,
+          "first_vsync": 34557,
+          "last_vsync": 34574,
+          "samples": 18,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2147555369,
+          "first_vsync": 34575,
+          "last_vsync": 34576,
+          "samples": 2,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2147578522,
+          "first_vsync": 34577,
+          "last_vsync": 34579,
+          "samples": 3,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2147578525,
+          "first_vsync": 34580,
+          "last_vsync": 34580,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149130142,
+          "first_vsync": 34581,
+          "last_vsync": 34622,
+          "samples": 42,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2149130145,
+          "first_vsync": 34623,
+          "last_vsync": 34623,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149130152,
+          "first_vsync": 34624,
+          "last_vsync": 34665,
+          "samples": 42,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2149130155,
+          "first_vsync": 34666,
+          "last_vsync": 34667,
+          "samples": 2,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2147574966,
+          "first_vsync": 34668,
+          "last_vsync": 34684,
+          "samples": 17,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2147574995,
+          "first_vsync": 34685,
+          "last_vsync": 34686,
+          "samples": 2,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574998,
+          "first_vsync": 34687,
+          "last_vsync": 34688,
+          "samples": 2,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147575001,
+          "first_vsync": 34689,
+          "last_vsync": 34689,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574902,
+          "first_vsync": 34690,
+          "last_vsync": 34690,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147575271,
+          "first_vsync": 34691,
+          "last_vsync": 34695,
+          "samples": 5,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149130163,
+          "first_vsync": 34696,
+          "last_vsync": 34697,
+          "samples": 2,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149130166,
+          "first_vsync": 34698,
+          "last_vsync": 34698,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149130243,
+          "first_vsync": 34699,
+          "last_vsync": 34699,
+          "samples": 1,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2147551508,
+          "first_vsync": 34700,
+          "last_vsync": 34718,
+          "samples": 19,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2147551513,
+          "first_vsync": 34719,
+          "last_vsync": 34721,
+          "samples": 3,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2149318674,
+          "first_vsync": 34722,
+          "last_vsync": 34723,
+          "samples": 2,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2149318682,
+          "first_vsync": 34724,
+          "last_vsync": 34725,
+          "samples": 2,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2149319449,
+          "first_vsync": 34726,
+          "last_vsync": 34727,
+          "samples": 2,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2149319452,
+          "first_vsync": 34728,
+          "last_vsync": 34729,
+          "samples": 2,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2149319455,
+          "first_vsync": 34730,
+          "last_vsync": 34731,
+          "samples": 2,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2149319458,
+          "first_vsync": 34732,
+          "last_vsync": 34733,
+          "samples": 2,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2149323342,
+          "first_vsync": 34734,
+          "last_vsync": 34747,
+          "samples": 14,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2149323345,
+          "first_vsync": 34748,
+          "last_vsync": 34749,
+          "samples": 2,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2149319455,
+          "first_vsync": 34750,
+          "last_vsync": 34751,
+          "samples": 2,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2149319458,
+          "first_vsync": 34752,
+          "last_vsync": 34753,
+          "samples": 2,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149323342,
+          "first_vsync": 34754,
+          "last_vsync": 34766,
+          "samples": 13,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2149323345,
+          "first_vsync": 34767,
+          "last_vsync": 34769,
+          "samples": 3,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2149319455,
+          "first_vsync": 34770,
+          "last_vsync": 34771,
+          "samples": 2,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2149319458,
+          "first_vsync": 34772,
+          "last_vsync": 34773,
+          "samples": 2,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2149323342,
+          "first_vsync": 34774,
+          "last_vsync": 34785,
+          "samples": 12,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2149323345,
+          "first_vsync": 34786,
+          "last_vsync": 34786,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319455,
+          "first_vsync": 34787,
+          "last_vsync": 34787,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319458,
+          "first_vsync": 34788,
+          "last_vsync": 34788,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149323342,
+          "first_vsync": 34789,
+          "last_vsync": 34798,
+          "samples": 10,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149323345,
+          "first_vsync": 34799,
+          "last_vsync": 34799,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319455,
+          "first_vsync": 34800,
+          "last_vsync": 34800,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319458,
+          "first_vsync": 34801,
+          "last_vsync": 34801,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149323342,
+          "first_vsync": 34802,
+          "last_vsync": 34811,
+          "samples": 10,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2149323345,
+          "first_vsync": 34812,
+          "last_vsync": 34812,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319455,
+          "first_vsync": 34813,
+          "last_vsync": 34813,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319458,
+          "first_vsync": 34814,
+          "last_vsync": 34815,
+          "samples": 2,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149323342,
+          "first_vsync": 34816,
+          "last_vsync": 34833,
+          "samples": 18,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2149323345,
+          "first_vsync": 34834,
+          "last_vsync": 34835,
+          "samples": 2,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2149319449,
+          "first_vsync": 34836,
+          "last_vsync": 34837,
+          "samples": 2,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2149319452,
+          "first_vsync": 34838,
+          "last_vsync": 34840,
+          "samples": 3,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319455,
+          "first_vsync": 34841,
+          "last_vsync": 34841,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319458,
+          "first_vsync": 34842,
+          "last_vsync": 34842,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149323342,
+          "first_vsync": 34843,
+          "last_vsync": 34855,
+          "samples": 13,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2149323345,
+          "first_vsync": 34856,
+          "last_vsync": 34856,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319455,
+          "first_vsync": 34857,
+          "last_vsync": 34857,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319458,
+          "first_vsync": 34858,
+          "last_vsync": 34858,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149323342,
+          "first_vsync": 34859,
+          "last_vsync": 34873,
+          "samples": 15,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2149323345,
+          "first_vsync": 34874,
+          "last_vsync": 34875,
+          "samples": 2,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2149319455,
+          "first_vsync": 34876,
+          "last_vsync": 34877,
+          "samples": 2,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2149319458,
+          "first_vsync": 34878,
+          "last_vsync": 34879,
+          "samples": 2,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2149323342,
+          "first_vsync": 34880,
+          "last_vsync": 34896,
+          "samples": 17,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2149323345,
+          "first_vsync": 34897,
+          "last_vsync": 34897,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319449,
+          "first_vsync": 34898,
+          "last_vsync": 34898,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319452,
+          "first_vsync": 34899,
+          "last_vsync": 34899,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319455,
+          "first_vsync": 34900,
+          "last_vsync": 34900,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319458,
+          "first_vsync": 34901,
+          "last_vsync": 34901,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149323342,
+          "first_vsync": 34902,
+          "last_vsync": 34912,
+          "samples": 11,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149323345,
+          "first_vsync": 34913,
+          "last_vsync": 34913,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319455,
+          "first_vsync": 34914,
+          "last_vsync": 34914,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319458,
+          "first_vsync": 34915,
+          "last_vsync": 34915,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149323342,
+          "first_vsync": 34916,
+          "last_vsync": 34929,
+          "samples": 14,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2149323345,
+          "first_vsync": 34930,
+          "last_vsync": 34930,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319384,
+          "first_vsync": 34931,
+          "last_vsync": 34943,
+          "samples": 13,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2149319387,
+          "first_vsync": 34944,
+          "last_vsync": 34970,
+          "samples": 27,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2149319390,
+          "first_vsync": 34971,
+          "last_vsync": 34972,
+          "samples": 2,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319393,
+          "first_vsync": 34973,
+          "last_vsync": 34973,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319423,
+          "first_vsync": 34974,
+          "last_vsync": 34983,
+          "samples": 10,
+          "max_pending": 10
+        },
+        {
+          "vm_operand": 2149319426,
+          "first_vsync": 34984,
+          "last_vsync": 34988,
+          "samples": 5,
+          "max_pending": 8
+        },
+        {
+          "vm_operand": 2149319429,
+          "first_vsync": 34989,
+          "last_vsync": 34992,
+          "samples": 4,
+          "max_pending": 5
+        },
+        {
+          "vm_operand": 2149130315,
+          "first_vsync": 34993,
+          "last_vsync": 35029,
+          "samples": 37,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2149130318,
+          "first_vsync": 35030,
+          "last_vsync": 35031,
+          "samples": 2,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2147574966,
+          "first_vsync": 35032,
+          "last_vsync": 35046,
+          "samples": 15,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2147574995,
+          "first_vsync": 35047,
+          "last_vsync": 35048,
+          "samples": 2,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2147574998,
+          "first_vsync": 35049,
+          "last_vsync": 35051,
+          "samples": 3,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2147575001,
+          "first_vsync": 35052,
+          "last_vsync": 35055,
+          "samples": 4,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2147574902,
+          "first_vsync": 35056,
+          "last_vsync": 35057,
+          "samples": 2,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2147575271,
+          "first_vsync": 35058,
+          "last_vsync": 35450,
+          "samples": 393,
+          "max_pending": 1
+        }
+      ],
+      "limits": [
+        "Finite native-tick samples have instrumentation cost; full buffers omit later events.",
+        "EPC may reflect a critical-section syscall return. Samples are not CPU-time percentages.",
+        "VM operands locate script phases; input timing must be controlled separately.",
+        "This reader authenticates diagnostic code and callsite; package authentication belongs to the input builder."
+      ],
+      "label": "control",
+      "effect_start_vsync": 34722,
+      "effect_end_vsync": 34993,
+      "effect_elapsed_vsync": 271,
+      "effect_seconds": 4.516666666666667
+    },
+    {
+      "state_sha256": "b322e71cc158b3c8a9477305854af2c669dda2c639d51632b724c07472b0d11d",
+      "source_state_sha256": "45a9c6f51ebbf18470f3542a4d7112c52f7e9a49c977679d773fbd994d46ad1f",
+      "probe_sha256": "89effe4e74049a52daa82231cacc195bd91f687d8571ab289296a475857cdf19",
+      "trace_sha256": "2e0aa1b9fdfeccc7edad738113b067cfcc55ee7ea8a1b0264b247f65ff23e48a",
+      "rows": 1294,
+      "full": false,
+      "first_vsync": 34157,
+      "last_vsync": 35450,
+      "max_pending": 1,
+      "bios_copy_samples": 0,
+      "bios_clear_samples": 0,
+      "epc_histogram": [
+        {
+          "pc": "0x80102b04",
+          "samples": 733
+        },
+        {
+          "pc": "0x80102abc",
+          "samples": 425
+        },
+        {
+          "pc": "0x8010dbec",
+          "samples": 34
+        },
+        {
+          "pc": "0x8010f6a4",
+          "samples": 26
+        },
+        {
+          "pc": "0x80073e48",
+          "samples": 6
+        },
+        {
+          "pc": "0x80073ec4",
+          "samples": 4
+        },
+        {
+          "pc": "0x80074000",
+          "samples": 3
+        },
+        {
+          "pc": "0x8010aaa8",
+          "samples": 3
+        },
+        {
+          "pc": "0x80073f20",
+          "samples": 3
+        },
+        {
+          "pc": "0x800775c4",
+          "samples": 3
+        },
+        {
+          "pc": "0x80073bac",
+          "samples": 3
+        },
+        {
+          "pc": "0x80109af4",
+          "samples": 3
+        },
+        {
+          "pc": "0x80073bf4",
+          "samples": 2
+        },
+        {
+          "pc": "0x80090190",
+          "samples": 2
+        },
+        {
+          "pc": "0x8009067c",
+          "samples": 2
+        },
+        {
+          "pc": "0x80073bf0",
+          "samples": 2
+        },
+        {
+          "pc": "0x80077a4c",
+          "samples": 2
+        },
+        {
+          "pc": "0x80073fdc",
+          "samples": 2
+        },
+        {
+          "pc": "0x8006805c",
+          "samples": 2
+        },
+        {
+          "pc": "0x80073f7c",
+          "samples": 2
+        }
+      ],
+      "phases": [
+        {
+          "vm_operand": 2147574966,
+          "first_vsync": 34157,
+          "last_vsync": 34166,
+          "samples": 10,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574995,
+          "first_vsync": 34167,
+          "last_vsync": 34168,
+          "samples": 2,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574998,
+          "first_vsync": 34169,
+          "last_vsync": 34170,
+          "samples": 2,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147575001,
+          "first_vsync": 34171,
+          "last_vsync": 34171,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574902,
+          "first_vsync": 34172,
+          "last_vsync": 34172,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147575271,
+          "first_vsync": 34173,
+          "last_vsync": 34333,
+          "samples": 161,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574966,
+          "first_vsync": 34334,
+          "last_vsync": 34344,
+          "samples": 11,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574995,
+          "first_vsync": 34345,
+          "last_vsync": 34346,
+          "samples": 2,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574998,
+          "first_vsync": 34347,
+          "last_vsync": 34348,
+          "samples": 2,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147575001,
+          "first_vsync": 34349,
+          "last_vsync": 34349,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574902,
+          "first_vsync": 34350,
+          "last_vsync": 34350,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147575271,
+          "first_vsync": 34351,
+          "last_vsync": 34354,
+          "samples": 4,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574966,
+          "first_vsync": 34355,
+          "last_vsync": 34368,
+          "samples": 14,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574995,
+          "first_vsync": 34369,
+          "last_vsync": 34370,
+          "samples": 2,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574998,
+          "first_vsync": 34371,
+          "last_vsync": 34372,
+          "samples": 2,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147575001,
+          "first_vsync": 34373,
+          "last_vsync": 34373,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574902,
+          "first_vsync": 34374,
+          "last_vsync": 34374,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147575271,
+          "first_vsync": 34375,
+          "last_vsync": 34376,
+          "samples": 2,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574966,
+          "first_vsync": 34377,
+          "last_vsync": 34386,
+          "samples": 10,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574995,
+          "first_vsync": 34387,
+          "last_vsync": 34388,
+          "samples": 2,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574998,
+          "first_vsync": 34389,
+          "last_vsync": 34391,
+          "samples": 3,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147575001,
+          "first_vsync": 34392,
+          "last_vsync": 34392,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574902,
+          "first_vsync": 34393,
+          "last_vsync": 34393,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147575271,
+          "first_vsync": 34394,
+          "last_vsync": 34397,
+          "samples": 4,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574966,
+          "first_vsync": 34398,
+          "last_vsync": 34408,
+          "samples": 11,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574995,
+          "first_vsync": 34409,
+          "last_vsync": 34410,
+          "samples": 2,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574998,
+          "first_vsync": 34411,
+          "last_vsync": 34412,
+          "samples": 2,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147575001,
+          "first_vsync": 34413,
+          "last_vsync": 34413,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574902,
+          "first_vsync": 34414,
+          "last_vsync": 34414,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147575271,
+          "first_vsync": 34415,
+          "last_vsync": 34418,
+          "samples": 4,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149130053,
+          "first_vsync": 34419,
+          "last_vsync": 34419,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149130056,
+          "first_vsync": 34420,
+          "last_vsync": 34420,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149130060,
+          "first_vsync": 34421,
+          "last_vsync": 34450,
+          "samples": 30,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149130063,
+          "first_vsync": 34451,
+          "last_vsync": 34451,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149130077,
+          "first_vsync": 34452,
+          "last_vsync": 34453,
+          "samples": 2,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2147555270,
+          "first_vsync": 34454,
+          "last_vsync": 34454,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147555273,
+          "first_vsync": 34455,
+          "last_vsync": 34455,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147555315,
+          "first_vsync": 34456,
+          "last_vsync": 34479,
+          "samples": 24,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147555369,
+          "first_vsync": 34480,
+          "last_vsync": 34480,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147578522,
+          "first_vsync": 34481,
+          "last_vsync": 34481,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147578525,
+          "first_vsync": 34482,
+          "last_vsync": 34482,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149130096,
+          "first_vsync": 34483,
+          "last_vsync": 34513,
+          "samples": 31,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149130099,
+          "first_vsync": 34514,
+          "last_vsync": 34514,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149130106,
+          "first_vsync": 34515,
+          "last_vsync": 34545,
+          "samples": 31,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149130109,
+          "first_vsync": 34546,
+          "last_vsync": 34546,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149130123,
+          "first_vsync": 34547,
+          "last_vsync": 34548,
+          "samples": 2,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2147555270,
+          "first_vsync": 34549,
+          "last_vsync": 34550,
+          "samples": 2,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147555273,
+          "first_vsync": 34551,
+          "last_vsync": 34551,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147555315,
+          "first_vsync": 34552,
+          "last_vsync": 34566,
+          "samples": 15,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147555369,
+          "first_vsync": 34567,
+          "last_vsync": 34567,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147578522,
+          "first_vsync": 34568,
+          "last_vsync": 34568,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147578525,
+          "first_vsync": 34569,
+          "last_vsync": 34570,
+          "samples": 2,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149130142,
+          "first_vsync": 34571,
+          "last_vsync": 34602,
+          "samples": 32,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149130145,
+          "first_vsync": 34603,
+          "last_vsync": 34603,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149130152,
+          "first_vsync": 34604,
+          "last_vsync": 34635,
+          "samples": 32,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149130155,
+          "first_vsync": 34636,
+          "last_vsync": 34636,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574966,
+          "first_vsync": 34637,
+          "last_vsync": 34648,
+          "samples": 12,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574968,
+          "first_vsync": 34649,
+          "last_vsync": 34649,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574995,
+          "first_vsync": 34650,
+          "last_vsync": 34650,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574998,
+          "first_vsync": 34651,
+          "last_vsync": 34652,
+          "samples": 2,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147575001,
+          "first_vsync": 34653,
+          "last_vsync": 34653,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574902,
+          "first_vsync": 34654,
+          "last_vsync": 34654,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147575271,
+          "first_vsync": 34655,
+          "last_vsync": 34674,
+          "samples": 20,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149130163,
+          "first_vsync": 34675,
+          "last_vsync": 34675,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149130166,
+          "first_vsync": 34676,
+          "last_vsync": 34676,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149130219,
+          "first_vsync": 34677,
+          "last_vsync": 34677,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149130307,
+          "first_vsync": 34678,
+          "last_vsync": 34678,
+          "samples": 1,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2147551508,
+          "first_vsync": 34679,
+          "last_vsync": 34697,
+          "samples": 19,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147551513,
+          "first_vsync": 34698,
+          "last_vsync": 34698,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149318674,
+          "first_vsync": 34699,
+          "last_vsync": 34699,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149318682,
+          "first_vsync": 34700,
+          "last_vsync": 34700,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319449,
+          "first_vsync": 34701,
+          "last_vsync": 34701,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319452,
+          "first_vsync": 34702,
+          "last_vsync": 34702,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319455,
+          "first_vsync": 34703,
+          "last_vsync": 34704,
+          "samples": 2,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319458,
+          "first_vsync": 34705,
+          "last_vsync": 34705,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149323342,
+          "first_vsync": 34706,
+          "last_vsync": 34715,
+          "samples": 10,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149323345,
+          "first_vsync": 34716,
+          "last_vsync": 34716,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319455,
+          "first_vsync": 34717,
+          "last_vsync": 34717,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319458,
+          "first_vsync": 34718,
+          "last_vsync": 34719,
+          "samples": 2,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149323342,
+          "first_vsync": 34720,
+          "last_vsync": 34729,
+          "samples": 10,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149323345,
+          "first_vsync": 34730,
+          "last_vsync": 34730,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319455,
+          "first_vsync": 34731,
+          "last_vsync": 34731,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319458,
+          "first_vsync": 34732,
+          "last_vsync": 34732,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149323342,
+          "first_vsync": 34733,
+          "last_vsync": 34741,
+          "samples": 9,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149323345,
+          "first_vsync": 34742,
+          "last_vsync": 34743,
+          "samples": 2,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319455,
+          "first_vsync": 34744,
+          "last_vsync": 34745,
+          "samples": 2,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319458,
+          "first_vsync": 34746,
+          "last_vsync": 34746,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149323342,
+          "first_vsync": 34747,
+          "last_vsync": 34756,
+          "samples": 10,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149323345,
+          "first_vsync": 34757,
+          "last_vsync": 34757,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319455,
+          "first_vsync": 34758,
+          "last_vsync": 34758,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319458,
+          "first_vsync": 34759,
+          "last_vsync": 34760,
+          "samples": 2,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149323342,
+          "first_vsync": 34761,
+          "last_vsync": 34771,
+          "samples": 11,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149323345,
+          "first_vsync": 34772,
+          "last_vsync": 34772,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319455,
+          "first_vsync": 34773,
+          "last_vsync": 34773,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319458,
+          "first_vsync": 34774,
+          "last_vsync": 34774,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149323342,
+          "first_vsync": 34775,
+          "last_vsync": 34783,
+          "samples": 9,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149323345,
+          "first_vsync": 34784,
+          "last_vsync": 34784,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319449,
+          "first_vsync": 34785,
+          "last_vsync": 34785,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319452,
+          "first_vsync": 34786,
+          "last_vsync": 34786,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319455,
+          "first_vsync": 34787,
+          "last_vsync": 34787,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319458,
+          "first_vsync": 34788,
+          "last_vsync": 34788,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149323342,
+          "first_vsync": 34789,
+          "last_vsync": 34798,
+          "samples": 10,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149323345,
+          "first_vsync": 34799,
+          "last_vsync": 34799,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319455,
+          "first_vsync": 34800,
+          "last_vsync": 34800,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319458,
+          "first_vsync": 34801,
+          "last_vsync": 34801,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149323342,
+          "first_vsync": 34802,
+          "last_vsync": 34811,
+          "samples": 10,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149323345,
+          "first_vsync": 34812,
+          "last_vsync": 34812,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319455,
+          "first_vsync": 34813,
+          "last_vsync": 34814,
+          "samples": 2,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319458,
+          "first_vsync": 34815,
+          "last_vsync": 34815,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149323342,
+          "first_vsync": 34816,
+          "last_vsync": 34825,
+          "samples": 10,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149323345,
+          "first_vsync": 34826,
+          "last_vsync": 34826,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319449,
+          "first_vsync": 34827,
+          "last_vsync": 34827,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319452,
+          "first_vsync": 34828,
+          "last_vsync": 34828,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319455,
+          "first_vsync": 34829,
+          "last_vsync": 34829,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319458,
+          "first_vsync": 34830,
+          "last_vsync": 34830,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149323342,
+          "first_vsync": 34831,
+          "last_vsync": 34841,
+          "samples": 11,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149323345,
+          "first_vsync": 34842,
+          "last_vsync": 34842,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319455,
+          "first_vsync": 34843,
+          "last_vsync": 34843,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319458,
+          "first_vsync": 34844,
+          "last_vsync": 34844,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149323342,
+          "first_vsync": 34845,
+          "last_vsync": 34854,
+          "samples": 10,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149323345,
+          "first_vsync": 34855,
+          "last_vsync": 34855,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319384,
+          "first_vsync": 34856,
+          "last_vsync": 34866,
+          "samples": 11,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319387,
+          "first_vsync": 34867,
+          "last_vsync": 34881,
+          "samples": 15,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319390,
+          "first_vsync": 34882,
+          "last_vsync": 34882,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319393,
+          "first_vsync": 34883,
+          "last_vsync": 34884,
+          "samples": 2,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319423,
+          "first_vsync": 34885,
+          "last_vsync": 34887,
+          "samples": 3,
+          "max_pending": 1
+        },
+        {
+          "vm_operand": 2149319426,
+          "first_vsync": 34888,
+          "last_vsync": 34888,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149319429,
+          "first_vsync": 34889,
+          "last_vsync": 34889,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149130315,
+          "first_vsync": 34890,
+          "last_vsync": 34921,
+          "samples": 32,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2149130318,
+          "first_vsync": 34922,
+          "last_vsync": 34922,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574966,
+          "first_vsync": 34923,
+          "last_vsync": 34936,
+          "samples": 14,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574995,
+          "first_vsync": 34937,
+          "last_vsync": 34938,
+          "samples": 2,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574998,
+          "first_vsync": 34939,
+          "last_vsync": 34941,
+          "samples": 3,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147575001,
+          "first_vsync": 34942,
+          "last_vsync": 34942,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574902,
+          "first_vsync": 34943,
+          "last_vsync": 34943,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147575271,
+          "first_vsync": 34944,
+          "last_vsync": 34949,
+          "samples": 6,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574966,
+          "first_vsync": 34950,
+          "last_vsync": 34960,
+          "samples": 11,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574968,
+          "first_vsync": 34961,
+          "last_vsync": 34961,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574995,
+          "first_vsync": 34962,
+          "last_vsync": 34962,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574998,
+          "first_vsync": 34963,
+          "last_vsync": 34965,
+          "samples": 3,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147575001,
+          "first_vsync": 34966,
+          "last_vsync": 34966,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147574902,
+          "first_vsync": 34967,
+          "last_vsync": 34967,
+          "samples": 1,
+          "max_pending": 0
+        },
+        {
+          "vm_operand": 2147575271,
+          "first_vsync": 34968,
+          "last_vsync": 35450,
+          "samples": 483,
+          "max_pending": 0
+        }
+      ],
+      "limits": [
+        "Finite native-tick samples have instrumentation cost; full buffers omit later events.",
+        "EPC may reflect a critical-section syscall return. Samples are not CPU-time percentages.",
+        "VM operands locate script phases; input timing must be controlled separately.",
+        "This reader authenticates diagnostic code and callsite; package authentication belongs to the input builder."
+      ],
+      "label": "candidate",
+      "effect_start_vsync": 34699,
+      "effect_end_vsync": 34890,
+      "effect_elapsed_vsync": 191,
+      "effect_seconds": 3.183333333333333
+    }
+  ],
+  "limits": [
+    "Instrumented fixed-state comparisons are distinct from cold media boot.",
+    "Enemy control restores native wait entry, keeps identical live music/game state, and uses bytewise original memory veneers.",
+    "VSync/60 denotes nominal emulated time, not host wall clock or Android FPS.",
+    "Short stalls remain; no full campaign or audio-fidelity acceptance is implied."
+  ],
+  "tests": [
+    "C/UBSan: bounded foreground service, interrupt state, reentrancy, wrap, poll frequency",
+    "C/UBSan: byte-reference forward overlap/alignment/length/bounds/BIOS fallback for memory veneers",
+    "Existing skip and portrait C/UBSan passed",
+    "Python battle contract: 3 tests passed",
+    "03 image regenerated byte-exact without new flags",
+    "Final 04 image regenerated byte-exact from current sources",
+    "Battle input and paired first-stage inputs regenerated byte-exact"
+  ],
+  "private_workspace": "/workspace/scratch/main-yield-20261101/private",
+  "cold_media_observations": [
+    {
+      "label": "cold_attract_demo",
+      "state_sha256": "8c2dfa850f4f8146c171d3da0ff6b8deca474da2a37ee18b73b86c931a6d4ba3",
+      "state_version": 92,
+      "image_sha256": "92b884c2858d203b482569a0127d975cb6ca667a9cb18be2ca59eec021756a40",
+      "phase": 0,
+      "depth": 0,
+      "prefix": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "accepted": 0,
+      "bypassed": 0,
+      "cancelled": 0,
+      "calculations": 0,
+      "commits": 0,
+      "input_kind": 0,
+      "commit_depth": 0,
+      "commit_prefix": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "snapshots": [
+        {
+          "boundary": "before_calculation",
+          "valid": 0,
+          "actors": [
+            0,
+            0
+          ],
+          "hp_en": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "actor_record_sha256": [
+            "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+            "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+          ],
+          "unit_record_sha256": [
+            "0679246d6c4216de0daa08e5523fb2674db2b6599c3b72ff946b488a15290b62",
+            "0679246d6c4216de0daa08e5523fb2674db2b6599c3b72ff946b488a15290b62"
+          ],
+          "flags_damage": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "boundary": "after_calculation",
+          "valid": 0,
+          "actors": [
+            0,
+            0
+          ],
+          "hp_en": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "actor_record_sha256": [
+            "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+            "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+          ],
+          "unit_record_sha256": [
+            "0679246d6c4216de0daa08e5523fb2674db2b6599c3b72ff946b488a15290b62",
+            "0679246d6c4216de0daa08e5523fb2674db2b6599c3b72ff946b488a15290b62"
+          ],
+          "flags_damage": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "boundary": "before_commit",
+          "valid": 0,
+          "actors": [
+            0,
+            0
+          ],
+          "hp_en": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "actor_record_sha256": [
+            "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+            "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+          ],
+          "unit_record_sha256": [
+            "0679246d6c4216de0daa08e5523fb2674db2b6599c3b72ff946b488a15290b62",
+            "0679246d6c4216de0daa08e5523fb2674db2b6599c3b72ff946b488a15290b62"
+          ],
+          "flags_damage": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "boundary": "after_commit",
+          "valid": 0,
+          "actors": [
+            0,
+            0
+          ],
+          "hp_en": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "actor_record_sha256": [
+            "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+            "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+          ],
+          "unit_record_sha256": [
+            "0679246d6c4216de0daa08e5523fb2674db2b6599c3b72ff946b488a15290b62",
+            "0679246d6c4216de0daa08e5523fb2674db2b6599c3b72ff946b488a15290b62"
+          ],
+          "flags_damage": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "display": {
+        "phase": 0,
+        "ticks": 0,
+        "seen": 0,
+        "side": 0,
+        "mask": 0,
+        "delay": 0,
+        "fault": 0,
+        "prepared": 0
+      },
+      "renderer": {
+        "callback": 2147855896,
+        "signal": 1048596,
+        "pending": 5
+      },
+      "vm_operand": 2147584081,
+      "cpu": {
+        "gp": 2148815236,
+        "pc": 2148543236
+      },
+      "limits": [
+        "A receipt is a bounded observation, not a campaign-wide correctness proof.",
+        "Code and hooks match the supplied hash-identified build; mutable data and all other RAM are not authenticated.",
+        "The stage22 music status ABI is required; remeasure offsets for other ABIs.",
+        "CPU PC is an interrupt-time snapshot, not a timing profile.",
+        "Queue peak includes idle and startup; only a timed trace locates its effect on a new song.",
+        "CD error and slot snapshots do not by themselves prove a missing portrait or retry cause.",
+        "A stale bank identity is reported, never treated as permission to free or reuse resources."
+      ],
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "card_gate": {
+        "calls": 7192,
+        "deferred": 0
+      },
+      "card_info_state": 0,
+      "music": {
+        "ticks": 8547,
+        "source_steps": 60069,
+        "at_sample": 6282045,
+        "source_fraction": 2880,
+        "event_budget": 64,
+        "record": 17,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "portrait": {
+        "reuse_window": 0,
+        "requests": 0,
+        "retained": 0,
+        "forwarded": 0
+      },
+      "main_ticks": {
+        "posted": 8547,
+        "taken": 8547,
+        "pending": 0,
+        "peak": 145
+      },
+      "queue_wait": {
+        "since": 3141,
+        "expirations": 0,
+        "armed": 0,
+        "expired": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 7,
+        "flush_serial": 7195,
+        "polls": 0,
+        "free_calls": 1,
+        "completed": 1,
+        "faults": 0
+      },
+      "pending_banks": [],
+      "cd": {
+        "requested_sectors": 35,
+        "destination": 2149318656,
+        "write_pointer": 2149390336,
+        "mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 7186,
+        "started_vsync": 7171,
+        "next_expected_lba": 72534
+      },
+      "load_slots": [
+        {
+          "slot": 0,
+          "words": [
+            138,
+            1,
+            0,
+            9,
+            82025,
+            2,
+            20678,
+            2149318656,
+            2149384194
+          ]
+        },
+        {
+          "slot": 1,
+          "words": [
+            138,
+            1,
+            0,
+            9,
+            387966,
+            2,
+            7738,
+            2149318656,
+            2149384194
+          ]
+        },
+        {
+          "slot": 2,
+          "words": [
+            138,
+            1,
+            0,
+            10,
+            416404,
+            4294967295,
+            11312,
+            2149318656,
+            2149318656
+          ]
+        },
+        {
+          "slot": 3,
+          "words": [
+            138,
+            1,
+            0,
+            16391,
+            2080768,
+            4294967295,
+            70604,
+            2149318656,
+            2149318656
+          ]
+        },
+        {
+          "slot": 4,
+          "words": [
+            128,
+            2,
+            0,
+            31,
+            11,
+            30,
+            38223,
+            2149318656,
+            2149318656
+          ]
+        },
+        {
+          "slot": 5,
+          "words": [
+            128,
+            2,
+            0,
+            13,
+            11,
+            4,
+            20080,
+            2149096680,
+            2149096680
+          ]
+        },
+        {
+          "slot": 6,
+          "words": [
+            128,
+            2,
+            0,
+            5,
+            55,
+            3,
+            655,
+            2149318656,
+            2149318656
+          ]
+        },
+        {
+          "slot": 7,
+          "words": [
+            138,
+            1,
+            0,
+            9,
+            166357,
+            2,
+            55334,
+            2149318656,
+            2149384194
+          ]
+        }
+      ],
+      "song_clock": {
+        "calls": 26841,
+        "pre_start_ticks": 0,
+        "largest_debt": 145,
+        "starts": 2,
+        "start_pending": 0
+      },
+      "main_yield": {
+        "served": 7157,
+        "exclusion_guards": 248,
+        "largest_debt": 4,
+        "busy": 0,
+        "last_frame": 8676
+      }
+    },
+    {
+      "label": "title_menu_after_demo",
+      "state_sha256": "bf635d1a68242d2cf0ad11c4a6db54dd97b572a237900557f015fd6b49f12586",
+      "state_version": 92,
+      "image_sha256": "92b884c2858d203b482569a0127d975cb6ca667a9cb18be2ca59eec021756a40",
+      "phase": 0,
+      "depth": 0,
+      "prefix": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "accepted": 0,
+      "bypassed": 0,
+      "cancelled": 0,
+      "calculations": 0,
+      "commits": 0,
+      "input_kind": 0,
+      "commit_depth": 0,
+      "commit_prefix": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "snapshots": [
+        {
+          "boundary": "before_calculation",
+          "valid": 0,
+          "actors": [
+            0,
+            0
+          ],
+          "hp_en": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "actor_record_sha256": [
+            "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+            "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+          ],
+          "unit_record_sha256": [
+            "0679246d6c4216de0daa08e5523fb2674db2b6599c3b72ff946b488a15290b62",
+            "0679246d6c4216de0daa08e5523fb2674db2b6599c3b72ff946b488a15290b62"
+          ],
+          "flags_damage": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "boundary": "after_calculation",
+          "valid": 0,
+          "actors": [
+            0,
+            0
+          ],
+          "hp_en": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "actor_record_sha256": [
+            "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+            "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+          ],
+          "unit_record_sha256": [
+            "0679246d6c4216de0daa08e5523fb2674db2b6599c3b72ff946b488a15290b62",
+            "0679246d6c4216de0daa08e5523fb2674db2b6599c3b72ff946b488a15290b62"
+          ],
+          "flags_damage": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "boundary": "before_commit",
+          "valid": 0,
+          "actors": [
+            0,
+            0
+          ],
+          "hp_en": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "actor_record_sha256": [
+            "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+            "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+          ],
+          "unit_record_sha256": [
+            "0679246d6c4216de0daa08e5523fb2674db2b6599c3b72ff946b488a15290b62",
+            "0679246d6c4216de0daa08e5523fb2674db2b6599c3b72ff946b488a15290b62"
+          ],
+          "flags_damage": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "boundary": "after_commit",
+          "valid": 0,
+          "actors": [
+            0,
+            0
+          ],
+          "hp_en": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "actor_record_sha256": [
+            "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+            "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+          ],
+          "unit_record_sha256": [
+            "0679246d6c4216de0daa08e5523fb2674db2b6599c3b72ff946b488a15290b62",
+            "0679246d6c4216de0daa08e5523fb2674db2b6599c3b72ff946b488a15290b62"
+          ],
+          "flags_damage": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "display": {
+        "phase": 0,
+        "ticks": 0,
+        "seen": 0,
+        "side": 0,
+        "mask": 0,
+        "delay": 0,
+        "fault": 0,
+        "prepared": 0
+      },
+      "renderer": {
+        "callback": 0,
+        "signal": 0,
+        "pending": 0
+      },
+      "vm_operand": 2147577225,
+      "cpu": {
+        "gp": 2148815236,
+        "pc": 2147824928
+      },
+      "limits": [
+        "A receipt is a bounded observation, not a campaign-wide correctness proof.",
+        "Code and hooks match the supplied hash-identified build; mutable data and all other RAM are not authenticated.",
+        "The stage22 music status ABI is required; remeasure offsets for other ABIs.",
+        "CPU PC is an interrupt-time snapshot, not a timing profile.",
+        "Queue peak includes idle and startup; only a timed trace locates its effect on a new song.",
+        "CD error and slot snapshots do not by themselves prove a missing portrait or retry cause.",
+        "A stale bank identity is reported, never treated as permission to free or reuse resources."
+      ],
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "card_gate": {
+        "calls": 9507,
+        "deferred": 0
+      },
+      "card_info_state": 0,
+      "music": {
+        "ticks": 10868,
+        "source_steps": 79405,
+        "at_sample": 7987980,
+        "source_fraction": 300,
+        "event_budget": 64,
+        "record": 0,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "portrait": {
+        "reuse_window": 0,
+        "requests": 0,
+        "retained": 0,
+        "forwarded": 0
+      },
+      "main_ticks": {
+        "posted": 10869,
+        "taken": 10868,
+        "pending": 1,
+        "peak": 145
+      },
+      "queue_wait": {
+        "since": 6025,
+        "expirations": 0,
+        "armed": 0,
+        "expired": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 7,
+        "flush_serial": 9513,
+        "polls": 0,
+        "free_calls": 2,
+        "completed": 2,
+        "faults": 0
+      },
+      "pending_banks": [],
+      "cd": {
+        "requested_sectors": 9,
+        "destination": 2149318656,
+        "write_pointer": 2149337088,
+        "mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 10993,
+        "started_vsync": 10988,
+        "next_expected_lba": 75280
+      },
+      "load_slots": [
+        {
+          "slot": 0,
+          "words": [
+            138,
+            1,
+            0,
+            9,
+            2157535,
+            2,
+            8022,
+            2149318656,
+            2149384194
+          ]
+        },
+        {
+          "slot": 1,
+          "words": [
+            138,
+            1,
+            0,
+            9,
+            2131619,
+            2,
+            20678,
+            2149318656,
+            2149384194
+          ]
+        },
+        {
+          "slot": 2,
+          "words": [
+            138,
+            1,
+            0,
+            9,
+            1728242,
+            2,
+            71254,
+            2149318656,
+            2149384194
+          ]
+        },
+        {
+          "slot": 3,
+          "words": [
+            138,
+            1,
+            0,
+            9,
+            1730866,
+            2,
+            64566,
+            2149318656,
+            2149384194
+          ]
+        },
+        {
+          "slot": 4,
+          "words": [
+            138,
+            1,
+            0,
+            16391,
+            1366016,
+            4294967295,
+            22156,
+            2149318656,
+            2149318656
+          ]
+        },
+        {
+          "slot": 5,
+          "words": [
+            138,
+            1,
+            0,
+            31,
+            0,
+            4294967295,
+            38223,
+            2149318656,
+            2149318656
+          ]
+        },
+        {
+          "slot": 6,
+          "words": [
+            128,
+            2,
+            0,
+            5,
+            13,
+            36,
+            2123,
+            2149318656,
+            2149318656
+          ]
+        },
+        {
+          "slot": 7,
+          "words": [
+            128,
+            2,
+            0,
+            5,
+            230,
+            26,
+            2123,
+            2149318656,
+            2149318656
+          ]
+        }
+      ],
+      "song_clock": {
+        "calls": 33594,
+        "pre_start_ticks": 0,
+        "largest_debt": 145,
+        "starts": 3,
+        "start_pending": 0
+      },
+      "main_yield": {
+        "served": 9451,
+        "exclusion_guards": 367,
+        "largest_debt": 4,
+        "busy": 0,
+        "last_frame": 10997
+      }
+    },
+    {
+      "label": "new_game_character_select",
+      "state_sha256": "32f4257a4bbbae9a964d7e370f7c8fda5ce10874c0a57d88a161d04ff4bcc7d4",
+      "state_version": 92,
+      "image_sha256": "92b884c2858d203b482569a0127d975cb6ca667a9cb18be2ca59eec021756a40",
+      "phase": 0,
+      "depth": 0,
+      "prefix": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "accepted": 0,
+      "bypassed": 0,
+      "cancelled": 0,
+      "calculations": 0,
+      "commits": 0,
+      "input_kind": 0,
+      "commit_depth": 0,
+      "commit_prefix": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "snapshots": [
+        {
+          "boundary": "before_calculation",
+          "valid": 0,
+          "actors": [
+            0,
+            0
+          ],
+          "hp_en": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "actor_record_sha256": [
+            "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+            "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+          ],
+          "unit_record_sha256": [
+            "0679246d6c4216de0daa08e5523fb2674db2b6599c3b72ff946b488a15290b62",
+            "0679246d6c4216de0daa08e5523fb2674db2b6599c3b72ff946b488a15290b62"
+          ],
+          "flags_damage": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "boundary": "after_calculation",
+          "valid": 0,
+          "actors": [
+            0,
+            0
+          ],
+          "hp_en": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "actor_record_sha256": [
+            "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+            "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+          ],
+          "unit_record_sha256": [
+            "0679246d6c4216de0daa08e5523fb2674db2b6599c3b72ff946b488a15290b62",
+            "0679246d6c4216de0daa08e5523fb2674db2b6599c3b72ff946b488a15290b62"
+          ],
+          "flags_damage": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "boundary": "before_commit",
+          "valid": 0,
+          "actors": [
+            0,
+            0
+          ],
+          "hp_en": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "actor_record_sha256": [
+            "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+            "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+          ],
+          "unit_record_sha256": [
+            "0679246d6c4216de0daa08e5523fb2674db2b6599c3b72ff946b488a15290b62",
+            "0679246d6c4216de0daa08e5523fb2674db2b6599c3b72ff946b488a15290b62"
+          ],
+          "flags_damage": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "boundary": "after_commit",
+          "valid": 0,
+          "actors": [
+            0,
+            0
+          ],
+          "hp_en": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "actor_record_sha256": [
+            "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+            "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+          ],
+          "unit_record_sha256": [
+            "0679246d6c4216de0daa08e5523fb2674db2b6599c3b72ff946b488a15290b62",
+            "0679246d6c4216de0daa08e5523fb2674db2b6599c3b72ff946b488a15290b62"
+          ],
+          "flags_damage": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "display": {
+        "phase": 0,
+        "ticks": 0,
+        "seen": 0,
+        "side": 0,
+        "mask": 0,
+        "delay": 0,
+        "fault": 0,
+        "prepared": 0
+      },
+      "renderer": {
+        "callback": 0,
+        "signal": 0,
+        "pending": 0
+      },
+      "vm_operand": 2147560137,
+      "cpu": {
+        "gp": 2148815236,
+        "pc": 2148543236
+      },
+      "limits": [
+        "A receipt is a bounded observation, not a campaign-wide correctness proof.",
+        "Code and hooks match the supplied hash-identified build; mutable data and all other RAM are not authenticated.",
+        "The stage22 music status ABI is required; remeasure offsets for other ABIs.",
+        "CPU PC is an interrupt-time snapshot, not a timing profile.",
+        "Queue peak includes idle and startup; only a timed trace locates its effect on a new song.",
+        "CD error and slot snapshots do not by themselves prove a missing portrait or retry cause.",
+        "A stale bank identity is reported, never treated as permission to free or reuse resources."
+      ],
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "card_gate": {
+        "calls": 15946,
+        "deferred": 75
+      },
+      "card_info_state": 0,
+      "music": {
+        "ticks": 17323,
+        "source_steps": 132558,
+        "at_sample": 12732405,
+        "source_fraction": 4860,
+        "event_budget": 64,
+        "record": 33,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "portrait": {
+        "reuse_window": 0,
+        "requests": 0,
+        "retained": 0,
+        "forwarded": 0
+      },
+      "main_ticks": {
+        "posted": 17323,
+        "taken": 17323,
+        "pending": 0,
+        "peak": 145
+      },
+      "queue_wait": {
+        "since": 12455,
+        "expirations": 0,
+        "armed": 0,
+        "expired": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 15959,
+        "polls": 0,
+        "free_calls": 5,
+        "completed": 5,
+        "faults": 0
+      },
+      "pending_banks": [],
+      "cd": {
+        "requested_sectors": 2,
+        "destination": 2149318656,
+        "write_pointer": 2149322752,
+        "mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 17155,
+        "started_vsync": 17153,
+        "next_expected_lba": 12619
+      },
+      "load_slots": [
+        {
+          "slot": 0,
+          "words": [
+            138,
+            1,
+            0,
+            9,
+            2157535,
+            2,
+            8022,
+            2149318656,
+            2149384194
+          ]
+        },
+        {
+          "slot": 1,
+          "words": [
+            138,
+            1,
+            0,
+            9,
+            2131619,
+            2,
+            20678,
+            2149318656,
+            2149384194
+          ]
+        },
+        {
+          "slot": 2,
+          "words": [
+            138,
+            1,
+            0,
+            9,
+            1728242,
+            2,
+            71254,
+            2149318656,
+            2149384194
+          ]
+        },
+        {
+          "slot": 3,
+          "words": [
+            138,
+            1,
+            0,
+            9,
+            1730866,
+            2,
+            64566,
+            2149318656,
+            2149384194
+          ]
+        },
+        {
+          "slot": 4,
+          "words": [
+            138,
+            1,
+            0,
+            16390,
+            5269504,
+            4294967295,
+            124220,
+            2149318656,
+            2149318656
+          ]
+        },
+        {
+          "slot": 5,
+          "words": [
+            138,
+            1,
+            0,
+            22,
+            0,
+            0,
+            33,
+            2149318656,
+            2149384192
+          ]
+        },
+        {
+          "slot": 6,
+          "words": [
+            138,
+            1,
+            0,
+            16390,
+            5511168,
+            4294967295,
+            116084,
+            2149318656,
+            2149318656
+          ]
+        },
+        {
+          "slot": 7,
+          "words": [
+            138,
+            1,
+            0,
+            16390,
+            3434496,
+            4294967295,
+            120312,
+            2149318656,
+            2149318656
+          ]
+        }
+      ],
+      "song_clock": {
+        "calls": 58529,
+        "pre_start_ticks": 0,
+        "largest_debt": 145,
+        "starts": 6,
+        "start_pending": 0
+      },
+      "main_yield": {
+        "served": 15847,
+        "exclusion_guards": 579,
+        "largest_debt": 4,
+        "busy": 0,
+        "last_frame": 17452
+      }
+    }
+  ],
+  "fixed_prompt_skip": {
+    "state_sha256": "2b46f8bf46981e585424016cf16bfe6a729bc3302136eeb710f2d7421c584632",
+    "state_version": 92,
+    "image_sha256": "92b884c2858d203b482569a0127d975cb6ca667a9cb18be2ca59eec021756a40",
+    "phase": 0,
+    "depth": 1,
+    "prefix": [
+      2147553112,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "accepted": 1,
+    "bypassed": 1,
+    "cancelled": 0,
+    "calculations": 1,
+    "commits": 1,
+    "input_kind": 2,
+    "commit_depth": 2,
+    "commit_prefix": [
+      2147553112,
+      2147556235,
+      0,
+      0,
+      2147574915,
+      2147578548,
+      0
+    ],
+    "snapshots": [
+      {
+        "boundary": "before_calculation",
+        "valid": 1,
+        "actors": [
+          0,
+          70
+        ],
+        "hp_en": [
+          [
+            3500,
+            80
+          ],
+          [
+            5000,
+            60
+          ]
+        ],
+        "actor_record_sha256": [
+          "e7f041d54d778e57cb1fbe2d5c4d9f9522d19b9cb547c1207a50b236f2c06ba4",
+          "e6826f603b8dbc4166df552320fb25828c5dc1430f977cd39ead17963ad038fc"
+        ],
+        "unit_record_sha256": [
+          "458439491ff6e54911fd6e80afb086f5b7659df357ceab281471961de33577ff",
+          "25545da6e511bd15a5940641107917b2718af437833a680b830ac414bcc7e863"
+        ],
+        "flags_damage": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "boundary": "after_calculation",
+        "valid": 1,
+        "actors": [
+          0,
+          70
+        ],
+        "hp_en": [
+          [
+            3500,
+            80
+          ],
+          [
+            5000,
+            60
+          ]
+        ],
+        "actor_record_sha256": [
+          "e7f041d54d778e57cb1fbe2d5c4d9f9522d19b9cb547c1207a50b236f2c06ba4",
+          "e6826f603b8dbc4166df552320fb25828c5dc1430f977cd39ead17963ad038fc"
+        ],
+        "unit_record_sha256": [
+          "458439491ff6e54911fd6e80afb086f5b7659df357ceab281471961de33577ff",
+          "25545da6e511bd15a5940641107917b2718af437833a680b830ac414bcc7e863"
+        ],
+        "flags_damage": [
+          [
+            8195,
+            646
+          ],
+          [
+            8199,
+            1446
+          ]
+        ]
+      },
+      {
+        "boundary": "before_commit",
+        "valid": 1,
+        "actors": [
+          0,
+          70
+        ],
+        "hp_en": [
+          [
+            3500,
+            80
+          ],
+          [
+            5000,
+            60
+          ]
+        ],
+        "actor_record_sha256": [
+          "e7f041d54d778e57cb1fbe2d5c4d9f9522d19b9cb547c1207a50b236f2c06ba4",
+          "e6826f603b8dbc4166df552320fb25828c5dc1430f977cd39ead17963ad038fc"
+        ],
+        "unit_record_sha256": [
+          "458439491ff6e54911fd6e80afb086f5b7659df357ceab281471961de33577ff",
+          "25545da6e511bd15a5940641107917b2718af437833a680b830ac414bcc7e863"
+        ],
+        "flags_damage": [
+          [
+            8195,
+            646
+          ],
+          [
+            8199,
+            1446
+          ]
+        ]
+      },
+      {
+        "boundary": "after_commit",
+        "valid": 1,
+        "actors": [
+          0,
+          70
+        ],
+        "hp_en": [
+          [
+            2854,
+            80
+          ],
+          [
+            3554,
+            60
+          ]
+        ],
+        "actor_record_sha256": [
+          "e7f041d54d778e57cb1fbe2d5c4d9f9522d19b9cb547c1207a50b236f2c06ba4",
+          "a9ddefb92b59e06adf3f8cdc8b771777caf6cf9b9fe3a53e75506d341b56d885"
+        ],
+        "unit_record_sha256": [
+          "9d79418e49c6847f493107aa0eb4bebdbca7b61f6062e477636c546023fa42c0",
+          "082122a12dcabb72c636aca8f0fcc36fc3c25782fc59fcc8b46a7bd91af4e7dd"
+        ],
+        "flags_damage": [
+          [
+            8195,
+            646
+          ],
+          [
+            8199,
+            1446
+          ]
+        ]
+      }
+    ],
+    "display": {
+      "phase": 7,
+      "ticks": 181,
+      "seen": 3,
+      "side": 1,
+      "mask": 3,
+      "delay": 10,
+      "fault": 0,
+      "prepared": 1
+    },
+    "renderer": {
+      "callback": 0,
+      "signal": 6,
+      "pending": 0
+    },
+    "vm_operand": 2147551830,
+    "cpu": {
+      "gp": 2148815236,
+      "pc": 2148543236
+    },
+    "limits": [
+      "A receipt is a bounded observation, not a campaign-wide correctness proof.",
+      "Code and hooks match the supplied hash-identified build; mutable data and all other RAM are not authenticated.",
+      "The stage22 music status ABI is required; remeasure offsets for other ABIs.",
+      "CPU PC is an interrupt-time snapshot, not a timing profile.",
+      "Queue peak includes idle and startup; only a timed trace locates its effect on a new song.",
+      "CD error and slot snapshots do not by themselves prove a missing portrait or retry cause.",
+      "A stale bank identity is reported, never treated as permission to free or reuse resources."
+    ],
+    "live_code_ranges_match": true,
+    "all_skip_hooks_match": true,
+    "card_gate": {
+      "calls": 1081,
+      "deferred": 0
+    },
+    "card_info_state": 0,
+    "music": {
+      "ticks": 82681,
+      "source_steps": 428379,
+      "at_sample": 60770535,
+      "source_fraction": 3780,
+      "event_budget": 64,
+      "record": 14,
+      "quality": 15,
+      "initialized": 1,
+      "bound": 1,
+      "busy": 0,
+      "fault": 0
+    },
+    "trial_fault": 0,
+    "portrait": {
+      "reuse_window": 0,
+      "requests": 0,
+      "retained": 0,
+      "forwarded": 0
+    },
+    "main_ticks": {
+      "posted": 82681,
+      "taken": 82681,
+      "pending": 0,
+      "peak": 1818
+    },
+    "queue_wait": {
+      "since": 70099,
+      "expirations": 0,
+      "armed": 0,
+      "expired": 0
+    },
+    "bank": {
+      "pending_mask": 0,
+      "poison_mask": 3,
+      "flush_serial": 81232,
+      "polls": 0,
+      "free_calls": 16,
+      "completed": 16,
+      "faults": 0
+    },
+    "pending_banks": [],
+    "cd": {
+      "requested_sectors": 53,
+      "destination": 2149318656,
+      "write_pointer": 2149427200,
+      "mode": 160,
+      "words_per_sector": 512,
+      "remaining_or_error": 0,
+      "last_activity_vsync": 80839,
+      "started_vsync": 80816,
+      "next_expected_lba": 2205
+    },
+    "load_slots": [
+      {
+        "slot": 0,
+        "words": [
+          138,
+          1,
+          0,
+          5,
+          106113,
+          4294967295,
+          1168,
+          2149318656,
+          2149384192
+        ]
+      },
+      {
+        "slot": 1,
+        "words": [
+          138,
+          1,
+          0,
+          5,
+          86978,
+          4294967295,
+          1538,
+          2149318656,
+          2149384192
+        ]
+      },
+      {
+        "slot": 2,
+        "words": [
+          138,
+          1,
+          0,
+          5,
+          106113,
+          4294967295,
+          1168,
+          2149318656,
+          2149384192
+        ]
+      },
+      {
+        "slot": 3,
+        "words": [
+          138,
+          1,
+          0,
+          5,
+          104285,
+          4294967295,
+          574,
+          2149318656,
+          2149384192
+        ]
+      },
+      {
+        "slot": 4,
+        "words": [
+          138,
+          1,
+          0,
+          5,
+          106113,
+          4294967295,
+          1168,
+          2149318656,
+          2149384192
+        ]
+      },
+      {
+        "slot": 5,
+        "words": [
+          138,
+          1,
+          0,
+          5,
+          86978,
+          4294967295,
+          1538,
+          2149318656,
+          2149384192
+        ]
+      },
+      {
+        "slot": 6,
+        "words": [
+          138,
+          1,
+          0,
+          16390,
+          1683456,
+          4294967295,
+          106876,
+          2149318656,
+          2149318656
+        ]
+      },
+      {
+        "slot": 7,
+        "words": [
+          138,
+          1,
+          0,
+          16390,
+          4024320,
+          4294967295,
+          120668,
+          2149318656,
+          2149318656
+        ]
+      }
+    ],
+    "song_clock": {
+      "calls": 4178,
+      "pre_start_ticks": 0,
+      "largest_debt": 1,
+      "starts": 0,
+      "start_pending": 0
+    },
+    "main_yield": {
+      "served": 1081,
+      "exclusion_guards": 40,
+      "largest_debt": 1,
+      "busy": 0,
+      "last_frame": 82855
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "release": "SRWF_F_SS_BATTLE_SKIP04_TRIAL01",
+  "chd_sha256": "d80aae71bc5ab2c52ca5906f22b995f0105afb8b3f2c541b130012384a8d5309",
+  "chd_bytes": 325754085,
+  "raw_sha256": "4e2b2f4023b4882c2bf741ace8523d07bf29d0442b80e0c9397f848b03c7c2b4",
+  "raw_bytes": 536406528,
+  "files": [
+    {
+      "name": "SRWF_F_SS_BATTLE_SKIP04_TRIAL01.zip.001",
+      "id": "1fg1WnhPAiq26MwXNIutQb80eIAMAvrwV",
+      "url": "https://drive.google.com/file/d/1fg1WnhPAiq26MwXNIutQb80eIAMAvrwV/view?usp=drivesdk",
+      "bytes": 94371840,
+      "sha256": "7c83144a87d194c193c026ee59aa28e2fd3d562b3e5901b130e068c9317340cb"
+    },
+    {
+      "name": "SRWF_F_SS_BATTLE_SKIP04_TRIAL01.zip.002",
+      "id": "1TuH6mvW8da1MdGJ41JpPUjl5Eau85IYE",
+      "url": "https://drive.google.com/file/d/1TuH6mvW8da1MdGJ41JpPUjl5Eau85IYE/view?usp=drivesdk",
+      "bytes": 94371840,
+      "sha256": "083610e5ab11b3f5b1a0f814c0462059e8a861be4be70093c55e45029f1981c2"
+    },
+    {
+      "name": "SRWF_F_SS_BATTLE_SKIP04_TRIAL01.zip.003",
+      "id": "14oK4_pbBeTGnfIV87ITWths7wiQDb359",
+      "url": "https://drive.google.com/file/d/14oK4_pbBeTGnfIV87ITWths7wiQDb359/view?usp=drivesdk",
+      "bytes": 94371840,
+      "sha256": "d52c12c1fcab5478fe77a0a1316f4873455aba0bd800a0a6305a4d607cecc2ae"
+    },
+    {
+      "name": "SRWF_F_SS_BATTLE_SKIP04_TRIAL01.zip.004",
+      "id": "1VEzS9urBeZgJMHtJ2qe8LW1IHidxVfaQ",
+      "url": "https://drive.google.com/file/d/1VEzS9urBeZgJMHtJ2qe8LW1IHidxVfaQ/view?usp=drivesdk",
+      "bytes": 42638769,
+      "sha256": "a8295253f1550c51a16c267fa1d7ec02ef816a3f64960252b26530f777fad4ad"
+    },
+    {
+      "name": "README.txt",
+      "id": "1VV3bojxl79ujr2IJSRUg_qJXjIDlrN8i",
+      "url": "https://drive.google.com/file/d/1VV3bojxl79ujr2IJSRUg_qJXjIDlrN8i/view?usp=drivesdk",
+      "bytes": 1439,
+      "sha256": "d6621279b3d07ff678b9d4d26e78ddadc6b18ac474258dbb946701729d09aff1"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "id": "1pBFCpCVnyN51t-HHsNZ1wdvNG2MeSwWF",
+      "url": "https://drive.google.com/file/d/1pBFCpCVnyN51t-HHsNZ1wdvNG2MeSwWF/view?usp=drivesdk",
+      "bytes": 526,
+      "sha256": "5b81039f20a20c78a1b5e386d162c5b51851f22693fc3e5a69afd2a39074b7c7"
+    }
+  ],
+  "folder_id": "19Efbm_9RKlCvMMG_Audzh9Y95EEmyY7p",
+  "folder_url": "https://drive.google.com/drive/folders/19Efbm_9RKlCvMMG_Audzh9Y95EEmyY7p",
+  "verification": [
+    "CHD raw/overall SHA1 passed",
+    "CHD extracted raw SHA256 equals generated media",
+    "7z split ZIP test passed; extracted CHD SHA256 matches",
+    "Drive metadata names/sizes/parents read back for all six files"
+  ],
+  "remote_checksum": "not returned by connector; published SHA256 values are from local bytes",
+  "core_sha256": "982650041356ad033c09704c4de4efa58f263ac7250832c0eefb4d7be1f7c79b",
+  "source_parent_commit": "cc16e6ffafbdfe55910121b0e18065b3419fc396"
+}

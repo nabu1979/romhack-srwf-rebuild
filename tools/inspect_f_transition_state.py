@@ -44,6 +44,8 @@ def inspect_transition(raw, core, media, music):
         'Queue peak includes idle and startup; only a timed trace locates its effect on a new song.',
         'CD error and slot snapshots do not by themselves prove a missing portrait or retry cause.',
         'A stale bank identity is reported, never treated as permission to free or reuse resources.']
+    if 'f_main_yield' in media['skip']['symbols']:
+        result['main_yield']=dict(zip(('served','exclusion_guards','largest_debt','busy','last_frame'),at(media['skip']['symbols']['f_main_yield'],'<5I')))
     return result
 
 def main():

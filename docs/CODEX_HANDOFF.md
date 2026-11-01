@@ -1,5 +1,7 @@
 # Codex 引継ぎ：F SS版BGM移植・Preview08
 
+**最新入口：2026-11-01 [BATTLE_SKIP04_TRIAL01](F_BATTLE_SKIP04.md)**。03の戦闘テンポは本人が改善を確認。残る場面遷移時の停止→早送りとリアル系第1話を調査し、native wait/pollでの限定的MAIN処理と元RAMコピー／消去の高速化を追加。同じ戦闘復帰の最大callback間隔170→5 VSync、MAP演出271→191 VSync。配布・hashは[Drive manifest](../manifests/battle-skip04-trial01-drive.json)、数値根拠は[runtime manifest](../manifests/battle-skip04-runtime-20261101.json)。全場面・Androidと既知のデモ経由bank待ちは残る。
+
 **2026-11-01の最新入口：[BATTLE_SKIP03・再生中テンポ低下の修正](F_BATTLE_SKIP03.md)**。本人は02の顔／冒頭対策を確認したが、主に曲のテンポが遅くなると報告。4 tick超を毎回保留する処理が同一デモで50 tickを失うと確認し、保留を成功Play直後の1回へ限定した。約30秒の譜面進行29.18→30.00秒。新CHDの通常起動・1→2→停止→2再開と4分割ZIPを確認しDriveへ配置。遷移待ちは別件で、同一計測遷移は02の12.72秒→03の22.77秒。デモ経由bank待ちも未解決。以下の旧履歴より最新入口を優先する。
 
 **追加報告の調査：[場面切替の早送り・待機](F_TRANSITIONS_20261101.md)／[顔欠落の再現と修正候補](F_PORTRAIT_20261101.md)**。本人の直前／非表示ステートを受領。会話の顔再利用で共有bufferを誤って再展開し、描画サイズが壊れる経路を確認。保持するopt-in候補と早送り対策を統合し、同じ会話位置・続く8要求・□戦闘を確認した。BATTLE_SKIP02で通常起動と有限の曲切替・停止録音まで進めた。Android・全会話・長時間・全ての停止異音の聴感判定は残る。デモ終了1例のbank lifecycle traceは正常終了で、既知の失敗原因は未特定。

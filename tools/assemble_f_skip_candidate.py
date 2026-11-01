@@ -20,7 +20,7 @@ def main():
     import disc_layout_compact as disc
     need(sha(Path(loader.__file__).read_bytes())==LOADER_SHA,'original loader source')
     source=inspect.getsource(loader._scalar_contract);need(source.count('1<=len(out)<=40')==1,'loader hook boundary')
-    exec(compile(source.replace('1<=len(out)<=40','1<=len(out)<=52'),'<skip-52-hooks>', 'exec'),loader.__dict__)
+    exec(compile(source.replace('1<=len(out)<=40','1<=len(out)<=58'),'<skip-58-hooks>', 'exec'),loader.__dict__)
     old=json.loads((baseline/'media-preparation.json').read_text())['contract']
     oldcore=(baseline/'FCORE.bound.BIN').read_bytes();need(sha(oldcore)==BASE_CORE_SHA and old['aux_sha256']==BASE_CORE_SHA,'accepted BGM core')
     build=json.loads((a.skip/'build.json').read_text());image=(a.skip/'skip.bin').read_bytes()
@@ -56,6 +56,19 @@ def main():
                            (0x80127ffc,0x8006a090,build['symbols']['f_portrait_finish'])]
     need([tuple(p) for p in portrait_patches]==expected_portrait,'portrait hook contract')
     patches += expected_portrait
+    expected_wait=[]
+    if build.get('main_yield'):
+        need(build.get('song_clock') and not build.get('fresh_ticks'),'wait service requires song clock')
+        expected_wait=[(0x8010291c,0x3c028013,0x08000000|((build['symbols']['f_main_wait']>>2)&0x03ffffff)),
+                       (0x80102920,0x8c42da6c,0)]
+    need([tuple(p) for p in build.get('wait_patches',[])]==expected_wait,'wait hook contract')
+    patches += expected_wait
+    expected_memory=[]
+    if build.get('fastmem'):
+        for address,name in ((0x8010ec1c,'f_memcpy'),(0x8010ec2c,'f_memset')):
+            expected_memory += [(address,0x240a00a0,0x08000000|((build['symbols'][name]>>2)&0x03ffffff)),(address+4,0x01400008,0)]
+    need([tuple(p) for p in build.get('memory_patches',[])]==expected_memory,'memory veneer hook contract')
+    patches += expected_memory
     code=old['code_ranges']+build['code_ranges'];zero=old['zero_ranges']+build['zero_ranges']
     contract=loader.make_contract(target,core,patches,init_entry=old['init_entry'],code_ranges=code,zero_ranges=zero,index_source=old['index_block']['source'],index_archive_size=old['index_block']['new_archive_size'],archive_policy='repacked-stop')
     generated=loader.generate(contract);wrapper=generated['exe'];need(generated['code_data_bytes']<=4096,'wrapper capacity')

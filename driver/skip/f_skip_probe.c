@@ -183,3 +183,9 @@ u32 f_skip_commit(void) {
 #ifdef F_PORTRAIT_REUSE
 #include "f_portrait.c"
 #endif
+#ifdef F_MAIN_YIELD
+#include "f_main_yield.c"
+#endif
+#ifdef F_FASTMEM
+#include "f_fastmem.c"
+#endif
