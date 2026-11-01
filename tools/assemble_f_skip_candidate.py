@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Append the checked skip component to REDESIGN05; private diagnostic media only."""
+import argparse, hashlib, inspect, json, mmap, struct, sys
+from pathlib import Path
+BASE_RAW_SHA='3978da6304863c3a91ee9ab00ca6fe8147e4a77d2da5624bf89f99ac849d982d'
+BASE_CORE_SHA='56a8134f27bbb2c5bae6e7ded02ef0e087824d7d1989f97fb94753e8fb177467'
+LOADER_SHA='0a26c8a58ba5f37705b0aebc756a48118fd1457e74fb24660a09640479a12c0f'
+def need(x,why):
+    if not x:raise ValueError(why)
+def sha(b):return hashlib.sha256(b).hexdigest()
+def main():
+    need(__debug__,'inherited media checks require normal Python')
+    ap=argparse.ArgumentParser(description=__doc__)
+    for n in ('workspace','skip','out'):ap.add_argument('--'+n,type=Path,required=True)
+    ap.add_argument('--write-media',action='store_true',help='otherwise write only the small candidate package and verification report')
+    a=ap.parse_args();root=a.workspace.resolve();out=a.out.resolve();need('private' in out.parts and not out.exists(),'fresh private output')
+    private=root/'srwf-recovery/private';baseline=private/'rebuild-stage22-media01'
+    sys.path[:0]=[str(private/'native-entry-reconstruction/loader'),str(private/'native-entry-reconstruction/compact31')]
+    import loader_index as loader
+    import disc_layout_compact as disc
+    need(sha(Path(loader.__file__).read_bytes())==LOADER_SHA,'original loader source')
+    source=inspect.getsource(loader._scalar_contract);need(source.count('1<=len(out)<=40')==1,'loader hook boundary')
+    exec(compile(source.replace('1<=len(out)<=40','1<=len(out)<=48'),'<skip-48-hooks>', 'exec'),loader.__dict__)
+    old=json.loads((baseline/'media-preparation.json').read_text())['contract']
+    oldcore=(baseline/'FCORE.bound.BIN').read_bytes();need(sha(oldcore)==BASE_CORE_SHA and old['aux_sha256']==BASE_CORE_SHA,'accepted BGM core')
+    build=json.loads((a.skip/'build.json').read_text());image=(a.skip/'skip.bin').read_bytes()
+    need(build['base']==0x80584000 and build['display'] and not build['pause_before_commit'] and build['fixed_gp_verified'],'integrated display build')
+    need(sha(image)==build['sha256'],'skip image identity')
+    offset=build['base']-0x80200000;need(len(oldcore)<=offset,'append outside the entire accepted BGM image')
+    core=oldcore+bytes(offset-len(oldcore))+image;core+=bytes((-len(core))%2048)
+    need(core[:len(oldcore)]==oldcore and len(core)<=0x400000,'unchanged BGM prefix and loader capacity')
+    target=(private/'reconstruction-v5/mapping-inventory/inputs/ps-f/files/SLPS_017.27').read_bytes()
+    patches=[tuple(p) for p in old['patches'] if p[0]!=0x800671b0]
+    need(len(patches)==42 and len(build['patches'])==5,'known hook sets')
+    patches += [(0x80000000+p,b,build['symbols'][name]) for p,b,name in build['patches']]
+    code=old['code_ranges']+build['code_ranges'];zero=old['zero_ranges']+build['zero_ranges']
+    contract=loader.make_contract(target,core,patches,init_entry=old['init_entry'],code_ranges=code,zero_ranges=zero,index_source=old['index_block']['source'],index_archive_size=old['index_block']['new_archive_size'],archive_policy='repacked-stop')
+    generated=loader.generate(contract);wrapper=generated['exe'];need(generated['code_data_bytes']<=4096,'wrapper capacity')
+    patchmap={}
+    with (baseline/'SRWF_F_DIAGNOSTIC.bin').open('rb') as f,mmap.mmap(f.fileno(),0,access=mmap.ACCESS_READ) as raw:
+        need(sha(raw)==BASE_RAW_SHA,'exact accepted REDESIGN05 media')
+        root_sector=disc.xa.validate_sector(raw[22*2352:23*2352],22);rows,_=disc.records(root_sector);by={n:(p,r) for p,r,n in rows}
+        corepos,cr=by[disc.CORE];_,wr=by[disc.WRAPPER];core_lba=disc.both(cr,2);wrapper_lba=disc.both(wr,2)
+        need(disc._read(raw,core_lba,disc.both(cr,10))==oldcore,'baseline ISO/core binding')
+        need(core_lba+disc.sectors(len(core))<=1330+disc.sectors(13831376),'old BGM reserved extent')
+        need(disc.sectors(len(wrapper))==disc.sectors(disc.both(wr,10)) and len(wrapper)==disc.both(wr,10),'unchanged wrapper directory extent')
+        for _,r,n in rows:
+            if n in (disc.CORE,b'\0',b'\1'):continue
+            lo=disc.both(r,2);hi=lo+disc.sectors(disc.both(r,10))
+            need(core_lba+disc.sectors(len(core))<=lo or hi<=core_lba,'no other ISO owner overlap')
+        newroot=bytearray(root_sector);newroot[corepos+10:corepos+18]=disc.bi(len(core))
+        patchmap[22]=disc._expected_sector(raw,22,bytes(newroot),False,True)
+        for lo,payload in ((core_lba,core),(wrapper_lba,wrapper)):
+            for i in range(disc.sectors(len(payload))):
+                lba=lo+i;sector=disc._expected_sector(raw,lba,payload[2048*i:2048*(i+1)].ljust(2048,b'\0'),i==disc.sectors(len(payload))-1)
+                if sector!=raw[2352*lba:2352*(lba+1)]:patchmap[lba]=sector
+        for lba,sector in patchmap.items():disc.xa.validate_sector(sector,lba)
+        out.mkdir(parents=True)
+        for name,data in [('FCORE.bound.BIN',core),('SRWFMOD.EXE',wrapper)]:
+            with (out/name).open('xb') as dest:dest.write(data)
+        image_sha=None
+        if a.write_media:
+            image_path=out/'SRWF_F_SKIP_DIAGNOSTIC.bin';digest=hashlib.sha256()
+            with image_path.open('xb') as dest:
+                for lba in range(len(raw)//2352):
+                    sector=patchmap.get(lba,raw[lba*2352:(lba+1)*2352]);dest.write(sector);digest.update(sector)
+            image_sha=digest.hexdigest()
+            with image_path.open('rb') as check:
+                for lba in range(len(raw)//2352):need(check.read(2352)==patchmap.get(lba,raw[lba*2352:(lba+1)*2352]),'complete media readback')
+                need(not check.read(1),'media extent')
+            cue=(baseline/'SRWF_F_DIAGNOSTIC.cue').read_bytes();oldname=disc.cue_geometry(cue)['file'].encode();need(cue.count(oldname)==1,'CUE filename')
+            (out/'SRWF_F_SKIP_DIAGNOSTIC.cue').write_bytes(cue.replace(oldname,image_path.name.encode()))
+    report=dict(schema='srwf-skip-private-media-v1',baseline_raw_sha256=BASE_RAW_SHA,baseline_core_sha256=BASE_CORE_SHA,baseline_prefix_bytes=len(oldcore),baseline_prefix_unchanged=True,skip=build,combined_core_sha256=sha(core),combined_core_bytes=len(core),wrapper_sha256=sha(wrapper),wrapper_code_data_bytes=generated['code_data_bytes'],patch_count=len(contract['patches']),changed_sectors=sorted(patchmap),image_sha256=image_sha,contract=contract,limits=['Private diagnostic, not a distributed release.','Cold boot and in-game behavior must be checked independently.','Supported result categories are defined by the recorded source; unclassified outcomes retain original animation.','Old emulator states replace resident RAM and hooks; loading one does not exercise this media build.'])
+    (out/'build.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps({k:report[k] for k in ['combined_core_sha256','combined_core_bytes','wrapper_code_data_bytes','patch_count','image_sha256']}))
+if __name__=='__main__':main()

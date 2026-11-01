@@ -1,8 +1,8 @@
-# F戦闘スキップ：入力・原MAP表示の接続中
+# F戦闘スキップ：基本表示・分岐接続、起動統合の確認中
 
 2026-11-01。本人はREDESIGN05の変換済み曲を暫定受入し、主作業を戦闘スキップへ変更した。未対応No.55〜60と音量差は残件として保持する。基準は54曲版REDESIGN05、通常DuckStation・8MiB・CPU100%。
 
-現在は自軍の移動前／移動後と反撃の□入力を接続し、移動後・反撃では原MAPゲージ／数字から原結果確定へ戻る実行を確認。下記の初期プローブは履歴。最新の範囲は末尾と[追加manifest](../manifests/battle-skip-display-20261101.json)を参照。
+自軍の移動前／移動後と反撃の□入力、原MAPゲージ／数字を接続。防御、MISS、撃墜台詞を含む経路を確認した。新しい配布版はまだ作っていない。下記の初期プローブは履歴。最新の範囲は末尾と[分岐・統合manifest](../manifests/battle-skip-categories-20261101.json)を参照。
 
 ## 参照と実装境界
 
@@ -103,4 +103,54 @@ builderは識別済みの3ステートだけを許可。MAP_EFFは`$RESTORED_WOR
 
 `--pause-before-commit` は結果確定直前を調べるための**意図的な診断待機**で、通常buildでは0。`--base 0x80584000` は既存BGM image末尾の後ろへ連結するためのリンク候補。まだ媒体のcold boot・領域所有期間を確認した配布版ではない。
 
-現在の表示受付は、通常武器同士の非致死命中とmissに限定する。命中0、防御、致死、反撃不能、援護・身代わり等は、表示の分類が未接続なので元の演出経路を保持する。missの文字表示は未実装。activeな描画所有権違反では診断待機し、未知のtaskを消して続行しない。この挙動を完成品の停止対策とはしない。cold boot統合、全分類、取消・再選択・連続・通常○の対照、保存／再開と長時間確認を進める。新しいスキップCHDはまだ配布していない。
+この段階の表示は通常武器同士の非致死命中に限定し、missの文字表示は未実装だった。以下の追加実装で範囲を拡張した。activeな描画所有権違反では診断待機し、未知のtaskを消して続行しない。この挙動を完成品の停止対策とはしない。
+
+## 防御・MISS・撃墜への拡張
+
+[記録と識別情報](../manifests/battle-skip-categories-20261101.json)。通常DuckStation、8MiB、CPU100%で実行。通常武器に加え、相手の反撃不能FB・防御FC・回避FDを分類し、防御／回避の結果flagを正規化した。命中0とHPに達する致死ダメージも受付ける。一次攻撃で撃墜した場合の反撃ダメージ抑止は原89/05に任せ、表示側だけ反撃の数字を省く。未知の分類・身代わり等は元演出を保持する。
+
+MISSは自作3×5文字と影を、元数字atlasの白／黒の短い線で組み立てる。新しいVRAM領域や画像アップロードは使用しない。46個の連結descriptorを表示期間だけ借り、退役後に元644byteを戻す。MAP部品の座標scratch `80145554/58` も復元対象へ追加した。数字・ゲージ・MISSの所有するstreamを識別し、次の側へ進む前に退役を待つ。
+
+|確認|入力・条件|結果|
+|---|---|---|
+|防御|原メニューで防御を選択後、最終確認□|318表示、HP2730→2412、反撃なし。受付・省略・計算・確定各1|
+|回避MISS|上記に続く敵で原メニューの回避を選択後□|元計算がMISS。マップにMISS表示、HP2412のまま。累計各2|
+|移動前攻撃|保存した正規最終確認から□|両側のゲージ／数字、HP3045→2027と660→20、各1、マップ復帰|
+|通常○|表示を組み込んだ敵確認で○|受付・省略0、原計算・確定各1、display未起動、通常戦闘完了|
+|撃墜|試験コピーの受け手HPだけ2730→1にして、元計算から□|原撃墜台詞、表示、HP1→0、原撃破後へ進行。確定1。相手HP5000は反撃計算値981があっても減らない|
+|命中0表示|計算後の結果と表示要求を0へ替えた人工対照|両側に0の数字を表示、HP5000/1を保持、確定1。原作で自然発生した命中0の証拠ではない|
+
+各表示完了点でdisplay fault0、callback0、pending0。防御とMISSは結果を書き換えていない実ゲーム入力。撃墜は**初期HPだけを変えた条件試験**、命中0は**表示検証用の人工結果**であり、同じ証拠強度には扱わない。全報酬・RNG・弾数・イベントの一致をこの表だけで主張しない。
+
+### 撃墜台詞が要求を消していた不具合
+
+元scriptは89/05より前に撃墜台詞を開く。初期adapterは、その台詞が52/00を呼ぶと「別caller」としてphase3を消し、表示を通らず結果確定へ進んでいた。既に演出を省略したphase3では入力adapterを素通しし、要求を元89/05まで維持するよう修正。台詞中の□を○へ置き換えない。実ゲームの撃墜経路で修正を確認し、ホスト回帰試験にも台詞operandを追加した。
+
+人工対照は入力hash・全変更箇所・出力hashをmanifestに保存した。次の再生用ツールは識別済みステートの私有コピーしか変更しない。
+
+```sh
+python tools/replay_f_skip_fixture.py --state "$CATEGORIES04/input.sav" \
+  --manifest manifests/battle-skip-categories-20261101.json --case lethal \
+  --output "$FRESH_PRIVATE/lethal.sav"
+python tools/replay_f_skip_fixture.py --state "$STATES/stage22-skip-lethal04-dialogue.private.sav" \
+  --manifest manifests/battle-skip-categories-20261101.json --case zero \
+  --output "$FRESH_PRIVATE/zero.sav"
+```
+
+## 受入済みBGMを保持した起動統合
+
+`tools/assemble_f_skip_candidate.py` を追加。REDESIGN05のbound core **3,680,256byteを一字も変えず**、末尾の後ろ `80584000` にskipを連結する。原MAP scriptは`80588000`、metadataは`8058d000`。合成coreは3,725,312byteで既存4MiB loader容量内。BGMの元init entryを維持し、48hook（従来43＋今回5）、wrapper3,688/4,096byte。原媒体・core・loader sourceをhash固定し、ISO extent、EDC/ECC、生成後の全sector読戻しを検査する。小さいpackageだけの生成とraw媒体生成を分離した。
+
+```sh
+python tools/build_f_skip_input_probe.py --workspace "$RESTORED_WORKSPACE" \
+  --state "$STATES/stage22-skip-player-moved-prompt.private.sav" \
+  --out "$FRESH_PRIVATE/integrated-code" --display --base 0x80584000
+python tools/assemble_f_skip_candidate.py --workspace "$RESTORED_WORKSPACE" \
+  --skip "$FRESH_PRIVATE/integrated-code" --out "$FRESH_PRIVATE/media" --write-media
+```
+
+初期統合候補はステートを使わず起動し、タイトル到達とRAM上の全実行section／5hook／SetMem8を照合した。これは防御・MISS追加前の`integration-core02`。最新分岐コードの`integration-core04`はsmall packageまで生成済み。**旧版ステートを新媒体に読み込むとRAMとhookも旧版に戻るため、媒体組込みの試験にはならない。**
+
+起動からゲーム内セーブ読込への通し試験は未完。この作業環境では新規作成した私有メモリーカードがタイトルのコンティニューで未挿入と判定され、PerGameTitle／Shared設定でも同じだった。同じカード・Shared設定を原版媒体で読み込むとターン2のマップへ到達した。カード破損ではなく、次にスキップ追加前のREDESIGN05と対照する。新CHDの配布完了や通常セーブ対応の確認済みとはしない。
+
+残る作業は、この起動・読込経路の切り分け、最新コードの媒体化と実行、未分類の特殊戦闘、取消／再選択を含む連続試験、原報酬・資源・イベントの対照、active fault時の復帰方針、長時間確認。その後CHDをAndroid向けZIPにし、Driveへ配置する。未対応BGM No.55〜60は別の残件として保持する。

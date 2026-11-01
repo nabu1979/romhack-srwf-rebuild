@@ -103,7 +103,7 @@ def main():
     struct.pack_into('<I', h, 204, l)
     (out / 'input.sav').write_bytes(h + dst.raw[:l])
     (out / 'skip.bin').write_bytes(image)
-    (out / 'build.json').write_text(json.dumps(dict(base=base,symbols=symbols, bytes=len(image), pause_before_commit=a.pause_before_commit, display=a.display, assets=asset_hashes, sha256=hashlib.sha256(image).hexdigest(), patches=patches, source_sha256=hashlib.sha256((repo / 'driver/skip/f_skip_probe.c').read_bytes()).hexdigest(), input_state_sha256=state_sha, fixed_gp_verified=True, source_files_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [repo/'driver/skip/f_skip_probe.c',repo/'driver/skip/f_skip_display.c']}, limits=['Fixed-state injection only; no cold-boot loader or media integration.', 'Placement is isolated for this diagnostic; a zero span alone is not a general lifetime proof.']), indent=2))
+    (out / 'build.json').write_text(json.dumps(dict(base=base,code_ranges=[[r[3],r[3]+r[5]] for r in rows if r[2]&4],zero_ranges=[[r[3],r[3]+r[5]] for r in rows if r[1]==8],symbols=symbols, bytes=len(image), pause_before_commit=a.pause_before_commit, display=a.display, assets=asset_hashes, sha256=hashlib.sha256(image).hexdigest(), patches=patches, source_sha256=hashlib.sha256((repo / 'driver/skip/f_skip_probe.c').read_bytes()).hexdigest(), input_state_sha256=state_sha, fixed_gp_verified=True, source_files_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [repo/'driver/skip/f_skip_probe.c',repo/'driver/skip/f_skip_display.c']}, limits=['Fixed-state injection only; no cold-boot loader or media integration.', 'Placement is isolated for this diagnostic; a zero span alone is not a general lifetime proof.']), indent=2))
     print(symbols)
 
 if __name__ == "__main__":

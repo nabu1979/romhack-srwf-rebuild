@@ -1,4 +1,4 @@
-/* Diagnostic battle-prompt adapters. No display or distribution loader yet. */
+/* F battle-prompt adapters, optionally with the owned native MAP display. */
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -56,6 +56,8 @@ static void snapshot(u32 slot) {
 }
 u32 f_skip_player(void) {
  u32 result;u16 held;
+ /* Original defeat dialogue can use this input handler before 89/05. */
+ if(f_skip.phase==3)return native_call(0x80069bc4);
  if(f_skip.phase==2) {f_skip.phase=0;f_skip.cancelled++;}
  /* Separately captured moved and stationary final-confirmation callers. */
  if(M(0x80145410,u32)!=0x80011ac3 || M(0x80145418,u32)!=1 ||
@@ -74,6 +76,7 @@ u32 f_skip_player(void) {
 }
 u32 f_skip_enemy(void) {
  u32 i,result;u16 original;
+ if(f_skip.phase==3)return native_call(0x80068ea4);
  /* Every new prompt after acceptance invalidates its unconsumed request. */
  if(f_skip.phase==2) {f_skip.phase=0;f_skip.cancelled++;}
  if(M(0x80145410,u32)!=0x80011a4e || M(0x80145418,u32)!=6 ||

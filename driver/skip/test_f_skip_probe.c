@@ -35,5 +35,8 @@ int main(void){
  M(0x801479e0,u32)^=1;assert(!commit_owner());
  setup();M(0x80145410,u32)=0x80011ac3;M(0x80145418,u32)=1;M(0x801479c8,u32)=0x80011040;f_skip_player();press();f_skip_player();assert(f_skip.accepted==1);
  M(0x80145410,u32)=0x80011be7;M(0x80145418,u32)=2;M(0x801479cc,u32)=0x80011b8b;f_skip.phase=3;f_skip_pause=1;assert(f_skip_commit()==0&&!calls[3]);f_skip_pause=0;f_skip_commit();assert(calls[3]==1);
+ /* Lethal postlude opens a dialogue before commit. Its input must not cancel
+    the already consumed skip request or reinterpret Square as Circle. */
+ setup();f_skip.phase=3;M(0x80145410,u32)=0x800165e7;press();f_skip_player();assert(f_skip.phase==3&&observed==0x80);f_skip_enemy();assert(f_skip.phase==3&&observed==0x80);
  return 0;
 }
