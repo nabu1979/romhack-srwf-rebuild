@@ -47,3 +47,24 @@ EXEと元ステートをhash固定し、別版や既存出力を拒否。出力�
 同じ元ステート（ガラダK7対ボスボロットの反撃確認）を通常版と分岐省略コピーで実行。診断側は約11秒の保存点で次のダブラスM2確認へ到達、HP2093/3500・EN80/80・気力102。通常側は11秒点で演出中、46秒点で同じ次敵確認と同じ表示値になった。診断側もSS14のBGMがbound=1、保存点でplayer/trial fault・MAIN未消化・割当失敗0。計算結果の可視部分と進行は一致した。
 
 時間は操作スクリプトの待機値でありフレーム精密計測ではない。全raw HP・弾数・報酬・RNG・撃破／イベント・commit回数の一致は未検査。表示部品は未接続なので、この診断を完成版とはしない。最初の起動は環境のlibrary-path警告で止まったため棄却し、警告を閉じてから再実行した。観測後のemulator終了timeoutはプロセスを終了して片付けた。これをゲーム内freezeとして数えない。
+
+## □入力を接続した反撃確認プローブ
+
+`driver/skip/f_skip_probe.c` をMIPS-Iへコンパイルし、識別した同一ステートの別コピーへ接続した。条件分岐を常時変更する前のプローブと違い、原scriptは変更せず、51/01・D0/02・89/04・89/05の4つの関数表だけを診断用wrapperへ向ける。
+
+反撃確認operand 80011a4e、VM深さ6、末尾return 800174ad、menu11の先頭項目とsynthetic inputなしを検査。確認中にmapped held inputの解放を観測してから、mapped held/repeatが□単独のときだけ受付ける。元51/01を一度呼ぶ間だけmapped repeatを○へ置換し、復元する。次の確認sampleでは古いpendingを破棄する。D0/02の元処理を保持したまま、operand 80011b53と捕捉した6語のcall prefixが一致する一回だけ元condition bitを変更する。結果確定を独自に計算しない。
+
+[実行結果](../manifests/battle-skip-input-20261101.json)。□側は受付1・省略1・元計算1・元確定1で、次の敵確認へ戻った。○側は受付0・省略0、11秒点で演出中、46秒点で元計算1・元確定1。同じHP2093/3500・EN80/80・気力102を表示した。CのUBSan試験では押しっぱなし・同時押し・別menu項目・prefix各語の変更・gate再呼出し・次promptへ戻った後の○・原関数の呼出し数を確認した。モデルの原関数はstubであり実ゲームの代替ではない。
+
+```sh
+cc -std=c11 -Wall -Wextra -Werror -fsanitize=undefined \
+  -fno-sanitize-recover=all driver/skip/test_f_skip_probe.c -o "$PRIVATE/test-input"
+"$PRIVATE/test-input"
+python tools/build_f_skip_input_probe.py --workspace "$RESTORED_WORKSPACE" \
+  --state "$STATES/stage22-normal-next-attack.private.sav" \
+  --out "$FRESH_PRIVATE/input-build"
+```
+
+公開builderから再生成したMIPS imageは最初の実行imageとbyte一致。配置80700000はこの固定ステートでの診断領域で、空きゼロだったことを一般的な所有期間の証明にしない。CHD loaderへ未接続。通常攻撃／移動後攻撃の入力受付はまだ含まない。
+
+F側表示候補はMAP_EFF+12ba（数字）、+1521（ゲージ）。FB/04=80064704、FB/05=800647c4、FB/0c=800654b4、FB/0d=80065708を原本で照合した。ゲージ初期化はactor table *801451c4とeffect actor 8014e874から原HPを読み、delta 8014e870と描画scratchへ展開する。この原HP読取りがあるため、確定後に同じ部品を呼ぶだけでは二重に減ったゲージを示す恐れがある。元確定前の表示、描画task/queue、metadata/palette/packet復元の接続が次の作業であり、まだ画面表示の完成を主張しない。

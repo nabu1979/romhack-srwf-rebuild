@@ -1,0 +1,25 @@
+#include <assert.h>
+#include <string.h>
+#define HOST_TEST
+#include "f_skip_probe.c"
+u8 memory[0x200000] __attribute__((aligned(4)));
+static u32 calls[4], observed;
+u32 native_call(u32 a) {
+ if(a==0x80068ea4){calls[0]++;observed=M(0x8014564a,u16);return observed==0x20?0x5002:0;}
+ if(a==0x800c1354){calls[1]++;M(0x8014771c,u32)=0x12340100;return 0x6003;}
+ if(a==0x800940d8){calls[2]++;return 0x6001;}
+ assert(a==0x800957a8);calls[3]++;return 0x6001;
+}
+static void setup(void){memset(memory,0,sizeof(memory));memset((void*)&f_skip,0,sizeof(f_skip));memset(calls,0,sizeof(calls));M(0x80145410,u32)=0x80011a4e;M(0x80145418,u32)=6;M(0x801479dc,u32)=0x800174ad;M(0x801454a2,u8)=11;}
+static void press(void){M(0x8014564c,u16)=0x80;M(0x8014564a,u16)=0x80;}
+int main(void){
+ setup();press();f_skip_enemy();assert(f_skip.accepted==0); /* held on entry */
+ setup();f_skip_enemy();press();assert(f_skip_enemy()==0x5002);assert(f_skip.accepted==1&&f_skip.phase==2);assert(M(0x8014564a,u16)==0x80);assert(calls[0]==2);
+ M(0x80145410,u32)=0x80011b53;assert(f_skip_condition()==0x6003);assert(f_skip.bypassed==1&&f_skip.phase==3);assert(M(0x8014771c,u32)==0x12340000);f_skip_condition();assert(f_skip.bypassed==1&&M(0x8014771c,u32)==0x12340100);
+ f_skip_calculation();f_skip_commit();assert(calls[2]==1&&calls[3]==1&&f_skip.phase==0);
+ setup();f_skip_enemy();press();f_skip_enemy();M(0x8014564a,u16)=0x20;M(0x8014564c,u16)=0x20;f_skip_enemy();assert(f_skip.cancelled==1&&f_skip.phase==0);M(0x80145410,u32)=0x80011b53;f_skip_condition();assert(!f_skip.bypassed);
+ for(unsigned i=0;i<6;i++){setup();f_skip_enemy();press();f_skip_enemy();M(0x801479c8+i*4,u32)^=1;M(0x80145410,u32)=0x80011b53;f_skip_condition();assert(!f_skip.bypassed);}
+ setup();f_skip_enemy();press();M(0x8014a3d3,u8)=1;f_skip_enemy();assert(!f_skip.accepted); /* another menu item */
+ setup();f_skip_enemy();press();M(0x8014564c,u16)|=0x20;f_skip_enemy();assert(!f_skip.accepted); /* simultaneous buttons */
+ return 0;
+}

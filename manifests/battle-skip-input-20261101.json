@@ -1,0 +1,126 @@
+{
+  "symbols": {
+    "f_skip_enemy": 2154823680,
+    "f_skip_condition": 2154824296,
+    "f_skip_calculation": 2154824568,
+    "f_skip_commit": 2154824632,
+    "f_skip": 2154824768,
+    "_gp": 2154857504
+  },
+  "bytes": 1152,
+  "sha256": "caa2042caafadbe27d2f9e8bc01edf33caba79e231f0fae4e0f8383a6261921a",
+  "patches": [
+    [
+      1212364,
+      2147913380,
+      "f_skip_enemy"
+    ],
+    [
+      1229352,
+      2148275028,
+      "f_skip_condition"
+    ],
+    [
+      1228316,
+      2148090072,
+      "f_skip_calculation"
+    ],
+    [
+      1228320,
+      2148095912,
+      "f_skip_commit"
+    ]
+  ],
+  "source_sha256": "f9b1d223700efa712e63384fea6029b81c99e27af20f7a74b45675aaec353008",
+  "input_state_sha256": "4626251900d2bf0818fec88580200c8fbab8ad8d8a2a0c38a0b506d139c6c1a9",
+  "limits": [
+    "No player stationary/moved attack adapter yet.",
+    "No map damage/gauge or lethal presentation yet.",
+    "Fixed-state expanded-memory diagnostic only; accepted CHD unchanged.",
+    "Counters cover the observed ordinary enemy battle, not every campaign branch or resources/RNG equivalence."
+  ],
+  "status": "ENEMY_SQUARE_STATE_INJECTION_DIAGNOSTIC",
+  "runtime": [
+    {
+      "tag": "input11",
+      "state_sha256": "fe66ab3a3810b16391b4341523cf08dd05f99c8ab6dc079e7eebfc5522ecf3dd",
+      "phase": 1,
+      "depth": 6,
+      "prefix": [
+        "0x80010b59",
+        "0x8001718e",
+        "0x8001726a",
+        "0x80191304",
+        "0x80017344",
+        "0x800174ad"
+      ],
+      "accepted": 1,
+      "bypassed": 1,
+      "cancelled": 0,
+      "calculation_calls": 1,
+      "commit_calls": 1,
+      "last_condition_operand": "0x80192194",
+      "last_commit_operand": "0x80011be7",
+      "frame_sha256": "47c803cabfa8c4f42b30dbe888d90630f98be695fd1ac82c014b8a5c7c1638d9"
+    },
+    {
+      "tag": "input-circle11",
+      "state_sha256": "06f51aa95620828fb09442e4bc30c39c860bb2c812ef88525bc54acf0e97f4e4",
+      "phase": 0,
+      "depth": 6,
+      "prefix": [
+        "0x80010b59",
+        "0x8001718e",
+        "0x8001726a",
+        "0x80191304",
+        "0x80017372",
+        "0x800174ad"
+      ],
+      "accepted": 0,
+      "bypassed": 0,
+      "cancelled": 0,
+      "calculation_calls": 1,
+      "commit_calls": 0,
+      "last_condition_operand": "0x80011b53",
+      "last_commit_operand": "0x0",
+      "frame_sha256": "4671156ce4a360abbc579160e6018209027a96f2abf3f241713a737995ac3170"
+    },
+    {
+      "tag": "input-circle46",
+      "state_sha256": "33cc211323ad966506decb9625e9e08877e05e87d76e61d97edef4f31041fae7",
+      "phase": 1,
+      "depth": 6,
+      "prefix": [
+        "0x80010b59",
+        "0x8001718e",
+        "0x8001726a",
+        "0x80191304",
+        "0x80017344",
+        "0x800174ad"
+      ],
+      "accepted": 0,
+      "bypassed": 0,
+      "cancelled": 0,
+      "calculation_calls": 1,
+      "commit_calls": 1,
+      "last_condition_operand": "0x80192194",
+      "last_commit_operand": "0x80011be7",
+      "frame_sha256": "51d7de8d91d723ee8ebec68a3d1d0f83d3f95029755584eedc36eea5dcc1252d"
+    }
+  ],
+  "host_checks": "UBSan C harness: held-at-entry, fresh Square, complete owner prefix changes, duplicate gate, cancellation then Circle, menu-item rejection, simultaneous button rejection, exact native call counts",
+  "rebuild_byte_identical": true,
+  "display_candidates": {
+    "map_effect_sha256": "7d3d06526bb6d72e379249f1818ff722dfb03f245b6888eb6cfd32d7a1355a80",
+    "number_root": "MAP_EFF+0x12ba",
+    "gauge_root": "MAP_EFF+0x1521",
+    "number_init": "0x80064704",
+    "number_draw": "0x800647c4",
+    "gauge_init": "0x800654b4",
+    "gauge_draw": "0x80065708",
+    "effect_delta": "0x8014e870",
+    "effect_actor": "0x8014e874",
+    "actor_table_pointer": "0x801451c4",
+    "status": "Static candidates only; renderer ownership/metadata/retirement not yet integrated"
+  }
+}
