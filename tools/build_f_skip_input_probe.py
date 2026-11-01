@@ -91,6 +91,10 @@ def main():
         if not struct.unpack_from('<I', data, start + address)[0] == old:
             raise ValueError("Failed build check: struct.unpack_from('<I', data, start + address)[0] == old")
         struct.pack_into('<I', data, start + address, symbols[name])
+    resident_patches=[(0x80211d18,0x0c0841d1,0x0c000000|((symbols['f_card_music_step']>>2)&0x03ffffff))]
+    for address,old,new in resident_patches:
+        if struct.unpack_from('<I',data,start+(address&0x7fffff))[0]!=old:raise ValueError('REDESIGN05 score call preimage')
+        struct.pack_into('<I',data,start+(address&0x7fffff),new)
     lib.ZSTD_compressBound.argtypes = [ctypes.c_size_t]
     lib.ZSTD_compressBound.restype = ctypes.c_size_t
     lib.ZSTD_compress.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_void_p, ctypes.c_size_t, ctypes.c_int]
@@ -103,7 +107,7 @@ def main():
     struct.pack_into('<I', h, 204, l)
     (out / 'input.sav').write_bytes(h + dst.raw[:l])
     (out / 'skip.bin').write_bytes(image)
-    (out / 'build.json').write_text(json.dumps(dict(base=base,code_ranges=[[r[3],r[3]+r[5]] for r in rows if r[2]&4],zero_ranges=[[r[3],r[3]+r[5]] for r in rows if r[1]==8],symbols=symbols, bytes=len(image), pause_before_commit=a.pause_before_commit, display=a.display, assets=asset_hashes, sha256=hashlib.sha256(image).hexdigest(), patches=patches, source_sha256=hashlib.sha256((repo / 'driver/skip/f_skip_probe.c').read_bytes()).hexdigest(), input_state_sha256=state_sha, fixed_gp_verified=True, source_files_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [repo/'driver/skip/f_skip_probe.c',repo/'driver/skip/f_skip_display.c']}, limits=['Fixed-state injection only; no cold-boot loader or media integration.', 'Placement is isolated for this diagnostic; a zero span alone is not a general lifetime proof.']), indent=2))
+    (out / 'build.json').write_text(json.dumps(dict(base=base,resident_patches=resident_patches,code_ranges=[[r[3],r[3]+r[5]] for r in rows if r[2]&4],zero_ranges=[[r[3],r[3]+r[5]] for r in rows if r[1]==8],symbols=symbols, bytes=len(image), pause_before_commit=a.pause_before_commit, display=a.display, assets=asset_hashes, sha256=hashlib.sha256(image).hexdigest(), patches=patches, source_sha256=hashlib.sha256((repo / 'driver/skip/f_skip_probe.c').read_bytes()).hexdigest(), input_state_sha256=state_sha, fixed_gp_verified=True, source_files_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [repo/'driver/skip/f_skip_probe.c',repo/'driver/skip/f_skip_display.c']}, limits=['Fixed-state injection only; no cold-boot loader or media integration.', 'Placement is isolated for this diagnostic; a zero span alone is not a general lifetime proof.']), indent=2))
     print(symbols)
 
 if __name__ == "__main__":

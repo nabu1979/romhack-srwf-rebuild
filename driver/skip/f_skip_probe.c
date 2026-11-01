@@ -19,6 +19,16 @@ struct SkipState {
 volatile struct SkipState f_skip;
 /* Private diagnostic pause, zero in the normal probe build. */
 volatile u32 f_skip_pause;
+/* Original card-info state machine: 1=info wait, 3=load-directory wait.
+ * Its asynchronous SIO transaction cannot tolerate the custom score's native
+ * voice transactions. Physical clock, IRQ observers and tick draining continue;
+ * only score progression waits. No card result, timeout or retry is rewritten. */
+volatile u32 f_card_gate[2];
+void f_card_music_step(void){
+ u32 state=M(0x80145354,u32);f_card_gate[0]++;
+ if(state==1 || state==3){f_card_gate[1]++;return;}
+ ((void(*)(void))0x80210744u)();
+}
 static int owner(void) {
  u32 i;
  if(M(0x80145418,u32)!=f_skip.depth) return 0;
