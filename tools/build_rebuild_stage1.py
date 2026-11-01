@@ -31,7 +31,8 @@ def main():
  a=ap.parse_args();root=a.workspace.resolve();base=a.baseline.resolve();out=a.out.resolve()
  if out.exists() or not out.is_relative_to(root):raise ValueError('fresh private output required')
  meta=json.loads((base/'build.json').read_text())
- if meta['resident_sha256']!='6bf1c4176fb92e3836c316dc6425ed635f6a34cf4037325b0cb0ea512c050cab':raise ValueError('exact F42 required')
+ if meta['resident_sha256'] not in ('6bf1c4176fb92e3836c316dc6425ed635f6a34cf4037325b0cb0ea512c050cab', 'e9555c27817b1e488bb49d026aecaf34bcde008d110dfcaaba373a6ec15d0509', 'b43237a44c228efa2cb70149ffaf68e438551407aabbfbc0cffd44e0f6f9cf9c'):raise ValueError('exact reviewed F42/menu50/menu52 baseline required')
+ if sha(base/'FCORE.BIN') != meta['resident_sha256']:raise ValueError('baseline core identity mismatch')
  originals=[]
  for p,h in meta['source_sha256'].items():
   src=root/p

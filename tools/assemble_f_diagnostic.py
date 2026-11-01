@@ -72,6 +72,8 @@ def main():
     profile = manifest["profile"]
     if profile not in profiles.PROFILES:
         raise ValueError("unknown diagnostic profile")
+    if profile in ("menu50-eon", "menu52-eon") and manifest.get("menu_report_sha256") != profiles.verify_menu_additions():
+        raise ValueError("menu title evidence mismatch")
     is_effect = profiles.uses_effect(profile)
     pairs = profiles.PROFILES[profile]
     effects = profiles.effect_records(profile)
@@ -80,7 +82,7 @@ def main():
         raise ValueError("build records or candidate mapping differ from reviewed profile")
     if profile != "preview7" and manifest["phrase_report_sha256"] != profiles.PHRASE_REPORT_HASH:
         raise ValueError("phrase-evidence identity mismatch")
-    if profile in ("short38-eon", "short41-eon", "short42-eon"):
+    if profile in ("short38-eon", "short41-eon", "short42-eon", "menu50-eon", "menu52-eon"):
         if args.short_report is None or digest(args.short_report.read_bytes()) != profiles.SHORT_REPORT_HASH or manifest["short_report_sha256"] != profiles.SHORT_REPORT_HASH:
             raise ValueError("short phrase report identity mismatch")
     core = (build / "FCORE.BIN").read_bytes()
