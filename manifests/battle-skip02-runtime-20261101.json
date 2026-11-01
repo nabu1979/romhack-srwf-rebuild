@@ -1,0 +1,1296 @@
+{
+  "schema": "srwf-skip02-finite-runtime-v1",
+  "date": "2026-11-01",
+  "release": "SRWF_F_SS_BATTLE_SKIP02_TRIAL01",
+  "environment": {
+    "emulator": "normal DuckStation",
+    "ram_mib": 8,
+    "cpu_percent": 100,
+    "renderer": "Software"
+  },
+  "source_commit": "613f285646b4ebf9d949c30ce097462590fb777a",
+  "core_sha256": "562b05eeb65beee35ab9e2570d07a8f93f9b594a78dbc27aafbaf49d0957a15d",
+  "raw_sha256": "8419c5bf22ea94112da74063b43c7359de998d14a465dec3a00f9c5fd8880a96",
+  "core_bytes": 3725312,
+  "wrapper_code_data_bytes": 3724,
+  "native_patch_count": 51,
+  "accepted_bgm_prefix_changed_bytes": 8,
+  "source_files_sha256": {
+    "f_skip_probe.c": "e924ed588c2fca47f10b3c6903e483826e231b648581342aedbe1c01316fff71",
+    "f_skip_display.c": "60ee7e7e497884dbc1ec818a410d084a7b02618b75a5a0b2709068f1fc0a304c",
+    "fresh_ticks.c": "e2fd8a835e230945d45f1c88a1b7f0b9ba70ec505d85886cf662d6716099064f",
+    "fresh_ticks.h": "f6e621c51cd6aa250eecc6bafaa4a20f408914522820420a734ef7262384ac18",
+    "main_ticks.h": "683b2c917b376326895754b8f8e738d88332996ea7a48a1600ed8f810ee82047",
+    "f_portrait.c": "fe5c1ea2685f66c029c4cb8f2710addc2395f3fa3c97cc98dba752bae9ac95c7"
+  },
+  "records": [
+    {
+      "state_sha256": "aa252a18e879f7bfc6573d8504cf49fd1d9299d5e07643320acfdb20ec8734c7",
+      "state_version": 92,
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "music": {
+        "ticks": 1798,
+        "source_steps": 3583,
+        "at_sample": 1321530,
+        "source_fraction": 660,
+        "event_budget": 64,
+        "record": 49,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 429,
+        "polls": 0,
+        "free_calls": 0,
+        "completed": 0,
+        "faults": 0
+      },
+      "main_ticks": {
+        "posted": 1798,
+        "taken": 1798,
+        "pending": 0,
+        "peak": 116
+      },
+      "fresh_ticks": {
+        "calls": 4580,
+        "expired_physical_ticks": 264,
+        "largest_debt": 116
+      },
+      "card_gate": {
+        "calls": 429,
+        "deferred": 0
+      },
+      "portrait": {
+        "reuse_window": 0,
+        "requests": 0,
+        "retained": 0,
+        "forwarded": 0
+      },
+      "label": "cold-title"
+    },
+    {
+      "state_sha256": "87de2ec1f4533229aead20dee5911293a6676715ba0cccd6c2ef3b86ce98c289",
+      "state_version": 92,
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "music": {
+        "ticks": 7083,
+        "source_steps": 42521,
+        "at_sample": 5206005,
+        "source_fraction": 2220,
+        "event_budget": 64,
+        "record": 38,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 5711,
+        "polls": 0,
+        "free_calls": 1,
+        "completed": 1,
+        "faults": 0
+      },
+      "main_ticks": {
+        "posted": 7083,
+        "taken": 7083,
+        "pending": 0,
+        "peak": 364
+      },
+      "fresh_ticks": {
+        "calls": 17775,
+        "expired_physical_ticks": 808,
+        "largest_debt": 364
+      },
+      "card_gate": {
+        "calls": 5165,
+        "deferred": 74
+      },
+      "portrait": {
+        "reuse_window": 0,
+        "requests": 0,
+        "retained": 0,
+        "forwarded": 0
+      },
+      "label": "cold-map"
+    },
+    {
+      "state_sha256": "aa0067d7be9002cb1a095a6b686567c5a27a1bd59ad72b5cd96ee599213a0eed",
+      "state_version": 92,
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "music": {
+        "ticks": 9058,
+        "source_steps": 60929,
+        "at_sample": 6657630,
+        "source_fraction": 4380,
+        "event_budget": 64,
+        "record": 49,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 7683,
+        "polls": 0,
+        "free_calls": 2,
+        "completed": 2,
+        "faults": 0
+      },
+      "main_ticks": {
+        "posted": 9058,
+        "taken": 9058,
+        "pending": 0,
+        "peak": 257
+      },
+      "fresh_ticks": {
+        "calls": 25255,
+        "expired_physical_ticks": 571,
+        "largest_debt": 257
+      },
+      "card_gate": {
+        "calls": 7369,
+        "deferred": 74
+      },
+      "portrait": {
+        "reuse_window": 0,
+        "requests": 0,
+        "retained": 0,
+        "forwarded": 0
+      },
+      "label": "song1"
+    },
+    {
+      "state_sha256": "1c2e7864cea7a2e39e7f536b8e650bd7f20139a0c89e8d28022bd335c08b269c",
+      "state_version": 92,
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "music": {
+        "ticks": 10695,
+        "source_steps": 74527,
+        "at_sample": 7860825,
+        "source_fraction": 1740,
+        "event_budget": 64,
+        "record": 53,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 9317,
+        "polls": 0,
+        "free_calls": 3,
+        "completed": 3,
+        "faults": 0
+      },
+      "main_ticks": {
+        "posted": 10695,
+        "taken": 10695,
+        "pending": 0,
+        "peak": 257
+      },
+      "fresh_ticks": {
+        "calls": 30062,
+        "expired_physical_ticks": 575,
+        "largest_debt": 257
+      },
+      "card_gate": {
+        "calls": 8997,
+        "deferred": 74
+      },
+      "portrait": {
+        "reuse_window": 0,
+        "requests": 0,
+        "retained": 0,
+        "forwarded": 0
+      },
+      "label": "song2"
+    },
+    {
+      "state_sha256": "3bd0de36e839338c9def4d056424d913545f3255236b33930907c13d68d3ef51",
+      "state_version": 92,
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "music": {
+        "ticks": 12146,
+        "source_steps": 86579,
+        "at_sample": 8927310,
+        "source_fraction": 3480,
+        "event_budget": 64,
+        "record": 50,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 10765,
+        "polls": 0,
+        "free_calls": 4,
+        "completed": 4,
+        "faults": 0
+      },
+      "main_ticks": {
+        "posted": 12146,
+        "taken": 12146,
+        "pending": 0,
+        "peak": 257
+      },
+      "fresh_ticks": {
+        "calls": 34380,
+        "expired_physical_ticks": 575,
+        "largest_debt": 257
+      },
+      "card_gate": {
+        "calls": 10440,
+        "deferred": 74
+      },
+      "portrait": {
+        "reuse_window": 0,
+        "requests": 0,
+        "retained": 0,
+        "forwarded": 0
+      },
+      "label": "song3"
+    },
+    {
+      "state_sha256": "eb214539feb604877f763e741c58889ff9955bf50f3d0881b277245c8b151e78",
+      "state_version": 92,
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "music": {
+        "ticks": 13690,
+        "source_steps": 99408,
+        "at_sample": 10062150,
+        "source_fraction": 3960,
+        "event_budget": 64,
+        "record": 57,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 12307,
+        "polls": 0,
+        "free_calls": 5,
+        "completed": 5,
+        "faults": 0
+      },
+      "main_ticks": {
+        "posted": 13690,
+        "taken": 13690,
+        "pending": 0,
+        "peak": 257
+      },
+      "fresh_ticks": {
+        "calls": 38977,
+        "expired_physical_ticks": 579,
+        "largest_debt": 257
+      },
+      "card_gate": {
+        "calls": 11976,
+        "deferred": 74
+      },
+      "portrait": {
+        "reuse_window": 0,
+        "requests": 0,
+        "retained": 0,
+        "forwarded": 0
+      },
+      "label": "song4"
+    },
+    {
+      "state_sha256": "fa538eb20313853f42c13b6c09332ecb6e2422bc13d2b07658cf194f01e56466",
+      "state_version": 92,
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "music": {
+        "ticks": 14787,
+        "source_steps": 108571,
+        "at_sample": 10868445,
+        "source_fraction": 1020,
+        "event_budget": 64,
+        "record": 57,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 13404,
+        "polls": 0,
+        "free_calls": 5,
+        "completed": 5,
+        "faults": 0
+      },
+      "main_ticks": {
+        "posted": 14787,
+        "taken": 14787,
+        "pending": 0,
+        "peak": 257
+      },
+      "fresh_ticks": {
+        "calls": 42107,
+        "expired_physical_ticks": 579,
+        "largest_debt": 257
+      },
+      "card_gate": {
+        "calls": 13073,
+        "deferred": 74
+      },
+      "portrait": {
+        "reuse_window": 0,
+        "requests": 0,
+        "retained": 0,
+        "forwarded": 0
+      },
+      "label": "stopped"
+    },
+    {
+      "state_sha256": "7f21251aacff688cf9401a221cd7999935573ca0ff9403a1ae18768b9d8aa42e",
+      "state_version": 92,
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "music": {
+        "ticks": 15418,
+        "source_steps": 113774,
+        "at_sample": 11332230,
+        "source_fraction": 3480,
+        "event_budget": 64,
+        "record": 57,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 14033,
+        "polls": 0,
+        "free_calls": 6,
+        "completed": 6,
+        "faults": 0
+      },
+      "main_ticks": {
+        "posted": 15418,
+        "taken": 15418,
+        "pending": 0,
+        "peak": 257
+      },
+      "fresh_ticks": {
+        "calls": 43909,
+        "expired_physical_ticks": 583,
+        "largest_debt": 257
+      },
+      "card_gate": {
+        "calls": 13696,
+        "deferred": 74
+      },
+      "portrait": {
+        "reuse_window": 0,
+        "requests": 0,
+        "retained": 0,
+        "forwarded": 0
+      },
+      "label": "restarted4"
+    },
+    {
+      "state_sha256": "68062801a87e88e758ff2efe4354bba9a7ddbc3457060004d0debe75797ae954",
+      "state_version": 92,
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "music": {
+        "ticks": 15962,
+        "source_steps": 118318,
+        "at_sample": 11732070,
+        "source_fraction": 1560,
+        "event_budget": 64,
+        "record": 57,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 14577,
+        "polls": 0,
+        "free_calls": 6,
+        "completed": 6,
+        "faults": 0
+      },
+      "main_ticks": {
+        "posted": 15962,
+        "taken": 15962,
+        "pending": 0,
+        "peak": 257
+      },
+      "fresh_ticks": {
+        "calls": 45523,
+        "expired_physical_ticks": 583,
+        "largest_debt": 257
+      },
+      "card_gate": {
+        "calls": 14240,
+        "deferred": 74
+      },
+      "portrait": {
+        "reuse_window": 0,
+        "requests": 0,
+        "retained": 0,
+        "forwarded": 0
+      },
+      "label": "audio-done"
+    }
+  ],
+  "audio": {
+    "file_sha256": "08e47e35410b5db7f939193fea3742cacef5b1a50c7de9f7b18622a52ee7919a",
+    "sample_rate": 44100,
+    "seconds": 122.84065759637188,
+    "peak_dbfs": -0.09863467763817203,
+    "clipped_samples": 0,
+    "max_adjacent_sample_delta": 0.203857421875,
+    "max_adjacent_sample_delta_at": 8.227460317460318,
+    "quiet_runs_below_minus60_dbfs": [
+      [
+        2.5,
+        3.2
+      ],
+      [
+        29.9,
+        30.5
+      ],
+      [
+        54.1,
+        54.9
+      ],
+      [
+        79.9,
+        80.5
+      ],
+      [
+        101.0,
+        108.3
+      ],
+      [
+        108.9,
+        111.4
+      ]
+    ],
+    "limits": [
+      "Whole mixed audio includes menu sound effects; no subjective listening claim or proof of absence of every transient."
+    ]
+  },
+  "prior_portrait_and_square_evidence": "portrait-reuse-20261101.json",
+  "bank_lifecycle_probe": {
+    "build": {
+      "symbols": {
+        "bank_init": 2154823680,
+        "begin": 2154823800,
+        "end": 2154824088,
+        "bank_open": 2154824284,
+        "bank_close": 2154824420,
+        "bank_open_callback": 2154824540,
+        "bank_trace_count": 2154824720,
+        "bank_trace_dropped": 2154824724,
+        "bank_trace_rows": 2154824728,
+        "_gp": 2154857456
+      },
+      "patches": [
+        [
+          2148525656,
+          "90ffbd275400b1af",
+          "00001c0800000000"
+        ],
+        [
+          2148539192,
+          "e8ffbd271000bfaf",
+          "97001c0800000000"
+        ],
+        [
+          2148538168,
+          "e8ffbd27ffff8230",
+          "b9001c0800000000"
+        ],
+        [
+          2148539244,
+          "e8ffbd271000b0af",
+          "d7001c0800000000"
+        ]
+      ],
+      "source_state_sha256": "b298f708b71ce6199c8e634088c07fdd3f0bfad152b4d7507371bd213d23d353",
+      "source_sha256": "ee50ab3abe6d46ba3edefc4e4f002536eed5b5f3cfa9144d0128e0f672b332fe",
+      "image_sha256": "89977eda713bce3b45789f9e639e0280c7bb31cf4be0ad1bfd5269cbbb2474b0"
+    },
+    "capture_sha256": "490114ca37d1f1d8431a9f1ab67c4f652137d85301a1300e2c65e07fbf78c475",
+    "bank": {
+      "pending_mask": 0,
+      "poison_mask": 3,
+      "flush_serial": 3852,
+      "polls": 0,
+      "free_calls": 1,
+      "completed": 1,
+      "faults": 0
+    },
+    "music": {
+      "ticks": 5223,
+      "source_steps": 30318,
+      "at_sample": 3838905,
+      "source_fraction": 3960,
+      "event_budget": 64,
+      "record": 17,
+      "quality": 7,
+      "initialized": 1,
+      "bound": 1,
+      "busy": 0,
+      "fault": 0
+    },
+    "trace": {
+      "count": 11,
+      "dropped": 0,
+      "rows": [
+        {
+          "kind": "close",
+          "caller": 2149676716,
+          "arguments": [
+            1,
+            0,
+            0
+          ],
+          "result": 1,
+          "completed": true,
+          "before": {
+            "vsync": 1133,
+            "active": [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "bank1_address": 95216,
+            "bank1_header": 2149188168,
+            "pending_mask": 0,
+            "faults": 0,
+            "native_bank_count": 2
+          },
+          "after": {
+            "vsync": 1133,
+            "active": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "bank1_address": 95216,
+            "bank1_header": 2149188168,
+            "pending_mask": 0,
+            "faults": 0,
+            "native_bank_count": 1
+          }
+        },
+        {
+          "kind": "open",
+          "caller": 2149676828,
+          "arguments": [
+            2149189120,
+            4294967295,
+            0
+          ],
+          "result": 1,
+          "completed": true,
+          "before": {
+            "vsync": 1137,
+            "active": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "bank1_address": 95216,
+            "bank1_header": 2149188168,
+            "pending_mask": 0,
+            "faults": 0,
+            "native_bank_count": 1
+          },
+          "after": {
+            "vsync": 1137,
+            "active": [
+              1,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "bank1_address": 95216,
+            "bank1_header": 2149189120,
+            "pending_mask": 0,
+            "faults": 0,
+            "native_bank_count": 2
+          }
+        },
+        {
+          "kind": "open_callback",
+          "caller": 2148540860,
+          "arguments": [
+            104512,
+            0,
+            1
+          ],
+          "result": 95216,
+          "completed": true,
+          "before": {
+            "vsync": 1137,
+            "active": [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "bank1_address": 95216,
+            "bank1_header": 2149189120,
+            "pending_mask": 0,
+            "faults": 0,
+            "native_bank_count": 2
+          },
+          "after": {
+            "vsync": 1137,
+            "active": [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "bank1_address": 95216,
+            "bank1_header": 2149189120,
+            "pending_mask": 0,
+            "faults": 0,
+            "native_bank_count": 2
+          }
+        },
+        {
+          "kind": "close",
+          "caller": 2149676716,
+          "arguments": [
+            1,
+            0,
+            0
+          ],
+          "result": 1,
+          "completed": true,
+          "before": {
+            "vsync": 1539,
+            "active": [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "bank1_address": 95216,
+            "bank1_header": 2149189120,
+            "pending_mask": 0,
+            "faults": 0,
+            "native_bank_count": 2
+          },
+          "after": {
+            "vsync": 1539,
+            "active": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "bank1_address": 95216,
+            "bank1_header": 2149189120,
+            "pending_mask": 0,
+            "faults": 0,
+            "native_bank_count": 1
+          }
+        },
+        {
+          "kind": "open",
+          "caller": 2149676828,
+          "arguments": [
+            2149187620,
+            4294967295,
+            0
+          ],
+          "result": 1,
+          "completed": true,
+          "before": {
+            "vsync": 1541,
+            "active": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "bank1_address": 95216,
+            "bank1_header": 2149189120,
+            "pending_mask": 0,
+            "faults": 0,
+            "native_bank_count": 1
+          },
+          "after": {
+            "vsync": 1541,
+            "active": [
+              1,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "bank1_address": 95216,
+            "bank1_header": 2149187620,
+            "pending_mask": 0,
+            "faults": 0,
+            "native_bank_count": 2
+          }
+        },
+        {
+          "kind": "open_callback",
+          "caller": 2148540860,
+          "arguments": [
+            110928,
+            0,
+            1
+          ],
+          "result": 95216,
+          "completed": true,
+          "before": {
+            "vsync": 1541,
+            "active": [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "bank1_address": 95216,
+            "bank1_header": 2149187620,
+            "pending_mask": 0,
+            "faults": 0,
+            "native_bank_count": 2
+          },
+          "after": {
+            "vsync": 1541,
+            "active": [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "bank1_address": 95216,
+            "bank1_header": 2149187620,
+            "pending_mask": 0,
+            "faults": 0,
+            "native_bank_count": 2
+          }
+        },
+        {
+          "kind": "close",
+          "caller": 2149676716,
+          "arguments": [
+            1,
+            0,
+            0
+          ],
+          "result": 1,
+          "completed": true,
+          "before": {
+            "vsync": 3740,
+            "active": [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "bank1_address": 95216,
+            "bank1_header": 2149187620,
+            "pending_mask": 2,
+            "faults": 0,
+            "native_bank_count": 2
+          },
+          "after": {
+            "vsync": 3740,
+            "active": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "bank1_address": 95216,
+            "bank1_header": 2149187620,
+            "pending_mask": 2,
+            "faults": 0,
+            "native_bank_count": 1
+          }
+        },
+        {
+          "kind": "open",
+          "caller": 2149676828,
+          "arguments": [
+            2149187620,
+            4294967295,
+            0
+          ],
+          "result": 1,
+          "completed": true,
+          "before": {
+            "vsync": 3740,
+            "active": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "bank1_address": 95216,
+            "bank1_header": 2149187620,
+            "pending_mask": 0,
+            "faults": 0,
+            "native_bank_count": 1
+          },
+          "after": {
+            "vsync": 3740,
+            "active": [
+              1,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "bank1_address": 95216,
+            "bank1_header": 2149187620,
+            "pending_mask": 0,
+            "faults": 0,
+            "native_bank_count": 2
+          }
+        },
+        {
+          "kind": "open_callback",
+          "caller": 2148540860,
+          "arguments": [
+            94448,
+            0,
+            1
+          ],
+          "result": 95216,
+          "completed": true,
+          "before": {
+            "vsync": 3740,
+            "active": [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "bank1_address": 95216,
+            "bank1_header": 2149187620,
+            "pending_mask": 0,
+            "faults": 0,
+            "native_bank_count": 2
+          },
+          "after": {
+            "vsync": 3740,
+            "active": [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "bank1_address": 95216,
+            "bank1_header": 2149187620,
+            "pending_mask": 0,
+            "faults": 0,
+            "native_bank_count": 2
+          }
+        },
+        {
+          "kind": "open",
+          "caller": 2149676828,
+          "arguments": [
+            2149269544,
+            4294967295,
+            0
+          ],
+          "result": 2,
+          "completed": true,
+          "before": {
+            "vsync": 4234,
+            "active": [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "bank1_address": 95216,
+            "bank1_header": 2149187620,
+            "pending_mask": 0,
+            "faults": 0,
+            "native_bank_count": 2
+          },
+          "after": {
+            "vsync": 4234,
+            "active": [
+              1,
+              1,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "bank1_address": 95216,
+            "bank1_header": 2149187620,
+            "pending_mask": 0,
+            "faults": 0,
+            "native_bank_count": 3
+          }
+        },
+        {
+          "kind": "open_callback",
+          "caller": 2148540860,
+          "arguments": [
+            12176,
+            0,
+            2
+          ],
+          "result": 189664,
+          "completed": true,
+          "before": {
+            "vsync": 4234,
+            "active": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "bank1_address": 95216,
+            "bank1_header": 2149187620,
+            "pending_mask": 0,
+            "faults": 0,
+            "native_bank_count": 3
+          },
+          "after": {
+            "vsync": 4234,
+            "active": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "bank1_address": 95216,
+            "bank1_header": 2149187620,
+            "pending_mask": 0,
+            "faults": 0,
+            "native_bank_count": 3
+          }
+        }
+      ]
+    },
+    "conclusion": "This single traced demo return completed without fault; neither global init nor an Open callback failure was observed. It does not reproduce or explain the prior stale-bank failure."
+  },
+  "limits": [
+    "CUE cold boot -> direct Continue -> map; separate CHD cold boot -> sound test 1/2/3/4, stop, restart.",
+    "Portrait and Square receipts inherited from authenticated state-injection runs, not a new cold-boot story traversal.",
+    "Audio statistics cannot certify absence of every audible transient.",
+    "No whole-campaign or Android acceptance."
+  ]
+}

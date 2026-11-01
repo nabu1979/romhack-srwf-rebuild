@@ -1,0 +1,66 @@
+{
+  "release": "SRWF_F_SS_BATTLE_SKIP02_TRIAL01",
+  "files": [
+    {
+      "name": "SRWF_F_SS_BATTLE_SKIP02_TRIAL01.zip.001",
+      "bytes": 94371840,
+      "sha256": "a759e39dfd828ec66ef766a6d96a339ab4c7ad32de0b2e75f1b7cb06934196de",
+      "drive_id": "1W-zrSgDosphinEDfSUsVwRg0GVYgEZOB",
+      "url": "https://drive.google.com/file/d/1W-zrSgDosphinEDfSUsVwRg0GVYgEZOB/view?usp=drivesdk"
+    },
+    {
+      "name": "SRWF_F_SS_BATTLE_SKIP02_TRIAL01.zip.002",
+      "bytes": 94371840,
+      "sha256": "db942a358816a83a27cee0ba28e19a29fc751418e3ebfe3f71ed49ff44ab8cc5",
+      "drive_id": "1bZke7qU_JmNPOoILxh1M1S8qjKkvMsKO",
+      "url": "https://drive.google.com/file/d/1bZke7qU_JmNPOoILxh1M1S8qjKkvMsKO/view?usp=drivesdk"
+    },
+    {
+      "name": "SRWF_F_SS_BATTLE_SKIP02_TRIAL01.zip.003",
+      "bytes": 94371840,
+      "sha256": "786f6be56b092007478a91168881bbb319b16d1a380f5b76557e8b38f275bf89",
+      "drive_id": "1ZJj_chCkzJXiCAWDxAn1bYTnuWRBsDbh",
+      "url": "https://drive.google.com/file/d/1ZJj_chCkzJXiCAWDxAn1bYTnuWRBsDbh/view?usp=drivesdk"
+    },
+    {
+      "name": "SRWF_F_SS_BATTLE_SKIP02_TRIAL01.zip.004",
+      "bytes": 42638148,
+      "sha256": "c498efc8d52125b5ffb2e10f1cb93d41560972a4d38f7b2a7f38b2f3cd1adf54",
+      "drive_id": "1M7kkk5vgUsAl3blEPY_b8nxzyGJVFj1O",
+      "url": "https://drive.google.com/file/d/1M7kkk5vgUsAl3blEPY_b8nxzyGJVFj1O/view?usp=drivesdk"
+    },
+    {
+      "name": "README.txt",
+      "bytes": 2689,
+      "sha256": "ad50ae17f64dbd3c4f0ff7a9996c0429683b8ccaa080568171f4759e30c6e286",
+      "drive_id": "1y1xIdj0Nyc_eC4Y_PFkDW_QbEGW5ZoTf",
+      "url": "https://drive.google.com/file/d/1y1xIdj0Nyc_eC4Y_PFkDW_QbEGW5ZoTf/view?usp=drivesdk"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 501,
+      "sha256": "8cf0c491198002613cef9fc1b6a9deeb98a0170a3e64becf202c857f577d5427",
+      "drive_id": "1qaUTK5N5KiPHqiERhndwgOI7mI95WuYo",
+      "url": "https://drive.google.com/file/d/1qaUTK5N5KiPHqiERhndwgOI7mI95WuYo/view?usp=drivesdk"
+    }
+  ],
+  "folder_id": "1vzx6RK1c7WE_yE_h84B9dSVuygOFiuLR",
+  "folder_url": "https://drive.google.com/drive/folders/1vzx6RK1c7WE_yE_h84B9dSVuygOFiuLR",
+  "parent_folder_id": "1hAWYu3fKoarjhxe4nhbB4DJm8jvRSer0",
+  "chd_sha256": "151b19c152a22cdf15700f0ed9046a361c25e91e0e8f6d461e69115fe9fb4af5",
+  "chd_bytes": 325753464,
+  "raw_sha256": "8419c5bf22ea94112da74063b43c7359de998d14a465dec3a00f9c5fd8880a96",
+  "raw_bytes": 536406528,
+  "combined_core_sha256": "562b05eeb65beee35ab9e2570d07a8f93f9b594a78dbc27aafbaf49d0957a15d",
+  "wrapper_sha256": "5cab856cd2b4a27e313dc8c523d5722a55e3b8cf4b3b2ab5d33bcb5e0fb2a55c",
+  "runtime_manifest": "battle-skip02-runtime-20261101.json",
+  "source_commit": "613f285646b4ebf9d949c30ce097462590fb777a",
+  "verify": "chdman raw and overall SHA1 passed; extracted BIN SHA256 equals generated raw; ZIP extracted CHD SHA256 equals original CHD",
+  "drive_readback": "All six names, sizes and parent IDs match. Adapter did not return remote checksum.",
+  "limits": [
+    "Finite trial, not whole-campaign acceptance",
+    "Android extraction/operation not executed here",
+    "Old emulator states restore old resident code; cold boot and use game memory-card saves",
+    "Whole scene wait time and previously observed demo-return stale bank remain unresolved"
+  ]
+}

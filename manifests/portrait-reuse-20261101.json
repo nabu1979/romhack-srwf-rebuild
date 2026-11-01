@@ -1,7 +1,7 @@
 {
   "schema": "srwf-portrait-reuse-investigation-v1",
   "date": "2026-11-01",
-  "status": "opt-in candidate; no new CHD or Drive release",
+  "status": "fixed-state portrait candidate subsequently shipped in BATTLE_SKIP02; see battle-skip02-runtime-20261101.json",
   "affected_release": "SRWF_F_SS_BATTLE_SKIP01_TRIAL01",
   "release_core_sha256": "6a72417f42f8cfd0ea21c9d3c2b331e3cda8d763e4474957920f97a5e76a819a",
   "inputs": [
@@ -846,5 +846,6 @@
     "Independent original-PS cold-boot comparison: origin of the condition is not established",
     "Transition waits and demo/title/Continue stale-bank case remain separate"
   ],
-  "privacy": "No original media, state, image, raw RAM or dialogue text is included."
+  "privacy": "No original media, state, image, raw RAM or dialogue text is included.",
+  "subsequent_release_manifest": "battle-skip02-trial01-drive.json"
 }

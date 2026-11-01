@@ -1,6 +1,6 @@
 # BATTLE_SKIP01：会話中の顔が白くなる経路と修正候補
 
-2026-11-01。本人の「1が直前、2が非表示」の2ステートを照合し、**1から会話を2回送るだけで上段の顔欠落を再現した。再利用時の不正な再展開を防ぐ候補を実装し、同じ位置で顔が残ることを確認した。** 新CHDは未配布。識別情報と数値は[manifest](../manifests/portrait-reuse-20261101.json)。
+2026-11-01。本人の「1が直前、2が非表示」の2ステートを照合し、**1から会話を2回送るだけで上段の顔欠落を再現した。再利用時の不正な再展開を防ぐ候補を実装し、同じ位置で顔が残ることを確認した。** 後続の[BATTLE_SKIP02](F_BATTLE_SKIP02.md)でこの候補を配布。以下の顔確認はステートコピーによる固定試験。識別情報と数値は[manifest](../manifests/portrait-reuse-20261101.json)。
 
 ## 保存された状態で確認できること
 
@@ -38,7 +38,7 @@
 - 別の自軍移動後の最終確認から□戦闘を実行。受付・省略・計算・確定各1回、結果表示phase7、176 tick、表示fault0、BGM record14 bound1／fault0。
 - 実行後の候補residentコード、全51 native hook、resident call gateを照合。C/UBSanで再利用・新規・閉じたwindow・sentinel・要求入替え・記録の一回消費を検査。既存skip／fresh-tickのC/UBSan、Python契約3検査も通過。新optionを付けないbuildでは、component・combined core・wrapperが配布済みBATTLE_SKIP01とbyte一致した。
 
-**未完了：候補媒体のcold boot、Androidでの本人確認、別の会話形式・新表情・長時間、fresh-tickを含むフェード／停止異音の回帰確認。** 場面切替の全待機時間、デモ経由再開のbank待ちは別の残件。顔欠落の修正確認を、3症状全部の解決や新CHDの配布完了へ拡張しない。
+**後続のBATTLE_SKIP02で通常起動と有限の曲切替・停止録音を確認。未完了：Androidでの本人確認、別の会話形式・新表情・長時間、全ての停止異音の聴感判定。** 場面切替の全待機時間、デモ経由再開のbank待ちは別の残件。顔欠落の修正確認を、3症状全部の解決へ拡張しない。
 
 ## 再現手順
 
@@ -67,4 +67,4 @@ python tools/prepare_f_portrait_candidate.py --state "$PRIVATE/SRWFMODEXE_1.sav"
   --music-build "$STAGE22_CORE/build.json" --out "$PRIVATE/portrait-input.sav"
 ```
 
-`prepare_f_portrait_candidate.py` はhashを固定した直前状態のみを対象とし、BGMの実行中データを保持してidleのskip componentと宣言済みhookを入れ替える。公開手順で試験に用いたcandidate input.savをbyte一致で再生成した。旧ステートを新CHDへ読み込むだけではresidentが旧版へ戻るため、媒体試験の代わりにはならない。次の配布は従来どおりDrive経由のAndroid対応分割ZIPとする。
+`prepare_f_portrait_candidate.py` はhashを固定した直前状態のみを対象とし、BGMの実行中データを保持してidleのskip componentと宣言済みhookを入れ替える。公開手順で試験に用いたcandidate input.savをbyte一致で再生成した。旧ステートを新CHDへ読み込むだけではresidentが旧版へ戻るため、媒体試験の代わりにはならない。後続の配布はBATTLE_SKIP02のDrive上4分割ZIP。
