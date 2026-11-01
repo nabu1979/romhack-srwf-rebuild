@@ -1,0 +1,74 @@
+[
+  {
+    "state_sha256": "1aa5e8646fb27a4b79350b919a66cb093c176f49bb934903b363a77e46c35e04",
+    "core_sha256": "181524b3180e08de35c7d69dab33e87855856e1e84f318b477d6978df9b023c1",
+    "build_sha256": "9d3f52d0c2c87b6abe96587c68c310a26fd185660d3135be21b6d797c46aee12",
+    "player": {
+      "ticks": 6015,
+      "source_steps": 38687,
+      "at_sample": 4421025,
+      "source_fraction": 3840,
+      "event_budget": 64,
+      "record": 5,
+      "quality": 7,
+      "initialized": 1,
+      "bound": 1,
+      "busy": 0,
+      "fault": 0
+    },
+    "trial_fault": 0,
+    "allocation": {
+      "calls": 2148,
+      "fallbacks": 0,
+      "recovered": 0,
+      "failures": 0
+    },
+    "main_ticks": {
+      "posted": 6015,
+      "taken": 6015,
+      "pending": 0,
+      "max_pending_since_boot": 146
+    },
+    "limits": [
+      "Allocation counters are cumulative across songs, not a count of lost held notes.",
+      "A bounded fallback may steal a held voice at full capacity; zero faults is not fidelity acceptance."
+    ],
+    "sound_test": 10
+  },
+  {
+    "state_sha256": "9441ae70048c0d600f968a7dc4d737f5a4f1200d6cae3b26d289178e5b593308",
+    "core_sha256": "181524b3180e08de35c7d69dab33e87855856e1e84f318b477d6978df9b023c1",
+    "build_sha256": "9d3f52d0c2c87b6abe96587c68c310a26fd185660d3135be21b6d797c46aee12",
+    "player": {
+      "ticks": 7619,
+      "source_steps": 52043,
+      "at_sample": 5599965,
+      "source_fraction": 60,
+      "event_budget": 64,
+      "record": 36,
+      "quality": 7,
+      "initialized": 1,
+      "bound": 1,
+      "busy": 0,
+      "fault": 0
+    },
+    "trial_fault": 0,
+    "allocation": {
+      "calls": 3065,
+      "fallbacks": 0,
+      "recovered": 0,
+      "failures": 0
+    },
+    "main_ticks": {
+      "posted": 7619,
+      "taken": 7619,
+      "pending": 0,
+      "max_pending_since_boot": 146
+    },
+    "limits": [
+      "Allocation counters are cumulative across songs, not a count of lost held notes.",
+      "A bounded fallback may steal a held voice at full capacity; zero faults is not fidelity acceptance."
+    ],
+    "sound_test": 37
+  }
+]

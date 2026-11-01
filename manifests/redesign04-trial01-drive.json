@@ -1,0 +1,85 @@
+{
+  "raw_sha256": "3dabe8170b83a0254909d50ccbb5e100f4312b0a6c011a9118e12937dac0bece",
+  "chd_sha256": "6aea11b4d932a487ea0bd406bd05f0bd21da9de1f067d0f99da4e92628e15f17",
+  "extracted_raw_matches": true,
+  "chd_bytes": 326124551,
+  "split_zip_test_passed": true,
+  "split_zip_extracted_chd_sha256": "6aea11b4d932a487ea0bd406bd05f0bd21da9de1f067d0f99da4e92628e15f17",
+  "parts": [
+    {
+      "name": "SRWF_F_SS_REDESIGN04_TRIAL01.zip.001",
+      "bytes": 94371840,
+      "sha256": "28647cd9a415ad009bc7dd598c5897e33d5f1241873ca51d1d27402bc4ce7f83"
+    },
+    {
+      "name": "SRWF_F_SS_REDESIGN04_TRIAL01.zip.002",
+      "bytes": 94371840,
+      "sha256": "ba8eabc49c85f782b6f68d68f4e219b472afbe56975f57e5b9bf91e420ef865b"
+    },
+    {
+      "name": "SRWF_F_SS_REDESIGN04_TRIAL01.zip.003",
+      "bytes": 94371840,
+      "sha256": "8e7a6703ab9df92fd61902a044b61a06b33af4b9323e97f2e084c39b0257d73f"
+    },
+    {
+      "name": "SRWF_F_SS_REDESIGN04_TRIAL01.zip.004",
+      "bytes": 43010777,
+      "sha256": "bbdc0e193d00529115d061d0785b30002f6b124561b4d577df571a3dd4afe960"
+    }
+  ],
+  "release": "SRWF_F_SS_REDESIGN04_TRIAL01",
+  "source_commit": "713549b419c52da8ef27de99ad14f7bc979b2a25",
+  "folder_url": "https://drive.google.com/drive/folders/171sCaeqQ1IEz8fc0P5Cz3Ibtbs1UQaVX",
+  "core_sha256": "181524b3180e08de35c7d69dab33e87855856e1e84f318b477d6978df9b023c1",
+  "build_sha256": "9d3f52d0c2c87b6abe96587c68c310a26fd185660d3135be21b6d797c46aee12",
+  "files": [
+    {
+      "name": "SRWF_F_SS_REDESIGN04_TRIAL01.zip.001",
+      "bytes": 94371840,
+      "sha256": "28647cd9a415ad009bc7dd598c5897e33d5f1241873ca51d1d27402bc4ce7f83",
+      "drive_id": "1O94JA_BcMh2HXD7isjX6f2_I3G0M5elp",
+      "url": "https://drive.google.com/file/d/1O94JA_BcMh2HXD7isjX6f2_I3G0M5elp/view?usp=drivesdk"
+    },
+    {
+      "name": "SRWF_F_SS_REDESIGN04_TRIAL01.zip.002",
+      "bytes": 94371840,
+      "sha256": "ba8eabc49c85f782b6f68d68f4e219b472afbe56975f57e5b9bf91e420ef865b",
+      "drive_id": "14hEgN0pnRHXqiuyXHjrE97ZChMtQkHyo",
+      "url": "https://drive.google.com/file/d/14hEgN0pnRHXqiuyXHjrE97ZChMtQkHyo/view?usp=drivesdk"
+    },
+    {
+      "name": "SRWF_F_SS_REDESIGN04_TRIAL01.zip.003",
+      "bytes": 94371840,
+      "sha256": "8e7a6703ab9df92fd61902a044b61a06b33af4b9323e97f2e084c39b0257d73f",
+      "drive_id": "19BOMdWx7-B4Hpf7f8bBuJddhHZID5Ap5",
+      "url": "https://drive.google.com/file/d/19BOMdWx7-B4Hpf7f8bBuJddhHZID5Ap5/view?usp=drivesdk"
+    },
+    {
+      "name": "SRWF_F_SS_REDESIGN04_TRIAL01.zip.004",
+      "bytes": 43010777,
+      "sha256": "bbdc0e193d00529115d061d0785b30002f6b124561b4d577df571a3dd4afe960",
+      "drive_id": "1pNrds2RFABXx6qRxL_vDsQv5yBI97uYA",
+      "url": "https://drive.google.com/file/d/1pNrds2RFABXx6qRxL_vDsQv5yBI97uYA/view?usp=drivesdk"
+    },
+    {
+      "name": "README.txt",
+      "bytes": 1185,
+      "sha256": "e913c595c9bc63e7afd5ba38875999e466b411657bd3c918c324246150a38673",
+      "drive_id": "1-etXq1bVCORspSzZWMUPxwHO7F1-vQ9N",
+      "url": "https://drive.google.com/file/d/1-etXq1bVCORspSzZWMUPxwHO7F1-vQ9N/view?usp=drivesdk"
+    },
+    {
+      "name": "SHA256.txt",
+      "bytes": 99,
+      "sha256": "9296deb8b686c3e51a49ce43cd89d5221ccb6fb02c99be9368d3a69594e2b1bf",
+      "drive_id": "142TeWL_0a0zH7Y2bsLPJYsuhGsdg0Wmt",
+      "url": "https://drive.google.com/file/d/142TeWL_0a0zH7Y2bsLPJYsuhGsdg0Wmt/view?usp=drivesdk"
+    }
+  ],
+  "limits": [
+    "Drive name, size and parent verified; connector omitted requested MD5. Remote bytes were not redownloaded.",
+    "42 converted /18 native routes unchanged. No20 voice balance and SS DSP differences remain.",
+    "Cold boot new CHD; old-version states must not be used.",
+    "Local CHD verify, raw extract identity and split ZIP streamed CHD identity passed."
+  ]
+}

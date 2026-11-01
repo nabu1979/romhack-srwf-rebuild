@@ -106,6 +106,8 @@ SSの6〜16秒に比較区間を揃えると、stage10→16の包絡相関は0.6
 
 stage18のNo.37はsource tick20940で14層すべてlive、欠落0。[状態](../manifests/no37-stage18-gates-20261101.json)。stage16の保存tick22000とは異なるため、同じ瞬間の介入比較ではない。SS6〜16秒に揃えた音声比較では包絡相関0.5529→0.7770、クロマ0.9070→0.9167、PS RMS0.01947→0.02238へ改善した。[比較](../manifests/no37-stage18-matched-audio-20261101.json)。SS RMS0.05368との差は残り、DSP／ミックスの課題や聴感の受入を完了扱いにしない。最初のNo.37操作は自動操作ツールの30秒timeout（選曲27回と20秒録音を合算）で中断し、次の操作試行はX接続番号の誤りを修正した。採用録音は同一stage18の保存から再開し、record36を検査した03:08:24のPCMだけ。これら操作失敗をゲームフリーズとして数えない。
 
+No.20冒頭のSPU左右volume4781は、元TL21の計算とゲーム指定master88から整数演算で完全に再現した。source envelope／effect前のdirect gain比は約−3.121dBで、曲全体に適用されるmasterに対応する。[入力hashと式](../manifests/no20-direct-level-20261101.json)。MIPS-Iで `offsetof(struct lp2_player, base.profile.master_left/right)` を測定し4828/4830、同版stateから88/88を読んだ。これは音声だけに余分な減衰を掛けた証拠ではなく、主観的な小ささ全体の説明でもない。stage18の連続19→20録音もSS先頭10秒のRMS0.12684に対してPS0.09299、包絡0.98745／クロマ0.90260で、冒頭音声が直ったとは主張しない。[stage18比較](../manifests/no20-stage18-audio-20261101.json)。
+
 ## 完了へ向けた残件
 
 1. CD読込み対策はstage13で19→20・全60項目の有限確認を通過。通常戦闘・長時間へ確認範囲を広げる。
@@ -115,3 +117,9 @@ stage18のNo.37はsource tick20940で14層すべてlive、欠落0。[状態](../
 5. [REDESIGN03_TRIAL01](../manifests/redesign03-trial01-drive.json)のCHD検証、raw復元一致、4分割ZIPからのCHD hash一致を確認しDriveへ配置済み。曲素材は変更していない。
 
 無音・停止異音についての本人確認を全曲・全戦闘の合格へ拡張しない。旧Preview08の同一ソース復元は未達だが、再構成版を作業対象として進めており、旧版の捜索を作業停止理由にしない。
+
+## REDESIGN04として配布
+
+stage18を[REDESIGN04_TRIAL01](../manifests/redesign04-trial01-drive.json)としてDriveへ配置した。全60項目の連続選曲で要求11822回、fallback0、割当失敗0、観測待ち・fault0。No.20/37は20秒、その他は4秒後の到達確認。No.37の連続選曲後tick21870も8層すべてliveだった。[状態](../manifests/no37-stage18-catalog-gates-20261101.json)／[同じSS区間の録音比較](../manifests/no37-stage18-catalog-audio-20261101.json)。戦闘デモ4時点で進行・表示速度100%と演奏待ち0を確認。通常campaignの受入とは分ける。
+
+発音診断の再現は `tools/inspect_f_voice_allocation.py --state <sav> --core <FCORE.bound.BIN> --build <build.json> --core-sha256 <hash> --build-sha256 <hash> --out <new.json>`。既存のコード窓とSPU schema検査を通した後、build symbolに対応するcounterだけを読む。原RAM・音源は公開出力しない。

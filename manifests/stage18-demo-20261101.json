@@ -1,0 +1,159 @@
+{
+  "status": "FINITE_ATTRACT_BATTLES_NOT_NORMAL_CAMPAIGN_ACCEPTANCE",
+  "rows": [
+    {
+      "state_sha256": "de5a5b7d0fe371de0165e9d2a8278d6443550c66bd499cf6206ef31cf2f9f076",
+      "core_sha256": "181524b3180e08de35c7d69dab33e87855856e1e84f318b477d6978df9b023c1",
+      "build_sha256": "9d3f52d0c2c87b6abe96587c68c310a26fd185660d3135be21b6d797c46aee12",
+      "player": {
+        "ticks": 5700,
+        "source_steps": 36106,
+        "at_sample": 4189500,
+        "source_fraction": 4620,
+        "event_budget": 64,
+        "record": 17,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 3409,
+        "fallbacks": 0,
+        "recovered": 0,
+        "failures": 0
+      },
+      "main_ticks": {
+        "posted": 5700,
+        "taken": 5700,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "limits": [
+        "Allocation counters are cumulative across songs, not a count of lost held notes.",
+        "A bounded fallback may steal a held voice at full capacity; zero faults is not fidelity acceptance."
+      ],
+      "observation": 2
+    },
+    {
+      "state_sha256": "3a73c7447c217cdf0cd4a76849d4d74cd33d8d867d452662c520025202b7ba9c",
+      "core_sha256": "181524b3180e08de35c7d69dab33e87855856e1e84f318b477d6978df9b023c1",
+      "build_sha256": "9d3f52d0c2c87b6abe96587c68c310a26fd185660d3135be21b6d797c46aee12",
+      "player": {
+        "ticks": 7555,
+        "source_steps": 51600,
+        "at_sample": 5552925,
+        "source_fraction": 1800,
+        "event_budget": 64,
+        "record": 17,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 5292,
+        "fallbacks": 0,
+        "recovered": 0,
+        "failures": 0
+      },
+      "main_ticks": {
+        "posted": 7555,
+        "taken": 7555,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "limits": [
+        "Allocation counters are cumulative across songs, not a count of lost held notes.",
+        "A bounded fallback may steal a held voice at full capacity; zero faults is not fidelity acceptance."
+      ],
+      "observation": 3
+    },
+    {
+      "state_sha256": "69a247c1a671b4547a80ef8152b3b5eac2c6e7a8f868ff38fa575d719654d594",
+      "core_sha256": "181524b3180e08de35c7d69dab33e87855856e1e84f318b477d6978df9b023c1",
+      "build_sha256": "9d3f52d0c2c87b6abe96587c68c310a26fd185660d3135be21b6d797c46aee12",
+      "player": {
+        "ticks": 9411,
+        "source_steps": 67093,
+        "at_sample": 6917085,
+        "source_fraction": 840,
+        "event_budget": 64,
+        "record": 17,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 1,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 7156,
+        "fallbacks": 0,
+        "recovered": 0,
+        "failures": 0
+      },
+      "main_ticks": {
+        "posted": 9411,
+        "taken": 9411,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "limits": [
+        "Allocation counters are cumulative across songs, not a count of lost held notes.",
+        "A bounded fallback may steal a held voice at full capacity; zero faults is not fidelity acceptance."
+      ],
+      "observation": 4
+    },
+    {
+      "state_sha256": "37814702a57297f9b9d84e9c20170ef1fab07c9b734f56b90a14ebe8bd51ff3a",
+      "core_sha256": "181524b3180e08de35c7d69dab33e87855856e1e84f318b477d6978df9b023c1",
+      "build_sha256": "9d3f52d0c2c87b6abe96587c68c310a26fd185660d3135be21b6d797c46aee12",
+      "player": {
+        "ticks": 11266,
+        "source_steps": 69716,
+        "at_sample": 8280510,
+        "source_fraction": 2220,
+        "event_budget": 64,
+        "record": 17,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 0,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 7526,
+        "fallbacks": 0,
+        "recovered": 0,
+        "failures": 0
+      },
+      "main_ticks": {
+        "posted": 11266,
+        "taken": 11266,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "limits": [
+        "Allocation counters are cumulative across songs, not a count of lost held notes.",
+        "A bounded fallback may steal a held voice at full capacity; zero faults is not fidelity acceptance."
+      ],
+      "observation": 5
+    }
+  ],
+  "visual_progress": [
+    "Getter1 damage reaction",
+    "GetterDragon ShineSpark",
+    "transition black",
+    "Dom attack dialogue against Gundam"
+  ],
+  "observed_speed_percent": 100,
+  "limits": [
+    "Observed scene progression and counters, not frame-time profiling or every SE/voice combination."
+  ]
+}

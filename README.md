@@ -6,6 +6,8 @@ PS1版『スーパーロボット大戦F』『スーパーロボット大戦F完
 
 **次担当の入口：[Codex引継ぎ](docs/CODEX_HANDOFF.md)**。配布物、ソースの復元範囲、再現手順、未完了項目をまとめている。
 
+**最新試聴版：[REDESIGN04_TRIAL01（Drive）](https://drive.google.com/drive/folders/171sCaeqQ1IEz8fc0P5Cz3Ibtbs1UQaVX)**。No.10・37の発音欠落対策とNo.10の再変換を含む。42変換／18原版のまま。全60項目の連続選曲と戦闘デモを有限確認し、全曲対応・音質受入は継続中。[識別情報](manifests/redesign04-trial01-drive.json)／[現在地](docs/MUSIC_STATUS.md)。
+
 ## 対象・入力・現在地
 
 - **改修対象**：PS1版『スーパーロボット大戦F』と『F完結編』。

@@ -1,0 +1,29 @@
+{
+  "status": "NO20_DIRECT_GAIN_EXPLAINS_REGISTER_LEVEL_NOT_FULL_MIX",
+  "state_sha256": "b9dc13fcda35ecce113606a5c5808374c488e534819efebd1bab5e07ece3c4c7",
+  "core_sha256": "7084ea243b804d1049a12f0f7172e748c5e7ba8167630d68f16566941492501f",
+  "build_sha256": "b0b179eea870cf4ad41882ad74b993b282ef3c6a249811fcf3c25a4db2016c44",
+  "master_lr": [
+    88,
+    88
+  ],
+  "master_offsets": [
+    4828,
+    4830
+  ],
+  "source_total_level": 21,
+  "source_pre_envelope_direct_gain": 0.41796875,
+  "expected_ps_volume_register": 4781,
+  "observed_ps_volume_register_lr": [
+    4781,
+    4781
+  ],
+  "ps_static_voice_gain": 0.29180908203125,
+  "ps_over_ss_direct_gain_db": -3.1209001594661485,
+  "formula": "tl=21 -> a=84; SS attenuation=((84&63)^127)/2**((84>>6)+7)=107/256. PS gain=(((107<<14)//127)>>1); volume=gain*88//127=4781; static SPU gain=4781/16384.",
+  "limits": [
+    "Source envelope, main output volume, effects and other voices are not included in this direct-gain calculation.",
+    "Master 88 is the game-selected BGM gain shared by the song, not evidence of a voice-only attenuation bug.",
+    "This explains the measured volume register, not the full subjective opening-voice difference."
+  ]
+}

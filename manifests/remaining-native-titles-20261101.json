@@ -1,0 +1,66 @@
+{
+  "status": "PS_DISPLAYED_TITLES_NOT_SS_CORRESPONDENCE",
+  "method": "Visual transcription from the state-verified stage13 catalog screenshots.",
+  "rows": [
+    {
+      "sound_test": 2,
+      "displayed_title": "作戦立てる？",
+      "screenshot_sha256": "d2e2f0324214834d2350afe5618625a2fd04d490f6f6c24c529eff4f6473e3a9"
+    },
+    {
+      "sound_test": 5,
+      "displayed_title": "颯爽たるシャア",
+      "screenshot_sha256": "d4b412081c985dc3f9632550650b722bb455cb90d6f34a4fd2872c9c795d1498"
+    },
+    {
+      "sound_test": 6,
+      "displayed_title": "モビルスーツ戦～敵機襲来",
+      "screenshot_sha256": "0c766b1c35313316d74fc627a3a421a7018f10d69ed5ce36e97e42b5f0b1564a"
+    },
+    {
+      "sound_test": 7,
+      "displayed_title": "サイレントヴォイス",
+      "screenshot_sha256": "b6c321ffc94a1ef7c615053fe5d58bad152e598fe6011324b1c0f467c7f54fdf"
+    },
+    {
+      "sound_test": 9,
+      "displayed_title": "エルガイム ～TIME FOR LGAIM～",
+      "screenshot_sha256": "6d7ed1a87e1fdbfd67de76faab35bdea49a95d18c3c21e08ad7e1bd69d674686"
+    },
+    {
+      "sound_test": 12,
+      "displayed_title": "Ｚガンダム",
+      "screenshot_sha256": "a5a1d1ee4ec24c3cf149baff3836912adb9b221265dbf22e3a63a89fdf4912fb"
+    },
+    {
+      "sound_test": 30,
+      "displayed_title": "トップをねらえ！ ～FLY HIGH～",
+      "screenshot_sha256": "fd9056af1699ca46bb025e703f6bcc80d92d7e8efb23b2ba41fb0908374b8c81"
+    },
+    {
+      "sound_test": 33,
+      "displayed_title": "VIOLENT BATTLE",
+      "screenshot_sha256": "94e533d5de88df146722b0e01b506e55c89b296c4576a485742101a0ecddbaa4"
+    },
+    {
+      "sound_test": 35,
+      "displayed_title": "熱風！ 疾風！ サイバスター",
+      "screenshot_sha256": "4343196a93dc4d6dc7db3b0138c4a97a5154fdf0997a8a51179bc6502f1b455d"
+    },
+    {
+      "sound_test": 44,
+      "displayed_title": "ジェノサイドマシーン",
+      "screenshot_sha256": "d46df1069cd1aee99a5ab9e92cf0310764033134b0b7d226f5ec87f4851788f6"
+    },
+    {
+      "sound_test": 45,
+      "displayed_title": "ハートフルメカニック",
+      "screenshot_sha256": "d904853ba47bb6cc048aaef7107f8b29a79f9cb53673f5f5ae31f360aa94b6d2"
+    },
+    {
+      "sound_test": 50,
+      "displayed_title": "サブタイトル",
+      "screenshot_sha256": "471c9da208f62ee4cb98a53d9e69bb12eafad6fc11017e7b113149a3f2072601"
+    }
+  ]
+}
