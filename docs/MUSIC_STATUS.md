@@ -2,6 +2,14 @@
 
 更新：2026-10-31。このページを現状の入口とする。固定チェックポイント内の記述・数値はその時点の証拠であり、現状の判定とは分ける。
 
+## No.10・20・37の再変換調査
+
+本人からNo.20冒頭音声が小さい、No.37が別曲のように聞こえるとの追加報告。対象はNo.10=PS5→SS5、No.20=PS16→SS16、No.37=PS32→SS36。3曲とも元SS BGMとdriverのhashを検査し、音声cacheを使わず再変換した。曲別post_sample_transformは未使用。共通のvelocity/envelope/LFO処理は維持した。
+
+3曲ともsamples.adpcm、first/steady譜面、音色profile、VAB、mapping等18ファイルが現行canonical素材とbyte一致。差はcompile-report.jsonだけ。従って単純なcache除去・再変換だけでは音は変わらず、この3曲の変換経路に専用の後加工は確認できなかった。共通変換処理・実行時補正の正しさを証明する結果ではない。No.20冒頭音声の音量比は未特定。No.37の対応は短い音符列の照合で採った候補であり、原曲同定から再確認する。修正版CHDはまだ生成していない。
+
+[再変換結果](../manifests/song-reconversion-20261101.json)。再現は `tools/reconvert_reported_songs.py --workspace <復元workspace> --cache <現行canonical/cache> --out <新しい非公開ディレクトリ>`。原音・生成素材は非公開領域に保持する。
+
 ## 2026-11-01 本人確認と次の作業
 
 本人はREDESIGN02について、数曲切替後の無音と停止・fade時の異音の両方が直ったと確認。その後、順番に試聴してNo.20で止まった状態を受領。これは別件として調べる。前件の改善確認を取り消さず、全切替の合格にも拡大しない。
