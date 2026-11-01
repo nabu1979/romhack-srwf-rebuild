@@ -1,0 +1,101 @@
+{
+  "state_sha256": "f24cd995908f5861afc333598eef5ebdafdcb0100523a73d00a25ddc79ceac4c",
+  "version": 82,
+  "core_sha256": "7084ea243b804d1049a12f0f7172e748c5e7ba8167630d68f16566941492501f",
+  "player": {
+    "ticks": 24190,
+    "source_steps": 147158,
+    "at_sample": 17779650,
+    "source_fraction": 3660,
+    "event_budget": 64,
+    "record": 15,
+    "quality": 7,
+    "initialized": 1,
+    "bound": 1,
+    "busy": 0,
+    "fault": 0
+  },
+  "bank": {
+    "pending_mask": 0,
+    "poison_mask": 3,
+    "flush_serial": 17676,
+    "polls": 0,
+    "free_calls": 13,
+    "completed": 13,
+    "faults": 0,
+    "producer_fault": 0
+  },
+  "native": {
+    "queue_count": 3,
+    "load_stage": 1,
+    "bgm_state": 129,
+    "load_handle": 6,
+    "vsync": 24363,
+    "read_started": 23546,
+    "load_slot_state": 135
+  },
+  "trial_fault": 0,
+  "main_frames": 19458,
+  "cpu": {
+    "pc": 2148550032,
+    "epc": 3217042280,
+    "status": 1073742852,
+    "cause": 1024
+  },
+  "limits": [
+    "One snapshot identifies state, not permanent non-progress or root cause.",
+    "Five code windows match; not full media or RAM integrity.",
+    "CPU interrupt-time PC and cumulative counters are not a timing profile."
+  ],
+  "resumed_observation": {
+    "state_sha256": "d48c6741e0ea554e00adcfaf991ea51c04c36956f9c5787ed7e066b708b2b282",
+    "version": 92,
+    "core_sha256": "7084ea243b804d1049a12f0f7172e748c5e7ba8167630d68f16566941492501f",
+    "player": {
+      "ticks": 24794,
+      "source_steps": 152203,
+      "at_sample": 18223590,
+      "source_fraction": 2460,
+      "event_budget": 64,
+      "record": 15,
+      "quality": 7,
+      "initialized": 1,
+      "bound": 1,
+      "busy": 0,
+      "fault": 0
+    },
+    "bank": {
+      "pending_mask": 0,
+      "poison_mask": 3,
+      "flush_serial": 18280,
+      "polls": 0,
+      "free_calls": 13,
+      "completed": 13,
+      "faults": 0,
+      "producer_fault": 0
+    },
+    "native": {
+      "queue_count": 3,
+      "load_stage": 1,
+      "bgm_state": 129,
+      "load_handle": 6,
+      "vsync": 24967,
+      "read_started": 24765,
+      "load_slot_state": 135
+    },
+    "trial_fault": 0,
+    "main_frames": 19644,
+    "cpu": {
+      "pc": 2147929236,
+      "epc": 2148595360,
+      "status": 1073742849,
+      "cause": 1056
+    },
+    "limits": [
+      "One snapshot identifies state, not permanent non-progress or root cause.",
+      "Five code windows match; not full media or RAM integrity.",
+      "CPU interrupt-time PC and cumulative counters are not a timing profile."
+    ]
+  },
+  "finding": "After resume VSync +604, MAIN +186, source steps +5045; load still stage1/slot0x87. read_started changed, consistent with renewed read attempts; exact retry cause not established."
+}
