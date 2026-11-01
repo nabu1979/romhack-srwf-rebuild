@@ -1,0 +1,811 @@
+{
+  "schema": "srwf-battle-skip-display-probe-v1",
+  "date": "2026-11-01",
+  "baseline": "REDESIGN05",
+  "environment": "Unmodified DuckStation, 8MiB RAM, CPU100%",
+  "cases": {
+    "moved_with_display": {
+      "build": {
+        "symbols": {
+          "f_skip_player": 2154823680,
+          "owner": 2154824176,
+          "f_skip_enemy": 2154824332,
+          "f_skip_condition": 2154824900,
+          "f_skip_calculation": 2154825800,
+          "snapshot": 2154825904,
+          "f_skip_commit": 2154826320,
+          "commit_owner": 2154829028,
+          "preflight": 2154829232,
+          "lease_globals": 2154829564,
+          "start_side": 2154829860,
+          "enqueue": 2154830068,
+          "leases": 2154830232,
+          "f_skip": 2154830320,
+          "f_skip_pause": 2154830420,
+          "f_display": 2154830424,
+          "f_skip_trace": 2154834516,
+          "_gp": 2154863056
+        },
+        "bytes": 37646,
+        "pause_before_commit": false,
+        "display": true,
+        "assets": {
+          "script": "7d3d06526bb6d72e379249f1818ff722dfb03f245b6888eb6cfd32d7a1355a80",
+          "metadata": "97cf3ed6c712958f6ec3ed1126f54d04b218e93f7cbd5b5baa8b285b8893ab7b"
+        },
+        "sha256": "72c504237b9b5a07cf653f016ceb150e1320040f0b4e47fa3172b03298126114",
+        "patches": [
+          [
+            1212404,
+            2147916740,
+            "f_skip_player"
+          ],
+          [
+            1212364,
+            2147913380,
+            "f_skip_enemy"
+          ],
+          [
+            1229352,
+            2148275028,
+            "f_skip_condition"
+          ],
+          [
+            1228316,
+            2148090072,
+            "f_skip_calculation"
+          ],
+          [
+            1228320,
+            2148095912,
+            "f_skip_commit"
+          ]
+        ],
+        "source_sha256": "7db25a3cb44461384d8967e299fb2e9266a8b8d6755c0cfa8448c211dea9cc7a",
+        "input_state_sha256": "1ad48b2f28ae99c5a011c9d345dc143e3a84ada8e7c61c600e586af73107f72f",
+        "limits": [
+          "Fixed-state injection only; no cold-boot loader or media integration.",
+          "80700000 placement is isolated for this diagnostic; a zero span alone is not a general lifetime proof."
+        ]
+      },
+      "observation": {
+        "state_sha256": "4db9b3b0122fdb670ad91b3febe477ee187f5744268e10c57ed8eddfef786abd",
+        "image_sha256": "72c504237b9b5a07cf653f016ceb150e1320040f0b4e47fa3172b03298126114",
+        "phase": 0,
+        "depth": 1,
+        "prefix": [
+          2147553112,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "accepted": 1,
+        "bypassed": 1,
+        "cancelled": 0,
+        "calculations": 1,
+        "commits": 1,
+        "input_kind": 2,
+        "commit_depth": 2,
+        "commit_prefix": [
+          2147553112,
+          2147556235,
+          0,
+          0,
+          2147574915,
+          2147578548,
+          0
+        ],
+        "snapshots": [
+          {
+            "boundary": "before_calculation",
+            "valid": 1,
+            "actors": [
+              0,
+              70
+            ],
+            "hp_en": [
+              [
+                3500,
+                80
+              ],
+              [
+                5000,
+                60
+              ]
+            ],
+            "actor_record_sha256": [
+              "e7f041d54d778e57cb1fbe2d5c4d9f9522d19b9cb547c1207a50b236f2c06ba4",
+              "e6826f603b8dbc4166df552320fb25828c5dc1430f977cd39ead17963ad038fc"
+            ],
+            "unit_record_sha256": [
+              "458439491ff6e54911fd6e80afb086f5b7659df357ceab281471961de33577ff",
+              "25545da6e511bd15a5940641107917b2718af437833a680b830ac414bcc7e863"
+            ],
+            "flags_damage": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "boundary": "after_calculation",
+            "valid": 1,
+            "actors": [
+              0,
+              70
+            ],
+            "hp_en": [
+              [
+                3500,
+                80
+              ],
+              [
+                5000,
+                60
+              ]
+            ],
+            "actor_record_sha256": [
+              "e7f041d54d778e57cb1fbe2d5c4d9f9522d19b9cb547c1207a50b236f2c06ba4",
+              "e6826f603b8dbc4166df552320fb25828c5dc1430f977cd39ead17963ad038fc"
+            ],
+            "unit_record_sha256": [
+              "458439491ff6e54911fd6e80afb086f5b7659df357ceab281471961de33577ff",
+              "25545da6e511bd15a5940641107917b2718af437833a680b830ac414bcc7e863"
+            ],
+            "flags_damage": [
+              [
+                8195,
+                646
+              ],
+              [
+                8199,
+                1446
+              ]
+            ]
+          },
+          {
+            "boundary": "before_commit",
+            "valid": 1,
+            "actors": [
+              0,
+              70
+            ],
+            "hp_en": [
+              [
+                3500,
+                80
+              ],
+              [
+                5000,
+                60
+              ]
+            ],
+            "actor_record_sha256": [
+              "e7f041d54d778e57cb1fbe2d5c4d9f9522d19b9cb547c1207a50b236f2c06ba4",
+              "e6826f603b8dbc4166df552320fb25828c5dc1430f977cd39ead17963ad038fc"
+            ],
+            "unit_record_sha256": [
+              "458439491ff6e54911fd6e80afb086f5b7659df357ceab281471961de33577ff",
+              "25545da6e511bd15a5940641107917b2718af437833a680b830ac414bcc7e863"
+            ],
+            "flags_damage": [
+              [
+                8195,
+                646
+              ],
+              [
+                8199,
+                1446
+              ]
+            ]
+          },
+          {
+            "boundary": "after_commit",
+            "valid": 1,
+            "actors": [
+              0,
+              70
+            ],
+            "hp_en": [
+              [
+                2854,
+                80
+              ],
+              [
+                3554,
+                60
+              ]
+            ],
+            "actor_record_sha256": [
+              "e7f041d54d778e57cb1fbe2d5c4d9f9522d19b9cb547c1207a50b236f2c06ba4",
+              "a9ddefb92b59e06adf3f8cdc8b771777caf6cf9b9fe3a53e75506d341b56d885"
+            ],
+            "unit_record_sha256": [
+              "9d79418e49c6847f493107aa0eb4bebdbca7b61f6062e477636c546023fa42c0",
+              "082122a12dcabb72c636aca8f0fcc36fc3c25782fc59fcc8b46a7bd91af4e7dd"
+            ],
+            "flags_damage": [
+              [
+                8195,
+                646
+              ],
+              [
+                8199,
+                1446
+              ]
+            ]
+          }
+        ],
+        "display": {
+          "phase": 7,
+          "ticks": 181,
+          "seen": 3,
+          "side": 1,
+          "mask": 3,
+          "delay": 10,
+          "fault": 0,
+          "prepared": 1
+        },
+        "renderer": {
+          "callback": 0,
+          "signal": 6,
+          "pending": 0
+        },
+        "vm_operand": 2147551830,
+        "cpu": {
+          "gp": 2148815236,
+          "pc": 2148543236
+        },
+        "limits": [
+          "A receipt is a bounded observation, not an independent correctness proof.",
+          "The supplied build report selects offsets; this reader does not authenticate live code.",
+          "CPU PC is an interrupt-time snapshot, not a timing profile."
+        ]
+      }
+    },
+    "enemy_with_display": {
+      "build": {
+        "symbols": {
+          "f_skip_player": 2154823680,
+          "owner": 2154824176,
+          "f_skip_enemy": 2154824332,
+          "f_skip_condition": 2154824900,
+          "f_skip_calculation": 2154825800,
+          "snapshot": 2154825904,
+          "f_skip_commit": 2154826320,
+          "commit_owner": 2154829284,
+          "preflight": 2154829488,
+          "lease_globals": 2154829820,
+          "start_side": 2154830116,
+          "enqueue": 2154830324,
+          "leases": 2154830488,
+          "f_skip": 2154830576,
+          "f_skip_pause": 2154830676,
+          "f_display": 2154830680,
+          "f_skip_trace": 2154834772,
+          "_gp": 2154863312
+        },
+        "bytes": 37646,
+        "pause_before_commit": false,
+        "display": true,
+        "assets": {
+          "script": "7d3d06526bb6d72e379249f1818ff722dfb03f245b6888eb6cfd32d7a1355a80",
+          "metadata": "97cf3ed6c712958f6ec3ed1126f54d04b218e93f7cbd5b5baa8b285b8893ab7b"
+        },
+        "sha256": "215b53dc1ebcfd741b277014f10997e978f0fbf7f1a43a68ac659a8970f8235a",
+        "patches": [
+          [
+            1212404,
+            2147916740,
+            "f_skip_player"
+          ],
+          [
+            1212364,
+            2147913380,
+            "f_skip_enemy"
+          ],
+          [
+            1229352,
+            2148275028,
+            "f_skip_condition"
+          ],
+          [
+            1228316,
+            2148090072,
+            "f_skip_calculation"
+          ],
+          [
+            1228320,
+            2148095912,
+            "f_skip_commit"
+          ]
+        ],
+        "source_sha256": "7db25a3cb44461384d8967e299fb2e9266a8b8d6755c0cfa8448c211dea9cc7a",
+        "input_state_sha256": "4626251900d2bf0818fec88580200c8fbab8ad8d8a2a0c38a0b506d139c6c1a9",
+        "fixed_gp_verified": true,
+        "source_files_sha256": {
+          "f_skip_probe.c": "7db25a3cb44461384d8967e299fb2e9266a8b8d6755c0cfa8448c211dea9cc7a",
+          "f_skip_display.c": "03f9b74406d41327dc12ff32f06b5326af04d614848b79d649da24142c748701"
+        },
+        "limits": [
+          "Fixed-state injection only; no cold-boot loader or media integration.",
+          "80700000 placement is isolated for this diagnostic; a zero span alone is not a general lifetime proof."
+        ]
+      },
+      "observation": {
+        "state_sha256": "1cf403dd55836f5ec09de22af04c08b3f4b96279199d49c9595f3c3081a3b4e2",
+        "image_sha256": "215b53dc1ebcfd741b277014f10997e978f0fbf7f1a43a68ac659a8970f8235a",
+        "phase": 0,
+        "depth": 6,
+        "prefix": [
+          2147552089,
+          2147578254,
+          2147578474,
+          2149126916,
+          2147578738,
+          2147579053
+        ],
+        "accepted": 1,
+        "bypassed": 1,
+        "cancelled": 0,
+        "calculations": 1,
+        "commits": 1,
+        "input_kind": 1,
+        "commit_depth": 7,
+        "commit_prefix": [
+          2147552089,
+          2147578254,
+          2147578474,
+          2149126916,
+          2147578738,
+          2147579053,
+          2147556235
+        ],
+        "snapshots": [
+          {
+            "boundary": "before_calculation",
+            "valid": 1,
+            "actors": [
+              70,
+              0
+            ],
+            "hp_en": [
+              [
+                5000,
+                60
+              ],
+              [
+                2730,
+                80
+              ]
+            ],
+            "actor_record_sha256": [
+              "34c71dcb02606af3878c69b82fcd05a711e79f81887faf1f650f6665bb7dc58c",
+              "9cedaedc434066ff7cb5d88af0a5819c3c2f9e925adf4493a822dea656268c55"
+            ],
+            "unit_record_sha256": [
+              "25545da6e511bd15a5940641107917b2718af437833a680b830ac414bcc7e863",
+              "6622c4f722245e833739683a89cf46bc8bb4c9a9f42edeea612b04ecd92c0d8a"
+            ],
+            "flags_damage": [
+              [
+                8195,
+                484
+              ],
+              [
+                8195,
+                770
+              ]
+            ]
+          },
+          {
+            "boundary": "after_calculation",
+            "valid": 1,
+            "actors": [
+              70,
+              0
+            ],
+            "hp_en": [
+              [
+                5000,
+                60
+              ],
+              [
+                2730,
+                80
+              ]
+            ],
+            "actor_record_sha256": [
+              "34c71dcb02606af3878c69b82fcd05a711e79f81887faf1f650f6665bb7dc58c",
+              "9cedaedc434066ff7cb5d88af0a5819c3c2f9e925adf4493a822dea656268c55"
+            ],
+            "unit_record_sha256": [
+              "25545da6e511bd15a5940641107917b2718af437833a680b830ac414bcc7e863",
+              "6622c4f722245e833739683a89cf46bc8bb4c9a9f42edeea612b04ecd92c0d8a"
+            ],
+            "flags_damage": [
+              [
+                8195,
+                981
+              ],
+              [
+                8195,
+                637
+              ]
+            ]
+          },
+          {
+            "boundary": "before_commit",
+            "valid": 1,
+            "actors": [
+              70,
+              0
+            ],
+            "hp_en": [
+              [
+                5000,
+                60
+              ],
+              [
+                2730,
+                80
+              ]
+            ],
+            "actor_record_sha256": [
+              "34c71dcb02606af3878c69b82fcd05a711e79f81887faf1f650f6665bb7dc58c",
+              "9cedaedc434066ff7cb5d88af0a5819c3c2f9e925adf4493a822dea656268c55"
+            ],
+            "unit_record_sha256": [
+              "25545da6e511bd15a5940641107917b2718af437833a680b830ac414bcc7e863",
+              "6622c4f722245e833739683a89cf46bc8bb4c9a9f42edeea612b04ecd92c0d8a"
+            ],
+            "flags_damage": [
+              [
+                8195,
+                981
+              ],
+              [
+                8195,
+                637
+              ]
+            ]
+          },
+          {
+            "boundary": "after_commit",
+            "valid": 1,
+            "actors": [
+              70,
+              0
+            ],
+            "hp_en": [
+              [
+                4019,
+                60
+              ],
+              [
+                2093,
+                80
+              ]
+            ],
+            "actor_record_sha256": [
+              "41e1578150908fd5c9e43d85e5d5c106a7592d3621a419c4be8fe88c116dbd55",
+              "9cedaedc434066ff7cb5d88af0a5819c3c2f9e925adf4493a822dea656268c55"
+            ],
+            "unit_record_sha256": [
+              "27ef62f65e0aa9b22ff5c6396f866d8b1cda0dc0fdc45539f744115f0ca6fd9a",
+              "3e5055abb4111af96136f0cee1a91730cbac9b5d2a345409f33345f23c87d4f0"
+            ],
+            "flags_damage": [
+              [
+                8195,
+                981
+              ],
+              [
+                8195,
+                637
+              ]
+            ]
+          }
+        ],
+        "display": {
+          "phase": 7,
+          "ticks": 176,
+          "seen": 3,
+          "side": 1,
+          "mask": 3,
+          "delay": 10,
+          "fault": 0,
+          "prepared": 1
+        },
+        "renderer": {
+          "callback": 0,
+          "signal": 6,
+          "pending": 0
+        },
+        "vm_operand": 2147555861,
+        "cpu": {
+          "gp": 2148815236,
+          "pc": 2147958468
+        },
+        "limits": [
+          "A receipt is a bounded observation, not an independent correctness proof.",
+          "The supplied build report selects offsets; this reader does not authenticate live code.",
+          "CPU PC is an interrupt-time snapshot, not a timing profile."
+        ]
+      }
+    },
+    "stationary_input": {
+      "build": {
+        "symbols": {
+          "f_skip_player": 2154823680,
+          "owner": 2154824176,
+          "f_skip_enemy": 2154824332,
+          "f_skip_condition": 2154824900,
+          "f_skip_calculation": 2154825116,
+          "snapshot": 2154825220,
+          "f_skip_commit": 2154825636,
+          "f_skip": 2154826160,
+          "f_skip_pause": 2154826260,
+          "f_skip_trace": 2154826264,
+          "_gp": 2154858896
+        },
+        "bytes": 3064,
+        "pause_before_commit": false,
+        "display": false,
+        "assets": {},
+        "sha256": "86772bf79f65cc4d646213c70e2fc3db7443ea01fc4d15d5eea4d8c84eed6e0a",
+        "patches": [
+          [
+            1212404,
+            2147916740,
+            "f_skip_player"
+          ],
+          [
+            1212364,
+            2147913380,
+            "f_skip_enemy"
+          ],
+          [
+            1229352,
+            2148275028,
+            "f_skip_condition"
+          ],
+          [
+            1228316,
+            2148090072,
+            "f_skip_calculation"
+          ],
+          [
+            1228320,
+            2148095912,
+            "f_skip_commit"
+          ]
+        ],
+        "source_sha256": "7db25a3cb44461384d8967e299fb2e9266a8b8d6755c0cfa8448c211dea9cc7a",
+        "input_state_sha256": "d524ec534d8e1d07b903fbe247446ce421ebcc9cd94f3af3a608fe60fa014a40",
+        "fixed_gp_verified": true,
+        "source_files_sha256": {
+          "f_skip_probe.c": "7db25a3cb44461384d8967e299fb2e9266a8b8d6755c0cfa8448c211dea9cc7a",
+          "f_skip_display.c": "03f9b74406d41327dc12ff32f06b5326af04d614848b79d649da24142c748701"
+        },
+        "limits": [
+          "Fixed-state injection only; no cold-boot loader or media integration.",
+          "80700000 placement is isolated for this diagnostic; a zero span alone is not a general lifetime proof."
+        ]
+      },
+      "observation": {
+        "state_sha256": "74a3e4d908c53ab4826da3b3797886dd608dbd06b5d30e380ddbf33532628bb7",
+        "image_sha256": "86772bf79f65cc4d646213c70e2fc3db7443ea01fc4d15d5eea4d8c84eed6e0a",
+        "phase": 0,
+        "depth": 1,
+        "prefix": [
+          2147553344,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "accepted": 1,
+        "bypassed": 1,
+        "cancelled": 0,
+        "calculations": 1,
+        "commits": 1,
+        "input_kind": 2,
+        "commit_depth": 2,
+        "commit_prefix": [
+          2147553344,
+          2147556235,
+          0,
+          0,
+          2147574915,
+          2147579053,
+          2147556243
+        ],
+        "snapshots": [
+          {
+            "boundary": "before_calculation",
+            "valid": 1,
+            "actors": [
+              0,
+              70
+            ],
+            "hp_en": [
+              [
+                660,
+                80
+              ],
+              [
+                3045,
+                60
+              ]
+            ],
+            "actor_record_sha256": [
+              "d65099cd08db85d3fbd231e8e32ffb5864801d679c31be2e33254e85debe01be",
+              "a9ddefb92b59e06adf3f8cdc8b771777caf6cf9b9fe3a53e75506d341b56d885"
+            ],
+            "unit_record_sha256": [
+              "2e6856c928418cdaacf993373da9faa5e43235b19cb2624ea447d6bc3aba6695",
+              "6b9d379fbb5e764f0325ccff3b7b2170a328ecef611ca994b46a9742ce263ac1"
+            ],
+            "flags_damage": [
+              [
+                8192,
+                0
+              ],
+              [
+                8194,
+                790
+              ]
+            ]
+          },
+          {
+            "boundary": "after_calculation",
+            "valid": 1,
+            "actors": [
+              0,
+              70
+            ],
+            "hp_en": [
+              [
+                660,
+                80
+              ],
+              [
+                3045,
+                60
+              ]
+            ],
+            "actor_record_sha256": [
+              "d65099cd08db85d3fbd231e8e32ffb5864801d679c31be2e33254e85debe01be",
+              "a9ddefb92b59e06adf3f8cdc8b771777caf6cf9b9fe3a53e75506d341b56d885"
+            ],
+            "unit_record_sha256": [
+              "2e6856c928418cdaacf993373da9faa5e43235b19cb2624ea447d6bc3aba6695",
+              "6b9d379fbb5e764f0325ccff3b7b2170a328ecef611ca994b46a9742ce263ac1"
+            ],
+            "flags_damage": [
+              [
+                8195,
+                640
+              ],
+              [
+                8195,
+                1018
+              ]
+            ]
+          },
+          {
+            "boundary": "before_commit",
+            "valid": 1,
+            "actors": [
+              0,
+              70
+            ],
+            "hp_en": [
+              [
+                660,
+                80
+              ],
+              [
+                3045,
+                60
+              ]
+            ],
+            "actor_record_sha256": [
+              "d65099cd08db85d3fbd231e8e32ffb5864801d679c31be2e33254e85debe01be",
+              "a9ddefb92b59e06adf3f8cdc8b771777caf6cf9b9fe3a53e75506d341b56d885"
+            ],
+            "unit_record_sha256": [
+              "2e6856c928418cdaacf993373da9faa5e43235b19cb2624ea447d6bc3aba6695",
+              "6b9d379fbb5e764f0325ccff3b7b2170a328ecef611ca994b46a9742ce263ac1"
+            ],
+            "flags_damage": [
+              [
+                8195,
+                640
+              ],
+              [
+                8195,
+                1018
+              ]
+            ]
+          },
+          {
+            "boundary": "after_commit",
+            "valid": 1,
+            "actors": [
+              0,
+              70
+            ],
+            "hp_en": [
+              [
+                20,
+                80
+              ],
+              [
+                2027,
+                60
+              ]
+            ],
+            "actor_record_sha256": [
+              "d65099cd08db85d3fbd231e8e32ffb5864801d679c31be2e33254e85debe01be",
+              "a9ddefb92b59e06adf3f8cdc8b771777caf6cf9b9fe3a53e75506d341b56d885"
+            ],
+            "unit_record_sha256": [
+              "8753f5c7614e70dd3c1109f8afdb0e7a96186b36d795cb62dfbc907571ab203c",
+              "4a25037331235360f6d89185296ced25f7c6e11cabd2ed17b8c19754a74016a5"
+            ],
+            "flags_damage": [
+              [
+                8195,
+                640
+              ],
+              [
+                8195,
+                1018
+              ]
+            ]
+          }
+        ],
+        "renderer": {
+          "callback": 0,
+          "signal": 6,
+          "pending": 0
+        },
+        "vm_operand": 2147551830,
+        "cpu": {
+          "gp": 2148815236,
+          "pc": 2148543164
+        },
+        "limits": [
+          "A receipt is a bounded observation, not an independent correctness proof.",
+          "The supplied build report selects offsets; this reader does not authenticate live code.",
+          "CPU PC is an interrupt-time snapshot, not a timing profile."
+        ]
+      }
+    }
+  },
+  "failure_and_fix": {
+    "failed_image_sha256": "ddf2c1a25edffc43fd20639acbc77917d0c8e31ce26fd65e69072efe9099607a",
+    "instruction_address": "80701898",
+    "instruction": "addiu gp,zero,0x37",
+    "cause": "Zig CPU feature list appended -noabicalls after the Clang +noabicalls option, leaving GP allocatable.",
+    "fix": "Use Zig CPU mips1+noabicalls and reject all GP references in linked executable sections.",
+    "first_fixed_image_sha256": "72c504237b9b5a07cf653f016ceb150e1320040f0b4e47fa3172b03298126114"
+  },
+  "limits": [
+    "Fixed-state diagnostic only. No skip CHD distributed.",
+    "Display initially admits ordinary nonlethal hits/misses with two ordinary weapons; zero/guard/lethal/linked cases not yet admitted.",
+    "Miss text not implemented; miss-only receipt has no display.",
+    "Frame captures verify 1446 and 646 with HP gauges for the moved case; original audio/game images remain private.",
+    "Results across separate button timings may differ with original RNG; do not compare their damage values as deterministic paired controls."
+  ]
+}

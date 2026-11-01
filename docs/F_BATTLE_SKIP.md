@@ -1,6 +1,8 @@
-# F戦闘スキップ：実装開始
+# F戦闘スキップ：入力・原MAP表示の接続中
 
 2026-11-01。本人はREDESIGN05の変換済み曲を暫定受入し、主作業を戦闘スキップへ変更した。未対応No.55〜60と音量差は残件として保持する。基準は54曲版REDESIGN05、通常DuckStation・8MiB・CPU100%。
+
+現在は自軍の移動前／移動後と反撃の□入力を接続し、移動後・反撃では原MAPゲージ／数字から原結果確定へ戻る実行を確認。下記の初期プローブは履歴。最新の範囲は末尾と[追加manifest](../manifests/battle-skip-display-20261101.json)を参照。
 
 ## 参照と実装境界
 
@@ -68,3 +70,37 @@ python tools/build_f_skip_input_probe.py --workspace "$RESTORED_WORKSPACE" \
 公開builderから再生成したMIPS imageは最初の実行imageとbyte一致。配置80700000はこの固定ステートでの診断領域で、空きゼロだったことを一般的な所有期間の証明にしない。CHD loaderへ未接続。通常攻撃／移動後攻撃の入力受付はまだ含まない。
 
 F側表示候補はMAP_EFF+12ba（数字）、+1521（ゲージ）。FB/04=80064704、FB/05=800647c4、FB/0c=800654b4、FB/0d=80065708を原本で照合した。ゲージ初期化はactor table *801451c4とeffect actor 8014e874から原HPを読み、delta 8014e870と描画scratchへ展開する。この原HP読取りがあるため、確定後に同じ部品を呼ぶだけでは二重に減ったゲージを示す恐れがある。元確定前の表示、描画task/queue、metadata/palette/packet復元の接続が次の作業であり、まだ画面表示の完成を主張しない。
+
+## 自軍入力・原MAPゲージ／数字の実ゲーム接続
+
+[追加の実行記録](../manifests/battle-skip-display-20261101.json)。移動後の最終確認はoperand `80011ac3`、depth1、return `80010f58`。移動前は同じoperandでreturn `80011040`。実際に双方の画面から捕捉し、52/00へ別adapterを追加した。□単独の新しい押下時だけ元52/00が読むheld値を○へ一時置換し、直後に戻す。別caller・押しっぱなし・同時押しには適用しない。
+
+**結果確定はgateより一段深い。** 89/05 operand `80011be7` では、捕捉したprefixの後ろに原return `80011b8b` が追加される。自軍depth2、反撃depth7。この追加frameまで検査して表示中のVMを待機させ、表示退役後に原89/05を一度だけ呼ぶ。計算前後／確定前後のactor・raw unit・結果16byteを私有領域へ記録するようにした。Fのactor IDには70・71等が存在し、64未満という初期の診断上限は誤りだった。100行のnative tableに合わせて修正した。初期のvalid=0記録は完全なraw照合に使用しない。
+
+`driver/skip/f_skip_display.c` は原MAP_EFFのゲージroot+1521、数字root+12baを再利用する。原本scriptはprivate領域でのみ配置。inactiveな64個のtask pool、metadata、palette、描画globalを退避し、ownedなrootと子taskの退役、pending queue空を確認して復元する。計算結果16byteとraw unitが表示中に不変であることも検査。MAP側のHP適用81/06や撃破処理全体は呼ばない。
+
+- 移動後：□受付1・省略1・元計算1・元確定1。実画面で敵に1446、自軍に646と両HPゲージを表示し、資金+0／経験値+19からマップへ復帰。raw HPは敵5000→3554、自軍3500→2854、ENは60／80のまま。
+- 反撃：表示を挟んで次の敵確認へ到達。受付・省略・計算・確定は各1、display fault0、終了後callback0・pending0。raw HPは敵5000→4019、自軍2730→2093。
+- 移動前：入力adapterのみの実行で各1、raw HPは敵3045→2027、自軍660→20。表示込みの移動前試験は別項目として残す。
+
+別々の操作タイミングでは原作の乱数結果が変わるため、異なる実行のダメージ値をそのまま一致条件にしない。今回のraw観測はその実行自身の計算結果と確定後の一致であり、全報酬・全RNG・全イベントの同一性試験ではない。
+
+### 表示開始時の停止を修正
+
+最初の表示buildでは、コンパイラが `80701898: addiu gp,zero,0x37` を生成し、原作が固定用途に使うGPを破壊して停止した。Zigの `-###` 出力で、`-mno-abicalls` が作る `+noabicalls` の後ろにCPU featureの `-noabicalls` が追加されることを確認。Zig自身のCPU指定を **`mips1+noabicalls`** に変更した。GPの一時使用が消え、同じ表示経路が完了した。今後はリンク後の実行sectionにGP参照があればbuilderが拒否する。回帰試験には実際の不正命令を使う。単にフラグ名を追加しただけで直ったとは判定しない。
+
+### 再現と現在の境界
+
+```sh
+python tools/build_f_skip_input_probe.py --workspace "$RESTORED_WORKSPACE" \
+  --state "$STATES/stage22-skip-player-moved-prompt.private.sav" \
+  --out "$FRESH_PRIVATE/display-build" --display
+python tools/inspect_f_skip_state.py --state "$PRIVATE_CAPTURE" \
+  --build "$FRESH_PRIVATE/display-build/build.json"
+```
+
+builderは識別済みの3ステートだけを許可。MAP_EFFは`$RESTORED_WORKSPACE/../battle-skip/private/MAP_EFF.BIN`、描画metadataはそのステートの原VRAM cacheから抽出し、双方のhashを固定照合する。metadataや画像を公開repoには含めない。移動前の入力ステートは、連続実行後の捕捉から既知の診断関数表・80700000の診断imageだけを除去したコピーであり、配布物やユーザーの原本ではない。
+
+`--pause-before-commit` は結果確定直前を調べるための**意図的な診断待機**で、通常buildでは0。`--base 0x80584000` は既存BGM image末尾の後ろへ連結するためのリンク候補。まだ媒体のcold boot・領域所有期間を確認した配布版ではない。
+
+現在の表示受付は、通常武器同士の非致死命中とmissに限定する。命中0、防御、致死、反撃不能、援護・身代わり等は、表示の分類が未接続なので元の演出経路を保持する。missの文字表示は未実装。activeな描画所有権違反では診断待機し、未知のtaskを消して続行しない。この挙動を完成品の停止対策とはしない。cold boot統合、全分類、取消・再選択・連続・通常○の対照、保存／再開と長時間確認を進める。新しいスキップCHDはまだ配布していない。

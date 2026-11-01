@@ -1,4 +1,4 @@
-/* Diagnostic enemy-prompt adapter. No display or distribution loader yet. */
+/* Diagnostic battle-prompt adapters. No display or distribution loader yet. */
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -13,13 +13,64 @@ static u32 native_call(u32 a) { return ((u32 (*)(void))a)(); }
 struct SkipState {
  u32 phase,depth,prefix[6],accepted,bypassed,cancelled,calculations,commits;
  u32 last_gate_depth,last_gate_operand,last_commit_operand;
+ u32 input_kind;
+ u32 commit_depth,commit_prefix[7];
 };
 volatile struct SkipState f_skip;
+/* Private diagnostic pause, zero in the normal probe build. */
+volatile u32 f_skip_pause;
 static int owner(void) {
  u32 i;
  if(M(0x80145418,u32)!=f_skip.depth) return 0;
- for(i=0;i<6;i++) if(M(0x801479c8+4*i,u32)!=f_skip.prefix[i]) return 0;
+ for(i=0;i<f_skip.depth;i++) if(M(0x801479c8+4*i,u32)!=f_skip.prefix[i]) return 0;
  return 1;
+}
+static int commit_owner(void) {
+ u32 i;
+ if(M(0x80145418,u32)!=f_skip.depth+1 || M(0x801479c8+4*f_skip.depth,u32)!=0x80011b8b)return 0;
+ for(i=0;i<f_skip.depth;i++)if(M(0x801479c8+4*i,u32)!=f_skip.prefix[i])return 0;
+ return 1;
+}
+#ifdef F_SKIP_DISPLAY
+#include "f_skip_display.c"
+#endif
+/* Captured only at original calculation/commit boundaries. No gameplay writes. */
+struct Snapshot { u32 valid,actors; u8 actor[2][16],unit[2][32],result[16]; };
+volatile struct Snapshot f_skip_trace[4];
+static void snapshot(u32 slot) {
+ volatile struct Snapshot *s=&f_skip_trace[slot];
+ u32 i,j,table=M(0x801451c4,u32),units=M(0x801451d0,u32),a,p;
+ s->valid=0;s->actors=M(0x801453b0,u16);
+ if(table<0x80010000 || table>0x801ff9c0 || units<0x80010000 || units>0x801fe200) return;
+ for(i=0;i<2;i++) {
+  a=(s->actors>>(i*8))&255;
+  if(a>=100) return;
+  p=table+16*a;
+  for(j=0;j<16;j++)s->actor[i][j]=M(p+j,u8);
+  p=units+30*M(p+2,u8);
+  for(j=0;j<30;j++)s->unit[i][j]=M(p+j,u8);
+  s->unit[i][30]=s->unit[i][31]=0;
+ }
+ for(j=0;j<16;j++)s->result[j]=M(0x80145400+j,u8);
+ s->valid=1;
+}
+u32 f_skip_player(void) {
+ u32 result;u16 held;
+ if(f_skip.phase==2) {f_skip.phase=0;f_skip.cancelled++;}
+ /* Separately captured moved and stationary final-confirmation callers. */
+ if(M(0x80145410,u32)!=0x80011ac3 || M(0x80145418,u32)!=1 ||
+    (M(0x801479c8,u32)!=0x80010f58 && M(0x801479c8,u32)!=0x80011040) || M(0x80145498,u16)!=0) {
+  f_skip.phase=0;return native_call(0x80069bc4);
+ }
+ held=M(0x8014564c,u16);
+ if(!held) {
+  f_skip.phase=1;f_skip.depth=1;f_skip.prefix[0]=M(0x801479c8,u32);f_skip.input_kind=2;
+ } else if(f_skip.phase==1 && f_skip.input_kind==2 && owner() && held==0x80 && M(0x8014564a,u16)==0x80) {
+  f_skip.phase=2;f_skip.accepted++;
+  M(0x8014564c,u16)=0x20;result=native_call(0x80069bc4);M(0x8014564c,u16)=held;
+  return result;
+ } else {f_skip.phase=0;}
+ return native_call(0x80069bc4);
 }
 u32 f_skip_enemy(void) {
  u32 i,result;u16 original;
@@ -31,9 +82,9 @@ u32 f_skip_enemy(void) {
   f_skip.phase=0;return native_call(0x80068ea4);
  }
  if(M(0x8014564c,u16)==0) {
-  f_skip.phase=1;f_skip.depth=6;
+  f_skip.phase=1;f_skip.depth=6;f_skip.input_kind=1;
   for(i=0;i<6;i++)f_skip.prefix[i]=M(0x801479c8+4*i,u32);
- } else if(f_skip.phase==1 && owner() && M(0x8014564c,u16)==0x80 && M(0x8014564a,u16)==0x80) {
+ } else if(f_skip.phase==1 && f_skip.input_kind==1 && owner() && M(0x8014564c,u16)==0x80 && M(0x8014564a,u16)==0x80) {
   f_skip.phase=2;f_skip.accepted++;
   original=M(0x8014564a,u16);M(0x8014564a,u16)=0x20;
   result=native_call(0x80068ea4);M(0x8014564a,u16)=original;
@@ -45,15 +96,30 @@ u32 f_skip_condition(void) {
  u32 result=native_call(0x800c1354);
  f_skip.last_gate_depth=M(0x80145418,u32);f_skip.last_gate_operand=M(0x80145410,u32);
  if(f_skip.phase==2 && M(0x80145410,u32)==0x80011b53 && owner()) {
+#ifdef F_SKIP_DISPLAY
+  if(!display_prepare()){f_skip.phase=0;return result;}
+#endif
   f_skip.phase=3;f_skip.bypassed++;M(0x8014771c,u32)&=~0x100u;
  }
  return result;
 }
 u32 f_skip_calculation(void) {
- f_skip.calculations++;return native_call(0x800940d8);
+ u32 result;
+ snapshot(0);f_skip.calculations++;result=native_call(0x800940d8);snapshot(1);return result;
 }
 u32 f_skip_commit(void) {
+ u32 result,i;
+ f_skip.commit_depth=M(0x80145418,u32);
+ for(i=0;i<7;i++)f_skip.commit_prefix[i]=M(0x801479c8+4*i,u32);
+ snapshot(2);
+ if(f_skip_pause && f_skip.phase==3 && M(0x80145410,u32)==0x80011be7 && commit_owner())return 0;
+#ifdef F_SKIP_DISPLAY
+ if(f_skip.phase==3){
+  if(M(0x80145410,u32)!=0x80011be7 || !commit_owner())return 0;
+  result=display_step();if(result==0 || result==3)return 0;
+ }
+#endif
  f_skip.last_commit_operand=M(0x80145410,u32);f_skip.commits++;
  if(f_skip.phase==3)f_skip.phase=0;
- return native_call(0x800957a8);
+ result=native_call(0x800957a8);snapshot(3);return result;
 }
