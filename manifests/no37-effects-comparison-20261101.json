@@ -1,0 +1,63 @@
+{
+  "status": "SHIFT_ONLY_MIX_COMPARISON_NOT_CAUSAL_FIDELITY_PROOF",
+  "inputs": {
+    "compare": {
+      "sha256": "8d0a100fc3e66c1078267455247406cfabd428cefa09963f280b5fa6e8b1d94c",
+      "bytes": 3914
+    },
+    "ps": {
+      "sha256": "ad0eafd8b48d5add95162b990301c2d4317e90ab584209d240ded11cab9e53aa",
+      "bytes": 4414698
+    },
+    "ss_full": {
+      "sha256": "232e2785b07992cced06f4442685217e103ac8d6aaa325441afe35c88c1de824",
+      "bytes": 5292044
+    },
+    "ss_dry": {
+      "sha256": "14a48c1b6e840082fb6c831514554c5e3d74153d41f8b2143f80a281e5fd38b1",
+      "bytes": 5292044
+    }
+  },
+  "results": {
+    "full": {
+      "capture_start_seconds": 4.88,
+      "aligned_seconds": 20.0,
+      "shift_only_log_envelope_correlation": 0.7319729292623955,
+      "shift_only_chroma_cosine": 0.8930079538013762,
+      "alignment_objective": 0.8124904415318859,
+      "reference_rms": 0.02198881298848537,
+      "capture_rms": 0.06405655301176755,
+      "reference_peak": 0.1671142578125,
+      "capture_peak": 0.701568603515625,
+      "capture_clipped_samples": 0,
+      "reference_frames": 882000,
+      "capture_frames": 1323000,
+      "ps_over_ss_db": -9.287235583487847
+    },
+    "dry": {
+      "capture_start_seconds": 4.86,
+      "aligned_seconds": 20.0,
+      "shift_only_log_envelope_correlation": 0.751000253936886,
+      "shift_only_chroma_cosine": 0.8958069464150218,
+      "alignment_objective": 0.8234036001759539,
+      "reference_rms": 0.02198881298848537,
+      "capture_rms": 0.024233059225199045,
+      "reference_peak": 0.1671142578125,
+      "capture_peak": 0.22503662109375,
+      "capture_clipped_samples": 0,
+      "reference_frames": 882000,
+      "capture_frames": 1323000,
+      "ps_over_ss_db": -0.8441291607086365
+    }
+  },
+  "interpretation": {
+    "reference": "PS recording first requested seconds",
+    "capture": "SS rendering, searched for single global offset",
+    "corrections": "No time stretch or gain compensation",
+    "limits": [
+      "Source-driver rendering is not full-game SS capture.",
+      "Different master gain, allocation, timing and DSP state remain confounders.",
+      "Effect contribution is not proof that no notes are missing."
+    ]
+  }
+}
