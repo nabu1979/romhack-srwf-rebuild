@@ -31,9 +31,9 @@ def write(path,header,data):
     header=bytearray(header);struct.pack_into('<I',header,204,n)
     with Path(path).open('xb') as f:f.write(header+buf.raw[:n])
 
-def prepare(state,source,target,music,out):
+def prepare(state,source,target,music,out,expected_sha=STATE_SHA):
     raw=state.read_bytes()
-    if hashlib.sha256(raw).hexdigest()!=STATE_SHA:raise ValueError('identified pre-portrait state required')
+    if hashlib.sha256(raw).hexdigest()!=expected_sha:raise ValueError('identified input state required')
     if out.exists() or 'private' not in out.resolve().parts:raise ValueError('fresh private output required')
     old=json.loads((source/'build.json').read_text())
     new=json.loads((target/'build.json').read_text())

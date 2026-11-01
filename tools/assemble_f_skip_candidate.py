@@ -31,6 +31,9 @@ def main():
     resident_patches=build.get('resident_patches',[])
     expected=[(0x80211d18,0x0c0841d1,'f_card_music_step')]
     if build.get('fresh_ticks'):expected.append((0x80211bdc,0x0c086ee4,'f_fresh_tick_take'))
+    need(not (build.get('fresh_ticks') and build.get('song_clock')),'one clock policy')
+    if build.get('song_clock'):
+        expected += [(0x80211bdc,0x0c086ee4,'f_song_tick_take'),(0x802111d4,0x0c083fe4,'f_song_set_bound')]
     need(len(resident_patches)==len(expected),'declared resident call gates')
     for (address,before,after),(wanted,original,symbol) in zip(resident_patches,expected):
         need(address==wanted and before==original and after==(0x0c000000|((build['symbols'][symbol]>>2)&0x03ffffff)),'resident gate identity')

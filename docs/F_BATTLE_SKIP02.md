@@ -1,5 +1,7 @@
 # BATTLE_SKIP02_TRIAL01
 
+**後続：本人は顔と冒頭の改善を確認したが、再生中のテンポ低下を報告。適用範囲を修正した[BATTLE_SKIP03](F_BATTLE_SKIP03.md)を配布。以下は02時点の有限確認記録。**
+
 2026-11-01。[Drive配布フォルダー](https://drive.google.com/drive/folders/1vzx6RK1c7WE_yE_h84B9dSVuygOFiuLR)。BATTLE_SKIP01へ、**会話の顔再利用時の欠落対策**と**場面切替時のBGM譜面の早送り対策**を統合した試験版。受入済み54曲の素材と□戦闘スキップは維持。No.55〜60はPS版のまま。場面切替の待機全体を解決した版ではない。
 
 `.zip.001`〜`.004` を同じフォルダーに置き、ZArchiver等で `.001` から展開する。通常DuckStation、8MiB RAM、CPU100%。旧ステートは実行コードを旧版へ戻すので、新CHDを通常起動し、ゲーム内のメモリーカードセーブから再開する。[ファイル・Drive識別情報](../manifests/battle-skip02-trial01-drive.json)。

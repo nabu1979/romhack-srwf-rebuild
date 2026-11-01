@@ -1,0 +1,77 @@
+{
+  "release": "SRWF_F_SS_BATTLE_SKIP03_TRIAL01",
+  "files": [
+    {
+      "name": "SRWF_F_SS_BATTLE_SKIP03_TRIAL01.zip.001",
+      "bytes": 94371840,
+      "sha256": "62b9370c2ef048882d338fa8ab4d3a65299cc300b6e1e2c6edaa66a2b712bc6e",
+      "drive_id": "14qeRI14yvVacwZN1PKdJeum2F2-czPda",
+      "url": "https://drive.google.com/file/d/14qeRI14yvVacwZN1PKdJeum2F2-czPda/view?usp=drivesdk"
+    },
+    {
+      "name": "SRWF_F_SS_BATTLE_SKIP03_TRIAL01.zip.002",
+      "bytes": 94371840,
+      "sha256": "a477c253e100f4f767cb2757fe10e545ff803c28d49d5d00fca1ef885ec4c882",
+      "drive_id": "1ECGlrLwbzv9G51J26KEyA4ZRCZzc52Mh",
+      "url": "https://drive.google.com/file/d/1ECGlrLwbzv9G51J26KEyA4ZRCZzc52Mh/view?usp=drivesdk"
+    },
+    {
+      "name": "SRWF_F_SS_BATTLE_SKIP03_TRIAL01.zip.003",
+      "bytes": 94371840,
+      "sha256": "e958b7976c72fc36dcb812d77ff444cd6662ae69f6e5279ab23a90688f772dfd",
+      "drive_id": "1cJq2TfSoKa9FlWsGmdFWANVDwGIGKl66",
+      "url": "https://drive.google.com/file/d/1cJq2TfSoKa9FlWsGmdFWANVDwGIGKl66/view?usp=drivesdk"
+    },
+    {
+      "name": "SRWF_F_SS_BATTLE_SKIP03_TRIAL01.zip.004",
+      "bytes": 42638214,
+      "sha256": "d843629e06ccd5a2ae0ecf09a59c19f5caefd4f5a54e625fce24c5172e2e7158",
+      "drive_id": "13tQx4NJuahfXxu_TOhJ8pPW31S0G_fPg",
+      "url": "https://drive.google.com/file/d/13tQx4NJuahfXxu_TOhJ8pPW31S0G_fPg/view?usp=drivesdk"
+    },
+    {
+      "name": "README.txt",
+      "bytes": 2482,
+      "sha256": "abe783ee94499458d6cf5a97969ef66e53bca47a215b1f688cb81be4fcd35b6a",
+      "drive_id": "1YPEbrIRixt_aF62FAJfN5_UbxNBJ3LQQ",
+      "url": "https://drive.google.com/file/d/1YPEbrIRixt_aF62FAJfN5_UbxNBJ3LQQ/view?usp=drivesdk"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 501,
+      "sha256": "1f17d3fbfec19726f48ae1d967e249fb8ec37d782056bf5a0eb81b6b2b25a7ee",
+      "drive_id": "1u_8Ye1W3LX4Px6p_Nq69HWdX18gk_oBw",
+      "url": "https://drive.google.com/file/d/1u_8Ye1W3LX4Px6p_Nq69HWdX18gk_oBw/view?usp=drivesdk"
+    }
+  ],
+  "folder_id": "189EPAwlq69rfe3-JM3dkTVvr_IP-G-jc",
+  "folder_url": "https://drive.google.com/drive/folders/189EPAwlq69rfe3-JM3dkTVvr_IP-G-jc",
+  "parent_folder_id": "1hAWYu3fKoarjhxe4nhbB4DJm8jvRSer0",
+  "chd_sha256": "425b9429b4aab0278775d63bbab2565745274ed0b30b7a2c3ae568f99575279a",
+  "chd_bytes": 325753530,
+  "raw_sha256": "4548577c6c9c6cad9825ef262ccf61ad1ac7ffdb1e5157eedf39f1b9b8b4bf7f",
+  "raw_bytes": 536406528,
+  "combined_core_sha256": "125f86bdeb210742f6c1a5fa6bc685ef06f9c5daf761cc97c7062ded523c719a",
+  "wrapper_sha256": "3418fb41838717d12cb9569c084dd9de05f01867f4b03b94717c2acc23d90de5",
+  "runtime_manifest": "battle-skip03-runtime-20261101.json",
+  "source_parent_commit": "00b62891beabaf810bbb56c7a3198f57bed29f86",
+  "source_files_sha256": {
+    "driver/skip/f_skip_probe.c": "a6c82e8ee3abee55022ec1005be1a3219ca8b2940d0b63a5177132c2517f5db3",
+    "driver/skip/f_skip_display.c": "60ee7e7e497884dbc1ec818a410d084a7b02618b75a5a0b2709068f1fc0a304c",
+    "driver/skip/f_portrait.c": "fe5c1ea2685f66c029c4cb8f2710addc2395f3fa3c97cc98dba752bae9ac95c7",
+    "driver/rebuild/song_clock.c": "5b88b8687ad7fbf30b1b2fbac0d98de38b3711c52b775bfee1e96b55e5b0f98d",
+    "driver/rebuild/song_clock.h": "e46e7a93d1bb7391e6006a5e2ce9a80d719dc261b227a3653c0009b76d44bf51",
+    "driver/rebuild/main_ticks.h": "683b2c917b376326895754b8f8e738d88332996ea7a48a1600ed8f810ee82047",
+    "tools/build_f_skip_input_probe.py": "97c31b81b3488c1b5f8b413e818c5266081351de1e688c8ba9e997c8ae79855a",
+    "tools/assemble_f_skip_candidate.py": "27b49095c97808a38e1e9ef5c999cdfb64c602c894e3223b35e0458fc1fed55e"
+  },
+  "verify": "CHD raw/overall SHA1 passed; extracted BIN equals generated raw; split ZIP extracted CHD SHA256 matches",
+  "drive_readback": "All six names, sizes and parents matched; adapter did not return remote checksum",
+  "limits": [
+    "Finite diagnostics, not whole-campaign acceptance",
+    "Android extraction/operation not tested here",
+    "Old emulator states restore old executable code; cold boot and use memory-card saves",
+    "Same instrumented map transition took 1366 VSync; longer than threshold-policy candidate (763). Long waits remain unresolved.",
+    "Previously observed demo-return stale bank remains unresolved"
+  ]
+}

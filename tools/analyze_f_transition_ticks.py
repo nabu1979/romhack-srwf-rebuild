@@ -15,13 +15,14 @@ def analyze(raw,build,image,record):
     if not 0<size<len(image) or ram[0x700000:0x700000+size]!=image[:size]:raise ValueError('live probe code')
     if at(build['patch'][0],'<I')[0]!=build['patch'][2]:raise ValueError('probe caller')
     if at(symbols['mode'],'<I')[0]!=build['mode']:raise ValueError('probe mode')
+    if 'delegate' in symbols and at(symbols['delegate'],'<I')[0]!=build.get('delegate',0):raise ValueError('probe delegate')
     count=at(symbols['count'],'<I')[0]
     if count>2048:raise ValueError('trace capacity')
     rows=[at(symbols['rows']+32*i,'<8I') for i in range(count)]
     selected=[r for r in rows if r[3]==record]
     if not selected:raise ValueError('target record not observed')
     first=selected[0];samples=[]
-    for frames in (1,10,30,60,120):
+    for frames in (1,10,30,60,120,600,1200,1800):
         last=next((r for r in selected if ((r[0]-first[0])&0xffffffff)>=frames),None)
         if last:
             elapsed=(last[0]-first[0])&0xffffffff;steps=(last[4]-first[4])&0xffffffff

@@ -21,11 +21,13 @@ def main():
     ap.add_argument('--pause-before-commit', action='store_true', help='diagnostic only: hold the owned VM at 89/05')
     ap.add_argument('--display', action='store_true', help='experimental native MAP display, fixed states only')
     ap.add_argument('--fresh-ticks', action='store_true', help='experimental: expire score debt beyond the four-ticket service budget')
+    ap.add_argument('--song-clock', action='store_true', help='discard pre-start debt once per successful Play; preserve all playing-song ticks')
     ap.add_argument('--portrait-reuse', action='store_true', help='experimental: retain a visible dialogue portrait on record-zero reuse')
     ap.add_argument('--base',type=lambda s:int(s,0),default=0x80700000,choices=(0x80700000,0x80584000))
     a = ap.parse_args()
     base=a.base
     if a.display and a.pause_before_commit:raise ValueError('choose one diagnostic mode')
+    if a.fresh_ticks and a.song_clock:raise ValueError('choose one clock policy')
     repo = Path(__file__).resolve().parents[1]
     root = a.workspace.resolve()
     out = a.out.resolve()
@@ -38,6 +40,7 @@ def main():
     FLAGS = ['-target', 'mipsel-freestanding', '-mcpu=mips1+noabicalls', '-msoft-float', '-std=c11', '-ffreestanding', '-fno-builtin', '-fno-stack-protector', '-Os', '-G0', '-mno-abicalls', '-fno-pic', '-fno-unwind-tables', '-fno-asynchronous-unwind-tables', '-mno-check-zero-division', '-Wall', '-Wextra', '-Werror', '-mllvm', '-disable-mips-delay-filler']
     if a.display:FLAGS += ['-DF_SKIP_DISPLAY',f'-DMAP_SCRIPT={base+0x4000}u',f'-DMAP_META={base+0x9000}u']
     if a.fresh_ticks:FLAGS += ['-DF_FRESH_TICKS']
+    if a.song_clock:FLAGS += ['-DF_SONG_CLOCK']
     if a.portrait_reuse:FLAGS += ['-DF_PORTRAIT_REUSE']
     z = root / 'sfc-live-contract-20261009/toolchain/zig-x86_64-linux-0.16.0/zig'
     env = dict(os.environ, ZIG_GLOBAL_CACHE_DIR=str(out / 'cache'), ZIG_LOCAL_CACHE_DIR=str(out / 'local'))
@@ -46,6 +49,9 @@ def main():
     if a.fresh_ticks:
         subprocess.run([str(z),'cc',*FLAGS,'-c',str(repo/'driver/rebuild/fresh_ticks.c'),'-o',str(out/'fresh_ticks.o')],env=env,check=True)
         objects.append(out/'fresh_ticks.o')
+    if a.song_clock:
+        subprocess.run([str(z),'cc',*FLAGS,'-c',str(repo/'driver/rebuild/song_clock.c'),'-o',str(out/'song_clock.o')],env=env,check=True)
+        objects.append(out/'song_clock.o')
     (out / 'skip.ld').write_text(('SECTIONS { . = BASE_ADDRESS; .text : { *(.text*) } .rodata : { *(.rodata*) } .data : { *(.data*) } .bss : { *(.bss*) *(COMMON) } /DISCARD/ : { *(.MIPS.abiflags) *(.reginfo) *(.pdr) *(.comment) } }').replace('BASE_ADDRESS',hex(base)))
     subprocess.run([str(z), 'cc', '-target', 'mipsel-freestanding', '-mcpu=mips1+noabicalls', '-msoft-float', '-nostdlib', '-Wl,-e,f_skip_enemy', '-Wl,-T,' + str(out / 'skip.ld'), *map(str,objects), '-o', str(out / 'skip.elf')], env=env, check=True)
     symbols = {x[2]: int(x[0], 16) for l in subprocess.check_output(['nm', '-n', str(out / 'skip.elf')], text=True).splitlines() if len((x := l.split())) == 3}
@@ -105,6 +111,10 @@ def main():
         struct.pack_into('<I', data, start + address, symbols[name])
     resident_patches=[(0x80211d18,0x0c0841d1,0x0c000000|((symbols['f_card_music_step']>>2)&0x03ffffff))]
     if a.fresh_ticks:resident_patches.append((0x80211bdc,0x0c086ee4,0x0c000000|((symbols['f_fresh_tick_take']>>2)&0x03ffffff)))
+    if a.song_clock:
+        if struct.unpack_from('<I',data,start+0x2111d0)[0]!=0x24040001:raise ValueError('successful Play bound=1 callsite')
+        resident_patches += [(0x80211bdc,0x0c086ee4,0x0c000000|((symbols['f_song_tick_take']>>2)&0x03ffffff)),
+                             (0x802111d4,0x0c083fe4,0x0c000000|((symbols['f_song_set_bound']>>2)&0x03ffffff))]
     for address,old,new in resident_patches:
         if struct.unpack_from('<I',data,start+(address&0x7fffff))[0]!=old:raise ValueError('REDESIGN05 score call preimage')
         struct.pack_into('<I',data,start+(address&0x7fffff),new)
@@ -133,6 +143,11 @@ def main():
         report=json.loads((out/'build.json').read_text())
         report.update(portrait_reuse=True,portrait_patches=portrait_patches)
         report['source_files_sha256']['f_portrait.c']=hashlib.sha256((repo/'driver/skip/f_portrait.c').read_bytes()).hexdigest()
+        (out/'build.json').write_text(json.dumps(report,indent=2))
+    if a.song_clock:
+        report=json.loads((out/'build.json').read_text());report['song_clock']=True
+        for name in ('song_clock.c','song_clock.h','main_ticks.h'):
+            report['source_files_sha256'][name]=hashlib.sha256((repo/'driver/rebuild'/name).read_bytes()).hexdigest()
         (out/'build.json').write_text(json.dumps(report,indent=2))
     print(symbols)
 

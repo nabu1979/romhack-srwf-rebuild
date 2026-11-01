@@ -37,6 +37,9 @@ def inspect_transition(raw, core, media, music):
     result['load_slots']=[dict(slot=i,words=at(0x801467d0+36*i,'<9I')) for i in range(8)]
     if 'f_fresh_ticks' in media['skip']['symbols']:
         result['fresh_ticks']=dict(zip(('calls','expired_physical_ticks','largest_debt'),at(media['skip']['symbols']['f_fresh_ticks'],'<3I')))
+    if 'f_song_ticks' in media['skip']['symbols']:
+        result['song_clock']=dict(zip(('calls','pre_start_ticks','largest_debt','starts'),at(media['skip']['symbols']['f_song_ticks'],'<4I')))
+        result['song_clock']['start_pending']=at(media['skip']['symbols']['f_song_start'])[0]
     result['limits'] += [
         'Queue peak includes idle and startup; only a timed trace locates its effect on a new song.',
         'CD error and slot snapshots do not by themselves prove a missing portrait or retry cause.',

@@ -49,6 +49,30 @@ int f_fresh_tick_take(struct srmt_queue *q){
  return ready;
 }
 #endif
+#ifdef F_SONG_CLOCK
+#include "../rebuild/song_clock.h"
+volatile u32 f_song_ticks[4]; /* calls, pre-start ticks, largest debt, starts */
+struct srsc_start f_song_start;
+int f_song_set_bound(int bound){
+ int result=((int(*)(int))0x8020ff90u)(bound);
+ srsc_bound(&f_song_start,bound,result);
+ if(bound && result==0)f_song_ticks[3]++;
+ return result;
+}
+int f_song_tick_take(struct srmt_queue *q){
+ u32 skipped,delta=q->posted-q->taken;
+ int ready=srsc_take(q,&f_song_start,&skipped);
+ f_song_ticks[0]++;
+ if(delta>f_song_ticks[2])f_song_ticks[2]=delta;
+ f_song_ticks[1]+=skipped;
+ if(skipped && M(0x8057a73c,u8)){
+  u32 ticks=M(0x8057a720,u32);
+  M(0x8057a728,u32)+=735u*skipped;
+  M(0x8057a720,u32)=skipped>0xffffffffu-ticks?0xffffffffu:ticks+skipped;
+ }
+ return ready;
+}
+#endif
 static int owner(void) {
  u32 i;
  if(M(0x80145418,u32)!=f_skip.depth) return 0;

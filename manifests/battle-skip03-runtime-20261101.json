@@ -1,0 +1,739 @@
+{
+  "schema": "srwf-song-clock-regression-v1",
+  "date": "2026-11-01",
+  "release": "SRWF_F_SS_BATTLE_SKIP03_TRIAL01",
+  "feedback": {
+    "affected_release": "BATTLE_SKIP02_TRIAL01",
+    "confirmed_by_user": [
+      "Portrait visibility fixed",
+      "Opening fast-forward fixed"
+    ],
+    "regression": "Music tempo slows intermittently across screens; primarily music, not screen/input"
+  },
+  "environment": {
+    "emulator": "normal DuckStation",
+    "ram_mib": 8,
+    "cpu_percent": 100,
+    "renderer": "Software"
+  },
+  "core_sha256": "125f86bdeb210742f6c1a5fa6bc685ef06f9c5daf761cc97c7062ded523c719a",
+  "core_bytes": 3725312,
+  "wrapper_code_data_bytes": 3724,
+  "native_hook_count": 51,
+  "resident_patches": [
+    [
+      2149653784,
+      201867729,
+      202772480
+    ],
+    [
+      2149653468,
+      201879268,
+      202772543
+    ],
+    [
+      2149650900,
+      201867236,
+      202772510
+    ]
+  ],
+  "accepted_bgm_prefix_changed_bytes": 12,
+  "source_files_sha256": {
+    "driver/skip/f_skip_probe.c": "a6c82e8ee3abee55022ec1005be1a3219ca8b2940d0b63a5177132c2517f5db3",
+    "driver/skip/f_skip_display.c": "60ee7e7e497884dbc1ec818a410d084a7b02618b75a5a0b2709068f1fc0a304c",
+    "driver/skip/f_portrait.c": "fe5c1ea2685f66c029c4cb8f2710addc2395f3fa3c97cc98dba752bae9ac95c7",
+    "driver/rebuild/song_clock.c": "5b88b8687ad7fbf30b1b2fbac0d98de38b3711c52b775bfee1e96b55e5b0f98d",
+    "driver/rebuild/song_clock.h": "e46e7a93d1bb7391e6006a5e2ce9a80d719dc261b227a3653c0009b76d44bf51",
+    "driver/rebuild/main_ticks.h": "683b2c917b376326895754b8f8e738d88332996ea7a48a1600ed8f810ee82047",
+    "tools/build_f_skip_input_probe.py": "97c31b81b3488c1b5f8b413e818c5266081351de1e688c8ba9e997c8ae79855a",
+    "tools/assemble_f_skip_candidate.py": "27b49095c97808a38e1e9ef5c999cdfb64c602c894e3223b35e0458fc1fed55e"
+  },
+  "paired_demo": {
+    "control": {
+      "state_sha256": "8d02f4bdb5d29aea81cea4f0fcf3ed7af9ebd01a89f35ea647c10b14e176b4ea",
+      "image_sha256": "a0d3ae21fed9fa0b637ba53fa18338eaa964765ea659053ee4e50ee740c5294f",
+      "mode": 0,
+      "record": 17,
+      "rows": 1973,
+      "trace_full": false,
+      "source_state_sha256": "562155a7afd61e4173a064ba12ee108293f44817abe01610b5998fd25f45d540",
+      "trace_payload_sha256": "a2cf37abed4eb39b686902c13cd036614963c87001195da9255466e9963ddc27",
+      "first_target_vsync": 3878,
+      "vsync_until_target": 0,
+      "first_target_pending": 2,
+      "maximum_callbacks_one_vsync": 3,
+      "expired_physical_ticks": 50,
+      "samples": [
+        {
+          "requested_vsync": 1,
+          "observed_vsync": 2,
+          "source_steps": 16,
+          "source_seconds": 0.03192743764172336,
+          "pending": 2
+        },
+        {
+          "requested_vsync": 10,
+          "observed_vsync": 10,
+          "source_steps": 83,
+          "source_seconds": 0.1656235827664399,
+          "pending": 2
+        },
+        {
+          "requested_vsync": 30,
+          "observed_vsync": 30,
+          "source_steps": 258,
+          "source_seconds": 0.5148299319727891,
+          "pending": 1
+        },
+        {
+          "requested_vsync": 60,
+          "observed_vsync": 61,
+          "source_steps": 442,
+          "source_seconds": 0.8819954648526077,
+          "pending": 2
+        },
+        {
+          "requested_vsync": 120,
+          "observed_vsync": 120,
+          "source_steps": 935,
+          "source_seconds": 1.8657596371882086,
+          "pending": 2
+        },
+        {
+          "requested_vsync": 600,
+          "observed_vsync": 600,
+          "source_steps": 4635,
+          "source_seconds": 9.248979591836735,
+          "pending": 2
+        },
+        {
+          "requested_vsync": 1200,
+          "observed_vsync": 1201,
+          "source_steps": 9655,
+          "source_seconds": 19.266213151927438,
+          "pending": 2
+        },
+        {
+          "requested_vsync": 1800,
+          "observed_vsync": 1801,
+          "source_steps": 14624,
+          "source_seconds": 29.181678004535147,
+          "pending": 2
+        }
+      ],
+      "limits": [
+        "Instrumentation has nonzero overhead; VSync/60 is a nominal conversion, not a wall-clock benchmark.",
+        "Source-step progression is not an audio capture or proof that every voice sounded.",
+        "Target start is the first observed take with that record; the native Play call precedes it.",
+        "This reader authenticates the probe image/caller only; the input state is separately hash pinned."
+      ]
+    },
+    "candidate": {
+      "state_sha256": "204bc5e17a6914149e7f6955a625a867731490e4d17e7e84065ea98e513af713",
+      "image_sha256": "d2e3733a86d63ae418a254a256370609a6cd80391abd81637c10e3e338bd60bd",
+      "mode": 0,
+      "record": 17,
+      "rows": 2048,
+      "trace_full": true,
+      "source_state_sha256": "f50feb312d1857f69849b3f094d27e77896cd61c3216524ff4ef73eedf2db8cc",
+      "trace_payload_sha256": "48921af22903729b12f5192cc7b2b2ad9db418050773d72e0d68c5a807a168a0",
+      "first_target_vsync": 3878,
+      "vsync_until_target": 0,
+      "first_target_pending": 2,
+      "maximum_callbacks_one_vsync": 6,
+      "expired_physical_ticks": 0,
+      "samples": [
+        {
+          "requested_vsync": 1,
+          "observed_vsync": 2,
+          "source_steps": 16,
+          "source_seconds": 0.03192743764172336,
+          "pending": 2
+        },
+        {
+          "requested_vsync": 10,
+          "observed_vsync": 10,
+          "source_steps": 83,
+          "source_seconds": 0.1656235827664399,
+          "pending": 2
+        },
+        {
+          "requested_vsync": 30,
+          "observed_vsync": 30,
+          "source_steps": 258,
+          "source_seconds": 0.5148299319727891,
+          "pending": 1
+        },
+        {
+          "requested_vsync": 60,
+          "observed_vsync": 61,
+          "source_steps": 509,
+          "source_seconds": 1.0156916099773243,
+          "pending": 2
+        },
+        {
+          "requested_vsync": 120,
+          "observed_vsync": 120,
+          "source_steps": 1002,
+          "source_seconds": 1.999455782312925,
+          "pending": 2
+        },
+        {
+          "requested_vsync": 600,
+          "observed_vsync": 601,
+          "source_steps": 5019,
+          "source_seconds": 10.015238095238095,
+          "pending": 2
+        },
+        {
+          "requested_vsync": 1200,
+          "observed_vsync": 1201,
+          "source_steps": 10031,
+          "source_seconds": 20.016507936507935,
+          "pending": 2
+        },
+        {
+          "requested_vsync": 1800,
+          "observed_vsync": 1800,
+          "source_steps": 15034,
+          "source_seconds": 29.99981859410431,
+          "pending": 2
+        }
+      ],
+      "limits": [
+        "Instrumentation has nonzero overhead; VSync/60 is a nominal conversion, not a wall-clock benchmark.",
+        "Source-step progression is not an audio capture or proof that every voice sounded.",
+        "Target start is the first observed take with that record; the native Play call precedes it.",
+        "This reader authenticates the probe image/caller only; the input state is separately hash pinned."
+      ]
+    },
+    "control_large_debt_events": [
+      {
+        "i": 46,
+        "vsync": 3931,
+        "record": 17,
+        "bound": 1,
+        "debt": 9
+      },
+      {
+        "i": 116,
+        "vsync": 4009,
+        "record": 17,
+        "bound": 1,
+        "debt": 9
+      },
+      {
+        "i": 249,
+        "vsync": 4148,
+        "record": 17,
+        "bound": 1,
+        "debt": 7
+      },
+      {
+        "i": 261,
+        "vsync": 4166,
+        "record": 17,
+        "bound": 1,
+        "debt": 7
+      },
+      {
+        "i": 280,
+        "vsync": 4190,
+        "record": 17,
+        "bound": 1,
+        "debt": 6
+      },
+      {
+        "i": 392,
+        "vsync": 4307,
+        "record": 17,
+        "bound": 1,
+        "debt": 6
+      },
+      {
+        "i": 393,
+        "vsync": 4315,
+        "record": 17,
+        "bound": 1,
+        "debt": 8
+      },
+      {
+        "i": 1166,
+        "vsync": 5093,
+        "record": 17,
+        "bound": 1,
+        "debt": 6
+      }
+    ],
+    "control_expired_ticks": 50,
+    "control_probe": {
+      "symbols": {
+        "take": 2154823680,
+        "count": 2154824208,
+        "rows": 2154824212,
+        "_gp": 2154856944,
+        "delegate": 2154889748,
+        "coalesced": 2154889752,
+        "mode": 2154889756
+      },
+      "source_state_sha256": "562155a7afd61e4173a064ba12ee108293f44817abe01610b5998fd25f45d540",
+      "source_sha256": "ab1217236e619bdc03387c41e84a3d89c0351d16cfa936a464d78952ba087f7a",
+      "image_sha256": "a0d3ae21fed9fa0b637ba53fa18338eaa964765ea659053ee4e50ee740c5294f",
+      "bytes": 66080,
+      "mode": 0,
+      "patch": [
+        2149653468,
+        202772510,
+        203161600
+      ],
+      "limits": [
+        "Fixed-state diagnostic only; no release installation.",
+        "Instrumentation runs under the original exclusion and has nonzero overhead.",
+        "Trace capacity 2048 rows; later playback continues without recording."
+      ],
+      "delegate": 2153267320
+    },
+    "candidate_probe": {
+      "symbols": {
+        "take": 2154823680,
+        "count": 2154824208,
+        "rows": 2154824212,
+        "_gp": 2154856944,
+        "delegate": 2154889748,
+        "coalesced": 2154889752,
+        "mode": 2154889756
+      },
+      "source_state_sha256": "f50feb312d1857f69849b3f094d27e77896cd61c3216524ff4ef73eedf2db8cc",
+      "source_sha256": "ab1217236e619bdc03387c41e84a3d89c0351d16cfa936a464d78952ba087f7a",
+      "image_sha256": "d2e3733a86d63ae418a254a256370609a6cd80391abd81637c10e3e338bd60bd",
+      "bytes": 66080,
+      "mode": 0,
+      "patch": [
+        2149653468,
+        202772543,
+        203161600
+      ],
+      "limits": [
+        "Fixed-state diagnostic only; no release installation.",
+        "Instrumentation runs under the original exclusion and has nonzero overhead.",
+        "Trace capacity 2048 rows; later playback continues without recording."
+      ],
+      "delegate": 2153267452
+    },
+    "input_recipe": "tools/prepare_f_clock_demo.py"
+  },
+  "opening_transition": {
+    "candidate": {
+      "state_sha256": "f0eef6854f87743a45c9ff8335c43115340f2bf1e1cd58b8f4c69e67d4d6e1d2",
+      "image_sha256": "d2e3733a86d63ae418a254a256370609a6cd80391abd81637c10e3e338bd60bd",
+      "mode": 0,
+      "record": 38,
+      "rows": 2048,
+      "trace_full": true,
+      "source_state_sha256": "14bc8d625c5c01ae5adfd304692238107be0cbc4dea0af0975dcfcd3765f3039",
+      "trace_payload_sha256": "3b7929cde0ca11d425a0e18cc57b6b58b375e15def886e2cc21661195c45b165",
+      "first_target_vsync": 17306,
+      "vsync_until_target": 1366,
+      "first_target_pending": 118,
+      "maximum_callbacks_one_vsync": 8,
+      "expired_physical_ticks": 117,
+      "samples": [
+        {
+          "requested_vsync": 1,
+          "observed_vsync": 1,
+          "source_steps": 9,
+          "source_seconds": 0.017959183673469388,
+          "pending": 1
+        },
+        {
+          "requested_vsync": 10,
+          "observed_vsync": 10,
+          "source_steps": 84,
+          "source_seconds": 0.1676190476190476,
+          "pending": 1
+        },
+        {
+          "requested_vsync": 30,
+          "observed_vsync": 30,
+          "source_steps": 251,
+          "source_seconds": 0.5008616780045352,
+          "pending": 1
+        },
+        {
+          "requested_vsync": 60,
+          "observed_vsync": 60,
+          "source_steps": 502,
+          "source_seconds": 1.0017233560090704,
+          "pending": 1
+        },
+        {
+          "requested_vsync": 120,
+          "observed_vsync": 120,
+          "source_steps": 1003,
+          "source_seconds": 2.001451247165533,
+          "pending": 1
+        }
+      ],
+      "limits": [
+        "Instrumentation has nonzero overhead; VSync/60 is a nominal conversion, not a wall-clock benchmark.",
+        "Source-step progression is not an audio capture or proof that every voice sounded.",
+        "Target start is the first observed take with that record; the native Play call precedes it.",
+        "This reader authenticates the probe image/caller only; the input state is separately hash pinned."
+      ]
+    },
+    "probe": {
+      "symbols": {
+        "take": 2154823680,
+        "count": 2154824208,
+        "rows": 2154824212,
+        "_gp": 2154856944,
+        "delegate": 2154889748,
+        "coalesced": 2154889752,
+        "mode": 2154889756
+      },
+      "source_state_sha256": "14bc8d625c5c01ae5adfd304692238107be0cbc4dea0af0975dcfcd3765f3039",
+      "source_sha256": "ab1217236e619bdc03387c41e84a3d89c0351d16cfa936a464d78952ba087f7a",
+      "image_sha256": "d2e3733a86d63ae418a254a256370609a6cd80391abd81637c10e3e338bd60bd",
+      "bytes": 66080,
+      "mode": 0,
+      "patch": [
+        2149653468,
+        202772543,
+        203161600
+      ],
+      "limits": [
+        "Fixed-state diagnostic only; no release installation.",
+        "Instrumentation runs under the original exclusion and has nonzero overhead.",
+        "Trace capacity 2048 rows; later playback continues without recording."
+      ],
+      "delegate": 2153267452
+    },
+    "replicated_probe_and_input_byte_identical": true,
+    "previous_threshold_wait_vsync": 763,
+    "current_wait_vsync": 1366,
+    "original_legacy_wait_vsync": 1365
+  },
+  "portrait": {
+    "control_interval": {
+      "before_sha256": "f6d38d077efd7068b8039a683b920d94ef1d47f5c9b10e4162163f871114da15",
+      "after_sha256": "6a1dd5ed57e7ac981b79d14b90124014dfc37ea74bc5c59a5da13c678de96694",
+      "record": 53,
+      "vsync": 523,
+      "native_ticks": 523,
+      "consumed_ticks": 523,
+      "score_callbacks": 523,
+      "score_per_native_tick": 1.0,
+      "pending_before": 0,
+      "pending_after": 0,
+      "expired_physical_ticks": 0,
+      "limits": [
+        "Endpoints cannot prove no pause, restart or different song between captures; use the recorded operation sequence.",
+        "Native ticks and score callbacks measure progression, not audible quality or host wall-clock speed."
+      ]
+    },
+    "candidate_interval": {
+      "before_sha256": "2a94c30c7ba866785b9477509526f15b53a5a14d27cf97f6a2e5420510b51320",
+      "after_sha256": "c912ab7db223cc878b2b174835acac85eac1c4f38e1855e97925763e2a1b0c54",
+      "record": 53,
+      "vsync": 523,
+      "native_ticks": 523,
+      "consumed_ticks": 523,
+      "score_callbacks": 523,
+      "score_per_native_tick": 1.0,
+      "pending_before": 0,
+      "pending_after": 0,
+      "pre_start_ticks": 0,
+      "limits": [
+        "Endpoints cannot prove no pause, restart or different song between captures; use the recorded operation sequence.",
+        "Native ticks and score callbacks measure progression, not audible quality or host wall-clock speed."
+      ]
+    },
+    "candidate_render": {
+      "state_sha256": "c912ab7db223cc878b2b174835acac85eac1c4f38e1855e97925763e2a1b0c54",
+      "state_version": 92,
+      "sprites": [
+        {
+          "address": 2148833016,
+          "xy": [
+            8,
+            20
+          ],
+          "size": [
+            40,
+            40
+          ]
+        },
+        {
+          "address": 2148833036,
+          "xy": [
+            8,
+            20
+          ],
+          "size": [
+            40,
+            40
+          ]
+        },
+        {
+          "address": 2148828964,
+          "xy": [
+            8,
+            164
+          ],
+          "size": [
+            40,
+            40
+          ]
+        },
+        {
+          "address": 2148828984,
+          "xy": [
+            8,
+            164
+          ],
+          "size": [
+            40,
+            40
+          ]
+        }
+      ],
+      "window_flags": [
+        1,
+        35
+      ],
+      "upper_texture_sha256": "03714c62b21006aa4e910f857ef8ad529f18a5e890f8f565e2fd8ef613ac9226",
+      "upper_clut_sha256": "aaa8fc10b6fc8c3595857760a0c2ffde486d3960875af1cccafbe79da9c30e5e",
+      "limits": [
+        "Fixed dialogue coordinates, not a general image validator.",
+        "Does not authenticate executable code; pair with inspect_f_transition_state.py."
+      ]
+    },
+    "note": "Both variants retain 523/523 score callbacks here; this dialogue interval does not reproduce tempo loss."
+  },
+  "cold_chd": {
+    "title": {
+      "state_sha256": "1bff7976943fb9242096a4f7c8a30fccf0696cadaef736273f7b950eed5e8186",
+      "state_version": 92,
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "music": {
+        "ticks": 10068,
+        "source_steps": 72539,
+        "at_sample": 7399980,
+        "source_fraction": 2580,
+        "event_budget": 64,
+        "record": 49,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 8694,
+        "polls": 0,
+        "free_calls": 2,
+        "completed": 2,
+        "faults": 0
+      },
+      "song_clock": {
+        "calls": 25884,
+        "pre_start_ticks": 0,
+        "largest_debt": 160,
+        "starts": 3,
+        "start_pending": 0
+      },
+      "main_ticks": {
+        "posted": 10068,
+        "taken": 10068,
+        "pending": 0,
+        "peak": 160
+      }
+    },
+    "song1": {
+      "state_sha256": "8415d551a44467987dd7b0c218c13deb95fc1845782216ad6eb6547368db1fe6",
+      "state_version": 92,
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "music": {
+        "ticks": 17875,
+        "source_steps": 137019,
+        "at_sample": 13138125,
+        "source_fraction": 180,
+        "event_budget": 64,
+        "record": 49,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 16495,
+        "polls": 0,
+        "free_calls": 4,
+        "completed": 4,
+        "faults": 0
+      },
+      "song_clock": {
+        "calls": 48363,
+        "pre_start_ticks": 0,
+        "largest_debt": 301,
+        "starts": 5,
+        "start_pending": 0
+      },
+      "main_ticks": {
+        "posted": 17875,
+        "taken": 17875,
+        "pending": 0,
+        "peak": 301
+      }
+    },
+    "song2": {
+      "state_sha256": "03794453845f4147d7ba5313a01fa5a8c38aa48069da1c1f9932462047a96831",
+      "state_version": 92,
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "music": {
+        "ticks": 18261,
+        "source_steps": 140167,
+        "at_sample": 13421835,
+        "source_fraction": 4440,
+        "event_budget": 64,
+        "record": 53,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 16878,
+        "polls": 0,
+        "free_calls": 5,
+        "completed": 5,
+        "faults": 0
+      },
+      "song_clock": {
+        "calls": 49500,
+        "pre_start_ticks": 0,
+        "largest_debt": 301,
+        "starts": 6,
+        "start_pending": 0
+      },
+      "main_ticks": {
+        "posted": 18261,
+        "taken": 18261,
+        "pending": 0,
+        "peak": 301
+      }
+    },
+    "stop2": {
+      "state_sha256": "202a3a1754e0a3821e50522357525d4da4f1edf86e7d3d75e31f62070ce651b5",
+      "state_version": 92,
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "music": {
+        "ticks": 18526,
+        "source_steps": 142381,
+        "at_sample": 13616610,
+        "source_fraction": 1020,
+        "event_budget": 64,
+        "record": 53,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 17143,
+        "polls": 0,
+        "free_calls": 5,
+        "completed": 5,
+        "faults": 0
+      },
+      "song_clock": {
+        "calls": 50246,
+        "pre_start_ticks": 0,
+        "largest_debt": 301,
+        "starts": 6,
+        "start_pending": 0
+      },
+      "main_ticks": {
+        "posted": 18526,
+        "taken": 18526,
+        "pending": 0,
+        "peak": 301
+      }
+    },
+    "restart2": {
+      "state_sha256": "31b9978dcdf9eac1e0538e95ac1144ed4720295661b2615ed116de82cc7d4d49",
+      "state_version": 92,
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "music": {
+        "ticks": 18852,
+        "source_steps": 145028,
+        "at_sample": 13856220,
+        "source_fraction": 4560,
+        "event_budget": 64,
+        "record": 53,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 17466,
+        "polls": 0,
+        "free_calls": 6,
+        "completed": 6,
+        "faults": 0
+      },
+      "song_clock": {
+        "calls": 51174,
+        "pre_start_ticks": 0,
+        "largest_debt": 301,
+        "starts": 7,
+        "start_pending": 0
+      },
+      "main_ticks": {
+        "posted": 18852,
+        "taken": 18852,
+        "pending": 0,
+        "peak": 301
+      }
+    }
+  },
+  "validation": [
+    "C/UBSan: 5-ticket repeated service gaps retain 300/300 callbacks; old threshold retains 60/300",
+    "C/UBSan: first-start debt, same-record restart, failed bind, unbind, empty poll, unsigned wrap, four-callback work bound",
+    "Existing portrait and skip C/UBSan pass; Python skip contract 3 tests pass",
+    "BATTLE_SKIP02 skip image rebuilt byte-identically with old flags",
+    "Published demo preparation reproduces control and candidate input hashes",
+    "CHD and split-ZIP validation as release manifest"
+  ],
+  "limits": [
+    "Paired traces add equal bounded instrumentation; nominal VSync time is not host wall-clock or an audio listening test",
+    "The 30-second demo comparison is not all-song/all-scene acceptance",
+    "Long scene waits remain, and the observed transition was longer than in BATTLE_SKIP02",
+    "No new full-campaign, Android or subjective audio acceptance"
+  ]
+}
