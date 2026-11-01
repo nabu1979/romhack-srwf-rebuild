@@ -114,6 +114,13 @@ def main():
             raise ValueError("diagnostic admission differs from effect profile")
         banks.update(effect_banks)
     original_archive = (private / "reconstruction-v5/mapping-inventory/inputs/ps-f/files/BGM.BIN").read_bytes()
+    if manifest.get("asset_variant"):
+        from rebuild_asset_variant import load as load_variant
+        identity = manifest["asset_variant"]
+        variant, files, variant_hash = load_variant(workspace / identity["path"], workspace)
+        if variant_hash != identity["sha256"] or variant['record'] not in canonical_records:
+            raise ValueError('core/media asset variant mismatch')
+        banks[variant['record']] = (files['staged.vh'].read_bytes(), files['samples.adpcm'].read_bytes())
     target = (private / "reconstruction-v5/mapping-inventory/inputs/ps-f/files/SLPS_017.27").read_bytes()
     if extension:
         extension_path = private / "soundselect-extension/prepare_extension.py"

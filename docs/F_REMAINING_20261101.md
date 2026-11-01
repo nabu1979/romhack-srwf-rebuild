@@ -49,6 +49,30 @@ REDESIGN02とstage13を通常設定で録音し、同じSS参照の先頭10秒�
 
 [単音結果](../manifests/no10-sample14-density-20261101.json)。`tools/probe_spu_sample_density.py --bgm <原本BGM.BIN> --instruments <record5/instruments.json> --adpcm <record5/samples.adpcm> --gaussian <512係数JSON> --record 5 --sample 14 --keys 60 72 74 79 --out <新JSON>`。係数はDuckStation `src/core/spu.cpp`（取得時SHA256 `275e0971a5d5ce6bd04da98ef77eba5329be914a3d70a7605903edb8ebe8006d`）のgauss配列。source参照はlinear補間の周期波形、PS側は同配列の4tap演算。アタック・ADSR・ミックス・DSPは含めない。
 
+### No.10：保存密度を変えた実ゲーム診断（未採用）
+
+sample14だけを元SS波形から2倍密度で再生成し、譜面pitchとruntimeのsource ratioも同時に更新したstage14を作成。音量・EQ・ノート列・曲対応・エフェクト設定は変更していない。bankは103376→107072byte。固定range12とLFO余裕を含むpitch上限は約13840で、16383以内。
+
+cold bootでNo.10へ到達し20秒録音。同じSS先頭10秒との8〜16kHz差はstage13の−10.861dBに対し−10.831dBで、差は約0.03dB。単音モデルの改善を曲全体の改善とは認めず、配布版には採用しない。[音声比較](../manifests/no10-stage14-audio-20261101.json)。[発音・約60秒後の状態](../manifests/no10-stage14-runtime-20261101.json)ではrecord5、bound1、fault0。対象native program14/key72はSPU voice0でpitch4066、ENV32759、Sustain。新波形とpitchが使われていることは確認できたが、他時点・全音の存在は証明していない。
+
+SSのDSP戻りを切った参照との別比較では、stage13の1〜3kHz差は−6.44→−1.54dBへ縮む一方、8〜16kHzは−10.86→−10.50dBで残る。[dry参照比較](../manifests/no10-stage13-dry-audio-20261101.json)。中域のDSP差と高域の不足を一つの原因にまとめない。
+
+再現：`tools/reconvert_no10_density.py --workspace <復元workspace> --baseline <再変換record5> --metadata <metadata-5.bin> --sample 14 --out <新しい非公開ディレクトリ>`。ビルドに `--asset-variant <生成先/asset-variant.json>` を明示指定する。`tools/rebuild_asset_variant.py` は元の埋込み素材hash・固定長・新素材hashを検査し、hostのprepared-clock生成とMIPS側で同じ譜面を使う。媒体生成もcoreに記録した同一manifestのVABだけを使う。canonical素材は変更しない。これは診断経路であり、一般的な音質向上の既定設定ではない。
+
+### No.10：譜面上の継続音と実発音の不一致
+
+REDESIGN03のsource tick9410で、channel9のkey60（note id136、sample14、開始8440・duration2078）は論理gateが継続中なのにnative layerのlive noteから消えていた。同時のkey72は残る。[原版候補の状態照合](../manifests/no10-stage13-gate-loss-20261101.json)。sample14を2倍密度にした診断でも同じ欠落があり、波形変換による現象ではない。
+
+元allocatorは0x800ff238で予約maskを除外し、空き声がなければpriority・ENVの小さい声を再利用する。反映前のKONを保護する候補 `--protect-pending-keyon` を実装。custom BGMのnative keyon呼出し中だけ、既存予約maskへpending KONを追加し、戻り値にかかわらず元へ戻す。元の割込み排他・SE側の呼出し・Flushは維持する。stage16の同じtick9410ではkey60/72を含む全7 gateにlive noteが対応した。[候補の照合](../manifests/no10-stage16-gates-20261101.json)。ただし8〜16kHz差は−10.82dBで大きく残り、これを高域不足全体の解決とはしない。[候補PCM](../manifests/no10-stage16-audio-20261101.json)。連続切替・戦闘の確認中で、この段階では未配布。
+
+`tools/audit_no10_gate_state.py` は一致するcore/build、再変換のshared-plans/instrumentsを指定して読む。構造体offsetは `driver/rebuild/player_layout_probe.c` を候補と同じMIPS-I flags/include順でコンパイルした.rodataから測定（dropped4680、stolen4684、last_tick776、loops772、notes840、gates248、note32byte、gate16byte）。古い音の所有権喪失も累積stolenに含まれるので、そのcounter単独を音抜けの個数にしない。初回譜面のみ対応し、loop後のIDへ適用しない。
+
+### No.10：原演奏での波形別の切分け
+
+SS元driverの演奏・音符・DSPを変えず、音色ごとの元PCM範囲だけをゼロにした比較を実施。無介入controlは既存SS参照の先頭10秒とsample完全一致。差分波形の8〜16kHzエネルギー／元全体の比はsample5が0.524、sample2が0.134、sample1が0.129、sample3が0.098、sample6が0.062、sample14が0.035、sample8が0.004。DSPやミックスを通った差分であり、独立stemの足し算や厳密な寄与率とは扱わない。
+
+[入力hashと19波形の結果](../manifests/no10-source-contributions-20261101.json)。`tools/probe_ss_sample_contribution.py --reference-dir <no10-reference> --instruments <record5/instruments.json> --harness <ssf_reference_harness> --out <新しい非公開ディレクトリ>`。局所スペクトルと音符の時間的一致だけでは音色を特定し切れなかったため、原演奏への限定介入で調査対象を絞った。sample8の約1.4倍密度の実ゲーム診断も差が小さく（−10.854dB）、採用しない。現在はsample5を対象にする。
+
 ### No.37「ワルキューレの騎行」
 
 ゲーム画面の題名、内部SS record36への到達を確認。短い音符列の従来照合に加え、元driverでSS full/dryを生成し、同じ配布版の録音と比較した。最初の録音は選曲操作が誤ってNo.1だったため除外し、record36を検査した別録音だけを採用した。
@@ -70,7 +94,7 @@ PSはSS fullより約9.29dB小さく、SS dryとは約0.84dB差。SS側のDSP戻
 
 1. CD読込み対策はstage13で19→20・全60項目の有限確認を通過。通常戦闘・長時間へ確認範囲を広げる。
 2. No.10の高域／パート、No.20冒頭音声、No.37のDSP／音量を、共通処理と原演奏に対応付けて改善する。
-3. Fの未対応曲と正式PS/SS対応を整理し、全曲へ反映する。65登録をFの完成曲数として数えない。
+3. [全60項目の実際の対応と未対応範囲](F_REDESIGN03_CATALOG.md)を整理済み。未対応18項目の同定・変換と、既存候補の正式対応付けは残る。65登録をFの完成曲数として数えない。
 4. 通常戦闘、ボイス／SE共存、ループ、連続切替と長時間動作を確認する。
 5. [REDESIGN03_TRIAL01](../manifests/redesign03-trial01-drive.json)のCHD検証、raw復元一致、4分割ZIPからのCHD hash一致を確認しDriveへ配置済み。曲素材は変更していない。
 

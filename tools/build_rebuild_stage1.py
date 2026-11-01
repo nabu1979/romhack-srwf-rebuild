@@ -25,6 +25,8 @@ def main():
  ap.add_argument('--single-voice',action='store_true')
  ap.add_argument('--voice-index',action='store_true')
  ap.add_argument('--main-ticks',action='store_true')
+ ap.add_argument('--asset-variant',type=Path,help='explicit private sample-density diagnostic manifest')
+ ap.add_argument('--protect-pending-keyon',action='store_true')
  a=ap.parse_args();root=a.workspace.resolve();base=a.baseline.resolve();out=a.out.resolve()
  if out.exists() or not out.is_relative_to(root):raise ValueError('fresh private output required')
  meta=json.loads((base/'build.json').read_text())
@@ -39,6 +41,11 @@ def main():
  for name in ('source_batch.c','source_batch.h','fast_stop.c','fast_stop.h','queue_deadline.c','queue_deadline.h'):(srcdir/name).write_bytes((repo/'driver/rebuild'/name).read_bytes())
  def source(name):return next(p for p in originals if p.name==name).read_text()
  changed={}
+ variant=None
+ if a.asset_variant:
+  from rebuild_asset_variant import load as load_variant,streams as variant_streams
+  variant,variant_files,variant_sha=load_variant(a.asset_variant,root)
+  changed['streams.S']=variant_streams(source('streams.S'),variant_files,variant['baseline_sha256'])
  if a.single_voice:
   from rebuild_voice_single import generate as single_voice
   changed['native_voice_fade.c']=single_voice(source('native_voice_fade.c'))
@@ -142,17 +149,23 @@ void srwf_retiring_release(unsigned b,unsigned v){
   from rebuild_main_ticks import generate as main_ticks
   changed['common_entry.c'],changed['rr0_main_pump.c']=main_ticks(changed.get('common_entry.c',source('common_entry.c')),changed.get('rr0_main_pump.c',source('rr0_main_pump.c')))
   for name in ('main_ticks.c','main_ticks.h'):(srcdir/name).write_bytes((repo/'driver/rebuild'/name).read_bytes())
+ if a.protect_pending_keyon:
+  from rebuild_pending_keyon import generate as pending_keyon
+  changed['common_entry.c']=pending_keyon(changed.get('common_entry.c',source('common_entry.c')))
+  for name in ('pending_keyon.c','pending_keyon.h'):(srcdir/name).write_bytes((repo/'driver/rebuild'/name).read_bytes())
  for name,s in changed.items():(srcdir/name).write_text(s)
  sources=[srcdir/p.name if p.name in changed else p for p in originals]+[srcdir/'source_batch.c']
  if a.fast_stop:sources.append(srcdir/'fast_stop.c')
  if a.bounded_queue:sources.append(srcdir/'queue_deadline.c')
  if a.single_voice:sources.append(srcdir/'voice_single.c')
  if a.main_ticks:sources.append(srcdir/'main_ticks.c')
+ if a.protect_pending_keyon:sources.append(srcdir/'pending_keyon.c')
  private=root/'srwf-recovery/private';family=private/'family-pack-work/rr0/resident-diagnostic'
  sys.path.insert(0,str(private/'reconstruction-v5'));from build_mips import FLAGS,suite
  includes=[srcdir,family/'native-switch-04/final/src',family/'stop-failure-02/quiet-fix/src',family/'stop-failure-02/quiet-fix/generation-guard',family/'src',family/'run-domain',family/'generation-guard',family/'converter/generated',private/'native-entry-reconstruction/src',*suite.INCLUDES]
  if a.compile_prepared:
   host_sources=[repo/'driver/rebuild/emit_prepared_clocks.c',*[root/'srwf-code-recovery/driver'/('srwf_'+n+'.c') for n in ('layer_clock','layer_stream','source_tempo')],base/'assets.c',base/'streams.S',*sorted(base.glob('profile-*.c'))]
+  if variant:host_sources=[srcdir/'streams.S' if p==base/'streams.S' else p for p in host_sources]
   host_sources += [private/'astra-common-converter'/p for p in ('runtime_profile/layer_profile_v2.c','runtime_lfo_bridge/source_metadata.c','runtime_lfo/source_pitch.c','lfo/scsp_lfo.c')]
   subprocess.run(['cc','-std=c11','-O2',*sum((['-I',str(x)] for x in suite.INCLUDES),[]),*map(str,host_sources),'-o',str(out/'emit-prepared')],check=True)
   with (srcdir/'prepared.c').open('w') as stream:subprocess.run([str(out/'emit-prepared')],stdout=stream,check=True)
@@ -188,12 +201,15 @@ void srwf_retiring_release(unsigned b,unsigned v){
  if a.single_voice:stage+='-single-voice'
  if a.voice_index:stage+='-voice-index'
  if a.main_ticks:stage+='-main-ticks'
+ if a.protect_pending_keyon:stage+='-pending-keyon'
  report['stage']=stage
  report['generated_header_sha256']={p.name:sha(p) for p in sorted(srcdir.glob('*.h'))}
  report['generator_sha256']={str(p.relative_to(repo)):sha(p) for p in [Path(__file__).resolve(),repo/'driver/rebuild/emit_prepared_clocks.c',repo/'tools/rebuild_async_bank.py',repo/'tools/rebuild_async_rr0.py',repo/'tools/rebuild_fade.py']}
  if a.single_voice:report['generator_sha256']['tools/rebuild_voice_single.py']=sha(repo/'tools/rebuild_voice_single.py')
  if a.voice_index:report['generator_sha256']['tools/rebuild_voice_index.py']=sha(repo/'tools/rebuild_voice_index.py')
  if a.main_ticks:report['generator_sha256']['tools/rebuild_main_ticks.py']=sha(repo/'tools/rebuild_main_ticks.py')
+ if a.protect_pending_keyon:report['generator_sha256']['tools/rebuild_pending_keyon.py']=sha(repo/'tools/rebuild_pending_keyon.py')
+ if variant:report['generator_sha256']['tools/rebuild_asset_variant.py']=sha(repo/'tools/rebuild_asset_variant.py')
  if a.bounded_queue:report['limits'][0]='Retained bank blocks BGM queue for at most 120 MAIN frames, then native failure path may consume request; no unsafe free or automatic retry.'
  elif a.async_rr0:report['limits'][0]='Generic and record9 observers are asynchronous; old MAIN queue gate remains pending migration.'
  elif a.async_bank:report['limits'][0]='Generic bank observer is asynchronous; record9 adapter and old MAIN gate remain pending migration.'
@@ -223,6 +239,7 @@ void srwf_retiring_release(unsigned b,unsigned v){
  plan['scalar_count']=42;plan['future_total_scalar_count']=43
  plan['limits']=report['limits'];(out/'hook-plan.json').write_text(json.dumps(plan,indent=2)+'\n')
  inherited=json.loads((base/'reconstruction-seven-report.json').read_text());inherited['core_sha256']=sha(out/'FCORE.BIN')
+ if variant:inherited['asset_variant']={'path':str(a.asset_variant.resolve().relative_to(root)),'sha256':variant_sha}
  inherited['redesign_stage']=stage;inherited['limits']=report['limits']
  (out/'reconstruction-seven-report.json').write_text(json.dumps(inherited,indent=2)+'\n')
  print(json.dumps({k:v for k,v in report.items() if k not in ('symbols','source_sha256')},indent=2))

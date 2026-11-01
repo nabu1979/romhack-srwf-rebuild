@@ -1,0 +1,932 @@
+{
+  "status": "ORIGINAL_DRIVER_PCM_RANGE_COUNTERFACTUAL_NOT_LINEAR_STEMS",
+  "inputs": {
+    "image": "b36fcdadde92d266a9558363a94ead3875ae98509f14a802c16d93886b112f5e",
+    "plan": "2dc72c5bfa17117c388b49fe2ba24e5fcd37eea8f23400aec727c4b3e21786e3",
+    "reference": "0ba79e944278e99f49060d7b3eb58759a47ed80372df07b56409595b3c39cb6c",
+    "instruments": "08574e99a336cfa1c47e5b19a0d407780dd9cbf5a7fe658909fbf303a4c8aaab",
+    "harness": "ffe99cecbddcbb59e2d1afb0328d7ee103bae0a7802cfc8cdebf0508bfcd54bd"
+  },
+  "control_sha256": "5ab43575ff5ec6325dce8e38fb4b040268d8f28740636d80f60ae63ab604def5",
+  "control_exact_reference_prefix": true,
+  "seconds": 10,
+  "rows": [
+    {
+      "sample": 0,
+      "zeroed_bytes": 2119,
+      "plan_sha256": "a0bb4a7f5d244979d8239d8e72bdc3c24dd4e033f46f109e5f8cb165bbc859ec",
+      "wav_sha256": "417b62d8cee0b897d788b93feed6dc2d90df5ebb920929daabe3c00c1dff0af7",
+      "bands": [
+        {
+          "hz": [
+            0,
+            200
+          ],
+          "remaining_db": -7.419542774392149,
+          "difference_energy_over_full": 0.8034420610287195
+        },
+        {
+          "hz": [
+            200,
+            1000
+          ],
+          "remaining_db": -0.10939773981065809,
+          "difference_energy_over_full": 0.02173353473938221
+        },
+        {
+          "hz": [
+            1000,
+            3000
+          ],
+          "remaining_db": -0.15634797507115492,
+          "difference_energy_over_full": 0.03624624111323951
+        },
+        {
+          "hz": [
+            3000,
+            8000
+          ],
+          "remaining_db": -0.691549296597293,
+          "difference_energy_over_full": 0.1412041854341311
+        },
+        {
+          "hz": [
+            8000,
+            16000
+          ],
+          "remaining_db": -0.03459901696460938,
+          "difference_energy_over_full": 0.008011761091520301
+        }
+      ]
+    },
+    {
+      "sample": 1,
+      "zeroed_bytes": 12479,
+      "plan_sha256": "a7105bffd214591d16b607afc90364f0325461c9635d871f4050b869646fffea",
+      "wav_sha256": "bc2c78485e3362510adb0e1c02f4550aa4da2c403a537ae1611405c90db18125",
+      "bands": [
+        {
+          "hz": [
+            0,
+            200
+          ],
+          "remaining_db": -0.0503787904294269,
+          "difference_energy_over_full": 0.012423927973341096
+        },
+        {
+          "hz": [
+            200,
+            1000
+          ],
+          "remaining_db": -0.062363436199810815,
+          "difference_energy_over_full": 0.011407287740953276
+        },
+        {
+          "hz": [
+            1000,
+            3000
+          ],
+          "remaining_db": -0.02810874515825977,
+          "difference_energy_over_full": 0.006290570309620226
+        },
+        {
+          "hz": [
+            3000,
+            8000
+          ],
+          "remaining_db": -0.8423858567424165,
+          "difference_energy_over_full": 0.1806537145146394
+        },
+        {
+          "hz": [
+            8000,
+            16000
+          ],
+          "remaining_db": -0.6197743505332712,
+          "difference_energy_over_full": 0.12888643395255694
+        }
+      ]
+    },
+    {
+      "sample": 2,
+      "zeroed_bytes": 4011,
+      "plan_sha256": "63125127469a9da8b12e54785b527b42931c5ab628aab65344494a24894c6353",
+      "wav_sha256": "67e7fb50ec5750884ed9708fbff734acf49e558788fac59a4bd23f8ddb248661",
+      "bands": [
+        {
+          "hz": [
+            0,
+            200
+          ],
+          "remaining_db": -0.00011737129547992937,
+          "difference_energy_over_full": 1.2880490962103504e-07
+        },
+        {
+          "hz": [
+            200,
+            1000
+          ],
+          "remaining_db": 0.0005524188404765433,
+          "difference_energy_over_full": 2.564851511902422e-05
+        },
+        {
+          "hz": [
+            1000,
+            3000
+          ],
+          "remaining_db": -0.0006722789608963298,
+          "difference_energy_over_full": 6.211679723866979e-05
+        },
+        {
+          "hz": [
+            3000,
+            8000
+          ],
+          "remaining_db": -0.1316111392415874,
+          "difference_energy_over_full": 0.028939614434436055
+        },
+        {
+          "hz": [
+            8000,
+            16000
+          ],
+          "remaining_db": -0.6223820246891152,
+          "difference_energy_over_full": 0.13369258689247182
+        }
+      ]
+    },
+    {
+      "sample": 3,
+      "zeroed_bytes": 14079,
+      "plan_sha256": "916c9b496f0b8f0f7a70ada03f31a5acf69448f1839ad89566b429dd6e4f0d3f",
+      "wav_sha256": "151b6abae4a4a534ebee993c205aa5de328d584cd338892015b1f6f7f723c14f",
+      "bands": [
+        {
+          "hz": [
+            0,
+            200
+          ],
+          "remaining_db": 1.9334100377036125e-05,
+          "difference_energy_over_full": 3.518409335722075e-08
+        },
+        {
+          "hz": [
+            200,
+            1000
+          ],
+          "remaining_db": -0.0008249822907448168,
+          "difference_energy_over_full": 2.7264768448025053e-05
+        },
+        {
+          "hz": [
+            1000,
+            3000
+          ],
+          "remaining_db": 4.902454159352011e-05,
+          "difference_energy_over_full": 4.844862591936573e-05
+        },
+        {
+          "hz": [
+            3000,
+            8000
+          ],
+          "remaining_db": -0.09319651439199438,
+          "difference_energy_over_full": 0.022417635184121917
+        },
+        {
+          "hz": [
+            8000,
+            16000
+          ],
+          "remaining_db": -0.46771717191371076,
+          "difference_energy_over_full": 0.09805874003902741
+        }
+      ]
+    },
+    {
+      "sample": 4,
+      "zeroed_bytes": 1106,
+      "plan_sha256": "1d53b0c9771de91981c29cf28926a263d8003c05f54ab2c9d99db25fb252cb68",
+      "wav_sha256": "5ab43575ff5ec6325dce8e38fb4b040268d8f28740636d80f60ae63ab604def5",
+      "bands": [
+        {
+          "hz": [
+            0,
+            200
+          ],
+          "remaining_db": 0.0,
+          "difference_energy_over_full": 0.0
+        },
+        {
+          "hz": [
+            200,
+            1000
+          ],
+          "remaining_db": 0.0,
+          "difference_energy_over_full": 0.0
+        },
+        {
+          "hz": [
+            1000,
+            3000
+          ],
+          "remaining_db": 0.0,
+          "difference_energy_over_full": 0.0
+        },
+        {
+          "hz": [
+            3000,
+            8000
+          ],
+          "remaining_db": 0.0,
+          "difference_energy_over_full": 0.0
+        },
+        {
+          "hz": [
+            8000,
+            16000
+          ],
+          "remaining_db": 0.0,
+          "difference_energy_over_full": 0.0
+        }
+      ]
+    },
+    {
+      "sample": 5,
+      "zeroed_bytes": 22929,
+      "plan_sha256": "0df4d1e298db71de4bfc5aef5ee72cad88d1a3f7e249746336dd2cc90a888deb",
+      "wav_sha256": "17a0592dfbd8205efd5f65d0e7b3d7343f5f07654a4c2028c0803b084e7d5389",
+      "bands": [
+        {
+          "hz": [
+            0,
+            200
+          ],
+          "remaining_db": 0.0001652276867062632,
+          "difference_energy_over_full": 1.2617619660951883e-06
+        },
+        {
+          "hz": [
+            200,
+            1000
+          ],
+          "remaining_db": -0.008621271473004502,
+          "difference_energy_over_full": 0.001230467748392702
+        },
+        {
+          "hz": [
+            1000,
+            3000
+          ],
+          "remaining_db": -0.0114526642835832,
+          "difference_energy_over_full": 0.0022568176928031134
+        },
+        {
+          "hz": [
+            3000,
+            8000
+          ],
+          "remaining_db": -1.225662729211909,
+          "difference_energy_over_full": 0.24778076359302761
+        },
+        {
+          "hz": [
+            8000,
+            16000
+          ],
+          "remaining_db": -3.215895540119822,
+          "difference_energy_over_full": 0.5238461285106616
+        }
+      ]
+    },
+    {
+      "sample": 6,
+      "zeroed_bytes": 5928,
+      "plan_sha256": "3a5831fdf6a3536b8108cfe3c0f6d6e588357cd91f9dc8369b59ae4795814aec",
+      "wav_sha256": "0d1d3268cabec620e789de97d18ac09ab32e3462487f3e9099eb9f7bcac99563",
+      "bands": [
+        {
+          "hz": [
+            0,
+            200
+          ],
+          "remaining_db": -0.1686957360613251,
+          "difference_energy_over_full": 0.0381629902831626
+        },
+        {
+          "hz": [
+            200,
+            1000
+          ],
+          "remaining_db": -0.2369991082563666,
+          "difference_energy_over_full": 0.05084271573266827
+        },
+        {
+          "hz": [
+            1000,
+            3000
+          ],
+          "remaining_db": -0.1281296099949254,
+          "difference_energy_over_full": 0.028298486527221146
+        },
+        {
+          "hz": [
+            3000,
+            8000
+          ],
+          "remaining_db": -0.6389611381519205,
+          "difference_energy_over_full": 0.13574658597261752
+        },
+        {
+          "hz": [
+            8000,
+            16000
+          ],
+          "remaining_db": -0.27813661122559924,
+          "difference_energy_over_full": 0.06236881016181474
+        }
+      ]
+    },
+    {
+      "sample": 7,
+      "zeroed_bytes": 9103,
+      "plan_sha256": "7aa6319608bfcc496e8839e0a137fdff8d7ff1c100313b533d11583f8d4100b6",
+      "wav_sha256": "d5a7908a7405bfd46dd5bc6eec375f0869495b74b5d89052bd0e74f8a0c113ba",
+      "bands": [
+        {
+          "hz": [
+            0,
+            200
+          ],
+          "remaining_db": -0.6266334392370401,
+          "difference_energy_over_full": 0.12797359494892702
+        },
+        {
+          "hz": [
+            200,
+            1000
+          ],
+          "remaining_db": -0.33439997590640863,
+          "difference_energy_over_full": 0.11360111734825061
+        },
+        {
+          "hz": [
+            1000,
+            3000
+          ],
+          "remaining_db": -0.19519086865963137,
+          "difference_energy_over_full": 0.046723888421643184
+        },
+        {
+          "hz": [
+            3000,
+            8000
+          ],
+          "remaining_db": -0.006218815191870696,
+          "difference_energy_over_full": 0.0016280807608303218
+        },
+        {
+          "hz": [
+            8000,
+            16000
+          ],
+          "remaining_db": -0.004556924406041573,
+          "difference_energy_over_full": 0.0008052654202657932
+        }
+      ]
+    },
+    {
+      "sample": 8,
+      "zeroed_bytes": 5606,
+      "plan_sha256": "553a00cfe3fc66883eff9d23c108eac34e689342327f6b0c1dd8e960a4481ec8",
+      "wav_sha256": "7026c1bd0cb081bc5ef3db3dddc35e85a3b731725ae5ba6fff8f80a8293565c5",
+      "bands": [
+        {
+          "hz": [
+            0,
+            200
+          ],
+          "remaining_db": -0.029076106990701553,
+          "difference_energy_over_full": 0.002422853973071876
+        },
+        {
+          "hz": [
+            200,
+            1000
+          ],
+          "remaining_db": -1.083841048158573,
+          "difference_energy_over_full": 0.2297551249404401
+        },
+        {
+          "hz": [
+            1000,
+            3000
+          ],
+          "remaining_db": -1.0452557442326984,
+          "difference_energy_over_full": 0.20213249752901946
+        },
+        {
+          "hz": [
+            3000,
+            8000
+          ],
+          "remaining_db": -0.26163357566141576,
+          "difference_energy_over_full": 0.051621237935051426
+        },
+        {
+          "hz": [
+            8000,
+            16000
+          ],
+          "remaining_db": -0.01937509169467012,
+          "difference_energy_over_full": 0.004051358838750933
+        }
+      ]
+    },
+    {
+      "sample": 9,
+      "zeroed_bytes": 14243,
+      "plan_sha256": "9b37f29a61bb803cb5e0529a929ad69218d3c4f7557275c5b2f94f77e52eb275",
+      "wav_sha256": "cf3e35998ccc8465d1417fb05dc39f45e57b1858fdf12f3e221b665e3af85a40",
+      "bands": [
+        {
+          "hz": [
+            0,
+            200
+          ],
+          "remaining_db": -0.01961529819356007,
+          "difference_energy_over_full": 0.0012214766381130062
+        },
+        {
+          "hz": [
+            200,
+            1000
+          ],
+          "remaining_db": -0.7856623298999299,
+          "difference_energy_over_full": 0.20908875620760387
+        },
+        {
+          "hz": [
+            1000,
+            3000
+          ],
+          "remaining_db": -0.422826889473945,
+          "difference_energy_over_full": 0.10279878165744222
+        },
+        {
+          "hz": [
+            3000,
+            8000
+          ],
+          "remaining_db": -0.12774820771524667,
+          "difference_energy_over_full": 0.029219771709171283
+        },
+        {
+          "hz": [
+            8000,
+            16000
+          ],
+          "remaining_db": 0.00034250029061477815,
+          "difference_energy_over_full": 0.00016643287107354448
+        }
+      ]
+    },
+    {
+      "sample": 10,
+      "zeroed_bytes": 10404,
+      "plan_sha256": "1c0fa61c038c2443bb85fbab6148e1d3882e09b118997be1d95b2621326632fb",
+      "wav_sha256": "a3d1c94811e991495d9cee7161399f528a2e9db93e3f9d6ed8c80cf82182835c",
+      "bands": [
+        {
+          "hz": [
+            0,
+            200
+          ],
+          "remaining_db": -0.000678122774437314,
+          "difference_energy_over_full": 7.862226450150137e-05
+        },
+        {
+          "hz": [
+            200,
+            1000
+          ],
+          "remaining_db": -0.05583903485982972,
+          "difference_energy_over_full": 0.01755918053945608
+        },
+        {
+          "hz": [
+            1000,
+            3000
+          ],
+          "remaining_db": -0.06231871004176845,
+          "difference_energy_over_full": 0.015192870880074968
+        },
+        {
+          "hz": [
+            3000,
+            8000
+          ],
+          "remaining_db": -0.03201140280413636,
+          "difference_energy_over_full": 0.009448783985053074
+        },
+        {
+          "hz": [
+            8000,
+            16000
+          ],
+          "remaining_db": -0.00043322713399004004,
+          "difference_energy_over_full": 0.00010842581812337504
+        }
+      ]
+    },
+    {
+      "sample": 11,
+      "zeroed_bytes": 12324,
+      "plan_sha256": "6ee780da09d704b80157a95b67bdeb93d314c71916ee7765fe3b97f0d34000b1",
+      "wav_sha256": "5ab43575ff5ec6325dce8e38fb4b040268d8f28740636d80f60ae63ab604def5",
+      "bands": [
+        {
+          "hz": [
+            0,
+            200
+          ],
+          "remaining_db": 0.0,
+          "difference_energy_over_full": 0.0
+        },
+        {
+          "hz": [
+            200,
+            1000
+          ],
+          "remaining_db": 0.0,
+          "difference_energy_over_full": 0.0
+        },
+        {
+          "hz": [
+            1000,
+            3000
+          ],
+          "remaining_db": 0.0,
+          "difference_energy_over_full": 0.0
+        },
+        {
+          "hz": [
+            3000,
+            8000
+          ],
+          "remaining_db": 0.0,
+          "difference_energy_over_full": 0.0
+        },
+        {
+          "hz": [
+            8000,
+            16000
+          ],
+          "remaining_db": 0.0,
+          "difference_energy_over_full": 0.0
+        }
+      ]
+    },
+    {
+      "sample": 12,
+      "zeroed_bytes": 2815,
+      "plan_sha256": "248c09d27b423e7a5e671396344f8c2c937cc2e8cb008965615adc6481b4e695",
+      "wav_sha256": "ca3ffe67c98d46977c821a0d4ffcd1c01830a106a6bb97c8ac1e0834a3ccd11b",
+      "bands": [
+        {
+          "hz": [
+            0,
+            200
+          ],
+          "remaining_db": 0.0033263188654065238,
+          "difference_energy_over_full": 0.0006920108908433763
+        },
+        {
+          "hz": [
+            200,
+            1000
+          ],
+          "remaining_db": -0.6359367435056541,
+          "difference_energy_over_full": 0.1486489706170248
+        },
+        {
+          "hz": [
+            1000,
+            3000
+          ],
+          "remaining_db": -0.5543208989874894,
+          "difference_energy_over_full": 0.14463907763554623
+        },
+        {
+          "hz": [
+            3000,
+            8000
+          ],
+          "remaining_db": -0.0380695544097027,
+          "difference_energy_over_full": 0.00924254111309212
+        },
+        {
+          "hz": [
+            8000,
+            16000
+          ],
+          "remaining_db": -0.006134736382621882,
+          "difference_energy_over_full": 0.0009815525856516055
+        }
+      ]
+    },
+    {
+      "sample": 13,
+      "zeroed_bytes": 4296,
+      "plan_sha256": "2c0de350ad332ae79c36edabc361e5c493e34c67439863ba6e46e26c6bd8c50a",
+      "wav_sha256": "5ab43575ff5ec6325dce8e38fb4b040268d8f28740636d80f60ae63ab604def5",
+      "bands": [
+        {
+          "hz": [
+            0,
+            200
+          ],
+          "remaining_db": 0.0,
+          "difference_energy_over_full": 0.0
+        },
+        {
+          "hz": [
+            200,
+            1000
+          ],
+          "remaining_db": 0.0,
+          "difference_energy_over_full": 0.0
+        },
+        {
+          "hz": [
+            1000,
+            3000
+          ],
+          "remaining_db": 0.0,
+          "difference_energy_over_full": 0.0
+        },
+        {
+          "hz": [
+            3000,
+            8000
+          ],
+          "remaining_db": 0.0,
+          "difference_energy_over_full": 0.0
+        },
+        {
+          "hz": [
+            8000,
+            16000
+          ],
+          "remaining_db": 0.0,
+          "difference_energy_over_full": 0.0
+        }
+      ]
+    },
+    {
+      "sample": 14,
+      "zeroed_bytes": 6419,
+      "plan_sha256": "d0da4bb3ec07a7c9afe15f850ea9c345a0c586d001dce227de0fbf28c3d91541",
+      "wav_sha256": "31eb445f73f47f448dfc30ac8b3d5ade1590a6fc40ef17853ae0f52f9903d4d1",
+      "bands": [
+        {
+          "hz": [
+            0,
+            200
+          ],
+          "remaining_db": -0.000805817308794946,
+          "difference_energy_over_full": 4.1863682281122396e-05
+        },
+        {
+          "hz": [
+            200,
+            1000
+          ],
+          "remaining_db": -1.1413435196429258,
+          "difference_energy_over_full": 0.26115176945026064
+        },
+        {
+          "hz": [
+            1000,
+            3000
+          ],
+          "remaining_db": -2.373594846062836,
+          "difference_energy_over_full": 0.4358895227185323
+        },
+        {
+          "hz": [
+            3000,
+            8000
+          ],
+          "remaining_db": -0.6466420975637379,
+          "difference_energy_over_full": 0.14128190121805925
+        },
+        {
+          "hz": [
+            8000,
+            16000
+          ],
+          "remaining_db": -0.15468958170545574,
+          "difference_energy_over_full": 0.035278593075265624
+        }
+      ]
+    },
+    {
+      "sample": 15,
+      "zeroed_bytes": 9301,
+      "plan_sha256": "39e54f88343c4f6971e7cc893c21525ed0b75043a3901da7d8c650fd841e6b50",
+      "wav_sha256": "5ab43575ff5ec6325dce8e38fb4b040268d8f28740636d80f60ae63ab604def5",
+      "bands": [
+        {
+          "hz": [
+            0,
+            200
+          ],
+          "remaining_db": 0.0,
+          "difference_energy_over_full": 0.0
+        },
+        {
+          "hz": [
+            200,
+            1000
+          ],
+          "remaining_db": 0.0,
+          "difference_energy_over_full": 0.0
+        },
+        {
+          "hz": [
+            1000,
+            3000
+          ],
+          "remaining_db": 0.0,
+          "difference_energy_over_full": 0.0
+        },
+        {
+          "hz": [
+            3000,
+            8000
+          ],
+          "remaining_db": 0.0,
+          "difference_energy_over_full": 0.0
+        },
+        {
+          "hz": [
+            8000,
+            16000
+          ],
+          "remaining_db": 0.0,
+          "difference_energy_over_full": 0.0
+        }
+      ]
+    },
+    {
+      "sample": 16,
+      "zeroed_bytes": 4360,
+      "plan_sha256": "2667e379f3548cd54dc2c3ac17e81b4716ce055857ed3ddfda1961f4a3f95721",
+      "wav_sha256": "5ab43575ff5ec6325dce8e38fb4b040268d8f28740636d80f60ae63ab604def5",
+      "bands": [
+        {
+          "hz": [
+            0,
+            200
+          ],
+          "remaining_db": 0.0,
+          "difference_energy_over_full": 0.0
+        },
+        {
+          "hz": [
+            200,
+            1000
+          ],
+          "remaining_db": 0.0,
+          "difference_energy_over_full": 0.0
+        },
+        {
+          "hz": [
+            1000,
+            3000
+          ],
+          "remaining_db": 0.0,
+          "difference_energy_over_full": 0.0
+        },
+        {
+          "hz": [
+            3000,
+            8000
+          ],
+          "remaining_db": 0.0,
+          "difference_energy_over_full": 0.0
+        },
+        {
+          "hz": [
+            8000,
+            16000
+          ],
+          "remaining_db": 0.0,
+          "difference_energy_over_full": 0.0
+        }
+      ]
+    },
+    {
+      "sample": 17,
+      "zeroed_bytes": 17032,
+      "plan_sha256": "9840086dfc9dbf38451d0ac3a90e5d45f72dfb68edb29aebc1e6f8a831cdf05c",
+      "wav_sha256": "5ab43575ff5ec6325dce8e38fb4b040268d8f28740636d80f60ae63ab604def5",
+      "bands": [
+        {
+          "hz": [
+            0,
+            200
+          ],
+          "remaining_db": 0.0,
+          "difference_energy_over_full": 0.0
+        },
+        {
+          "hz": [
+            200,
+            1000
+          ],
+          "remaining_db": 0.0,
+          "difference_energy_over_full": 0.0
+        },
+        {
+          "hz": [
+            1000,
+            3000
+          ],
+          "remaining_db": 0.0,
+          "difference_energy_over_full": 0.0
+        },
+        {
+          "hz": [
+            3000,
+            8000
+          ],
+          "remaining_db": 0.0,
+          "difference_energy_over_full": 0.0
+        },
+        {
+          "hz": [
+            8000,
+            16000
+          ],
+          "remaining_db": 0.0,
+          "difference_energy_over_full": 0.0
+        }
+      ]
+    },
+    {
+      "sample": 18,
+      "zeroed_bytes": 21853,
+      "plan_sha256": "a495a94a5831b588916e19218ceeb5c49e0b1581f880af102401d6277e299b2c",
+      "wav_sha256": "5ab43575ff5ec6325dce8e38fb4b040268d8f28740636d80f60ae63ab604def5",
+      "bands": [
+        {
+          "hz": [
+            0,
+            200
+          ],
+          "remaining_db": 0.0,
+          "difference_energy_over_full": 0.0
+        },
+        {
+          "hz": [
+            200,
+            1000
+          ],
+          "remaining_db": 0.0,
+          "difference_energy_over_full": 0.0
+        },
+        {
+          "hz": [
+            1000,
+            3000
+          ],
+          "remaining_db": 0.0,
+          "difference_energy_over_full": 0.0
+        },
+        {
+          "hz": [
+            3000,
+            8000
+          ],
+          "remaining_db": 0.0,
+          "difference_energy_over_full": 0.0
+        },
+        {
+          "hz": [
+            8000,
+            16000
+          ],
+          "remaining_db": 0.0,
+          "difference_energy_over_full": 0.0
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Source note events, timing, tone settings and DSP code remain unchanged; one PCM range is replaced with signed zero.",
+    "Difference includes downstream DSP/mixing interactions, not an independently additive instrument stem.",
+    "A source contribution does not itself prove PS note loss or the cause of spectral attenuation."
+  ]
+}

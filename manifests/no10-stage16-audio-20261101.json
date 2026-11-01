@@ -1,0 +1,69 @@
+{
+  "inputs": {
+    "compare": {
+      "sha256": "8d0a100fc3e66c1078267455247406cfabd428cefa09963f280b5fa6e8b1d94c",
+      "bytes": 3914
+    },
+    "ss": {
+      "sha256": "0ba79e944278e99f49060d7b3eb58759a47ed80372df07b56409595b3c39cb6c",
+      "bytes": 5292044
+    },
+    "ps": {
+      "sha256": "81fd1c4a1b488dfc9cf760a7a51b0fed5f7c7d15203aaecbbc7cbdb5731f848d",
+      "bytes": 3633218
+    }
+  },
+  "alignment": {
+    "capture_start_seconds": 2.24,
+    "aligned_seconds": 10.0,
+    "shift_only_log_envelope_correlation": 0.9656644161636141,
+    "shift_only_chroma_cosine": 0.9243358966855801,
+    "alignment_objective": 0.9450001564245971,
+    "reference_rms": 0.11444936085362757,
+    "capture_rms": 0.0847127268907389,
+    "reference_peak": 0.736724853515625,
+    "capture_peak": 0.457183837890625,
+    "capture_clipped_samples": 0,
+    "reference_frames": 441000,
+    "capture_frames": 908285
+  },
+  "bands": [
+    {
+      "hz": [
+        0,
+        200
+      ],
+      "ps_over_ss_db": -1.8029940407976766
+    },
+    {
+      "hz": [
+        200,
+        1000
+      ],
+      "ps_over_ss_db": -4.683662599921129
+    },
+    {
+      "hz": [
+        1000,
+        3000
+      ],
+      "ps_over_ss_db": -6.510905478132162
+    },
+    {
+      "hz": [
+        3000,
+        8000
+      ],
+      "ps_over_ss_db": -5.349201989579613
+    },
+    {
+      "hz": [
+        8000,
+        16000
+      ],
+      "ps_over_ss_db": -10.81982822003573
+    }
+  ],
+  "method": "SS first requested seconds; global offset only; original gain; full-window Hann FFT band energy",
+  "limits": "Mixed PCM does not establish missing notes or identify individual instruments."
+}

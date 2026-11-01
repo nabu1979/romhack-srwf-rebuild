@@ -1,0 +1,1116 @@
+{
+  "status": "SAMPLE14_DENSITY2_NOT_ADOPTED_AS_AUDIO_FIX",
+  "asset_variant_sha256": "5a40085553bd43cba3ea24ae56692b6ac45a6da1e1ab49c35e1f9190a6ac87fb",
+  "variant_audit": {
+    "sample": 14,
+    "factor": 2,
+    "keys": [
+      60,
+      62,
+      65,
+      67,
+      72,
+      74,
+      77,
+      79
+    ],
+    "old_sample_bytes": 3696,
+    "new_sample_bytes": 7392,
+    "old_bank_bytes": 103376,
+    "new_bank_bytes": 107072,
+    "conservative_pitch_bounds": [
+      916.445950788382,
+      13840.15667056488
+    ],
+    "pitch_bound_assumption": "runtime +/-12 semitone bend and conservative +/-2 semitone LFO allowance"
+  },
+  "states": [
+    {
+      "core_sha256": "27e89e6ec3a8a59450efdd3721ac2e54ebbd209d93c8cc5ff84fe5d485ff7fbc",
+      "build_sha256": "7779c677e2e0dcd0d6a9794b071f446dacdb99ad1e0c592ef0b43f8ebd914860",
+      "state_sha256": "a5fda95e5f0a4a5ab939211636b43e518e3399a2883fb3316d2644c8925b6d3c",
+      "player": {
+        "ticks": 5481,
+        "source_steps": 34235,
+        "at_sample": 4028535,
+        "source_fraction": 5100,
+        "event_budget": 64,
+        "record": 5,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 4106,
+        "polls": 0,
+        "free_calls": 2,
+        "completed": 2,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "trial_fault": 0,
+      "voices": [
+        {
+          "voice": 0,
+          "allocated": 1,
+          "owner": 0,
+          "vab": 1,
+          "program": 14,
+          "key": 72,
+          "spu": {
+            "voice": 0,
+            "left": 342,
+            "right": 342,
+            "pitch": 4066,
+            "start_address_units8": 20608,
+            "adsr1": 3327,
+            "adsr2": 24555,
+            "envelope": 32759,
+            "repeat_address_units8": 21092,
+            "phase": 3,
+            "current_address_units8": 21212
+          }
+        },
+        {
+          "voice": 1,
+          "allocated": 0,
+          "owner": 0,
+          "vab": 1,
+          "program": 6,
+          "key": 54,
+          "spu": {
+            "voice": 1,
+            "left": 1496,
+            "right": 1496,
+            "pitch": 1621,
+            "start_address_units8": 15972,
+            "adsr1": 3327,
+            "adsr2": 24558,
+            "envelope": 1643,
+            "repeat_address_units8": 16182,
+            "phase": 4,
+            "current_address_units8": 16254
+          }
+        },
+        {
+          "voice": 2,
+          "allocated": 1,
+          "owner": 0,
+          "vab": 1,
+          "program": 7,
+          "key": 53,
+          "spu": {
+            "voice": 2,
+            "left": 4066,
+            "right": 4066,
+            "pitch": 2752,
+            "start_address_units8": 16396,
+            "adsr1": 3327,
+            "adsr2": 24555,
+            "envelope": 32759,
+            "repeat_address_units8": 17178,
+            "phase": 3,
+            "current_address_units8": 16428
+          }
+        },
+        {
+          "voice": 3,
+          "allocated": 0,
+          "owner": 0,
+          "vab": 1,
+          "program": 8,
+          "key": 62,
+          "spu": {
+            "voice": 3,
+            "left": 1284,
+            "right": 1284,
+            "pitch": 4088,
+            "start_address_units8": 17050,
+            "adsr1": 3327,
+            "adsr2": 24557,
+            "envelope": 9356,
+            "repeat_address_units8": 17178,
+            "phase": 4,
+            "current_address_units8": 17202
+          }
+        },
+        {
+          "voice": 4,
+          "allocated": 0,
+          "owner": 0,
+          "vab": 1,
+          "program": 7,
+          "key": 53,
+          "spu": {
+            "voice": 4,
+            "left": 4066,
+            "right": 4066,
+            "pitch": 2752,
+            "start_address_units8": 16396,
+            "adsr1": 3327,
+            "adsr2": 24555,
+            "envelope": 22524,
+            "repeat_address_units8": 17178,
+            "phase": 4,
+            "current_address_units8": 16818
+          }
+        },
+        {
+          "voice": 5,
+          "allocated": 0,
+          "owner": 0,
+          "vab": 1,
+          "program": 5,
+          "key": 57,
+          "spu": {
+            "voice": 5,
+            "left": 2569,
+            "right": 79,
+            "pitch": 1725,
+            "start_address_units8": 14330,
+            "adsr1": 3327,
+            "adsr2": 24558,
+            "envelope": 6196,
+            "repeat_address_units8": 15748,
+            "phase": 4,
+            "current_address_units8": 15768
+          }
+        },
+        {
+          "voice": 6,
+          "allocated": 0,
+          "owner": 0,
+          "vab": 1,
+          "program": 8,
+          "key": 67,
+          "spu": {
+            "voice": 6,
+            "left": 1284,
+            "right": 1284,
+            "pitch": 5454,
+            "start_address_units8": 17050,
+            "adsr1": 3327,
+            "adsr2": 24557,
+            "envelope": 2478,
+            "repeat_address_units8": 17178,
+            "phase": 4,
+            "current_address_units8": 17436
+          }
+        },
+        {
+          "voice": 7,
+          "allocated": 0,
+          "owner": 0,
+          "vab": 1,
+          "program": 6,
+          "key": 60,
+          "spu": {
+            "voice": 7,
+            "left": 4066,
+            "right": 4066,
+            "pitch": 2293,
+            "start_address_units8": 15972,
+            "adsr1": 3327,
+            "adsr2": 24558,
+            "envelope": 446,
+            "repeat_address_units8": 16182,
+            "phase": 4,
+            "current_address_units8": 16326
+          }
+        },
+        {
+          "voice": 8,
+          "allocated": 0,
+          "owner": 0,
+          "vab": 1,
+          "program": 8,
+          "key": 58,
+          "spu": {
+            "voice": 8,
+            "left": 1284,
+            "right": 1284,
+            "pitch": 3244,
+            "start_address_units8": 17050,
+            "adsr1": 3327,
+            "adsr2": 24557,
+            "envelope": 16518,
+            "repeat_address_units8": 17178,
+            "phase": 4,
+            "current_address_units8": 17190
+          }
+        },
+        {
+          "voice": 9,
+          "allocated": 0,
+          "owner": 0,
+          "vab": 1,
+          "program": 6,
+          "key": 54,
+          "spu": {
+            "voice": 9,
+            "left": 4066,
+            "right": 4066,
+            "pitch": 1621,
+            "start_address_units8": 15972,
+            "adsr1": 3327,
+            "adsr2": 24558,
+            "envelope": 1275,
+            "repeat_address_units8": 16182,
+            "phase": 4,
+            "current_address_units8": 16336
+          }
+        },
+        {
+          "voice": 10,
+          "allocated": 0,
+          "owner": 0,
+          "vab": 1,
+          "program": 6,
+          "key": 51,
+          "spu": {
+            "voice": 10,
+            "left": 4066,
+            "right": 4066,
+            "pitch": 1363,
+            "start_address_units8": 15972,
+            "adsr1": 3327,
+            "adsr2": 24558,
+            "envelope": 2473,
+            "repeat_address_units8": 16182,
+            "phase": 4,
+            "current_address_units8": 16208
+          }
+        },
+        {
+          "voice": 11,
+          "allocated": 0,
+          "owner": 0,
+          "vab": 1,
+          "program": 8,
+          "key": 60,
+          "spu": {
+            "voice": 11,
+            "left": 1284,
+            "right": 1284,
+            "pitch": 3641,
+            "start_address_units8": 17050,
+            "adsr1": 3327,
+            "adsr2": 24557,
+            "envelope": 28440,
+            "repeat_address_units8": 17178,
+            "phase": 4,
+            "current_address_units8": 17336
+          }
+        },
+        {
+          "voice": 12,
+          "allocated": 0,
+          "owner": 0,
+          "vab": 1,
+          "program": 8,
+          "key": 60,
+          "spu": {
+            "voice": 12,
+            "left": 1284,
+            "right": 1284,
+            "pitch": 3641,
+            "start_address_units8": 17050,
+            "adsr1": 3327,
+            "adsr2": 24557,
+            "envelope": 4914,
+            "repeat_address_units8": 17178,
+            "phase": 4,
+            "current_address_units8": 17248
+          }
+        },
+        {
+          "voice": 13,
+          "allocated": 0,
+          "owner": 0,
+          "vab": 1,
+          "program": 8,
+          "key": 62,
+          "spu": {
+            "voice": 13,
+            "left": 1284,
+            "right": 1284,
+            "pitch": 4088,
+            "start_address_units8": 17050,
+            "adsr1": 3327,
+            "adsr2": 24557,
+            "envelope": 450,
+            "repeat_address_units8": 17178,
+            "phase": 4,
+            "current_address_units8": 17356
+          }
+        },
+        {
+          "voice": 14,
+          "allocated": 0,
+          "owner": 0,
+          "vab": 1,
+          "program": 2,
+          "key": 38,
+          "spu": {
+            "voice": 14,
+            "left": 4066,
+            "right": 4066,
+            "pitch": 2048,
+            "start_address_units8": 12056,
+            "adsr1": 3327,
+            "adsr2": 24558,
+            "envelope": 27768,
+            "repeat_address_units8": 17178,
+            "phase": 4,
+            "current_address_units8": 12370
+          }
+        },
+        {
+          "voice": 15,
+          "allocated": 0,
+          "owner": 0,
+          "vab": 1,
+          "program": 3,
+          "key": 46,
+          "spu": {
+            "voice": 15,
+            "left": 0,
+            "right": 1374,
+            "pitch": 2048,
+            "start_address_units8": 13240,
+            "adsr1": 3327,
+            "adsr2": 24558,
+            "envelope": 31327,
+            "repeat_address_units8": 17178,
+            "phase": 4,
+            "current_address_units8": 13554
+          }
+        },
+        {
+          "voice": 16,
+          "allocated": 1,
+          "owner": 0,
+          "vab": 1,
+          "program": 8,
+          "key": 62,
+          "spu": {
+            "voice": 16,
+            "left": 1284,
+            "right": 1284,
+            "pitch": 4088,
+            "start_address_units8": 17050,
+            "adsr1": 3327,
+            "adsr2": 24557,
+            "envelope": 32759,
+            "repeat_address_units8": 21092,
+            "phase": 3,
+            "current_address_units8": 17098
+          }
+        },
+        {
+          "voice": 17,
+          "allocated": 0,
+          "owner": 0,
+          "vab": 1,
+          "program": 3,
+          "key": 46,
+          "spu": {
+            "voice": 17,
+            "left": 0,
+            "right": 709,
+            "pitch": 2048,
+            "start_address_units8": 13240,
+            "adsr1": 3327,
+            "adsr2": 24558,
+            "envelope": 18338,
+            "repeat_address_units8": 17178,
+            "phase": 4,
+            "current_address_units8": 14132
+          }
+        },
+        {
+          "voice": 18,
+          "allocated": 1,
+          "owner": 0,
+          "vab": 1,
+          "program": 13,
+          "key": 60,
+          "spu": {
+            "voice": 18,
+            "left": 882,
+            "right": 882,
+            "pitch": 293,
+            "start_address_units8": 20094,
+            "adsr1": 3327,
+            "adsr2": 24556,
+            "envelope": 32759,
+            "repeat_address_units8": 17178,
+            "phase": 3,
+            "current_address_units8": 20262
+          }
+        },
+        {
+          "voice": 19,
+          "allocated": 1,
+          "owner": 0,
+          "vab": 1,
+          "program": 13,
+          "key": 53,
+          "spu": {
+            "voice": 19,
+            "left": 882,
+            "right": 882,
+            "pitch": 195,
+            "start_address_units8": 20094,
+            "adsr1": 3327,
+            "adsr2": 24556,
+            "envelope": 32759,
+            "repeat_address_units8": 15164,
+            "phase": 3,
+            "current_address_units8": 20206
+          }
+        },
+        {
+          "voice": 20,
+          "allocated": 0,
+          "owner": 0,
+          "vab": 1,
+          "program": 8,
+          "key": 60,
+          "spu": {
+            "voice": 20,
+            "left": 1284,
+            "right": 1284,
+            "pitch": 3641,
+            "start_address_units8": 17050,
+            "adsr1": 3327,
+            "adsr2": 24557,
+            "envelope": 0,
+            "repeat_address_units8": 17178,
+            "phase": 0,
+            "current_address_units8": 17352
+          }
+        },
+        {
+          "voice": 21,
+          "allocated": 0,
+          "owner": 0,
+          "vab": 1,
+          "program": 14,
+          "key": 74,
+          "spu": {
+            "voice": 21,
+            "left": 342,
+            "right": 342,
+            "pitch": 4517,
+            "start_address_units8": 20608,
+            "adsr1": 3327,
+            "adsr2": 24555,
+            "envelope": 0,
+            "repeat_address_units8": 21092,
+            "phase": 0,
+            "current_address_units8": 21160
+          }
+        },
+        {
+          "voice": 22,
+          "allocated": 0,
+          "owner": 0,
+          "vab": 1,
+          "program": 13,
+          "key": 62,
+          "spu": {
+            "voice": 22,
+            "left": 927,
+            "right": 927,
+            "pitch": 329,
+            "start_address_units8": 20094,
+            "adsr1": 3327,
+            "adsr2": 24556,
+            "envelope": 0,
+            "repeat_address_units8": 25144,
+            "phase": 0,
+            "current_address_units8": 25144
+          }
+        },
+        {
+          "voice": 23,
+          "allocated": 1,
+          "owner": 0,
+          "vab": 1,
+          "program": 10,
+          "key": 41,
+          "spu": {
+            "voice": 23,
+            "left": 1854,
+            "right": 1854,
+            "pitch": 2078,
+            "start_address_units8": 17450,
+            "adsr1": 3327,
+            "adsr2": 53099,
+            "envelope": 13938,
+            "repeat_address_units8": 18184,
+            "phase": 3,
+            "current_address_units8": 18396
+          }
+        }
+      ],
+      "limits": [
+        "Registers are one saved instant, not a KON history or audible voice isolation.",
+        "Source layout reviewed against DuckStation src/core/spu.cpp SHA256 275e0971a5d5ce6bd04da98ef77eba5329be914a3d70a7605903edb8ebe8006d.",
+        "Only schema92 and the stated POD sizes are supported; code identity of the game must be checked separately.",
+        "Native record allocated=0 may retain old program/key; not a currently owned note.",
+        "A snapshot cannot establish which earlier note was stolen or never started."
+      ],
+      "label": "start"
+    },
+    {
+      "core_sha256": "27e89e6ec3a8a59450efdd3721ac2e54ebbd209d93c8cc5ff84fe5d485ff7fbc",
+      "build_sha256": "7779c677e2e0dcd0d6a9794b071f446dacdb99ad1e0c592ef0b43f8ebd914860",
+      "state_sha256": "28db47999bdf49bfe8c9834b8dd112b7164a2ab6305650664629bc42e91dffe7",
+      "player": {
+        "ticks": 8536,
+        "source_steps": 59752,
+        "at_sample": 6273960,
+        "source_fraction": 840,
+        "event_budget": 64,
+        "record": 5,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 7161,
+        "polls": 0,
+        "free_calls": 2,
+        "completed": 2,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "trial_fault": 0,
+      "voices": [
+        {
+          "voice": 0,
+          "allocated": 1,
+          "owner": 0,
+          "vab": 1,
+          "program": 7,
+          "key": 51,
+          "spu": {
+            "voice": 0,
+            "left": 4066,
+            "right": 4066,
+            "pitch": 2452,
+            "start_address_units8": 16396,
+            "adsr1": 3327,
+            "adsr2": 24555,
+            "envelope": 32759,
+            "repeat_address_units8": 17178,
+            "phase": 3,
+            "current_address_units8": 16708
+          }
+        },
+        {
+          "voice": 1,
+          "allocated": 1,
+          "owner": 0,
+          "vab": 1,
+          "program": 12,
+          "key": 52,
+          "spu": {
+            "voice": 1,
+            "left": 309,
+            "right": 309,
+            "pitch": 3456,
+            "start_address_units8": 21532,
+            "adsr1": 3327,
+            "adsr2": 24555,
+            "envelope": 0,
+            "repeat_address_units8": 21856,
+            "phase": 0,
+            "current_address_units8": 22160
+          }
+        },
+        {
+          "voice": 2,
+          "allocated": 1,
+          "owner": 0,
+          "vab": 1,
+          "program": 20,
+          "key": 79,
+          "spu": {
+            "voice": 2,
+            "left": 1675,
+            "right": 1675,
+            "pitch": 4869,
+            "start_address_units8": 23724,
+            "adsr1": 3327,
+            "adsr2": 24556,
+            "envelope": 32759,
+            "repeat_address_units8": 24366,
+            "phase": 3,
+            "current_address_units8": 24696
+          }
+        },
+        {
+          "voice": 3,
+          "allocated": 0,
+          "owner": 0,
+          "vab": 1,
+          "program": 6,
+          "key": 58,
+          "spu": {
+            "voice": 3,
+            "left": 4066,
+            "right": 4066,
+            "pitch": 2043,
+            "start_address_units8": 15972,
+            "adsr1": 3327,
+            "adsr2": 24558,
+            "envelope": 78,
+            "repeat_address_units8": 16182,
+            "phase": 4,
+            "current_address_units8": 16256
+          }
+        },
+        {
+          "voice": 4,
+          "allocated": 0,
+          "owner": 0,
+          "vab": 1,
+          "program": 16,
+          "key": 74,
+          "spu": {
+            "voice": 4,
+            "left": 309,
+            "right": 309,
+            "pitch": 2307,
+            "start_address_units8": 21532,
+            "adsr1": 3327,
+            "adsr2": 24555,
+            "envelope": 0,
+            "repeat_address_units8": 21856,
+            "phase": 0,
+            "current_address_units8": 21952
+          }
+        },
+        {
+          "voice": 5,
+          "allocated": 0,
+          "owner": 0,
+          "vab": 1,
+          "program": 8,
+          "key": 60,
+          "spu": {
+            "voice": 5,
+            "left": 1284,
+            "right": 1284,
+            "pitch": 3641,
+            "start_address_units8": 17050,
+            "adsr1": 3327,
+            "adsr2": 24557,
+            "envelope": 11021,
+            "repeat_address_units8": 17178,
+            "phase": 4,
+            "current_address_units8": 17184
+          }
+        },
+        {
+          "voice": 6,
+          "allocated": 0,
+          "owner": 0,
+          "vab": 1,
+          "program": 4,
+          "key": 59,
+          "spu": {
+            "voice": 6,
+            "left": 137,
+            "right": 4424,
+            "pitch": 1936,
+            "start_address_units8": 14330,
+            "adsr1": 3327,
+            "adsr2": 24558,
+            "envelope": 538,
+            "repeat_address_units8": 15748,
+            "phase": 4,
+            "current_address_units8": 15970
+          }
+        },
+        {
+          "voice": 7,
+          "allocated": 0,
+          "owner": 0,
+          "vab": 1,
+          "program": 12,
+          "key": 51,
+          "spu": {
+            "voice": 7,
+            "left": 1284,
+            "right": 1284,
+            "pitch": 2426,
+            "start_address_units8": 19216,
+            "adsr1": 3327,
+            "adsr2": 24553,
+            "envelope": 0,
+            "repeat_address_units8": 17178,
+            "phase": 0,
+            "current_address_units8": 19484
+          }
+        },
+        {
+          "voice": 8,
+          "allocated": 0,
+          "owner": 0,
+          "vab": 1,
+          "program": 7,
+          "key": 46,
+          "spu": {
+            "voice": 8,
+            "left": 4066,
+            "right": 4066,
+            "pitch": 1837,
+            "start_address_units8": 16396,
+            "adsr1": 3327,
+            "adsr2": 24555,
+            "envelope": 3799,
+            "repeat_address_units8": 24366,
+            "phase": 4,
+            "current_address_units8": 16890
+          }
+        },
+        {
+          "voice": 9,
+          "allocated": 0,
+          "owner": 0,
+          "vab": 1,
+          "program": 18,
+          "key": 60,
+          "spu": {
+            "voice": 9,
+            "left": 1016,
+            "right": 0,
+            "pitch": 1015,
+            "start_address_units8": 22196,
+            "adsr1": 3327,
+            "adsr2": 24548,
+            "envelope": 0,
+            "repeat_address_units8": 22416,
+            "phase": 0,
+            "current_address_units8": 22450
+          }
+        },
+        {
+          "voice": 10,
+          "allocated": 0,
+          "owner": 0,
+          "vab": 1,
+          "program": 19,
+          "key": 74,
+          "spu": {
+            "voice": 10,
+            "left": 440,
+            "right": 440,
+            "pitch": 2036,
+            "start_address_units8": 22506,
+            "adsr1": 3327,
+            "adsr2": 24555,
+            "envelope": 0,
+            "repeat_address_units8": 23164,
+            "phase": 0,
+            "current_address_units8": 23216
+          }
+        },
+        {
+          "voice": 11,
+          "allocated": 1,
+          "owner": 0,
+          "vab": 1,
+          "program": 19,
+          "key": 70,
+          "spu": {
+            "voice": 11,
+            "left": 440,
+            "right": 440,
+            "pitch": 1841,
+            "start_address_units8": 22506,
+            "adsr1": 3327,
+            "adsr2": 24555,
+            "envelope": 32759,
+            "repeat_address_units8": 24366,
+            "phase": 3,
+            "current_address_units8": 22998
+          }
+        },
+        {
+          "voice": 12,
+          "allocated": 0,
+          "owner": 0,
+          "vab": 1,
+          "program": 8,
+          "key": 60,
+          "spu": {
+            "voice": 12,
+            "left": 1284,
+            "right": 1284,
+            "pitch": 3641,
+            "start_address_units8": 17050,
+            "adsr1": 3327,
+            "adsr2": 24557,
+            "envelope": 2847,
+            "repeat_address_units8": 17178,
+            "phase": 4,
+            "current_address_units8": 17398
+          }
+        },
+        {
+          "voice": 13,
+          "allocated": 1,
+          "owner": 0,
+          "vab": 1,
+          "program": 19,
+          "key": 63,
+          "spu": {
+            "voice": 13,
+            "left": 440,
+            "right": 440,
+            "pitch": 1228,
+            "start_address_units8": 22506,
+            "adsr1": 3327,
+            "adsr2": 24555,
+            "envelope": 32759,
+            "repeat_address_units8": 15748,
+            "phase": 3,
+            "current_address_units8": 22820
+          }
+        },
+        {
+          "voice": 14,
+          "allocated": 0,
+          "owner": 0,
+          "vab": 1,
+          "program": 19,
+          "key": 67,
+          "spu": {
+            "voice": 14,
+            "left": 440,
+            "right": 440,
+            "pitch": 1359,
+            "start_address_units8": 22506,
+            "adsr1": 3327,
+            "adsr2": 24555,
+            "envelope": 0,
+            "repeat_address_units8": 23164,
+            "phase": 0,
+            "current_address_units8": 23168
+          }
+        },
+        {
+          "voice": 15,
+          "allocated": 0,
+          "owner": 0,
+          "vab": 1,
+          "program": 16,
+          "key": 77,
+          "spu": {
+            "voice": 15,
+            "left": 309,
+            "right": 309,
+            "pitch": 2744,
+            "start_address_units8": 21532,
+            "adsr1": 3327,
+            "adsr2": 24555,
+            "envelope": 0,
+            "repeat_address_units8": 21856,
+            "phase": 0,
+            "current_address_units8": 22160
+          }
+        },
+        {
+          "voice": 16,
+          "allocated": 0,
+          "owner": 0,
+          "vab": 1,
+          "program": 19,
+          "key": 70,
+          "spu": {
+            "voice": 16,
+            "left": 440,
+            "right": 440,
+            "pitch": 1616,
+            "start_address_units8": 22506,
+            "adsr1": 3327,
+            "adsr2": 24555,
+            "envelope": 0,
+            "repeat_address_units8": 23164,
+            "phase": 0,
+            "current_address_units8": 23400
+          }
+        },
+        {
+          "voice": 17,
+          "allocated": 0,
+          "owner": 0,
+          "vab": 1,
+          "program": 8,
+          "key": 62,
+          "spu": {
+            "voice": 17,
+            "left": 1284,
+            "right": 1284,
+            "pitch": 4088,
+            "start_address_units8": 17050,
+            "adsr1": 3327,
+            "adsr2": 24557,
+            "envelope": 0,
+            "repeat_address_units8": 17178,
+            "phase": 0,
+            "current_address_units8": 17432
+          }
+        },
+        {
+          "voice": 18,
+          "allocated": 0,
+          "owner": 0,
+          "vab": 1,
+          "program": 8,
+          "key": 58,
+          "spu": {
+            "voice": 18,
+            "left": 1284,
+            "right": 1284,
+            "pitch": 3244,
+            "start_address_units8": 17050,
+            "adsr1": 3327,
+            "adsr2": 24557,
+            "envelope": 32759,
+            "repeat_address_units8": 17178,
+            "phase": 3,
+            "current_address_units8": 17192
+          }
+        },
+        {
+          "voice": 19,
+          "allocated": 1,
+          "owner": 0,
+          "vab": 1,
+          "program": 19,
+          "key": 67,
+          "spu": {
+            "voice": 19,
+            "left": 440,
+            "right": 440,
+            "pitch": 1548,
+            "start_address_units8": 22506,
+            "adsr1": 3327,
+            "adsr2": 24555,
+            "envelope": 32759,
+            "repeat_address_units8": 21856,
+            "phase": 3,
+            "current_address_units8": 22902
+          }
+        },
+        {
+          "voice": 20,
+          "allocated": 0,
+          "owner": 0,
+          "vab": 1,
+          "program": 2,
+          "key": 38,
+          "spu": {
+            "voice": 20,
+            "left": 4066,
+            "right": 4066,
+            "pitch": 2048,
+            "start_address_units8": 12056,
+            "adsr1": 3327,
+            "adsr2": 24558,
+            "envelope": 29847,
+            "repeat_address_units8": 21856,
+            "phase": 4,
+            "current_address_units8": 12316
+          }
+        },
+        {
+          "voice": 21,
+          "allocated": 1,
+          "owner": 0,
+          "vab": 1,
+          "program": 16,
+          "key": 79,
+          "spu": {
+            "voice": 21,
+            "left": 309,
+            "right": 309,
+            "pitch": 3080,
+            "start_address_units8": 21532,
+            "adsr1": 3327,
+            "adsr2": 24555,
+            "envelope": 32759,
+            "repeat_address_units8": 21856,
+            "phase": 3,
+            "current_address_units8": 22020
+          }
+        },
+        {
+          "voice": 22,
+          "allocated": 0,
+          "owner": 0,
+          "vab": 1,
+          "program": 6,
+          "key": 58,
+          "spu": {
+            "voice": 22,
+            "left": 4066,
+            "right": 4066,
+            "pitch": 2043,
+            "start_address_units8": 15972,
+            "adsr1": 3327,
+            "adsr2": 24558,
+            "envelope": 0,
+            "repeat_address_units8": 16182,
+            "phase": 0,
+            "current_address_units8": 16306
+          }
+        },
+        {
+          "voice": 23,
+          "allocated": 0,
+          "owner": 0,
+          "vab": 1,
+          "program": 8,
+          "key": 62,
+          "spu": {
+            "voice": 23,
+            "left": 1284,
+            "right": 1284,
+            "pitch": 4088,
+            "start_address_units8": 17050,
+            "adsr1": 3327,
+            "adsr2": 24557,
+            "envelope": 5652,
+            "repeat_address_units8": 17178,
+            "phase": 4,
+            "current_address_units8": 17402
+          }
+        }
+      ],
+      "limits": [
+        "Registers are one saved instant, not a KON history or audible voice isolation.",
+        "Source layout reviewed against DuckStation src/core/spu.cpp SHA256 275e0971a5d5ce6bd04da98ef77eba5329be914a3d70a7605903edb8ebe8006d.",
+        "Only schema92 and the stated POD sizes are supported; code identity of the game must be checked separately.",
+        "Native record allocated=0 may retain old program/key; not a currently owned note.",
+        "A snapshot cannot establish which earlier note was stolen or never started."
+      ],
+      "label": "after60s"
+    }
+  ],
+  "interpretation": "Candidate reaches record5 and remains bound/fault0 after about60s; program14/key72 is present with pitch4066 and ENV32759 at the first snapshot. Mixed audio high-band change is only about0.03dB."
+}
