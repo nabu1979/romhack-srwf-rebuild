@@ -4,13 +4,15 @@
 
 ## 現在の作業
 
-[残件調査と実装候補](F_REMAINING_20261101.md)：No.20はCDセクタ不一致と再試行を確認。発音が集中する区間の負荷を削減する候補を別媒体で確認中。No.20の音声sampleはADPCM変換前後のRMS差−0.0011dB。No.37はSSのDSP戻りが大きく、現行PSはSS dryに近いことを確認した。いずれも全曲合格や修正版配布を意味しない。
+[REDESIGN03_TRIAL01](../manifests/redesign03-trial01-drive.json)をDriveへ配置。CHD検証・raw復元一致・分割ZIPからのCHD hash一致を確認。旧版ステートを流用せず、新CHDから起動する。
+
+[残件調査と実装候補](F_REMAINING_20261101.md)：stage13では譜面処理をIRQからMAINへ移し、CD割込みを長く遮らない構成に変更。19→20の59セクタ読込みは約0.43秒、retry0。全60メニュー項目（42変換／18原版）の連続到達、戦闘デモの機体紹介・攻撃の進行を通常設定で確認した。全戦闘・長時間・Androidの受入は未完了。No.10の高域差は残り、No.20の声は素材・発音の存在を確認、No.37はSS側DSPとの差を調査中。
 
 ## No.10・20・37の再変換調査
 
 本人からNo.20冒頭音声が小さい、No.37が別曲のように聞こえるとの追加報告。対象はNo.10=PS5→SS5、No.20=PS16→SS16、No.37=PS32→SS36。3曲とも元SS BGMとdriverのhashを検査し、音声cacheを使わず再変換した。曲別post_sample_transformは未使用。共通のvelocity/envelope/LFO処理は維持した。
 
-3曲ともsamples.adpcm、first/steady譜面、音色profile、VAB、mapping等18ファイルが現行canonical素材とbyte一致。差はcompile-report.jsonだけ。従って単純なcache除去・再変換だけでは音は変わらず、この3曲の変換経路に専用の後加工は確認できなかった。共通変換処理・実行時補正の正しさを証明する結果ではない。No.20冒頭音声の音量比は未特定。No.37の対応は短い音符列の照合で採った候補であり、原曲同定から再確認する。修正版CHDはまだ生成していない。
+3曲ともsamples.adpcm、first/steady譜面、音色profile、VAB、mapping等18ファイルが現行canonical素材とbyte一致。差はcompile-report.jsonだけ。従って単純なcache除去・再変換だけでは音は変わらず、この3曲の変換経路に専用の後加工は確認できなかった。共通変換処理・実行時補正の正しさを証明する結果ではない。No.20冒頭音声の音量比は未特定。No.37の対応は短い音符列の照合で採った候補であり、原曲同定から再確認する。曲素材の修正版はまだ生成していない。stage13は処理変更のみ。
 
 [再変換結果](../manifests/song-reconversion-20261101.json)。再現は `tools/reconvert_reported_songs.py --workspace <復元workspace> --cache <現行canonical/cache> --out <新しい非公開ディレクトリ>`。原音・生成素材は非公開領域に保持する。
 

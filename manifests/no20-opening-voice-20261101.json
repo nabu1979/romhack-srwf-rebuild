@@ -1,0 +1,68 @@
+{
+  "status": "NO20_OPENING_VOICE_PRESENT_AT_SAVED_INSTANT_NOT_MIX_BALANCE_ACCEPTANCE",
+  "state_sha256": "b9dc13fcda35ecce113606a5c5808374c488e534819efebd1bab5e07ece3c4c7",
+  "player": {
+    "ticks": 5402,
+    "source_steps": 33576,
+    "at_sample": 3970470,
+    "source_fraction": 720,
+    "event_budget": 64,
+    "record": 16,
+    "quality": 7,
+    "initialized": 1,
+    "bound": 1,
+    "busy": 0,
+    "fault": 0
+  },
+  "trial_fault": 0,
+  "ps_voice": {
+    "voice": 0,
+    "left": 4781,
+    "right": 4781,
+    "pitch": 2048,
+    "start_address_units8": 23982,
+    "adsr1": 3327,
+    "adsr2": 24548,
+    "envelope": 32759,
+    "repeat_address_units8": 12286,
+    "phase": 3,
+    "current_address_units8": 25006
+  },
+  "spu_control": 49280,
+  "reverb_volume": [
+    10320,
+    10320
+  ],
+  "source_trace_sha256": "53419051171c83320249f56f0209b0a745d61fb8509d3f5abcbfa51ee476fa2a",
+  "source_voice": {
+    "slot": 0,
+    "sample": 22,
+    "first_observed_seconds": 0.7704988662131519,
+    "source_sample_address": 215542,
+    "total_level": 21,
+    "pitch_register": 30720,
+    "effect_send": 10,
+    "direct_pan_register": 57568
+  },
+  "comparison": {
+    "pitch": "SS octave -1 with FNS0 and PS pitch2048 both represent half-rate",
+    "envelope": "PS voice0 is in sustain with envelope32759; not muted or released at this instant",
+    "sample": "Native voice0 program21/key72 maps to source program17/sample22; SPU start address is191856 bytes."
+  },
+  "limits": [
+    "Registers are one saved instant, not a KON history or audible voice isolation.",
+    "Source layout reviewed against DuckStation src/core/spu.cpp SHA256 275e0971a5d5ce6bd04da98ef77eba5329be914a3d70a7605903edb8ebe8006d.",
+    "Only schema92 and the stated POD sizes are supported; code identity of the game must be checked separately.",
+    "SS reference is reconstructed isolated original-driver rendering, not actual SS game capture.",
+    "This snapshot follows explicit Stop and direct selection of No.20; it does not prove identical initial gain during every transition.",
+    "No subjective fix or matched per-voice loudness conclusion."
+  ],
+  "native_voice_identity": {
+    "voice": 0,
+    "owner": 0,
+    "vab": 1,
+    "program": 21,
+    "key": 72,
+    "allocated": 1
+  }
+}

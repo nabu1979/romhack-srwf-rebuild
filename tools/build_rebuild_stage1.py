@@ -24,6 +24,7 @@ def main():
  ap.add_argument('--fade-tails',action='store_true')
  ap.add_argument('--single-voice',action='store_true')
  ap.add_argument('--voice-index',action='store_true')
+ ap.add_argument('--main-ticks',action='store_true')
  a=ap.parse_args();root=a.workspace.resolve();base=a.baseline.resolve();out=a.out.resolve()
  if out.exists() or not out.is_relative_to(root):raise ValueError('fresh private output required')
  meta=json.loads((base/'build.json').read_text())
@@ -136,11 +137,17 @@ void srwf_retiring_release(unsigned b,unsigned v){
   header=root/'srwf-recovery/private/native-entry-reconstruction/src/srwf_layer_native.h'
   changed['srwf_layer_native.c'],h=voice_index(changed.get('srwf_layer_native.c',source('srwf_layer_native.c')),header.read_text())
   (srcdir/'srwf_layer_native.h').write_text(h)
+ if a.main_ticks:
+  if not a.bounded_queue:raise ValueError('--main-ticks requires --bounded-queue')
+  from rebuild_main_ticks import generate as main_ticks
+  changed['common_entry.c'],changed['rr0_main_pump.c']=main_ticks(changed.get('common_entry.c',source('common_entry.c')),changed.get('rr0_main_pump.c',source('rr0_main_pump.c')))
+  for name in ('main_ticks.c','main_ticks.h'):(srcdir/name).write_bytes((repo/'driver/rebuild'/name).read_bytes())
  for name,s in changed.items():(srcdir/name).write_text(s)
  sources=[srcdir/p.name if p.name in changed else p for p in originals]+[srcdir/'source_batch.c']
  if a.fast_stop:sources.append(srcdir/'fast_stop.c')
  if a.bounded_queue:sources.append(srcdir/'queue_deadline.c')
  if a.single_voice:sources.append(srcdir/'voice_single.c')
+ if a.main_ticks:sources.append(srcdir/'main_ticks.c')
  private=root/'srwf-recovery/private';family=private/'family-pack-work/rr0/resident-diagnostic'
  sys.path.insert(0,str(private/'reconstruction-v5'));from build_mips import FLAGS,suite
  includes=[srcdir,family/'native-switch-04/final/src',family/'stop-failure-02/quiet-fix/src',family/'stop-failure-02/quiet-fix/generation-guard',family/'src',family/'run-domain',family/'generation-guard',family/'converter/generated',private/'native-entry-reconstruction/src',*suite.INCLUDES]
@@ -180,11 +187,13 @@ void srwf_retiring_release(unsigned b,unsigned v){
  stage='stage10-transition-fade' if a.fade_tails else 'stage8-silent-retirement' if a.retire_release else 'stage7-scoped-lifecycle' if a.scope_bank else 'stage6-bounded-queue' if a.bounded_queue else 'stage5-explicit-fast-stop' if a.fast_stop else 'stage4-async-rr0' if a.async_rr0 else 'stage3-build-time-validation' if a.compile_prepared else ('stage2-async-bank' if a.async_bank else 'stage1-clock')
  if a.single_voice:stage+='-single-voice'
  if a.voice_index:stage+='-voice-index'
+ if a.main_ticks:stage+='-main-ticks'
  report['stage']=stage
  report['generated_header_sha256']={p.name:sha(p) for p in sorted(srcdir.glob('*.h'))}
  report['generator_sha256']={str(p.relative_to(repo)):sha(p) for p in [Path(__file__).resolve(),repo/'driver/rebuild/emit_prepared_clocks.c',repo/'tools/rebuild_async_bank.py',repo/'tools/rebuild_async_rr0.py',repo/'tools/rebuild_fade.py']}
  if a.single_voice:report['generator_sha256']['tools/rebuild_voice_single.py']=sha(repo/'tools/rebuild_voice_single.py')
  if a.voice_index:report['generator_sha256']['tools/rebuild_voice_index.py']=sha(repo/'tools/rebuild_voice_index.py')
+ if a.main_ticks:report['generator_sha256']['tools/rebuild_main_ticks.py']=sha(repo/'tools/rebuild_main_ticks.py')
  if a.bounded_queue:report['limits'][0]='Retained bank blocks BGM queue for at most 120 MAIN frames, then native failure path may consume request; no unsafe free or automatic retry.'
  elif a.async_rr0:report['limits'][0]='Generic and record9 observers are asynchronous; old MAIN queue gate remains pending migration.'
  elif a.async_bank:report['limits'][0]='Generic bank observer is asynchronous; record9 adapter and old MAIN gate remain pending migration.'

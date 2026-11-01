@@ -21,6 +21,16 @@ CD callback 0x801060a8で期待LBA2583に対して到着LBA2586を観測した�
 
 再現用コード：`tools/inspect_redesign02_cd.py`、`tools/test_rebuild_voice_single.py`、`tools/test_rebuild_voice_index.py`。後二者には復元workspaceを `--workspace` で指定する。ビルドは `tools/build_rebuild_stage1.py` の従来REDESIGN02指定に上記2フラグを追加する。原本、ステート、生成媒体、診断コピーは非公開。
 
+### MAINへの譜面処理移行（stage13）
+
+単なる高速化だけでは割込みを遮る時間が残ったため、native IRQ末尾は時刻ticketの追加とbank監視に限定し、譜面進行・発音をMAINへ移した。MAINの前後hookでそれぞれ最大4 ticketを消化する。個々のnative発音取引の排他は保持し、音符間はCD割込みを許可する。時計を間引かず、CPU速度も変更しない。`--main-ticks` は `--single-voice --voice-index` と合わせた明示指定。
+
+通常DuckStation・8MiB・CPU100%、一致する媒体のcold bootで19→20を確認。読込み59セクタは26 VSync（約0.43秒）、retry=0で完了し、record16へ到達した。全60 SoundSelect項目をStopを挟まず順に選び、42変換曲と18原版曲の到達・fault0・bank pending0を検査した。各曲4秒後の保存であり、全曲末尾や全組合せの保証ではない。保存時の未処理ticketは全60件で0。
+
+タイトル放置の戦闘デモでは、ゲッタートマホーク、ゲッタードラゴン紹介、シャインスパーク、ガンダム紹介へ進行した。30秒間隔の4状態はfault0、ticket pending=0/1。画面表示の速度は100%、game FPSは27〜30。全通常戦闘・全ボイス／SE・長時間の保証ではない。起動以来の最大ticket滞留146は観測されており、起動中を含む最大値を定常時の遅延と混同しない。
+
+[状態・core/build識別](../manifests/main-ticks-stage13-checks.json)。`tools/inspect_main_ticks_stage13.py` は一致するcore/buildのみ解析する。旧版ステートはこの版へ流用しない。実装は `driver/rebuild/main_ticks.*` と `tools/rebuild_main_ticks.py`。queueの有界消化、保留中の追加、uint32周回をUBSan付きホスト検査で確認した。
+
 ## 曲別の切分け
 
 ### No.10 / No.20 / No.37の再変換
@@ -29,7 +39,15 @@ SS原本からcacheなしで再変換した18素材は現行canonicalとbyte一�
 
 ### No.20「空飛ぶマジンガーZ」冒頭音声
 
-冒頭の対象はSS record16、tick912、channel6、program17、sample22、key72、velocity127。直前CC7=120。元PCMのRMS8585.2736に対しADPCM復号は8584.1826、差−0.00110dB。素材変換で声全体を大幅に減衰させた形跡はない。現行REDESIGN02でStop後にNo.20を選び直し、record16への到達と冒頭20秒を録音。SS先頭10秒との単一位置合わせで包絡相関0.9942、クロマ0.9012、SS RMS0.126842／PS RMS0.093783。冒頭音声だけの音量差はまだ分離できていない。原演奏・実行時音量・ミックス／エフェクトの比較が残る。全曲音量を上げる対処はまだ行わない。
+冒頭の対象はSS record16、tick912、channel6、program17、sample22、key72、velocity127。直前CC7=120。元PCMのRMS8585.2736に対しADPCM復号は8584.1826、差−0.00110dB。素材変換で声全体を大幅に減衰させた形跡はない。現行REDESIGN02でStop後にNo.20を選び直し、record16への到達と冒頭20秒を録音。SS先頭10秒との単一位置合わせで包絡相関0.9942、クロマ0.9012、SS RMS0.126842／PS RMS0.093783。冒頭音声だけの音量差はまだ分離できていない。さらに声が鳴る時点の保存でnative program21（元program17/sample22）をSPU voice0に照合。pitch2048、ENV32759、Sustainであり、この時点で発音欠落・早期Releaseはない。SS側も半速pitchで、実演奏TLは21。素材のstatic TL=0だけから実音量を推定しない。[照合結果](../manifests/no20-opening-voice-20261101.json)。原演奏・実行時音量・ミックス／エフェクトの比較が残る。全曲音量を上げる対処はまだ行わない。
+
+### No.10「THE WINNER」の新旧PCM比較
+
+REDESIGN02とstage13を通常設定で録音し、同じSS参照の先頭10秒と単一時刻差だけで照合。8〜16kHzの絶対帯域差はそれぞれ−10.8755dB／−10.8611dBで、高域不足は読込み対策では改善しない。包絡相関は0.9691／0.9567、クロマは0.9262／0.9249。音量補正・時間伸縮はしていない。短区間の混合PCMから個別パート欠落は断定しない。
+
+[stage13の入力hashと結果](../manifests/no10-stage13-audio-20261101.json)。再現：`python tools/compare_f_current_audio.py --compare <compare_audio.py> --ss <ss-record5.wav> --ps <録音PCM> --out <新しいJSON>`。原波形・ループ再標本化・SPU補間を単音で切り分けた。sample14/key74の8〜16kHz差は現行ADPCM＋Gaussianで−7.53dB、元波形から2倍密度で再標本化・ADPCM再符号化すると−2.17dB、4倍では−0.58dB。1秒の周期波形・一定pitchのモデルであり、曲全体の改善や安全な実装の証明ではない。全曲のbend/LFO pitch上限・bank容量・runtime metadataの更新が必要。現行配布素材へは未採用。
+
+[単音結果](../manifests/no10-sample14-density-20261101.json)。`tools/probe_spu_sample_density.py --bgm <原本BGM.BIN> --instruments <record5/instruments.json> --adpcm <record5/samples.adpcm> --gaussian <512係数JSON> --record 5 --sample 14 --keys 60 72 74 79 --out <新JSON>`。係数はDuckStation `src/core/spu.cpp`（取得時SHA256 `275e0971a5d5ce6bd04da98ef77eba5329be914a3d70a7605903edb8ebe8006d`）のgauss配列。source参照はlinear補間の周期波形、PS側は同配列の4tap演算。アタック・ADSR・ミックス・DSPは含めない。
 
 ### No.37「ワルキューレの騎行」
 
@@ -50,10 +68,10 @@ PSはSS fullより約9.29dB小さく、SS dryとは約0.84dB差。SS側のDSP戻
 
 ## 完了へ向けた残件
 
-1. CD読込み中の発音負荷を修正し、19→20と従来の切替確認を通す。
+1. CD読込み対策はstage13で19→20・全60項目の有限確認を通過。通常戦闘・長時間へ確認範囲を広げる。
 2. No.10の高域／パート、No.20冒頭音声、No.37のDSP／音量を、共通処理と原演奏に対応付けて改善する。
 3. Fの未対応曲と正式PS/SS対応を整理し、全曲へ反映する。65登録をFの完成曲数として数えない。
 4. 通常戦闘、ボイス／SE共存、ループ、連続切替と長時間動作を確認する。
-5. 次の配布版を固有名・hashで識別し、Androidで展開するZIPをDriveへ配置する。
+5. [REDESIGN03_TRIAL01](../manifests/redesign03-trial01-drive.json)のCHD検証、raw復元一致、4分割ZIPからのCHD hash一致を確認しDriveへ配置済み。曲素材は変更していない。
 
 無音・停止異音についての本人確認を全曲・全戦闘の合格へ拡張しない。旧Preview08の同一ソース復元は未達だが、再構成版を作業対象として進めており、旧版の捜索を作業停止理由にしない。

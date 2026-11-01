@@ -1,0 +1,64 @@
+{
+  "release": "SRWF_F_SS_REDESIGN03_TRIAL01",
+  "status": "UPLOADED_METADATA_VERIFIED_TRIAL_NOT_FULL_ACCEPTANCE",
+  "folder_id": "1ok91Q8-IT91jpnKV_zljuYiUHbR_zi-K",
+  "folder_url": "https://drive.google.com/drive/folders/1ok91Q8-IT91jpnKV_zljuYiUHbR_zi-K",
+  "chd": {
+    "name": "SRWF_F_SS_REDESIGN03_TRIAL01.chd",
+    "bytes": 326113412,
+    "sha256": "8a4868d86d3fe322217a50e829a39a87517749cf8f3cbe832580ceded2c514c8"
+  },
+  "files": [
+    {
+      "name": "SRWF_F_SS_REDESIGN03_TRIAL01.zip.001",
+      "bytes": 94371840,
+      "sha256": "2824bbce80f8349032dd5a27e0d4fff6e488e5e3f3db711bbf336bcae2b31de8",
+      "md5": "ade02ee7c28382dac081d6a030525148",
+      "drive_id": "1-stUXOP0ZtEbTlvFoW9kgHlYnqW35DoS",
+      "drive_url": "https://drive.google.com/file/d/1-stUXOP0ZtEbTlvFoW9kgHlYnqW35DoS/view?usp=drivesdk",
+      "drive_mime_type": "application/x-zip"
+    },
+    {
+      "name": "SRWF_F_SS_REDESIGN03_TRIAL01.zip.002",
+      "bytes": 94371840,
+      "sha256": "40ed597261d1e35a6c61a6ba88776f35ba4044ec4d45b819d6cd8a72701f4cb8",
+      "md5": "e33c3dcae0144a6ce05b302cef04614a",
+      "drive_id": "1aXBatG-31Lhn1RIHn9IxMwT-w2QnKZa7",
+      "drive_url": "https://drive.google.com/file/d/1aXBatG-31Lhn1RIHn9IxMwT-w2QnKZa7/view?usp=drivesdk",
+      "drive_mime_type": "application/octet-stream"
+    },
+    {
+      "name": "SRWF_F_SS_REDESIGN03_TRIAL01.zip.003",
+      "bytes": 94371840,
+      "sha256": "fd461ea9bea63a34c44f27daa7b4bdf8ff99bc9ab7ed7c8045cf591de284adaa",
+      "md5": "b1f3ae05eca4b8e1b703cd6e239a1266",
+      "drive_id": "1OHK_f1OsA3s8Pn391dwOh6X7boXzR22J",
+      "drive_url": "https://drive.google.com/file/d/1OHK_f1OsA3s8Pn391dwOh6X7boXzR22J/view?usp=drivesdk",
+      "drive_mime_type": "application/octet-stream"
+    },
+    {
+      "name": "SRWF_F_SS_REDESIGN03_TRIAL01.zip.004",
+      "bytes": 42999453,
+      "sha256": "46a67fc18458e1297c47d6ca92bb8f11c15be52f37e975732747d1942557e79e",
+      "md5": "9a936e31636d69772eebb31206a919f1",
+      "drive_id": "1mFEIiTs7YsZQJUv0Mvb6hhHHYwxz-v7H",
+      "drive_url": "https://drive.google.com/file/d/1mFEIiTs7YsZQJUv0Mvb6hhHHYwxz-v7H/view?usp=drivesdk",
+      "drive_mime_type": "application/octet-stream"
+    }
+  ],
+  "core_sha256": "3c14e21172c0604a941a188bdc52f160711f3e78c154457484aeeecb4cacaa9a",
+  "build_sha256": "a9e059b41c5bca393a67dd8e24c1c85bc671a9a751fa4279c79403730bcb0991",
+  "raw_sha256": "a519119e4288ae6b9254c34d5be1944e8df46890926a1a21f2d3d64b8a60dbdc",
+  "verification": [
+    "CHD raw and overall SHA1 verified; extracted BIN SHA256 matches generated raw media",
+    "7-Zip25.01 ZIP test and streamed CHD extraction SHA256 match",
+    "Drive metadata read back: names, bytes, parent folder match; connector omitted requested MD5, remote bytes not downloaded again"
+  ],
+  "runtime_evidence": "manifests/main-ticks-stage13-checks.json",
+  "instructions_ja": "4つのzip.001〜.004を同じフォルダへ保存し.zip.001から展開。通常DuckStation・8MiB・CPU100%。旧版ステートをロードせず新CHDから起動。",
+  "limits": [
+    "42 converted routes and 18 native entries, not full F conversion",
+    "No.10/20/37 audio assets unchanged; fidelity remains under investigation",
+    "Finite cold-boot, sequential-menu and attract-demo checks; not all battles, all transitions, long-session or Android acceptance"
+  ]
+}

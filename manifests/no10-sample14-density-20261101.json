@@ -1,0 +1,205 @@
+{
+  "status": "ISOLATED_LOOP_EXPERIMENT_NOT_GAME_FIDELITY",
+  "record": 5,
+  "sample": 14,
+  "inputs": {
+    "bgm": {
+      "sha256": "97730ba414106bc115bc431be096371562e403b5214b3334d44b2acd424b7131",
+      "bytes": 12548666
+    },
+    "instruments": {
+      "sha256": "08574e99a336cfa1c47e5b19a0d407780dd9cbf5a7fe658909fbf303a4c8aaab",
+      "bytes": 49074
+    },
+    "adpcm": {
+      "sha256": "43bfbcc500e49716b6af3b4bb0b24251c88acc53bf4ae4ebb8c211b8bf0ff551",
+      "bytes": 103376
+    },
+    "gaussian": {
+      "sha256": "191fa485f6a4a72cfdf660432e09db192133d7c48bec5d5b9a6f70cd591a7df8",
+      "bytes": 2475
+    }
+  },
+  "bands_hz": [
+    [
+      200,
+      1000
+    ],
+    [
+      1000,
+      3000
+    ],
+    [
+      3000,
+      8000
+    ],
+    [
+      8000,
+      16000
+    ]
+  ],
+  "results": [
+    {
+      "factor": 1,
+      "key": 60,
+      "adpcm_bytes": 3696,
+      "adpcm_sha256": "784f4c76d54c5a79fe83a91cd7ed47a17afe52a90cddb2805fe5277e4e66321e",
+      "pitch": 1029,
+      "band_db_vs_source_linear": [
+        -0.18346134815868329,
+        -0.7707692684951516,
+        -7.523047957113096,
+        -22.85866286078678
+      ]
+    },
+    {
+      "factor": 1,
+      "key": 72,
+      "adpcm_bytes": 3696,
+      "adpcm_sha256": "784f4c76d54c5a79fe83a91cd7ed47a17afe52a90cddb2805fe5277e4e66321e",
+      "pitch": 2057,
+      "band_db_vs_source_linear": [
+        -0.09022493375290346,
+        -0.45910654747014495,
+        -1.6045484081500525,
+        -9.287745845594225
+      ]
+    },
+    {
+      "factor": 1,
+      "key": 74,
+      "adpcm_bytes": 3696,
+      "adpcm_sha256": "784f4c76d54c5a79fe83a91cd7ed47a17afe52a90cddb2805fe5277e4e66321e",
+      "pitch": 2309,
+      "band_db_vs_source_linear": [
+        -0.0886169832882569,
+        -0.4047170645698899,
+        -1.3524653183386217,
+        -7.526451666460151
+      ]
+    },
+    {
+      "factor": 1,
+      "key": 79,
+      "adpcm_bytes": 3696,
+      "adpcm_sha256": "784f4c76d54c5a79fe83a91cd7ed47a17afe52a90cddb2805fe5277e4e66321e",
+      "pitch": 3083,
+      "band_db_vs_source_linear": [
+        -0.0957453811338713,
+        -0.2522799094710392,
+        -0.7490492479811102,
+        -6.684271099139743
+      ]
+    },
+    {
+      "factor": 2,
+      "key": 60,
+      "adpcm_bytes": 7392,
+      "adpcm_sha256": "6e666a0d371d1805861fce34f0b838ee3c62290fcc84d333efbc2be8f5b4b599",
+      "pitch": 2057,
+      "band_db_vs_source_linear": [
+        -0.07784975970473307,
+        -0.24037046225224387,
+        -2.408624215577496,
+        -10.412537870745062
+      ]
+    },
+    {
+      "factor": 2,
+      "key": 72,
+      "adpcm_bytes": 7392,
+      "adpcm_sha256": "6e666a0d371d1805861fce34f0b838ee3c62290fcc84d333efbc2be8f5b4b599",
+      "pitch": 4115,
+      "band_db_vs_source_linear": [
+        -0.03995512651759333,
+        -0.18348505831706705,
+        -0.5872260332124508,
+        -3.6777610190282726
+      ]
+    },
+    {
+      "factor": 2,
+      "key": 74,
+      "adpcm_bytes": 7392,
+      "adpcm_sha256": "6e666a0d371d1805861fce34f0b838ee3c62290fcc84d333efbc2be8f5b4b599",
+      "pitch": 4619,
+      "band_db_vs_source_linear": [
+        -0.036181703406107234,
+        -0.12946512063429538,
+        -0.3669256948333843,
+        -2.1656589516253035
+      ]
+    },
+    {
+      "factor": 2,
+      "key": 79,
+      "adpcm_bytes": 7392,
+      "adpcm_sha256": "6e666a0d371d1805861fce34f0b838ee3c62290fcc84d333efbc2be8f5b4b599",
+      "pitch": 6165,
+      "band_db_vs_source_linear": [
+        -0.03533038721479353,
+        -0.10158115417824887,
+        -0.21376379581676003,
+        -1.8294956425512456
+      ]
+    },
+    {
+      "factor": 4,
+      "key": 60,
+      "adpcm_bytes": 14784,
+      "adpcm_sha256": "a7422304d7ed69819a76ecebba3da85396059cb74edf6a0f21a874c270e8e1da",
+      "pitch": 4115,
+      "band_db_vs_source_linear": [
+        -0.0504534689068518,
+        -0.10486049350764964,
+        -0.8510040963594052,
+        -4.632938923674096
+      ]
+    },
+    {
+      "factor": 4,
+      "key": 72,
+      "adpcm_bytes": 14784,
+      "adpcm_sha256": "a7422304d7ed69819a76ecebba3da85396059cb74edf6a0f21a874c270e8e1da",
+      "pitch": 8229,
+      "band_db_vs_source_linear": [
+        -0.04516150967040201,
+        -0.11083069557198832,
+        -0.32622271933936187,
+        -1.9947127673156961
+      ]
+    },
+    {
+      "factor": 4,
+      "key": 74,
+      "adpcm_bytes": 14784,
+      "adpcm_sha256": "a7422304d7ed69819a76ecebba3da85396059cb74edf6a0f21a874c270e8e1da",
+      "pitch": 9237,
+      "band_db_vs_source_linear": [
+        -0.041922578722036016,
+        -0.05644577229761183,
+        -0.11625584673701125,
+        -0.5791525178715566
+      ]
+    },
+    {
+      "factor": 4,
+      "key": 79,
+      "adpcm_bytes": 14784,
+      "adpcm_sha256": "a7422304d7ed69819a76ecebba3da85396059cb74edf6a0f21a874c270e8e1da",
+      "pitch": 12330,
+      "band_db_vs_source_linear": [
+        -0.0402076231837815,
+        -0.0494923242725704,
+        -0.07930596646357721,
+        -0.47358933309106155
+      ]
+    }
+  ],
+  "limits": [
+    "One-second periodic sustain; no attack, ADSR, effects or mixing.",
+    "Constant key only; full bend/LFO pitch limits need separate proof.",
+    "Reference uses linear interpolation and quantized constant pitch, not complete SCSP emulation.",
+    "Whole-bank budget and runtime pitch sidecar must be updated before any game integration."
+  ]
+}
