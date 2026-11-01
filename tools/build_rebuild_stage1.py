@@ -28,10 +28,11 @@ def main():
  ap.add_argument('--asset-variant',type=Path,help='explicit private sample-density diagnostic manifest')
  ap.add_argument('--protect-pending-keyon',action='store_true')
  ap.add_argument('--protect-active-keyon',action='store_true')
+ ap.add_argument('--checked-dsp2',type=Path,help='explicit hash-pinned private conditional DSP2 stage')
  a=ap.parse_args();root=a.workspace.resolve();base=a.baseline.resolve();out=a.out.resolve()
  if out.exists() or not out.is_relative_to(root):raise ValueError('fresh private output required')
  meta=json.loads((base/'build.json').read_text())
- if meta['resident_sha256'] not in ('6bf1c4176fb92e3836c316dc6425ed635f6a34cf4037325b0cb0ea512c050cab', 'e9555c27817b1e488bb49d026aecaf34bcde008d110dfcaaba373a6ec15d0509', 'b43237a44c228efa2cb70149ffaf68e438551407aabbfbc0cffd44e0f6f9cf9c'):raise ValueError('exact reviewed F42/menu50/menu52 baseline required')
+ if meta['resident_sha256'] not in ('6bf1c4176fb92e3836c316dc6425ed635f6a34cf4037325b0cb0ea512c050cab', 'e9555c27817b1e488bb49d026aecaf34bcde008d110dfcaaba373a6ec15d0509', 'b43237a44c228efa2cb70149ffaf68e438551407aabbfbc0cffd44e0f6f9cf9c', 'ccf1840d81ade9fdea8cf6ed167724e73e72f3a760a428ea6bf5be5cd382544f', '9cd130c9ed9257d9c594d7af6b642607292475024062ffda403bc1301d86bac9'):raise ValueError('exact reviewed F42/menu50/menu52/menu53/menu54 baseline required')
  if sha(base/'FCORE.BIN') != meta['resident_sha256']:raise ValueError('baseline core identity mismatch')
  originals=[]
  for p,h in meta['source_sha256'].items():
@@ -43,6 +44,12 @@ def main():
  for name in ('source_batch.c','source_batch.h','fast_stop.c','fast_stop.h','queue_deadline.c','queue_deadline.h'):(srcdir/name).write_bytes((repo/'driver/rebuild'/name).read_bytes())
  def source(name):return next(p for p in originals if p.name==name).read_text()
  changed={}
+ baseline_report=json.loads((base/'reconstruction-seven-report.json').read_text())
+ if bool(a.checked_dsp2) != (baseline_report['profile'] in ('menu53-matrix','menu54-version-pair')):
+  raise ValueError('menu53 and checked DSP2 must be selected together')
+ if a.checked_dsp2:
+  from rebuild_checked_dsp2 import generate as checked_matrix
+  changed['layer_profile_v2.c']=checked_matrix(source('layer_profile_v2.c'),root,base,a.checked_dsp2)
  variant=None
  if a.asset_variant:
   from rebuild_asset_variant import load as load_variant,streams as variant_streams
@@ -206,6 +213,7 @@ void srwf_retiring_release(unsigned b,unsigned v){
  if a.main_ticks:stage+='-main-ticks'
  if a.protect_pending_keyon:stage+='-pending-keyon'
  if a.protect_active_keyon:stage+='-active-keyon'
+ if a.checked_dsp2:stage+='-checked-dsp2'
  report['stage']=stage
  report['generated_header_sha256']={p.name:sha(p) for p in sorted(srcdir.glob('*.h'))}
  report['generator_sha256']={str(p.relative_to(repo)):sha(p) for p in [Path(__file__).resolve(),repo/'driver/rebuild/emit_prepared_clocks.c',repo/'tools/rebuild_async_bank.py',repo/'tools/rebuild_async_rr0.py',repo/'tools/rebuild_fade.py']}
@@ -214,6 +222,7 @@ void srwf_retiring_release(unsigned b,unsigned v){
  if a.main_ticks:report['generator_sha256']['tools/rebuild_main_ticks.py']=sha(repo/'tools/rebuild_main_ticks.py')
  if a.protect_pending_keyon:report['generator_sha256']['tools/rebuild_pending_keyon.py']=sha(repo/'tools/rebuild_pending_keyon.py')
  if variant:report['generator_sha256']['tools/rebuild_asset_variant.py']=sha(repo/'tools/rebuild_asset_variant.py')
+ if a.checked_dsp2:report['generator_sha256']['tools/rebuild_checked_dsp2.py']=sha(repo/'tools/rebuild_checked_dsp2.py')
  if a.bounded_queue:report['limits'][0]='Retained bank blocks BGM queue for at most 120 MAIN frames, then native failure path may consume request; no unsafe free or automatic retry.'
  elif a.async_rr0:report['limits'][0]='Generic and record9 observers are asynchronous; old MAIN queue gate remains pending migration.'
  elif a.async_bank:report['limits'][0]='Generic bank observer is asynchronous; record9 adapter and old MAIN gate remain pending migration.'
@@ -244,6 +253,9 @@ void srwf_retiring_release(unsigned b,unsigned v){
  plan['limits']=report['limits'];(out/'hook-plan.json').write_text(json.dumps(plan,indent=2)+'\n')
  inherited=json.loads((base/'reconstruction-seven-report.json').read_text());inherited['core_sha256']=sha(out/'FCORE.BIN')
  if variant:inherited['asset_variant']={'path':str(a.asset_variant.resolve().relative_to(root)),'sha256':variant_sha}
+ if a.checked_dsp2:
+  from rebuild_checked_dsp2 import HASHES
+  inherited['checked_dsp2']={'path':str(a.checked_dsp2.resolve().relative_to(root)),'sha256':HASHES}
  inherited['redesign_stage']=stage;inherited['limits']=report['limits']
  (out/'reconstruction-seven-report.json').write_text(json.dumps(inherited,indent=2)+'\n')
  print(json.dumps({k:v for k,v in report.items() if k not in ('symbols','source_sha256')},indent=2))

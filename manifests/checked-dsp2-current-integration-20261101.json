@@ -1,0 +1,183 @@
+{
+  "status": "HOST_EQUIVALENCE_AND_FINITE_GAME_TRANSITIONS_PASSED",
+  "certificate_sha256": "5e686c1aa8e97bdf7fda588d9e2a2ee85f6ee39ce206fd9ce7ebba23b29e6843",
+  "certificate_file_sha256": "796d04407dbe4788e6aa87dc97940c4260cf3647d13bf176b732c83cb8bf8b30",
+  "profile": "menu53-matrix",
+  "sound_test": 9,
+  "ps_archive": 10,
+  "ss_record": 10,
+  "method": "Exact immutable record10_profile pointer selects recovered checked matrix; all other profiles execute unchanged legacy calculator. No player/state/voice ABI change.",
+  "host_test": {
+    "sanitizer": "undefined,fno-sanitize-recover=all",
+    "traversals": "first + 5 steady",
+    "notes": 11772,
+    "effect_notes": 320,
+    "controls": 6036,
+    "checks": [
+      "Automatic selection equals recovered explicit matrix at ALFO attenuation 0 and 254 for every note.",
+      "An identical profile at a different address selects and equals the legacy calculator for every note.",
+      "Inactive rows equal legacy output."
+    ]
+  },
+  "core_sha256": "9d808bd608a3c7313d52524a26d91f1e5d9c3a17bef118a2b881c38d7fc20f57",
+  "build_sha256": "96aceb88c167c2f383d3154e98abe01228573515447ce73394ec371eda82ab53",
+  "limits": [
+    "physical all-score-dispatch and KOFF timing-error bound",
+    "source hardware execution order beyond pinned static queue/FIFO model",
+    "absence of external SFX/mixer/program/tempo/volume injection"
+  ],
+  "runtime": [
+    {
+      "tag": "no9",
+      "state_sha256": "f1fe478c5baa71b32886fc734434c45dbf635fdd54c0a65facad56860ba1d1d1",
+      "core_sha256": "9d808bd608a3c7313d52524a26d91f1e5d9c3a17bef118a2b881c38d7fc20f57",
+      "build_sha256": "96aceb88c167c2f383d3154e98abe01228573515447ce73394ec371eda82ab53",
+      "player": {
+        "ticks": 5606,
+        "source_steps": 35271,
+        "at_sample": 4120410,
+        "source_fraction": 3420,
+        "event_budget": 64,
+        "record": 10,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 1876,
+        "fallbacks": 0,
+        "recovered": 0,
+        "failures": 0
+      },
+      "main_ticks": {
+        "posted": 5606,
+        "taken": 5606,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "limits": [
+        "Allocation counters are cumulative across songs, not a count of lost held notes.",
+        "A bounded fallback may steal a held voice at full capacity; zero faults is not fidelity acceptance."
+      ]
+    },
+    {
+      "tag": "native-no12",
+      "state_sha256": "b58f124c14b4d06aac48730819bdd3a34b4afa2d161fab43395debf445d76ac5",
+      "core_sha256": "9d808bd608a3c7313d52524a26d91f1e5d9c3a17bef118a2b881c38d7fc20f57",
+      "build_sha256": "96aceb88c167c2f383d3154e98abe01228573515447ce73394ec371eda82ab53",
+      "player": {
+        "ticks": 8263,
+        "source_steps": 49236,
+        "at_sample": 6073305,
+        "source_fraction": 3420,
+        "event_budget": 64,
+        "record": 10,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 0,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 2631,
+        "fallbacks": 0,
+        "recovered": 0,
+        "failures": 0
+      },
+      "main_ticks": {
+        "posted": 8263,
+        "taken": 8263,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "limits": [
+        "Allocation counters are cumulative across songs, not a count of lost held notes.",
+        "A bounded fallback may steal a held voice at full capacity; zero faults is not fidelity acceptance."
+      ]
+    },
+    {
+      "tag": "no9-replay",
+      "state_sha256": "4287bd59ea86035c4f868c62f4d13eb0ad2897113d9523799f21f7d521649653",
+      "core_sha256": "9d808bd608a3c7313d52524a26d91f1e5d9c3a17bef118a2b881c38d7fc20f57",
+      "build_sha256": "96aceb88c167c2f383d3154e98abe01228573515447ce73394ec371eda82ab53",
+      "player": {
+        "ticks": 10446,
+        "source_steps": 52293,
+        "at_sample": 7677810,
+        "source_fraction": 3060,
+        "event_budget": 64,
+        "record": 10,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 2731,
+        "fallbacks": 0,
+        "recovered": 0,
+        "failures": 0
+      },
+      "main_ticks": {
+        "posted": 10446,
+        "taken": 10446,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "limits": [
+        "Allocation counters are cumulative across songs, not a count of lost held notes.",
+        "A bounded fallback may steal a held voice at full capacity; zero faults is not fidelity acceptance."
+      ]
+    },
+    {
+      "tag": "no20-after5.5seconds",
+      "state_sha256": "cca0abb38e01b5ae7045c9da30893058c8f391d61bfe5a33eac1dda83bde322e",
+      "core_sha256": "9d808bd608a3c7313d52524a26d91f1e5d9c3a17bef118a2b881c38d7fc20f57",
+      "build_sha256": "96aceb88c167c2f383d3154e98abe01228573515447ce73394ec371eda82ab53",
+      "player": {
+        "ticks": 14947,
+        "source_steps": 89837,
+        "at_sample": 10986045,
+        "source_fraction": 240,
+        "event_budget": 64,
+        "record": 16,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 4777,
+        "fallbacks": 0,
+        "recovered": 0,
+        "failures": 0
+      },
+      "main_ticks": {
+        "posted": 14947,
+        "taken": 14947,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "limits": [
+        "Allocation counters are cumulative across songs, not a count of lost held notes.",
+        "A bounded fallback may steal a held voice at full capacity; zero faults is not fidelity acceptance."
+      ]
+    }
+  ],
+  "reference_wav_sha256": "b88f7723eee0f13bdf7600448650c63e67f428c777853e6f4cbf7302e06277c9",
+  "stage22_host_repeat": {
+    "notes": 11772,
+    "effect_notes": 320,
+    "controls": 6036,
+    "UBSan": "PASS",
+    "player_ABI_changed": false
+  }
+}

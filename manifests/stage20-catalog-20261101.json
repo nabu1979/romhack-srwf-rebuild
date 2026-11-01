@@ -1,0 +1,3915 @@
+{
+  "status": "ALL_60_SEQUENTIAL_SELECTIONS_FINITE_CHECK",
+  "core_sha256": "c4626dfea2c291292934094254c8fedfe74595393cda04764806e8e21c0592ef",
+  "build_sha256": "2d032ad5b4f875e9411cd31030fc42d8f9c2dc4eda9376cb201196a29bfd4724",
+  "converted": 52,
+  "native": 8,
+  "rows": [
+    {
+      "sound_test": 1,
+      "archive": 45,
+      "expected_ss_record": 49,
+      "state_sha256": "0c1a13bcccc29f1c8958d11e211e7866d72c6e83ad47ddb9fff992c7110f57cb",
+      "player": {
+        "ticks": 4568,
+        "source_steps": 26610,
+        "at_sample": 3357480,
+        "source_fraction": 1800,
+        "event_budget": 64,
+        "record": 49,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 6,
+        "vsync": 4742,
+        "read_started": 4503,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 3193,
+        "polls": 0,
+        "free_calls": 2,
+        "completed": 2,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 4568,
+        "taken": 4568,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 61,
+        "destination": 2149318656,
+        "write_pointer": 2149443584,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 4531,
+        "read_started_vsync": 4503,
+        "next_expected_lba": 4090,
+        "slot_retry_counter": 0,
+        "archive_offset": 5527552,
+        "requested_bytes": 124088
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 1552,
+        "fallbacks": 0,
+        "recovered": 0,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 2,
+      "archive": 49,
+      "expected_ss_record": 53,
+      "state_sha256": "302cf5b0779e5fcd36417b3e56b33a5101424e9e78be22881b2fc3fa119502e3",
+      "player": {
+        "ticks": 5947,
+        "source_steps": 38052,
+        "at_sample": 4371045,
+        "source_fraction": 5040,
+        "event_budget": 64,
+        "record": 53,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 7,
+        "vsync": 6121,
+        "read_started": 4909,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 4569,
+        "polls": 0,
+        "free_calls": 3,
+        "completed": 3,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 5947,
+        "taken": 5947,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 59,
+        "destination": 2149318656,
+        "write_pointer": 2149439488,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 4936,
+        "read_started_vsync": 4909,
+        "next_expected_lba": 4319,
+        "slot_retry_counter": 0,
+        "archive_offset": 6000640,
+        "requested_bytes": 120712
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 2332,
+        "fallbacks": 0,
+        "recovered": 0,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 3,
+      "archive": 46,
+      "expected_ss_record": 50,
+      "state_sha256": "0c3780985c63e39a47475ffdb761786944cccc5a8f0a592b4c493836beb9332a",
+      "player": {
+        "ticks": 6368,
+        "source_steps": 41502,
+        "at_sample": 4680480,
+        "source_fraction": 2340,
+        "event_budget": 64,
+        "record": 50,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 0,
+        "vsync": 6542,
+        "read_started": 6289,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 4987,
+        "polls": 0,
+        "free_calls": 4,
+        "completed": 4,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 6368,
+        "taken": 6368,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 58,
+        "destination": 2149318656,
+        "write_pointer": 2149437440,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 6316,
+        "read_started_vsync": 6289,
+        "next_expected_lba": 4147,
+        "slot_retry_counter": 0,
+        "archive_offset": 5650432,
+        "requested_bytes": 118764
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 2510,
+        "fallbacks": 0,
+        "recovered": 0,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 4,
+      "archive": 53,
+      "expected_ss_record": 57,
+      "state_sha256": "6a13fe168b7b4e11f3f293b4c68bea5c5e0c979133266eb163f73ab8cc0e5d9f",
+      "player": {
+        "ticks": 6788,
+        "source_steps": 44943,
+        "at_sample": 4989180,
+        "source_fraction": 3060,
+        "event_budget": 64,
+        "record": 57,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 1,
+        "vsync": 6962,
+        "read_started": 6711,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 5405,
+        "polls": 0,
+        "free_calls": 5,
+        "completed": 5,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 6788,
+        "taken": 6788,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 54,
+        "destination": 2149318656,
+        "write_pointer": 2149429248,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 6736,
+        "read_started_vsync": 6711,
+        "next_expected_lba": 4536,
+        "slot_retry_counter": 0,
+        "archive_offset": 6455296,
+        "requested_bytes": 110104
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 2616,
+        "fallbacks": 0,
+        "recovered": 0,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 5,
+      "archive": 0,
+      "expected_ss_record": 0,
+      "state_sha256": "ace6031fbbf245a0a01a7e84e3e1237756da82c94c05e12e9a0444b7f59d04d5",
+      "player": {
+        "ticks": 8168,
+        "source_steps": 56427,
+        "at_sample": 6003480,
+        "source_fraction": 5040,
+        "event_budget": 64,
+        "record": 0,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 2,
+        "vsync": 8342,
+        "read_started": 7134,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 6783,
+        "polls": 0,
+        "free_calls": 6,
+        "completed": 6,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 8168,
+        "taken": 8168,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 52,
+        "destination": 2149318656,
+        "write_pointer": 2149425152,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 7158,
+        "read_started_vsync": 7134,
+        "next_expected_lba": 1382,
+        "slot_retry_counter": 0,
+        "archive_offset": 0,
+        "requested_bytes": 104804
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 3084,
+        "fallbacks": 0,
+        "recovered": 0,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 6,
+      "archive": 1,
+      "expected_ss_record": 1,
+      "state_sha256": "198555661b9dfed600d0dc4cab45c838e1378ab9c13113b094b7529855f45f57",
+      "player": {
+        "ticks": 9548,
+        "source_steps": 67903,
+        "at_sample": 7017780,
+        "source_fraction": 5160,
+        "event_budget": 64,
+        "record": 1,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 3,
+        "vsync": 9722,
+        "read_started": 8509,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 8160,
+        "polls": 0,
+        "free_calls": 7,
+        "completed": 7,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 9548,
+        "taken": 9548,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 58,
+        "destination": 2149318656,
+        "write_pointer": 2149437440,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 8536,
+        "read_started_vsync": 8509,
+        "next_expected_lba": 1439,
+        "slot_retry_counter": 0,
+        "archive_offset": 104448,
+        "requested_bytes": 118520
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 4094,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 7,
+      "archive": 2,
+      "expected_ss_record": 2,
+      "state_sha256": "7f9a8f8c01fee9c02ef472db1afc4ac94118b9236dfee3a39cdd3a3f52331fde",
+      "player": {
+        "ticks": 10927,
+        "source_steps": 79371,
+        "at_sample": 8031345,
+        "source_fraction": 3420,
+        "event_budget": 64,
+        "record": 2,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 4,
+        "vsync": 11101,
+        "read_started": 9890,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 9536,
+        "polls": 0,
+        "free_calls": 8,
+        "completed": 8,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 10927,
+        "taken": 10927,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 60,
+        "destination": 2149318656,
+        "write_pointer": 2149441536,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 9917,
+        "read_started_vsync": 9890,
+        "next_expected_lba": 1498,
+        "slot_retry_counter": 0,
+        "archive_offset": 221184,
+        "requested_bytes": 122444
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 4801,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 8,
+      "archive": 6,
+      "expected_ss_record": 6,
+      "state_sha256": "a6f8ace615a9ff9d2b18c189926619dbd29b09a72fda970e04bfbd85feb22d2c",
+      "player": {
+        "ticks": 11348,
+        "source_steps": 82846,
+        "at_sample": 8340780,
+        "source_fraction": 1020,
+        "event_budget": 64,
+        "record": 6,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 5,
+        "vsync": 11522,
+        "read_started": 11268,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 9954,
+        "polls": 0,
+        "free_calls": 9,
+        "completed": 9,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 11348,
+        "taken": 11348,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 54,
+        "destination": 2149318656,
+        "write_pointer": 2149429248,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 11293,
+        "read_started_vsync": 11268,
+        "next_expected_lba": 1786,
+        "slot_retry_counter": 0,
+        "archive_offset": 823296,
+        "requested_bytes": 110584
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 4926,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 9,
+      "archive": 10,
+      "expected_ss_record": null,
+      "state_sha256": "b60f507c4ddecd4e5c57f09be14b3249942f1bf2325e065639d12806d63924b9",
+      "player": {
+        "ticks": 11769,
+        "source_steps": 85310,
+        "at_sample": 8650215,
+        "source_fraction": 600,
+        "event_budget": 64,
+        "record": 6,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 0,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 7,
+        "vsync": 11943,
+        "read_started": 11828,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 1,
+        "flush_serial": 10252,
+        "polls": 0,
+        "free_calls": 10,
+        "completed": 10,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 11769,
+        "taken": 11769,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 46,
+        "destination": 2149318712,
+        "write_pointer": 2149412920,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 11847,
+        "read_started_vsync": 11828,
+        "next_expected_lba": 2111,
+        "slot_retry_counter": 0,
+        "archive_offset": 1505280,
+        "requested_bytes": 93448
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 5073,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 10,
+      "archive": 5,
+      "expected_ss_record": 5,
+      "state_sha256": "7136e99094ed4ac639bd80e62ff2913a454d95628f29e08bc7edabd4906e608e",
+      "player": {
+        "ticks": 12190,
+        "source_steps": 86362,
+        "at_sample": 8959650,
+        "source_fraction": 2640,
+        "event_budget": 64,
+        "record": 5,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 0,
+        "vsync": 12364,
+        "read_started": 12113,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 10378,
+        "polls": 0,
+        "free_calls": 10,
+        "completed": 10,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 12190,
+        "taken": 12190,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 77,
+        "destination": 2149318656,
+        "write_pointer": 2149476352,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 12147,
+        "read_started_vsync": 12113,
+        "next_expected_lba": 1733,
+        "slot_retry_counter": 0,
+        "archive_offset": 667648,
+        "requested_bytes": 156596
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 5115,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 11,
+      "archive": 11,
+      "expected_ss_record": 11,
+      "state_sha256": "ab30611270b5a04f34b6b7e528220a3ee8aeb938b0f911b3dbeccc31d815ddee",
+      "player": {
+        "ticks": 12611,
+        "source_steps": 89828,
+        "at_sample": 9269085,
+        "source_fraction": 3660,
+        "event_budget": 64,
+        "record": 11,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 1,
+        "vsync": 12785,
+        "read_started": 12534,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 10796,
+        "polls": 0,
+        "free_calls": 11,
+        "completed": 11,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 12611,
+        "taken": 12611,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 61,
+        "destination": 2149318656,
+        "write_pointer": 2149443584,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 12562,
+        "read_started_vsync": 12534,
+        "next_expected_lba": 2171,
+        "slot_retry_counter": 0,
+        "archive_offset": 1597440,
+        "requested_bytes": 123580
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 5399,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 12,
+      "archive": 3,
+      "expected_ss_record": null,
+      "state_sha256": "d21b362bfe67eecac2cd7f3d7ceec22430b50acdc6a565ed087b2889a7665194",
+      "player": {
+        "ticks": 13032,
+        "source_steps": 92317,
+        "at_sample": 9578520,
+        "source_fraction": 3540,
+        "event_budget": 64,
+        "record": 11,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 0,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 3,
+        "vsync": 13206,
+        "read_started": 13096,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 11100,
+        "polls": 0,
+        "free_calls": 12,
+        "completed": 12,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 13032,
+        "taken": 13032,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 5,
+        "destination": 2149318676,
+        "write_pointer": 2149328916,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 13099,
+        "read_started_vsync": 13096,
+        "next_expected_lba": 1598,
+        "slot_retry_counter": 0,
+        "archive_offset": 538624,
+        "requested_bytes": 9532
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 5560,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 13,
+      "archive": 9,
+      "expected_ss_record": 9,
+      "state_sha256": "a16acbec18ea276e4e26ee202fb76d908b7a7885ce9cbe915af77ac1905609ca",
+      "player": {
+        "ticks": 13452,
+        "source_steps": 93378,
+        "at_sample": 9887220,
+        "source_fraction": 2160,
+        "event_budget": 64,
+        "record": 9,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 4,
+        "vsync": 13626,
+        "read_started": 13372,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 1,
+        "flush_serial": 11227,
+        "polls": 0,
+        "free_calls": 12,
+        "completed": 12,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 13452,
+        "taken": 13452,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 61,
+        "destination": 2149318656,
+        "write_pointer": 2149443584,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 13399,
+        "read_started_vsync": 13372,
+        "next_expected_lba": 1970,
+        "slot_retry_counter": 0,
+        "archive_offset": 1185792,
+        "requested_bytes": 124836
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 5587,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 14,
+      "archive": 4,
+      "expected_ss_record": 4,
+      "state_sha256": "2592542081e1f90497f126d91ff231b6d860d8eec6d69292b6703326511c2fe2",
+      "player": {
+        "ticks": 13873,
+        "source_steps": 96844,
+        "at_sample": 10196655,
+        "source_fraction": 3180,
+        "event_budget": 64,
+        "record": 4,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 5,
+        "vsync": 14047,
+        "read_started": 13796,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 11646,
+        "polls": 0,
+        "free_calls": 12,
+        "completed": 12,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 13873,
+        "taken": 13873,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 60,
+        "destination": 2149318656,
+        "write_pointer": 2149441536,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 13823,
+        "read_started_vsync": 13796,
+        "next_expected_lba": 1657,
+        "slot_retry_counter": 0,
+        "archive_offset": 546816,
+        "requested_bytes": 121264
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 5739,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 15,
+      "archive": 8,
+      "expected_ss_record": 8,
+      "state_sha256": "ad4f243e47b96b3afe1ff1ba2e7f80447b17d373608ae72e9c90c92affdc6bf5",
+      "player": {
+        "ticks": 14294,
+        "source_steps": 100302,
+        "at_sample": 10506090,
+        "source_fraction": 2340,
+        "event_budget": 64,
+        "record": 8,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 6,
+        "vsync": 14468,
+        "read_started": 14214,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 12062,
+        "polls": 0,
+        "free_calls": 13,
+        "completed": 13,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 14294,
+        "taken": 14294,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 64,
+        "destination": 2149318656,
+        "write_pointer": 2149449728,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 14243,
+        "read_started_vsync": 14214,
+        "next_expected_lba": 1910,
+        "slot_retry_counter": 0,
+        "archive_offset": 1056768,
+        "requested_bytes": 130288
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 5837,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 16,
+      "archive": 7,
+      "expected_ss_record": 7,
+      "state_sha256": "adbd1c91287529d47f6c14258b36a7fdc6057108df51355bff5670867ddf4599",
+      "player": {
+        "ticks": 14715,
+        "source_steps": 103760,
+        "at_sample": 10815525,
+        "source_fraction": 1500,
+        "event_budget": 64,
+        "record": 7,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 7,
+        "vsync": 14889,
+        "read_started": 14636,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 12478,
+        "polls": 0,
+        "free_calls": 14,
+        "completed": 14,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 14715,
+        "taken": 14715,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 62,
+        "destination": 2149318656,
+        "write_pointer": 2149445632,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 14662,
+        "read_started_vsync": 14636,
+        "next_expected_lba": 1847,
+        "slot_retry_counter": 0,
+        "archive_offset": 931840,
+        "requested_bytes": 126796
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 6050,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 17,
+      "archive": 17,
+      "expected_ss_record": 17,
+      "state_sha256": "577e18e20122b0113eaf1d39fd5b89f05aabb6d298f4c36eb7fa92ff9c848be4",
+      "player": {
+        "ticks": 15135,
+        "source_steps": 107201,
+        "at_sample": 11124225,
+        "source_fraction": 2220,
+        "event_budget": 64,
+        "record": 17,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 0,
+        "vsync": 15309,
+        "read_started": 15058,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 12896,
+        "polls": 0,
+        "free_calls": 15,
+        "completed": 15,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 15135,
+        "taken": 15135,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 53,
+        "destination": 2149318656,
+        "write_pointer": 2149427200,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 15083,
+        "read_started_vsync": 15058,
+        "next_expected_lba": 2499,
+        "slot_retry_counter": 0,
+        "archive_offset": 2285568,
+        "requested_bytes": 106676
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 6232,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 18,
+      "archive": 14,
+      "expected_ss_record": 14,
+      "state_sha256": "58e3ff526205d6e898a2f83b988c656bfa97503b27193092dee9459fa72647b4",
+      "player": {
+        "ticks": 15554,
+        "source_steps": 110634,
+        "at_sample": 11432190,
+        "source_fraction": 1080,
+        "event_budget": 64,
+        "record": 14,
+        "quality": 15,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 1,
+        "vsync": 15728,
+        "read_started": 15474,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 13313,
+        "polls": 0,
+        "free_calls": 16,
+        "completed": 16,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 15554,
+        "taken": 15554,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 53,
+        "destination": 2149318656,
+        "write_pointer": 2149427200,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 15499,
+        "read_started_vsync": 15474,
+        "next_expected_lba": 2331,
+        "slot_retry_counter": 0,
+        "archive_offset": 1941504,
+        "requested_bytes": 106744
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 6557,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 19,
+      "archive": 15,
+      "expected_ss_record": 15,
+      "state_sha256": "9c7dc56d7b26e92797d06c3a660c59fff2d4759fa86f83d63c81fd04236bc013",
+      "player": {
+        "ticks": 15973,
+        "source_steps": 114050,
+        "at_sample": 11740155,
+        "source_fraction": 3360,
+        "event_budget": 64,
+        "record": 15,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 1,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 2,
+        "vsync": 16147,
+        "read_started": 15893,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 13729,
+        "polls": 0,
+        "free_calls": 17,
+        "completed": 17,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 15973,
+        "taken": 15973,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 59,
+        "destination": 2149318656,
+        "write_pointer": 2149439488,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 15919,
+        "read_started_vsync": 15893,
+        "next_expected_lba": 2389,
+        "slot_retry_counter": 0,
+        "archive_offset": 2048000,
+        "requested_bytes": 118908
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 7001,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 20,
+      "archive": 16,
+      "expected_ss_record": 16,
+      "state_sha256": "2ad0f2b817760d6c863aa705cedb91c53f5d0a3238d2288def5df8dc5d4c1248",
+      "player": {
+        "ticks": 16393,
+        "source_steps": 117516,
+        "at_sample": 12048855,
+        "source_fraction": 2520,
+        "event_budget": 64,
+        "record": 16,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 3,
+        "vsync": 16567,
+        "read_started": 16313,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 14146,
+        "polls": 0,
+        "free_calls": 18,
+        "completed": 18,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 16393,
+        "taken": 16393,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 59,
+        "destination": 2149318656,
+        "write_pointer": 2149439488,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 16340,
+        "read_started_vsync": 16313,
+        "next_expected_lba": 2447,
+        "slot_retry_counter": 0,
+        "archive_offset": 2166784,
+        "requested_bytes": 119680
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 7443,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 21,
+      "archive": 13,
+      "expected_ss_record": 13,
+      "state_sha256": "1eee126ad5a0a097e7e1494ca52c17e563aa6fe670927e140e158b7b34d3d238",
+      "player": {
+        "ticks": 16813,
+        "source_steps": 120957,
+        "at_sample": 12357555,
+        "source_fraction": 3240,
+        "event_budget": 64,
+        "record": 13,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 4,
+        "vsync": 16987,
+        "read_started": 16733,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 14564,
+        "polls": 0,
+        "free_calls": 19,
+        "completed": 19,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 16813,
+        "taken": 16813,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 50,
+        "destination": 2149318656,
+        "write_pointer": 2149421056,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 16756,
+        "read_started_vsync": 16733,
+        "next_expected_lba": 2279,
+        "slot_retry_counter": 0,
+        "archive_offset": 1841152,
+        "requested_bytes": 100676
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 7581,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 22,
+      "archive": 19,
+      "expected_ss_record": 19,
+      "state_sha256": "9ce77d23bf3247f2aeee7ae00c966600cc5135bf975811d3b01c89a4a1f36f53",
+      "player": {
+        "ticks": 17232,
+        "source_steps": 124415,
+        "at_sample": 12665520,
+        "source_fraction": 2400,
+        "event_budget": 64,
+        "record": 19,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 5,
+        "vsync": 17406,
+        "read_started": 17152,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 14980,
+        "polls": 0,
+        "free_calls": 20,
+        "completed": 20,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 17232,
+        "taken": 17232,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 60,
+        "destination": 2149318656,
+        "write_pointer": 2149441536,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 17179,
+        "read_started_vsync": 17152,
+        "next_expected_lba": 2617,
+        "slot_retry_counter": 0,
+        "archive_offset": 2512896,
+        "requested_bytes": 121340
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 7851,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 23,
+      "archive": 20,
+      "expected_ss_record": 20,
+      "state_sha256": "7fd0dab41fe05e31347022e7d5575d1a4054bc01ddc8bee12fdc61f1434db632",
+      "player": {
+        "ticks": 17653,
+        "source_steps": 127864,
+        "at_sample": 12974955,
+        "source_fraction": 4980,
+        "event_budget": 64,
+        "record": 20,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 6,
+        "vsync": 17827,
+        "read_started": 17573,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 15399,
+        "polls": 0,
+        "free_calls": 21,
+        "completed": 21,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 17653,
+        "taken": 17653,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 57,
+        "destination": 2149318656,
+        "write_pointer": 2149435392,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 17599,
+        "read_started_vsync": 17573,
+        "next_expected_lba": 2673,
+        "slot_retry_counter": 0,
+        "archive_offset": 2633728,
+        "requested_bytes": 116560
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 8040,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 24,
+      "archive": 18,
+      "expected_ss_record": 18,
+      "state_sha256": "6e69e47652bb572b523741fe8f8558485857f5606bd82c8ef8ef3ba8f6a400d9",
+      "player": {
+        "ticks": 18073,
+        "source_steps": 131322,
+        "at_sample": 13283655,
+        "source_fraction": 4140,
+        "event_budget": 64,
+        "record": 18,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 7,
+        "vsync": 18247,
+        "read_started": 17993,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 15815,
+        "polls": 0,
+        "free_calls": 22,
+        "completed": 22,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 18073,
+        "taken": 18073,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 60,
+        "destination": 2149318656,
+        "write_pointer": 2149441536,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 18021,
+        "read_started_vsync": 17993,
+        "next_expected_lba": 2558,
+        "slot_retry_counter": 0,
+        "archive_offset": 2392064,
+        "requested_bytes": 122072
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 8398,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 25,
+      "archive": 29,
+      "expected_ss_record": 33,
+      "state_sha256": "d5c93bebb4208fd95423588dabb3eb115670e53dc5edb8606e8e757b975f06a6",
+      "player": {
+        "ticks": 18493,
+        "source_steps": 134755,
+        "at_sample": 13592355,
+        "source_fraction": 3000,
+        "event_budget": 64,
+        "record": 33,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 0,
+        "vsync": 18667,
+        "read_started": 18416,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 16232,
+        "polls": 0,
+        "free_calls": 23,
+        "completed": 23,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 18493,
+        "taken": 18493,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 60,
+        "destination": 2149318656,
+        "write_pointer": 2149441536,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 18441,
+        "read_started_vsync": 18416,
+        "next_expected_lba": 3192,
+        "slot_retry_counter": 0,
+        "archive_offset": 3690496,
+        "requested_bytes": 122228
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 8556,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 26,
+      "archive": 12,
+      "expected_ss_record": 12,
+      "state_sha256": "029881cb77901829a1a8f03374858ce2be83486428d88345b58bc0e51bade6f5",
+      "player": {
+        "ticks": 18913,
+        "source_steps": 138213,
+        "at_sample": 13901055,
+        "source_fraction": 2160,
+        "event_budget": 64,
+        "record": 12,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 1,
+        "vsync": 19087,
+        "read_started": 18836,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 16650,
+        "polls": 0,
+        "free_calls": 24,
+        "completed": 24,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 18913,
+        "taken": 18913,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 60,
+        "destination": 2149318656,
+        "write_pointer": 2149441536,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 18863,
+        "read_started_vsync": 18836,
+        "next_expected_lba": 2230,
+        "slot_retry_counter": 0,
+        "archive_offset": 1720320,
+        "requested_bytes": 120896
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 8884,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 27,
+      "archive": 21,
+      "expected_ss_record": 21,
+      "state_sha256": "4d57b4b5af0938cd6be7bed814c3934ba46dfe3a1aa217b3daf295c91d770675",
+      "player": {
+        "ticks": 19332,
+        "source_steps": 141662,
+        "at_sample": 14209020,
+        "source_fraction": 4740,
+        "event_budget": 64,
+        "record": 21,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 2,
+        "vsync": 19506,
+        "read_started": 19255,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 17066,
+        "polls": 0,
+        "free_calls": 25,
+        "completed": 25,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 19332,
+        "taken": 19332,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 60,
+        "destination": 2149318656,
+        "write_pointer": 2149441536,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 19283,
+        "read_started_vsync": 19255,
+        "next_expected_lba": 2732,
+        "slot_retry_counter": 0,
+        "archive_offset": 2748416,
+        "requested_bytes": 122260
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 9092,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 28,
+      "archive": 22,
+      "expected_ss_record": 22,
+      "state_sha256": "cfa5402fd83b6df1692fa27b5ac7ab874de8aaacb6dc5e18b641fcb1401a0d5c",
+      "player": {
+        "ticks": 19751,
+        "source_steps": 145120,
+        "at_sample": 14516985,
+        "source_fraction": 3900,
+        "event_budget": 64,
+        "record": 22,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 3,
+        "vsync": 19925,
+        "read_started": 19670,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 17482,
+        "polls": 0,
+        "free_calls": 26,
+        "completed": 26,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 19751,
+        "taken": 19751,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 47,
+        "destination": 2149318656,
+        "write_pointer": 2149414912,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 19692,
+        "read_started_vsync": 19670,
+        "next_expected_lba": 2778,
+        "slot_retry_counter": 0,
+        "archive_offset": 2869248,
+        "requested_bytes": 95832
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 9270,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 29,
+      "archive": 23,
+      "expected_ss_record": 23,
+      "state_sha256": "301a4a1db8e1d5a3056e28e81b64b24219df613316ea7db427bf543eeaf79559",
+      "player": {
+        "ticks": 20170,
+        "source_steps": 148570,
+        "at_sample": 14824950,
+        "source_fraction": 1200,
+        "event_budget": 64,
+        "record": 23,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 4,
+        "vsync": 20344,
+        "read_started": 20088,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 17897,
+        "polls": 0,
+        "free_calls": 27,
+        "completed": 27,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 20170,
+        "taken": 20170,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 63,
+        "destination": 2149318656,
+        "write_pointer": 2149447680,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 20114,
+        "read_started_vsync": 20088,
+        "next_expected_lba": 2840,
+        "slot_retry_counter": 0,
+        "archive_offset": 2963456,
+        "requested_bytes": 127260
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 9525,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 30,
+      "archive": 24,
+      "expected_ss_record": 24,
+      "state_sha256": "488746421f034ed6e63af59f8b64fe3c4194760b9cbb0fa6689f2b4d4888ebe1",
+      "player": {
+        "ticks": 21549,
+        "source_steps": 160029,
+        "at_sample": 15838515,
+        "source_fraction": 2880,
+        "event_budget": 64,
+        "record": 24,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 5,
+        "vsync": 21723,
+        "read_started": 20510,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 19273,
+        "polls": 0,
+        "free_calls": 28,
+        "completed": 28,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 21549,
+        "taken": 21549,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 62,
+        "destination": 2149318656,
+        "write_pointer": 2149445632,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 20536,
+        "read_started_vsync": 20510,
+        "next_expected_lba": 2901,
+        "slot_retry_counter": 0,
+        "archive_offset": 3090432,
+        "requested_bytes": 126032
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 10306,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 31,
+      "archive": 26,
+      "expected_ss_record": 26,
+      "state_sha256": "5392f855a1177a05b1a2fbbfde21da8898edbf47ec05511f3e604a58e97696ac",
+      "player": {
+        "ticks": 21970,
+        "source_steps": 163504,
+        "at_sample": 16147950,
+        "source_fraction": 480,
+        "event_budget": 64,
+        "record": 26,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 6,
+        "vsync": 22144,
+        "read_started": 21888,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 19691,
+        "polls": 0,
+        "free_calls": 29,
+        "completed": 29,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 21970,
+        "taken": 21970,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 55,
+        "destination": 2149318656,
+        "write_pointer": 2149431296,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 21913,
+        "read_started_vsync": 21888,
+        "next_expected_lba": 3016,
+        "slot_retry_counter": 0,
+        "archive_offset": 3340288,
+        "requested_bytes": 110792
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 10451,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 32,
+      "archive": 25,
+      "expected_ss_record": 25,
+      "state_sha256": "184bfd0b5a34286548ff636c0231d65d575ca57dc486d95b779fddd6ed4e3c39",
+      "player": {
+        "ticks": 22391,
+        "source_steps": 166970,
+        "at_sample": 16457385,
+        "source_fraction": 1500,
+        "event_budget": 64,
+        "record": 25,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 7,
+        "vsync": 22565,
+        "read_started": 22311,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 20108,
+        "polls": 0,
+        "free_calls": 30,
+        "completed": 30,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 22391,
+        "taken": 22391,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 62,
+        "destination": 2149318656,
+        "write_pointer": 2149445632,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 22339,
+        "read_started_vsync": 22311,
+        "next_expected_lba": 2962,
+        "slot_retry_counter": 0,
+        "archive_offset": 3215360,
+        "requested_bytes": 126324
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 10516,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 33,
+      "archive": 30,
+      "expected_ss_record": 34,
+      "state_sha256": "1204cfb4644b3950d1c4683f36c222b5b0d59913a2b648715fd43bd4126cae2a",
+      "player": {
+        "ticks": 23769,
+        "source_steps": 178437,
+        "at_sample": 17470215,
+        "source_fraction": 5040,
+        "event_budget": 64,
+        "record": 34,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 0,
+        "vsync": 23943,
+        "read_started": 22731,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 21483,
+        "polls": 0,
+        "free_calls": 31,
+        "completed": 31,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 23769,
+        "taken": 23769,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 57,
+        "destination": 2149318656,
+        "write_pointer": 2149435392,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 22757,
+        "read_started_vsync": 22731,
+        "next_expected_lba": 3248,
+        "slot_retry_counter": 0,
+        "archive_offset": 3811328,
+        "requested_bytes": 116408
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 11477,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 34,
+      "archive": 31,
+      "expected_ss_record": 35,
+      "state_sha256": "11992d037fc9ec098cf40d448cac7b8dd5a2107c5370eac3814f8010aca326c5",
+      "player": {
+        "ticks": 24191,
+        "source_steps": 181912,
+        "at_sample": 17780385,
+        "source_fraction": 2640,
+        "event_budget": 64,
+        "record": 35,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 1,
+        "vsync": 24365,
+        "read_started": 24112,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 21902,
+        "polls": 0,
+        "free_calls": 32,
+        "completed": 32,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 24191,
+        "taken": 24191,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 62,
+        "destination": 2149318656,
+        "write_pointer": 2149445632,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 24139,
+        "read_started_vsync": 24112,
+        "next_expected_lba": 3309,
+        "slot_retry_counter": 0,
+        "archive_offset": 3926016,
+        "requested_bytes": 125756
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 11682,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 35,
+      "archive": 27,
+      "expected_ss_record": 27,
+      "state_sha256": "f5dee53eded83288d39afd3c1f55f134a8388694e7f4e1e156a3fb4ffb0fc0c3",
+      "player": {
+        "ticks": 25569,
+        "source_steps": 193346,
+        "at_sample": 18793215,
+        "source_fraction": 4020,
+        "event_budget": 64,
+        "record": 27,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 2,
+        "vsync": 25743,
+        "read_started": 24530,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 23277,
+        "polls": 0,
+        "free_calls": 33,
+        "completed": 33,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 25569,
+        "taken": 25569,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 59,
+        "destination": 2149318656,
+        "write_pointer": 2149439488,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 24555,
+        "read_started_vsync": 24530,
+        "next_expected_lba": 3074,
+        "slot_retry_counter": 0,
+        "archive_offset": 3450880,
+        "requested_bytes": 119132
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 12783,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 36,
+      "archive": 28,
+      "expected_ss_record": 32,
+      "state_sha256": "ea2f8f1a8687fd0f3720efded823d5313255d18a4fd3a5dfa94455d325303821",
+      "player": {
+        "ticks": 25990,
+        "source_steps": 196812,
+        "at_sample": 19102650,
+        "source_fraction": 5040,
+        "event_budget": 64,
+        "record": 32,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 3,
+        "vsync": 26164,
+        "read_started": 25908,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 23695,
+        "polls": 0,
+        "free_calls": 34,
+        "completed": 34,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 25990,
+        "taken": 25990,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 60,
+        "destination": 2149318656,
+        "write_pointer": 2149441536,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 25933,
+        "read_started_vsync": 25908,
+        "next_expected_lba": 3133,
+        "slot_retry_counter": 0,
+        "archive_offset": 3569664,
+        "requested_bytes": 122816
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 13150,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 37,
+      "archive": 32,
+      "expected_ss_record": 36,
+      "state_sha256": "83d9944baf10e79b36ddea1c22dc95306aa6ba7ac6735baa0f7cf7d6aaf05459",
+      "player": {
+        "ticks": 26410,
+        "source_steps": 200270,
+        "at_sample": 19411350,
+        "source_fraction": 4200,
+        "event_budget": 64,
+        "record": 36,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 4,
+        "vsync": 26584,
+        "read_started": 26329,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 24112,
+        "polls": 0,
+        "free_calls": 35,
+        "completed": 35,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 26410,
+        "taken": 26410,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 57,
+        "destination": 2149318656,
+        "write_pointer": 2149435392,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 26355,
+        "read_started_vsync": 26329,
+        "next_expected_lba": 3365,
+        "slot_retry_counter": 0,
+        "archive_offset": 4050944,
+        "requested_bytes": 116112
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 13327,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 38,
+      "archive": 48,
+      "expected_ss_record": 52,
+      "state_sha256": "1ffd28d5ac4bb48122aa0aa7e459fa9dee96344d0ba0960c57fcb4b6159b0394",
+      "player": {
+        "ticks": 26830,
+        "source_steps": 203736,
+        "at_sample": 19720050,
+        "source_fraction": 5220,
+        "event_budget": 64,
+        "record": 52,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 5,
+        "vsync": 27004,
+        "read_started": 26756,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 24529,
+        "polls": 0,
+        "free_calls": 36,
+        "completed": 36,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 26830,
+        "taken": 26830,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 58,
+        "destination": 2149318656,
+        "write_pointer": 2149437440,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 26782,
+        "read_started_vsync": 26756,
+        "next_expected_lba": 4261,
+        "slot_retry_counter": 0,
+        "archive_offset": 5883904,
+        "requested_bytes": 117924
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 13627,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 39,
+      "archive": 34,
+      "expected_ss_record": 38,
+      "state_sha256": "5b0661e87725aab8b0f90adc865f865e19e18bcd43878f83f3799da796b1e6ef",
+      "player": {
+        "ticks": 27249,
+        "source_steps": 207161,
+        "at_sample": 20028015,
+        "source_fraction": 2220,
+        "event_budget": 64,
+        "record": 38,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 6,
+        "vsync": 27423,
+        "read_started": 27172,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 24945,
+        "polls": 0,
+        "free_calls": 37,
+        "completed": 37,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 27249,
+        "taken": 27249,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 59,
+        "destination": 2149318656,
+        "write_pointer": 2149439488,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 27199,
+        "read_started_vsync": 27172,
+        "next_expected_lba": 3480,
+        "slot_retry_counter": 0,
+        "archive_offset": 4282368,
+        "requested_bytes": 120536
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 13828,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 40,
+      "archive": 35,
+      "expected_ss_record": 39,
+      "state_sha256": "b8c99aa05b1f6d509781a1cd485cd16be7d6b12d42d409f2e2156f9ba539dae7",
+      "player": {
+        "ticks": 27668,
+        "source_steps": 210619,
+        "at_sample": 20335980,
+        "source_fraction": 1380,
+        "event_budget": 64,
+        "record": 39,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 7,
+        "vsync": 27842,
+        "read_started": 27586,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 25361,
+        "polls": 0,
+        "free_calls": 38,
+        "completed": 38,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 27668,
+        "taken": 27668,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 61,
+        "destination": 2149318656,
+        "write_pointer": 2149443584,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 27611,
+        "read_started_vsync": 27586,
+        "next_expected_lba": 3540,
+        "slot_retry_counter": 0,
+        "archive_offset": 4401152,
+        "requested_bytes": 123020
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 13956,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 41,
+      "archive": 36,
+      "expected_ss_record": 40,
+      "state_sha256": "4c8c843c5401d892661b057902a71bcaa7a067bfe8116d8c6e88ff1ea8745e24",
+      "player": {
+        "ticks": 28087,
+        "source_steps": 214043,
+        "at_sample": 20643945,
+        "source_fraction": 3660,
+        "event_budget": 64,
+        "record": 40,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 0,
+        "vsync": 28261,
+        "read_started": 28004,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 25777,
+        "polls": 0,
+        "free_calls": 39,
+        "completed": 39,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 28087,
+        "taken": 28087,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 60,
+        "destination": 2149318656,
+        "write_pointer": 2149441536,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 28029,
+        "read_started_vsync": 28004,
+        "next_expected_lba": 3599,
+        "slot_retry_counter": 0,
+        "archive_offset": 4524032,
+        "requested_bytes": 120944
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 14092,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 42,
+      "archive": 40,
+      "expected_ss_record": 44,
+      "state_sha256": "937b9c4bad81c002d00ea331d2a468a0e874e26138d2fe52221171d1b3853d63",
+      "player": {
+        "ticks": 28507,
+        "source_steps": 217501,
+        "at_sample": 20952645,
+        "source_fraction": 2820,
+        "event_budget": 64,
+        "record": 44,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 1,
+        "vsync": 28681,
+        "read_started": 28429,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 26194,
+        "polls": 0,
+        "free_calls": 40,
+        "completed": 40,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 28507,
+        "taken": 28507,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 57,
+        "destination": 2149318656,
+        "write_pointer": 2149435392,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 28455,
+        "read_started_vsync": 28429,
+        "next_expected_lba": 3830,
+        "slot_retry_counter": 0,
+        "archive_offset": 5003264,
+        "requested_bytes": 116592
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 14333,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 43,
+      "archive": 37,
+      "expected_ss_record": 41,
+      "state_sha256": "43dba2d2521d701ee3dada88b75cf48494817346d6f1c872f62f0ed47d1cc074",
+      "player": {
+        "ticks": 28927,
+        "source_steps": 220959,
+        "at_sample": 21261345,
+        "source_fraction": 1980,
+        "event_budget": 64,
+        "record": 41,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 2,
+        "vsync": 29101,
+        "read_started": 28846,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 26610,
+        "polls": 0,
+        "free_calls": 41,
+        "completed": 41,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 28927,
+        "taken": 28927,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 60,
+        "destination": 2149318656,
+        "write_pointer": 2149441536,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 28873,
+        "read_started_vsync": 28846,
+        "next_expected_lba": 3658,
+        "slot_retry_counter": 0,
+        "archive_offset": 4644864,
+        "requested_bytes": 121444
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 14487,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 44,
+      "archive": 38,
+      "expected_ss_record": 42,
+      "state_sha256": "64cc0cd713ec9e37f446a17558b374e045acae02ebf185e2e7fd34171e25b4f0",
+      "player": {
+        "ticks": 30305,
+        "source_steps": 232410,
+        "at_sample": 22274175,
+        "source_fraction": 1800,
+        "event_budget": 64,
+        "record": 42,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 3,
+        "vsync": 30479,
+        "read_started": 29266,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 27984,
+        "polls": 0,
+        "free_calls": 42,
+        "completed": 42,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 30305,
+        "taken": 30305,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 62,
+        "destination": 2149318656,
+        "write_pointer": 2149445632,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 29292,
+        "read_started_vsync": 29266,
+        "next_expected_lba": 3719,
+        "slot_retry_counter": 0,
+        "archive_offset": 4765696,
+        "requested_bytes": 125416
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 15410,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 45,
+      "archive": 39,
+      "expected_ss_record": 43,
+      "state_sha256": "a2fcf40f98e354e36494a7df577f288ce14ea3450f9c88279dcf732a0ae25686",
+      "player": {
+        "ticks": 31684,
+        "source_steps": 243861,
+        "at_sample": 23287740,
+        "source_fraction": 1620,
+        "event_budget": 64,
+        "record": 43,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 4,
+        "vsync": 31858,
+        "read_started": 30645,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 29361,
+        "polls": 0,
+        "free_calls": 43,
+        "completed": 43,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 31684,
+        "taken": 31684,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 56,
+        "destination": 2149318656,
+        "write_pointer": 2149433344,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 30668,
+        "read_started_vsync": 30645,
+        "next_expected_lba": 3774,
+        "slot_retry_counter": 0,
+        "archive_offset": 4890624,
+        "requested_bytes": 112988
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 16240,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 46,
+      "archive": 41,
+      "expected_ss_record": 45,
+      "state_sha256": "218dbe8b1ac85cc69288f84b8d2870e2d1ba2bd7177757bfacbf1b8ddd944dbb",
+      "player": {
+        "ticks": 32104,
+        "source_steps": 247294,
+        "at_sample": 23596440,
+        "source_fraction": 480,
+        "event_budget": 64,
+        "record": 45,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 5,
+        "vsync": 32278,
+        "read_started": 32023,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 29778,
+        "polls": 0,
+        "free_calls": 44,
+        "completed": 44,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 32104,
+        "taken": 32104,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 56,
+        "destination": 2149318656,
+        "write_pointer": 2149433344,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 32047,
+        "read_started_vsync": 32023,
+        "next_expected_lba": 3885,
+        "slot_retry_counter": 0,
+        "archive_offset": 5117952,
+        "requested_bytes": 113892
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 16473,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 47,
+      "archive": 43,
+      "expected_ss_record": 47,
+      "state_sha256": "3c8d36da8bf35c25034bd550bd4970b513d9e4579cd0efa45daa0537ca001fdb",
+      "player": {
+        "ticks": 32523,
+        "source_steps": 250743,
+        "at_sample": 23904405,
+        "source_fraction": 3060,
+        "event_budget": 64,
+        "record": 47,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 6,
+        "vsync": 32697,
+        "read_started": 32445,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 30194,
+        "polls": 0,
+        "free_calls": 45,
+        "completed": 45,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 32523,
+        "taken": 32523,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 60,
+        "destination": 2149318656,
+        "write_pointer": 2149441536,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 32470,
+        "read_started_vsync": 32445,
+        "next_expected_lba": 3999,
+        "slot_retry_counter": 0,
+        "archive_offset": 5343232,
+        "requested_bytes": 121564
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 16695,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 48,
+      "archive": 51,
+      "expected_ss_record": 55,
+      "state_sha256": "44e5cb6d8c923fa8563d3f405ccc44b91eb42f7634714faf7f98d35735633988",
+      "player": {
+        "ticks": 32942,
+        "source_steps": 254176,
+        "at_sample": 24212370,
+        "source_fraction": 1920,
+        "event_budget": 64,
+        "record": 55,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 7,
+        "vsync": 33116,
+        "read_started": 32865,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 30610,
+        "polls": 0,
+        "free_calls": 46,
+        "completed": 46,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 32942,
+        "taken": 32942,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 59,
+        "destination": 2149318656,
+        "write_pointer": 2149439488,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 32892,
+        "read_started_vsync": 32865,
+        "next_expected_lba": 4436,
+        "slot_retry_counter": 0,
+        "archive_offset": 6240256,
+        "requested_bytes": 119440
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 16755,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 49,
+      "archive": 42,
+      "expected_ss_record": 46,
+      "state_sha256": "3d26c97769bc65547c07fd9643f30501343f15bb0610f720a2bc4bb901c7015d",
+      "player": {
+        "ticks": 33361,
+        "source_steps": 257609,
+        "at_sample": 24520335,
+        "source_fraction": 780,
+        "event_budget": 64,
+        "record": 46,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 0,
+        "vsync": 33535,
+        "read_started": 33284,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 31027,
+        "polls": 0,
+        "free_calls": 47,
+        "completed": 47,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 33361,
+        "taken": 33361,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 56,
+        "destination": 2149318656,
+        "write_pointer": 2149433344,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 33310,
+        "read_started_vsync": 33284,
+        "next_expected_lba": 3940,
+        "slot_retry_counter": 0,
+        "archive_offset": 5230592,
+        "requested_bytes": 114024
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 17011,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 50,
+      "archive": 50,
+      "expected_ss_record": 54,
+      "state_sha256": "9456e7519d113a463d05d18bd622ca192816c3305bb258141104af530314c590",
+      "player": {
+        "ticks": 34739,
+        "source_steps": 269076,
+        "at_sample": 25533165,
+        "source_fraction": 4320,
+        "event_budget": 64,
+        "record": 54,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 1,
+        "vsync": 34913,
+        "read_started": 33704,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 32402,
+        "polls": 0,
+        "free_calls": 48,
+        "completed": 48,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 34739,
+        "taken": 34739,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 60,
+        "destination": 2149318656,
+        "write_pointer": 2149441536,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 33731,
+        "read_started_vsync": 33704,
+        "next_expected_lba": 4378,
+        "slot_retry_counter": 0,
+        "archive_offset": 6119424,
+        "requested_bytes": 122060
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 17742,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 51,
+      "archive": 47,
+      "expected_ss_record": 51,
+      "state_sha256": "ed09396bd13ea24eb496a087f72de9cb337bc611543445c23b83f0b157ec3f37",
+      "player": {
+        "ticks": 35159,
+        "source_steps": 272543,
+        "at_sample": 25841865,
+        "source_fraction": 60,
+        "event_budget": 64,
+        "record": 51,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 2,
+        "vsync": 35333,
+        "read_started": 35079,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 32819,
+        "polls": 0,
+        "free_calls": 49,
+        "completed": 49,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 35159,
+        "taken": 35159,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 58,
+        "destination": 2149318656,
+        "write_pointer": 2149437440,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 35106,
+        "read_started_vsync": 35079,
+        "next_expected_lba": 4204,
+        "slot_retry_counter": 0,
+        "archive_offset": 5767168,
+        "requested_bytes": 118000
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 17895,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 52,
+      "archive": 52,
+      "expected_ss_record": 56,
+      "state_sha256": "f78d1a018e541e78f63cb1da30e38048015bf935bd1d4905bd0e58595165d2a1",
+      "player": {
+        "ticks": 35579,
+        "source_steps": 275992,
+        "at_sample": 26150565,
+        "source_fraction": 2640,
+        "event_budget": 64,
+        "record": 56,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 3,
+        "vsync": 35753,
+        "read_started": 35498,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 33237,
+        "polls": 0,
+        "free_calls": 50,
+        "completed": 50,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 35579,
+        "taken": 35579,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 48,
+        "destination": 2149318656,
+        "write_pointer": 2149416960,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 35518,
+        "read_started_vsync": 35498,
+        "next_expected_lba": 4483,
+        "slot_retry_counter": 0,
+        "archive_offset": 6359040,
+        "requested_bytes": 96404
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 18022,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 53,
+      "archive": 54,
+      "expected_ss_record": 58,
+      "state_sha256": "704fdfca2d254a439ae26e632f517b5a710510f863f1bcee75115f2cc9688da5",
+      "player": {
+        "ticks": 35999,
+        "source_steps": 279450,
+        "at_sample": 26459265,
+        "source_fraction": 1800,
+        "event_budget": 64,
+        "record": 58,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 4,
+        "vsync": 36173,
+        "read_started": 35919,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 33654,
+        "polls": 0,
+        "free_calls": 51,
+        "completed": 51,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 35999,
+        "taken": 35999,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 57,
+        "destination": 2149318656,
+        "write_pointer": 2149435392,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 35946,
+        "read_started_vsync": 35919,
+        "next_expected_lba": 4592,
+        "slot_retry_counter": 0,
+        "archive_offset": 6563840,
+        "requested_bytes": 116188
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 18108,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 54,
+      "archive": 33,
+      "expected_ss_record": 37,
+      "state_sha256": "8569846bfbf2d4a905a38d2d15c17f9567236ae06f4eecc0e8a38b7ff7f21bec",
+      "player": {
+        "ticks": 36419,
+        "source_steps": 282891,
+        "at_sample": 26767965,
+        "source_fraction": 2520,
+        "event_budget": 64,
+        "record": 37,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 5,
+        "vsync": 36593,
+        "read_started": 36342,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 34072,
+        "polls": 0,
+        "free_calls": 52,
+        "completed": 52,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 36419,
+        "taken": 36419,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 58,
+        "destination": 2149318656,
+        "write_pointer": 2149437440,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 36368,
+        "read_started_vsync": 36342,
+        "next_expected_lba": 3422,
+        "slot_retry_counter": 0,
+        "archive_offset": 4165632,
+        "requested_bytes": 117028
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 18172,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 55,
+      "archive": 44,
+      "expected_ss_record": null,
+      "state_sha256": "6ec27f18d70a01fbf9437849b0588a84c9a3f493681451108ff5363d314b9ca6",
+      "player": {
+        "ticks": 36838,
+        "source_steps": 286190,
+        "at_sample": 27075930,
+        "source_fraction": 3300,
+        "event_budget": 64,
+        "record": 37,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 0,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 6,
+        "vsync": 37012,
+        "read_started": 36763,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 1,
+        "flush_serial": 34471,
+        "polls": 0,
+        "free_calls": 53,
+        "completed": 53,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 36838,
+        "taken": 36838,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 32,
+        "destination": 2149318656,
+        "write_pointer": 2149384192,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 36779,
+        "read_started_vsync": 36763,
+        "next_expected_lba": 4030,
+        "slot_retry_counter": 0,
+        "archive_offset": 5464064,
+        "requested_bytes": 64292
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 18587,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 56,
+      "archive": 55,
+      "expected_ss_record": null,
+      "state_sha256": "6d198d08064f3303acd3d327217fef88fa821ce8d0cf42982528980301652615",
+      "player": {
+        "ticks": 37258,
+        "source_steps": 286190,
+        "at_sample": 27384630,
+        "source_fraction": 3300,
+        "event_budget": 64,
+        "record": 37,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 0,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 0,
+        "vsync": 37432,
+        "read_started": 37310,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 1,
+        "flush_serial": 34471,
+        "polls": 0,
+        "free_calls": 53,
+        "completed": 53,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 37258,
+        "taken": 37258,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 47,
+        "destination": 2149318724,
+        "write_pointer": 2149414980,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 37329,
+        "read_started_vsync": 37310,
+        "next_expected_lba": 4734,
+        "slot_retry_counter": 0,
+        "archive_offset": 6875136,
+        "requested_bytes": 95468
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 18587,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 57,
+      "archive": 56,
+      "expected_ss_record": null,
+      "state_sha256": "b826db3271f6ba2fbbad3912ee343323ffbfc58a0af5d94b2d1a04b10f5211c3",
+      "player": {
+        "ticks": 37679,
+        "source_steps": 286190,
+        "at_sample": 27694065,
+        "source_fraction": 3300,
+        "event_budget": 64,
+        "record": 37,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 0,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 2,
+        "vsync": 37853,
+        "read_started": 37730,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 34471,
+        "polls": 0,
+        "free_calls": 53,
+        "completed": 53,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 37679,
+        "taken": 37679,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 40,
+        "destination": 2149318728,
+        "write_pointer": 2149400648,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 37746,
+        "read_started_vsync": 37730,
+        "next_expected_lba": 4869,
+        "slot_retry_counter": 0,
+        "archive_offset": 7165952,
+        "requested_bytes": 80600
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 18587,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 58,
+      "archive": 57,
+      "expected_ss_record": null,
+      "state_sha256": "79d53fb88506461a85078d0e0019fddd75f9844754fa878ab00a73d60cee3e7f",
+      "player": {
+        "ticks": 38098,
+        "source_steps": 286190,
+        "at_sample": 28002030,
+        "source_fraction": 3300,
+        "event_budget": 64,
+        "record": 37,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 0,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 4,
+        "vsync": 38272,
+        "read_started": 38150,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 34471,
+        "polls": 0,
+        "free_calls": 53,
+        "completed": 53,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 38098,
+        "taken": 38098,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 37,
+        "destination": 2149318660,
+        "write_pointer": 2149394436,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 38165,
+        "read_started_vsync": 38150,
+        "next_expected_lba": 5001,
+        "slot_retry_counter": 0,
+        "archive_offset": 7442432,
+        "requested_bytes": 73756
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 18587,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 59,
+      "archive": 67,
+      "expected_ss_record": null,
+      "state_sha256": "05294f1e20a4df7b12276afab42eb8895bff149d9677827549f677f4a5e34b47",
+      "player": {
+        "ticks": 38517,
+        "source_steps": 286190,
+        "at_sample": 28309995,
+        "source_fraction": 3300,
+        "event_budget": 64,
+        "record": 37,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 0,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 5,
+        "vsync": 38691,
+        "read_started": 38436,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 34471,
+        "polls": 0,
+        "free_calls": 53,
+        "completed": 53,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 38517,
+        "taken": 38517,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 18,
+        "destination": 2149318656,
+        "write_pointer": 2149355520,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 38447,
+        "read_started_vsync": 38436,
+        "next_expected_lba": 5018,
+        "slot_retry_counter": 0,
+        "archive_offset": 7516160,
+        "requested_bytes": 35356
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 18587,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    },
+    {
+      "sound_test": 60,
+      "archive": 68,
+      "expected_ss_record": null,
+      "state_sha256": "8123505690f6c6c06b0131b550b93cafe2ad05204a4b4ef37d657315d27d6d25",
+      "player": {
+        "ticks": 38938,
+        "source_steps": 286190,
+        "at_sample": 28619430,
+        "source_fraction": 3300,
+        "event_budget": 64,
+        "record": 37,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 0,
+        "busy": 0,
+        "fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 6,
+        "vsync": 39112,
+        "read_started": 38857,
+        "load_slot_state": 138
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 34471,
+        "polls": 0,
+        "free_calls": 53,
+        "completed": 53,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "main_ticks": {
+        "posted": 38938,
+        "taken": 38938,
+        "pending": 0,
+        "max_pending_since_boot": 146
+      },
+      "cd": {
+        "requested_sectors": 56,
+        "destination": 2149318656,
+        "write_pointer": 2149433344,
+        "read_mode": 160,
+        "words_per_sector": 512,
+        "remaining_or_error": 0,
+        "last_activity_vsync": 38880,
+        "read_started_vsync": 38857,
+        "next_expected_lba": 5073,
+        "slot_retry_counter": 0,
+        "archive_offset": 7550976,
+        "requested_bytes": 112764
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 18587,
+        "fallbacks": 10,
+        "recovered": 10,
+        "failures": 0
+      }
+    }
+  ],
+  "limits": [
+    "Standard DuckStation,8MiB,CPU100%; coldboot-generated matching option state.",
+    "New routes 2,5,6,7,30,33,35,44,45,50 observed for20seconds; others4seconds after Play.",
+    "This is stage20/menu52 evidence, not blanket validation of later stage21 matrix integration.",
+    "No full-loop, full-game, Android or perceptual quality acceptance."
+  ]
+}

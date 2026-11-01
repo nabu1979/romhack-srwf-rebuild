@@ -54,3 +54,35 @@ python tools/test_soundtest_titles.py
 stage19（50曲）は新規起動してオプション到達まで確認。全曲走査を重複させず、追加2曲を含むstage20（52曲）で連続選曲を確認する。
 
 No.9のbus2を同じEONへ流す変更はしていない。保存済み`family-pack-work/dsp2-solution/DESIGN.md`には、MIXS2→EFREG2が遅延ではなくメモリレス飽和器である解析と、入力範囲を制限した線形行列の実装がある。旧6曲診断版では比較実績があるが、現行52曲residentへの接続・現在の時計/寿命管理との検証は未実施。単なる「素材不足」ではなく、この接続が次の実装課題。
+
+## stage20の有限実行結果
+
+[全60項目の結果](../manifests/stage20-catalog-20261101.json)。52変換・8原版の全項目へ順番に到達し、bank pending/player fault/trial fault/MAIN未消化ticketは各観測点で0。新規10曲は各20秒、他は各4秒再生した。
+
+発音要求18,587回、保護枠不足による通常allocatorへの1回限定fallbackは10回で、全て発音を回復し失敗は0。10回はNo.6（SS1）の観測区間で増えた。fallbackは音声枠不足時に既存音を奪う可能性があるため、全音の保持・音質合格とはしない。stage18の42曲走査でfallback0だった結果を新規曲へ一般化しない。
+
+## No.9専用処理の現行接続
+
+`menu53-matrix`/stage21はNo.9→SS10をさらに追加する別候補。専用行列の証明書、VH、sidecarを原本から再生成し、保存済みhashと一致した。原曲20秒も再生成し、旧検証のWAV SHA256 `b88f7723eee0f13bdf7600448650c63e67f428c777853e6f4cbf7302e06277c9` と完全一致した。
+
+[接続コード](../tools/rebuild_checked_dsp2.py)は、hash固定の従来計算器が保存済み専用計算器の厳密なprefixであること、実際にリンクするprofile/first/steady/groupファイルが証明書と一致することを確認する。immutableな`record10_profile`を使う場合だけ専用行列へ渡し、他は従来計算器へ渡す。player/voice/stateの構造、音声数、割込み、グローバルリバーブを増やしたり変更したりしない。
+
+[ホスト照合結果](../manifests/checked-dsp2-current-integration-20261101.json)。最初の演奏+5ループ、11,772発音（うち行列対象320）と6,036制御で、ALFO端点0/254を含む専用計算との一致と、別profileへの従来計算の一致をUBSan付きで確認した。原作側の時刻誤差・外部bus2入力なし等は元の条件付き証明の未証明前提として残り、これを実機等価性の証明にはしない。
+
+```sh
+python tools/test_rebuild_checked_dsp2.py --workspace "$WORKSPACE" \
+  --build "$PRIVATE/rebuild-stage21-core01" \
+  --out "$PRIVATE/stage21-matrix-host-test-new"
+```
+
+## No.12の転記訂正と対応の限界
+
+stage21で原版No.12を再撮影し、画面は「νガンダム」と確認した。以前の「Ｚガンダム」は転記誤りで、元の転記manifestを訂正した。SS同じメニュー位置の題名は「メインテーマ」であり、独自文字コード列も異なる。
+
+[原版No.12とSS3の比較](../manifests/no12-native-ss3-audio-20261101.json)では10秒区間の包絡相関0.9903に対しクロマ0.5827。包絡だけを根拠に同一曲とは認めない。同じ選曲位置という根拠と、同じ楽曲であるという根拠は別で、現段階ではNo.12のPS原版を保持している。
+
+## No.12を同じ選曲枠として試す独立候補
+
+stage21の53曲候補を保持したうえで、`menu54-version-pair`/stage22を別に作る。No.12はタイトルや旋律の同一性でなく、**両版の同じ選曲枠をSS側の曲へ置換する版差候補**としてPS3→SS3を明示する。原53枠の残り52タイトルと既存41ルートの一致が、このメニュー対応の根拠。νガンダムとメインテーマを同じ楽曲と認定するものではなく、54件目はこの区別をmanifestの`version_pair_not_composition_match`に保存する。
+
+これにより元53項目すべてと追加No.54がSS対象になる。ただし追加No.55〜60のPS原版は保持。元メニューの置換範囲と、全F曲・全場面の完成や聴感受入は同じ意味ではない。

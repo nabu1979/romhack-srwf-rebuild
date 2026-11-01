@@ -123,3 +123,9 @@ No.20冒頭のSPU左右volume4781は、元TL21の計算とゲーム指定master8
 stage18を[REDESIGN04_TRIAL01](../manifests/redesign04-trial01-drive.json)としてDriveへ配置した。全60項目の連続選曲で要求11822回、fallback0、割当失敗0、観測待ち・fault0。No.20/37は20秒、その他は4秒後の到達確認。No.37の連続選曲後tick21870も8層すべてliveだった。[状態](../manifests/no37-stage18-catalog-gates-20261101.json)／[同じSS区間の録音比較](../manifests/no37-stage18-catalog-audio-20261101.json)。戦闘デモ4時点で進行・表示速度100%と演奏待ち0を確認。通常campaignの受入とは分ける。
 
 発音診断の再現は `tools/inspect_f_voice_allocation.py --state <sav> --core <FCORE.bound.BIN> --build <build.json> --core-sha256 <hash> --build-sha256 <hash> --out <new.json>`。既存のコード窓とSPU schema検査を通した後、build symbolに対応するcounterだけを読む。原RAM・音源は公開出力しない。
+
+## No.20音声の補間切り分け（追記）
+
+[単体モデル](../tools/analyze_no20_voice_interpolation.py)で、SS16/sample22の有限PCM（8bit・15,743frames・ループなし）と実ADPCMを、観測済みpitch2048で比較した。末尾はゼロ延長し人工ループを作らず、EG/TL/音量/残響/伴奏を除いた条件。原PCMの線形補間に対しADPCM線形はRMS−0.00234dB、ADPCM+Gaussianは−0.52094dB。3〜8kHzは−0.91191dB、8〜16kHzは−6.47535dB。[入力hashと数値](../manifests/no20-voice-interpolation-20261101.json)。完全なSCSP/SPUエミュレーションや混合音の声量測定ではない。
+
+この結果だけでは本人の「とても小さい」を説明できず、音声の単独ゲイン増量・EQ・密度変更は採用しない。先の共通master由来約−3.12dBと、伴奏/残響/発音寿命の影響は分けて扱う。No.20の聴感問題を解決済みとはしない。

@@ -1,0 +1,99 @@
+{
+  "status": "ISOLATED_FINITE_SAMPLE_MODEL_NOT_MIXED_VOCAL_BALANCE",
+  "record": 16,
+  "sample": 22,
+  "source_frames": 15743,
+  "native_pitch": 2048,
+  "input_sha256": {
+    "bgm": "97730ba414106bc115bc431be096371562e403b5214b3334d44b2acd424b7131",
+    "instruments": "0e703a0c252860358eaf10f3815dba64b5754fad2f1ffea6b2e726a14368e262",
+    "adpcm": "5010c0a0a868f716fef416f6d8ca7e0b498aecc2fd2ce5c383e96e466d84e482",
+    "gaussian": "191fa485f6a4a72cfdf660432e09db192133d7c48bec5d5b9a6f70cd591a7df8"
+  },
+  "bands_hz": [
+    [
+      0,
+      200
+    ],
+    [
+      200,
+      1000
+    ],
+    [
+      1000,
+      3000
+    ],
+    [
+      3000,
+      8000
+    ],
+    [
+      8000,
+      16000
+    ]
+  ],
+  "rows": {
+    "source_pcm_linear": {
+      "rms": 8212.57615587641,
+      "peak": 32512.0,
+      "energy": [
+        1090696.648110757,
+        1339397.1818020928,
+        1700506.5667652064,
+        2813445.614891279,
+        111041.46692300425
+      ],
+      "rms_db_vs_source_linear": 0.0,
+      "bands_db_vs_source_linear": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "adpcm_linear": {
+      "rms": 8210.36463894783,
+      "peak": 32768.0,
+      "energy": [
+        1087953.8586206636,
+        1339166.385742886,
+        1706580.2221781444,
+        2804404.300605023,
+        113864.0491958116
+      ],
+      "rms_db_vs_source_linear": -0.0023392877476017654,
+      "bands_db_vs_source_linear": [
+        -0.010935016572883724,
+        -0.0007484119953027348,
+        0.01548394853644117,
+        -0.013979000339568098,
+        0.10901433553570371
+      ]
+    },
+    "adpcm_gaussian": {
+      "rms": 7734.504250685165,
+      "peak": 30230.0,
+      "energy": [
+        1078748.049056887,
+        1322815.1427049348,
+        1574970.0481710813,
+        2280590.5915079247,
+        25000.568194647298
+      ],
+      "rms_db_vs_source_linear": -0.5209385472633191,
+      "bands_db_vs_source_linear": [
+        -0.047839551881637785,
+        -0.05410223027574674,
+        -0.33306014312235016,
+        -0.9119119614817718,
+        -6.475353113220185
+      ]
+    }
+  },
+  "limits": [
+    "Zero extension, no artificial loop, whole one-shot plus terminal samples; no fitted gain.",
+    "Excludes envelope, TL, master gain, reverb and overlapping instruments.",
+    "Linear source interpolation and four-tap integer Gaussian model are not complete chip emulation."
+  ]
+}

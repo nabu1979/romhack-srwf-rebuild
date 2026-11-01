@@ -72,7 +72,7 @@ def main():
     profile = manifest["profile"]
     if profile not in profiles.PROFILES:
         raise ValueError("unknown diagnostic profile")
-    if profile in ("menu50-eon", "menu52-eon") and manifest.get("menu_report_sha256") != profiles.verify_menu_additions():
+    if profile in ("menu50-eon", "menu52-eon", "menu53-matrix", "menu54-version-pair") and manifest.get("menu_report_sha256") != profiles.verify_menu_additions():
         raise ValueError("menu title evidence mismatch")
     is_effect = profiles.uses_effect(profile)
     pairs = profiles.PROFILES[profile]
@@ -82,7 +82,7 @@ def main():
         raise ValueError("build records or candidate mapping differ from reviewed profile")
     if profile != "preview7" and manifest["phrase_report_sha256"] != profiles.PHRASE_REPORT_HASH:
         raise ValueError("phrase-evidence identity mismatch")
-    if profile in ("short38-eon", "short41-eon", "short42-eon", "menu50-eon", "menu52-eon"):
+    if profile in ("short38-eon", "short41-eon", "short42-eon", "menu50-eon", "menu52-eon", "menu53-matrix", "menu54-version-pair"):
         if args.short_report is None or digest(args.short_report.read_bytes()) != profiles.SHORT_REPORT_HASH or manifest["short_report_sha256"] != profiles.SHORT_REPORT_HASH:
             raise ValueError("short phrase report identity mismatch")
     core = (build / "FCORE.BIN").read_bytes()
@@ -101,7 +101,7 @@ def main():
         enable_experimental_43_hook_contract(loader)
 
     cache = candidate / "cache"
-    canonical_records = set(pairs.values()) - effects
+    canonical_records = set(pairs.values()) - effects - profiles.matrix_records(profile)
     banks = {record: ((cache / f"record-{record}/staged.vh").read_bytes(),
                       (cache / f"record-{record}/samples.adpcm").read_bytes())
              for record in canonical_records}
@@ -111,10 +111,17 @@ def main():
         effect_banks, effect_hash = profiles.effect_banks(args.effect_report.resolve(), candidate, profile)
         if effect_hash != manifest["effect_report_sha256"]:
             raise ValueError("effect report differs from core build")
-        expected_refused = sorted(profiles.REFUSED_RECORDS - effects)
+        expected_refused = sorted(profiles.REFUSED_RECORDS - effects - profiles.matrix_records(profile))
         if metadata["vab_refused_records"] != expected_refused:
             raise ValueError("diagnostic admission differs from effect profile")
         banks.update(effect_banks)
+    if profiles.matrix_records(profile):
+        from rebuild_checked_dsp2 import load as load_checked, HASHES
+        identity = manifest.get('checked_dsp2')
+        if not identity or identity['sha256'] != HASHES or 'slp2_values_effect' not in metadata['symbols']:
+            raise ValueError('checked DSP2 runtime identity missing')
+        _, checked_blobs, checked_sample = load_checked(workspace/identity['path'], workspace)
+        banks[10] = (checked_blobs['staged.vh'], checked_sample.read_bytes())
     original_archive = (private / "reconstruction-v5/mapping-inventory/inputs/ps-f/files/BGM.BIN").read_bytes()
     if manifest.get("asset_variant"):
         from rebuild_asset_variant import load as load_variant
