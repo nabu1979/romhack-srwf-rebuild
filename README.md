@@ -8,6 +8,8 @@ PS1版『スーパーロボット大戦F』『スーパーロボット大戦F完
 
 **最新試聴版：[REDESIGN05_TRIAL01（Drive）](https://drive.google.com/drive/folders/1Q-HtwdvwM7e8MzEnj9AC8JR0Y29QXxOn)**。54変換／6原版。元サウンドテスト53項目と追加No.54をSS化。No.12はPS「νガンダム」枠をSS「メインテーマ」へ置換する版差候補。[変更・検証範囲・残件](docs/F_REDESIGN05.md)／[識別情報](manifests/redesign05-trial01-drive.json)。全曲音質・全場面の完成ではない。
 
+**現在の主作業：戦闘スキップ実装。** REDESIGN05の変換済み曲は本人が暫定受入。未対応曲を残件として維持し、第3次の実装を参照してF固有の戦闘経路を接続する。[進捗](docs/F_BATTLE_SKIP.md)。
+
 ## 対象・入力・現在地
 
 - **改修対象**：PS1版『スーパーロボット大戦F』と『F完結編』。

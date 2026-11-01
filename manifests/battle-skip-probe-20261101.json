@@ -1,0 +1,194 @@
+{
+  "executable_sha256": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d",
+  "dispatch_tables": {
+    "main": "0x80127bc0",
+    "battle": "0x8012be0c",
+    "map_effect": "0x8012bf2c",
+    "condition": "0x8012c220"
+  },
+  "handlers": {
+    "0x80127de4": "0x800933ac",
+    "0x80127dc4": "0x800a9374",
+    "0x80127f00": "0x800c12a8",
+    "0x8012be1c": "0x800940d8",
+    "0x8012be20": "0x800957a8",
+    "0x8012c228": "0x800c1354"
+  },
+  "branch": {
+    "address": "0x80011b56",
+    "target": "0x80011b65",
+    "before": "f0000d00",
+    "after": "030e0000"
+  },
+  "calculation_script": "0x80011b50",
+  "commit_script": "0x80011be6",
+  "limits": [
+    "Table identity and local branch mechanics only; combat result semantics and display lifetime require runtime and further tracing."
+  ],
+  "status": "PRIVATE_DIAGNOSTIC_NOT_IMPLEMENTED_FEATURE",
+  "state_sha256": "4626251900d2bf0818fec88580200c8fbab8ad8d8a2a0c38a0b506d139c6c1a9",
+  "output_state_sha256": "d08e13bac0e873803afb722682e2c7ed3b45312e1059174cebdeb52f97640a6b",
+  "basis_core_sha256": "56a8134f27bbb2c5bae6e7ded02ef0e087824d7d1989f97fb94753e8fb177467",
+  "runtime_observations": [
+    {
+      "state_sha256": "27f7471a2fa6205c3a608d9aaede1915fc7565268a035474064d39927e519129",
+      "core_sha256": "56a8134f27bbb2c5bae6e7ded02ef0e087824d7d1989f97fb94753e8fb177467",
+      "build_sha256": "05349c75bf61351fb3fa97e62fb9c87c60e3da6c1c4de996f13e29e9a8f9f03f",
+      "player": {
+        "ticks": 68652,
+        "source_steps": 311147,
+        "at_sample": 50459220,
+        "source_fraction": 1140,
+        "event_budget": 64,
+        "record": 14,
+        "quality": 15,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 21434,
+        "fallbacks": 0,
+        "recovered": 0,
+        "failures": 0
+      },
+      "main_ticks": {
+        "posted": 68652,
+        "taken": 68652,
+        "pending": 0,
+        "max_pending_since_boot": 1818
+      },
+      "limits": [
+        "Allocation counters are cumulative across songs, not a count of lost held notes.",
+        "A bounded fallback may steal a held voice at full capacity; zero faults is not fidelity acceptance."
+      ],
+      "tag": "probe3",
+      "frame_sha256": "665c6be67b64c41d99308c35833b98dd23f2f66e396db230b72521a8c6173282"
+    },
+    {
+      "state_sha256": "99842caf0f22c3e5437dcc97b4fc8ac46e1a28e2adad5f6e51b9f509998b7aef",
+      "core_sha256": "56a8134f27bbb2c5bae6e7ded02ef0e087824d7d1989f97fb94753e8fb177467",
+      "build_sha256": "05349c75bf61351fb3fa97e62fb9c87c60e3da6c1c4de996f13e29e9a8f9f03f",
+      "player": {
+        "ticks": 69190,
+        "source_steps": 315640,
+        "at_sample": 50854650,
+        "source_fraction": 3900,
+        "event_budget": 64,
+        "record": 14,
+        "quality": 15,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 21903,
+        "fallbacks": 0,
+        "recovered": 0,
+        "failures": 0
+      },
+      "main_ticks": {
+        "posted": 69191,
+        "taken": 69190,
+        "pending": 1,
+        "max_pending_since_boot": 1818
+      },
+      "limits": [
+        "Allocation counters are cumulative across songs, not a count of lost held notes.",
+        "A bounded fallback may steal a held voice at full capacity; zero faults is not fidelity acceptance."
+      ],
+      "tag": "probe11",
+      "frame_sha256": "d399ebfba48a4fcf837b8c9a05bc210140e294937e657afdb6006009d2aacef4"
+    },
+    {
+      "state_sha256": "3a044f6e4cd3250f6c49ed1cc0085bf35ee77626c6b2f3770069d908c327cd36",
+      "core_sha256": "56a8134f27bbb2c5bae6e7ded02ef0e087824d7d1989f97fb94753e8fb177467",
+      "build_sha256": "05349c75bf61351fb3fa97e62fb9c87c60e3da6c1c4de996f13e29e9a8f9f03f",
+      "player": {
+        "ticks": 69211,
+        "source_steps": 315816,
+        "at_sample": 50870085,
+        "source_fraction": 720,
+        "event_budget": 64,
+        "record": 14,
+        "quality": 15,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 21918,
+        "fallbacks": 0,
+        "recovered": 0,
+        "failures": 0
+      },
+      "main_ticks": {
+        "posted": 69211,
+        "taken": 69211,
+        "pending": 0,
+        "max_pending_since_boot": 1818
+      },
+      "limits": [
+        "Allocation counters are cumulative across songs, not a count of lost held notes.",
+        "A bounded fallback may steal a held voice at full capacity; zero faults is not fidelity acceptance."
+      ],
+      "tag": "control11",
+      "frame_sha256": "4671156ce4a360abbc579160e6018209027a96f2abf3f241713a737995ac3170"
+    },
+    {
+      "state_sha256": "6517971510b5be1c86aeb340cbdb34392fbe1e6d3215ecc6994a89f57c006098",
+      "core_sha256": "56a8134f27bbb2c5bae6e7ded02ef0e087824d7d1989f97fb94753e8fb177467",
+      "build_sha256": "05349c75bf61351fb3fa97e62fb9c87c60e3da6c1c4de996f13e29e9a8f9f03f",
+      "player": {
+        "ticks": 71366,
+        "source_steps": 333815,
+        "at_sample": 52454010,
+        "source_fraction": 1500,
+        "event_budget": 64,
+        "record": 14,
+        "quality": 15,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "allocation": {
+        "calls": 23961,
+        "fallbacks": 0,
+        "recovered": 0,
+        "failures": 0
+      },
+      "main_ticks": {
+        "posted": 71366,
+        "taken": 71366,
+        "pending": 0,
+        "max_pending_since_boot": 1818
+      },
+      "limits": [
+        "Allocation counters are cumulative across songs, not a count of lost held notes.",
+        "A bounded fallback may steal a held voice at full capacity; zero faults is not fidelity acceptance."
+      ],
+      "tag": "control46",
+      "frame_sha256": "51d7de8d91d723ee8ebec68a3d1d0f83d3f95029755584eedc36eea5dcc1252d"
+    }
+  ],
+  "runtime_result": {
+    "input": "Same identified enemy reaction prompt, Circle confirm; prototype forces bypass, no Square hook",
+    "prototype_11_seconds": "Next enemy ダブラスM2 prompt, ボスボロット HP2093/3500, EN80/80, morale102",
+    "control_11_seconds": "Original Garada K7 animation still running",
+    "control_46_seconds": "Same next enemy prompt and visible HP/EN/morale as prototype",
+    "limits": [
+      "Times are scripted wall-clock waits including save overhead, not measured per-frame latency.",
+      "Visible result agreement does not establish all raw units, ammo, rewards, RNG calls, kill/event behavior or exact-once commit.",
+      "Initial probe launch stayed in emulator library-path warning; discarded. Corrected launch reached gameplay. Emulator shutdown needed forced cleanup after saved observations; not a game freeze.",
+      "No new distribution CHD; original accepted REDESIGN05 unchanged."
+    ]
+  }
+}
