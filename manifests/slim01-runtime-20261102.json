@@ -1,0 +1,544 @@
+{
+  "schema": "srwf-f-slim01-runtime-v1",
+  "conditions": {
+    "emulator": "normal DuckStation",
+    "ram_mib": 8,
+    "cpu_percent": 100,
+    "old_state_used": false,
+    "entry": "cold boot -> title -> options -> SoundSelect"
+  },
+  "core_sha256": "14c3d301597c7e71e57f935e3c53c1770085ca2596ea5f841802cd7f44288509",
+  "raw_sha256": "6571563d8c558bdb673032fa503262dcb13767a007316fb73acd27e76b1d940d",
+  "rows": [
+    {
+      "tag": "slim01-track01",
+      "state_sha256": "80f839205b421210fd4c95bba653d98f14d1ff5a230e6128c23ddfcd791ac285",
+      "code_ranges_match": true,
+      "native_hooks_match": true,
+      "music": {
+        "ticks": 14560,
+        "source_steps": 115871,
+        "at_sample": 10701600,
+        "source_fraction": 420,
+        "event_budget": 64,
+        "record": 49,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 13957,
+        "polls": 0,
+        "free_calls": 4,
+        "completed": 4,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 7,
+        "vsync": 14689,
+        "read_started": 14323,
+        "load_slot_state": 138
+      },
+      "audible_voices": 17,
+      "native_master_volume": null
+    },
+    {
+      "tag": "slim01-track02",
+      "state_sha256": "238289fc4c1d54e64e4f87d11b7968d68ec2764139c62a452d38d9e4ecfd8faa",
+      "code_ranges_match": true,
+      "native_hooks_match": true,
+      "music": {
+        "ticks": 17979,
+        "source_steps": 144385,
+        "at_sample": 13214565,
+        "source_fraction": 3900,
+        "event_budget": 64,
+        "record": 53,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 17373,
+        "polls": 0,
+        "free_calls": 5,
+        "completed": 5,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 0,
+        "vsync": 18108,
+        "read_started": 17713,
+        "load_slot_state": 138
+      },
+      "audible_voices": 18,
+      "native_master_volume": null
+    },
+    {
+      "tag": "slim01-track03",
+      "state_sha256": "31b37fd1ed85588704a75f6390f54402fe828884b219404fb3b3bdd27cdc666e",
+      "code_ranges_match": true,
+      "native_hooks_match": true,
+      "music": {
+        "ticks": 18643,
+        "source_steps": 149889,
+        "at_sample": 13702605,
+        "source_fraction": 4680,
+        "event_budget": 64,
+        "record": 50,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 18035,
+        "polls": 0,
+        "free_calls": 6,
+        "completed": 6,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 1,
+        "vsync": 18772,
+        "read_started": 18377,
+        "load_slot_state": 138
+      },
+      "audible_voices": 9,
+      "native_master_volume": null
+    },
+    {
+      "tag": "slim01-track04",
+      "state_sha256": "c96e867d202366b173a56232cb9829dcdf8c806f51456c76f5918ee6b5b4413f",
+      "code_ranges_match": true,
+      "native_hooks_match": true,
+      "music": {
+        "ticks": 19307,
+        "source_steps": 155394,
+        "at_sample": 14190645,
+        "source_fraction": 180,
+        "event_budget": 64,
+        "record": 57,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 18697,
+        "polls": 0,
+        "free_calls": 7,
+        "completed": 7,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 2,
+        "vsync": 19436,
+        "read_started": 19043,
+        "load_slot_state": 138
+      },
+      "audible_voices": 14,
+      "native_master_volume": null
+    },
+    {
+      "tag": "slim01-track10",
+      "state_sha256": "0a7b89d80094f7ada25c2f0a3054dec0140f66294e9891f46c77507f5923c6b8",
+      "code_ranges_match": true,
+      "native_hooks_match": true,
+      "music": {
+        "ticks": 22594,
+        "source_steps": 182789,
+        "at_sample": 16606590,
+        "source_fraction": 2580,
+        "event_budget": 64,
+        "record": 5,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 21980,
+        "polls": 0,
+        "free_calls": 8,
+        "completed": 8,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 3,
+        "vsync": 22723,
+        "read_started": 22334,
+        "load_slot_state": 138
+      },
+      "audible_voices": 13,
+      "native_master_volume": null
+    },
+    {
+      "tag": "slim01-track20",
+      "state_sha256": "4bdf2225a089cb02d1b97efa5743c845b51b567d9413de6361ade43390f9c1eb",
+      "code_ranges_match": true,
+      "native_hooks_match": true,
+      "music": {
+        "ticks": 23622,
+        "source_steps": 191333,
+        "at_sample": 17362170,
+        "source_fraction": 4560,
+        "event_budget": 64,
+        "record": 16,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 23005,
+        "polls": 0,
+        "free_calls": 9,
+        "completed": 9,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 4,
+        "vsync": 23751,
+        "read_started": 23360,
+        "load_slot_state": 138
+      },
+      "audible_voices": 8,
+      "native_master_volume": null
+    },
+    {
+      "tag": "slim01-track37",
+      "state_sha256": "1c4049435e2cd656d6c06b5f9e94e8feb0e058713f9c19732c5e44c3019dd4fa",
+      "code_ranges_match": true,
+      "native_hooks_match": true,
+      "music": {
+        "ticks": 25760,
+        "source_steps": 209149,
+        "at_sample": 18933600,
+        "source_fraction": 1380,
+        "event_budget": 64,
+        "record": 36,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 25140,
+        "polls": 0,
+        "free_calls": 10,
+        "completed": 10,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 5,
+        "vsync": 25889,
+        "read_started": 25497,
+        "load_slot_state": 138
+      },
+      "audible_voices": 18,
+      "native_master_volume": null
+    },
+    {
+      "tag": "slim01-track56",
+      "state_sha256": "e9db26ddef06a3b190ff717cbaa3555cba28da8a5da02a10c4bce35427ad3bd8",
+      "code_ranges_match": true,
+      "native_hooks_match": true,
+      "music": {
+        "ticks": 27149,
+        "source_steps": 220692,
+        "at_sample": 19954515,
+        "source_fraction": 540,
+        "event_budget": 64,
+        "record": 61,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 26525,
+        "polls": 0,
+        "free_calls": 11,
+        "completed": 11,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 6,
+        "vsync": 27278,
+        "read_started": 26887,
+        "load_slot_state": 138
+      },
+      "audible_voices": 4,
+      "native_master_volume": null
+    },
+    {
+      "tag": "slim01-native57",
+      "state_sha256": "ba38f7a0744975757c5e04d78c359aaa1875fcdcde41266fcf1828aba02d7dd7",
+      "code_ranges_match": true,
+      "native_hooks_match": true,
+      "music": {
+        "ticks": 27632,
+        "source_steps": 223949,
+        "at_sample": 20309520,
+        "source_fraction": 2580,
+        "event_budget": 64,
+        "record": 61,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 0,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 26917,
+        "polls": 0,
+        "free_calls": 12,
+        "completed": 12,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 7,
+        "vsync": 27761,
+        "read_started": 27545,
+        "load_slot_state": 138
+      },
+      "audible_voices": 1,
+      "native_master_volume": null
+    },
+    {
+      "tag": "slim01-native-end",
+      "state_sha256": "8cfa18fc047f5e05cad11e4b3e6993397ffca8046a333ffb848e85885d337479",
+      "code_ranges_match": true,
+      "native_hooks_match": true,
+      "music": {
+        "ticks": 28171,
+        "source_steps": 223949,
+        "at_sample": 20705685,
+        "source_fraction": 2580,
+        "event_budget": 64,
+        "record": 61,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 0,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 26917,
+        "polls": 0,
+        "free_calls": 12,
+        "completed": 12,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 7,
+        "vsync": 28300,
+        "read_started": 27545,
+        "load_slot_state": 138
+      },
+      "audible_voices": 0,
+      "native_master_volume": null
+    },
+    {
+      "tag": "slim01-back56",
+      "state_sha256": "cb45ac92edd747efe59e1a73cbba716d1476185cde1325641867c1b1fea27b67",
+      "code_ranges_match": true,
+      "native_hooks_match": true,
+      "music": {
+        "ticks": 28752,
+        "source_steps": 226179,
+        "at_sample": 21132720,
+        "source_fraction": 2880,
+        "event_budget": 64,
+        "record": 61,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 27184,
+        "polls": 0,
+        "free_calls": 12,
+        "completed": 12,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 0,
+        "vsync": 28881,
+        "read_started": 28487,
+        "load_slot_state": 138
+      },
+      "audible_voices": 6,
+      "native_master_volume": null
+    },
+    {
+      "tag": "slim01-stop",
+      "state_sha256": "16f0ab9c4d9301160604d8652dbce3433981c655764c634848d65deff01d49c1",
+      "code_ranges_match": true,
+      "native_hooks_match": true,
+      "music": {
+        "ticks": 29074,
+        "source_steps": 228868,
+        "at_sample": 21369390,
+        "source_fraction": 5160,
+        "event_budget": 64,
+        "record": 61,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 27506,
+        "polls": 0,
+        "free_calls": 12,
+        "completed": 12,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 0,
+        "vsync": 29203,
+        "read_started": 28487,
+        "load_slot_state": 138
+      },
+      "audible_voices": 0,
+      "native_master_volume": [
+        0,
+        0
+      ]
+    },
+    {
+      "tag": "slim01-resume",
+      "state_sha256": "d71713942d8f75c5e5bfbae7bc21b005776abaf43fd5523dd61cc63ecbe68a50",
+      "code_ranges_match": true,
+      "native_hooks_match": true,
+      "music": {
+        "ticks": 29575,
+        "source_steps": 233011,
+        "at_sample": 21737625,
+        "source_fraction": 3720,
+        "event_budget": 64,
+        "record": 61,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 28004,
+        "polls": 0,
+        "free_calls": 13,
+        "completed": 13,
+        "faults": 0,
+        "producer_fault": 0
+      },
+      "native": {
+        "queue_count": 0,
+        "load_stage": 0,
+        "bgm_state": 129,
+        "load_handle": 1,
+        "vsync": 29704,
+        "read_started": 29309,
+        "load_slot_state": 138
+      },
+      "audible_voices": 6,
+      "native_master_volume": [
+        127,
+        127
+      ]
+    }
+  ],
+  "limits": [
+    "Finite snapshots, not continuous audio, listening acceptance or campaign coverage.",
+    "No speed improvement or reduced real-world failure rate measured."
+  ]
+}

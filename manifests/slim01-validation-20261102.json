@@ -1,0 +1,170 @@
+{
+  "schema": "srwf-f-slim01-validation-v1",
+  "baseline": "SRWF_F_SS_MUSIC57_TRIAL01",
+  "candidate": "SRWF_F_SS_SLIM01_TRIAL01",
+  "source_changes": [
+    {
+      "name": "common_entry.c",
+      "before_sha256": "c6617676789b16a397680d846477f0e8b3f735f63cf87015051cfea2454f18c5",
+      "after_sha256": "e08377d25bb37a26a4749eca69a28f093e119c1de18bd358961cdbf977f0f7c1"
+    },
+    {
+      "name": "common_player_v2.c",
+      "before_sha256": "f62671e0cf0ceabcd325da9c20fecee16852325b188ffe8cf5d3655109ca5098",
+      "after_sha256": "ccdd49d7b30fa6288e375cd67b92d45104c6e426474cd2a35671683c92e3dba8"
+    },
+    {
+      "name": "layer_player.c",
+      "before_sha256": "8e6752f9491746a48e3133ca55f490b18eecbbc03e995aae38582e5e5c3ac920",
+      "after_sha256": "6af6b4490d8b05ddf4c7613ae7a6e9420ff06a1243a34ee88181da71212c1ebc"
+    },
+    {
+      "name": "resident_bank.c",
+      "before_sha256": "bf3cbb66cb254b867c6cf690a774ccdc10f40722306d367aa14ffd0ba277acb7",
+      "after_sha256": "96931fcb86cbd8dc6b4655acb45eeb60d4a75a80c911d9bcd05c768f4e00d127"
+    }
+  ],
+  "old_core_sha256": "d1b3807ddc5eece80d33561699f47e957c846ab0efb9af887061945f009fab48",
+  "new_core_sha256": "0ebece0170fbfb2b4711d3f4c0ba387bb6835ea4abb4f3068bd9aff091400b83",
+  "combined_core_sha256": "14c3d301597c7e71e57f935e3c53c1770085ca2596ea5f841802cd7f44288509",
+  "code_bytes": {
+    "before": 114176,
+    "after": 111680,
+    "reduction": 2496
+  },
+  "bss_bytes": 117136,
+  "removed_symbols": [
+    "lp_start",
+    "lp_start_resident",
+    "lp_step",
+    "legacy_start",
+    "legacy_step",
+    "legacy_stop"
+  ],
+  "catalog_entries": 56,
+  "soundselect_items": 57,
+  "full_catalog_integrity_checks_retained": true,
+  "native_seq_vab_retained": true,
+  "host": {
+    "status": "PASS",
+    "cases": 17,
+    "identical_v2_stop_receipts": true,
+    "rejects_foreign_selection_before_callbacks": true,
+    "ubsan": true,
+    "old_core_sha256": "d1b3807ddc5eece80d33561699f47e957c846ab0efb9af887061945f009fab48",
+    "new_core_sha256": "0ebece0170fbfb2b4711d3f4c0ba387bb6835ea4abb4f3068bd9aff091400b83",
+    "gates": {
+      "old": [
+        [
+          2149653784,
+          201867729,
+          "f_card_music_step"
+        ],
+        [
+          2149653468,
+          201879268,
+          "f_song_tick_take"
+        ],
+        [
+          2149650900,
+          201867236,
+          "f_song_set_bound"
+        ]
+      ],
+      "new": [
+        [
+          2149651288,
+          201867117,
+          "f_card_music_step"
+        ],
+        [
+          2149650972,
+          201878644,
+          "f_song_tick_take"
+        ],
+        [
+          2149648404,
+          201866624,
+          "f_song_set_bound"
+        ]
+      ]
+    },
+    "receipts": [
+      "0 0 1234 0 0 1 1 0",
+      "1 -4 1 1 1 0 0 1",
+      "2 -4 1234 0 0 1 1 1",
+      "3 -4 12 1 0 1 0 0",
+      "4 -4 12 1 0 1 0 0",
+      "5 -4 12 1 0 1 0 0",
+      "6 -4 12 1 0 1 0 0",
+      "7 -4 12 1 0 1 0 0",
+      "8 -4 12 1 0 1 0 0",
+      "9 -4 123 1 0 1 1 1",
+      "10 -4 1234 1 0 1 1 1",
+      "11 0 234 0 0 1 1 0",
+      "12 0 134 0 0 1 1 0",
+      "13 -3 0 1 1 0 0 0",
+      "14 -3 0 0 1 0 0 0",
+      "15 0 1234 0 0 1 1 0",
+      "16 -4 1234 0 0 1 1 1"
+    ],
+    "limits": [
+      "Synthetic native stop receipts; no game/audio assertion."
+    ]
+  },
+  "all_media_assets_unchanged": true,
+  "bgm_archive_sha256": "549da169267f1e9744603a75923df4b92f9033236d372d41fad92a1e715e9a87",
+  "resident_call_gates": [
+    [
+      2149651288,
+      201867117,
+      202833920
+    ],
+    [
+      2149650972,
+      201878644,
+      202833983
+    ],
+    [
+      2149648404,
+      201866624,
+      202833950
+    ]
+  ],
+  "scalar_hooks": 58,
+  "additional_tests": [
+    "Three battle-skip/GP/native-preimage tests",
+    "UBSan main-yield/prologue/fastmem host fixtures",
+    "13 verified cold-boot/UI snapshots in slim01-runtime-20261102.json"
+  ],
+  "generator_sha256": {
+    "tools/build_rebuild_stage1.py": "5b428fffe3bc609a32e2abeaf0f58cb3d6f79eb243054a1eabf1ff241a2a208a",
+    "driver/rebuild/emit_prepared_clocks.c": "8dfe12fbd3f4926e305d2084912415d3f23180e94de1dc6a57c80ea1fcaffd2e",
+    "tools/rebuild_async_bank.py": "77e61277c62b40d1314299054090a776ea30cab50ee7350ef977cb15cc51fe53",
+    "tools/rebuild_async_rr0.py": "63e187dd9733e80bcb8a9ed75f143aa117c88b9380c39805635ea844e60bc40c",
+    "tools/rebuild_fade.py": "c075217b443b5630edd8c37afbddfe5f8a7ab29812dc87499cc55a18980f3a38",
+    "tools/rebuild_voice_single.py": "62fd3c4d1b0c32bf3eff146457142415b2565aeace15bcd6c1554e0825cb7cef",
+    "tools/rebuild_voice_index.py": "5537d7b3ee7266699398e77ca3a89ffa5809729d2c598e10ad9a9c40a36fa691",
+    "tools/rebuild_main_ticks.py": "ac2d8810e9d1759ed0b13da8000b8c43a877373a5bfd9202a8021cd3bfd5d762",
+    "tools/rebuild_pending_keyon.py": "778be9cd80b5dc7bd081f5a8a5d78af5882144288b535ff5db2e14033dbb5890",
+    "tools/rebuild_asset_variant.py": "1814389a8b058592e9c115270837ba2f920755563ac5fa8cdbef0d57f8c96c95",
+    "tools/rebuild_checked_dsp2.py": "c96fd6545d84816b975e55f04391c6fc731bd26f834551c542b0ba3209a800a4",
+    "tools/rebuild_f_v2_only.py": "e09730f1ad6af77d74dbcf916c134af7a1a602f7caf8224948e33acc08a8e8c6"
+  },
+  "public_source_sha256": {
+    "tools/assemble_f_slim_candidate.py": "246c6d81d649cc8a1cad3629be3d30233f13cde4e1a4011326d244e813863e69",
+    "tools/f_resident_binding.py": "ccbb9dc888c5c1c6927c1c52787c484f6aabbaf114bea8bfad589d9d9daaf8dc",
+    "tools/build_f_skip_input_probe.py": "3a2689bde3e63e58bddb684994431c4d134b2480139cd0b3402ed0c01cfb9459",
+    "tools/verify_f_slim_runtime.py": "6ec2a04ec069f170030b5ef2af9b13c35e424231fccee460e4e2df78917919eb",
+    "tools/test_f_v2_only.py": "dd5c323b96c5bf497fe22d57554163df11acdb00da909829e4238700078c422f",
+    "driver/rebuild/test_f_v2_only.c": "8cbce83e959981a23821c7f60dd3c51cb2494fcb5168aca4ba43dfe0f510367f",
+    "driver/skip/f_bgm_binding.h": "cc6c96f78499a8e695f61fa4248c62a77a9d90fde06434bfc3347c58d9454e4d",
+    "driver/skip/f_skip_probe.c": "a4df839a7d092256f8ba41d927c9e574e60bc5474151c32b7ed47a2fcac45972",
+    "driver/skip/f_main_yield.c": "cbcd47a384a209657d3e918987dd104dbf21d2f12fdd71663ce365c7f9964b36"
+  },
+  "limits": [
+    "Unused prototype player removal and earlier invalid-selection rejection; no newly discovered normal-play bug claimed.",
+    "No measured speedup or reduced observed failure rate.",
+    "No new full campaign or Android listening acceptance."
+  ]
+}

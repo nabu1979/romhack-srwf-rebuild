@@ -57,12 +57,12 @@ def main():
     if a.bgm_build:
         bgm=json.loads((a.bgm_build/'build.json').read_text())
         wanted=bgm['resident_sha256']
-        if wanted not in ('1ba616e5da8040c678c68a17fc86ed40d58f9f00bb116cd87f76d00144e90598', 'd1b3807ddc5eece80d33561699f47e957c846ab0efb9af887061945f009fab48'):
+        if wanted not in ('1ba616e5da8040c678c68a17fc86ed40d58f9f00bb116cd87f76d00144e90598', 'd1b3807ddc5eece80d33561699f47e957c846ab0efb9af887061945f009fab48', '0ebece0170fbfb2b4711d3f4c0ba387bb6835ea4abb4f3068bd9aff091400b83'):
             raise ValueError('reviewed extra-cue BGM build required')
         if bgm['resident_sha256']!=wanted or hashlib.sha256((a.bgm_build/'FCORE.BIN').read_bytes()).hexdigest()!=wanted:
             raise ValueError('reviewed stage23/24 BGM identity required')
-        for name,address in [('srwf_layer_tick_dispatch',0x80210744),('lpr_set_bound',0x8020ff90),('f_native_enter',0x80211e80),('f_native_leave',0x80211eb0),('srwf_main_tick_drain',0x80211b68)]:
-            if bgm['symbols'][name]!=address:raise ValueError('BGM code ABI moved: '+name)
+        from f_resident_binding import FUNCTIONS
+        FLAGS += [f'-D{macro}={bgm["symbols"][name]}u' for macro,name in FUNCTIONS.items()]
         if 0x80200000+bgm['resident_bytes']>base or any(end>base for _,end in bgm['zero_ranges']):
             raise ValueError('BGM image/BSS overlaps skip component')
         bgm_binding=dict(core_sha256=wanted,status=bgm['symbols']['status'],main_ticks=bgm['symbols']['srwf_main_ticks'])
@@ -150,6 +150,15 @@ def main():
     for address,old,new in resident_patches:
         if struct.unpack_from('<I',data,start+(address&0x7fffff))[0]!=old:raise ValueError('REDESIGN05 score call preimage')
         struct.pack_into('<I',data,start+(address&0x7fffff),new)
+    if a.bgm_build:
+        # The historical input state supplies only MAP assets/native preimages.
+        # No state is emitted for this mode. Bind live calls to the new ELF.
+        from f_resident_binding import call_gates
+        gates=call_gates(a.bgm_build,bgm,(a.bgm_build/'FCORE.BIN').read_bytes())
+        if a.fresh_ticks:gates[1]=(*gates[1][:2],'f_fresh_tick_take')
+        if not (a.song_clock or a.fresh_ticks):gates=gates[:1]
+        elif not a.song_clock:gates=gates[:2]
+        resident_patches=[(address,before,0x0c000000|((symbols[name]>>2)&0x03ffffff)) for address,before,name in gates]
     portrait_patches=[]
     if a.portrait_reuse:
         portrait_patches=[(0x80073150,0x27bdffc8,0x08000000|((symbols['f_portrait_request']>>2)&0x03ffffff)),

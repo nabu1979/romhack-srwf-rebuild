@@ -25,6 +25,7 @@ def main():
  ap.add_argument('--single-voice',action='store_true')
  ap.add_argument('--voice-index',action='store_true')
  ap.add_argument('--main-ticks',action='store_true')
+ ap.add_argument('--f-v2-only',action='store_true',help='remove unused prototype player; retain native SEQ and all V2 lifetime checks')
  ap.add_argument('--asset-variant',type=Path,help='explicit private sample-density diagnostic manifest')
  ap.add_argument('--protect-pending-keyon',action='store_true')
  ap.add_argument('--protect-active-keyon',action='store_true')
@@ -163,6 +164,10 @@ void srwf_retiring_release(unsigned b,unsigned v){
   changed['common_entry.c']=pending_keyon(changed.get('common_entry.c',source('common_entry.c')),active=a.protect_active_keyon)
   for name in ('pending_keyon.c','pending_keyon.h'):(srcdir/name).write_bytes((repo/'driver/rebuild'/name).read_bytes())
  elif a.protect_active_keyon:raise ValueError('--protect-active-keyon requires --protect-pending-keyon')
+ if a.f_v2_only:
+  if not a.compile_prepared:raise ValueError('--f-v2-only requires prepared V2 clocks')
+  from rebuild_f_v2_only import generate as f_v2_only
+  changed.update(f_v2_only(lambda name:changed[name] if name in changed else source(name)))
  for name,s in changed.items():(srcdir/name).write_text(s)
  sources=[srcdir/p.name if p.name in changed else p for p in originals]+[srcdir/'source_batch.c']
  if a.fast_stop:sources.append(srcdir/'fast_stop.c')
@@ -214,6 +219,7 @@ void srwf_retiring_release(unsigned b,unsigned v){
  if a.protect_pending_keyon:stage+='-pending-keyon'
  if a.protect_active_keyon:stage+='-active-keyon'
  if a.checked_dsp2:stage+='-checked-dsp2'
+ if a.f_v2_only:stage+='-f-v2-only'
  report['stage']=stage
  report['generated_header_sha256']={p.name:sha(p) for p in sorted(srcdir.glob('*.h'))}
  report['generator_sha256']={str(p.relative_to(repo)):sha(p) for p in [Path(__file__).resolve(),repo/'driver/rebuild/emit_prepared_clocks.c',repo/'tools/rebuild_async_bank.py',repo/'tools/rebuild_async_rr0.py',repo/'tools/rebuild_fade.py']}
@@ -223,6 +229,11 @@ void srwf_retiring_release(unsigned b,unsigned v){
  if a.protect_pending_keyon:report['generator_sha256']['tools/rebuild_pending_keyon.py']=sha(repo/'tools/rebuild_pending_keyon.py')
  if variant:report['generator_sha256']['tools/rebuild_asset_variant.py']=sha(repo/'tools/rebuild_asset_variant.py')
  if a.checked_dsp2:report['generator_sha256']['tools/rebuild_checked_dsp2.py']=sha(repo/'tools/rebuild_checked_dsp2.py')
+ if a.f_v2_only:
+  report['generator_sha256']['tools/rebuild_f_v2_only.py']=sha(repo/'tools/rebuild_f_v2_only.py')
+  removed=('lp_start','lp_start_resident','lp_step','legacy_start','legacy_step','legacy_stop')
+  if any(name in symbols for name in removed):raise ValueError('prototype player survived F-only link')
+  report['f_v2_only']=dict(removed_symbols=list(removed),native_seq_retained=True,integrity_checks_retained=True)
  if a.bounded_queue:report['limits'][0]='Retained bank blocks BGM queue for at most 120 MAIN frames, then native failure path may consume request; no unsafe free or automatic retry.'
  elif a.async_rr0:report['limits'][0]='Generic and record9 observers are asynchronous; old MAIN queue gate remains pending migration.'
  elif a.async_bank:report['limits'][0]='Generic bank observer is asynchronous; record9 adapter and old MAIN gate remain pending migration.'

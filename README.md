@@ -1,6 +1,6 @@
 # スーパーロボット大戦F・F完結編（PS1）改修
 
-最新追加：[MUSIC57_TRIAL01](docs/F_TITLE_FANFARE_20261102.md)。タイトル直前の短い音をSS音声ID0x7f00から移植し、サウンドテストNo.57（068）へ追加。使用未確認の旧No.56は本人指示で対象外とし、[演奏処理の整理候補](docs/F_AUDIO_SLIMMING_20261102.md)を確認。
+最新試験版：[SLIM01_TRIAL01（Drive）](https://drive.google.com/drive/folders/1BFEWVfzBweSpdVVY4tKMzQbZUIJUWKP7)。MUSIC57の全素材・57項目を維持し、使っていない初期試作playerを除外。停止・fade・音源解放・時計処理の対策は維持。[変更と検証](docs/F_AUDIO_SLIMMING_20261102.md)／[配布情報](manifests/slim01-trial01-drive.json)。速度向上や不具合発生率低下を実測した版ではない。
 
 PS1版『スーパーロボット大戦F』『スーパーロボット大戦F完結編』の戦闘操作を快適にする改修。主機能は**マップ上で戦闘結果を表示する戦闘スキップ**。併せて、セガサターン（SS）版BGMをPS1版ゲーム内で再生する技術を検証する。
 
@@ -10,7 +10,9 @@ PS1版『スーパーロボット大戦F』『スーパーロボット大戦F完
 
 **BGM素材の基準版：[REDESIGN05_TRIAL01（Drive）](https://drive.google.com/drive/folders/1Q-HtwdvwM7e8MzEnj9AC8JR0Y29QXxOn)**。54変換／6原版。元サウンドテスト53項目と追加No.54をSS化。No.12はPS「νガンダム」枠をSS「メインテーマ」へ置換する版差候補。[変更・検証範囲・残件](docs/F_REDESIGN05.md)／[識別情報](manifests/redesign05-trial01-drive.json)。全曲音質・全場面の完成ではない。
 
-**最新試験版：[MUSIC56_TRIAL02（Drive）](https://drive.google.com/drive/folders/1ZA8z9tUVSR6cqyhgji82cVMo7lc3ONMT)**。本人指示によりサウンドテストから未変換曲を外し、変換済み56項目を表示する。旧No.59は新No.56。[変更と確認](docs/F_SOUNDSELECT_FILTER_20261102.md)／[配布情報](manifests/music56-trial02-drive.json)。No.60のSS側音源の特定・移植は残る。
+**素材の現行基準：[MUSIC57_TRIAL01（Drive）](https://drive.google.com/drive/folders/1TWY7hr6HX8RY_xyGedg0FBvxlHjWutoL)**。56独自BGMに、SS音声ID0x7f00のタイトル直前ファンファーレを追加。新No.57（068）。[対応根拠と検証](docs/F_TITLE_FANFARE_20261102.md)。本編未使用の旧No.57/58と使用未確認の旧No.56は本人指示で対象外。
+
+**過去版：[MUSIC56_TRIAL02（Drive）](https://drive.google.com/drive/folders/1ZA8z9tUVSR6cqyhgji82cVMo7lc3ONMT)**。本人指示によりサウンドテストから未変換曲を外し、変換済み56項目を表示する。旧No.59は新No.56。[変更と確認](docs/F_SOUNDSELECT_FILTER_20261102.md)／[配布情報](manifests/music56-trial02-drive.json)。当時残っていたNo.60は後続のMUSIC57で対応済み。
 
 **前試験版：[MUSIC56_TRIAL01（Drive）](https://drive.google.com/drive/folders/1EfTkJBvoAswoN-xJoQ4VZrhw0-Ag5KgW)**。06の実装に起動曲No.55と武器演出用No.59を追加した56変換／4原版。通常起動・曲切替・ゲーム内セーブからのマップ再開を有限確認。[対応根拠・残件](docs/F_EXTRA_CUES_20261102.md)／[実行記録](manifests/music56-runtime-20261102.json)。全項目対応の完了ではない。新CHDを通常起動し、旧版のステートは流用しない。
 

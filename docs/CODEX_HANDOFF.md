@@ -1,6 +1,8 @@
 # Codex 引継ぎ：F SS版BGM移植・Preview08
 
-**最新入口：2026-11-02 [BATTLE_SKIP06_TRIAL01](F_BATTLE_SKIP06.md)**。本人は05で既知症状の改善を確認し、武器選択画面の崩れを追加報告。添付ステートと同じ戦闘前状態の比較で、スキップ表示のPOLY_FT4が文字用SPRT_8へ残る問題を確認。GPU packetを専用5120byteへ分離し、BGMの待機処理は変更しない。[Drive識別情報](../manifests/battle-skip06-trial01-drive.json)／[実測・入力hash](../manifests/battle-skip06-runtime-20261102.json)／[残作業](F_REMAINING_20261102.md)。初期のGPU VSync除外案は根本原因ではなく不採用。調査用の16byte header修復も配布版へは入れない。
+**現在の入口：2026-11-02 [SLIM01_TRIAL01](F_AUDIO_SLIMMING_20261102.md)**。使用確認済みの対象は56独自BGM＋SSタイトルファンファーレ1項目。使用未確認の旧No.56と本編未使用の旧No.57/58は本人指示で対象外。MUSIC57の素材を維持し、初期試作playerを外したF専用構成を作成。停止・fade・bank・時計・画面修正を維持した。[Drive識別情報](../manifests/slim01-trial01-drive.json)／[検証](../manifests/slim01-validation-20261102.json)／[現行状況](MUSIC_STATUS.md)。本人の狙いは高速化ではなく不具合抑制。実際の障害率低下は未測定。以下は古い各版の履歴。
+
+**過去版：2026-11-02 [BATTLE_SKIP06_TRIAL01](F_BATTLE_SKIP06.md)**。本人は05で既知症状の改善を確認し、武器選択画面の崩れを追加報告。添付ステートと同じ戦闘前状態の比較で、スキップ表示のPOLY_FT4が文字用SPRT_8へ残る問題を確認。GPU packetを専用5120byteへ分離し、BGMの待機処理は変更しない。[Drive識別情報](../manifests/battle-skip06-trial01-drive.json)／[実測・入力hash](../manifests/battle-skip06-runtime-20261102.json)／[残作業](F_REMAINING_20261102.md)。初期のGPU VSync除外案は根本原因ではなく不採用。調査用の16byte header修復も配布版へは入れない。
 
 **前版：2026-11-02 [BATTLE_SKIP05_TRIAL01](F_BATTLE_SKIP05.md)**。本人の追加要望により、SRW3を参考にR1保持中のプロローグ6倍送りを実装。Fの8 thread専用更新と終了通知を保ち、BGMは通常速度。04の待機・コピー対策も継承し、同じ戦闘復帰の最大callback間隔5 VSyncを再確認。[Drive manifest](../manifests/battle-skip05-trial01-drive.json)／[実測manifest](../manifests/battle-skip05-runtime-20261102.json)／[現行残作業](F_REMAINING_20261102.md)。最新ソースは本repoで再生成可能。以下の「未発見」「未対応」は過去の各版についての記録と区別する。
 

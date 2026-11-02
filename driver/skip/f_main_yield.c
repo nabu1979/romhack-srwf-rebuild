@@ -17,9 +17,9 @@ __attribute__((naked)) int main_wait_native(int mode){
                   "j 0x80102924\n"
                   "nop\n");
 }
-static int main_wait_enter(void){return ((int(*)(void))0x80211e80u)();}
-static void main_wait_leave(void){((void(*)(void))0x80211eb0u)();}
-static void main_wait_drain(void){((void(*)(void))0x80211b68u)();}
+static int main_wait_enter(void){return ((int(*)(void))F_BGM_ENTER)();}
+static void main_wait_leave(void){((void(*)(void))F_BGM_LEAVE)();}
+static void main_wait_drain(void){((void(*)(void))F_BGM_DRAIN)();}
 #endif
 int f_main_wait(int mode){
  u32 frame=M(0x8012eba4u,u32);

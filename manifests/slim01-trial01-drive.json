@@ -1,0 +1,89 @@
+{
+  "schema": "srwf-f-slim01-drive-v1",
+  "date": "2026-11-02",
+  "version": "SRWF_F_SS_SLIM01_TRIAL01",
+  "basis": "SRWF_F_SS_MUSIC57_TRIAL01",
+  "folder_id": "1BFEWVfzBweSpdVVY4tKMzQbZUIJUWKP7",
+  "folder_url": "https://drive.google.com/drive/folders/1BFEWVfzBweSpdVVY4tKMzQbZUIJUWKP7",
+  "changes": [
+    "Remove unused prototype player entry points and dummy callbacks; V2-only boot admission.",
+    "Keep all 57 menu items, BGM/media assets, integrity checks and native SEQ/VAB support.",
+    "Preserve fade, bank retirement, voice protection, clock, portrait, battle-skip and prologue behavior."
+  ],
+  "music_core_sha256": "0ebece0170fbfb2b4711d3f4c0ba387bb6835ea4abb4f3068bd9aff091400b83",
+  "combined_core_sha256": "14c3d301597c7e71e57f935e3c53c1770085ca2596ea5f841802cd7f44288509",
+  "chd_name": "SRWF_F_SS_SLIM01_TRIAL01.chd",
+  "chd_sha256": "8fcc9749db8bba65383222715c4d5212b74a1019a0d10a8c8b646025713b1928",
+  "chd_bytes": 325573137,
+  "raw_sha256": "6571563d8c558bdb673032fa503262dcb13767a007316fb73acd27e76b1d940d",
+  "chdman_verify": true,
+  "extractcd_raw_matches": true,
+  "zip_test": true,
+  "zip_extracted_chd_matches": true,
+  "files": [
+    {
+      "name": "SRWF_F_SS_SLIM01_TRIAL01.zip.001",
+      "size": 94371840,
+      "sha256": "c30ae817c277901b42e1d36b10f5c82e793de70d730a067e50a6c4b70ca5fef9",
+      "drive_id": "1J60Tkv1LdEd94Qc_8c47wARLGGYv8EL9",
+      "url": "https://drive.google.com/file/d/1J60Tkv1LdEd94Qc_8c47wARLGGYv8EL9/view?usp=drivesdk"
+    },
+    {
+      "name": "SRWF_F_SS_SLIM01_TRIAL01.zip.002",
+      "size": 94371840,
+      "sha256": "c6b4d29765e9f00165ff941e12f5fdb6e80aad80e7ee908435b2c9927bcb69f3",
+      "drive_id": "1oHFrik3UM-Yq1HK1TN-TkL3jeKQsioDo",
+      "url": "https://drive.google.com/file/d/1oHFrik3UM-Yq1HK1TN-TkL3jeKQsioDo/view?usp=drivesdk"
+    },
+    {
+      "name": "SRWF_F_SS_SLIM01_TRIAL01.zip.003",
+      "size": 94371840,
+      "sha256": "c811e688553a954a9421cc370a434be749525b504c04b1c7e78da7e9ec8101ec",
+      "drive_id": "1aGq1keEi1s1F0pwobjcTILsok_JMMJty",
+      "url": "https://drive.google.com/file/d/1aGq1keEi1s1F0pwobjcTILsok_JMMJty/view?usp=drivesdk"
+    },
+    {
+      "name": "SRWF_F_SS_SLIM01_TRIAL01.zip.004",
+      "size": 42457807,
+      "sha256": "5fd2aa18287ed54b41c582335babc6396ceff8326d79fccf5809e1711837bb7e",
+      "drive_id": "1oGRzC9SAmSrIbTKplpeCO6t3lXqL3cKE",
+      "url": "https://drive.google.com/file/d/1oGRzC9SAmSrIbTKplpeCO6t3lXqL3cKE/view?usp=drivesdk"
+    },
+    {
+      "name": "README.txt",
+      "size": 1381,
+      "sha256": "8a796bda222bff0954d59e426e03b8a44ca13ab04bdacf32c7a58d61d7ff0040",
+      "drive_id": "1woJnfciWFtvkFw7Yzr471-zkUYWoHzHZ",
+      "url": "https://drive.google.com/file/d/1woJnfciWFtvkFw7Yzr471-zkUYWoHzHZ/view?usp=drivesdk"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "size": 396,
+      "sha256": "17a84d764917313d179de76b4e57d9a2d4902881cb81352f9f149358d39ed34f",
+      "drive_id": "10J45qa7i47onj-9a6H5iUE-dcT9Ru6Dx",
+      "url": "https://drive.google.com/file/d/10J45qa7i47onj-9a6H5iUE-dcT9Ru6Dx/view?usp=drivesdk"
+    }
+  ],
+  "delivery_verification": {
+    "local_zip_extraction_sha256": true,
+    "drive_names_sizes_parents_read_back": true,
+    "remote_content_rehashed": false
+  },
+  "runtime_conditions": {
+    "emulator": "normal DuckStation",
+    "ram_mib": 8,
+    "cpu_percent": 100,
+    "cold_boot": true,
+    "old_state_used": false
+  },
+  "instructions": "Save .zip.001 through .zip.004 together; extract from .001. Cold boot the new CHD. Old emulator states overwrite the new runtime; normal memory-card saves may be used.",
+  "evidence": [
+    "docs/F_AUDIO_SLIMMING_20261102.md",
+    "manifests/slim01-validation-20261102.json",
+    "manifests/slim01-runtime-20261102.json"
+  ],
+  "limits": [
+    "Maintenance simplification; no measured speedup or lower real-world failure rate.",
+    "17 synthetic lifecycle cases and 13 finite runtime snapshots, not full campaign/Android acceptance."
+  ]
+}

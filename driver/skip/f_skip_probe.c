@@ -28,7 +28,7 @@ volatile u32 f_card_gate[2];
 void f_card_music_step(void){
  u32 state=M(0x80145354,u32);f_card_gate[0]++;
  if(state==1 || state==3){f_card_gate[1]++;return;}
- ((void(*)(void))0x80210744u)();
+ ((void(*)(void))F_BGM_DISPATCH)();
 }
 #ifdef F_FRESH_TICKS
 #include "../rebuild/fresh_ticks.h"
@@ -55,7 +55,7 @@ int f_fresh_tick_take(struct srmt_queue *q){
 volatile u32 f_song_ticks[4]; /* calls, pre-start ticks, largest debt, starts */
 struct srsc_start f_song_start;
 int f_song_set_bound(int bound){
- int result=((int(*)(int))0x8020ff90u)(bound);
+ int result=((int(*)(int))F_BGM_SET_BOUND)(bound);
  srsc_bound(&f_song_start,bound,result);
  if(bound && result==0)f_song_ticks[3]++;
  return result;
