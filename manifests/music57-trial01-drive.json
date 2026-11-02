@@ -1,0 +1,89 @@
+{
+  "schema": "music57-trial01-drive-v1",
+  "release": "MUSIC57_TRIAL01",
+  "folder_id": "1TWY7hr6HX8RY_xyGedg0FBvxlHjWutoL",
+  "folder_url": "https://drive.google.com/drive/folders/1TWY7hr6HX8RY_xyGedg0FBvxlHjWutoL",
+  "baseline": "MUSIC56_TRIAL02",
+  "converted_soundtest_entries": 57,
+  "custom_bgm_routes": 56,
+  "native_pcm_routes": 1,
+  "addition": {
+    "new_number": 57,
+    "old_number": 60,
+    "ps_archive": 68,
+    "logical_cue": 78,
+    "ss_source": "ADPCM.XA cue0x7f00",
+    "label": "068"
+  },
+  "excluded_previous_numbers": [
+    56,
+    57,
+    58
+  ],
+  "chd": {
+    "name": "SRWF_F_SS_MUSIC57_TRIAL01.chd",
+    "bytes": 325571415,
+    "sha256": "977c96af5aa2c098cabd76c0abdbe6d642be4a98ac9c02bf95c3677b19692934"
+  },
+  "raw_sha256": "7185a5bdc5df1a1dcd19b908e7485d5489d57e57a4c88f5e254ffcf568c0a894",
+  "files": [
+    {
+      "name": "SRWF_F_SS_MUSIC57_TRIAL01.zip.001",
+      "size": 94371840,
+      "sha256": "da765b1a97c43e5c80e275b5b29cb8d2c466f61f06c72456c2cf06f692cf7a95",
+      "drive_id": "1GO1QXl2wgn5XjVx4QPzxjBkC2GsYOlhj",
+      "url": "https://drive.google.com/file/d/1GO1QXl2wgn5XjVx4QPzxjBkC2GsYOlhj/view?usp=drivesdk"
+    },
+    {
+      "name": "SRWF_F_SS_MUSIC57_TRIAL01.zip.002",
+      "size": 94371840,
+      "sha256": "62f3e3a20a9fb4f161c9927e4fe8919c6517444cc2d7995c54fb0bc24d21bb8b",
+      "drive_id": "1VWRSIUkbRkvubcjuYNpzufFD0t2Ulm6f",
+      "url": "https://drive.google.com/file/d/1VWRSIUkbRkvubcjuYNpzufFD0t2Ulm6f/view?usp=drivesdk"
+    },
+    {
+      "name": "SRWF_F_SS_MUSIC57_TRIAL01.zip.003",
+      "size": 94371840,
+      "sha256": "f004e4a2962878c6fb64cb91f8cd3579cba76c8f806e104817fb5bb95bf339e9",
+      "drive_id": "1XZGEpf_gNp1kkgagPaFy7OSk8AQL1TyP",
+      "url": "https://drive.google.com/file/d/1XZGEpf_gNp1kkgagPaFy7OSk8AQL1TyP/view?usp=drivesdk"
+    },
+    {
+      "name": "SRWF_F_SS_MUSIC57_TRIAL01.zip.004",
+      "size": 42456087,
+      "sha256": "3fae08ef7f447dcdfa48b2dc39177af966cd1f89564ee004df862a34e02164b1",
+      "drive_id": "11eTFPWued0Fol_JEdJc0KJJHPRVRpj1H",
+      "url": "https://drive.google.com/file/d/11eTFPWued0Fol_JEdJc0KJJHPRVRpj1H/view?usp=drivesdk"
+    },
+    {
+      "name": "README.txt",
+      "size": 1340,
+      "sha256": "fbd77191dc13bb35f24ce37fbfed979a5c335968bd053ee8517f12ad33218806",
+      "drive_id": "13SFiajfKQCmZHnFscYdppBUeZqzRCgV1",
+      "url": "https://drive.google.com/file/d/13SFiajfKQCmZHnFscYdppBUeZqzRCgV1/view?usp=drivesdk"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "size": 496,
+      "sha256": "8506f62e0038a42103f6063a3d6f4e30b1f81edab210993615c6643541f898aa",
+      "drive_id": "15mmbcqlOkbjts3koX8oWtT58gXcAXiBv",
+      "url": "https://drive.google.com/file/d/15mmbcqlOkbjts3koX8oWtT58gXcAXiBv/view?usp=drivesdk"
+    }
+  ],
+  "verification": {
+    "chd_internal": true,
+    "extracted_raw_equal": true,
+    "raw_sha256": "7185a5bdc5df1a1dcd19b908e7485d5489d57e57a4c88f5e254ffcf568c0a894",
+    "chd_sha256": "977c96af5aa2c098cabd76c0abdbe6d642be4a98ac9c02bf95c3677b19692934",
+    "chd_bytes": 325571415,
+    "split_zip_test": true,
+    "split_zip_extracted_chd_equal": true,
+    "drive_names_sizes_parent_equal": true,
+    "drive_server_sha256_available": false
+  },
+  "limits": [
+    "Normal DuckStation 8MiB CPU100%, finite cold-boot and SoundSelect checks; Android listening pending.",
+    "Original PS SEQ/VAB engine plays the added one-shot SS PCM; original driver not removed.",
+    "Old No.56 usage/source remains unresolved; old No.57/58 are user-confirmed unused."
+  ]
+}

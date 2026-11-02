@@ -1,0 +1,103 @@
+{
+  "schema": "f-title-source-runtime-v1",
+  "source_game": "SS F",
+  "emulator": "Yabause libretro 8926b0c6c347f8c5c755911ddb0ac695420ffbf8 + read-only trace",
+  "bios": "HLE",
+  "input": "cold boot, no controller input, fresh backup RAM",
+  "frames": 1710,
+  "reported_fps": 60,
+  "reported_output_rate": 44100,
+  "game_pcm_rate": 18900,
+  "resident_code_windows_equal": [
+    {
+      "start": "0x6018d68",
+      "end": "0x6018dda"
+    },
+    {
+      "start": "0x600a434",
+      "end": "0x600a4d0"
+    },
+    {
+      "start": "0x6089fe4",
+      "end": "0x608a184"
+    }
+  ],
+  "commands": [
+    {
+      "frame": 79,
+      "opcode": "0x2",
+      "control": 1,
+      "bank": null
+    },
+    {
+      "frame": 111,
+      "opcode": "0x2",
+      "control": 1,
+      "bank": null
+    },
+    {
+      "frame": 111,
+      "opcode": "0x2",
+      "control": 2,
+      "bank": null
+    },
+    {
+      "frame": 111,
+      "opcode": "0x2",
+      "control": 3,
+      "bank": null
+    },
+    {
+      "frame": 225,
+      "opcode": "0x1",
+      "control": 0,
+      "bank": 1
+    },
+    {
+      "frame": 1230,
+      "opcode": "0x2",
+      "control": 0,
+      "bank": null
+    },
+    {
+      "frame": 1266,
+      "opcode": "0x85",
+      "control": 1,
+      "bank": null
+    },
+    {
+      "frame": 1678,
+      "opcode": "0x1",
+      "control": 0,
+      "bank": 1
+    },
+    {
+      "frame": 1684,
+      "opcode": "0x86",
+      "control": 1,
+      "bank": null
+    }
+  ],
+  "title_start_bgm_record": 49,
+  "pcm_cue": "0x7f00",
+  "decoded_vs_driver": {
+    "frames": 130944,
+    "correlation": 0.9999898647661275,
+    "snr_db": 42.253348415531235,
+    "max_absolute_error": 87.0,
+    "driver_pcm_sha256": "8bd2e05059be1029e2cd94f1c775d6d3c38a74e2af65bf84b2b20be345e31a14",
+    "reference_pcm_sha256": "d65630b176d2a4cb541c401cd1df54da92a11904d5e278e5699d813403270482"
+  },
+  "input_sha256": {
+    "core.log": "c25bbbf9f3f5f6506a4290baebf81ee3b72b73a9976b23a03b62a75b9b0683e6",
+    "trace.log": "98a25bceed3140fef99c7551f6b9a32d4ede0f033a9a94296b27a1ec1366732a",
+    "pcm-writes.bin": "7caf868b76148d96832b1d9c4d0750efdafd6c1b7032fc2f7767223e6c6fd3b7",
+    "high-at-pcm.bin": "b9e78f714044d529690c9aa6d43f2a17970c12cdb1e0b9b7ce57ae2190df1254"
+  },
+  "limits": [
+    "Finite HLE emulator trace, not Saturn hardware acceptance.",
+    "Recorded frame window assumes the same cold boot and fresh backup RAM.",
+    "Source driver XA decoding differs slightly from FFmpeg; correlation is not exact equality.",
+    "SS PCM source is identified by script, source index and driver output; no extra BGM record assigned."
+  ]
+}

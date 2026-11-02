@@ -1,0 +1,92 @@
+{
+  "schema": "f-startup-source-inventory-v1",
+  "inputs_sha256": {
+    "ss_exe": "a7e9a648641d728dcf6f60a778d6a1e5ccfebc77c92a0d3fd64cbcd5f19db409",
+    "tsr_unpacked": "1552088421cc77141356bc79710031c8d6469bfb1c25a7b3977723050fd57994",
+    "se": "d24e030e15859e99f733d3926789aeeb3c03ccb1bc34234c4a00153b9bdfb5e5"
+  },
+  "startup": {
+    "bgm_requests": [
+      {
+        "offset": "0x8e3d",
+        "record": 48
+      },
+      {
+        "offset": "0x8e6b",
+        "record": 49
+      }
+    ],
+    "routine_return_offset": "0x8e62",
+    "return_handler": "0x0601796c",
+    "title_resource_handler_addresses": [
+      "0x060737c8",
+      "0x060732d4"
+    ],
+    "previous_record_correction": "0x8e69 is an image-resource parameter, not a BGM request.",
+    "limits": [
+      "These routines do not establish complete startup execution order.",
+      "Record49 is the known title theme; this does not map PS archive68 to record49.",
+      "No full Saturn game execution or audio-identity acceptance is claimed."
+    ]
+  },
+  "se": {
+    "records": 256,
+    "sequences": 609,
+    "empty_sequence_records": [],
+    "statuses": {
+      "validated_end": 609
+    },
+    "sequence_metadata_sha256": "c02953b4413fa50c6966f7b980082a24890a3bce1c52ab433436ca851fdaa40b",
+    "multichannel_long_gate_candidates": [
+      {
+        "record": 17,
+        "sequence": 1,
+        "ppqn": 480,
+        "status": "validated_end",
+        "notes": 8,
+        "channels": 4,
+        "last_event_tick": 1612,
+        "last_gate_tick": 2431,
+        "sequence_sha256": "74e7f4b2744b0b7a91fda6f820385b61d8c8f57293b6f1be10d98240912a4a37"
+      },
+      {
+        "record": 23,
+        "sequence": 3,
+        "ppqn": 480,
+        "status": "validated_end",
+        "notes": 4,
+        "channels": 4,
+        "last_event_tick": 55,
+        "last_gate_tick": 3895,
+        "sequence_sha256": "b2d99cab929871899feeb10354094f5a4b548079465e0a7d41acf4c6b8534148"
+      },
+      {
+        "record": 59,
+        "sequence": 2,
+        "ppqn": 480,
+        "status": "validated_end",
+        "notes": 4,
+        "channels": 4,
+        "last_event_tick": 1607,
+        "last_gate_tick": 2415,
+        "sequence_sha256": "eb0525a575144349dbc95d1f1cd30217e8e5379dbfc18136db3cab8a53872fa7"
+      },
+      {
+        "record": 96,
+        "sequence": 4,
+        "ppqn": 480,
+        "status": "validated_end",
+        "notes": 13,
+        "channels": 4,
+        "last_event_tick": 5312,
+        "last_gate_tick": 6200,
+        "sequence_sha256": "2e6df730bb174f0ba6cd0736b489c352a582770c3dc536374efe4fc54941be42"
+      }
+    ],
+    "limits": [
+      "Gate duration excludes release and sample decay.",
+      "Counts and hashes do not identify songs or establish absence."
+    ]
+  },
+  "disposition": "PS_ARCHIVE68_SOURCE_UNRESOLVED"
+}

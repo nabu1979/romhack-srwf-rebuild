@@ -1,0 +1,53 @@
+{
+  "schema": "f-title-fanfare-asset-v1",
+  "source": {
+    "kind": "SS_ADPCM_XA",
+    "cue": "0x7f00",
+    "tsr_request_offset": "0x8eb2",
+    "index_offset": "0x14363",
+    "group": 254,
+    "item": 0,
+    "sector_in_file": 142379,
+    "absolute_lba": 244129,
+    "sectors": 37,
+    "stop_units": 1023,
+    "stop_frames": 130944,
+    "sample_rate": 18900,
+    "tsr_sha256": "1552088421cc77141356bc79710031c8d6469bfb1c25a7b3977723050fd57994",
+    "xa_sha256": "2b3f0d1ecdf2685fa7868a8cea8258f16da8d82a00b80ecc6a2096206189475e",
+    "decoded_pcm_sha256": "d65630b176d2a4cb541c401cd1df54da92a11904d5e278e5699d813403270482"
+  },
+  "target": {
+    "ps_archive": 68,
+    "logical_cue": 78,
+    "runtime": "original_PS_SEQ_VAB_one_voice",
+    "sample_rate": 22050,
+    "center_key": 72,
+    "note_key": 60,
+    "expected_spu_pitch": 2048,
+    "reverb": false,
+    "gain": 1.0,
+    "active_adpcm_bytes": 87312,
+    "reserved_sample_bytes": 104512,
+    "archive_bytes": 112224,
+    "archive_sha256": "b5252e36ba22f5c0d55e3ac2f1c2a3d16ddf9bc7cec3c30328aa5921a100c024",
+    "original_archive_sha256": "95b2d26c25013c957de4a943a94cc12f1efbd09ac05a03d45aa899b848d17367",
+    "seq_seconds": 12,
+    "resampled_pcm_sha256": "b881784d7be34a885c92f4ae555e4dd908a5cf9800b58954e447068fd752eba4"
+  },
+  "encoding": {
+    "original_frames": 152768,
+    "padded_frames": 152768,
+    "silent_terminal_block": true,
+    "terminal_flags": 1,
+    "natural_stop": true,
+    "adpcm_bytes": 87312
+  },
+  "spu_codec_snr_db": 37.35893556352747,
+  "ffmpeg_version": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "limits": [
+    "Native one-shot sample path; not an extra SS BGM record.",
+    "SCSP/native gain, SPU interpolation and Android listening require evaluation.",
+    "Other 56 custom BGM routes are unchanged."
+  ]
+}
