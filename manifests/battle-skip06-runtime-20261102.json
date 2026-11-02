@@ -1,0 +1,1398 @@
+{
+  "schema": "srwf-weapon-packets-v1",
+  "date": "2026-11-02",
+  "label": "BATTLE_SKIP06_TRIAL01",
+  "source_parent_commit": "7cb687d61fbe07ab1339a917eb4d7de19039c292",
+  "settings": {
+    "emulator": "standard DuckStation",
+    "ram_mib": 8,
+    "cpu_percent": 100,
+    "renderer": "Software"
+  },
+  "user_state": {
+    "state_sha256": "0a11bbc93faa99f87100faf206f60657be5e1d45e0fc866d569a5d12eb2fc4a8",
+    "state_version": 82,
+    "live_code_ranges_match": true,
+    "all_skip_hooks_match": true,
+    "accepted": 3,
+    "bypassed": 3,
+    "calculations": 4,
+    "commits": 4,
+    "phase": 0,
+    "display": {
+      "phase": 7,
+      "ticks": 149,
+      "seen": 3,
+      "side": 1,
+      "mask": 3,
+      "delay": 10,
+      "fault": 0,
+      "prepared": 1
+    },
+    "renderer": {
+      "callback": 0,
+      "signal": 6,
+      "pending": 0
+    },
+    "music": {
+      "ticks": 25324,
+      "source_steps": 187149,
+      "at_sample": 18613140,
+      "source_fraction": 1980,
+      "event_budget": 64,
+      "record": 41,
+      "quality": 7,
+      "initialized": 1,
+      "bound": 1,
+      "busy": 0,
+      "fault": 0
+    },
+    "trial_fault": 0,
+    "main_ticks": {
+      "posted": 25324,
+      "taken": 25324,
+      "pending": 0,
+      "peak": 145
+    },
+    "bank": {
+      "pending_mask": 0,
+      "poison_mask": 3,
+      "flush_serial": 22525,
+      "polls": 0,
+      "free_calls": 16,
+      "completed": 16,
+      "faults": 0
+    },
+    "map_packet_pointers": [
+      2149123816,
+      2149121256
+    ],
+    "overlapping_headers": [
+      {
+        "address": 2149121256,
+        "words": 9,
+        "opcode": 44
+      },
+      {
+        "address": 2149121336,
+        "words": 9,
+        "opcode": 44
+      },
+      {
+        "address": 2149121416,
+        "words": 9,
+        "opcode": 44
+      },
+      {
+        "address": 2149121496,
+        "words": 9,
+        "opcode": 44
+      },
+      {
+        "address": 2149121576,
+        "words": 9,
+        "opcode": 44
+      },
+      {
+        "address": 2149121656,
+        "words": 9,
+        "opcode": 44
+      },
+      {
+        "address": 2149121736,
+        "words": 9,
+        "opcode": 44
+      },
+      {
+        "address": 2149121816,
+        "words": 9,
+        "opcode": 44
+      }
+    ],
+    "ordering_tables": [
+      {
+        "head": 2148822616,
+        "nodes": 2868,
+        "polygons_in_shared_menu_area": [
+          {
+            "address": 2149121816,
+            "words": 9
+          },
+          {
+            "address": 2149121736,
+            "words": 9
+          },
+          {
+            "address": 2149121656,
+            "words": 9
+          },
+          {
+            "address": 2149121576,
+            "words": 9
+          },
+          {
+            "address": 2149121496,
+            "words": 9
+          },
+          {
+            "address": 2149121416,
+            "words": 9
+          },
+          {
+            "address": 2149121336,
+            "words": 9
+          }
+        ]
+      },
+      {
+        "head": 2148823640,
+        "nodes": 2868,
+        "polygons_in_shared_menu_area": []
+      }
+    ]
+  },
+  "header_control": {
+    "changes": [
+      [
+        2149121259,
+        9,
+        3
+      ],
+      [
+        2149121263,
+        44,
+        117
+      ],
+      [
+        2149121339,
+        9,
+        3
+      ],
+      [
+        2149121343,
+        44,
+        117
+      ],
+      [
+        2149121419,
+        9,
+        3
+      ],
+      [
+        2149121423,
+        44,
+        117
+      ],
+      [
+        2149121499,
+        9,
+        3
+      ],
+      [
+        2149121503,
+        44,
+        117
+      ],
+      [
+        2149121579,
+        9,
+        3
+      ],
+      [
+        2149121583,
+        44,
+        117
+      ],
+      [
+        2149121659,
+        9,
+        3
+      ],
+      [
+        2149121663,
+        44,
+        117
+      ],
+      [
+        2149121739,
+        9,
+        3
+      ],
+      [
+        2149121743,
+        44,
+        117
+      ],
+      [
+        2149121819,
+        9,
+        3
+      ],
+      [
+        2149121823,
+        44,
+        117
+      ]
+    ],
+    "sha256": "a511d110963c366ec9d0f1697a96ad85ca9f73f4999402f71925e084328f3d2f",
+    "purpose": "Header-only causal control; not a release patch or a migrated game save"
+  },
+  "fixed_combat_input_sha256": "1ad48b2f28ae99c5a011c9d345dc143e3a84ada8e7c61c600e586af73107f72f",
+  "build": {
+    "combined_core_sha256": "e5ff5e82a0c520b798425a8e2063ad6cff8c37a99388ac82897135c801f5690b",
+    "combined_core_bytes": 3739648,
+    "wrapper_sha256": "2231df77516244193462e42af8dec56a5fb6f79ff297a4c489481584b960840a",
+    "wrapper_code_data_bytes": 3812,
+    "patch_count": 58,
+    "baseline_prefix_patch_bytes": 12,
+    "component_sha256": "e2d3915742ace8bc7640acb4413f810cfe929450948eda744b086170a24d116d",
+    "zero_ranges": [
+      [
+        2153308160,
+        2153318448
+      ]
+    ],
+    "private_packet_range": [
+      2153313320,
+      2153318440
+    ]
+  },
+  "paired_skip": {
+    "05": {
+      "state_sha256": "7f97a645ffe98e45ebed59dc1ee3462a52042ff15eae66a2716c12663f01c32d",
+      "state_version": 92,
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "accepted": 1,
+      "bypassed": 1,
+      "calculations": 1,
+      "commits": 1,
+      "phase": 0,
+      "display": {
+        "phase": 7,
+        "ticks": 181,
+        "seen": 3,
+        "side": 1,
+        "mask": 3,
+        "delay": 10,
+        "fault": 0,
+        "prepared": 1
+      },
+      "renderer": {
+        "callback": 0,
+        "signal": 6,
+        "pending": 0
+      },
+      "music": {
+        "ticks": 82681,
+        "source_steps": 428379,
+        "at_sample": 60770535,
+        "source_fraction": 3780,
+        "event_budget": 64,
+        "record": 14,
+        "quality": 15,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "main_ticks": {
+        "posted": 82681,
+        "taken": 82681,
+        "pending": 0,
+        "peak": 1818
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 81232,
+        "polls": 0,
+        "free_calls": 16,
+        "completed": 16,
+        "faults": 0
+      },
+      "map_packet_pointers": [
+        2149123816,
+        2149121256
+      ],
+      "overlapping_headers": [
+        {
+          "address": 2149121256,
+          "words": 9,
+          "opcode": 44
+        },
+        {
+          "address": 2149121336,
+          "words": 9,
+          "opcode": 44
+        },
+        {
+          "address": 2149121416,
+          "words": 9,
+          "opcode": 44
+        },
+        {
+          "address": 2149121496,
+          "words": 9,
+          "opcode": 44
+        },
+        {
+          "address": 2149121576,
+          "words": 9,
+          "opcode": 44
+        },
+        {
+          "address": 2149121656,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121736,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121816,
+          "words": 3,
+          "opcode": 117
+        }
+      ],
+      "ordering_tables": [
+        {
+          "head": 2148822616,
+          "nodes": 1779,
+          "polygons_in_shared_menu_area": []
+        },
+        {
+          "head": 2148823640,
+          "nodes": 1779,
+          "polygons_in_shared_menu_area": []
+        }
+      ]
+    },
+    "06": {
+      "state_sha256": "6b9d13c9c03eb679b337e9fd9b83bedb6cecb039dbc39ce2a28eed4b8efa4477",
+      "state_version": 92,
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "accepted": 1,
+      "bypassed": 1,
+      "calculations": 1,
+      "commits": 1,
+      "phase": 0,
+      "display": {
+        "phase": 7,
+        "ticks": 176,
+        "seen": 3,
+        "side": 1,
+        "mask": 3,
+        "delay": 10,
+        "fault": 0,
+        "prepared": 1
+      },
+      "renderer": {
+        "callback": 0,
+        "signal": 6,
+        "pending": 0
+      },
+      "music": {
+        "ticks": 82689,
+        "source_steps": 428446,
+        "at_sample": 60776415,
+        "source_fraction": 2820,
+        "event_budget": 64,
+        "record": 14,
+        "quality": 15,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "main_ticks": {
+        "posted": 82689,
+        "taken": 82689,
+        "pending": 0,
+        "peak": 1818
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 81240,
+        "polls": 0,
+        "free_calls": 16,
+        "completed": 16,
+        "faults": 0
+      },
+      "map_packet_pointers": [
+        2149123816,
+        2149121256
+      ],
+      "overlapping_headers": [
+        {
+          "address": 2149121256,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121336,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121416,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121496,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121576,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121656,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121736,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121816,
+          "words": 3,
+          "opcode": 117
+        }
+      ],
+      "ordering_tables": [
+        {
+          "head": 2148822616,
+          "nodes": 1780,
+          "polygons_in_shared_menu_area": []
+        },
+        {
+          "head": 2148823640,
+          "nodes": 1780,
+          "polygons_in_shared_menu_area": []
+        }
+      ],
+      "private_packets": {
+        "start": 2153313320,
+        "end": 2153318440,
+        "sha256": "f1f78e9745396df13d81882ea7fdf68e6d46c7c80260be345012953cc2bc051e"
+      }
+    }
+  },
+  "candidate_postskip_ui": {
+    "postskip-weapons-open": {
+      "state_sha256": "ab7aa7114d4ea1f46a8bb0423ac3600747bc5da7ec560ef9884b8983d24aa76e",
+      "state_version": 92,
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "accepted": 1,
+      "bypassed": 1,
+      "calculations": 1,
+      "commits": 1,
+      "phase": 0,
+      "display": {
+        "phase": 7,
+        "ticks": 176,
+        "seen": 3,
+        "side": 1,
+        "mask": 3,
+        "delay": 10,
+        "fault": 0,
+        "prepared": 1
+      },
+      "renderer": {
+        "callback": 0,
+        "signal": 6,
+        "pending": 0
+      },
+      "music": {
+        "ticks": 88471,
+        "source_steps": 476739,
+        "at_sample": 65026185,
+        "source_fraction": 1980,
+        "event_budget": 64,
+        "record": 14,
+        "quality": 15,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "main_ticks": {
+        "posted": 88471,
+        "taken": 88471,
+        "pending": 0,
+        "peak": 1818
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 87022,
+        "polls": 0,
+        "free_calls": 16,
+        "completed": 16,
+        "faults": 0
+      },
+      "map_packet_pointers": [
+        2149123816,
+        2149121256
+      ],
+      "overlapping_headers": [
+        {
+          "address": 2149121256,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121336,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121416,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121496,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121576,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121656,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121736,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121816,
+          "words": 3,
+          "opcode": 117
+        }
+      ],
+      "ordering_tables": [
+        {
+          "head": 2148822616,
+          "nodes": 2845,
+          "polygons_in_shared_menu_area": []
+        },
+        {
+          "head": 2148823640,
+          "nodes": 2845,
+          "polygons_in_shared_menu_area": []
+        }
+      ],
+      "private_packets": {
+        "start": 2153313320,
+        "end": 2153318440,
+        "sha256": "f1f78e9745396df13d81882ea7fdf68e6d46c7c80260be345012953cc2bc051e"
+      },
+      "blank_region_colors": 3
+    },
+    "postskip-down": {
+      "state_sha256": "3dbd8c4c4201e121f6481169cf22fb90c72047257bbd5601945532b17ac58b1b",
+      "state_version": 92,
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "accepted": 1,
+      "bypassed": 1,
+      "calculations": 1,
+      "commits": 1,
+      "phase": 0,
+      "display": {
+        "phase": 7,
+        "ticks": 176,
+        "seen": 3,
+        "side": 1,
+        "mask": 3,
+        "delay": 10,
+        "fault": 0,
+        "prepared": 1
+      },
+      "renderer": {
+        "callback": 0,
+        "signal": 6,
+        "pending": 0
+      },
+      "music": {
+        "ticks": 92722,
+        "source_steps": 512244,
+        "at_sample": 68150670,
+        "source_fraction": 4680,
+        "event_budget": 64,
+        "record": 14,
+        "quality": 15,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "main_ticks": {
+        "posted": 92722,
+        "taken": 92722,
+        "pending": 0,
+        "peak": 1818
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 91273,
+        "polls": 0,
+        "free_calls": 16,
+        "completed": 16,
+        "faults": 0
+      },
+      "map_packet_pointers": [
+        2149123816,
+        2149121256
+      ],
+      "overlapping_headers": [
+        {
+          "address": 2149121256,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121336,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121416,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121496,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121576,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121656,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121736,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121816,
+          "words": 3,
+          "opcode": 117
+        }
+      ],
+      "ordering_tables": [
+        {
+          "head": 2148822616,
+          "nodes": 2845,
+          "polygons_in_shared_menu_area": []
+        },
+        {
+          "head": 2148823640,
+          "nodes": 2845,
+          "polygons_in_shared_menu_area": []
+        }
+      ],
+      "private_packets": {
+        "start": 2153313320,
+        "end": 2153318440,
+        "sha256": "f1f78e9745396df13d81882ea7fdf68e6d46c7c80260be345012953cc2bc051e"
+      },
+      "blank_region_colors": 3
+    },
+    "postskip-up": {
+      "state_sha256": "4ebb098f5b673107cf63d2775dc9ccdb18152c90341a5e9707f20e619fa131b9",
+      "state_version": 92,
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "accepted": 1,
+      "bypassed": 1,
+      "calculations": 1,
+      "commits": 1,
+      "phase": 0,
+      "display": {
+        "phase": 7,
+        "ticks": 176,
+        "seen": 3,
+        "side": 1,
+        "mask": 3,
+        "delay": 10,
+        "fault": 0,
+        "prepared": 1
+      },
+      "renderer": {
+        "callback": 0,
+        "signal": 6,
+        "pending": 0
+      },
+      "music": {
+        "ticks": 92856,
+        "source_steps": 513364,
+        "at_sample": 68249160,
+        "source_fraction": 480,
+        "event_budget": 64,
+        "record": 14,
+        "quality": 15,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "main_ticks": {
+        "posted": 92856,
+        "taken": 92856,
+        "pending": 0,
+        "peak": 1818
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 91407,
+        "polls": 0,
+        "free_calls": 16,
+        "completed": 16,
+        "faults": 0
+      },
+      "map_packet_pointers": [
+        2149123816,
+        2149121256
+      ],
+      "overlapping_headers": [
+        {
+          "address": 2149121256,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121336,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121416,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121496,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121576,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121656,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121736,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121816,
+          "words": 3,
+          "opcode": 117
+        }
+      ],
+      "ordering_tables": [
+        {
+          "head": 2148822616,
+          "nodes": 2845,
+          "polygons_in_shared_menu_area": []
+        },
+        {
+          "head": 2148823640,
+          "nodes": 2845,
+          "polygons_in_shared_menu_area": []
+        }
+      ],
+      "private_packets": {
+        "start": 2153313320,
+        "end": 2153318440,
+        "sha256": "f1f78e9745396df13d81882ea7fdf68e6d46c7c80260be345012953cc2bc051e"
+      },
+      "blank_region_colors": 3
+    },
+    "postskip-reopen": {
+      "state_sha256": "633721ff67fcd089ce17e9b7c4babc3ff19f470e494feb113fcb81a885533d3f",
+      "state_version": 92,
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "accepted": 1,
+      "bypassed": 1,
+      "calculations": 1,
+      "commits": 1,
+      "phase": 0,
+      "display": {
+        "phase": 7,
+        "ticks": 176,
+        "seen": 3,
+        "side": 1,
+        "mask": 3,
+        "delay": 10,
+        "fault": 0,
+        "prepared": 1
+      },
+      "renderer": {
+        "callback": 0,
+        "signal": 6,
+        "pending": 0
+      },
+      "music": {
+        "ticks": 93040,
+        "source_steps": 514900,
+        "at_sample": 68384400,
+        "source_fraction": 4800,
+        "event_budget": 64,
+        "record": 14,
+        "quality": 15,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "main_ticks": {
+        "posted": 93040,
+        "taken": 93040,
+        "pending": 0,
+        "peak": 1818
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 91591,
+        "polls": 0,
+        "free_calls": 16,
+        "completed": 16,
+        "faults": 0
+      },
+      "map_packet_pointers": [
+        2149123816,
+        2149121256
+      ],
+      "overlapping_headers": [
+        {
+          "address": 2149121256,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121336,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121416,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121496,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121576,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121656,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121736,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121816,
+          "words": 3,
+          "opcode": 117
+        }
+      ],
+      "ordering_tables": [
+        {
+          "head": 2148822616,
+          "nodes": 2845,
+          "polygons_in_shared_menu_area": []
+        },
+        {
+          "head": 2148823640,
+          "nodes": 2845,
+          "polygons_in_shared_menu_area": []
+        }
+      ],
+      "private_packets": {
+        "start": 2153313320,
+        "end": 2153318440,
+        "sha256": "f1f78e9745396df13d81882ea7fdf68e6d46c7c80260be345012953cc2bc051e"
+      },
+      "blank_region_colors": 3
+    }
+  },
+  "old_postskip_ui": {
+    "old-postskip-open": {
+      "state_sha256": "50350b164ddc53cba51ecb76dd79032b453ac37ed329e30434ebdf0bf02610eb",
+      "state_version": 92,
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "accepted": 1,
+      "bypassed": 1,
+      "calculations": 1,
+      "commits": 1,
+      "phase": 0,
+      "display": {
+        "phase": 7,
+        "ticks": 181,
+        "seen": 3,
+        "side": 1,
+        "mask": 3,
+        "delay": 10,
+        "fault": 0,
+        "prepared": 1
+      },
+      "renderer": {
+        "callback": 0,
+        "signal": 6,
+        "pending": 0
+      },
+      "music": {
+        "ticks": 83044,
+        "source_steps": 431411,
+        "at_sample": 61037340,
+        "source_fraction": 3120,
+        "event_budget": 64,
+        "record": 14,
+        "quality": 15,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "main_ticks": {
+        "posted": 83044,
+        "taken": 83044,
+        "pending": 0,
+        "peak": 1818
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 81595,
+        "polls": 0,
+        "free_calls": 16,
+        "completed": 16,
+        "faults": 0
+      },
+      "map_packet_pointers": [
+        2149123816,
+        2149121256
+      ],
+      "overlapping_headers": [
+        {
+          "address": 2149121256,
+          "words": 9,
+          "opcode": 44
+        },
+        {
+          "address": 2149121336,
+          "words": 9,
+          "opcode": 44
+        },
+        {
+          "address": 2149121416,
+          "words": 9,
+          "opcode": 44
+        },
+        {
+          "address": 2149121496,
+          "words": 9,
+          "opcode": 44
+        },
+        {
+          "address": 2149121576,
+          "words": 9,
+          "opcode": 44
+        },
+        {
+          "address": 2149121656,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121736,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121816,
+          "words": 3,
+          "opcode": 117
+        }
+      ],
+      "ordering_tables": [
+        {
+          "head": 2148822616,
+          "nodes": 2778,
+          "polygons_in_shared_menu_area": [
+            {
+              "address": 2149121576,
+              "words": 9
+            },
+            {
+              "address": 2149121496,
+              "words": 9
+            },
+            {
+              "address": 2149121416,
+              "words": 9
+            },
+            {
+              "address": 2149121336,
+              "words": 9
+            }
+          ]
+        },
+        {
+          "head": 2148823640,
+          "nodes": 2778,
+          "polygons_in_shared_menu_area": []
+        }
+      ],
+      "blank_region_colors": 5653
+    },
+    "old-postskip-down": {
+      "state_sha256": "0edd5dcb67f353ea406e2b66969a023fd9dc6edb835e6e77f7ebf1a382db1558",
+      "state_version": 92,
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "accepted": 1,
+      "bypassed": 1,
+      "calculations": 1,
+      "commits": 1,
+      "phase": 0,
+      "display": {
+        "phase": 7,
+        "ticks": 181,
+        "seen": 3,
+        "side": 1,
+        "mask": 3,
+        "delay": 10,
+        "fault": 0,
+        "prepared": 1
+      },
+      "renderer": {
+        "callback": 0,
+        "signal": 6,
+        "pending": 0
+      },
+      "music": {
+        "ticks": 83178,
+        "source_steps": 432530,
+        "at_sample": 61135830,
+        "source_fraction": 4200,
+        "event_budget": 64,
+        "record": 14,
+        "quality": 15,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "main_ticks": {
+        "posted": 83178,
+        "taken": 83178,
+        "pending": 0,
+        "peak": 1818
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 81729,
+        "polls": 0,
+        "free_calls": 16,
+        "completed": 16,
+        "faults": 0
+      },
+      "map_packet_pointers": [
+        2149123816,
+        2149121256
+      ],
+      "overlapping_headers": [
+        {
+          "address": 2149121256,
+          "words": 9,
+          "opcode": 44
+        },
+        {
+          "address": 2149121336,
+          "words": 9,
+          "opcode": 44
+        },
+        {
+          "address": 2149121416,
+          "words": 9,
+          "opcode": 44
+        },
+        {
+          "address": 2149121496,
+          "words": 9,
+          "opcode": 44
+        },
+        {
+          "address": 2149121576,
+          "words": 9,
+          "opcode": 44
+        },
+        {
+          "address": 2149121656,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121736,
+          "words": 3,
+          "opcode": 117
+        },
+        {
+          "address": 2149121816,
+          "words": 3,
+          "opcode": 117
+        }
+      ],
+      "ordering_tables": [
+        {
+          "head": 2148822616,
+          "nodes": 2778,
+          "polygons_in_shared_menu_area": [
+            {
+              "address": 2149121576,
+              "words": 9
+            },
+            {
+              "address": 2149121496,
+              "words": 9
+            },
+            {
+              "address": 2149121416,
+              "words": 9
+            },
+            {
+              "address": 2149121336,
+              "words": 9
+            }
+          ]
+        },
+        {
+          "head": 2148823640,
+          "nodes": 1351,
+          "polygons_in_shared_menu_area": []
+        }
+      ],
+      "blank_region_colors": 5615
+    }
+  },
+  "old_postskip_ui_note": "Old status/pilot menu corrupt; faster paired button inputs did not select the same tab. Not a pixel-matched weapon-list comparison.",
+  "battle_music": {
+    "state_sha256": "52c681ce8bb6600343eaf759e9f68726635da385dc527460f2c4035b53eb6fb1",
+    "image_sha256": "d2e3733a86d63ae418a254a256370609a6cd80391abd81637c10e3e338bd60bd",
+    "mode": 0,
+    "record": 14,
+    "rows": 1493,
+    "trace_full": false,
+    "source_state_sha256": "68b5e3310be30a555fe3ca71e2a542929eaf93b8474b825ab6f3e1b56d672e21",
+    "trace_payload_sha256": "94dac741a7f2a6fc2feccc9f070391292a02b1c8faa18fddfb04c212c2c217d6",
+    "first_target_vsync": 66421,
+    "vsync_until_target": 0,
+    "first_target_pending": 1,
+    "maximum_callbacks_one_vsync": 4,
+    "expired_physical_ticks": 0,
+    "samples": [
+      {
+        "requested_vsync": 1,
+        "observed_vsync": 1,
+        "source_steps": 9,
+        "source_seconds": 0.017959183673469388,
+        "pending": 1
+      },
+      {
+        "requested_vsync": 10,
+        "observed_vsync": 10,
+        "source_steps": 84,
+        "source_seconds": 0.1676190476190476,
+        "pending": 1
+      },
+      {
+        "requested_vsync": 30,
+        "observed_vsync": 30,
+        "source_steps": 251,
+        "source_seconds": 0.5008616780045352,
+        "pending": 1
+      },
+      {
+        "requested_vsync": 60,
+        "observed_vsync": 61,
+        "source_steps": 493,
+        "source_seconds": 0.9837641723356009,
+        "pending": 3
+      },
+      {
+        "requested_vsync": 120,
+        "observed_vsync": 120,
+        "source_steps": 1002,
+        "source_seconds": 1.999455782312925,
+        "pending": 1
+      },
+      {
+        "requested_vsync": 600,
+        "observed_vsync": 600,
+        "source_steps": 5012,
+        "source_seconds": 10.001269841269842,
+        "pending": 1
+      },
+      {
+        "requested_vsync": 1200,
+        "observed_vsync": 1200,
+        "source_steps": 10023,
+        "source_seconds": 20.000544217687075,
+        "pending": 1
+      }
+    ],
+    "limits": [
+      "Instrumentation has nonzero overhead; VSync/60 is a nominal conversion, not a wall-clock benchmark.",
+      "Source-step progression is not an audio capture or proof that every voice sounded.",
+      "Target start is the first observed take with that record; the native Play call precedes it.",
+      "This reader authenticates the probe image/caller only; the input state is separately hash pinned."
+    ],
+    "maximum_callback_gap_vsync": 5
+  },
+  "cold_boot_memory_card_continue": {
+    "state_sha256": "5d99dd6a729c1e5e8327d4e48e343a4bf69c3e0ee9bcbe921a03fb648778eb5e",
+    "state_version": 92,
+    "live_code_ranges_match": true,
+    "all_skip_hooks_match": true,
+    "accepted": 0,
+    "bypassed": 0,
+    "calculations": 0,
+    "commits": 0,
+    "phase": 0,
+    "display": {
+      "phase": 0,
+      "ticks": 0,
+      "seen": 0,
+      "side": 0,
+      "mask": 0,
+      "delay": 0,
+      "fault": 0,
+      "prepared": 0
+    },
+    "renderer": {
+      "callback": 0,
+      "signal": 0,
+      "pending": 0
+    },
+    "music": {
+      "ticks": 19515,
+      "source_steps": 151059,
+      "at_sample": 14343525,
+      "source_fraction": 1080,
+      "event_budget": 64,
+      "record": 38,
+      "quality": 7,
+      "initialized": 1,
+      "bound": 1,
+      "busy": 0,
+      "fault": 0
+    },
+    "trial_fault": 0,
+    "main_ticks": {
+      "posted": 19515,
+      "taken": 19515,
+      "pending": 0,
+      "peak": 253
+    },
+    "bank": {
+      "pending_mask": 0,
+      "poison_mask": 3,
+      "flush_serial": 18163,
+      "polls": 0,
+      "free_calls": 1,
+      "completed": 1,
+      "faults": 0
+    }
+  },
+  "verification": {
+    "c_ubsan": [
+      "skip_probe",
+      "portrait",
+      "main_yield",
+      "fastmem",
+      "prologue"
+    ],
+    "python_contract_tests": 3,
+    "legacy_05_image_byte_match": true,
+    "header_control_reproduction_byte_match": true,
+    "media": {
+      "raw_sha256": "4bbf2e55ad6c37e03d31b6486c83ebb41c916b48435560d60471f44d632bd67a",
+      "raw_bytes": 536406528,
+      "chd_sha256": "8672a82f38123b63b9bea66c5b904e867110f1cdaa363e0d02a82ceddec1ee62",
+      "chd_bytes": 325743924,
+      "extracted_raw_sha256": "4bbf2e55ad6c37e03d31b6486c83ebb41c916b48435560d60471f44d632bd67a",
+      "raw_readback_match": true,
+      "zip_stream_sha256": "8672a82f38123b63b9bea66c5b904e867110f1cdaa363e0d02a82ceddec1ee62"
+    }
+  },
+  "source_files_sha256": {
+    "driver/skip/f_skip_display.c": "5df7b740f254f4e3a4a795139f5c233f8bd57a551a25c22fb07b6a2220082d44",
+    "tools/build_f_skip_input_probe.py": "c5ff385d32d77676d13c0d44feab24ae0d2e82f14b8e6502c31c1d1d477bfce3",
+    "tools/inspect_f_weapon_packets.py": "e10c2bb1baaa92d3de802880852e61337f212e063a4ee6bc3dd64545e7dede81",
+    "driver/skip/f_main_yield.c": "6ff71f88488f602b1454caa4f74d8c653734121a61cf3822cc0914dddbb0a0e2"
+  },
+  "limits": [
+    "No public game image/audio/RAM payload. States and screenshots remain private.",
+    "Header control repairs only the identified damaged state for causal isolation; not shipped.",
+    "Initial GPU VSync caller guards were rejected after Down reproduced corruption, also with wait hook removed.",
+    "Fixed battle/state and finite UI checks; Android and campaign-wide behavior not established.",
+    "Clock comparison is score progression per VSync, not waveform equivalence."
+  ]
+}

@@ -20,6 +20,7 @@ def main():
         ap.add_argument('--' + n, type=Path, required=True)
     ap.add_argument('--pause-before-commit', action='store_true', help='diagnostic only: hold the owned VM at 89/05')
     ap.add_argument('--display', action='store_true', help='experimental native MAP display, fixed states only')
+    ap.add_argument('--display-packets', action='store_true', help='isolate both MAP GPU packet pools from persistent menu sprites')
     ap.add_argument('--fresh-ticks', action='store_true', help='experimental: expire score debt beyond the four-ticket service budget')
     ap.add_argument('--song-clock', action='store_true', help='discard pre-start debt once per successful Play; preserve all playing-song ticks')
     ap.add_argument('--main-yield', action='store_true', help='bounded foreground audio service during native wait/poll calls; requires song-clock')
@@ -30,6 +31,7 @@ def main():
     a = ap.parse_args()
     base=a.base
     if a.display and a.pause_before_commit:raise ValueError('choose one diagnostic mode')
+    if a.display_packets and not a.display:raise ValueError('display-packets requires display')
     if a.fresh_ticks and a.song_clock:raise ValueError('choose one clock policy')
     if a.main_yield and not a.song_clock:raise ValueError('main-yield requires song-clock')
     repo = Path(__file__).resolve().parents[1]
@@ -43,6 +45,7 @@ def main():
     out.mkdir(parents=True)
     FLAGS = ['-target', 'mipsel-freestanding', '-mcpu=mips1+noabicalls', '-msoft-float', '-std=c11', '-ffreestanding', '-fno-builtin', '-fno-stack-protector', '-Os', '-G0', '-mno-abicalls', '-fno-pic', '-fno-unwind-tables', '-fno-asynchronous-unwind-tables', '-mno-check-zero-division', '-Wall', '-Wextra', '-Werror', '-mllvm', '-disable-mips-delay-filler']
     if a.display:FLAGS += ['-DF_SKIP_DISPLAY',f'-DMAP_SCRIPT={base+0x4000}u',f'-DMAP_META={base+0x9000}u']
+    if a.display_packets:FLAGS += ['-DF_DISPLAY_PACKETS']
     if a.fresh_ticks:FLAGS += ['-DF_FRESH_TICKS']
     if a.song_clock:FLAGS += ['-DF_SONG_CLOCK']
     if a.main_yield:FLAGS += ['-DF_MAIN_YIELD']
@@ -59,7 +62,8 @@ def main():
     if a.song_clock:
         subprocess.run([str(z),'cc',*FLAGS,'-c',str(repo/'driver/rebuild/song_clock.c'),'-o',str(out/'song_clock.o')],env=env,check=True)
         objects.append(out/'song_clock.o')
-    (out / 'skip.ld').write_text(('SECTIONS { . = BASE_ADDRESS; .text : { *(.text*) } .rodata : { *(.rodata*) } .data : { *(.data*) } .bss : { *(.bss*) *(COMMON) } /DISCARD/ : { *(.MIPS.abiflags) *(.reginfo) *(.pdr) *(.comment) } }').replace('BASE_ADDRESS',hex(base)))
+    layout='SECTIONS { . = BASE_ADDRESS; .text : { *(.text*) } .rodata : { *(.rodata*) } .data : { *(.data*) } BSS_PLACEMENT .bss : { *(.bss*) *(COMMON) } /DISCARD/ : { *(.MIPS.abiflags) *(.reginfo) *(.pdr) *(.comment) } }'
+    (out / 'skip.ld').write_text(layout.replace('BASE_ADDRESS',hex(base)).replace('BSS_PLACEMENT',f'. = {base+0xa000:#x};' if a.display_packets else ''))
     subprocess.run([str(z), 'cc', '-target', 'mipsel-freestanding', '-mcpu=mips1+noabicalls', '-msoft-float', '-nostdlib', '-Wl,-e,f_skip_enemy', '-Wl,-T,' + str(out / 'skip.ld'), *map(str,objects), '-o', str(out / 'skip.elf')], env=env, check=True)
     symbols = {x[2]: int(x[0], 16) for l in subprocess.check_output(['nm', '-n', str(out / 'skip.elf')], text=True).splitlines() if len((x := l.split())) == 3}
     if not not subprocess.check_output(['nm', '-u', str(out / 'skip.elf')]).strip():
@@ -99,7 +103,9 @@ def main():
     data = bytearray(buf.raw)
     asset_hashes = {}
     if a.display:
-        if end > base+0x4000:raise ValueError('code/state overlaps MAP script')
+        if any(r[1]!=8 and r[3]+r[5]>base+0x4000 for r in rows):raise ValueError('code/data overlaps MAP script')
+        if any(r[1]==8 and not (r[3]+r[5]<=base+0x4000 or (a.display_packets and r[3]>=base+0xa000)) for r in rows):raise ValueError('BSS overlaps MAP assets')
+        if a.display_packets and not base+0xa000<=symbols['f_display_packets']<=end-5120:raise ValueError('private GPU packet extent')
         map_path=root.parent/'battle-skip/private/MAP_EFF.BIN'
         script=map_path.read_bytes()
         if hashlib.sha256(script).hexdigest() != '7d3d06526bb6d72e379249f1818ff722dfb03f245b6888eb6cfd32d7a1355a80':raise ValueError('MAP script identity')
@@ -108,7 +114,7 @@ def main():
         cache=b''.join(vram[(y*1024+832)*2:(y*1024+918)*2] for y in range(256))
         meta=cache[0x7de6:0x7ed4]+cache[0x64c0:0x66e0]
         if hashlib.sha256(meta).hexdigest() != '97cf3ed6c712958f6ec3ed1126f54d04b218e93f7cbd5b5baa8b285b8893ab7b':raise ValueError('F original MAP cache metadata identity')
-        image.extend(bytes(0x9000+len(meta)-len(image)))
+        image.extend(bytes(max(0,0x9000+len(meta)-len(image))))
         image[0x4000:0x4000+len(script)]=script;image[0x9000:0x9000+len(meta)]=meta
         asset_hashes=dict(script=hashlib.sha256(script).hexdigest(),metadata=hashlib.sha256(meta).hexdigest())
     start = data.index(b'\x03\x00\x00\x00Bus') + 71
@@ -191,6 +197,10 @@ def main():
     if a.prologue:
         report=json.loads((out/'build.json').read_text());report.update(prologue=True,prologue_patches=prologue_patches)
         report['source_files_sha256']['f_prologue.c']=hashlib.sha256((repo/'driver/skip/f_prologue.c').read_bytes()).hexdigest()
+        (out/'build.json').write_text(json.dumps(report,indent=2))
+    if a.display_packets:
+        report=json.loads((out/'build.json').read_text());report['display_packets']=True
+        report['private_packet_range']=[symbols['f_display_packets'],symbols['f_display_packets']+5120]
         (out/'build.json').write_text(json.dumps(report,indent=2))
     print(symbols)
 

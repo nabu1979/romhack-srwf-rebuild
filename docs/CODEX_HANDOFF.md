@@ -1,6 +1,8 @@
 # Codex 引継ぎ：F SS版BGM移植・Preview08
 
-**最新入口：2026-11-02 [BATTLE_SKIP05_TRIAL01](F_BATTLE_SKIP05.md)**。本人の追加要望により、SRW3を参考にR1保持中のプロローグ6倍送りを実装。Fの8 thread専用更新と終了通知を保ち、BGMは通常速度。04の待機・コピー対策も継承し、同じ戦闘復帰の最大callback間隔5 VSyncを再確認。[Drive manifest](../manifests/battle-skip05-trial01-drive.json)／[実測manifest](../manifests/battle-skip05-runtime-20261102.json)／[現行残作業](F_REMAINING_20261102.md)。最新ソースは本repoで再生成可能。以下の「未発見」「未対応」は過去の各版についての記録と区別する。
+**最新入口：2026-11-02 [BATTLE_SKIP06_TRIAL01](F_BATTLE_SKIP06.md)**。本人は05で既知症状の改善を確認し、武器選択画面の崩れを追加報告。添付ステートと同じ戦闘前状態の比較で、スキップ表示のPOLY_FT4が文字用SPRT_8へ残る問題を確認。GPU packetを専用5120byteへ分離し、BGMの待機処理は変更しない。[Drive識別情報](../manifests/battle-skip06-trial01-drive.json)／[実測・入力hash](../manifests/battle-skip06-runtime-20261102.json)／[残作業](F_REMAINING_20261102.md)。初期のGPU VSync除外案は根本原因ではなく不採用。調査用の16byte header修復も配布版へは入れない。
+
+**前版：2026-11-02 [BATTLE_SKIP05_TRIAL01](F_BATTLE_SKIP05.md)**。本人の追加要望により、SRW3を参考にR1保持中のプロローグ6倍送りを実装。Fの8 thread専用更新と終了通知を保ち、BGMは通常速度。04の待機・コピー対策も継承し、同じ戦闘復帰の最大callback間隔5 VSyncを再確認。[Drive manifest](../manifests/battle-skip05-trial01-drive.json)／[実測manifest](../manifests/battle-skip05-runtime-20261102.json)／[現行残作業](F_REMAINING_20261102.md)。最新ソースは本repoで再生成可能。以下の「未発見」「未対応」は過去の各版についての記録と区別する。
 
 **前版：2026-11-01 [BATTLE_SKIP04_TRIAL01](F_BATTLE_SKIP04.md)**。03の戦闘テンポは本人が改善を確認。残る場面遷移時の停止→早送りとリアル系第1話を調査し、native wait/pollでの限定的MAIN処理と元RAMコピー／消去の高速化を追加。同じ戦闘復帰の最大callback間隔170→5 VSync、MAP演出271→191 VSync。配布・hashは[Drive manifest](../manifests/battle-skip04-trial01-drive.json)、数値根拠は[runtime manifest](../manifests/battle-skip04-runtime-20261101.json)。全場面・Androidと既知のデモ経由bank待ちは残る。
 

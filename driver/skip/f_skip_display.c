@@ -25,7 +25,18 @@ struct DisplayState {
  u8 pool[2560],meta[DESC_BYTES+1088],globals[64],results[16],raw[2][30];
 };
 volatile struct DisplayState f_display;
-static const u32 leases[][2]={{0x8014e870,8},{0x80145546,1},{0x8014554c,4},{0x80145360,12},{0x80145410,8},{0x8014fcda,6},{0x80145545,1},{0x80145548,4},{0x80145554,8}};
+#ifdef F_DISPLAY_PACKETS
+/* The native MAP renderer writes POLY_FT4s here. Its original packet pools
+ * overlap the menu's persistent SPRT_8s; borrowing only the actor pool leaves
+ * polygon headers behind in text packets. Keep both GPU buffers resident and
+ * separate until the last submitted display list has completed. */
+static volatile u32 f_display_packets[2][64*10];
+#endif
+static const u32 leases[][2]={{0x8014e870,8},{0x80145546,1},{0x8014554c,4},{0x80145360,12},{0x80145410,8},{0x8014fcda,6},{0x80145545,1},{0x80145548,4},{0x80145554,8}
+#ifdef F_DISPLAY_PACKETS
+ ,{HEADER+20,8}
+#endif
+};
 static void copy_bytes(volatile u8 *to,const volatile u8 *from,u32 n){while(n--)*to++=*from++;}
 static int equal_bytes(const volatile u8 *a,const volatile u8 *b,u32 n){while(n--)if(*a++!=*b++)return 0;return 1;}
 static void copy_from(volatile u8 *to,u32 from,u32 n){copy_bytes(to,(volatile u8*)from,n);}
@@ -39,6 +50,9 @@ static u32 range(u32 p){
 static int preflight(void){
  u32 i;
  if(M(CALLBACK,u32) || (M(HEADER,u32)&1) || M(HEADER+16,u32)!=POOL || M(HEADER+2,u16)!=64 || M(QCOUNT,u8))return 0;
+#ifdef F_DISPLAY_PACKETS
+ if(M(HEADER+4,u16)!=64 || M(HEADER+20,u32)!=0x801906e8 || M(HEADER+24,u32)!=0x8018fce8)return 0;
+#endif
  if(M(HEADER+28,u32)!=0x8018e0e8 || M(HEADER+32,u32)!=0x8018d0e8 || M(0x801451c0,u32)!=0x8019c000 || !(M(0x8014f4b0,u32)&0x200))return 0;
  for(i=0;i<64;i++)if(M(POOL+40*i,u32)&1)return 0;
  for(i=0;i<32;i++)if(M(QUEUE+16*i+1,u8)!=255)return 0;
@@ -133,6 +147,9 @@ static u32 display_step(void){
   if(!preflight())return 2;
   for(i=0;i<2;i++)if(M(f_display.sides[i].raw+22,u16)!=f_display.sides[i].hp)return 2;
   copy_from(f_display.pool,POOL,2560);copy_from(f_display.meta,0x8018eace,DESC_BYTES);copy_from(f_display.meta+DESC_BYTES,0x8018d1a8,544);copy_from(f_display.meta+DESC_BYTES+544,0x8019e000,544);lease_globals(0);
+#ifdef F_DISPLAY_PACKETS
+  M(HEADER+20,u32)=(u32)f_display_packets[0];M(HEADER+24,u32)=(u32)f_display_packets[1];
+#endif
   copy_from(f_display.results,0x80145400,16);
   for(i=0;i<2;i++)copy_from(f_display.raw[i],f_display.sides[i].raw,30);
   copy_to(0x8018eace,(volatile u8*)MAP_META,238);copy_to(0x8018d1a8,(volatile u8*)(MAP_META+238),544);copy_to(0x8019e000,(volatile u8*)(MAP_META+238),512);
@@ -156,6 +173,9 @@ static u32 display_step(void){
  else if(f_display.phase==5 && (f_display.seen&4) && (signal&1)){palette(0x30e2,0x1102,1);f_display.phase=4;f_display.delay=0;}
  else if(f_display.phase==4 && ++f_display.delay>=10 && !live && !M(QCOUNT,u8)){
   if(!f_display.side && (f_display.mask&2)){f_display.side=1;if(!start_side())goto fault;return 0;}
+#ifdef F_DISPLAY_PACKETS
+  ((int(*)(int))0x80109678u)(0); /* DrawSync: retire the last GPU packet user. */
+#endif
   copy_to(POOL,f_display.pool,2560);lease_globals(1);((void(*)(void))0x8005a0f4)();
   copy_to(0x8018eace,f_display.meta,DESC_BYTES);copy_to(0x8018d1a8,f_display.meta+DESC_BYTES,544);copy_to(0x8019e000,f_display.meta+DESC_BYTES+544,544);f_display.phase=7;
  }

@@ -1,0 +1,77 @@
+{
+  "schema": "srwf-private-drive-release-v1",
+  "date": "2026-11-02",
+  "label": "SRWF_F_SS_BATTLE_SKIP06_TRIAL01",
+  "folder_id": "1Uvtv6qRqOduaJZyywDTxnUfQsZUD2hyV",
+  "folder_url": "https://drive.google.com/drive/folders/1Uvtv6qRqOduaJZyywDTxnUfQsZUD2hyV",
+  "chd": {
+    "name": "SRWF_F_SS_BATTLE_SKIP06_TRIAL01.chd",
+    "bytes": 325743924,
+    "sha256": "8672a82f38123b63b9bea66c5b904e867110f1cdaa363e0d02a82ceddec1ee62"
+  },
+  "files": [
+    {
+      "name": "SRWF_F_SS_BATTLE_SKIP06_TRIAL01.zip.001",
+      "bytes": 94371840,
+      "sha256": "c9832cd27b39a8735d1170ce8d7e15949ffe58aafea832e9dbb72af58da70629",
+      "id": "1rZb8zGBh4c7OGScWFU0ssnVvkZP1wMtl",
+      "url": "https://drive.google.com/file/d/1rZb8zGBh4c7OGScWFU0ssnVvkZP1wMtl/view?usp=drivesdk",
+      "metadata_verified": true
+    },
+    {
+      "name": "SRWF_F_SS_BATTLE_SKIP06_TRIAL01.zip.002",
+      "bytes": 94371840,
+      "sha256": "8a4a319cee8d80ef8688f59f5b922754e10db2ee43dd608d373ef2b3fc13ce40",
+      "id": "1eIKYU7iLovGkfGA_6i7RRsQq9DwY0uux",
+      "url": "https://drive.google.com/file/d/1eIKYU7iLovGkfGA_6i7RRsQq9DwY0uux/view?usp=drivesdk",
+      "metadata_verified": true
+    },
+    {
+      "name": "SRWF_F_SS_BATTLE_SKIP06_TRIAL01.zip.003",
+      "bytes": 94371840,
+      "sha256": "39dbb07ecc16c44638daaf7c9fcb3f836e70714390f421599fa1071dd960f272",
+      "id": "1hc03duzCOalxvFMSddi48eujwkgZj8K7",
+      "url": "https://drive.google.com/file/d/1hc03duzCOalxvFMSddi48eujwkgZj8K7/view?usp=drivesdk",
+      "metadata_verified": true
+    },
+    {
+      "name": "SRWF_F_SS_BATTLE_SKIP06_TRIAL01.zip.004",
+      "bytes": 42628608,
+      "sha256": "f5a9a281afe9e9546c864db5e085ce849579b567e54fc1e05c15a295468f75ee",
+      "id": "1_gA4XIEMUWSxP6FOuNppKwa-0cPyJw4J",
+      "url": "https://drive.google.com/file/d/1_gA4XIEMUWSxP6FOuNppKwa-0cPyJw4J/view?usp=drivesdk",
+      "metadata_verified": true
+    },
+    {
+      "name": "README.txt",
+      "bytes": 1165,
+      "sha256": "6118373d840984eac3c720a72d6e551aabc57217d73aeead27b1d20131f6d1af",
+      "id": "1UFT5HMiyt00h10qyNkIKCErvZAekhow6",
+      "url": "https://drive.google.com/file/d/1UFT5HMiyt00h10qyNkIKCErvZAekhow6/view?usp=drivesdk",
+      "metadata_verified": true
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 603,
+      "sha256": "b87f5196e1e2114db86fa36a817c2fe6da9bddcaa32131f20690f89d948d4cfa",
+      "id": "1Ex4Di-Ec_vwJkOS5HOZlygGDu1Aj9Ss8",
+      "url": "https://drive.google.com/file/d/1Ex4Di-Ec_vwJkOS5HOZlygGDu1Aj9Ss8/view?usp=drivesdk",
+      "metadata_verified": true
+    }
+  ],
+  "verification": {
+    "raw_sha256": "4bbf2e55ad6c37e03d31b6486c83ebb41c916b48435560d60471f44d632bd67a",
+    "raw_bytes": 536406528,
+    "chd_sha256": "8672a82f38123b63b9bea66c5b904e867110f1cdaa363e0d02a82ceddec1ee62",
+    "chd_bytes": 325743924,
+    "extracted_raw_sha256": "4bbf2e55ad6c37e03d31b6486c83ebb41c916b48435560d60471f44d632bd67a",
+    "raw_readback_match": true,
+    "zip_stream_sha256": "8672a82f38123b63b9bea66c5b904e867110f1cdaa363e0d02a82ceddec1ee62"
+  },
+  "core_sha256": "e5ff5e82a0c520b798425a8e2063ad6cff8c37a99388ac82897135c801f5690b",
+  "source_parent_commit": "7cb687d61fbe07ab1339a917eb4d7de19039c292",
+  "limits": [
+    "Drive metadata verifies names, sizes and parent; the connector did not return remote digests.",
+    "Old emulator saves restore old code and corrupted graphics; cold boot and use an in-game memory-card save."
+  ]
+}
