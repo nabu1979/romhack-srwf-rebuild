@@ -1,0 +1,106 @@
+{
+  "schema": "srwf-trial-drive-v1",
+  "version": "SRWF_F_SS_SAVE_CLOCK01_TRIAL01",
+  "basis": "SLIM01_TRIAL01",
+  "folder_url": "https://drive.google.com/drive/folders/11DEtc91yKlwR_nZazRcsDEnjGCOBRn_M",
+  "core_sha256": "49266733d418cccaabc38756c8caf79724416f569f5ab8e6bf67d4cda78a9fcf",
+  "wrapper_sha256": "03cb430df67499a69d86473fdfdade4a8bfaf2f4c218f55f1f18e21cc85d1a07",
+  "adapter": {
+    "base": 2153564224,
+    "symbols": {
+      "f_write_probe": 2153564224,
+      "calls": 2153564656,
+      "rows": 2153564660,
+      "_gp": 2153597392
+    },
+    "sha256": "a4177b3b22f8b78a2d5e7b84d69dd6af85c7413025006ae56a03721a79d4e53c",
+    "source_sha256": "de74421e7df78917a5a16cb49549a5fe8afe7060840db581b19d2241d0739ca5",
+    "code_ranges": [
+      [
+        2153564224,
+        2153564640
+      ]
+    ],
+    "zero_ranges": [
+      [
+        2153564656,
+        2153564820
+      ]
+    ],
+    "hook": [
+      2148696108,
+      2147920000,
+      2153564224
+    ],
+    "limits": [
+      "Only the pinned SLIM01 ABI.",
+      "Requires synchronous save handler; if MAIN consumes ticks inside it, the adapter leaves debt untouched."
+    ]
+  },
+  "media_validation": {
+    "chd_sha256": "46bffa9c767bd89a67611fb2114462c5fc707515ddb678b1e870a27473ca6189",
+    "chd_bytes": 325573417,
+    "raw_sha256": "4c9b996d04ca04fe3dc8baf11a188c808fc93d1a6aa93c446fe3ded9caa781fb",
+    "chdman_verify": true,
+    "extractcd_raw_matches": true,
+    "zip_test": true,
+    "zip_extracted_chd_matches": true
+  },
+  "files": [
+    {
+      "name": "SRWF_F_SS_SAVE_CLOCK01_TRIAL01.zip.001",
+      "size": 94371840,
+      "sha256": "3c847ed85a39520ced46d4bcb3a7f12409bffddaf3f8509c7c1b381d8a574dfc",
+      "id": "1_AN_EDgNqWbcwvUW6iwvJhpiBGK7zSS5",
+      "url": "https://drive.google.com/file/d/1_AN_EDgNqWbcwvUW6iwvJhpiBGK7zSS5/view?usp=drivesdk"
+    },
+    {
+      "name": "SRWF_F_SS_SAVE_CLOCK01_TRIAL01.zip.002",
+      "size": 94371840,
+      "sha256": "1fd2c24492a9df6dc9470ecd1b4a500b64abc9ff327351212700764a71c09de1",
+      "id": "1nQjlLw26HOzLDw_z8-TE4_k9lTJPg-Vb",
+      "url": "https://drive.google.com/file/d/1nQjlLw26HOzLDw_z8-TE4_k9lTJPg-Vb/view?usp=drivesdk"
+    },
+    {
+      "name": "SRWF_F_SS_SAVE_CLOCK01_TRIAL01.zip.003",
+      "size": 94371840,
+      "sha256": "49e36fa5f9ded5f21aafdf770ae641ffb5657b6d060ba4279b6dea8af4e60f19",
+      "id": "1T-lggzP-l-8-CS82stSwRIqvAqVQVf2L",
+      "url": "https://drive.google.com/file/d/1T-lggzP-l-8-CS82stSwRIqvAqVQVf2L/view?usp=drivesdk"
+    },
+    {
+      "name": "SRWF_F_SS_SAVE_CLOCK01_TRIAL01.zip.004",
+      "size": 42458099,
+      "sha256": "c4aff8f9a0217dfa327565d6dcbf82b61fa4bc8d8d3917e99ed712b92e576048",
+      "id": "1ph992tUlWPpayeUw5bsob4GbbiLNW4K5",
+      "url": "https://drive.google.com/file/d/1ph992tUlWPpayeUw5bsob4GbbiLNW4K5/view?usp=drivesdk"
+    },
+    {
+      "name": "README.txt",
+      "size": 1019,
+      "sha256": "59fb0b06ff3a688d11244d342b3c4526277dd33c4aef7a964591448511260a0d",
+      "id": "1vkBRFOOtsG9iz9kdLGp9ssHgNz8V8WQR",
+      "url": "https://drive.google.com/file/d/1vkBRFOOtsG9iz9kdLGp9ssHgNz8V8WQR/view?usp=drivesdk"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "size": 420,
+      "sha256": "71c2ff563a10583d12494380b0e3ab93894e7a8f723323792bbfa86640a5ab11",
+      "id": "1ByaSJmZKX21i4Z91d22jRfAkMTTPPN0p",
+      "url": "https://drive.google.com/file/d/1ByaSJmZKX21i4Z91d22jRfAkMTTPPN0p/view?usp=drivesdk"
+    }
+  ],
+  "drive_readback": "All six names, sizes and parent IDs matched. Remote content was not re-downloaded.",
+  "conditions": {
+    "emulator": "normal DuckStation",
+    "ram_mib": 8,
+    "cpu_percent": 100
+  },
+  "runtime_manifest": "save-clock01-runtime-20261102.json",
+  "limits": [
+    "Music still pauses during synchronous memory-card saving; resumes normally after return.",
+    "Ordinary game-save handler only; all game save paths and Android acceptance are not verified."
+  ],
+  "extraction": "Keep all four ZIP parts together. If .zip.001 is renamed .zip.001.zip during download, remove the final .zip before extraction.",
+  "startup": "Cold boot the new CHD and load an in-game memory-card save; old emulator states restore old code."
+}

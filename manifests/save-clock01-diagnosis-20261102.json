@@ -1,0 +1,80 @@
+{
+  "basis": "SLIM01_TRIAL01",
+  "input_state": "stage22-saveclock-mapready.private.sav",
+  "source_sha256": "fdd90a1cc027e682f08f8944eae33b693a3e738d361ebc4f3a2fa9cb2a501e47",
+  "original_exe_sha256": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d",
+  "write_function": "0x80056710",
+  "call_sites": [
+    "0x8006a984",
+    "0x8006a9cc",
+    "0x8006c8e8",
+    "0x800e85b8"
+  ],
+  "mode": "diagnostic counters only; original save function and result preserved",
+  "counter_only_inner": {
+    "calls": 1,
+    "rows": [
+      [
+        16973,
+        16800,
+        17229,
+        16800,
+        0
+      ]
+    ]
+  },
+  "counter_only_outer": {
+    "calls": 1,
+    "rows": [
+      [
+        15760,
+        15570,
+        16017,
+        15570,
+        24582
+      ]
+    ]
+  },
+  "host_tests": {
+    "passed": true,
+    "cases": 6,
+    "sanitizer": "UBSan",
+    "command": "python tools/test_f_save_clock.py"
+  },
+  "diagnostic_source_sha256": {
+    "write_probe_inner.c": "fdd90a1cc027e682f08f8944eae33b693a3e738d361ebc4f3a2fa9cb2a501e47",
+    "outer_probe.c": "5a8f298765260c863e68bd29052e0cc2a4bb52b5b542c06636bf656907bf734b"
+  },
+  "adapter": {
+    "base": 2153564224,
+    "symbols": {
+      "f_write_probe": 2153564224,
+      "calls": 2153564656,
+      "rows": 2153564660,
+      "_gp": 2153597392
+    },
+    "sha256": "a4177b3b22f8b78a2d5e7b84d69dd6af85c7413025006ae56a03721a79d4e53c",
+    "source_sha256": "de74421e7df78917a5a16cb49549a5fe8afe7060840db581b19d2241d0739ca5",
+    "code_ranges": [
+      [
+        2153564224,
+        2153564640
+      ]
+    ],
+    "zero_ranges": [
+      [
+        2153564656,
+        2153564820
+      ]
+    ],
+    "hook": [
+      2148696108,
+      2147920000,
+      2153564224
+    ],
+    "limits": [
+      "Only the pinned SLIM01 ABI.",
+      "Requires synchronous save handler; if MAIN consumes ticks inside it, the adapter leaves debt untouched."
+    ]
+  }
+}

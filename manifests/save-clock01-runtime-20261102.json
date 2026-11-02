@@ -1,0 +1,148 @@
+{
+  "schema": "srwf-save-clock-runtime-v1",
+  "conditions": {
+    "emulator": "normal DuckStation",
+    "ram_mib": 8,
+    "cpu_percent": 100,
+    "entry": "cold boot; no injected state"
+  },
+  "core_sha256": "49266733d418cccaabc38756c8caf79724416f569f5ab8e6bf67d4cda78a9fcf",
+  "raw_sha256": "4c9b996d04ca04fe3dc8baf11a188c808fc93d1a6aa93c446fe3ded9caa781fb",
+  "rows": [
+    {
+      "tag": "saveclock-cold-saved",
+      "state_sha256": "e69d0efecfd7925db02bef9c819a3ab1eadb3cb6e179d400c8c202e88618430a",
+      "code_ranges_match": true,
+      "all_native_hooks_match": true,
+      "music": {
+        "ticks": 23926,
+        "source_steps": 190582,
+        "at_sample": 17585610,
+        "source_fraction": 840,
+        "event_budget": 64,
+        "record": 38,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "main_ticks": {
+        "posted": 23926,
+        "taken": 23926,
+        "pending": 0,
+        "max_pending_since_boot": 417
+      },
+      "save_calls": 1,
+      "save_receipt": [
+        22419,
+        22260,
+        22677,
+        22260,
+        24582
+      ],
+      "trial_fault": 0,
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 23324,
+        "polls": 0,
+        "free_calls": 4,
+        "completed": 4,
+        "faults": 0,
+        "producer_fault": 0
+      }
+    },
+    {
+      "tag": "saveclock-cold-later",
+      "state_sha256": "d64a68ef3d57b72e6b722ff59a0ce8cc3bc18f78738727da786b43f4a04a6207",
+      "code_ranges_match": true,
+      "all_native_hooks_match": true,
+      "music": {
+        "ticks": 24166,
+        "source_steps": 192586,
+        "at_sample": 17762010,
+        "source_fraction": 3720,
+        "event_budget": 64,
+        "record": 38,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "main_ticks": {
+        "posted": 24166,
+        "taken": 24166,
+        "pending": 0,
+        "max_pending_since_boot": 417
+      },
+      "save_calls": 1,
+      "save_receipt": [
+        22419,
+        22260,
+        22677,
+        22260,
+        24582
+      ],
+      "trial_fault": 0,
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 23564,
+        "polls": 0,
+        "free_calls": 4,
+        "completed": 4,
+        "faults": 0,
+        "producer_fault": 0
+      }
+    },
+    {
+      "tag": "saveclock-reloaded-settled",
+      "state_sha256": "a57fe18d916d83dbbf9e7465b81456535b5220cddc95c197a3e81ef58f3d2b48",
+      "code_ranges_match": true,
+      "all_native_hooks_match": true,
+      "music": {
+        "ticks": 17402,
+        "source_steps": 139549,
+        "at_sample": 12790470,
+        "source_fraction": 4080,
+        "event_budget": 64,
+        "record": 38,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "main_ticks": {
+        "posted": 17402,
+        "taken": 17402,
+        "pending": 0,
+        "max_pending_since_boot": 253
+      },
+      "save_calls": 0,
+      "save_receipt": null,
+      "trial_fault": 0,
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 16797,
+        "polls": 0,
+        "free_calls": 5,
+        "completed": 5,
+        "faults": 0,
+        "producer_fault": 0
+      }
+    }
+  ],
+  "rate": {
+    "ticks": 240,
+    "source_steps": 2004,
+    "expected_source_steps": 2004.5454545454545
+  },
+  "limits": [
+    "Music pauses during synchronous memory-card operations.",
+    "One finite map save and subsequent reload; not all game save paths or Android acceptance."
+  ]
+}

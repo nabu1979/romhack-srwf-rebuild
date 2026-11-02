@@ -1,6 +1,6 @@
 # スーパーロボット大戦F・F完結編（PS1）改修
 
-最新試験版：[SLIM01_TRIAL01（Drive）](https://drive.google.com/drive/folders/1BFEWVfzBweSpdVVY4tKMzQbZUIJUWKP7)。MUSIC57の全素材・57項目を維持し、使っていない初期試作playerを除外。停止・fade・音源解放・時計処理の対策は維持。[変更と検証](docs/F_AUDIO_SLIMMING_20261102.md)／[配布情報](manifests/slim01-trial01-drive.json)。速度向上や不具合発生率低下を実測した版ではない。
+最新試験版：[SAVE_CLOCK01_TRIAL01（Drive）](https://drive.google.com/drive/folders/11DEtc91yKlwR_nZazRcsDEnjGCOBRn_M)。SLIM01を基準に、ゲーム内セーブ後のBGM早送りを修正。保存中の一時停止は残り、完了後は通常速度で再開する。曲素材・戦闘スキップは維持。[原因と検証](docs/F_SAVE_CLOCK_20261102.md)／[配布情報](manifests/save-clock01-trial01-drive.json)。
 
 PS1版『スーパーロボット大戦F』『スーパーロボット大戦F完結編』の戦闘操作を快適にする改修。主機能は**マップ上で戦闘結果を表示する戦闘スキップ**。併せて、セガサターン（SS）版BGMをPS1版ゲーム内で再生する技術を検証する。
 
@@ -20,7 +20,7 @@ PS1版『スーパーロボット大戦F』『スーパーロボット大戦F完
 
 **追加不具合への対応：[顔欠落の再現・修正候補](docs/F_PORTRAIT_20261101.md)／[場面切替のBGM早送り・待機](docs/F_TRANSITIONS_20261101.md)**。本人の2ステートから顔再利用時の描画サイズ破損を確認し、候補では同じ会話位置を正常表示。BATTLE_SKIP02へ統合し、通常起動・直接コンティニュー・1→2→3→4→停止→再開を確認。これは02時点の記録。現在の評価は[残作業](docs/F_REMAINING_20261102.md)を参照。
 
-**現在の主作業：Fの残曲対応。** 本人はBATTLE_SKIP06の武器表示修正を確認済み。戦闘スキップの例外・回帰監視を主作業へ広げず、追加No.55〜60を調査する。起動曲と武器演出用データの2項目を追加した56項目候補を作成。[対応根拠・残件](docs/F_EXTRA_CUES_20261102.md)。F完結編は別ゲームで、今回の対象外。
+**現在の主作業：ゲーム内セーブ後のBGM早送り対策。** Fの使用確認済み対象は56独自BGM＋SSタイトルファンファーレ1項目。使用未確認・本編未使用の旧No.56〜58は本人指示で対象外。F完結編は別ゲームで今回の対象外。
 
 ## 対象・入力・現在地
 
