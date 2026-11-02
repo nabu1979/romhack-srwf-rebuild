@@ -1,0 +1,60 @@
+{
+  "schema": "music56-trial02-runtime-v1",
+  "baseline": "MUSIC56_TRIAL01",
+  "raw_sha256": "a0afce3412a6d69f07d91cc50e514f47398d208291fc4090a1a4173b5cd3ed6e",
+  "core_sha256": "3630a515c6f1745263a00c1b640bccca01c0c0568182e9721bfaa0f621ab1ce2",
+  "ram_bytes": 8388608,
+  "cpu_percent": 100,
+  "selectable_entries": 56,
+  "last_label": "067",
+  "last_source_previous_number": 59,
+  "last_source_ss_record": 61,
+  "live_code_ranges_match": true,
+  "all_skip_hooks_match": true,
+  "player": {
+    "ticks": 6208,
+    "source_steps": 46146,
+    "at_sample": 4562880,
+    "source_fraction": 1620,
+    "event_budget": 64,
+    "record": 61,
+    "quality": 7,
+    "initialized": 1,
+    "bound": 1,
+    "busy": 0,
+    "fault": 0
+  },
+  "trial_fault": 0,
+  "main_ticks": {
+    "posted": 6208,
+    "taken": 6208,
+    "pending": 0,
+    "peak": 252
+  },
+  "bank": {
+    "pending_mask": 0,
+    "poison_mask": 3,
+    "flush_serial": 5607,
+    "polls": 0,
+    "free_calls": 3,
+    "completed": 3,
+    "faults": 0
+  },
+  "last_state_sha256": "301513f7e8429ca09df1b7e1d05e1ed3581179260295dd043be69dea5a3e1620",
+  "past_end": "next control leaves No.56 selected, observed in game",
+  "changed_sectors": [
+    5075,
+    214281,
+    214282
+  ],
+  "changed_core_byte_offsets": [
+    114818,
+    114819,
+    114820,
+    114821
+  ],
+  "limits": [
+    "Finite cold-boot and menu check, not all-game regression or audio quality acceptance.",
+    "PS native BGM path remains in the game; only SoundSelect visibility changes."
+  ]
+}

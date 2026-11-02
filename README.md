@@ -8,7 +8,9 @@ PS1版『スーパーロボット大戦F』『スーパーロボット大戦F完
 
 **BGM素材の基準版：[REDESIGN05_TRIAL01（Drive）](https://drive.google.com/drive/folders/1Q-HtwdvwM7e8MzEnj9AC8JR0Y29QXxOn)**。54変換／6原版。元サウンドテスト53項目と追加No.54をSS化。No.12はPS「νガンダム」枠をSS「メインテーマ」へ置換する版差候補。[変更・検証範囲・残件](docs/F_REDESIGN05.md)／[識別情報](manifests/redesign05-trial01-drive.json)。全曲音質・全場面の完成ではない。
 
-**最新試験版：[MUSIC56_TRIAL01（Drive）](https://drive.google.com/drive/folders/1EfTkJBvoAswoN-xJoQ4VZrhw0-Ag5KgW)**。06の実装に起動曲No.55と武器演出用No.59を追加した56変換／4原版。通常起動・曲切替・ゲーム内セーブからのマップ再開を有限確認。[対応根拠・残件](docs/F_EXTRA_CUES_20261102.md)／[実行記録](manifests/music56-runtime-20261102.json)。全項目対応の完了ではない。新CHDを通常起動し、旧版のステートは流用しない。
+**最新試験版：[MUSIC56_TRIAL02（Drive）](https://drive.google.com/drive/folders/1ZA8z9tUVSR6cqyhgji82cVMo7lc3ONMT)**。本人指示によりサウンドテストから未変換曲を外し、変換済み56項目を表示する。旧No.59は新No.56。[変更と確認](docs/F_SOUNDSELECT_FILTER_20261102.md)／[配布情報](manifests/music56-trial02-drive.json)。No.60のSS側音源の特定・移植は残る。
+
+**前試験版：[MUSIC56_TRIAL01（Drive）](https://drive.google.com/drive/folders/1EfTkJBvoAswoN-xJoQ4VZrhw0-Ag5KgW)**。06の実装に起動曲No.55と武器演出用No.59を追加した56変換／4原版。通常起動・曲切替・ゲーム内セーブからのマップ再開を有限確認。[対応根拠・残件](docs/F_EXTRA_CUES_20261102.md)／[実行記録](manifests/music56-runtime-20261102.json)。全項目対応の完了ではない。新CHDを通常起動し、旧版のステートは流用しない。
 
 **BATTLE_SKIP06：[BATTLE_SKIP06_TRIAL01（Drive）](https://drive.google.com/drive/folders/1Uvtv6qRqOduaJZyywDTxnUfQsZUD2hyV)**。戦闘スキップの描画命令が後の武器一覧・文字表示を壊す問題を修正。結果表示のGPU領域を分離し、BGMの待機処理・顔対策・R1プロローグ早送り・54曲素材は維持する。[原因・検証・再生成](docs/F_BATTLE_SKIP06.md)／[残作業](docs/F_REMAINING_20261102.md)。通常DuckStation・8MiB・CPU100%。旧ステートではなく、新CHDを通常起動してゲーム内セーブから再開する。
 

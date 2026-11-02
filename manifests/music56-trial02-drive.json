@@ -1,0 +1,82 @@
+{
+  "schema": "music56-trial02-drive-v1",
+  "release": "MUSIC56_TRIAL02",
+  "folder_id": "1ZA8z9tUVSR6cqyhgji82cVMo7lc3ONMT",
+  "folder_url": "https://drive.google.com/drive/folders/1ZA8z9tUVSR6cqyhgji82cVMo7lc3ONMT",
+  "baseline": "MUSIC56_TRIAL01",
+  "converted_soundtest_entries": 56,
+  "last_entry": {
+    "new_no": 56,
+    "old_no": 59,
+    "ps_archive": 67,
+    "ss_record": 61
+  },
+  "excluded_previous_numbers": [
+    56,
+    57,
+    58,
+    60
+  ],
+  "chd": {
+    "name": "SRWF_F_SS_MUSIC56_TRIAL02.chd",
+    "bytes": 325570004,
+    "sha256": "a72d4986c3a9eb285300a77246736d789aed09673aa6b2c78806d39f8b89a841"
+  },
+  "raw_sha256": "a0afce3412a6d69f07d91cc50e514f47398d208291fc4090a1a4173b5cd3ed6e",
+  "files": [
+    {
+      "name": "SRWF_F_SS_MUSIC56_TRIAL02.zip.001",
+      "size": 94371840,
+      "sha256": "93ba941467c27f058bbc4b940026d6d4beb6aa0818cb5b43247a53514a986e72",
+      "drive_id": "13O03P8Bv6ZYuFXefH4UEQW1KuqZZVjRD",
+      "url": "https://drive.google.com/file/d/13O03P8Bv6ZYuFXefH4UEQW1KuqZZVjRD/view?usp=drivesdk"
+    },
+    {
+      "name": "SRWF_F_SS_MUSIC56_TRIAL02.zip.002",
+      "size": 94371840,
+      "sha256": "58c1151eb477acd2ecb1d6f9cd689d39a1db319c4c7e5fd14bd7d7f454b51ea8",
+      "drive_id": "1EjcBAOpCJj0ry66vUDryZvx4agZpOIVO",
+      "url": "https://drive.google.com/file/d/1EjcBAOpCJj0ry66vUDryZvx4agZpOIVO/view?usp=drivesdk"
+    },
+    {
+      "name": "SRWF_F_SS_MUSIC56_TRIAL02.zip.003",
+      "size": 94371840,
+      "sha256": "66a7ab08583d2c83888a8cf19894884afa4b004525a1611e27123ee89cc1d867",
+      "drive_id": "17-_wbe7cCerqj-lTt0lVWMvARZ_vwQle",
+      "url": "https://drive.google.com/file/d/17-_wbe7cCerqj-lTt0lVWMvARZ_vwQle/view?usp=drivesdk"
+    },
+    {
+      "name": "SRWF_F_SS_MUSIC56_TRIAL02.zip.004",
+      "size": 42454676,
+      "sha256": "d4dff7f1e3516702d70723546270a4adcac0cf8c2a02ea0976c7fe08aa14728a",
+      "drive_id": "1OkIUJkhPKAE1g8cW7hwwotmxvB-Q37yS",
+      "url": "https://drive.google.com/file/d/1OkIUJkhPKAE1g8cW7hwwotmxvB-Q37yS/view?usp=drivesdk"
+    },
+    {
+      "name": "README.txt",
+      "size": 1055,
+      "sha256": "005a6479c1ab46d0e797c69736303d21049921938ae0658a688fd60ee649715e",
+      "drive_id": "12V5_Qv3sJUWtPw-G7lAh6h8l0XN7V_JZ",
+      "url": "https://drive.google.com/file/d/12V5_Qv3sJUWtPw-G7lAh6h8l0XN7V_JZ/view?usp=drivesdk"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "size": 496,
+      "sha256": "bee13227f43baee57185648f42b696c1dbdba9e040e851db095cffe3182fd147",
+      "drive_id": "1VHg5TBcTrI2rqpC5pLGvLSmySv3CAs1E",
+      "url": "https://drive.google.com/file/d/1VHg5TBcTrI2rqpC5pLGvLSmySv3CAs1E/view?usp=drivesdk"
+    }
+  ],
+  "verification": {
+    "chd_internal": true,
+    "chd_extracted_raw_equal": true,
+    "split_zip_test": true,
+    "split_zip_extracted_chd_equal": true,
+    "drive_names_sizes_parent_equal": true,
+    "drive_server_sha256_available": false
+  },
+  "limits": [
+    "Only SoundSelect visibility changes; PS native BGM route remains.",
+    "Cold boot and in-game save required; do not load an old emulator state."
+  ]
+}
