@@ -1,0 +1,48 @@
+{
+  "schema": "f-audio-slimming-audit-v1",
+  "baseline": "MUSIC57_TRIAL01",
+  "baseline_commit": "9b46183aae69f7ed26b8a3782af5e2ccb42f6344",
+  "scope_decision": {
+    "old_no56": "Exclude from active conversion scope: no usage located, per user instruction. Not a proof of global unreachability.",
+    "old_no57_58": "User-confirmed unused data, excluded."
+  },
+  "facts": {
+    "custom_routes": 56,
+    "native_pcm_routes": 1,
+    "resident_capacity": 80,
+    "resident_storage_bytes": 86080,
+    "full_catalog_identity_callers": [
+      "sr_resident_resolve",
+      "sr_resident_validate_selected_locked"
+    ],
+    "route_wrapper_callers": [
+      "srwf_psf_all_key_off_impl",
+      "srwf_psf_play_impl"
+    ],
+    "native_original_score_for_custom": "END-only context; native score tick skipped",
+    "pcm_fanfare": "SS cue0x7f00 through original PS SEQ/VAB"
+  },
+  "source_sha256": {
+    "rebuild-stage24-core01/src/common_entry.c": "c6617676789b16a397680d846477f0e8b3f735f63cf87015051cfea2454f18c5",
+    "rebuild-stage24-core01/src/common_runtime.c": "a299735d58928dc70e7e5c0e8773fdbb61f85b7b1d09832ddcc5509ec327debb",
+    "rebuild-stage24-core01/src/resident_bank.c": "bf3cbb66cb254b867c6cf690a774ccdc10f40722306d367aa14ffd0ba277acb7",
+    "rebuild-stage24-core01/src/common_player_v2.c": "f62671e0cf0ceabcd325da9c20fecee16852325b188ffe8cf5d3655109ca5098",
+    "astra-common-converter/immutable-bank-runtime/song_route.c": "d0f907fb2c40dbed207237f3ffe83dc33d5d1001c68918134cfc6fde873ec539",
+    "astra-common-converter/immutable-bank-runtime/resident_bank.h": "3bac3460d2d976dfadd8c51e430295eb29515ae42bf00b1146847d5397f440b4"
+  },
+  "candidate_work": [
+    "Right-size resident capacity to used custom route count; validate linked layout and boot.",
+    "Replace repeated whole-catalog identity scans with a documented boot/selection validation policy, retaining selected-entry checks.",
+    "Remove unreachable legacy prototype support only after references and linked code are verified."
+  ],
+  "preserve": [
+    "Native one-shot fanfare route",
+    "Shared sound-effect/voice allocation and SPU output",
+    "Release, bank-lifetime, fade and clock guards"
+  ],
+  "limits": [
+    "Source and symbol audit only; no runtime speedup measured.",
+    "No executable or distributed media changed by this audit.",
+    "Old No.56 assets remain stored and are not shown in SoundSelect."
+  ]
+}
