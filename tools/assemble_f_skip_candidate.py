@@ -69,6 +69,11 @@ def main():
             expected_memory += [(address,0x240a00a0,0x08000000|((build['symbols'][name]>>2)&0x03ffffff)),(address+4,0x01400008,0)]
     need([tuple(p) for p in build.get('memory_patches',[])]==expected_memory,'memory veneer hook contract')
     patches += expected_memory
+    expected_prologue=[]
+    if build.get('prologue'):
+        expected_prologue=[(0x800f0054,0x0c03c2f4,0x0c000000|((build['symbols']['f_prologue_update']>>2)&0x03ffffff))]
+    need([tuple(p) for p in build.get('prologue_patches',[])]==expected_prologue,'prologue update hook contract')
+    patches += expected_prologue
     code=old['code_ranges']+build['code_ranges'];zero=old['zero_ranges']+build['zero_ranges']
     contract=loader.make_contract(target,core,patches,init_entry=old['init_entry'],code_ranges=code,zero_ranges=zero,index_source=old['index_block']['source'],index_archive_size=old['index_block']['new_archive_size'],archive_policy='repacked-stop')
     generated=loader.generate(contract);wrapper=generated['exe'];need(generated['code_data_bytes']<=4096,'wrapper capacity')

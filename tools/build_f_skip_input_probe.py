@@ -23,6 +23,7 @@ def main():
     ap.add_argument('--fresh-ticks', action='store_true', help='experimental: expire score debt beyond the four-ticket service budget')
     ap.add_argument('--song-clock', action='store_true', help='discard pre-start debt once per successful Play; preserve all playing-song ticks')
     ap.add_argument('--main-yield', action='store_true', help='bounded foreground audio service during native wait/poll calls; requires song-clock')
+    ap.add_argument('--prologue', action='store_true', help='R1: up to six local new-game prologue updates per rendered frame')
     ap.add_argument('--fastmem', action='store_true', help='word-based cached native-RAM copies/clears; preserve BIOS fallback')
     ap.add_argument('--portrait-reuse', action='store_true', help='experimental: retain a visible dialogue portrait on record-zero reuse')
     ap.add_argument('--base',type=lambda s:int(s,0),default=0x80700000,choices=(0x80700000,0x80584000))
@@ -46,6 +47,7 @@ def main():
     if a.song_clock:FLAGS += ['-DF_SONG_CLOCK']
     if a.main_yield:FLAGS += ['-DF_MAIN_YIELD']
     if a.fastmem:FLAGS += ['-DF_FASTMEM']
+    if a.prologue:FLAGS += ['-DF_PROLOGUE']
     if a.portrait_reuse:FLAGS += ['-DF_PORTRAIT_REUSE']
     z = root / 'sfc-live-contract-20261009/toolchain/zig-x86_64-linux-0.16.0/zig'
     env = dict(os.environ, ZIG_GLOBAL_CACHE_DIR=str(out / 'cache'), ZIG_LOCAL_CACHE_DIR=str(out / 'local'))
@@ -148,6 +150,12 @@ def main():
             if struct.unpack_from('<3I',data,start+(address&0x7fffff))!=(0x240a00a0,0x01400008,0x24090000|service):raise ValueError('BIOS memory veneer ABI')
             memory_patches += [(address,0x240a00a0,0x08000000|((symbols[name]>>2)&0x03ffffff)),(address+4,0x01400008,0)]
         for address,old,new in memory_patches:struct.pack_into('<I',data,start+(address&0x7fffff),new)
+    prologue_patches=[]
+    if a.prologue:
+        prologue_patches=[(0x800f0054,0x0c03c2f4,0x0c000000|((symbols['f_prologue_update']>>2)&0x03ffffff))]
+        for address,old,new in prologue_patches:
+            if struct.unpack_from('<I',data,start+(address&0x7fffff))[0]!=old:raise ValueError('prologue final visual call preimage')
+            struct.pack_into('<I',data,start+(address&0x7fffff),new)
     lib.ZSTD_compressBound.argtypes = [ctypes.c_size_t]
     lib.ZSTD_compressBound.restype = ctypes.c_size_t
     lib.ZSTD_compress.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_void_p, ctypes.c_size_t, ctypes.c_int]
@@ -179,6 +187,10 @@ def main():
     if a.fastmem:
         report=json.loads((out/'build.json').read_text());report.update(fastmem=True,memory_patches=memory_patches)
         report['source_files_sha256']['f_fastmem.c']=hashlib.sha256((repo/'driver/skip/f_fastmem.c').read_bytes()).hexdigest()
+        (out/'build.json').write_text(json.dumps(report,indent=2))
+    if a.prologue:
+        report=json.loads((out/'build.json').read_text());report.update(prologue=True,prologue_patches=prologue_patches)
+        report['source_files_sha256']['f_prologue.c']=hashlib.sha256((repo/'driver/skip/f_prologue.c').read_bytes()).hexdigest()
         (out/'build.json').write_text(json.dumps(report,indent=2))
     print(symbols)
 

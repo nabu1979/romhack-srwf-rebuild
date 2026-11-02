@@ -189,3 +189,6 @@ u32 f_skip_commit(void) {
 #ifdef F_FASTMEM
 #include "f_fastmem.c"
 #endif
+#ifdef F_PROLOGUE
+#include "f_prologue.c"
+#endif

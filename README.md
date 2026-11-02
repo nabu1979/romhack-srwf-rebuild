@@ -8,7 +8,7 @@ PS1版『スーパーロボット大戦F』『スーパーロボット大戦F完
 
 **BGM素材の基準版：[REDESIGN05_TRIAL01（Drive）](https://drive.google.com/drive/folders/1Q-HtwdvwM7e8MzEnj9AC8JR0Y29QXxOn)**。54変換／6原版。元サウンドテスト53項目と追加No.54をSS化。No.12はPS「νガンダム」枠をSS「メインテーマ」へ置換する版差候補。[変更・検証範囲・残件](docs/F_REDESIGN05.md)／[識別情報](manifests/redesign05-trial01-drive.json)。全曲音質・全場面の完成ではない。
 
-**最新試験版：[BATTLE_SKIP04_TRIAL01（Drive）](https://drive.google.com/drive/folders/19Efbm_9RKlCvMMG_Audzh9Y95EEmyY7p)**。03で本人確認された戦闘中のテンポを維持し、読込み・描画待機にも演奏処理を分散。大量メモリ処理も短縮。同じ戦闘→マップ復帰の最大演奏処理間隔2.83秒→0.083秒、リアル系第1話の同じMAP演出4.52秒→3.18秒。顔対策・□スキップ・54曲素材は維持。[根拠・操作・残件](docs/F_BATTLE_SKIP04.md)。通常DuckStation・8MiB・CPU100%。短い揺れ・全場面・Android確認は残る。
+**最新試験版：[BATTLE_SKIP05_TRIAL01（Drive）](https://drive.google.com/drive/folders/1yPV1QsRPfmUcI_DcWPykCnO0rUJRa1d8)**。新規ゲームのプロローグを**R1保持で最大6倍、解除で通常速度**にする。BGMは通常速度、START／○の全文スキップも維持。04の場面切替対策・高速コピー、顔対策・□戦闘スキップ・54曲素材を含む。[操作・根拠](docs/F_BATTLE_SKIP05.md)／[現行の残作業](docs/F_REMAINING_20261102.md)。通常DuckStation・8MiB・CPU100%。全場面・Androidの確認とNo.55〜60は残る。
 
 **追加不具合への対応：[顔欠落の再現・修正候補](docs/F_PORTRAIT_20261101.md)／[場面切替のBGM早送り・待機](docs/F_TRANSITIONS_20261101.md)**。本人の2ステートから顔再利用時の描画サイズ破損を確認し、候補では同じ会話位置を正常表示。BATTLE_SKIP02へ統合し、通常起動・直接コンティニュー・1→2→3→4→停止→再開を確認。長い待機全体とデモ経由bank待ちは未解決。
 

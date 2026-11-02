@@ -1,6 +1,8 @@
 # Codex 引継ぎ：F SS版BGM移植・Preview08
 
-**最新入口：2026-11-01 [BATTLE_SKIP04_TRIAL01](F_BATTLE_SKIP04.md)**。03の戦闘テンポは本人が改善を確認。残る場面遷移時の停止→早送りとリアル系第1話を調査し、native wait/pollでの限定的MAIN処理と元RAMコピー／消去の高速化を追加。同じ戦闘復帰の最大callback間隔170→5 VSync、MAP演出271→191 VSync。配布・hashは[Drive manifest](../manifests/battle-skip04-trial01-drive.json)、数値根拠は[runtime manifest](../manifests/battle-skip04-runtime-20261101.json)。全場面・Androidと既知のデモ経由bank待ちは残る。
+**最新入口：2026-11-02 [BATTLE_SKIP05_TRIAL01](F_BATTLE_SKIP05.md)**。本人の追加要望により、SRW3を参考にR1保持中のプロローグ6倍送りを実装。Fの8 thread専用更新と終了通知を保ち、BGMは通常速度。04の待機・コピー対策も継承し、同じ戦闘復帰の最大callback間隔5 VSyncを再確認。[Drive manifest](../manifests/battle-skip05-trial01-drive.json)／[実測manifest](../manifests/battle-skip05-runtime-20261102.json)／[現行残作業](F_REMAINING_20261102.md)。最新ソースは本repoで再生成可能。以下の「未発見」「未対応」は過去の各版についての記録と区別する。
+
+**前版：2026-11-01 [BATTLE_SKIP04_TRIAL01](F_BATTLE_SKIP04.md)**。03の戦闘テンポは本人が改善を確認。残る場面遷移時の停止→早送りとリアル系第1話を調査し、native wait/pollでの限定的MAIN処理と元RAMコピー／消去の高速化を追加。同じ戦闘復帰の最大callback間隔170→5 VSync、MAP演出271→191 VSync。配布・hashは[Drive manifest](../manifests/battle-skip04-trial01-drive.json)、数値根拠は[runtime manifest](../manifests/battle-skip04-runtime-20261101.json)。全場面・Androidと既知のデモ経由bank待ちは残る。
 
 **2026-11-01の最新入口：[BATTLE_SKIP03・再生中テンポ低下の修正](F_BATTLE_SKIP03.md)**。本人は02の顔／冒頭対策を確認したが、主に曲のテンポが遅くなると報告。4 tick超を毎回保留する処理が同一デモで50 tickを失うと確認し、保留を成功Play直後の1回へ限定した。約30秒の譜面進行29.18→30.00秒。新CHDの通常起動・1→2→停止→2再開と4分割ZIPを確認しDriveへ配置。遷移待ちは別件で、同一計測遷移は02の12.72秒→03の22.77秒。デモ経由bank待ちも未解決。以下の旧履歴より最新入口を優先する。
 

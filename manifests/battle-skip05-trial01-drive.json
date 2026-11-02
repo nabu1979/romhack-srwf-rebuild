@@ -1,0 +1,75 @@
+{
+  "schema": "srwf-private-drive-release-v1",
+  "date": "2026-11-02",
+  "label": "SRWF_F_SS_BATTLE_SKIP05_TRIAL01",
+  "folder_id": "1yPV1QsRPfmUcI_DcWPykCnO0rUJRa1d8",
+  "folder_url": "https://drive.google.com/drive/folders/1yPV1QsRPfmUcI_DcWPykCnO0rUJRa1d8",
+  "chd": {
+    "name": "SRWF_F_SS_BATTLE_SKIP05_TRIAL01.chd",
+    "bytes": 325754414,
+    "sha256": "b004fb2f0a882145935496a1fb70c2d546b1b85077159583c547a7e23202bc3d"
+  },
+  "files": [
+    {
+      "name": "SRWF_F_SS_BATTLE_SKIP05_TRIAL01.zip.001",
+      "bytes": 94371840,
+      "sha256": "40dfb971f3c41da9a7c86b82b56998efb06cf2f51e50c7c43624b7de3438fbab",
+      "id": "1B4J4LvFl_kSP15oTSWOM_2N_ubaWhwj-",
+      "url": "https://drive.google.com/file/d/1B4J4LvFl_kSP15oTSWOM_2N_ubaWhwj-/view?usp=drivesdk",
+      "metadata_verified": true
+    },
+    {
+      "name": "SRWF_F_SS_BATTLE_SKIP05_TRIAL01.zip.002",
+      "bytes": 94371840,
+      "sha256": "791c306ad1d2828890e2d514065d63938e5b469109149e587489bc986262c740",
+      "id": "10_79tMcIvcU424-FlrdN6W7UuTJ3nUbR",
+      "url": "https://drive.google.com/file/d/10_79tMcIvcU424-FlrdN6W7UuTJ3nUbR/view?usp=drivesdk",
+      "metadata_verified": true
+    },
+    {
+      "name": "SRWF_F_SS_BATTLE_SKIP05_TRIAL01.zip.003",
+      "bytes": 94371840,
+      "sha256": "a22fcfacb8604644af9f22d326f0459b7bfb1b44083f036fa80abaa8740cab85",
+      "id": "1ADgztpIZ0-jEUX5_iAnVByG5ieOk0rnO",
+      "url": "https://drive.google.com/file/d/1ADgztpIZ0-jEUX5_iAnVByG5ieOk0rnO/view?usp=drivesdk",
+      "metadata_verified": true
+    },
+    {
+      "name": "SRWF_F_SS_BATTLE_SKIP05_TRIAL01.zip.004",
+      "bytes": 42639098,
+      "sha256": "81cd626300838c7e9ee9994fc5f8e1bc89335e38f89c3bb44d94a81603ec9d8d",
+      "id": "12nn2H5g4PRFJMN2v5uGCVJZO3bS4qFbA",
+      "url": "https://drive.google.com/file/d/12nn2H5g4PRFJMN2v5uGCVJZO3bS4qFbA/view?usp=drivesdk",
+      "metadata_verified": true
+    },
+    {
+      "name": "README.txt",
+      "bytes": 1451,
+      "sha256": "14450fda1bcd37091ed578ac9de652d87cb8f86b95469f24228e669d2ddc49b8",
+      "id": "1ww-2zXfTPeUTcXn5v-kJwvWkvTPYPwgq",
+      "url": "https://drive.google.com/file/d/1ww-2zXfTPeUTcXn5v-kJwvWkvTPYPwgq/view?usp=drivesdk",
+      "metadata_verified": true
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 526,
+      "sha256": "a1c13cc7e4ef9476d7643b0f0b73589fa553115e63d8c63c5b41c54da32895e4",
+      "id": "1ttgTjW7EQPgsyxqvIh5RirqwHvTQG9SW",
+      "url": "https://drive.google.com/file/d/1ttgTjW7EQPgsyxqvIh5RirqwHvTQG9SW/view?usp=drivesdk",
+      "metadata_verified": true
+    }
+  ],
+  "core_sha256": "0f8be2cfe4d239c69a8513bee8edf196b6edf5fab3b04590efe2a95fd320b88f",
+  "raw_sha256": "71d09d07e3700b90fee8bea608d2bbed7e10c6c57602d732ed4f2811f8d227b7",
+  "extraction": "All four .zip.001 through .004 volumes in one folder; open .001 in ZArchiver.",
+  "verification": [
+    "chdman verify: raw/overall SHA1 successful",
+    "CHD extractcd raw SHA256 matches generated BIN",
+    "7z test successful; streamed CHD extraction SHA256 matches",
+    "Drive metadata names, sizes, parent IDs read back"
+  ],
+  "limits": [
+    "Drive connector returned no remote digest; no remote byte readback claim.",
+    "Android user acceptance pending; old states restore old resident code."
+  ]
+}

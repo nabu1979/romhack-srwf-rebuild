@@ -46,6 +46,8 @@ def inspect_transition(raw, core, media, music):
         'A stale bank identity is reported, never treated as permission to free or reuse resources.']
     if 'f_main_yield' in media['skip']['symbols']:
         result['main_yield']=dict(zip(('served','exclusion_guards','largest_debt','busy','last_frame'),at(media['skip']['symbols']['f_main_yield'],'<5I')))
+    if 'f_prologue' in media['skip']['symbols']:
+        result['prologue']=dict(zip(('callback_visits','extra_updates'),at(media['skip']['symbols']['f_prologue'],'<2I')))
     return result
 
 def main():

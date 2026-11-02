@@ -1,0 +1,881 @@
+{
+  "schema": "srwf-prologue-six-update-v1",
+  "date": "2026-11-02",
+  "label": "BATTLE_SKIP05_TRIAL01",
+  "parent_commit": "93b5d9627237958f01901e448865c9bdf5fea31e",
+  "reference": {
+    "repository": "nabu1979/romhack-srw3-rebuild",
+    "commit": "6f8c633f5d7e9edb1cf815f1d03f5bf0807ceb45",
+    "document": "analysis/ps1-ui/opening-telop/chd-six-update/README.md",
+    "document_blob_sha": "de2ad3b3278c7ea8a78e66703dc86daac7321b37",
+    "ported_concept": "bounded local VM/visual updates, render once, preserve signals and native skip"
+  },
+  "configuration": {
+    "emulator": "ordinary DuckStation",
+    "ram_bytes": 8388608,
+    "cpu_percent": 100,
+    "renderer": "Software",
+    "r1_keyboard": "E",
+    "audio_backend": "Null",
+    "limits": "Score-clock measurements, not an audible fidelity comparison."
+  },
+  "build": {
+    "core_sha256": "0f8be2cfe4d239c69a8513bee8edf196b6edf5fab3b04590efe2a95fd320b88f",
+    "core_bytes": 3725312,
+    "wrapper_sha256": "f8fdc13deec964e6c59ad24c2ec24b912b03c0e36e5aadd7050ed78d0b8b30fe",
+    "wrapper_bytes": 3808,
+    "native_hooks": 58,
+    "prologue_patches": [
+      [
+        2148466772,
+        201573108,
+        202774633
+      ]
+    ],
+    "code_ranges": [
+      [
+        2153267200,
+        2153278212
+      ]
+    ],
+    "zero_ranges": [
+      [
+        2153278336,
+        2153283504
+      ]
+    ],
+    "code_state_end": 2153283504,
+    "script_start": 2153283584,
+    "code_state_spare_bytes": 80,
+    "source_files_sha256": {
+      "f_skip_probe.c": "54d476f09de85abb5e6a828a607d37c5ee9cf569136fa01beaab857ed722b6a6",
+      "f_skip_display.c": "60ee7e7e497884dbc1ec818a410d084a7b02618b75a5a0b2709068f1fc0a304c",
+      "f_portrait.c": "fe5c1ea2685f66c029c4cb8f2710addc2395f3fa3c97cc98dba752bae9ac95c7",
+      "song_clock.c": "5b88b8687ad7fbf30b1b2fbac0d98de38b3711c52b775bfee1e96b55e5b0f98d",
+      "song_clock.h": "e46e7a93d1bb7391e6006a5e2ce9a80d719dc261b227a3653c0009b76d44bf51",
+      "main_ticks.h": "683b2c917b376326895754b8f8e738d88332996ea7a48a1600ed8f810ee82047",
+      "f_main_yield.c": "6ff71f88488f602b1454caa4f74d8c653734121a61cf3822cc0914dddbb0a0e2",
+      "f_fastmem.c": "11090648c39c4a965cc5c18746f80b20e881c957705570582f471ec351348486",
+      "f_prologue.c": "21527a5c8fea9337a301317428c6034807fdd99328125e7b73cd35ac58f525ff"
+    },
+    "source_sha256": "54d476f09de85abb5e6a828a607d37c5ee9cf569136fa01beaab857ed722b6a6",
+    "baseline_prefix_patch_bytes": 12,
+    "resident_patches": [
+      [
+        2149653784,
+        201867729,
+        202772480
+      ],
+      [
+        2149653468,
+        201879268,
+        202772543
+      ],
+      [
+        2149650900,
+        201867236,
+        202772510
+      ]
+    ]
+  },
+  "prepared_input_sha256": "07743a124ab3c66ec7c05b6491b5f286bd96ed98f6ae1babfc2d18e038b8fd3b",
+  "source_state_sha256": "c8db08157cfcbb2d26357d8263595a8edb9e57432f437d427d6c553ccfb0a481",
+  "prepared_reproduced_byte_exact": true,
+  "disabled_feature_reproduces_04_byte_exact": true,
+  "clock_held": {
+    "before_sha256": "72bd05400553310e646ab60571939cfc5d34c9adabc4842f96d54d0e9fff9706",
+    "after_sha256": "5e1c9195194aa8f9571c44bdbc77f1c31e55a0206faf7bf0b0ce8217c19869cc",
+    "record": 51,
+    "vsync": 241,
+    "native_ticks": 241,
+    "consumed_ticks": 241,
+    "score_callbacks": 241,
+    "score_per_native_tick": 1.0,
+    "pending_before": 0,
+    "pending_after": 0,
+    "pre_start_ticks": 0,
+    "limits": [
+      "Endpoints cannot prove no pause, restart or different song between captures; use the recorded operation sequence.",
+      "Native ticks and score callbacks measure progression, not audible quality or host wall-clock speed."
+    ]
+  },
+  "clock_released": {
+    "before_sha256": "791c6e3b4e88fc33e1507f45678776910ad63b15384aa265ff87aee1a090429e",
+    "after_sha256": "6c85f7d97cbc24616788d2555d7595f62c715060b2f84f9c30a4f118d463ec81",
+    "record": 51,
+    "vsync": 241,
+    "native_ticks": 241,
+    "consumed_ticks": 241,
+    "score_callbacks": 241,
+    "score_per_native_tick": 1.0,
+    "pending_before": 0,
+    "pending_after": 0,
+    "pre_start_ticks": 0,
+    "limits": [
+      "Endpoints cannot prove no pause, restart or different song between captures; use the recorded operation sequence.",
+      "Native ticks and score callbacks measure progression, not audible quality or host wall-clock speed."
+    ]
+  },
+  "states": {
+    "held": {
+      "state_sha256": "f49edcaf38dc3b0de1703b1eafb434a7800ced7da03880b3b683f64e69bf2e7a",
+      "vm_operand": 2149128895,
+      "music": {
+        "ticks": 13603,
+        "source_steps": 101530,
+        "at_sample": 9998205,
+        "source_fraction": 1200,
+        "event_budget": 64,
+        "record": 51,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 12241,
+        "polls": 0,
+        "free_calls": 4,
+        "completed": 4,
+        "faults": 0
+      },
+      "main_ticks": {
+        "posted": 13603,
+        "taken": 13603,
+        "pending": 0,
+        "peak": 145
+      },
+      "prologue": {
+        "callback_visits": 356,
+        "extra_updates": 910
+      },
+      "vsync": 13732
+    },
+    "release": {
+      "state_sha256": "8b5dc9c521a12c2fd6c1a49af875159627b456754124b7e25ad6fe0dc03270a6",
+      "vm_operand": 2149128895,
+      "music": {
+        "ticks": 13845,
+        "source_steps": 103551,
+        "at_sample": 10176075,
+        "source_fraction": 2520,
+        "event_budget": 64,
+        "record": 51,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 12483,
+        "polls": 0,
+        "free_calls": 4,
+        "completed": 4,
+        "faults": 0
+      },
+      "main_ticks": {
+        "posted": 13845,
+        "taken": 13845,
+        "pending": 0,
+        "peak": 145
+      },
+      "prologue": {
+        "callback_visits": 598,
+        "extra_updates": 1210
+      },
+      "vsync": 13974
+    },
+    "start": {
+      "state_sha256": "ad503ac27dc1c4d3fc0bf9f206aa19467e7bfc99b48426aca8e3d83aacd9d794",
+      "vm_operand": 2147560137,
+      "music": {
+        "ticks": 14207,
+        "source_steps": 106533,
+        "at_sample": 10442145,
+        "source_fraction": 1260,
+        "event_budget": 64,
+        "record": 33,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 12842,
+        "polls": 0,
+        "free_calls": 5,
+        "completed": 5,
+        "faults": 0
+      },
+      "main_ticks": {
+        "posted": 14207,
+        "taken": 14207,
+        "pending": 0,
+        "peak": 145
+      },
+      "prologue": {
+        "callback_visits": 724,
+        "extra_updates": 1210
+      },
+      "vsync": 14336
+    },
+    "release-a": {
+      "state_sha256": "791c6e3b4e88fc33e1507f45678776910ad63b15384aa265ff87aee1a090429e",
+      "vm_operand": 2149128895,
+      "music": {
+        "ticks": 13603,
+        "source_steps": 101530,
+        "at_sample": 9998205,
+        "source_fraction": 1200,
+        "event_budget": 64,
+        "record": 51,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 12241,
+        "polls": 0,
+        "free_calls": 4,
+        "completed": 4,
+        "faults": 0
+      },
+      "main_ticks": {
+        "posted": 13603,
+        "taken": 13603,
+        "pending": 0,
+        "peak": 145
+      },
+      "prologue": {
+        "callback_visits": 356,
+        "extra_updates": 605
+      },
+      "vsync": 13732
+    },
+    "release-b": {
+      "state_sha256": "6c85f7d97cbc24616788d2555d7595f62c715060b2f84f9c30a4f118d463ec81",
+      "vm_operand": 2149128895,
+      "music": {
+        "ticks": 13844,
+        "source_steps": 103543,
+        "at_sample": 10175340,
+        "source_fraction": 660,
+        "event_budget": 64,
+        "record": 51,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 12482,
+        "polls": 0,
+        "free_calls": 4,
+        "completed": 4,
+        "faults": 0
+      },
+      "main_ticks": {
+        "posted": 13844,
+        "taken": 13844,
+        "pending": 0,
+        "peak": 145
+      },
+      "prologue": {
+        "callback_visits": 597,
+        "extra_updates": 605
+      },
+      "vsync": 13973
+    },
+    "natural": {
+      "state_sha256": "e44f8011d5aa3a7d06eae4371c6795cea71f11f503a11f9505be0e9459112a3f",
+      "vm_operand": 2149128895,
+      "music": {
+        "ticks": 15402,
+        "source_steps": 116555,
+        "at_sample": 11320470,
+        "source_fraction": 5100,
+        "event_budget": 64,
+        "record": 51,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 14040,
+        "polls": 0,
+        "free_calls": 4,
+        "completed": 4,
+        "faults": 0
+      },
+      "main_ticks": {
+        "posted": 15402,
+        "taken": 15402,
+        "pending": 0,
+        "peak": 145
+      },
+      "prologue": {
+        "callback_visits": 2152,
+        "extra_updates": 8080
+      },
+      "vsync": 15531
+    },
+    "after": {
+      "state_sha256": "0379c3e73df59f31ca98577b24048bf3bf5a72cb9bdbae0c5b478f36d6bb4275",
+      "vm_operand": 2149128909,
+      "music": {
+        "ticks": 15524,
+        "source_steps": 117574,
+        "at_sample": 11410140,
+        "source_fraction": 4980,
+        "event_budget": 64,
+        "record": 51,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 14162,
+        "polls": 0,
+        "free_calls": 4,
+        "completed": 4,
+        "faults": 0
+      },
+      "main_ticks": {
+        "posted": 15524,
+        "taken": 15524,
+        "pending": 0,
+        "peak": 145
+      },
+      "prologue": {
+        "callback_visits": 2267,
+        "extra_updates": 8375
+      },
+      "vsync": 15653
+    },
+    "held-a": {
+      "state_sha256": "72bd05400553310e646ab60571939cfc5d34c9adabc4842f96d54d0e9fff9706",
+      "vm_operand": 2149128895,
+      "music": {
+        "ticks": 13721,
+        "source_steps": 102515,
+        "at_sample": 10084935,
+        "source_fraction": 4200,
+        "event_budget": 64,
+        "record": 51,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 12359,
+        "polls": 0,
+        "free_calls": 4,
+        "completed": 4,
+        "faults": 0
+      },
+      "main_ticks": {
+        "posted": 13721,
+        "taken": 13721,
+        "pending": 0,
+        "peak": 145
+      },
+      "prologue": {
+        "callback_visits": 474,
+        "extra_updates": 1505
+      },
+      "vsync": 13850
+    },
+    "held-b": {
+      "state_sha256": "5e1c9195194aa8f9571c44bdbc77f1c31e55a0206faf7bf0b0ce8217c19869cc",
+      "vm_operand": 2149128895,
+      "music": {
+        "ticks": 13962,
+        "source_steps": 104528,
+        "at_sample": 10262070,
+        "source_fraction": 3660,
+        "event_budget": 64,
+        "record": 51,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 12600,
+        "polls": 0,
+        "free_calls": 4,
+        "completed": 4,
+        "faults": 0
+      },
+      "main_ticks": {
+        "posted": 13962,
+        "taken": 13962,
+        "pending": 0,
+        "peak": 145
+      },
+      "prologue": {
+        "callback_visits": 715,
+        "extra_updates": 2710
+      },
+      "vsync": 14091
+    },
+    "held-end": {
+      "state_sha256": "b1044a9b572486c0ba7933b0b5dc3f158000ac826d107aed0e2de5db345ef60f",
+      "vm_operand": 2147560137,
+      "music": {
+        "ticks": 15817,
+        "source_steps": 119980,
+        "at_sample": 11625495,
+        "source_fraction": 2100,
+        "event_budget": 64,
+        "record": 33,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 14453,
+        "polls": 0,
+        "free_calls": 5,
+        "completed": 5,
+        "faults": 0
+      },
+      "main_ticks": {
+        "posted": 15817,
+        "taken": 15817,
+        "pending": 0,
+        "peak": 145
+      },
+      "prologue": {
+        "callback_visits": 1918,
+        "extra_updates": 8724
+      },
+      "vsync": 15946
+    },
+    "end-release": {
+      "state_sha256": "064670a3bdf7ee56a1c5613908d0835e1cc23a1c84194714bac18a21e21c0c75",
+      "vm_operand": 2147560137,
+      "music": {
+        "ticks": 15939,
+        "source_steps": 120999,
+        "at_sample": 11715165,
+        "source_fraction": 1980,
+        "event_budget": 64,
+        "record": 33,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 14575,
+        "polls": 0,
+        "free_calls": 5,
+        "completed": 5,
+        "faults": 0
+      },
+      "main_ticks": {
+        "posted": 15939,
+        "taken": 15939,
+        "pending": 0,
+        "peak": 145
+      },
+      "prologue": {
+        "callback_visits": 1918,
+        "extra_updates": 8724
+      },
+      "vsync": 16068
+    },
+    "circle": {
+      "state_sha256": "57cd8cd0202500fb508cd65ef853d0478be8654b8559394bda037aba65e7858a",
+      "vm_operand": 2147560137,
+      "music": {
+        "ticks": 13789,
+        "source_steps": 103033,
+        "at_sample": 10134915,
+        "source_fraction": 3360,
+        "event_budget": 64,
+        "record": 33,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 12424,
+        "polls": 0,
+        "free_calls": 5,
+        "completed": 5,
+        "faults": 0
+      },
+      "main_ticks": {
+        "posted": 13789,
+        "taken": 13789,
+        "pending": 0,
+        "peak": 145
+      },
+      "prologue": {
+        "callback_visits": 234,
+        "extra_updates": 5
+      }
+    }
+  },
+  "cold_media_states": {
+    "cold-title": {
+      "state_sha256": "074e11ebf359fe613a3d6909e362bbac82104def71a3a2e85b3594d21328bb1a",
+      "vm_operand": 2147577295,
+      "music": {
+        "ticks": 1736,
+        "source_steps": 3232,
+        "at_sample": 1275960,
+        "source_fraction": 1740,
+        "event_budget": 64,
+        "record": 49,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 2,
+        "flush_serial": 387,
+        "polls": 0,
+        "free_calls": 0,
+        "completed": 0,
+        "faults": 0
+      },
+      "main_ticks": {
+        "posted": 1736,
+        "taken": 1736,
+        "pending": 0,
+        "peak": 145
+      },
+      "prologue": {
+        "callback_visits": 1208,
+        "extra_updates": 0
+      }
+    },
+    "cold-prologue": {
+      "state_sha256": "fa175c88e4833c0085b59b3a6339be01ea4811caba8d5376607111d7620a34bc",
+      "vm_operand": 2147582391,
+      "music": {
+        "ticks": 3716,
+        "source_steps": 19719,
+        "at_sample": 2731260,
+        "source_fraction": 3780,
+        "event_budget": 64,
+        "record": 17,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 2,
+        "flush_serial": 2364,
+        "polls": 0,
+        "free_calls": 1,
+        "completed": 1,
+        "faults": 0
+      },
+      "main_ticks": {
+        "posted": 3716,
+        "taken": 3716,
+        "pending": 0,
+        "peak": 145
+      },
+      "prologue": {
+        "callback_visits": 2543,
+        "extra_updates": 0
+      }
+    },
+    "cold-menu": {
+      "state_sha256": "c748aa3f02534bbfb63598c7a6a41520fcc523d102caa001751d54845d8f9e31",
+      "vm_operand": 2147577225,
+      "music": {
+        "ticks": 9844,
+        "source_steps": 70852,
+        "at_sample": 7235340,
+        "source_fraction": 1740,
+        "event_budget": 64,
+        "record": 0,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 8488,
+        "polls": 0,
+        "free_calls": 2,
+        "completed": 2,
+        "faults": 0
+      },
+      "main_ticks": {
+        "posted": 9844,
+        "taken": 9844,
+        "pending": 0,
+        "peak": 145
+      },
+      "prologue": {
+        "callback_visits": 2543,
+        "extra_updates": 0
+      }
+    },
+    "cold-held-end": {
+      "state_sha256": "87952b75517f48cbf6d69a33d7b45efc916f2191bd4e4f45effd5cf84513ce6e",
+      "vm_operand": 2149128909,
+      "music": {
+        "ticks": 13123,
+        "source_steps": 97537,
+        "at_sample": 9645405,
+        "source_fraction": 4440,
+        "event_budget": 64,
+        "record": 51,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 11761,
+        "polls": 0,
+        "free_calls": 4,
+        "completed": 4,
+        "faults": 0
+      },
+      "main_ticks": {
+        "posted": 13123,
+        "taken": 13123,
+        "pending": 0,
+        "peak": 145
+      },
+      "prologue": {
+        "callback_visits": 4758,
+        "extra_updates": 8874
+      }
+    },
+    "cold-after": {
+      "state_sha256": "386e42d5fbd07862a940d34d2ad4345b13aa20a1c368ac05ca4d560f85062f78",
+      "vm_operand": 2147560137,
+      "music": {
+        "ticks": 13304,
+        "source_steps": 99007,
+        "at_sample": 9778440,
+        "source_fraction": 4440,
+        "event_budget": 64,
+        "record": 33,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 11940,
+        "polls": 0,
+        "free_calls": 5,
+        "completed": 5,
+        "faults": 0
+      },
+      "main_ticks": {
+        "posted": 13304,
+        "taken": 13304,
+        "pending": 0,
+        "peak": 145
+      },
+      "prologue": {
+        "callback_visits": 4758,
+        "extra_updates": 8874
+      }
+    }
+  },
+  "cold_label_notes": {
+    "cold-prologue": "Actual attract battle demo, despite initial capture label.",
+    "cold-held-end": "Prologue has exited its VM wait; transition still in progress.",
+    "cold-after": "Character selection with portrait; record33, bound1."
+  },
+  "battle_map": {
+    "state_sha256": "bb7908678696c21fed9bf238d637bcfb6346c5ae938b47e05a7a1768c2e64e60",
+    "image_sha256": "d2e3733a86d63ae418a254a256370609a6cd80391abd81637c10e3e338bd60bd",
+    "mode": 0,
+    "record": 14,
+    "rows": 1490,
+    "trace_full": false,
+    "source_state_sha256": "2ab8793dbbc5fd8a2113429b91fe8b392d275099baf7d528e667a50c5ebf98f2",
+    "trace_payload_sha256": "1b4ab015ccebe2651282eb587b11c199c3c3e09fba524e6ba4d9c7e54adf778f",
+    "first_target_vsync": 66421,
+    "vsync_until_target": 0,
+    "first_target_pending": 1,
+    "maximum_callbacks_one_vsync": 4,
+    "expired_physical_ticks": 0,
+    "samples": [
+      {
+        "requested_vsync": 1,
+        "observed_vsync": 1,
+        "source_steps": 9,
+        "source_seconds": 0.017959183673469388,
+        "pending": 1
+      },
+      {
+        "requested_vsync": 10,
+        "observed_vsync": 10,
+        "source_steps": 84,
+        "source_seconds": 0.1676190476190476,
+        "pending": 1
+      },
+      {
+        "requested_vsync": 30,
+        "observed_vsync": 30,
+        "source_steps": 251,
+        "source_seconds": 0.5008616780045352,
+        "pending": 1
+      },
+      {
+        "requested_vsync": 60,
+        "observed_vsync": 61,
+        "source_steps": 493,
+        "source_seconds": 0.9837641723356009,
+        "pending": 3
+      },
+      {
+        "requested_vsync": 120,
+        "observed_vsync": 120,
+        "source_steps": 1002,
+        "source_seconds": 1.999455782312925,
+        "pending": 1
+      },
+      {
+        "requested_vsync": 600,
+        "observed_vsync": 600,
+        "source_steps": 5012,
+        "source_seconds": 10.001269841269842,
+        "pending": 1
+      },
+      {
+        "requested_vsync": 1200,
+        "observed_vsync": 1200,
+        "source_steps": 10023,
+        "source_seconds": 20.000544217687075,
+        "pending": 1
+      }
+    ],
+    "limits": [
+      "Instrumentation has nonzero overhead; VSync/60 is a nominal conversion, not a wall-clock benchmark.",
+      "Source-step progression is not an audio capture or proof that every voice sounded.",
+      "Target start is the first observed take with that record; the native Play call precedes it.",
+      "This reader authenticates the probe image/caller only; the input state is separately hash pinned."
+    ],
+    "maximum_callback_gap_vsync": 5
+  },
+  "skip": {
+    "state_sha256": "6bdbc2bdde153acb6ab4d74c8f318cdf9beb3a2051b2df8afcec7cdee8bd1514",
+    "phase": 0,
+    "accepted": 1,
+    "bypassed": 1,
+    "calculations": 1,
+    "commits": 1,
+    "display": {
+      "phase": 7,
+      "ticks": 176,
+      "seen": 3,
+      "side": 1,
+      "mask": 3,
+      "delay": 10,
+      "fault": 0,
+      "prepared": 1
+    },
+    "music": {
+      "ticks": 82683,
+      "source_steps": 428396,
+      "at_sample": 60772005,
+      "source_fraction": 2220,
+      "event_budget": 64,
+      "record": 14,
+      "quality": 15,
+      "initialized": 1,
+      "bound": 1,
+      "busy": 0,
+      "fault": 0
+    },
+    "bank": {
+      "pending_mask": 0,
+      "poison_mask": 3,
+      "flush_serial": 81234,
+      "polls": 0,
+      "free_calls": 16,
+      "completed": 16,
+      "faults": 0
+    },
+    "prologue": {
+      "callback_visits": 0,
+      "extra_updates": 0
+    }
+  },
+  "tests": [
+    "5 C/UBSan suites: prologue, portrait, skip, main_yield, fastmem",
+    "3 Python battle skip contract tests",
+    "all captured production code ranges/native hooks/resident gates authenticated",
+    "CHD and split ZIP roundtrip, Drive metadata readback"
+  ],
+  "limits": [
+    "Finite fixed states and one cold boot, not all campaign scenes.",
+    "Native foreground and renderer remain once per callback; extra loop does not call audio or main VM.",
+    "All 54 accepted music assets unchanged; No55-60 remain native.",
+    "Known demo-to-Continue stale bank wait not resolved by this feature.",
+    "No claim of Android listening acceptance or complete elimination of transition jitter."
+  ]
+}
