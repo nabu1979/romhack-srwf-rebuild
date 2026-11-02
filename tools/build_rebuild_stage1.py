@@ -32,7 +32,7 @@ def main():
  a=ap.parse_args();root=a.workspace.resolve();base=a.baseline.resolve();out=a.out.resolve()
  if out.exists() or not out.is_relative_to(root):raise ValueError('fresh private output required')
  meta=json.loads((base/'build.json').read_text())
- if meta['resident_sha256'] not in ('6bf1c4176fb92e3836c316dc6425ed635f6a34cf4037325b0cb0ea512c050cab', 'e9555c27817b1e488bb49d026aecaf34bcde008d110dfcaaba373a6ec15d0509', 'b43237a44c228efa2cb70149ffaf68e438551407aabbfbc0cffd44e0f6f9cf9c', 'ccf1840d81ade9fdea8cf6ed167724e73e72f3a760a428ea6bf5be5cd382544f', '9cd130c9ed9257d9c594d7af6b642607292475024062ffda403bc1301d86bac9'):raise ValueError('exact reviewed F42/menu50/menu52/menu53/menu54 baseline required')
+ if meta['resident_sha256'] not in ('6bf1c4176fb92e3836c316dc6425ed635f6a34cf4037325b0cb0ea512c050cab', 'e9555c27817b1e488bb49d026aecaf34bcde008d110dfcaaba373a6ec15d0509', 'b43237a44c228efa2cb70149ffaf68e438551407aabbfbc0cffd44e0f6f9cf9c', 'ccf1840d81ade9fdea8cf6ed167724e73e72f3a760a428ea6bf5be5cd382544f', '9cd130c9ed9257d9c594d7af6b642607292475024062ffda403bc1301d86bac9', '3a1b180f3be4c5b76dfb89f1ada8cd74e4985842c8813def51e3c3723ffe180c', '3692c24240d5726f52866c42002b4dff950f2e9ab45f04c787d560efd3c80b68'):raise ValueError('exact reviewed F42/menu50/menu52/menu53/menu54 baseline required')
  if sha(base/'FCORE.BIN') != meta['resident_sha256']:raise ValueError('baseline core identity mismatch')
  originals=[]
  for p,h in meta['source_sha256'].items():
@@ -45,7 +45,7 @@ def main():
  def source(name):return next(p for p in originals if p.name==name).read_text()
  changed={}
  baseline_report=json.loads((base/'reconstruction-seven-report.json').read_text())
- if bool(a.checked_dsp2) != (baseline_report['profile'] in ('menu53-matrix','menu54-version-pair')):
+ if bool(a.checked_dsp2) != (baseline_report['profile'] in ('menu53-matrix','menu54-version-pair','menu55-startup','menu56-extra-cues')):
   raise ValueError('menu53 and checked DSP2 must be selected together')
  if a.checked_dsp2:
   from rebuild_checked_dsp2 import generate as checked_matrix

@@ -1,0 +1,91 @@
+{
+  "schema": "music56-trial01-drive-v1",
+  "release": "MUSIC56_TRIAL01",
+  "date": "2026-11-02",
+  "folder_id": "1EfTkJBvoAswoN-xJoQ4VZrhw0-Ag5KgW",
+  "folder_url": "https://drive.google.com/drive/folders/1EfTkJBvoAswoN-xJoQ4VZrhw0-Ag5KgW",
+  "baseline": "BATTLE_SKIP06_TRIAL01",
+  "converted_entries": 56,
+  "native_entries": [
+    56,
+    57,
+    58,
+    60
+  ],
+  "additions": [
+    {
+      "sound_test": 55,
+      "ps_archive": 44,
+      "ss_record": 48
+    },
+    {
+      "sound_test": 59,
+      "ps_archive": 67,
+      "ss_record": 61
+    }
+  ],
+  "chd": {
+    "name": "SRWF_F_SS_MUSIC56_TRIAL01.chd",
+    "bytes": 325570006,
+    "sha256": "8c47348914c59b6625eee19af3965f6b9a3d33e83c0ca178d7aff262de6902d1"
+  },
+  "raw_sha256": "d791a3c194ffde788a860f91b081ec3ff351f45064c6f84a12d40f8f7723f485",
+  "combined_core_sha256": "f8d9bd785692bcf9e521598f85176109b724acc0235458c8b8ae392bdef739ed",
+  "files": [
+    {
+      "name": "SRWF_F_SS_MUSIC56_TRIAL01.zip.001",
+      "bytes": 94371840,
+      "sha256": "24b86bf1a28cca2292bed66533b84726cb8f78cde42eb8b65f7baeebb197ef75",
+      "drive_id": "1MZ1fypKLHSPbrYqrM719u0Y5yBkycSjD",
+      "url": "https://drive.google.com/file/d/1MZ1fypKLHSPbrYqrM719u0Y5yBkycSjD/view?usp=drivesdk"
+    },
+    {
+      "name": "SRWF_F_SS_MUSIC56_TRIAL01.zip.002",
+      "bytes": 94371840,
+      "sha256": "03a6c2f527a93c6292f20a08d774679c327aabc41c92ed51d09aba6d2ad1afdc",
+      "drive_id": "10Ae8ZK9NHRFjnX0dOCZJTek_lpNpsNa2",
+      "url": "https://drive.google.com/file/d/10Ae8ZK9NHRFjnX0dOCZJTek_lpNpsNa2/view?usp=drivesdk"
+    },
+    {
+      "name": "SRWF_F_SS_MUSIC56_TRIAL01.zip.003",
+      "bytes": 94371840,
+      "sha256": "dc2455454e9083d783934b9070ba4f7a71b4d6d47777bbeca3fe118e9b75717f",
+      "drive_id": "1MJhqTlnKRSjb3Flb3pvkB_0VFy4c_494",
+      "url": "https://drive.google.com/file/d/1MJhqTlnKRSjb3Flb3pvkB_0VFy4c_494/view?usp=drivesdk"
+    },
+    {
+      "name": "SRWF_F_SS_MUSIC56_TRIAL01.zip.004",
+      "bytes": 42454678,
+      "sha256": "844290612fbc524dd906d0e296134c623d2f190c1cb3cf04b7d885e17e321c35",
+      "drive_id": "1ZcjkOEtk1WtjdxLqTOS2V-ID_CC_M1Ss",
+      "url": "https://drive.google.com/file/d/1ZcjkOEtk1WtjdxLqTOS2V-ID_CC_M1Ss/view?usp=drivesdk"
+    },
+    {
+      "name": "README.txt",
+      "bytes": 1746,
+      "sha256": "b467d2ec013a56aed6de84067a220f1dd54fe4172887d455d0c1e7755e5d41ab",
+      "drive_id": "1gLHWtZ_faiw2O7-rDLnRsdimipkkGNVx",
+      "url": "https://drive.google.com/file/d/1gLHWtZ_faiw2O7-rDLnRsdimipkkGNVx/view?usp=drivesdk"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 496,
+      "sha256": "b540d094948a3bc12bcc5b6c1d247ca10e6eac497f1abb9075d6c52b1a3a4ae9",
+      "drive_id": "1T3Vx3361cbfW5SS2PCGZIiJTEbXwBpXX",
+      "url": "https://drive.google.com/file/d/1T3Vx3361cbfW5SS2PCGZIiJTEbXwBpXX/view?usp=drivesdk"
+    }
+  ],
+  "verification": {
+    "chd_internal": true,
+    "chd_extracted_raw_equal": true,
+    "split_zip_test": true,
+    "split_zip_extracted_chd_equal": true,
+    "drive_names_sizes_parent_equal": true,
+    "drive_server_sha256_available": false
+  },
+  "limits": [
+    "Two additional correspondences; not completion of all 60 entries.",
+    "New CHD cold boot and memory-card save required; old states restore old code.",
+    "Private media and originals remain on Drive; public repository contains code and numeric records."
+  ]
+}

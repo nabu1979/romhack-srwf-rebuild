@@ -2,6 +2,7 @@
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
+#include "f_bgm_binding.h"
 #ifdef HOST_TEST
 extern u8 memory[];
 #define M(a,t) (*(volatile t *)(memory+((a)&0x1fffff)))
@@ -41,10 +42,10 @@ int f_fresh_tick_take(struct srmt_queue *q){
  f_fresh_ticks[0]++;
  if(delta>f_fresh_ticks[2])f_fresh_ticks[2]=delta;
  f_fresh_ticks[1]+=skipped;
- if(skipped && M(0x8057a73c,u8)){
-  u32 ticks=M(0x8057a720,u32);
-  M(0x8057a728,u32)+=735u*skipped;
-  M(0x8057a720,u32)=skipped>0xffffffffu-ticks?0xffffffffu:ticks+skipped;
+ if(skipped && M(F_BGM_STATUS+0x1c,u8)){
+  u32 ticks=M(F_BGM_STATUS,u32);
+  M(F_BGM_STATUS+8,u32)+=735u*skipped;
+  M(F_BGM_STATUS,u32)=skipped>0xffffffffu-ticks?0xffffffffu:ticks+skipped;
  }
  return ready;
 }
@@ -65,10 +66,10 @@ int f_song_tick_take(struct srmt_queue *q){
  f_song_ticks[0]++;
  if(delta>f_song_ticks[2])f_song_ticks[2]=delta;
  f_song_ticks[1]+=skipped;
- if(skipped && M(0x8057a73c,u8)){
-  u32 ticks=M(0x8057a720,u32);
-  M(0x8057a728,u32)+=735u*skipped;
-  M(0x8057a720,u32)=skipped>0xffffffffu-ticks?0xffffffffu:ticks+skipped;
+ if(skipped && M(F_BGM_STATUS+0x1c,u8)){
+  u32 ticks=M(F_BGM_STATUS,u32);
+  M(F_BGM_STATUS+8,u32)+=735u*skipped;
+  M(F_BGM_STATUS,u32)=skipped>0xffffffffu-ticks?0xffffffffu:ticks+skipped;
  }
  return ready;
 }

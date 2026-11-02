@@ -8,11 +8,13 @@ PS1版『スーパーロボット大戦F』『スーパーロボット大戦F完
 
 **BGM素材の基準版：[REDESIGN05_TRIAL01（Drive）](https://drive.google.com/drive/folders/1Q-HtwdvwM7e8MzEnj9AC8JR0Y29QXxOn)**。54変換／6原版。元サウンドテスト53項目と追加No.54をSS化。No.12はPS「νガンダム」枠をSS「メインテーマ」へ置換する版差候補。[変更・検証範囲・残件](docs/F_REDESIGN05.md)／[識別情報](manifests/redesign05-trial01-drive.json)。全曲音質・全場面の完成ではない。
 
-**最新試験版：[BATTLE_SKIP06_TRIAL01（Drive）](https://drive.google.com/drive/folders/1Uvtv6qRqOduaJZyywDTxnUfQsZUD2hyV)**。戦闘スキップの描画命令が後の武器一覧・文字表示を壊す問題を修正。結果表示のGPU領域を分離し、BGMの待機処理・顔対策・R1プロローグ早送り・54曲素材は維持する。[原因・検証・再生成](docs/F_BATTLE_SKIP06.md)／[残作業](docs/F_REMAINING_20261102.md)。通常DuckStation・8MiB・CPU100%。旧ステートではなく、新CHDを通常起動してゲーム内セーブから再開する。
+**最新試験版：[MUSIC56_TRIAL01（Drive）](https://drive.google.com/drive/folders/1EfTkJBvoAswoN-xJoQ4VZrhw0-Ag5KgW)**。06の実装に起動曲No.55と武器演出用No.59を追加した56変換／4原版。通常起動・曲切替・ゲーム内セーブからのマップ再開を有限確認。[対応根拠・残件](docs/F_EXTRA_CUES_20261102.md)／[実行記録](manifests/music56-runtime-20261102.json)。全項目対応の完了ではない。新CHDを通常起動し、旧版のステートは流用しない。
+
+**BATTLE_SKIP06：[BATTLE_SKIP06_TRIAL01（Drive）](https://drive.google.com/drive/folders/1Uvtv6qRqOduaJZyywDTxnUfQsZUD2hyV)**。戦闘スキップの描画命令が後の武器一覧・文字表示を壊す問題を修正。結果表示のGPU領域を分離し、BGMの待機処理・顔対策・R1プロローグ早送り・54曲素材は維持する。[原因・検証・再生成](docs/F_BATTLE_SKIP06.md)／[残作業](docs/F_REMAINING_20261102.md)。通常DuckStation・8MiB・CPU100%。旧ステートではなく、新CHDを通常起動してゲーム内セーブから再開する。
 
 **追加不具合への対応：[顔欠落の再現・修正候補](docs/F_PORTRAIT_20261101.md)／[場面切替のBGM早送り・待機](docs/F_TRANSITIONS_20261101.md)**。本人の2ステートから顔再利用時の描画サイズ破損を確認し、候補では同じ会話位置を正常表示。BATTLE_SKIP02へ統合し、通常起動・直接コンティニュー・1→2→3→4→停止→再開を確認。これは02時点の記録。現在の評価は[残作業](docs/F_REMAINING_20261102.md)を参照。
 
-**現在の主作業：戦闘スキップ実装。** REDESIGN05の変換済み曲は本人が暫定受入。未対応曲を残件として維持し、第3次の実装を参照してF固有の戦闘経路を接続する。[進捗](docs/F_BATTLE_SKIP.md)。
+**現在の主作業：Fの残曲対応。** 本人はBATTLE_SKIP06の武器表示修正を確認済み。戦闘スキップの例外・回帰監視を主作業へ広げず、追加No.55〜60を調査する。起動曲と武器演出用データの2項目を追加した56項目候補を作成。[対応根拠・残件](docs/F_EXTRA_CUES_20261102.md)。F完結編は別ゲームで、今回の対象外。
 
 ## 対象・入力・現在地
 

@@ -27,7 +27,8 @@ def main():
     ap.add_argument('--prologue', action='store_true', help='R1: up to six local new-game prologue updates per rendered frame')
     ap.add_argument('--fastmem', action='store_true', help='word-based cached native-RAM copies/clears; preserve BIOS fallback')
     ap.add_argument('--portrait-reuse', action='store_true', help='experimental: retain a visible dialogue portrait on record-zero reuse')
-    ap.add_argument('--base',type=lambda s:int(s,0),default=0x80700000,choices=(0x80700000,0x80584000))
+    ap.add_argument('--bgm-build', type=Path, help='reviewed stage23/24 BGM build; emit component only, not an old-code injected state')
+    ap.add_argument('--base',type=lambda s:int(s,0),default=0x80700000,choices=(0x80700000,0x80584000,0x805c0000))
     a = ap.parse_args()
     base=a.base
     if a.display and a.pause_before_commit:raise ValueError('choose one diagnostic mode')
@@ -52,6 +53,20 @@ def main():
     if a.fastmem:FLAGS += ['-DF_FASTMEM']
     if a.prologue:FLAGS += ['-DF_PROLOGUE']
     if a.portrait_reuse:FLAGS += ['-DF_PORTRAIT_REUSE']
+    bgm_binding=None
+    if a.bgm_build:
+        bgm=json.loads((a.bgm_build/'build.json').read_text())
+        wanted=bgm['resident_sha256']
+        if wanted not in ('1ba616e5da8040c678c68a17fc86ed40d58f9f00bb116cd87f76d00144e90598', 'd1b3807ddc5eece80d33561699f47e957c846ab0efb9af887061945f009fab48'):
+            raise ValueError('reviewed extra-cue BGM build required')
+        if bgm['resident_sha256']!=wanted or hashlib.sha256((a.bgm_build/'FCORE.BIN').read_bytes()).hexdigest()!=wanted:
+            raise ValueError('reviewed stage23/24 BGM identity required')
+        for name,address in [('srwf_layer_tick_dispatch',0x80210744),('lpr_set_bound',0x8020ff90),('f_native_enter',0x80211e80),('f_native_leave',0x80211eb0),('srwf_main_tick_drain',0x80211b68)]:
+            if bgm['symbols'][name]!=address:raise ValueError('BGM code ABI moved: '+name)
+        if 0x80200000+bgm['resident_bytes']>base or any(end>base for _,end in bgm['zero_ranges']):
+            raise ValueError('BGM image/BSS overlaps skip component')
+        bgm_binding=dict(core_sha256=wanted,status=bgm['symbols']['status'],main_ticks=bgm['symbols']['srwf_main_ticks'])
+        FLAGS += [f'-DF_BGM_STATUS={bgm_binding["status"]}u',f'-DF_BGM_MAIN_TICKS={bgm_binding["main_ticks"]}u']
     z = root / 'sfc-live-contract-20261009/toolchain/zig-x86_64-linux-0.16.0/zig'
     env = dict(os.environ, ZIG_GLOBAL_CACHE_DIR=str(out / 'cache'), ZIG_LOCAL_CACHE_DIR=str(out / 'local'))
     subprocess.run([str(z), 'cc', *FLAGS, '-c', str(repo / 'driver/skip/f_skip_probe.c'), '-o', str(out / 'skip.o')], env=env, check=True)
@@ -172,7 +187,8 @@ def main():
         raise ValueError('Failed build check: l < len(dst)')
     h = bytearray(raw[:off])
     struct.pack_into('<I', h, 204, l)
-    (out / 'input.sav').write_bytes(h + dst.raw[:l])
+    if not a.bgm_build:
+        (out / 'input.sav').write_bytes(h + dst.raw[:l])
     (out / 'skip.bin').write_bytes(image)
     (out / 'build.json').write_text(json.dumps(dict(base=base,fresh_ticks=a.fresh_ticks,resident_patches=resident_patches,code_ranges=[[r[3],r[3]+r[5]] for r in rows if r[2]&4],zero_ranges=[[r[3],r[3]+r[5]] for r in rows if r[1]==8],symbols=symbols, bytes=len(image), pause_before_commit=a.pause_before_commit, display=a.display, assets=asset_hashes, sha256=hashlib.sha256(image).hexdigest(), patches=patches, source_sha256=hashlib.sha256((repo / 'driver/skip/f_skip_probe.c').read_bytes()).hexdigest(), input_state_sha256=state_sha, fixed_gp_verified=True, source_files_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [repo/'driver/skip/f_skip_probe.c',repo/'driver/skip/f_skip_display.c']+([repo/'driver/rebuild/fresh_ticks.c',repo/'driver/rebuild/fresh_ticks.h',repo/'driver/rebuild/main_ticks.h'] if a.fresh_ticks else [])}, limits=['Fixed-state injection only; no cold-boot loader or media integration.', 'Placement is isolated for this diagnostic; a zero span alone is not a general lifetime proof.']), indent=2))
     if a.portrait_reuse:
@@ -202,6 +218,11 @@ def main():
         report=json.loads((out/'build.json').read_text());report['display_packets']=True
         report['private_packet_range']=[symbols['f_display_packets'],symbols['f_display_packets']+5120]
         (out/'build.json').write_text(json.dumps(report,indent=2))
+    report=json.loads((out/'build.json').read_text())
+    report['bgm_binding']=bgm_binding
+    report['source_files_sha256']['f_bgm_binding.h']=hashlib.sha256((repo/'driver/skip/f_bgm_binding.h').read_bytes()).hexdigest()
+    if a.bgm_build:report['limits'].append('No injected state emitted: alternate BGM binding requires integrated media cold boot.')
+    (out/'build.json').write_text(json.dumps(report,indent=2))
     print(symbols)
 
 if __name__ == "__main__":

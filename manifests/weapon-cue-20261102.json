@@ -1,0 +1,109 @@
+{
+  "schema": "f-weapon-cue-v1",
+  "inputs_sha256": {
+    "ps_exe": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d",
+    "ss_exe": "a7e9a648641d728dcf6f60a778d6a1e5ccfebc77c92a0d3fd64cbcd5f19db409",
+    "ss_tsr": "a1433583e4dc97e3e71f37483b9e61a69e7723523dc5bb2e0a3e1c0b4b6d12b3"
+  },
+  "sound_test": 59,
+  "ps_archive": 67,
+  "logical_cue": 61,
+  "ss_record": 61,
+  "matched_weapon_resources": [
+    {
+      "tsr_offset": 28587,
+      "ss_record": 17,
+      "weapon_resource": 112
+    },
+    {
+      "tsr_offset": 28661,
+      "ss_record": 17,
+      "weapon_resource": 113
+    },
+    {
+      "tsr_offset": 28690,
+      "ss_record": 17,
+      "weapon_resource": 114
+    },
+    {
+      "tsr_offset": 28719,
+      "ss_record": 19,
+      "weapon_resource": 115
+    },
+    {
+      "tsr_offset": 28748,
+      "ss_record": 7,
+      "weapon_resource": 116
+    },
+    {
+      "tsr_offset": 28777,
+      "ss_record": 8,
+      "weapon_resource": 117
+    },
+    {
+      "tsr_offset": 28806,
+      "ss_record": 61,
+      "weapon_resource": 118
+    },
+    {
+      "tsr_offset": 28835,
+      "ss_record": 7,
+      "weapon_resource": 119
+    },
+    {
+      "tsr_offset": 28864,
+      "ss_record": 7,
+      "weapon_resource": 120
+    },
+    {
+      "tsr_offset": 28893,
+      "ss_record": 7,
+      "weapon_resource": 121
+    },
+    {
+      "tsr_offset": 28922,
+      "ss_record": 8,
+      "weapon_resource": 122
+    },
+    {
+      "tsr_offset": 28951,
+      "ss_record": 11,
+      "weapon_resource": 562
+    },
+    {
+      "tsr_offset": 28980,
+      "ss_record": 11,
+      "weapon_resource": 563
+    },
+    {
+      "tsr_offset": 29009,
+      "ss_record": 11,
+      "weapon_resource": 564
+    },
+    {
+      "tsr_offset": 29038,
+      "ss_record": 11,
+      "weapon_resource": 565
+    },
+    {
+      "tsr_offset": 29067,
+      "ss_record": 17,
+      "weapon_resource": 1088
+    },
+    {
+      "tsr_offset": 29096,
+      "ss_record": 17,
+      "weapon_resource": 1089
+    },
+    {
+      "tsr_offset": 29125,
+      "ss_record": 17,
+      "weapon_resource": 1090
+    }
+  ],
+  "limits": [
+    "Correspondence by native weapon override and SS music/weapon-resource script context.",
+    "Not an audio-fidelity or battle-runtime acceptance.",
+    "The remaining PS override is outside this short SS script pattern."
+  ]
+}

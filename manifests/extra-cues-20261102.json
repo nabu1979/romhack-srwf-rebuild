@@ -1,0 +1,71 @@
+{
+  "schema": "f-extra-cues-v1",
+  "inputs_sha256": {
+    "ps_exe": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d",
+    "ss_exe": "a7e9a648641d728dcf6f60a778d6a1e5ccfebc77c92a0d3fd64cbcd5f19db409",
+    "ss_tsr": "a1433583e4dc97e3e71f37483b9e61a69e7723523dc5bb2e0a3e1c0b4b6d12b3"
+  },
+  "startup": {
+    "ps_script_pc": "0x80016d19",
+    "ps_handler": "0x800e2e20",
+    "ss_tsr_offset": "0x8e3d",
+    "ss_handler": "0x060181b4",
+    "ss_initial_request_store": "0x06005cf6",
+    "logical_cue": 48
+  },
+  "rows": [
+    {
+      "sound_test": 55,
+      "logical_cue": 48,
+      "ps_archive": 44,
+      "ss_record": 48,
+      "status": "same_startup_cue_candidate"
+    },
+    {
+      "sound_test": 56,
+      "logical_cue": 66,
+      "ps_archive": 55,
+      "ss_record": null,
+      "status": "unresolved"
+    },
+    {
+      "sound_test": 57,
+      "logical_cue": 67,
+      "ps_archive": 56,
+      "ss_record": null,
+      "status": "unresolved"
+    },
+    {
+      "sound_test": 58,
+      "logical_cue": 68,
+      "ps_archive": 57,
+      "ss_record": null,
+      "status": "unresolved"
+    },
+    {
+      "sound_test": 59,
+      "logical_cue": 61,
+      "ps_archive": 67,
+      "ss_record": null,
+      "status": "unresolved"
+    },
+    {
+      "sound_test": 60,
+      "logical_cue": 78,
+      "ps_archive": 68,
+      "ss_record": null,
+      "status": "unresolved"
+    }
+  ],
+  "weapon_override": {
+    "weapon": 118,
+    "logical_cue": 61,
+    "ps_archive": 67
+  },
+  "limits": [
+    "Startup correspondence is by request and context, not melody identity or audio acceptance.",
+    "The six entries were added by the project, not original named sound-test tracks.",
+    "No.59 has a native weapon override; do not declare all extra entries unused.",
+    "Unknown correspondences remain unknown; missing phrase matches do not prove SS absence."
+  ]
+}

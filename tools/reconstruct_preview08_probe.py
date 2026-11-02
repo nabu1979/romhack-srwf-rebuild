@@ -45,6 +45,8 @@ MENU52_PAIRS = {**MENU50_PAIRS, **MENU52_EFFECT_NEW}
 MENU53_PAIRS = {**MENU52_PAIRS, 10: 10}
 # Explicit menu-slot version-pair experiment; NOT a same-title/same-composition claim.
 MENU54_PAIRS = {**MENU53_PAIRS, 3: 3}
+MENU55_PAIRS = {**MENU54_PAIRS, 44: 48}
+MENU56_PAIRS = {**MENU55_PAIRS, 67: 61}
 MENU_REPORT_HASH = 'ca75204384713345d49f10ac48c7da38501e68da85dfff679a0c92bb98ac0789'
 EFFECT_RECORDS = set(EFFECT_PAIRS.values()) - set(EVIDENCE_PAIRS.values())
 EFFECT_POLICIES = ("live_bus4_binary_native_eon_diagnostic_v1",
@@ -75,6 +77,8 @@ PROFILES = {
     "menu52-eon": MENU52_PAIRS,
     "menu53-matrix": MENU53_PAIRS,
     "menu54-version-pair": MENU54_PAIRS,
+    "menu55-startup": MENU55_PAIRS,
+    "menu56-extra-cues": MENU56_PAIRS,
 }
 
 
@@ -86,7 +90,7 @@ def effect_records(profile):
     return (set(PROFILES[profile].values()) & REFUSED_RECORDS) - matrix_records(profile) if uses_effect(profile) else set()
 
 def matrix_records(profile):
-    return {10} if profile in ("menu53-matrix", "menu54-version-pair") else set()
+    return {10} if profile in ("menu53-matrix", "menu54-version-pair", "menu55-startup", "menu56-extra-cues") else set()
 
 
 def digest(data):
@@ -159,6 +163,26 @@ def verify_menu_additions():
     return MENU_REPORT_HASH
 
 
+def verify_startup_addition():
+    path = Path(__file__).resolve().parents[1] / 'manifests/extra-cues-20261102.json'
+    data = path.read_bytes()
+    expected = '2f5efdb3e770eae64f5ae514fabab463b46389072b08f5bc8d86cad759f09b94'
+    if digest(data) != expected:
+        raise ValueError('startup correspondence evidence mismatch')
+    row = json.loads(data)['rows'][0]
+    if (row['sound_test'], row['logical_cue'], row['ps_archive'], row['ss_record']) != (55,48,44,48):
+        raise ValueError('startup route differs')
+    return expected
+
+
+def verify_weapon_addition():
+    path = Path(__file__).resolve().parents[1] / "manifests/weapon-cue-20261102.json"
+    expected = "dae02137f07031be3d0c4d81cdea7f9b1bf47baf7f0451001eb0f31178f55ed6"
+    if digest(path.read_bytes()) != expected:
+        raise ValueError("weapon correspondence evidence mismatch")
+    return expected
+
+
 def main():
     global RECORDS
     if not __debug__:
@@ -181,10 +205,10 @@ def main():
     is_effect = uses_effect(args.profile)
     pairs = PROFILES[args.profile]
     effects = effect_records(args.profile)
-    if args.profile in ("menu50-eon", "menu52-eon", "menu53-matrix", "menu54-version-pair"):
+    if args.profile in ("menu50-eon", "menu52-eon", "menu53-matrix", "menu54-version-pair", "menu55-startup", "menu56-extra-cues"):
         verify_menu_additions()
     short_hash = None
-    if args.profile in ("short38-eon", "short41-eon", "short42-eon", "menu50-eon", "menu52-eon", "menu53-matrix", "menu54-version-pair"):
+    if args.profile in ("short38-eon", "short41-eon", "short42-eon", "menu50-eon", "menu52-eon", "menu53-matrix", "menu54-version-pair", "menu55-startup", "menu56-extra-cues"):
         if args.short_report is None:
             ap.error("short38-eon requires --short-report")
         short_data = args.short_report.read_bytes()
@@ -208,7 +232,7 @@ def main():
         ties = short["actual"]["29"]
         if len(ties) < 2 or ties[0]["ss_index"] != 33 or ties[1]["ss_index"] != 60 or ties[0]["ss_payload_sha256"] != ties[1]["ss_payload_sha256"]:
             raise ValueError("expected SS33/SS60 same-payload ambiguity missing")
-        if args.profile in ("short41-eon", "short42-eon", "menu50-eon", "menu52-eon", "menu53-matrix", "menu54-version-pair"):
+        if args.profile in ("short41-eon", "short42-eon", "menu50-eon", "menu52-eon", "menu53-matrix", "menu54-version-pair", "menu55-startup", "menu56-extra-cues"):
             for ps, ss in SHORT41_NEW.items():
                 candidates = short["actual"][str(ps)]
                 best = candidates[0]
@@ -220,7 +244,7 @@ def main():
                                and row["ss_payload_sha256"] != best["ss_payload_sha256"]
                                for row in candidates[1:])):
                     raise ValueError(f"unsupported limited diagnostic candidate: {ps} -> {ss}")
-        if args.profile in ("short42-eon", "menu50-eon", "menu52-eon", "menu53-matrix", "menu54-version-pair"):
+        if args.profile in ("short42-eon", "menu50-eon", "menu52-eon", "menu53-matrix", "menu54-version-pair", "menu55-startup", "menu56-extra-cues"):
             candidates = short["actual"]["42"]
             best = candidates[0]
             if (best["ss_index"] != 46 or best["coherent_notes"] < 45 or best["longest_run"] < 20
@@ -247,37 +271,43 @@ def main():
         allowed_labels = {"strong_structurally_distributed_correspondence",
                           "long_phrase_shortlist_incomplete_structure"}
         for ps, ss in pairs.items():
-            if args.profile == "menu54-version-pair" and ps == ss == 3:
+            if args.profile == "menu56-extra-cues" and (ps, ss) == (67, 61):
+                verify_weapon_addition()
+                continue
+            if args.profile in ("menu55-startup", "menu56-extra-cues") and (ps, ss) == (44, 48):
+                verify_startup_addition()
+                continue
+            if args.profile in ("menu54-version-pair", "menu55-startup", "menu56-extra-cues") and ps == ss == 3:
                 continue  # Explicit same-menu-slot version pair, not melodic identity.
-            if args.profile in ("menu53-matrix", "menu54-version-pair") and ps == ss == 10:
+            if args.profile in ("menu53-matrix", "menu54-version-pair", "menu55-startup", "menu56-extra-cues") and ps == ss == 10:
                 continue  # Exact original menu evidence; matrix admission remains explicit.
-            if args.profile in ("menu52-eon", "menu53-matrix", "menu54-version-pair") and ps in MENU52_EFFECT_NEW:
+            if args.profile in ("menu52-eon", "menu53-matrix", "menu54-version-pair", "menu55-startup", "menu56-extra-cues") and ps in MENU52_EFFECT_NEW:
                 continue  # Menu proof plus hash-verified existing bus4 diagnostic pair.
-            if args.profile in ("menu50-eon", "menu52-eon", "menu53-matrix", "menu54-version-pair") and ps in MENU50_NEW:
+            if args.profile in ("menu50-eon", "menu52-eon", "menu53-matrix", "menu54-version-pair", "menu55-startup", "menu56-extra-cues") and ps in MENU50_NEW:
                 continue  # Exact original menu/title evidence verified above.
-            if args.profile in ("short38-eon", "short41-eon", "short42-eon", "menu50-eon", "menu52-eon", "menu53-matrix", "menu54-version-pair") and ps in (19, 23, 26, 29, 32):
+            if args.profile in ("short38-eon", "short41-eon", "short42-eon", "menu50-eon", "menu52-eon", "menu53-matrix", "menu54-version-pair", "menu55-startup", "menu56-extra-cues") and ps in (19, 23, 26, 29, 32):
                 continue  # Explicitly checked against the separate eight-note report above.
-            if args.profile in ("short41-eon", "short42-eon", "menu50-eon", "menu52-eon", "menu53-matrix", "menu54-version-pair") and ps in SHORT41_NEW:
+            if args.profile in ("short41-eon", "short42-eon", "menu50-eon", "menu52-eon", "menu53-matrix", "menu54-version-pair", "menu55-startup", "menu56-extra-cues") and ps in SHORT41_NEW:
                 if (rows[ps]["best_indices"] != [ss] or octave_rows[ps]["best_indices"] != [ss]
                         or rows[ps]["label"] != "limited_or_conflicting_long_phrase"
                         or octave_rows[ps]["label"] != "limited_or_conflicting_long_phrase"):
                     raise ValueError(f"unexpected limited phrase candidate: {ps} -> {ss}")
                 continue
-            if args.profile in ("short42-eon", "menu50-eon", "menu52-eon", "menu53-matrix", "menu54-version-pair") and ps in SHORT42_NEW:
+            if args.profile in ("short42-eon", "menu50-eon", "menu52-eon", "menu53-matrix", "menu54-version-pair", "menu55-startup", "menu56-extra-cues") and ps in SHORT42_NEW:
                 if (rows[ps]["best_indices"] != [ss] or octave_rows[ps]["best_indices"] != [ss]
                         or rows[ps]["label"] != "limited_or_conflicting_long_phrase"
                         or octave_rows[ps]["label"] != "limited_or_conflicting_long_phrase"
                         or ss not in effects):
                     raise ValueError(f"unexpected bus4 diagnostic candidate: {ps} -> {ss}")
                 continue
-            if args.profile in ("octave32-eon", "short33-eon", "short38-eon", "short41-eon", "short42-eon", "menu50-eon", "menu52-eon", "menu53-matrix", "menu54-version-pair") and ps in (20, 47):
+            if args.profile in ("octave32-eon", "short33-eon", "short38-eon", "short41-eon", "short42-eon", "menu50-eon", "menu52-eon", "menu53-matrix", "menu54-version-pair", "menu55-startup", "menu56-extra-cues") and ps in (20, 47):
                 octave = octave_rows[ps]
                 if (ss in REFUSED_RECORDS or rows[ps]["best_indices"] != [ss]
                         or rows[ps]["label"] != "limited_or_conflicting_long_phrase"
                         or octave["best_indices"] != [ss] or octave["label"] not in allowed_labels):
                     raise ValueError(f"unsupported octave-tolerant candidate: {ps} -> {ss}")
                 continue
-            if args.profile in ("short33-eon", "short38-eon", "short41-eon", "short42-eon", "menu50-eon", "menu52-eon", "menu53-matrix", "menu54-version-pair") and ps == 52:
+            if args.profile in ("short33-eon", "short38-eon", "short41-eon", "short42-eon", "menu50-eon", "menu52-eon", "menu53-matrix", "menu54-version-pair", "menu55-startup", "menu56-extra-cues") and ps == 52:
                 row, octave = rows[ps], octave_rows[ps]
                 candidate = row["candidates"][0]
                 coverage = candidate["ps_coverage"]
@@ -300,7 +330,7 @@ def main():
         stale_overlay_sha = digest(stale_overlay.read_bytes())
         if stale_overlay_sha != OVERLAY_SHA:
             raise ValueError('unexpected stale-voice overlay identity')
-    if args.profile in ("short38-eon", "short41-eon", "short42-eon", "menu50-eon", "menu52-eon", "menu53-matrix", "menu54-version-pair"):
+    if args.profile in ("short38-eon", "short41-eon", "short42-eon", "menu50-eon", "menu52-eon", "menu53-matrix", "menu54-version-pair", "menu55-startup", "menu56-extra-cues"):
         cache = workspace / "srwf-recovery/private/reconstruction-v5/canonical-candidate-v3/cache"
         for name in ("first.sfsc", "steady.sfsc", "samples.adpcm", "staged.vh", "stream-profile.json"):
             if (cache / "record-33" / name).read_bytes() != (cache / "record-60" / name).read_bytes():
@@ -443,8 +473,10 @@ def main():
         "status": "LINKED_AND_HOOK_PLAN_VERIFIED_NOT_BOOTED",
         "records": list(RECORDS),
         "profile": args.profile,
-        "version_pair_not_composition_match": {"ps_archive":3,"ss_record":3,"sound_test":12} if args.profile == "menu54-version-pair" else None,
-        "menu_report_sha256": verify_menu_additions() if args.profile in ("menu50-eon", "menu52-eon", "menu53-matrix", "menu54-version-pair") else None,
+        "version_pair_not_composition_match": {"ps_archive":3,"ss_record":3,"sound_test":12} if args.profile in ("menu54-version-pair", "menu55-startup", "menu56-extra-cues") else None,
+        "weapon_report_sha256": verify_weapon_addition() if args.profile == "menu56-extra-cues" else None,
+        "startup_report_sha256": verify_startup_addition() if args.profile in ("menu55-startup", "menu56-extra-cues") else None,
+        "menu_report_sha256": verify_menu_additions() if args.profile in ("menu50-eon", "menu52-eon", "menu53-matrix", "menu54-version-pair", "menu55-startup", "menu56-extra-cues") else None,
         "candidate_archive_mapping": pairs,
         "phrase_report_sha256": PHRASE_REPORT_HASH if args.profile != "preview7" else None,
         "effect_report_sha256": effect_hash,

@@ -1,0 +1,388 @@
+{
+  "schema": "music56-runtime-v1",
+  "release": "MUSIC56_TRIAL01",
+  "raw_sha256": "d791a3c194ffde788a860f91b081ec3ff351f45064c6f84a12d40f8f7723f485",
+  "core_sha256": "f8d9bd785692bcf9e521598f85176109b724acc0235458c8b8ae392bdef739ed",
+  "music_build_sha256": "85b0c6eaad21b18dfb1f89e98915d2fb7e8f000413b9825479ba57d8e06620a8",
+  "ram_bytes": 8388608,
+  "cpu_percent": 100,
+  "cold_boot": true,
+  "code_ranges": [
+    [
+      2149580800,
+      2149694976
+    ],
+    [
+      2153512960,
+      2153524100
+    ]
+  ],
+  "native_hook_count": 58,
+  "bgm_binding": {
+    "core_sha256": "d1b3807ddc5eece80d33561699f47e957c846ab0efb9af887061945f009fab48",
+    "status": 2153236208,
+    "main_ticks": 2153249552
+  },
+  "skip_base": 2153512960,
+  "private_packet_range": [
+    2153559080,
+    2153564200
+  ],
+  "rows": [
+    {
+      "case": "no55",
+      "state_sha256": "a7d9cd0621a4a9b220c1ec61bacfd24c4597b6427f282c22946058ffe24a8527",
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "music": {
+        "ticks": 15221,
+        "source_steps": 121358,
+        "at_sample": 11187435,
+        "source_fraction": 2760,
+        "event_budget": 64,
+        "record": 48,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "main_ticks": {
+        "posted": 15221,
+        "taken": 15221,
+        "pending": 0,
+        "peak": 252
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 14616,
+        "polls": 0,
+        "free_calls": 5,
+        "completed": 5,
+        "faults": 0
+      },
+      "song_clock": {
+        "calls": 54434,
+        "pre_start_ticks": 0,
+        "largest_debt": 252,
+        "starts": 6,
+        "start_pending": 0
+      },
+      "main_yield": {
+        "served": 14296,
+        "exclusion_guards": 543,
+        "largest_debt": 244,
+        "busy": 0,
+        "last_frame": 15350
+      }
+    },
+    {
+      "case": "no59",
+      "state_sha256": "1a080c94f4cca9b8ccfb0e70d69f3ea7e3f2132bdf2fd4eb666d87df87d57b74",
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "music": {
+        "ticks": 19943,
+        "source_steps": 160747,
+        "at_sample": 14658105,
+        "source_fraction": 4440,
+        "event_budget": 64,
+        "record": 61,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "main_ticks": {
+        "posted": 19943,
+        "taken": 19943,
+        "pending": 0,
+        "peak": 252
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 19334,
+        "polls": 0,
+        "free_calls": 6,
+        "completed": 6,
+        "faults": 0
+      },
+      "song_clock": {
+        "calls": 73294,
+        "pre_start_ticks": 0,
+        "largest_debt": 252,
+        "starts": 7,
+        "start_pending": 0
+      },
+      "main_yield": {
+        "served": 19012,
+        "exclusion_guards": 588,
+        "largest_debt": 244,
+        "busy": 0,
+        "last_frame": 20072
+      }
+    },
+    {
+      "case": "no59-stop",
+      "state_sha256": "120b7ee560a3c29b9969b59deec5a1b4fd917be72185c56866baf41a4ad285cf",
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "music": {
+        "ticks": 22948,
+        "source_steps": 185846,
+        "at_sample": 16866780,
+        "source_fraction": 2220,
+        "event_budget": 64,
+        "record": 61,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "main_ticks": {
+        "posted": 22948,
+        "taken": 22948,
+        "pending": 0,
+        "peak": 252
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 22339,
+        "polls": 0,
+        "free_calls": 6,
+        "completed": 6,
+        "faults": 0
+      },
+      "song_clock": {
+        "calls": 85314,
+        "pre_start_ticks": 0,
+        "largest_debt": 252,
+        "starts": 7,
+        "start_pending": 0
+      },
+      "main_yield": {
+        "served": 22017,
+        "exclusion_guards": 588,
+        "largest_debt": 244,
+        "busy": 0,
+        "last_frame": 23077
+      }
+    },
+    {
+      "case": "no59-replay",
+      "state_sha256": "d13ade6c6ede1f9d0f0e86f67f0178f43bd6df5795ec786641ac75ae68d5079f",
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "music": {
+        "ticks": 24517,
+        "source_steps": 198917,
+        "at_sample": 18019995,
+        "source_fraction": 3840,
+        "event_budget": 64,
+        "record": 61,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "main_ticks": {
+        "posted": 24517,
+        "taken": 24517,
+        "pending": 0,
+        "peak": 252
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 23905,
+        "polls": 0,
+        "free_calls": 7,
+        "completed": 7,
+        "faults": 0
+      },
+      "song_clock": {
+        "calls": 91587,
+        "pre_start_ticks": 0,
+        "largest_debt": 252,
+        "starts": 8,
+        "start_pending": 0
+      },
+      "main_yield": {
+        "served": 23583,
+        "exclusion_guards": 588,
+        "largest_debt": 244,
+        "busy": 0,
+        "last_frame": 24646
+      }
+    },
+    {
+      "case": "no58-native",
+      "state_sha256": "dc4e6450807235e002edde373398625fe15ba18eeb9c96f7d273c719820fd785",
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "music": {
+        "ticks": 24970,
+        "source_steps": 201080,
+        "at_sample": 18352950,
+        "source_fraction": 5100,
+        "event_budget": 64,
+        "record": 61,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 0,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "main_ticks": {
+        "posted": 24970,
+        "taken": 24970,
+        "pending": 0,
+        "peak": 252
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 24166,
+        "polls": 0,
+        "free_calls": 8,
+        "completed": 8,
+        "faults": 0
+      },
+      "song_clock": {
+        "calls": 93203,
+        "pre_start_ticks": 0,
+        "largest_debt": 252,
+        "starts": 8,
+        "start_pending": 0
+      },
+      "main_yield": {
+        "served": 23842,
+        "exclusion_guards": 606,
+        "largest_debt": 244,
+        "busy": 0,
+        "last_frame": 24905
+      }
+    },
+    {
+      "case": "no54",
+      "state_sha256": "c2474b82984f35d6562e8b3a4a5ac144cd0fb1adc9f86a35aba4567722c6c433",
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "music": {
+        "ticks": 25491,
+        "source_steps": 202676,
+        "at_sample": 18735885,
+        "source_fraction": 1320,
+        "event_budget": 64,
+        "record": 37,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "main_ticks": {
+        "posted": 25491,
+        "taken": 25491,
+        "pending": 0,
+        "peak": 252
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 24357,
+        "polls": 0,
+        "free_calls": 8,
+        "completed": 8,
+        "faults": 0
+      },
+      "song_clock": {
+        "calls": 94924,
+        "pre_start_ticks": 0,
+        "largest_debt": 252,
+        "starts": 9,
+        "start_pending": 0
+      },
+      "main_yield": {
+        "served": 24030,
+        "exclusion_guards": 608,
+        "largest_debt": 244,
+        "busy": 0,
+        "last_frame": 25620
+      }
+    },
+    {
+      "case": "cold_boot_card_continue_map",
+      "state_sha256": "34c410f70bf24910e7d2b75441399de2f324a7b05c2c08233535ebcffb27d97a",
+      "live_code_ranges_match": true,
+      "all_skip_hooks_match": true,
+      "music": {
+        "ticks": 45694,
+        "source_steps": 371266,
+        "at_sample": 33585090,
+        "source_fraction": 4620,
+        "event_budget": 64,
+        "record": 38,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "trial_fault": 0,
+      "main_ticks": {
+        "posted": 45694,
+        "taken": 45694,
+        "pending": 0,
+        "peak": 252
+      },
+      "bank": {
+        "pending_mask": 0,
+        "poison_mask": 3,
+        "flush_serial": 44552,
+        "polls": 0,
+        "free_calls": 11,
+        "completed": 11,
+        "faults": 0
+      },
+      "song_clock": {
+        "calls": 170992,
+        "pre_start_ticks": 0,
+        "largest_debt": 252,
+        "starts": 12,
+        "start_pending": 0
+      },
+      "main_yield": {
+        "served": 43612,
+        "exclusion_guards": 1229,
+        "largest_debt": 252,
+        "busy": 0,
+        "last_frame": 45823
+      }
+    }
+  ],
+  "checks": {
+    "default_skip_image_byte_identical_to_battle_skip06": true,
+    "main_yield_ubsan_default": true,
+    "main_yield_ubsan_moved_binding": true
+  },
+  "limits": [
+    "Finite sound-test and cold-boot/card-continue check; no new audio fidelity acceptance.",
+    "Stop/replay labels describe performed inputs; snapshots alone do not prove silence or absence of transient noise.",
+    "Full resident executable ranges and 58 declared native hooks match; mutable data is not fully authenticated.",
+    "Battle execution at the new skip placement has not been separately replayed in this candidate.",
+    "The unconverted entries are not replaced with guessed SS material."
+  ]
+}
