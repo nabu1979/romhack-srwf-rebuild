@@ -1,0 +1,2349 @@
+{
+  "f_sha256": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d",
+  "final_sha256": "94eda13d943f476e7c547571579f3f52b5b6df6177ad0f38621b54f4e03782fc",
+  "rows": [
+    {
+      "f_address": "0x8012cfdc",
+      "candidates": [
+        "0x8012f4dc"
+      ],
+      "evidence": [
+        {
+          "f_instruction": "0x800f62f8",
+          "final_instruction": "0x800fb11c",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f6328",
+          "final_instruction": "0x800fb14c",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f637c",
+          "final_instruction": "0x800fb1a0",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f63d8",
+          "final_instruction": "0x800fb1fc",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f6428",
+          "final_instruction": "0x800fb24c",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f6470",
+          "final_instruction": "0x800fb294",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f64a8",
+          "final_instruction": "0x800fb2cc",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f64d8",
+          "final_instruction": "0x800fb2fc",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f650c",
+          "final_instruction": "0x800fb330",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f654c",
+          "final_instruction": "0x800fb370",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f65a8",
+          "final_instruction": "0x800fb3cc",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f65cc",
+          "final_instruction": "0x800fb3f0",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f65f0",
+          "final_instruction": "0x800fb414",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f663c",
+          "final_instruction": "0x800fb460",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f6674",
+          "final_instruction": "0x800fb498",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f66d0",
+          "final_instruction": "0x800fb4f4",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f6728",
+          "final_instruction": "0x800fb54c",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f67c8",
+          "final_instruction": "0x800fb5ec",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f67f0",
+          "final_instruction": "0x800fb614",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f68dc",
+          "final_instruction": "0x800fb700",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f68fc",
+          "final_instruction": "0x800fb720",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f6940",
+          "final_instruction": "0x800fb764",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f6968",
+          "final_instruction": "0x800fb78c",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f69ac",
+          "final_instruction": "0x800fb7d0",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f69e8",
+          "final_instruction": "0x800fb80c",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f6be0",
+          "final_instruction": "0x800fba04",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f6bf8",
+          "final_instruction": "0x800fba1c",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f6ca4",
+          "final_instruction": "0x800fbac8",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f6cc0",
+          "final_instruction": "0x800fbae4",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f70dc",
+          "final_instruction": "0x800fbf00",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f7104",
+          "final_instruction": "0x800fbf28",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f711c",
+          "final_instruction": "0x800fbf40",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fa360",
+          "final_instruction": "0x800ff184",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fa420",
+          "final_instruction": "0x800ff244",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fa440",
+          "final_instruction": "0x800ff264",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fa464",
+          "final_instruction": "0x800ff288",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fa488",
+          "final_instruction": "0x800ff2ac",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fa4ac",
+          "final_instruction": "0x800ff2d0",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fa4e0",
+          "final_instruction": "0x800ff304",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fa4f8",
+          "final_instruction": "0x800ff31c",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fa534",
+          "final_instruction": "0x800ff358",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fa54c",
+          "final_instruction": "0x800ff370",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fa588",
+          "final_instruction": "0x800ff3ac",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fa5a0",
+          "final_instruction": "0x800ff3c4",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fa5dc",
+          "final_instruction": "0x800ff400",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fa5f4",
+          "final_instruction": "0x800ff418",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fc374",
+          "final_instruction": "0x80101198",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fc3d0",
+          "final_instruction": "0x801011f4",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fc4ac",
+          "final_instruction": "0x801012d0",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fc58c",
+          "final_instruction": "0x801013b0",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fc5f8",
+          "final_instruction": "0x8010141c",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fc624",
+          "final_instruction": "0x80101448",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fc688",
+          "final_instruction": "0x801014ac",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fc6dc",
+          "final_instruction": "0x80101500",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fc78c",
+          "final_instruction": "0x801015b0",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fc810",
+          "final_instruction": "0x80101634",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fc85c",
+          "final_instruction": "0x80101680",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fd200",
+          "final_instruction": "0x80102024",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fd248",
+          "final_instruction": "0x8010206c",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fd278",
+          "final_instruction": "0x8010209c",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fd29c",
+          "final_instruction": "0x801020c0",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fd320",
+          "final_instruction": "0x80102144",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fd398",
+          "final_instruction": "0x801021bc",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fd3bc",
+          "final_instruction": "0x801021e0",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fd3e0",
+          "final_instruction": "0x80102204",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fd404",
+          "final_instruction": "0x80102228",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fd428",
+          "final_instruction": "0x8010224c",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fd44c",
+          "final_instruction": "0x80102270",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fd470",
+          "final_instruction": "0x80102294",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fd494",
+          "final_instruction": "0x801022b8",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fd4b8",
+          "final_instruction": "0x801022dc",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fd4dc",
+          "final_instruction": "0x80102300",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fd500",
+          "final_instruction": "0x80102324",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fd524",
+          "final_instruction": "0x80102348",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fd548",
+          "final_instruction": "0x8010236c",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fd56c",
+          "final_instruction": "0x80102390",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fd590",
+          "final_instruction": "0x801023b4",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fd5b4",
+          "final_instruction": "0x801023d8",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fd7e4",
+          "final_instruction": "0x80102608",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fd80c",
+          "final_instruction": "0x80102630",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fd830",
+          "final_instruction": "0x80102654",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fd9b4",
+          "final_instruction": "0x801027d8",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fda00",
+          "final_instruction": "0x80102824",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fda20",
+          "final_instruction": "0x80102844",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fe1b0",
+          "final_instruction": "0x80102fd4",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fe284",
+          "final_instruction": "0x801030a8",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fe348",
+          "final_instruction": "0x8010316c",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fe408",
+          "final_instruction": "0x8010322c",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fe548",
+          "final_instruction": "0x8010336c",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fe604",
+          "final_instruction": "0x80103428",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fe63c",
+          "final_instruction": "0x80103460",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800ffdfc",
+          "final_instruction": "0x80104c20",
+          "target": "0x8012f4dc",
+          "mode": "lui"
+        }
+      ],
+      "resolved": true
+    },
+    {
+      "f_address": "0x8012d010",
+      "candidates": [
+        "0x8012f510"
+      ],
+      "evidence": [
+        {
+          "f_instruction": "0x800f6518",
+          "final_instruction": "0x800fb33c",
+          "target": "0x8012f510",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fea24",
+          "final_instruction": "0x80103848",
+          "target": "0x8012f510",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fea34",
+          "final_instruction": "0x80103858",
+          "target": "0x8012f510",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80102558",
+          "final_instruction": "0x8010737c",
+          "target": "0x8012f510",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x801025d0",
+          "final_instruction": "0x801073f4",
+          "target": "0x8012f510",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80102634",
+          "final_instruction": "0x80107458",
+          "target": "0x8012f510",
+          "mode": "lui"
+        }
+      ],
+      "resolved": true
+    },
+    {
+      "f_address": "0x8012d0a8",
+      "candidates": [
+        "0x8012f5a8"
+      ],
+      "evidence": [
+        {
+          "f_instruction": "0x800f6edc",
+          "final_instruction": "0x800fbd00",
+          "target": "0x8012f5a8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fe190",
+          "final_instruction": "0x80102fb4",
+          "target": "0x8012f5a8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fe210",
+          "final_instruction": "0x80103034",
+          "target": "0x8012f5a8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fe2cc",
+          "final_instruction": "0x801030f0",
+          "target": "0x8012f5a8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fe3a0",
+          "final_instruction": "0x801031c4",
+          "target": "0x8012f5a8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fe49c",
+          "final_instruction": "0x801032c0",
+          "target": "0x8012f5a8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fe560",
+          "final_instruction": "0x80103384",
+          "target": "0x8012f5a8",
+          "mode": "lui"
+        }
+      ],
+      "resolved": true
+    },
+    {
+      "f_address": "0x8012d4fc",
+      "candidates": [
+        "0x8012f9fc"
+      ],
+      "evidence": [
+        {
+          "f_instruction": "0x800fc23c",
+          "final_instruction": "0x80101060",
+          "target": "0x8012f9fc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800ff004",
+          "final_instruction": "0x80103e28",
+          "target": "0x8012f9fc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800ff274",
+          "final_instruction": "0x80104098",
+          "target": "0x8012f9fc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800ff408",
+          "final_instruction": "0x8010422c",
+          "target": "0x8012f9fc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800ffc50",
+          "final_instruction": "0x80104a74",
+          "target": "0x8012f9fc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80100948",
+          "final_instruction": "0x8010576c",
+          "target": "0x8012f9fc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80100f18",
+          "final_instruction": "0x80105d3c",
+          "target": "0x8012f9fc",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x8010118c",
+          "final_instruction": "0x80105fb0",
+          "target": "0x8012f9fc",
+          "mode": "lui"
+        }
+      ],
+      "resolved": true
+    },
+    {
+      "f_address": "0x80145158",
+      "candidates": [
+        "0x80147658"
+      ],
+      "evidence": [
+        {
+          "f_instruction": "0x8010f758",
+          "final_instruction": "0x801145ac",
+          "target": "0x80147658",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x8010f7c0",
+          "final_instruction": "0x80114614",
+          "target": "0x80147658",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x8010f7ec",
+          "final_instruction": "0x80114640",
+          "target": "0x80147658",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x8010f888",
+          "final_instruction": "0x801146dc",
+          "target": "0x80147658",
+          "mode": "lui"
+        }
+      ],
+      "resolved": true
+    },
+    {
+      "f_address": "0x80145820",
+      "candidates": [
+        "0x80154828"
+      ],
+      "evidence": [
+        {
+          "f_instruction": "0x80053eb8",
+          "final_instruction": "0x8005676c",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80053f38",
+          "final_instruction": "0x800567ec",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80053f68",
+          "final_instruction": "0x8005681c",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80054128",
+          "final_instruction": "0x800569dc",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800541d0",
+          "final_instruction": "0x80056a84",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x8005425c",
+          "final_instruction": "0x80056b10",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800542c8",
+          "final_instruction": "0x80056b7c",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80054314",
+          "final_instruction": "0x80056bc8",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80054370",
+          "final_instruction": "0x80056c24",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800543ec",
+          "final_instruction": "0x80056ca0",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800544d8",
+          "final_instruction": "0x80056d8c",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x8005460c",
+          "final_instruction": "0x80056ec0",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80054738",
+          "final_instruction": "0x80056fec",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80054770",
+          "final_instruction": "0x80057024",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x8005493c",
+          "final_instruction": "0x800571f0",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80054974",
+          "final_instruction": "0x80057228",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80054a70",
+          "final_instruction": "0x80057324",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80054b38",
+          "final_instruction": "0x800573ec",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80054b98",
+          "final_instruction": "0x8005744c",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80054c30",
+          "final_instruction": "0x800574e4",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80054cd0",
+          "final_instruction": "0x80057584",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80054d6c",
+          "final_instruction": "0x800577fc",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80054e18",
+          "final_instruction": "0x800576e8",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80054e44",
+          "final_instruction": "0x80057714",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80054e70",
+          "final_instruction": "0x80057740",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80054f2c",
+          "final_instruction": "0x800577fc",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80054f7c",
+          "final_instruction": "0x8005784c",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80055000",
+          "final_instruction": "0x800578d0",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80055078",
+          "final_instruction": "0x80057948",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80055148",
+          "final_instruction": "0x80057a18",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x8005523c",
+          "final_instruction": "0x80057b0c",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80055450",
+          "final_instruction": "0x80057d20",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800554e0",
+          "final_instruction": "0x80057db0",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80055658",
+          "final_instruction": "0x80057f28",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80055690",
+          "final_instruction": "0x80057f60",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x8005573c",
+          "final_instruction": "0x8005800c",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800557e0",
+          "final_instruction": "0x800580b0",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800558a8",
+          "final_instruction": "0x80058178",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800558f0",
+          "final_instruction": "0x800581c0",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x8005593c",
+          "final_instruction": "0x8005820c",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80055a68",
+          "final_instruction": "0x80058338",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80055acc",
+          "final_instruction": "0x8005839c",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80055b18",
+          "final_instruction": "0x800583e8",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80055b50",
+          "final_instruction": "0x80058420",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80055be4",
+          "final_instruction": "0x800584b4",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80055dec",
+          "final_instruction": "0x800586bc",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80055e88",
+          "final_instruction": "0x80058758",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80055f0c",
+          "final_instruction": "0x800587dc",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80055fa4",
+          "final_instruction": "0x80058874",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80058d48",
+          "final_instruction": "0x8005b718",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x8006010c",
+          "final_instruction": "0x80062818",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80067250",
+          "final_instruction": "0x80069c78",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800db694",
+          "final_instruction": "0x800dfa5c",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800db760",
+          "final_instruction": "0x800dfb28",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800db828",
+          "final_instruction": "0x800dfbf0",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800e09e8",
+          "final_instruction": "0x800e4db0",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800e0e64",
+          "final_instruction": "0x800e522c",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800e1364",
+          "final_instruction": "0x800e572c",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800e1624",
+          "final_instruction": "0x800e59ec",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800e1a60",
+          "final_instruction": "0x800e5e28",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800e1ef8",
+          "final_instruction": "0x800e62c0",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800e21c8",
+          "final_instruction": "0x800e6590",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800e2e30",
+          "final_instruction": "0x800e71c8",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800e325c",
+          "final_instruction": "0x800e75f4",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800e32e8",
+          "final_instruction": "0x800e7680",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800e3518",
+          "final_instruction": "0x800e78b0",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800e3858",
+          "final_instruction": "0x800e7bf0",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800e3924",
+          "final_instruction": "0x800e7cbc",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800e3944",
+          "final_instruction": "0x800e7cdc",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800e3a08",
+          "final_instruction": "0x800e7da0",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800e3a48",
+          "final_instruction": "0x800e7de0",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800e3aa8",
+          "final_instruction": "0x800e7e40",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800e3b5c",
+          "final_instruction": "0x800e7ef4",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800e3bfc",
+          "final_instruction": "0x800e7f94",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800e3c64",
+          "final_instruction": "0x800e7ffc",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800e3e98",
+          "final_instruction": "0x800e8244",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800e5be8",
+          "final_instruction": "0x800ea00c",
+          "target": "0x80154828",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f159c",
+          "final_instruction": "0x800f6118",
+          "target": "0x80154828",
+          "mode": "lui"
+        }
+      ],
+      "resolved": true
+    },
+    {
+      "f_address": "0x801501f0",
+      "candidates": [
+        "0x80155a18"
+      ],
+      "evidence": [
+        {
+          "f_instruction": "0x800f7178",
+          "final_instruction": "0x800fbf9c",
+          "target": "0x80155a18",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f718c",
+          "final_instruction": "0x800fbfb0",
+          "target": "0x80155a18",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f7814",
+          "final_instruction": "0x800fc638",
+          "target": "0x80155a18",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f7928",
+          "final_instruction": "0x800fc74c",
+          "target": "0x80155a18",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f79a4",
+          "final_instruction": "0x800fc7c8",
+          "target": "0x80155a18",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f79b4",
+          "final_instruction": "0x800fc7d8",
+          "target": "0x80155a18",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fa9e8",
+          "final_instruction": "0x800ff80c",
+          "target": "0x80155a18",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fba90",
+          "final_instruction": "0x801008b4",
+          "target": "0x80155a18",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fbaa4",
+          "final_instruction": "0x801008c8",
+          "target": "0x80155a18",
+          "mode": "lui"
+        }
+      ],
+      "resolved": true
+    },
+    {
+      "f_address": "0x801501f8",
+      "candidates": [
+        "0x8015b0f8"
+      ],
+      "evidence": [
+        {
+          "f_instruction": "0x800f719c",
+          "final_instruction": "0x800fbfc0",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f73d8",
+          "final_instruction": "0x800fc1fc",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f75a0",
+          "final_instruction": "0x800fc3c4",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f78c0",
+          "final_instruction": "0x800fc6e4",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f7900",
+          "final_instruction": "0x800fc724",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f7bf0",
+          "final_instruction": "0x800fca14",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f7ca4",
+          "final_instruction": "0x800fcac8",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f8018",
+          "final_instruction": "0x800fce3c",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f80ec",
+          "final_instruction": "0x800fcf10",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f81b0",
+          "final_instruction": "0x800fcfd4",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f8294",
+          "final_instruction": "0x800fd0b8",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f8344",
+          "final_instruction": "0x800fd168",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f83d4",
+          "final_instruction": "0x800fd1f8",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f84cc",
+          "final_instruction": "0x800fd2f0",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f8600",
+          "final_instruction": "0x800fd424",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f8670",
+          "final_instruction": "0x800fd494",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f86e8",
+          "final_instruction": "0x800fd50c",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f93dc",
+          "final_instruction": "0x800fe200",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f9474",
+          "final_instruction": "0x800fe298",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f96a0",
+          "final_instruction": "0x800fe4c4",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f9874",
+          "final_instruction": "0x800fe698",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f9950",
+          "final_instruction": "0x800fe774",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f99b0",
+          "final_instruction": "0x800fe7d4",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f9a68",
+          "final_instruction": "0x800fe88c",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f9d98",
+          "final_instruction": "0x800febbc",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f9fd0",
+          "final_instruction": "0x800fedf4",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fa0c8",
+          "final_instruction": "0x800feeec",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fa9dc",
+          "final_instruction": "0x800ff800",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fabf4",
+          "final_instruction": "0x800ffa18",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fad94",
+          "final_instruction": "0x800ffbb8",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fae08",
+          "final_instruction": "0x800ffc2c",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800faf08",
+          "final_instruction": "0x800ffd2c",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fafd0",
+          "final_instruction": "0x800ffdf4",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fb218",
+          "final_instruction": "0x8010003c",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fb5c0",
+          "final_instruction": "0x801003e4",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fb6c0",
+          "final_instruction": "0x801004e4",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fb724",
+          "final_instruction": "0x80100548",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fba38",
+          "final_instruction": "0x8010085c",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fbad0",
+          "final_instruction": "0x801008f4",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fbe2c",
+          "final_instruction": "0x80100c50",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fbf40",
+          "final_instruction": "0x80100d64",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fc0f0",
+          "final_instruction": "0x80100f14",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fc180",
+          "final_instruction": "0x80100fa4",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fead4",
+          "final_instruction": "0x801038f8",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x801008bc",
+          "final_instruction": "0x801056e0",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80100dfc",
+          "final_instruction": "0x80105c20",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80100e60",
+          "final_instruction": "0x80105c84",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80100ea8",
+          "final_instruction": "0x80105ccc",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x801010e0",
+          "final_instruction": "0x80105f04",
+          "target": "0x8015b0f8",
+          "mode": "lui"
+        }
+      ],
+      "resolved": true
+    },
+    {
+      "f_address": "0x80150a7a",
+      "candidates": [
+        "0x8015b9c4"
+      ],
+      "evidence": [
+        {
+          "f_instruction": "0x800f7180",
+          "final_instruction": "0x800fbfa4",
+          "target": "0x8015b9c4",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800f728c",
+          "final_instruction": "0x800fc0b0",
+          "target": "0x8015b9c4",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800faa00",
+          "final_instruction": "0x800ff824",
+          "target": "0x8015b9c4",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fab84",
+          "final_instruction": "0x800ff9a8",
+          "target": "0x8015b9c4",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fba20",
+          "final_instruction": "0x80100844",
+          "target": "0x8015b9c4",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fbad8",
+          "final_instruction": "0x801008fc",
+          "target": "0x8015b9c4",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fbbe8",
+          "final_instruction": "0x80100a0c",
+          "target": "0x8015b9c4",
+          "mode": "lui"
+        }
+      ],
+      "resolved": true
+    },
+    {
+      "f_address": "0x80150a80",
+      "candidates": [
+        "0x8014f500"
+      ],
+      "evidence": [
+        {
+          "f_instruction": "0x800fde80",
+          "final_instruction": "0x80102ca4",
+          "target": "0x8014f500",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fde9c",
+          "final_instruction": "0x80102cc0",
+          "target": "0x8014f500",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fe0a0",
+          "final_instruction": "0x80102ec4",
+          "target": "0x8014f500",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fe104",
+          "final_instruction": "0x80102f28",
+          "target": "0x8014f500",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fe928",
+          "final_instruction": "0x8010374c",
+          "target": "0x8014f500",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800ffce8",
+          "final_instruction": "0x80104b0c",
+          "target": "0x8014f500",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800ffd08",
+          "final_instruction": "0x80104b2c",
+          "target": "0x8014f500",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800ffeec",
+          "final_instruction": "0x80104d10",
+          "target": "0x8014f500",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fff08",
+          "final_instruction": "0x80104d2c",
+          "target": "0x8014f500",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x801003b0",
+          "final_instruction": "0x801051d4",
+          "target": "0x8014f500",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x801003d8",
+          "final_instruction": "0x801051fc",
+          "target": "0x8014f500",
+          "mode": "lui"
+        }
+      ],
+      "resolved": true
+    },
+    {
+      "f_address": "0x80150a90",
+      "candidates": [
+        "0x801500b8"
+      ],
+      "evidence": [
+        {
+          "f_instruction": "0x800fe7dc",
+          "final_instruction": "0x80103600",
+          "target": "0x801500b8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800ff090",
+          "final_instruction": "0x80103eb4",
+          "target": "0x801500b8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800ffe54",
+          "final_instruction": "0x80104c78",
+          "target": "0x801500b8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800ffee4",
+          "final_instruction": "0x80104d08",
+          "target": "0x801500b8",
+          "mode": "lui"
+        }
+      ],
+      "resolved": true
+    },
+    {
+      "f_address": "0x80150fa0",
+      "candidates": [
+        "0x80150638"
+      ],
+      "evidence": [
+        {
+          "f_instruction": "0x800fdf28",
+          "final_instruction": "0x80102d4c",
+          "target": "0x80150638",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fe6dc",
+          "final_instruction": "0x80103500",
+          "target": "0x80150638",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800ff5d4",
+          "final_instruction": "0x801043f8",
+          "target": "0x80150638",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800ff5e8",
+          "final_instruction": "0x8010440c",
+          "target": "0x80150638",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800ff67c",
+          "final_instruction": "0x801044a0",
+          "target": "0x80150638",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800ffbc4",
+          "final_instruction": "0x801049e8",
+          "target": "0x80150638",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800ffbe0",
+          "final_instruction": "0x80104a04",
+          "target": "0x80150638",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80100298",
+          "final_instruction": "0x801050bc",
+          "target": "0x80150638",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x801002ac",
+          "final_instruction": "0x801050d0",
+          "target": "0x80150638",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x801005d8",
+          "final_instruction": "0x801053fc",
+          "target": "0x80150638",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x801005ec",
+          "final_instruction": "0x80105410",
+          "target": "0x80150638",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80100d78",
+          "final_instruction": "0x80105b9c",
+          "target": "0x80150638",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80100d8c",
+          "final_instruction": "0x80105bb0",
+          "target": "0x80150638",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x801015b4",
+          "final_instruction": "0x801063d8",
+          "target": "0x80150638",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x801015c8",
+          "final_instruction": "0x801063ec",
+          "target": "0x80150638",
+          "mode": "lui"
+        }
+      ],
+      "resolved": true
+    },
+    {
+      "f_address": "0x80150fc0",
+      "candidates": [
+        "0x80155ad8"
+      ],
+      "evidence": [
+        {
+          "f_instruction": "0x800fdf30",
+          "final_instruction": "0x80102d54",
+          "target": "0x80155ad8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fe6a4",
+          "final_instruction": "0x801034c8",
+          "target": "0x80155ad8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800ffbd0",
+          "final_instruction": "0x801049f4",
+          "target": "0x80155ad8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x8010027c",
+          "final_instruction": "0x801050a0",
+          "target": "0x80155ad8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80100934",
+          "final_instruction": "0x80105758",
+          "target": "0x80155ad8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80101178",
+          "final_instruction": "0x80105f9c",
+          "target": "0x80155ad8",
+          "mode": "lui"
+        }
+      ],
+      "resolved": true
+    },
+    {
+      "f_address": "0x80150fc2",
+      "candidates": [
+        "0x80155ada"
+      ],
+      "evidence": [
+        {
+          "f_instruction": "0x800ffbb8",
+          "final_instruction": "0x801049dc",
+          "target": "0x80155ada",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80100288",
+          "final_instruction": "0x801050ac",
+          "target": "0x80155ada",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80100d38",
+          "final_instruction": "0x80105b5c",
+          "target": "0x80155ada",
+          "mode": "lui"
+        }
+      ],
+      "resolved": true
+    },
+    {
+      "f_address": "0x80151188",
+      "candidates": [
+        "0x8015bc08"
+      ],
+      "evidence": [
+        {
+          "f_instruction": "0x800fde78",
+          "final_instruction": "0x80102c9c",
+          "target": "0x8015bc08",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fe080",
+          "final_instruction": "0x80102ea4",
+          "target": "0x8015bc08",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fe0f4",
+          "final_instruction": "0x80102f18",
+          "target": "0x8015bc08",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fe938",
+          "final_instruction": "0x8010375c",
+          "target": "0x8015bc08",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800ffcf8",
+          "final_instruction": "0x80104b1c",
+          "target": "0x8015bc08",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800ffd24",
+          "final_instruction": "0x80104b48",
+          "target": "0x8015bc08",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800ffec4",
+          "final_instruction": "0x80104ce8",
+          "target": "0x8015bc08",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800ffef8",
+          "final_instruction": "0x80104d1c",
+          "target": "0x8015bc08",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x801003cc",
+          "final_instruction": "0x801051f0",
+          "target": "0x8015bc08",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x801003e8",
+          "final_instruction": "0x8010520c",
+          "target": "0x8015bc08",
+          "mode": "lui"
+        }
+      ],
+      "resolved": true
+    },
+    {
+      "f_address": "0x801511e8",
+      "candidates": [
+        "0x80151098"
+      ],
+      "evidence": [
+        {
+          "f_instruction": "0x80101688",
+          "final_instruction": "0x801064ac",
+          "target": "0x80151098",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x8010203c",
+          "final_instruction": "0x80106e60",
+          "target": "0x80151098",
+          "mode": "lui"
+        }
+      ],
+      "resolved": true
+    },
+    {
+      "f_address": "0x801512a8",
+      "candidates": [
+        "0x80155ab8"
+      ],
+      "evidence": [
+        {
+          "f_instruction": "0x800fcb28",
+          "final_instruction": "0x8010194c",
+          "target": "0x80155ab8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fcc3c",
+          "final_instruction": "0x80101a60",
+          "target": "0x80155ab8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fdafc",
+          "final_instruction": "0x80102920",
+          "target": "0x80155ab8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x800fe70c",
+          "final_instruction": "0x80103530",
+          "target": "0x80155ab8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x8010164c",
+          "final_instruction": "0x80106470",
+          "target": "0x80155ab8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80101760",
+          "final_instruction": "0x80106584",
+          "target": "0x80155ab8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x8010178c",
+          "final_instruction": "0x801065b0",
+          "target": "0x80155ab8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80101ba0",
+          "final_instruction": "0x801069c4",
+          "target": "0x80155ab8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80101f8c",
+          "final_instruction": "0x80106db0",
+          "target": "0x80155ab8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80101fbc",
+          "final_instruction": "0x80106de0",
+          "target": "0x80155ab8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80101fd8",
+          "final_instruction": "0x80106dfc",
+          "target": "0x80155ab8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80101ff0",
+          "final_instruction": "0x80106e14",
+          "target": "0x80155ab8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80102064",
+          "final_instruction": "0x80106e88",
+          "target": "0x80155ab8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x801020c8",
+          "final_instruction": "0x80106eec",
+          "target": "0x80155ab8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x801021e8",
+          "final_instruction": "0x8010700c",
+          "target": "0x80155ab8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x801022c4",
+          "final_instruction": "0x801070e8",
+          "target": "0x80155ab8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x8010233c",
+          "final_instruction": "0x80107160",
+          "target": "0x80155ab8",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80102458",
+          "final_instruction": "0x8010727c",
+          "target": "0x80155ab8",
+          "mode": "lui"
+        }
+      ],
+      "resolved": true
+    },
+    {
+      "f_address": "0x80151300",
+      "candidates": [
+        "0x8015bb58"
+      ],
+      "evidence": [
+        {
+          "f_instruction": "0x800fe6f8",
+          "final_instruction": "0x8010351c",
+          "target": "0x8015bb58",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80101794",
+          "final_instruction": "0x801065b8",
+          "target": "0x8015bb58",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x801017a4",
+          "final_instruction": "0x801065c8",
+          "target": "0x8015bb58",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80101bb0",
+          "final_instruction": "0x801069d4",
+          "target": "0x8015bb58",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80101bc0",
+          "final_instruction": "0x801069e4",
+          "target": "0x8015bb58",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80101fc4",
+          "final_instruction": "0x80106de8",
+          "target": "0x8015bb58",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80101ff8",
+          "final_instruction": "0x80106e1c",
+          "target": "0x8015bb58",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80102008",
+          "final_instruction": "0x80106e2c",
+          "target": "0x8015bb58",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x801021f8",
+          "final_instruction": "0x8010701c",
+          "target": "0x8015bb58",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80102208",
+          "final_instruction": "0x8010702c",
+          "target": "0x8015bb58",
+          "mode": "lui"
+        }
+      ],
+      "resolved": true
+    },
+    {
+      "f_address": "0x80151308",
+      "candidates": [
+        "0x8015bb60"
+      ],
+      "evidence": [
+        {
+          "f_instruction": "0x80101778",
+          "final_instruction": "0x8010659c",
+          "target": "0x8015bb60",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x8010221c",
+          "final_instruction": "0x80107040",
+          "target": "0x8015bb60",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x8010238c",
+          "final_instruction": "0x801071b0",
+          "target": "0x8015bb60",
+          "mode": "lui"
+        }
+      ],
+      "resolved": true
+    },
+    {
+      "f_address": "0x801a0008",
+      "candidates": [],
+      "evidence": [],
+      "resolved": false
+    }
+  ],
+  "limits": [
+    "Conservative local data flow, no runtime validation.",
+    "All distinct evidence must agree; no constant delta fallback."
+  ],
+  "resolved_count": 19,
+  "seq_buffer": "0x801a0008 preserved: original Final SsSeqOpen argument LUI a0,801a / ORI a0,8",
+  "c_components": {
+    "components": [
+      {
+        "source": "/workspace/scratch/restored-rr0/srwf-recovery/private/rebuild-stage25-core01/src/common_entry.c",
+        "source_sha256": "e08377d25bb37a26a4749eca69a28f093e119c1de18bd358961cdbf977f0f7c1",
+        "output": "/workspace/scratch/final/private/c-overlay02/0-common_entry.c",
+        "output_sha256": "a73d0181f3bf3c78bed72504de10afcf7428d4069f44a2a87b8337600f3aa221",
+        "references": [
+          "0x8012d4fc",
+          "0x80145820",
+          "0x801501f8",
+          "0x80150a80",
+          "0x80150a90",
+          "0x80150fa0",
+          "0x80150fc0",
+          "0x80151188",
+          "0x801a0008"
+        ],
+        "object_sha256": "001b7bb43c784c053d8c368579e6ad9c1588817927afd0305a375e21562de684"
+      },
+      {
+        "source": "/workspace/scratch/restored-rr0/srwf-recovery/private/rebuild-stage25-core01/src/rr0_native_adapter.c",
+        "source_sha256": "86bcaca8c8730d0ecb384a3e2a87ed1a7f370dfab3b30c840b6b7949fe99f3ca",
+        "output": "/workspace/scratch/final/private/c-overlay02/1-rr0_native_adapter.c",
+        "output_sha256": "60c96fed9d4c963d1a4647c9e91e56c8b77541c802ac200770032a18490f8458",
+        "references": [
+          "0x8012cfdc",
+          "0x8012d0a8"
+        ],
+        "object_sha256": "67c0c2b6c4ab837288e6bb881435c8dd6ebea2e02fe99a0c845fa3c137388d95"
+      },
+      {
+        "source": "/workspace/scratch/restored-rr0/srwf-recovery/private/rebuild-stage25-core01/src/rr0_resident_glue.c",
+        "source_sha256": "f9a6a084448256d2fadca1da6e568afb6f0c918b041bbe3e43e6feea5ce72102",
+        "output": "/workspace/scratch/final/private/c-overlay02/2-rr0_resident_glue.c",
+        "output_sha256": "c673d1d00d55d450e542e5da378a8689598a5c5e37cc6c09a327b40a00d568db",
+        "references": [
+          "0x8012cfdc",
+          "0x8012d010",
+          "0x8012d0a8",
+          "0x801501f0",
+          "0x80150a7a",
+          "0x80150a90",
+          "0x801511e8",
+          "0x801512a8",
+          "0x80151308"
+        ],
+        "object_sha256": "b136baa91e19bd8be09f581b78dceea96445b86c02df0d24f5daecc21be067f6"
+      },
+      {
+        "source": "/workspace/scratch/restored-rr0/srwf-recovery/private/rebuild-stage25-core01/src/rr0_bank_generations.c",
+        "source_sha256": "35b3fa42174e7780b9bc3c35a27e9bc5d05a7d9b7ecfbb6b342c1c93074aa736",
+        "output": "/workspace/scratch/final/private/c-overlay02/3-rr0_bank_generations.c",
+        "output_sha256": "2641a07c37b881bcc6443ec2415ec76ed64c9d096f1e5bee4171ab42d7f40f4f",
+        "references": [
+          "0x8012cfdc",
+          "0x8012d010",
+          "0x8012d0a8",
+          "0x80150a80",
+          "0x80150a90",
+          "0x80150fc0",
+          "0x80150fc2",
+          "0x80151188",
+          "0x801511e8",
+          "0x801512a8",
+          "0x80151300",
+          "0x80151308"
+        ],
+        "object_sha256": "0645f6b107b79daa515ce4df54adef276a20c13bde606411417bf4b086d0c312"
+      },
+      {
+        "source": "/workspace/scratch/restored-rr0/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/run-domain/rr0_run_domain.c",
+        "source_sha256": "07ef0cd84eb993fae4167d9f5965c6a4e38a6d6dc37c1c996f6f397362a697b0",
+        "output": "/workspace/scratch/final/private/c-overlay02/4-rr0_run_domain.c",
+        "output_sha256": "27dfb212b5a6ada320486caf3d7f3e3e5de25ffd90ac86cc1a4201fa75baaf04",
+        "references": [
+          "0x8012cfdc",
+          "0x8012d0a8",
+          "0x80145158"
+        ],
+        "object_sha256": "65511790717e4c97d927504b6559164c2c3dd0e34d308c3b61048c440f7041c7"
+      },
+      {
+        "source": "/workspace/scratch/restored-rr0/srwf-recovery/private/rebuild-stage25-core01/src/rr0_main_pump.c",
+        "source_sha256": "db705022d75e662c29aca04c4c2c8818a30a0db956fc5e0e796609d96c3f3cd6",
+        "output": "/workspace/scratch/final/private/c-overlay02/5-rr0_main_pump.c",
+        "output_sha256": "6574d095ea7c4d18bc5c6db60d96d00539e7da6db18f85d536ddc5913aecf329",
+        "references": [
+          "0x8012d010"
+        ],
+        "object_sha256": "a5ff7e7511bb90d608da2eaf8cab8c814badc9e8a5f1192332737bdb34897735"
+      },
+      {
+        "source": "/workspace/scratch/restored-rr0/srwf-recovery/private/menu56-build/soundselect-generated.c",
+        "source_sha256": "8cc481aa4f99c70723871af9279657774218e330539012ee8ba913e1212521db",
+        "output": "/workspace/scratch/final/private/c-overlay02/6-soundselect-generated.c",
+        "output_sha256": "8653c3975d06b75eab01f9e6c290e28b51f44ce07d878accc8160c60728c5afa",
+        "references": [
+          "0x8006805c"
+        ],
+        "object_sha256": "3a228be19932c8d2796f8cf82468a23f046ab7639b3a0c9cfed75642ac4d2288"
+      }
+    ],
+    "assembly_ported": false,
+    "headers_ported": false,
+    "linked": false,
+    "runtime_validated": false
+  }
+}

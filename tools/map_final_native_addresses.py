@@ -25,7 +25,11 @@ def references(data,gp):
             # Conservative basic-block and register lifetime boundary.
             if o in (1,2,3,4,5,6,7) or (o==0 and y&63 in (8,9)):break
             if (o in (8,9,10,11,12,13,14,15) or 32<=o<=39) and t==rt:break
-            if o==0 and (y>>11&31)==rt:break
+            if o==0 and (y>>11&31)==rt:
+                # Indexed array base: ADDU combines the known high half with
+                # a dynamic index; retain the constant displacement evidence.
+                if y&63==33 and (s==rt or t==rt):continue
+                break
     return out
 
 def map_addresses(f,final,wanted):

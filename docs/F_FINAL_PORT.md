@@ -47,3 +47,11 @@ Fの62 hookの周辺命令を即値・分岐先を除いて照合し、54か所�
 `tools/map_final_native_addresses.py`を実装し、GP相対参照とLUI＋後続参照の局所データフローを追ってF/完結編の対応を抽出した。レジスタ上書きと分岐では追跡を止め、複数証拠が競合したアドレスは未解決とする。符号付き加算、OR、上書き、分岐、GP相対load、GP ORの6条件を確認。
 
 主要20領域のうち15領域に一意の候補を得た。[global対応](../manifests/final-native-globals-20261103.json)。Fのcontrol `80145820`は完結編`80154828`、SEQ context pointer `801501f8`は`8015b0f8`。移動量は一律でない。voice配列はmember +6と+29の2参照から`801500b8`が基点候補で、全配列寸法とruntime所有権の検証は残る。これらはまだresidentへ適用していない。ランタイム接続完了・ゲーム内再生成功を意味しない。
+
+## C側の移植コンポーネント
+
+添字加算ADDUを挟む参照を追跡できるようにし、19/20主要領域を照合。残るSEQバッファ`801a0008`は完結編SsSeqOpen直前のLUI/ORIで同値を確認。VAB header表=`80151098`、状態表=`80155ab8`、bank address表=`8015bb60`、voice配列=`801500b8`。元の参照命令と対応が一致している。
+
+`tools/prepare_final_c_sources.py`を実装。保存済みstage25のsource hashを確認し、明示対応表にないCのnativeアドレスがあれば拒否する。固定参照を含む7つのCコンポーネントをprivateへ生成し、MIPSで全7個コンパイル成功。[対応表](../manifests/final-address-bindings-20261103.json)／[生成・コンパイル証拠](../manifests/final-c-overlay-20261103.json)。アセンブリ内の分割アドレスとheaderは別途移植が必要で、この段階ではlink・媒体生成・実行をしていない。
+
+再実行は`prepare_final_c_sources.py --workspace RESTORED_ROOT --build STAGE25/build.json --bindings manifests/final-address-bindings-20261103.json --out FRESH_PRIVATE_DIR --zig ZIG_PATH`。`--zig`省略時はソース生成のみ。原版Fのソースを直接上書きしない。
