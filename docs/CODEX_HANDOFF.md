@@ -1,5 +1,7 @@
 # Codex 引継ぎ：F SS版BGM移植・Preview08
 
+**2026-11-03：本人指示でFはいったん完成。次の対象はPS版F完結編のSS版BGM移植と戦闘スキップ。** Fの基準は `7fe0f91`／MOVIE_SAVE01_TRIAL01。同じrepoで完結編の媒体・実装・配布を分ける。[完結編の進捗](F_FINAL_PORT.md)。以下の「F完結編は後段／対象外」は過去の方針。
+
 **現在の入口：2026-11-02 [MOVIE_SAVE01_TRIAL01](F_MOVIE_SAVE_20261102.md)**。SAVE_CLOCK01を基準に動画adapterとカード無音化を追加。動画再生中の独自演奏を休止。カード保存中は最後の音を残さず停止し、後で通常速度に復帰。連続再生ではなく本人指定の代替策。[配布](../manifests/movie-save01-trial01-drive.json)／[実測](../manifests/movie-save01-runtime-20261102.json)。旧ステートは使わず通常起動する。本人は動画とセーブの改善を確認した（2026-11-03）。動画終端の隣接音声についての個別評価は未報告。
 
 **前版：2026-11-02 [SAVE_CLOCK01_TRIAL01](F_SAVE_CLOCK_20261102.md)**。SLIM01にゲーム内セーブ後のBGM早送り対策を追加。保存VM handlerへの1 hookのみ追加し、元の保存処理・戻り値を保持。保存中の一時停止は残り、完了後は通常速度で再開。[Drive識別情報](../manifests/save-clock01-trial01-drive.json)／[通常起動の実行記録](../manifests/save-clock01-runtime-20261102.json)。旧ステートを使わず新CHDを通常起動する。

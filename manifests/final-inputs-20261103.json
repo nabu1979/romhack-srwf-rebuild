@@ -1,0 +1,82 @@
+{
+  "f_frozen_commit": "7fe0f91fd9ae37358ce78f7e9e8bd7e46ce3428e",
+  "f_completed_by_user": "2026-11-03",
+  "input_folder": "https://drive.google.com/drive/folders/1RMdrEg7xUkkK_X68Px_3rJ5l_m5Vi_4g",
+  "ss_volume": "THE_SUPER_ROBOT_WARS_F_FINAL",
+  "ps_volume": "SLPS_01924",
+  "files": {
+    "ss_chd": {
+      "bytes": 322113670,
+      "sha256": "9716575744565586aea82d95dd8ad1b77a2a8303fe21fceceb30502286d767f3"
+    },
+    "ps_chd": {
+      "bytes": 340291923,
+      "sha256": "64d755b4c39e3a1bc5263d335d87a00c9392adb69f77bd53be19c66364fac4ec"
+    },
+    "ss_bgm": {
+      "bytes": 12548666,
+      "sha256": "97730ba414106bc115bc431be096371562e403b5214b3334d44b2acd424b7131"
+    },
+    "ss_driver": {
+      "bytes": 25316,
+      "sha256": "59301df626b9d2ed95f6dfe2ea7a9241f3602338cda00012bda6b8b397a76da8"
+    },
+    "ss_executable": {
+      "bytes": 758232,
+      "sha256": "b0d2c1b597ebd4d792383a0f9708fc79a360d41c18e1c731665c31c3acbdb3ac"
+    },
+    "ps_bgm": {
+      "bytes": 16716164,
+      "sha256": "e052a1a0b93233246f36c387af52ea8d7820942123337ec1f4fcceeb6126361f"
+    },
+    "ps_executable": {
+      "bytes": 1277952,
+      "sha256": "94eda13d943f476e7c547571579f3f52b5b6df6177ad0f38621b54f4e03782fc"
+    }
+  },
+  "ss_bgm_matches_previously_used_source": true,
+  "ss_driver_matches_previously_used_source": true,
+  "status": "input verified; runtime port not implemented",
+  "zip_parts": [
+    {
+      "name": "ps.zip.001",
+      "size": 104857600,
+      "sha256": "c0e158a1a2ef92a812983b2233db8406c4b746263df4aa6e4c82b63bfd0101c4"
+    },
+    {
+      "name": "ps.zip.002",
+      "size": 104857600,
+      "sha256": "bf5029caaf9e4951f110745cc54bb9d4b23eeb7a5942a37b7abf841d07a7228a"
+    },
+    {
+      "name": "ps.zip.003",
+      "size": 104857600,
+      "sha256": "8c0b694af03e062b92ed82c18b95b571e6fb94d7cf856bfa0399bbc9e293fecd"
+    },
+    {
+      "name": "ps.zip.004",
+      "size": 25719339,
+      "sha256": "baef25ebfa7bc5ee44e4bb159b850c989014a450d3857cb886a70f473a2e51da"
+    },
+    {
+      "name": "ss.zip.001",
+      "size": 104857600,
+      "sha256": "df780dfc95892586b6d5e96926c7ebc73bbba10b40cd250f91893637b13b96f1"
+    },
+    {
+      "name": "ss.zip.002",
+      "size": 104857600,
+      "sha256": "cdb3a2f1120417b00aea7275290901d1e4977b906cb6052662b6bc4babdcf6be"
+    },
+    {
+      "name": "ss.zip.003",
+      "size": 104857600,
+      "sha256": "e1638b2579558167ab83fdf1ff48fc11de45c068413d6b70e717e09fefcf9585"
+    },
+    {
+      "name": "ss.zip.004",
+      "size": 7541126,
+      "sha256": "f0515368f150e60d05700c7ca54ae7a99e576e154906117010a55c8a750492db"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # スーパーロボット大戦F・F完結編（PS1）改修
 
+**2026-11-03：本人指示でFはいったん完成。次の対象はPS版F完結編のSS版BGM移植と戦闘スキップ。** Fの基準は `7fe0f91`／MOVIE_SAVE01_TRIAL01。同じrepoで完結編の媒体・実装・配布を分ける。[完結編の進捗](docs/F_FINAL_PORT.md)。以下の「F完結編は後段／対象外」は過去の方針。
+
 最新試験版：[MOVIE_SAVE01_TRIAL01（Drive）](https://drive.google.com/drive/folders/1zU7eP2BrLUOwAe_GIJwlIgR48JetqtWI)。動画中の不要なBGM処理を休止し、ゲーム内カード保存中は最後の音を残さず無音化。保存後は通常速度で再開する。[原因と検証](docs/F_MOVIE_SAVE_20261102.md)／[配布情報](manifests/movie-save01-trial01-drive.json)。
 
 PS1版『スーパーロボット大戦F』『スーパーロボット大戦F完結編』の戦闘操作を快適にする改修。主機能は**マップ上で戦闘結果を表示する戦闘スキップ**。併せて、セガサターン（SS）版BGMをPS1版ゲーム内で再生する技術を検証する。

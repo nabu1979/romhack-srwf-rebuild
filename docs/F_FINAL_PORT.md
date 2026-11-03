@@ -1,0 +1,27 @@
+# F完結編：BGM移植・戦闘スキップ
+
+2026-11-03、本人がFをいったん完成とし、同じrepoでPS版F完結編へのSS版BGM移植と戦闘シーンスキップを指示。Fの完成基準は`7fe0f91fd9ae37358ce78f7e9e8bd7e46ce3428e`とMOVIE_SAVE01_TRIAL01。完結編のアドレス・媒体・配布物を別管理する。
+
+## 入力確認
+
+Driveのgame-imagesで新しいSS版「Rev A (11M)」と既存PS版の4分割ZIPを取得・展開。両者はCHDを格納。SSのISO volumeは`THE_SUPER_ROBOT_WARS_F_FINAL`、PSは`SLPS_01924`。PS実行ファイルとBGMは既存の[静的解析](PS1_SOUND_CONTRACT.md)のhashに一致した。[媒体識別情報](../manifests/final-inputs-20261103.json)。媒体・抽出物はprivateのみ。
+
+SSのBGM.BINは65 record。BGMとSDDRVS.TSKは、従来Fの変換に用いた保存済み入力と完全一致した。この一致は変換素材の再利用を支持するが、SS F媒体全体と完結編媒体が同じという意味ではない。SS完結編の起動・エンディング等、BGM.BIN以外の経路は別途調べる。
+
+PS完結編F_BGM.BINは80境界値からなる79区間、76非空曲。Fは80組の開始／終了対で構造が異なる。全76曲のSEQ/VAB構造監査を通過し、うち55曲はFの曲エントリと全byte一致。残り21曲は一致なし。[比較結果](../manifests/final-shared-scores-20261103.json)。曲番号だけでSS recordを割り当てない。
+
+```sh
+python tools/compare_f_final_archives.py --f /private/f/BGM.BIN \
+  --final /private/final/F_BGM.BIN --out /private/shared-scores.json
+```
+
+## 実装の現在地と次の工程
+
+入力確認と再利用範囲の実測まで完了。完結編用ランタイムと戦闘スキップはまだ実装・起動検証していない。配布可能な完結編CHDは未生成。
+
+1. 一致55曲にFの確定対応を結び、残21曲のSS対応・使用箇所を確定する。
+2. 完結編のnative BGM load/stop/fade、SE共存、IRQ/MAIN、CD、メモリー配置を検証して再生ドライバを接続する。Fの固定アドレスを流用しない。
+3. 完結編の戦闘確定・アニメーション分岐・MAP表示を解析し、□による戦闘スキップを接続する。FのGPU packet分離と再入防止を引き継ぐ。
+4. 通常DuckStation・8MiB・CPU100%で通常起動、曲切替、戦闘、動画、カード保存を確認し、CHD入りAndroid対応ZIPをDriveへ配布する。
+
+作業領域は`/workspace/scratch/final/private`。入力CHDは`input/ss.chd`と`input/ps.chd`、抽出物は`ss-files`と`ps-files`。容量確保のためSS rawはhash記録後に退役した（CHDから復元可能）。古いF診断rawの一部はgzipで検証して圧縮、完成版FのCHDとDrive配布は保持している。
