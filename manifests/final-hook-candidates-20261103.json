@@ -1,0 +1,997 @@
+{
+  "f_exe_sha256": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d",
+  "final_exe_sha256": "94eda13d943f476e7c547571579f3f52b5b6df6177ad0f38621b54f4e03782fc",
+  "method": "masked 24-instruction neighborhood; immediates masked, not a relocation proof",
+  "patch_emitted": false,
+  "rows": [
+    {
+      "f_hook": "0x80054b2c",
+      "candidate_addresses": [
+        "0x800573e0"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x80054afc",
+      "candidate_addresses": [
+        "0x800573b0"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x80054cc0",
+      "candidate_addresses": [
+        "0x80057574"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x80054ca8",
+      "candidate_addresses": [
+        "0x8005755c"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x80054184",
+      "candidate_addresses": [
+        "0x80056a38"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x800545c0",
+      "candidate_addresses": [
+        "0x80056e74"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x80054af4",
+      "candidate_addresses": [
+        "0x800573a8"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x80054bd0",
+      "candidate_addresses": [
+        "0x80057484"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x80054dc8",
+      "candidate_addresses": [],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x80054190",
+      "candidate_addresses": [
+        "0x80056a44"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x800545cc",
+      "candidate_addresses": [
+        "0x80056e80"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x80054dd4",
+      "candidate_addresses": [],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x8005419c",
+      "candidate_addresses": [
+        "0x80056a50"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x800545d8",
+      "candidate_addresses": [
+        "0x80056e8c"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x80054de0",
+      "candidate_addresses": [
+        "0x800576b0"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x800fabb0",
+      "candidate_addresses": [
+        "0x800ff9d4"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x800fabb4",
+      "candidate_addresses": [
+        "0x800ff9d8"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x800ff4c0",
+      "candidate_addresses": [
+        "0x801042e4"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x800ff4c4",
+      "candidate_addresses": [
+        "0x801042e8"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x800fa9bc",
+      "candidate_addresses": [
+        "0x800ff7e0"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x800fe088",
+      "candidate_addresses": [
+        "0x80102eac"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x800fe0a8",
+      "candidate_addresses": [
+        "0x80102ecc"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x800541b8",
+      "candidate_addresses": [
+        "0x80056a6c"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x800545f4",
+      "candidate_addresses": [
+        "0x80056ea8"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x800548e8",
+      "candidate_addresses": [
+        "0x8005719c"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x800549c8",
+      "candidate_addresses": [
+        "0x8005727c"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x80054dfc",
+      "candidate_addresses": [
+        "0x800576cc"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x800556f0",
+      "candidate_addresses": [
+        "0x80057fc0"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x80055fc4",
+      "candidate_addresses": [
+        "0x80058894"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x80054690",
+      "candidate_addresses": [
+        "0x80056f44"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x8005535c",
+      "candidate_addresses": [
+        "0x80057c2c"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x800fef70",
+      "candidate_addresses": [
+        "0x80103d94"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x800fef74",
+      "candidate_addresses": [
+        "0x80103d98"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x80054308",
+      "candidate_addresses": [
+        "0x80056bbc"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x8005430c",
+      "candidate_addresses": [
+        "0x80056bc0"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x800e387c",
+      "candidate_addresses": [
+        "0x800e7c14"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x800e3884",
+      "candidate_addresses": [
+        "0x800e7c1c"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x800e3958",
+      "candidate_addresses": [
+        "0x800e7cf0"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x800e395c",
+      "candidate_addresses": [
+        "0x800e7cf4"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x800e3a5c",
+      "candidate_addresses": [
+        "0x800e7df4"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x800e3a60",
+      "candidate_addresses": [
+        "0x800e7df8"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x800e3894",
+      "candidate_addresses": [
+        "0x800e7c2c"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x80127ff4",
+      "candidate_addresses": [
+        "0x8012a44c"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x80127fcc",
+      "candidate_addresses": [],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x8012c228",
+      "candidate_addresses": [],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x8012be1c",
+      "candidate_addresses": [
+        "0x8012e2cc"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x8012be20",
+      "candidate_addresses": [
+        "0x8012e2d0"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x80073150",
+      "candidate_addresses": [
+        "0x800760fc"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x80073154",
+      "candidate_addresses": [
+        "0x80076100"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x80127ffc",
+      "candidate_addresses": [
+        "0x8012a454"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x8010291c",
+      "candidate_addresses": [
+        "0x80107740"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x80102920",
+      "candidate_addresses": [
+        "0x80107744"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x8010ec1c",
+      "candidate_addresses": [
+        "0x80113a00",
+        "0x80113a10",
+        "0x80113a20",
+        "0x80113a30",
+        "0x80113a40",
+        "0x80113a50",
+        "0x80114430",
+        "0x80114440",
+        "0x80114450",
+        "0x80114460",
+        "0x80114470",
+        "0x80114480",
+        "0x80114490",
+        "0x80114510",
+        "0x80114520",
+        "0x80114530",
+        "0x80114540",
+        "0x80114550",
+        "0x80114cd0"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x8010ec20",
+      "candidate_addresses": [
+        "0x80113a04",
+        "0x80113a14",
+        "0x80113a24",
+        "0x80113a34",
+        "0x80113a44",
+        "0x80114434",
+        "0x80114444",
+        "0x80114454",
+        "0x80114464",
+        "0x80114474",
+        "0x80114484",
+        "0x80114514",
+        "0x80114524",
+        "0x80114534",
+        "0x80114544"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x8010ec2c",
+      "candidate_addresses": [
+        "0x80113a00",
+        "0x80113a10",
+        "0x80113a20",
+        "0x80113a30",
+        "0x80113a40",
+        "0x80113a50",
+        "0x80114430",
+        "0x80114440",
+        "0x80114450",
+        "0x80114460",
+        "0x80114470",
+        "0x80114480",
+        "0x80114490",
+        "0x80114510",
+        "0x80114520",
+        "0x80114530",
+        "0x80114540",
+        "0x80114550",
+        "0x80114cd0"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x8010ec30",
+      "candidate_addresses": [
+        "0x80113a54"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x800f0054",
+      "candidate_addresses": [
+        "0x800f4a64"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x800f6110",
+      "candidate_addresses": [
+        "0x800faf34"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x8012802c",
+      "candidate_addresses": [
+        "0x801297fc",
+        "0x80129800",
+        "0x80129804",
+        "0x80129808",
+        "0x8012980c",
+        "0x80129810",
+        "0x80129814",
+        "0x80129818",
+        "0x8012981c",
+        "0x80129820",
+        "0x80129824",
+        "0x80129828",
+        "0x8012982c",
+        "0x80129830",
+        "0x80129834",
+        "0x80129838",
+        "0x8012983c",
+        "0x80129840",
+        "0x80129844",
+        "0x80129848",
+        "0x8012984c",
+        "0x80129850",
+        "0x80129854",
+        "0x80129858",
+        "0x8012985c",
+        "0x80129860",
+        "0x80129864",
+        "0x80129868",
+        "0x8012986c",
+        "0x80129870",
+        "0x80129874",
+        "0x80129878",
+        "0x8012987c",
+        "0x80129880",
+        "0x80129884",
+        "0x80129888",
+        "0x8012988c",
+        "0x80129890",
+        "0x80129894",
+        "0x80129898",
+        "0x8012989c",
+        "0x801298a0",
+        "0x80129944",
+        "0x80129948",
+        "0x8012994c",
+        "0x80129950",
+        "0x80129954",
+        "0x80129958",
+        "0x8012995c",
+        "0x80129960",
+        "0x80129964",
+        "0x80129968",
+        "0x8012996c",
+        "0x80129970",
+        "0x80129974",
+        "0x80129978",
+        "0x8012997c",
+        "0x80129980",
+        "0x80129984",
+        "0x80129988",
+        "0x8012998c",
+        "0x80129990",
+        "0x80129994",
+        "0x80129998",
+        "0x8012999c",
+        "0x801299a0",
+        "0x801299a4",
+        "0x801299a8",
+        "0x801299ac",
+        "0x801299b0",
+        "0x801299b4",
+        "0x801299b8",
+        "0x801299bc",
+        "0x801299c0",
+        "0x801299c4",
+        "0x801299c8",
+        "0x801299cc",
+        "0x801299d0",
+        "0x801299d4",
+        "0x801299d8",
+        "0x801299dc",
+        "0x801299e0",
+        "0x801299e4",
+        "0x801299e8",
+        "0x801299ec",
+        "0x801299f0",
+        "0x801299f4",
+        "0x801299f8",
+        "0x801299fc",
+        "0x80129a00",
+        "0x80129a04",
+        "0x80129a08",
+        "0x80129a0c",
+        "0x80129a10",
+        "0x80129a14",
+        "0x80129a18",
+        "0x80129a1c",
+        "0x80129a20",
+        "0x80129a24",
+        "0x80129a28",
+        "0x80129a2c",
+        "0x80129a30",
+        "0x80129a34",
+        "0x80129a38",
+        "0x80129a3c",
+        "0x80129a40",
+        "0x80129a44",
+        "0x80129a48",
+        "0x80129a4c",
+        "0x80129a50",
+        "0x80129a54",
+        "0x80129a58",
+        "0x80129a5c",
+        "0x80129a60",
+        "0x80129a64",
+        "0x80129a68",
+        "0x80129a6c",
+        "0x80129a70",
+        "0x80129a74",
+        "0x80129a78",
+        "0x80129a7c",
+        "0x80129a80",
+        "0x80129a84",
+        "0x80129a88",
+        "0x80129a8c",
+        "0x80129a90",
+        "0x80129a94",
+        "0x80129a98",
+        "0x80129a9c",
+        "0x80129aa0",
+        "0x80129aa4",
+        "0x80129aa8",
+        "0x80129aac",
+        "0x80129ab0",
+        "0x80129ab4",
+        "0x80129ab8",
+        "0x80129abc",
+        "0x80129ac0",
+        "0x80129ac4",
+        "0x80129ac8",
+        "0x80129acc",
+        "0x80129ad0",
+        "0x80129ad4",
+        "0x80129ad8",
+        "0x80129adc",
+        "0x80129ae0",
+        "0x80129ae4",
+        "0x80129ae8",
+        "0x80129aec",
+        "0x80129af0",
+        "0x80129af4",
+        "0x80129af8",
+        "0x80129afc",
+        "0x80129b00",
+        "0x80129b04",
+        "0x80129b08",
+        "0x80129b0c",
+        "0x80129b10",
+        "0x80129b14",
+        "0x80129b18",
+        "0x80129b1c",
+        "0x80129b20",
+        "0x80129b24",
+        "0x80129b28",
+        "0x80129b2c",
+        "0x80129b30",
+        "0x80129b34",
+        "0x80129b38",
+        "0x80129b3c",
+        "0x80129b40",
+        "0x80129b44",
+        "0x80129b48",
+        "0x80129b4c",
+        "0x80129b50",
+        "0x80129b54",
+        "0x80129b58",
+        "0x80129b5c",
+        "0x80129b60",
+        "0x80129b64",
+        "0x80129b68",
+        "0x80129b6c",
+        "0x80129b70",
+        "0x80129b74",
+        "0x80129b78",
+        "0x80129b7c",
+        "0x80129b80",
+        "0x80129b84",
+        "0x80129b88",
+        "0x80129b8c",
+        "0x80129b90",
+        "0x80129b94",
+        "0x80129b98",
+        "0x80129b9c",
+        "0x80129ba0",
+        "0x80129ba4",
+        "0x80129ba8",
+        "0x80129bac",
+        "0x80129bb0",
+        "0x80129bb4",
+        "0x80129bb8",
+        "0x80129bbc",
+        "0x80129bc0",
+        "0x80129bc4",
+        "0x80129bc8",
+        "0x80129bcc",
+        "0x80129bd0",
+        "0x80129bd4",
+        "0x80129bd8",
+        "0x80129bdc",
+        "0x80129be0",
+        "0x80129be4",
+        "0x80129be8",
+        "0x80129bec",
+        "0x80129bf0",
+        "0x80129bf4",
+        "0x80129bf8",
+        "0x80129bfc",
+        "0x80129c00",
+        "0x80129c04",
+        "0x80129c08",
+        "0x80129c0c",
+        "0x80129c10",
+        "0x80129c14",
+        "0x80129c18",
+        "0x80129c1c",
+        "0x80129c20",
+        "0x80129c24",
+        "0x80129c28",
+        "0x80129c2c",
+        "0x80129c30",
+        "0x80129c34",
+        "0x80129c38",
+        "0x80129c3c",
+        "0x80129c40",
+        "0x80129c44",
+        "0x80129c48",
+        "0x80129c4c",
+        "0x80129c50",
+        "0x80129c54",
+        "0x80129c58",
+        "0x80129c5c",
+        "0x80129c60",
+        "0x80129c64",
+        "0x80129c68",
+        "0x80129c6c",
+        "0x80129c70",
+        "0x80129c74",
+        "0x80129c78",
+        "0x80129c7c",
+        "0x80129c80",
+        "0x80129c84",
+        "0x80129c88",
+        "0x80129c8c",
+        "0x80129c90",
+        "0x80129c94",
+        "0x80129c98",
+        "0x80129c9c",
+        "0x80129ca0",
+        "0x80129ca4",
+        "0x80129ca8",
+        "0x80129cac",
+        "0x80129cb0",
+        "0x80129cb4",
+        "0x80129cb8",
+        "0x80129cbc",
+        "0x80129cc0",
+        "0x80129cc4",
+        "0x80129cc8",
+        "0x80129ccc",
+        "0x80129cd0",
+        "0x80129cd4",
+        "0x80129cd8",
+        "0x80129cdc",
+        "0x80129ce0",
+        "0x80129ce4",
+        "0x80129ec4",
+        "0x80129ec8",
+        "0x80129ecc",
+        "0x80129ed0",
+        "0x80129ed4",
+        "0x80129ed8",
+        "0x80129edc",
+        "0x80129ee0",
+        "0x80129ee4",
+        "0x80129ee8",
+        "0x80129eec",
+        "0x80129ef0",
+        "0x80129ef4",
+        "0x80129ef8",
+        "0x80129efc",
+        "0x80129f00",
+        "0x80129f04",
+        "0x80129f08",
+        "0x80129f0c",
+        "0x80129f10",
+        "0x80129f14",
+        "0x80129f18",
+        "0x80129f1c",
+        "0x80129f20",
+        "0x80129f24",
+        "0x80129f28",
+        "0x80129f2c",
+        "0x80129f30",
+        "0x80129f34",
+        "0x80129f38",
+        "0x80129f3c",
+        "0x80129f40",
+        "0x80129f44",
+        "0x80129f48",
+        "0x80129f4c",
+        "0x80129f50",
+        "0x80129f54",
+        "0x80129f58",
+        "0x80129f5c",
+        "0x80129f60",
+        "0x80129f64",
+        "0x80129f68",
+        "0x80129f6c",
+        "0x80129f70",
+        "0x80129f74",
+        "0x80129f78",
+        "0x80129f7c",
+        "0x80129f80",
+        "0x80129f84",
+        "0x80129f88",
+        "0x80129f8c",
+        "0x80129f90",
+        "0x80129f94",
+        "0x80129f98",
+        "0x80129f9c",
+        "0x80129fa0",
+        "0x80129fa4",
+        "0x80129fa8",
+        "0x80129fac",
+        "0x80129fb0",
+        "0x80129fb4",
+        "0x80129fb8",
+        "0x80129fbc",
+        "0x80129fc0",
+        "0x80129fc4",
+        "0x80129fc8",
+        "0x80129fcc",
+        "0x80129fd0",
+        "0x80129fd4",
+        "0x80129fd8",
+        "0x80129fdc",
+        "0x80129fe0",
+        "0x80129fe4",
+        "0x80129fe8",
+        "0x80129fec",
+        "0x80129ff0",
+        "0x80129ff4",
+        "0x80129ff8",
+        "0x80129ffc",
+        "0x8012a000",
+        "0x8012a004",
+        "0x8012a008",
+        "0x8012a00c",
+        "0x8012a010",
+        "0x8012a014",
+        "0x8012a018",
+        "0x8012a01c",
+        "0x8012a020",
+        "0x8012a024",
+        "0x8012a028",
+        "0x8012a02c",
+        "0x8012a030",
+        "0x8012a034",
+        "0x8012a038",
+        "0x8012a03c",
+        "0x8012a040",
+        "0x8012a044",
+        "0x8012a048",
+        "0x8012a04c",
+        "0x8012a050",
+        "0x8012a054",
+        "0x8012a058",
+        "0x8012a05c",
+        "0x8012a060",
+        "0x8012a064",
+        "0x8012a068",
+        "0x8012a06c",
+        "0x8012a070",
+        "0x8012a074",
+        "0x8012a078",
+        "0x8012a07c",
+        "0x8012a080",
+        "0x8012a084",
+        "0x8012a088",
+        "0x8012a08c",
+        "0x8012a090",
+        "0x8012a094",
+        "0x8012a098",
+        "0x8012a09c",
+        "0x8012a0a0",
+        "0x8012a0a4",
+        "0x8012a0a8",
+        "0x8012a0ac",
+        "0x8012a0b0",
+        "0x8012a0b4",
+        "0x8012a0b8",
+        "0x8012a0bc",
+        "0x8012a0c0",
+        "0x8012a0c4",
+        "0x8012a0c8",
+        "0x8012a0cc",
+        "0x8012a0d0",
+        "0x8012a0d4",
+        "0x8012a0d8",
+        "0x8012a0dc",
+        "0x8012a0e0",
+        "0x8012a0e4",
+        "0x8012a0e8",
+        "0x8012a0ec",
+        "0x8012a0f0",
+        "0x8012a0f4",
+        "0x8012a0f8",
+        "0x8012a0fc",
+        "0x8012a100",
+        "0x8012a104",
+        "0x8012a108",
+        "0x8012a10c",
+        "0x8012a110",
+        "0x8012a114",
+        "0x8012a118",
+        "0x8012a11c",
+        "0x8012a120",
+        "0x8012a124",
+        "0x8012a128",
+        "0x8012a12c",
+        "0x8012a130",
+        "0x8012a134",
+        "0x8012a138",
+        "0x8012a13c",
+        "0x8012a140",
+        "0x8012a144",
+        "0x8012a148",
+        "0x8012a484",
+        "0x8012a488",
+        "0x8012a48c",
+        "0x8012a490",
+        "0x8012a494",
+        "0x8012a498",
+        "0x8012a49c",
+        "0x8012a4a0",
+        "0x8012a4a4",
+        "0x8012a4a8",
+        "0x8012a4ac",
+        "0x8012a4b0",
+        "0x8012a4b4",
+        "0x8012a4b8",
+        "0x8012a4bc"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x800564f8",
+      "candidate_addresses": [
+        "0x80058dc8"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x800564fc",
+      "candidate_addresses": [
+        "0x80058dcc"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    },
+    {
+      "f_hook": "0x800671b0",
+      "candidate_addresses": [
+        "0x80069bd8"
+      ],
+      "window_bytes": 96,
+      "reviewed": false
+    }
+  ]
+}

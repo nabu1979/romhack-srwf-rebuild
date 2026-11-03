@@ -1,0 +1,333 @@
+{
+  "routes": [
+    {
+      "ps_archive": 0,
+      "ss_record": 0,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 1,
+      "ss_record": 1,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 2,
+      "ss_record": 2,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 3,
+      "ss_record": 3,
+      "evidence": "F-inherited version pair, different title"
+    },
+    {
+      "ps_archive": 4,
+      "ss_record": 4,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 5,
+      "ss_record": 5,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 6,
+      "ss_record": 6,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 7,
+      "ss_record": 7,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 8,
+      "ss_record": 8,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 9,
+      "ss_record": 9,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 10,
+      "ss_record": 10,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 11,
+      "ss_record": 11,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 12,
+      "ss_record": 12,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 13,
+      "ss_record": 13,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 14,
+      "ss_record": 14,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 15,
+      "ss_record": 15,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 16,
+      "ss_record": 16,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 17,
+      "ss_record": 17,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 18,
+      "ss_record": 18,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 19,
+      "ss_record": 19,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 20,
+      "ss_record": 20,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 21,
+      "ss_record": 21,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 22,
+      "ss_record": 22,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 23,
+      "ss_record": 23,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 24,
+      "ss_record": 24,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 25,
+      "ss_record": 25,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 26,
+      "ss_record": 26,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 27,
+      "ss_record": 27,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 28,
+      "ss_record": 32,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 29,
+      "ss_record": 33,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 30,
+      "ss_record": 34,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 31,
+      "ss_record": 35,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 32,
+      "ss_record": 36,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 33,
+      "ss_record": 37,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 34,
+      "ss_record": 38,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 35,
+      "ss_record": 39,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 36,
+      "ss_record": 40,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 37,
+      "ss_record": 41,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 38,
+      "ss_record": 42,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 39,
+      "ss_record": 43,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 40,
+      "ss_record": 44,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 41,
+      "ss_record": 45,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 42,
+      "ss_record": 46,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 43,
+      "ss_record": 47,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 44,
+      "ss_record": 48,
+      "evidence": "identical accepted F entry"
+    },
+    {
+      "ps_archive": 45,
+      "ss_record": 49,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 46,
+      "ss_record": 50,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 47,
+      "ss_record": 51,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 48,
+      "ss_record": 52,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 49,
+      "ss_record": 53,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 50,
+      "ss_record": 54,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 51,
+      "ss_record": 55,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 52,
+      "ss_record": 56,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 53,
+      "ss_record": 57,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 54,
+      "ss_record": 58,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 67,
+      "ss_record": 61,
+      "evidence": "identical accepted F entry"
+    },
+    {
+      "ps_archive": 69,
+      "ss_record": 29,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 70,
+      "ss_record": 28,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 71,
+      "ss_record": 30,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 72,
+      "ss_record": 31,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 73,
+      "ss_record": 62,
+      "evidence": "menu/title"
+    },
+    {
+      "ps_archive": 74,
+      "ss_record": 59,
+      "evidence": "menu/title"
+    }
+  ],
+  "unmapped": [
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    66,
+    68,
+    75,
+    76
+  ],
+  "runtime_validated": false,
+  "evidence_note": "59/60 menu titles equal; No.12 retains F version-pair choice. SS code copies 60-byte table at file 0x42cf0 and selection writes request at 0x060d20ae (0x42d78..0x42d9a).",
+  "native_unmapped_count": 14
+}

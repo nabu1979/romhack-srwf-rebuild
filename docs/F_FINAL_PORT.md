@@ -17,7 +17,7 @@ python tools/compare_f_final_archives.py --f /private/f/BGM.BIN \
 
 ## 実装の現在地と次の工程
 
-入力確認と再利用範囲の実測まで完了。完結編用ランタイムと戦闘スキップはまだ実装・起動検証していない。配布可能な完結編CHDは未生成。
+入力確認に続き、完結編の60項目の選曲対応と61枠のBGM中間データを生成した。完結編用ランタイムと戦闘スキップはまだ実装・起動検証していない。配布可能な完結編CHDは未生成。
 
 1. 一致55曲にFの確定対応を結び、残21曲のSS対応・使用箇所を確定する。
 2. 完結編のnative BGM load/stop/fade、SE共存、IRQ/MAIN、CD、メモリー配置を検証して再生ドライバを接続する。Fの固定アドレスを流用しない。
@@ -25,3 +25,13 @@ python tools/compare_f_final_archives.py --f /private/f/BGM.BIN \
 4. 通常DuckStation・8MiB・CPU100%で通常起動、曲切替、戦闘、動画、カード保存を確認し、CHD入りAndroid対応ZIPをDriveへ配布する。
 
 作業領域は`/workspace/scratch/final/private`。入力CHDは`input/ss.chd`と`input/ps.chd`、抽出物は`ss-files`と`ps-files`。容量確保のためSS rawはhash記録後に退役した（CHDから復元可能）。古いF診断rawの一部はgzipで検証して圧縮、完成版FのCHDとDrive配布は保持している。
+
+## 2026-11-03 続行分
+
+原版完結編を通常DuckStationで起動し、タイトル・オプション・サウンドテストへ到達。PSの60項目表（RAM `8012ef40`）、cue→archive表（`80129568`）とSSの60 byte選曲表（file `42cf0`）を照合した。SS側は`42d34`付近で表を60byteコピーし、`42d78..42d9a`で選択曲をrequest領域`060d20ae`へ書く。SS TSR[23][36]とPS RAM曲名表の59/60件が一致。No.12のみFと同じ版差。[曲名照合](../manifests/final-soundtest-titles-20261103.json)。
+
+一致55曲からの継承とmenu照合を統合すると62枠のSS対応候補が得られた。[対応表](../manifests/final-routes-20261103.json)。Fで配布していなかったSS record 28/29/30/31/59の既存変換候補を追加。record62はeffect設定を別途確認するため未組込み。未対応の14枠は短いcue・特殊用途も含めて使用箇所の調査が必要であり、未使用とは断定していない。
+
+`tools/repack_final_bgm.py`は完結編の79区間／80境界を保持して、明示されたVABのみ置き換える。Fの開始／終了ペア形式は使わない。原本hash、VAB幾何、sample長、空区間の保護と全境界のroundtripを検査する。61枠置換したprivate `F_BGM.candidate.bin`は全76非空エントリの構造監査を通過し、未置換15枠と空3枠のbyte一致を確認した。原本hash違い・空枠変更・不正VABは拒否。[中間データ記録](../manifests/final-bgm-component-20261103.json)。EXEの埋込みindexは`80114e20`の320byteで原版と一意一致する。まだこの表へのパッチも媒体生成も行っていない。
+
+Fの62 hookの周辺命令を即値・分岐先を除いて照合し、54か所に一意候補を得た。[候補](../manifests/final-hook-candidates-20261103.json)。これはアドレス差し替えの承認表ではない。特にデータ表・VM・BIOS stubは曖昧さがあり、各引数、global、元命令の保持を検証してから使う。次はnative音楽境界と全resident source内の固定アドレスを完結編用に解決し、最初の通常起動候補を作る。
