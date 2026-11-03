@@ -55,3 +55,11 @@ Fの62 hookの周辺命令を即値・分岐先を除いて照合し、54か所�
 `tools/prepare_final_c_sources.py`を実装。保存済みstage25のsource hashを確認し、明示対応表にないCのnativeアドレスがあれば拒否する。固定参照を含む7つのCコンポーネントをprivateへ生成し、MIPSで全7個コンパイル成功。[対応表](../manifests/final-address-bindings-20261103.json)／[生成・コンパイル証拠](../manifests/final-c-overlay-20261103.json)。アセンブリ内の分割アドレスとheaderは別途移植が必要で、この段階ではlink・媒体生成・実行をしていない。
 
 再実行は`prepare_final_c_sources.py --workspace RESTORED_ROOT --build STAGE25/build.json --bindings manifests/final-address-bindings-20261103.json --out FRESH_PRIVATE_DIR --zig ZIG_PATH`。`--zig`省略時はソース生成のみ。原版Fのソースを直接上書きしない。
+
+## 診断residentの全体リンク
+
+`tools/build_final_resident_probe.py`を追加し、Cとassemblyをまとめたresident.elfの生成・全体リンクを完了。未解決symbolなし。[ビルド記録](../manifests/final-resident-link-20261103.json)。原版Final EXEとMAIN prologue／tick解放／allocator return／KeyOn returnの元命令を照合する。分割参照のtick busyは`80153b84`、voice countは`801545e8`に対応。MAINの復元LUIは`8014`から`8015`へ変更する。
+
+このprobeはstage25素材セットであり、Final追加曲、F後段のskip/movie/save/slimming adapterは未統合。まだゲーム媒体へ組み込んでいない。toolchainのabicalls混在警告が残り、native呼出しの実行確認が必要。次は追加recordのdescriptor生成、Final用index形式とディスク配置・loaderの接続、通常起動での最初の曲再生を検証する。
+
+再生成には`--workspace RESTORED_ROOT --baseline STAGE25_DIR --bindings manifests/final-address-bindings-20261103.json --exe ORIGINAL_FINAL_EXE --zig ZIG_PATH --out FRESH_PRIVATE_DIR`を指定する。
