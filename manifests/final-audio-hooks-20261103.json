@@ -1,0 +1,290 @@
+{
+  "exe_sha256": "94eda13d943f476e7c547571579f3f52b5b6df6177ad0f38621b54f4e03782fc",
+  "hooks": [
+    {
+      "address": 2147840992,
+      "preimage": 201587507,
+      "symbol": "srwf_psf_play",
+      "kind": "call",
+      "delay": 0,
+      "f_address": 2147830572
+    },
+    {
+      "address": 2147840944,
+      "preimage": 201589755,
+      "symbol": "srwf_psf_all_key_off",
+      "kind": "call",
+      "delay": 8225,
+      "f_address": 2147830524
+    },
+    {
+      "address": 2147841396,
+      "preimage": 201587486,
+      "symbol": "srwf_psf_pause",
+      "kind": "call",
+      "delay": 0,
+      "f_address": 2147830976
+    },
+    {
+      "address": 2147841372,
+      "preimage": 201587618,
+      "symbol": "srwf_psf_resume",
+      "kind": "call",
+      "delay": 0,
+      "f_address": 2147830952
+    },
+    {
+      "address": 2147838520,
+      "preimage": 201589515,
+      "symbol": "srwf_psf_volume",
+      "kind": "call",
+      "delay": 10498081,
+      "f_address": 2147828100
+    },
+    {
+      "address": 2147839604,
+      "preimage": 201589515,
+      "symbol": "srwf_psf_volume",
+      "kind": "call",
+      "delay": 10498081,
+      "f_address": 2147829184
+    },
+    {
+      "address": 2147840936,
+      "preimage": 201589515,
+      "symbol": "srwf_psf_volume",
+      "kind": "call",
+      "delay": 2785149260,
+      "f_address": 2147830516
+    },
+    {
+      "address": 2147841156,
+      "preimage": 201589515,
+      "symbol": "srwf_psf_volume",
+      "kind": "call",
+      "delay": 2785411398,
+      "f_address": 2147830736
+    },
+    {
+      "address": 2147841688,
+      "preimage": 201589515,
+      "symbol": "srwf_psf_volume",
+      "kind": "call",
+      "delay": 10498081,
+      "f_address": 2147831240
+    },
+    {
+      "address": 2147838532,
+      "preimage": 201589167,
+      "symbol": "srwf_psf_stop",
+      "kind": "call",
+      "delay": 0,
+      "f_address": 2147828112
+    },
+    {
+      "address": 2147839616,
+      "preimage": 201589167,
+      "symbol": "srwf_psf_stop",
+      "kind": "call",
+      "delay": 0,
+      "f_address": 2147829196
+    },
+    {
+      "address": 2147841700,
+      "preimage": 201589167,
+      "symbol": "srwf_psf_stop",
+      "kind": "call",
+      "delay": 0,
+      "f_address": 2147831252
+    },
+    {
+      "address": 2147838544,
+      "preimage": 201584694,
+      "symbol": "srwf_psf_close",
+      "kind": "call",
+      "delay": 0,
+      "f_address": 2147828124
+    },
+    {
+      "address": 2147839628,
+      "preimage": 201584694,
+      "symbol": "srwf_psf_close",
+      "kind": "call",
+      "delay": 0,
+      "f_address": 2147829208
+    },
+    {
+      "address": 2147841712,
+      "preimage": 201584694,
+      "symbol": "srwf_psf_close",
+      "kind": "call",
+      "delay": 0,
+      "f_address": 2147831264
+    },
+    {
+      "address": 2148530644,
+      "preimage": 1006731285,
+      "symbol": "srwf_native_tick_tail",
+      "kind": "jump",
+      "delay": 2887793540,
+      "f_address": 2148510640
+    },
+    {
+      "address": 2148530648,
+      "preimage": 2887793540,
+      "symbol": "displaced_delay",
+      "kind": "zero",
+      "delay": 2411659316,
+      "f_address": 2148510644
+    },
+    {
+      "address": 2148549348,
+      "preimage": 65011720,
+      "symbol": "srwf_native_alloc_exit",
+      "kind": "jump",
+      "delay": 828506367,
+      "f_address": 2148529344
+    },
+    {
+      "address": 2148549352,
+      "preimage": 828506367,
+      "symbol": "displaced_delay",
+      "kind": "zero",
+      "delay": 10273,
+      "f_address": 2148529348
+    },
+    {
+      "address": 2148530144,
+      "preimage": 201591483,
+      "symbol": "rra_native_flush_wrapper",
+      "kind": "call",
+      "delay": 47137,
+      "f_address": 2148510140
+    },
+    {
+      "address": 2148544172,
+      "preimage": 201591975,
+      "symbol": "rra_native_emit_wrapper",
+      "kind": "call",
+      "delay": 10627109,
+      "f_address": 2148524168
+    },
+    {
+      "address": 2148544204,
+      "preimage": 201591975,
+      "symbol": "rra_native_emit_wrapper",
+      "kind": "call",
+      "delay": 10627109,
+      "f_address": 2148524200
+    },
+    {
+      "address": 2147838572,
+      "preimage": 201595223,
+      "symbol": "srwf_psf_vab_close",
+      "kind": "call",
+      "delay": 0,
+      "f_address": 2147828152
+    },
+    {
+      "address": 2147839656,
+      "preimage": 201595223,
+      "symbol": "srwf_psf_vab_close",
+      "kind": "call",
+      "delay": 0,
+      "f_address": 2147829236
+    },
+    {
+      "address": 2147840412,
+      "preimage": 201595223,
+      "symbol": "srwf_psf_vab_close",
+      "kind": "call",
+      "delay": 0,
+      "f_address": 2147829992
+    },
+    {
+      "address": 2147840636,
+      "preimage": 201595223,
+      "symbol": "srwf_psf_vab_close",
+      "kind": "call",
+      "delay": 0,
+      "f_address": 2147830216
+    },
+    {
+      "address": 2147841740,
+      "preimage": 201595223,
+      "symbol": "srwf_psf_vab_close",
+      "kind": "call",
+      "delay": 0,
+      "f_address": 2147831292
+    },
+    {
+      "address": 2147844032,
+      "preimage": 201595223,
+      "symbol": "srwf_psf_vab_close",
+      "kind": "call",
+      "delay": 0,
+      "f_address": 2147833584
+    },
+    {
+      "address": 2147846292,
+      "preimage": 201595223,
+      "symbol": "srwf_psf_vab_close",
+      "kind": "call",
+      "delay": 2755855716,
+      "f_address": 2147835844
+    },
+    {
+      "address": 2147839812,
+      "preimage": 201595479,
+      "symbol": "srwf_psf_vab_open",
+      "kind": "call",
+      "delay": 604372991,
+      "f_address": 2147829392
+    },
+    {
+      "address": 2147843116,
+      "preimage": 201595479,
+      "symbol": "srwf_psf_vab_open",
+      "kind": "call",
+      "delay": 604372991,
+      "f_address": 2147832668
+    },
+    {
+      "address": 2148547988,
+      "preimage": 37752865,
+      "symbol": "srwf_rr0_keyon_exit",
+      "kind": "jump",
+      "delay": 2411659588,
+      "f_address": 2148527984
+    },
+    {
+      "address": 2148547992,
+      "preimage": 2411659588,
+      "symbol": "displaced_return_load",
+      "kind": "zero",
+      "delay": 2411594048,
+      "f_address": 2148527988
+    },
+    {
+      "address": 2147838908,
+      "preimage": 666763240,
+      "symbol": "rmp_native_main_wrapper",
+      "kind": "jump",
+      "delay": 1006796821,
+      "f_address": 2147828488
+    },
+    {
+      "address": 2147838912,
+      "preimage": 1006796821,
+      "symbol": "displaced_main_prologue",
+      "kind": "zero",
+      "delay": 2947547152,
+      "f_address": 2147828492
+    }
+  ],
+  "purpose": "native-pass-through diagnostic",
+  "limits": [
+    "No Final BGM index or asset replacement.",
+    "Does not integrate accepted F timing/movie/save/skip fixes."
+  ]
+}

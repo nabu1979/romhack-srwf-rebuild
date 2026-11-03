@@ -17,7 +17,7 @@ python tools/compare_f_final_archives.py --f /private/f/BGM.BIN \
 
 ## 実装の現在地と次の工程
 
-入力確認に続き、完結編の60項目の選曲対応と61枠のBGM中間データを生成した。完結編用ランタイムと戦闘スキップはまだ実装・起動検証していない。配布可能な完結編CHDは未生成。
+入力確認に続き、完結編の60項目の選曲対応と61枠のBGM中間データを生成した。完結編用ランタイムは診断媒体で起動・1曲のSS再生まで到達した（末尾の続行記録）。戦闘スキップは未実装。配布可能な完結編CHDは未生成。
 
 1. 一致55曲にFの確定対応を結び、残21曲のSS対応・使用箇所を確定する。
 2. 完結編のnative BGM load/stop/fade、SE共存、IRQ/MAIN、CD、メモリー配置を検証して再生ドライバを接続する。Fの固定アドレスを流用しない。
@@ -60,6 +60,43 @@ Fの62 hookの周辺命令を即値・分岐先を除いて照合し、54か所�
 
 `tools/build_final_resident_probe.py`を追加し、Cとassemblyをまとめたresident.elfの生成・全体リンクを完了。未解決symbolなし。[ビルド記録](../manifests/final-resident-link-20261103.json)。原版Final EXEとMAIN prologue／tick解放／allocator return／KeyOn returnの元命令を照合する。分割参照のtick busyは`80153b84`、voice countは`801545e8`に対応。MAINの復元LUIは`8014`から`8015`へ変更する。
 
-このprobeはstage25素材セットであり、Final追加曲、F後段のskip/movie/save/slimming adapterは未統合。まだゲーム媒体へ組み込んでいない。toolchainのabicalls混在警告が残り、native呼出しの実行確認が必要。次は追加recordのdescriptor生成、Final用index形式とディスク配置・loaderの接続、通常起動での最初の曲再生を検証する。
+このprobeはstage25素材セットであり、Final追加曲、F後段のskip/movie/save adapterは未統合（V2専用化はstage25に含まれる）。まだゲーム媒体へ組み込んでいない。toolchainのabicalls混在警告が残り、native呼出しの実行確認が必要。次は追加recordのdescriptor生成、Final用index形式とディスク配置・loaderの接続、通常起動での最初の曲再生を検証する。
 
 再生成には`--workspace RESTORED_ROOT --baseline STAGE25_DIR --bindings manifests/final-address-bindings-20261103.json --exe ORIGINAL_FINAL_EXE --zig ZIG_PATH --out FRESH_PRIVATE_DIR`を指定する。
+
+
+## 通常起動と最初のSS曲の実行
+
+`build_final_boot_probe.py`でFinal専用の起動契約を生成した。原版EXE全体・resident各chunkのCRC、拡張RAM、初期化結果を照合してからhookを公開する。Fのentry/load size/SetMemだけでなく、埋込みBGM indexをFinalの`80114e20`・320byte・80境界へ変更。空区間を許すFinal形式を検査し、置換archive使用時はindex確認失敗から原版処理へ続行しない。
+
+`plan_final_audio_hooks.py`で音声API・MAIN・tick・VABの35命令を照合し、symbolから接続を生成した。[接続表](../manifests/final-audio-hooks-20261103.json)。Fの停止ブロックより前にFinal固有の3回の呼出しが追加されており、単純照合で欠けていたvolume `80057698`／stop `800576a4`は、owner引数とvolume→stop→closeの命令列で確定した。サウンドテスト表のF用hookは除外している。
+
+`assemble_final_boot_probe.py`は元のデータ末尾とCDDA pregapの間にcore・wrapper・必要ならBGM archiveを追加する。SYSTEM.CNF、root directory、PVDの3sector以外の元データsectorとCDDAの中身はbyte一致。CDDAとNULL.DAの開始位置・CUEを同じsector数だけ移動する。追加payloadはsector checksumと読戻し内容を検査する。原版EXEそのものは媒体上で維持する。
+
+通常DuckStation（8MiB・CPU100%）で、hookなしの起動、35 hook経由の原版曲、PS archive45だけをSS record49へ置き換えたNo.1「時を越えて」を順に確認した。SS曲では`record=49, bound=1, fault=0, trial_fault=0`、譜面stepの進行とSPU発音を確認。`inspect_final_boot_probe.py`でstate中の全code範囲・全hook・320byte indexを生成物と照合する。音質比較や全曲動作の合格ではない。
+
+停止ボタン操作ではSPU発音が0となることも確認した（bindingを残すfade停止の仕様）。続けて原版No.2「作戦立てる?」へ切替（独自binding解除、SPU発音11声）、No.1へ復帰（record49、binding有効、発音19声）を確認した。全時点でfault／trial_faultは0。[識別情報と実行値](../manifests/final-first-audio-runtime-20261103.json)。
+
+stage25はSLIM01で採用したV2専用化済みのコア（F側SHA `0ebece0170fbfb2b4711d3f4c0ba387bb6835ea4abb4f3068bd9aff091400b83`）。`stage1-build.json`の6 symbol除去と整合確認維持を照合した。未統合なのは別componentのskip／待機／時計／動画／保存であり、V2専用化を再実装する必要はない。
+
+この段階はprivate診断媒体のみ。素材とコアの追加曲対応、Fで解消済みの待機・音楽時計・動画・保存の修正のFinalへの移植、戦闘スキップが残る。stage25ベースの一曲成功をF完成版と同等の安定性と扱わない。原本、PCM、スクリーンショット、stateは公開しない。
+
+再生成（すべての出力ディレクトリは新規private領域）：
+
+```sh
+python tools/plan_final_audio_hooks.py \
+  --baseline STAGE25/hook-plan.json --exe PRIVATE/ps-files/SLPS_019.24 \
+  --bindings manifests/final-address-bindings-20261103.json \
+  --candidates manifests/final-hook-candidates-20261103.json --out PRIVATE/audio-hooks.json
+python tools/repack_final_bgm.py --original PRIVATE/ps-files/F_BGM.BIN \
+  --banks PRIVATE/one-bank.json --out PRIVATE/F_BGM.one.bin
+python tools/build_final_boot_probe.py --workspace RESTORED_ROOT \
+  --exe PRIVATE/ps-files/SLPS_019.24 --resident PRIVATE/resident02 \
+  --hook-plan PRIVATE/audio-hooks.json --archive PRIVATE/F_BGM.one.bin --out PRIVATE/boot03
+python tools/assemble_final_boot_probe.py --workspace RESTORED_ROOT --private PRIVATE \
+  --boot-name boot03 --media-name media-boot03 --archive PRIVATE/F_BGM.one.bin
+python tools/inspect_final_boot_probe.py --state PRIVATE/CAPTURE.sav \
+  --boot PRIVATE/boot03 --out PRIVATE/runtime.json
+```
+
+`one-bank.json`は既存`banks.json`から`ps_archive == 45`の1件のみ選ぶ。hookなしは`--hook-plan`と`--archive`を省略、原版曲でのadapter試験は`--archive`だけ省略する。診断版の媒体ファイル名は共通のため、版識別にはbuild.jsonのSHA256を必ず用いる。

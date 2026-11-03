@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Resolve the 35 baseline audio hooks against pinned Final native instructions.
+Sound-test changes are excluded. This plan is for native pass-through diagnostics,
+not approval of the old F score scheduler for Final distribution.
+"""
+import argparse, hashlib, json, struct
+from pathlib import Path
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    for name in ('baseline', 'exe', 'bindings', 'candidates', 'out'):
+        p.add_argument('--'+name, type=Path, required=True)
+    a = p.parse_args()
+    exe = a.exe.read_bytes()
+    identity = hashlib.sha256(exe).hexdigest()
+    if identity != '94eda13d943f476e7c547571579f3f52b5b6df6177ad0f38621b54f4e03782fc':
+        raise ValueError('Final executable identity')
+    bindings = {int(k,16):int(v,16) for k,v in json.loads(a.bindings.read_text()).items()}
+    candidates = {int(r['f_hook'],16):[int(x,16) for x in r['candidate_addresses']]
+                  for r in json.loads(a.candidates.read_text())['rows']}
+    # Final inserts three calls before this stop branch. The volume/stop/close
+    # sequence itself is unchanged; a 96-byte whole-neighborhood match fails.
+    reviewed = {0x80054dc8:0x80057698, 0x80054dd4:0x800576a4}
+    def word(address):
+        return struct.unpack_from('<I', exe, address-0x80010000+0x800)[0]
+    if [word(x) for x in range(0x80057694,0x800576b8,4)] != [
+        0x00002821,0x0c04030b,0x00a03021,0x8604014c,0x0c0401af,
+        0,0x8604014c,0x0c03f036,0]:
+        raise ValueError('Final stop branch operand contract')
+    # Displaced instruction pairs are replayed by the Final resident assembly.
+    displaced = {0x800fabb0:0x3c018015,0x800fabb4:0xac203b84,
+                 0x800ff4c0:0x03e00008,0x800ff4c4:0x316200ff,
+                 0x800fef70:0x02401021,0x800fef74:0x8fbf0144,
+                 0x80054308:0x27bdffe8,0x8005430c:0x3c028015}
+    rows = []
+    for r in json.loads(a.baseline.read_text())['scalar_patches']:
+        if r['symbol'] == 'soundselect':
+            continue
+        old = r['address']; hits = candidates[old]
+        address = reviewed.get(old)
+        if address is None:
+            if len(hits) != 1: raise ValueError('ambiguous hook '+hex(old))
+            address = hits[0]
+        expected = displaced.get(old)
+        if r['preimage'] >> 26 == 3:
+            target = 0x80000000 | ((r['preimage'] & 0x3ffffff) << 2)
+            expected = 0x0c000000 | ((bindings[target] >> 2) & 0x3ffffff)
+        if expected is None or word(address) != expected:
+            raise ValueError('native preimage '+hex(address))
+        if 'delay' in r and word(address+4) != r['delay']:
+            raise ValueError('delay argument contract '+hex(address))
+        rows.append(dict(address=address, preimage=expected, symbol=r['symbol'],
+                         kind='zero' if r['replacement']==0 else
+                         'call' if r['replacement']>>26==3 else 'jump',
+                         delay=word(address+4), f_address=old))
+    if len(rows) != 35 or len({r['address'] for r in rows}) != 35:
+        raise ValueError('audio hook coverage')
+    a.out.write_text(json.dumps(dict(exe_sha256=identity, hooks=rows,
+        purpose='native-pass-through diagnostic',
+        limits=['No Final BGM index or asset replacement.',
+                'Does not integrate accepted F timing/movie/save/skip fixes.']),indent=2)+'\n')
+
+if __name__ == '__main__': main()
