@@ -1,0 +1,79 @@
+{
+  "exe_sha256": "94eda13d943f476e7c547571579f3f52b5b6df6177ad0f38621b54f4e03782fc",
+  "gp": "0x80147684",
+  "gp_evidence_state_sha256": "22bacdc5775ac434b2be681c5acf536213299c12583a977a1297ab5a0d3e71c9",
+  "functions": [
+    {
+      "symbol": "f_native_leave",
+      "address": "0x801144e0",
+      "window_bytes": 128,
+      "sha256": "2b824efbd789c9974c1046764ba7e98ed73ccdb34d43296e94ae208b0221b430"
+    },
+    {
+      "symbol": "f_native_keyon",
+      "address": "0x8010386c",
+      "window_bytes": 128,
+      "sha256": "c75d9a6c3dc56cc20f121e8537c0afa035e9ade32e543637c021b8db6a689256"
+    },
+    {
+      "symbol": "f_native_all_key_off",
+      "address": "0x80100fec",
+      "window_bytes": 128,
+      "sha256": "b84c093d28d865f51b939b52c9444ab68a487452b9423cfa6d8491f13cdc1c00"
+    },
+    {
+      "symbol": "f_native_play",
+      "address": "0x800feccc",
+      "window_bytes": 128,
+      "sha256": "b752bf9a407b9c48a16e2427fb87454e6c4e6d8cbc09e96373ecdcf3287d9378"
+    },
+    {
+      "symbol": "f_native_volume",
+      "address": "0x80100c2c",
+      "window_bytes": 128,
+      "sha256": "2d17882710ccdbccef9649c43416d52c2db8e72bd4f0c1c13b545a7941d8947b"
+    },
+    {
+      "symbol": "f_native_stop",
+      "address": "0x801006bc",
+      "window_bytes": 128,
+      "sha256": "47eee78008837b75a01dc5555604ade543bf6a2ec9d16d9d7f9271cea95cecfc"
+    },
+    {
+      "symbol": "f_native_close",
+      "address": "0x800fc0d8",
+      "window_bytes": 128,
+      "sha256": "daa2ce15383db4612b21ef43294de3e53568e5ef105af7f9a5f27516fa0151e6"
+    },
+    {
+      "symbol": "f_native_pause",
+      "address": "0x800fec78",
+      "window_bytes": 128,
+      "sha256": "54c63837e6084ec732f2fe40a6f016c8c42dd9435520045025e1045b26b141c0"
+    },
+    {
+      "symbol": "f_native_resume",
+      "address": "0x800fee88",
+      "window_bytes": 128,
+      "sha256": "a23b919346d8fdbdc49aa2f6b5a3283fae35289eaccef60ea06a3d64ec38cf11"
+    },
+    {
+      "symbol": "f_native_ramp",
+      "address": "0x800ffa0c",
+      "window_bytes": 128,
+      "sha256": "c0d4b52bdae0911dd999d0a07466374fb2bf2f584d2ea36c325103fd96418025"
+    }
+  ],
+  "limits": [
+    "128-byte relocation-tolerant matches and original EXE identities; runtime call verification pending.",
+    "This adapter is not a complete resident driver."
+  ],
+  "object_build": {
+    "source_sha256": "df60fb1e98c93c4aba158e13b6f7ef78320f80688ec5a973aeedd2e6dacb7228",
+    "object_sha256": "13e5b92bd885a0e492b7872db57cb2a50632edb089b1b3dfe7ed91e5f99de48f",
+    "native_targets_verified": 10,
+    "gp": "0x80147684",
+    "linked": false,
+    "runtime_validated": false
+  }
+}

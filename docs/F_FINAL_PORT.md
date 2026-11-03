@@ -35,3 +35,9 @@ python tools/compare_f_final_archives.py --f /private/f/BGM.BIN \
 `tools/repack_final_bgm.py`は完結編の79区間／80境界を保持して、明示されたVABのみ置き換える。Fの開始／終了ペア形式は使わない。原本hash、VAB幾何、sample長、空区間の保護と全境界のroundtripを検査する。61枠置換したprivate `F_BGM.candidate.bin`は全76非空エントリの構造監査を通過し、未置換15枠と空3枠のbyte一致を確認した。原本hash違い・空枠変更・不正VABは拒否。[中間データ記録](../manifests/final-bgm-component-20261103.json)。EXEの埋込みindexは`80114e20`の320byteで原版と一意一致する。まだこの表へのパッチも媒体生成も行っていない。
 
 Fの62 hookの周辺命令を即値・分岐先を除いて照合し、54か所に一意候補を得た。[候補](../manifests/final-hook-candidates-20261103.json)。これはアドレス差し替えの承認表ではない。特にデータ表・VM・BIOS stubは曖昧さがあり、各引数、global、元命令の保持を検証してから使う。次はnative音楽境界と全resident source内の固定アドレスを完結編用に解決し、最初の通常起動候補を作る。
+
+## native音声APIアダプター
+
+`driver/final/native_api.S`を追加。完結編の原版EXEを照合した10関数（発音・全KeyOff・Play・Volume・Stop・Close・Pause・Resume・Ramp・critical leave）を呼び出す。通常起動stateのGPは`80147684`でFの`80145184`とは異なる。O32の第5・第6引数を保持し、native呼出しの前後でGPを保存復元する。LIBSNDの移動量は`4e24`だがcritical leaveは`4e44`で、一律の加算は使えない。
+
+`tools/build_final_native_api.py`は原版EXE全体と各対象128byteのhashを照合してからMIPS objectを生成し、未解決symbolが既存のcritical-enterだけであることを検査する。実際にビルド成功。[接続先・根拠](../manifests/final-native-api-20261103.json)。まだresident全体へlinkしておらず、ゲーム内の呼出し検証は未実施。残る固定global参照、VAB管理、MAIN/IRQ境界とloaderを完結編向けに移す必要がある。
