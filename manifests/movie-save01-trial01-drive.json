@@ -1,0 +1,74 @@
+{
+  "version": "SRWF_F_SS_MOVIE_SAVE01_TRIAL01",
+  "folder_url": "https://drive.google.com/drive/folders/1zU7eP2BrLUOwAe_GIJwlIgR48JetqtWI",
+  "files": [
+    {
+      "name": "SRWF_F_SS_MOVIE_SAVE01_TRIAL01.zip.001",
+      "bytes": 94371840,
+      "sha256": "121ef4e7c88e14915ea947609a811dd90b3549ea54f8e2e78cae5aebe0fe802a",
+      "drive_id": "1-WTZ2yla1iKyb6mq6D0jqmRSgojxHWaS",
+      "url": "https://drive.google.com/file/d/1-WTZ2yla1iKyb6mq6D0jqmRSgojxHWaS/view?usp=drivesdk"
+    },
+    {
+      "name": "SRWF_F_SS_MOVIE_SAVE01_TRIAL01.zip.002",
+      "bytes": 94371840,
+      "sha256": "21cf3c274a0eb2a4ca0ec8a08877b3860ab9b4b46b9a6f928061ee6789417c1b",
+      "drive_id": "1bZ9qE9-Z7oKDDMjS5OpIP6ZvvGcYnLGQ",
+      "url": "https://drive.google.com/file/d/1bZ9qE9-Z7oKDDMjS5OpIP6ZvvGcYnLGQ/view?usp=drivesdk"
+    },
+    {
+      "name": "SRWF_F_SS_MOVIE_SAVE01_TRIAL01.zip.003",
+      "bytes": 94371840,
+      "sha256": "91ad2dd6c286d2fb3dc26c9811859f303c8fc3d7c39aa541fffc2b9786c31ecb",
+      "drive_id": "181SW6Wb_jdTezX5UCi0mCe-O-EP0cQNL",
+      "url": "https://drive.google.com/file/d/181SW6Wb_jdTezX5UCi0mCe-O-EP0cQNL/view?usp=drivesdk"
+    },
+    {
+      "name": "SRWF_F_SS_MOVIE_SAVE01_TRIAL01.zip.004",
+      "bytes": 42458959,
+      "sha256": "5caccbce04c06264d592575ca4875b8ab11fda0a0f85a9d5c842771077a8c481",
+      "drive_id": "1fStl5qbyCbYjWfj5luNNRIfw7xkCjq_0",
+      "url": "https://drive.google.com/file/d/1fStl5qbyCbYjWfj5luNNRIfw7xkCjq_0/view?usp=drivesdk"
+    },
+    {
+      "name": "README.txt",
+      "bytes": 576,
+      "sha256": "f31cd3f32fd833aa2286c7a905bac75e39f6327e9b09b0b71141c237153ca32a",
+      "drive_id": "1UcveyteGFc077OtI0omdA6r0xe6ikboG",
+      "url": "https://drive.google.com/file/d/1UcveyteGFc077OtI0omdA6r0xe6ikboG/view?usp=drivesdk"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 521,
+      "sha256": "517db0cfb775c77b1c7520592dd7404e8276ce5f47ae55e1046075fd872711d0",
+      "drive_id": "1IbIhK7azunnHkwIh618bjXzSjXjZMDXF",
+      "url": "https://drive.google.com/file/d/1IbIhK7azunnHkwIh618bjXzSjXjZMDXF/view?usp=drivesdk"
+    }
+  ],
+  "core_sha256": "b1818583d9e91a8f309fd20d90480f08775a8f89cc8bbc2acfa54e09b0c0eede",
+  "wrapper_sha256": "95461c1508e7e8eb5015481767895e3bbd827fa9fb6d3e8cb817059208692b14",
+  "chd_sha256": "ab3e06be371fb07e91b98808b496a654553256407d5b480cb5cb044fdf105a4e",
+  "chd_bytes": 325574277,
+  "raw_sha256": "a904cbf4639d742511db114c18b0c3e5071ac6a5e630db1c4f8d079ba92f68d5",
+  "chdman_verify": true,
+  "extractcd_raw_matches": true,
+  "zip_test": true,
+  "zip_extracted_chd_hash_matches": true,
+  "drive_names_sizes_parents_verified": true,
+  "remote_bytes_redownloaded": false,
+  "settings": {
+    "ram_mib": 8,
+    "cpu_percent": 100,
+    "emulator": "normal DuckStation"
+  },
+  "instructions": [
+    "Download all four parts to one directory and extract .zip.001.",
+    "If first filename ends .zip.001.zip, remove the final .zip.",
+    "Cold boot the new CHD; old states restore old code. Resume using in-game memory-card save."
+  ],
+  "limitations": [
+    "BGM is silent during saves, not continuously played.",
+    "Android acceptance and end-of-movie listening remain unverified."
+  ],
+  "published_date_utc": "2026-11-03"
+}

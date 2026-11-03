@@ -1,6 +1,8 @@
 # Codex 引継ぎ：F SS版BGM移植・Preview08
 
-**現在の入口：2026-11-02 [SAVE_CLOCK01_TRIAL01](F_SAVE_CLOCK_20261102.md)**。SLIM01にゲーム内セーブ後のBGM早送り対策を追加。保存VM handlerへの1 hookのみ追加し、元の保存処理・戻り値を保持。保存中の一時停止は残り、完了後は通常速度で再開。[Drive識別情報](../manifests/save-clock01-trial01-drive.json)／[通常起動の実行記録](../manifests/save-clock01-runtime-20261102.json)。旧ステートを使わず新CHDを通常起動する。
+**現在の入口：2026-11-02 [MOVIE_SAVE01_TRIAL01](F_MOVIE_SAVE_20261102.md)**。SAVE_CLOCK01を基準に動画adapterとカード無音化を追加。動画再生中の独自演奏を休止。カード保存中は最後の音を残さず停止し、後で通常速度に復帰。連続再生ではなく本人指定の代替策。[配布](../manifests/movie-save01-trial01-drive.json)／[実測](../manifests/movie-save01-runtime-20261102.json)。旧ステートは使わず通常起動する。動画の隣接音声についてAndroid聴感確認は残る。
+
+**前版：2026-11-02 [SAVE_CLOCK01_TRIAL01](F_SAVE_CLOCK_20261102.md)**。SLIM01にゲーム内セーブ後のBGM早送り対策を追加。保存VM handlerへの1 hookのみ追加し、元の保存処理・戻り値を保持。保存中の一時停止は残り、完了後は通常速度で再開。[Drive識別情報](../manifests/save-clock01-trial01-drive.json)／[通常起動の実行記録](../manifests/save-clock01-runtime-20261102.json)。旧ステートを使わず新CHDを通常起動する。
 
 **前版：2026-11-02 [SLIM01_TRIAL01](F_AUDIO_SLIMMING_20261102.md)**。使用確認済みの対象は56独自BGM＋SSタイトルファンファーレ1項目。使用未確認の旧No.56と本編未使用の旧No.57/58は本人指示で対象外。MUSIC57の素材を維持し、初期試作playerを外したF専用構成を作成。停止・fade・bank・時計・画面修正を維持した。[Drive識別情報](../manifests/slim01-trial01-drive.json)／[検証](../manifests/slim01-validation-20261102.json)／[現行状況](MUSIC_STATUS.md)。本人の狙いは高速化ではなく不具合抑制。実際の障害率低下は未測定。以下は古い各版の履歴。
 
