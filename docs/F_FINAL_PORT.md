@@ -41,3 +41,9 @@ Fの62 hookの周辺命令を即値・分岐先を除いて照合し、54か所�
 `driver/final/native_api.S`を追加。完結編の原版EXEを照合した10関数（発音・全KeyOff・Play・Volume・Stop・Close・Pause・Resume・Ramp・critical leave）を呼び出す。通常起動stateのGPは`80147684`でFの`80145184`とは異なる。O32の第5・第6引数を保持し、native呼出しの前後でGPを保存復元する。LIBSNDの移動量は`4e24`だがcritical leaveは`4e44`で、一律の加算は使えない。
 
 `tools/build_final_native_api.py`は原版EXE全体と各対象128byteのhashを照合してからMIPS objectを生成し、未解決symbolが既存のcritical-enterだけであることを検査する。実際にビルド成功。[接続先・根拠](../manifests/final-native-api-20261103.json)。まだresident全体へlinkしておらず、ゲーム内の呼出し検証は未実施。残る固定global参照、VAB管理、MAIN/IRQ境界とloaderを完結編向けに移す必要がある。
+
+## 固定globalの移植調査
+
+`tools/map_final_native_addresses.py`を実装し、GP相対参照とLUI＋後続参照の局所データフローを追ってF/完結編の対応を抽出した。レジスタ上書きと分岐では追跡を止め、複数証拠が競合したアドレスは未解決とする。符号付き加算、OR、上書き、分岐、GP相対load、GP ORの6条件を確認。
+
+主要20領域のうち15領域に一意の候補を得た。[global対応](../manifests/final-native-globals-20261103.json)。Fのcontrol `80145820`は完結編`80154828`、SEQ context pointer `801501f8`は`8015b0f8`。移動量は一律でない。voice配列はmember +6と+29の2参照から`801500b8`が基点候補で、全配列寸法とruntime所有権の検証は残る。これらはまだresidentへ適用していない。ランタイム接続完了・ゲーム内再生成功を意味しない。
