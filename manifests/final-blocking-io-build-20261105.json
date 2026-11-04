@@ -22,9 +22,9 @@
   "resident_elf_sha256": "2c3793f1366a24d1112d8ca60e54e7389b2ecf801c912a84dc561300c5af0db3",
   "source_sha256": {
     "driver/final/blocking_io.c": "3ffdf6faec5eea927d799a16ecb70b61ce10db93191c42c46381a547f12e0e45",
-    "tools/test_final_blocking_io.py": "8ae0fb1e4524d1867609a3a0eba86f9a85ab97c2611d0cd326854e1a4c2ffaf2"
+    "tools/test_final_blocking_io.py": "25da6ebb4d726d6bde21af2907d4b5be36990ff7c7ab0fe5ef2b7fb2a466416f"
   },
-  "host_test": "test_final_blocking_io.py passed with UBSan",
+  "host_test": "test_final_blocking_io.py passed with UBSan, including nested save/directory ownership",
   "runtime_acceptance_complete": false,
   "native_contract": {
     "movie": {

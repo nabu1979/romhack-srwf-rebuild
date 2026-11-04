@@ -29,7 +29,8 @@ static const struct lp2_player *lpr_player(void){return &player;}
 static unsigned srf_fast_stop(struct sln_adapter *p){assert(p==&player.base.layer);fast++;return 2;}
 static int lpr_pause(int p){if(p){pauses++;if(pause_error)return -1;}else{resumes++;if(resume_error)return -1;}player.base.paused=p;return 0;}
 static int lpr_set_bound(int b){status.bound=b;return 0;}
-static int native_save(void){assert(!status.bound);srwf_main_ticks.posted+=300;return -7;}
+int final_directory_silent(int,int);
+static int native_save(void){assert(!status.bound);assert(final_directory_silent(0,2)==8);assert(!status.bound);srwf_main_ticks.posted+=300;return -7;}
 static int native_movie(int id,int skip){assert(id==3&&skip==128&&!status.bound);srwf_main_ticks.posted+=900;return 5;}
 static int final_directory_native(int port,int slot){assert(port==0&&slot==2&&!status.bound);srwf_main_ticks.posted+=170;return 8;}
 '''
@@ -47,7 +48,7 @@ int main(void){
   assert(resumes==!(i==1||i==2||i==5));
  }
  reset();assert(final_save_silent()==-7);assert(final_directory_silent(0,2)==8);
- assert(fast==2&&pauses==2&&resumes==2&&!final_io[5]);assert(srwf_main_ticks.posted==srwf_main_ticks.taken);
+ assert(fast==2&&pauses==2&&resumes==2&&!final_io[5]);assert(final_io[2]==2&&!final_io[7]);assert(srwf_main_ticks.posted==srwf_main_ticks.taken);
  reset();final_card_lease(1);assert(final_io[8]&&player.base.paused);
  final_card_lease(3);assert(pauses==1);final_card_lease(0);assert(!final_io[8]&&!player.base.paused&&resumes==1);
  final_card_lease(1);player.base.selected.generation++;final_card_lease(0);assert(resumes==1&&!final_io[8]);

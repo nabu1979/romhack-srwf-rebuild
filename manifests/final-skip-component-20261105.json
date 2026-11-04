@@ -1,0 +1,22 @@
+{
+  "final_sha256": "94eda13d943f476e7c547571579f3f52b5b6df6177ad0f38621b54f4e03782fc",
+  "source_sha256": "1e5f58525fe71db1333dcbb4c2224bc2b69c402a80b4f76f2c95e38431c1a196",
+  "elf_sha256": "019d5cb4d4a1ac0bec7408d1191cacae244d906b95ad1563f5851dbdfe61f35b",
+  "end": "0x80700c58",
+  "host_tests_passed": true,
+  "gp_unused": true,
+  "display": false,
+  "installed": false,
+  "runtime_validated": false,
+  "menu_evidence": {
+    "0x8006ba50": "0x3c038014",
+    "0x8006ba54": "0x90637ab4",
+    "0x8006ba58": "0x244244e0",
+    "0x8006ba5c": "0x621821",
+    "0x8006ba60": "0x90650000"
+  },
+  "limits": [
+    "Isolated diagnostic component, not a release implementation.",
+    "Actual Final battle captures and display ownership checks remain required."
+  ]
+}

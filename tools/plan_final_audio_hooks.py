@@ -71,6 +71,6 @@ def main():
     a.out.write_text(json.dumps(dict(exe_sha256=identity, hooks=rows,
         purpose='audio connection diagnostic',final_clock=a.clock,final_blocking_io=a.blocking_io,
         limits=['No Final BGM index or asset replacement.',
-                'Does not integrate accepted F timing/movie/save/skip fixes.']),indent=2)+'\n')
+                'No battle skip. Clock and movie/save hooks are explicit optional flags; runtime acceptance is separate.']),indent=2)+'\n')
 
 if __name__ == '__main__': main()

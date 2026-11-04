@@ -127,3 +127,11 @@ builderの`--clock`は3つの内部呼出しをソース上で接続し、VSync�
 統合診断媒体boot08（配布名ではない）は62曲＋IO adapter、46 hook、loader 3388byte。[生成識別](../manifests/final-blocking-io-build-20261105.json)。通常起動から新規開始・プロローグまで進行し、directory呼出し1回、Pause/Resume各3回、error/active/lease=0を確認した。[実行記録](../manifests/final-blocking-io-runtime-20261105.json)。これは保存成功・保存後ロード・動画終了の合格とは別である。
 
 `inspect_final_display_contract.py`でFinal MAP_EFFのHPバー（offset12dc、182byte）とdamage（offset1553、162byte）がFの該当subscriptとbyte一致することを確認。原版の表示関数9個に一意候補があり、queueはFinal enqueueの実命令からHEADER=801514c8、QUEUE=801516d0、QCOUNT=801518d0と導出した。[表示対応調査](../manifests/final-display-contract-20261105.json)。関数候補の全operand、VRAM metadata、member配置・描画所有権のruntime確認は残るため、まだ表示patchは発行していない。
+
+
+インターミッションの空きデータ01へゲーム内保存を実行し、画面に第33話クリアの保存内容が表示されることを確認。保存handlerは2回、directoryは7回、Pause/Resumeは各12回、error/active/lease/fault/trial_faultは0。保存後の同曲継続captureでも譜面とSPU発音が進行した。保存途中のDuckStationステート保存は本体に拒否されたため、その時点の古いstateを証拠に使わず、保存完了後に取得し直した。カードの複製をprivateに保持し、次に通常再起動からの読込みを確認する。無音波形そのものの録音確認はまだ行っていない。
+
+
+通常DuckStationを終了して同じboot08をcold bootし、複製したカードのデータ01からインターミッションへ復帰。directory2回、Pause/Resume各6回、error/active/lease/fault/trial_faultは0。保存後の再読込みも有限確認済みとなった。動画終了は引き続き未確認。
+
+`prepare_final_skip_probe.py`はFの所有者・phase付き□入力制御だけをFinalアドレスへ移し、時計・カード・表示を混在させない診断部品を作る。Finalのmenu IDによる選択byte参照を原命令で照合し、未対応native定数があれば拒否する。Fで使った実コードのhost試験をFinalアドレスへ移してUBSanで通過し、MIPSの全GP参照と未解決symbolなしを確認。[部品識別](../manifests/final-skip-component-20261105.json)。この部品は未接続であり、戦闘スキップがゲーム内で動いたことを意味しない。
