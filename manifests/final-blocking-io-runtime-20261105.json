@@ -1,0 +1,162 @@
+{
+  "environment": "normal DuckStation, 8MiB, CPU100%",
+  "captures": [
+    {
+      "state_sha256": "160a21d778c9d4758fbf0f2fd20795a66b4dad72a5999b9a845ec16d943844c9",
+      "core_sha256": "b4daf4c1e2d3630d4e28e0cadad25a070852c4c2563c09070ca59cebd061e93f",
+      "all_code_matches": true,
+      "diagnostics": {
+        "music": {
+          "ticks": 981,
+          "source_steps": 6264,
+          "at_sample": 721035,
+          "source_fraction": 1080,
+          "event_budget": 64,
+          "record": 48,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 0,
+          "busy": 0,
+          "fault": 0
+        },
+        "spu_active_voices": 0,
+        "routes_ready": 1,
+        "trial_fault": 0,
+        "active_owner": -1,
+        "active_vab": -1,
+        "main": [
+          730,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ticks": [
+          981,
+          981,
+          50
+        ],
+        "clock": {
+          "card_gate": [
+            752,
+            0
+          ],
+          "song_ticks": [
+            3173,
+            0,
+            50,
+            1
+          ],
+          "main_yield": [
+            747,
+            17,
+            4,
+            0,
+            1117
+          ]
+        },
+        "blocking_io": {
+          "movie": 0,
+          "save": 0,
+          "directory": 0,
+          "pause": 0,
+          "resume": 0,
+          "error": 0,
+          "discarded": 0,
+          "active": 0,
+          "lease": 0,
+          "generation": 0
+        }
+      },
+      "setmem8_published": true,
+      "audio_adapter_hooks_enabled": true,
+      "custom_bgm_assets_enabled": true,
+      "limits": [
+        "Boot loader success does not establish custom playback or battle skip."
+      ]
+    },
+    {
+      "state_sha256": "08d297d1c12d435a072329d3ca583f72229be49687178a394877c0feaacc6f33",
+      "core_sha256": "b4daf4c1e2d3630d4e28e0cadad25a070852c4c2563c09070ca59cebd061e93f",
+      "all_code_matches": true,
+      "diagnostics": {
+        "music": {
+          "ticks": 4134,
+          "source_steps": 28781,
+          "at_sample": 3038490,
+          "source_fraction": 4920,
+          "event_budget": 64,
+          "record": 51,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 1,
+          "busy": 0,
+          "fault": 0
+        },
+        "spu_active_voices": 12,
+        "routes_ready": 1,
+        "trial_fault": 0,
+        "active_owner": 0,
+        "active_vab": 1,
+        "main": [
+          3638,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "ticks": [
+          4134,
+          4134,
+          50
+        ],
+        "clock": {
+          "card_gate": [
+            3521,
+            73
+          ],
+          "song_ticks": [
+            14899,
+            0,
+            50,
+            3
+          ],
+          "main_yield": [
+            3508,
+            91,
+            4,
+            0,
+            4301
+          ]
+        },
+        "blocking_io": {
+          "movie": 0,
+          "save": 0,
+          "directory": 1,
+          "pause": 3,
+          "resume": 3,
+          "error": 0,
+          "discarded": 2,
+          "active": 0,
+          "lease": 0,
+          "generation": 2
+        }
+      },
+      "setmem8_published": true,
+      "audio_adapter_hooks_enabled": true,
+      "custom_bgm_assets_enabled": true,
+      "limits": [
+        "Boot loader success does not establish custom playback or battle skip."
+      ]
+    }
+  ],
+  "limits": [
+    "Startup and new-game card information/directory checked.",
+    "Synchronous save, saved-card reload and movie completion not yet validated.",
+    "No audio-quality acceptance from SPU counters alone."
+  ]
+}

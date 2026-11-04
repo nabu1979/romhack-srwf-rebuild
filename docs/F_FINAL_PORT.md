@@ -122,3 +122,8 @@ builderの`--clock`は3つの内部呼出しをソース上で接続し、VSync�
 `driver/final/blocking_io.c`でF完成版の動画・カード境界をFinalのsymbol参照へ移植した。動画呼出し800faf34→80068de4（idとskippable引数維持）、directory入口80058dc8、save handler表8012a484→8006d460を対象にする。保存handlerはFより処理が増えており、単純な関数先頭一致ではなくVM表の周辺handler群とカード処理の対応を確認した。元EXEのSHAとhook元命令を生成時に固定検査する。
 
 同期IOでは所有中のBGMだけreleaseを短縮してPause/unbindし、戻り値を保持して時間の待越しを捨てる。非同期カード情報取得にはgeneration付きPause leaseを使う。`--clock --blocking-io`でresidentを組み込み、hook plan側にも同flagを指定する。loaderは46命令（SetMem含む）を許可し、saveの関数ポインタhookにも対応する。`python tools/test_final_blocking_io.py`は実際のC本体を使い、引数・戻り値、停止済み曲、エラー、tick wrap、排他、保存、directory、古いgenerationから再開しないことをUBSan付きで検査する。全体リンクは成功したが、動画終了・保存成功・保存後ロードのゲーム内受入れはまだ完了していない。F完成媒体は変更していない。
+
+
+統合診断媒体boot08（配布名ではない）は62曲＋IO adapter、46 hook、loader 3388byte。[生成識別](../manifests/final-blocking-io-build-20261105.json)。通常起動から新規開始・プロローグまで進行し、directory呼出し1回、Pause/Resume各3回、error/active/lease=0を確認した。[実行記録](../manifests/final-blocking-io-runtime-20261105.json)。これは保存成功・保存後ロード・動画終了の合格とは別である。
+
+`inspect_final_display_contract.py`でFinal MAP_EFFのHPバー（offset12dc、182byte）とdamage（offset1553、162byte）がFの該当subscriptとbyte一致することを確認。原版の表示関数9個に一意候補があり、queueはFinal enqueueの実命令からHEADER=801514c8、QUEUE=801516d0、QCOUNT=801518d0と導出した。[表示対応調査](../manifests/final-display-contract-20261105.json)。関数候補の全operand、VRAM metadata、member配置・描画所有権のruntime確認は残るため、まだ表示patchは発行していない。

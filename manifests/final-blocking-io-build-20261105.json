@@ -1,0 +1,65 @@
+{
+  "core_sha256": "b4daf4c1e2d3630d4e28e0cadad25a070852c4c2563c09070ca59cebd061e93f",
+  "wrapper_sha256": "5c02529cce26ee3c7f61612940ac31902f7944733b48adaac322e66e0c99c389",
+  "wrapper_code_data_bytes": 3388,
+  "patch_count": 46,
+  "archive_sha256": "7423f0d52f7da8002e330341cbe311ae86eeb8a6fd432f7d29df3d0b33ecb5ff",
+  "media": {
+    "raw_sha256": "46877410a27aa21ea8b935f8c840895a5b2ff696f56bf71b84c5af207b483a43",
+    "original_sha256": "1bc6719328bee1e60b0b477edf6535a6a936e068ebb0007f90f21b4c64057a3e",
+    "inserted_sectors": 6925,
+    "original_data_sectors_unchanged_except": [
+      16,
+      22,
+      19656
+    ],
+    "cdda_bytes_preserved": true,
+    "audio_adapter_hooks": true,
+    "custom_bgm_assets": true
+  },
+  "descriptor_count": 62,
+  "effect_policy": "live_bus4_binary_native_eon_diagnostic_v1",
+  "resident_elf_sha256": "2c3793f1366a24d1112d8ca60e54e7389b2ecf801c912a84dc561300c5af0db3",
+  "source_sha256": {
+    "driver/final/blocking_io.c": "3ffdf6faec5eea927d799a16ecb70b61ce10db93191c42c46381a547f12e0e45",
+    "tools/test_final_blocking_io.py": "8ae0fb1e4524d1867609a3a0eba86f9a85ab97c2611d0cd326854e1a4c2ffaf2"
+  },
+  "host_test": "test_final_blocking_io.py passed with UBSan",
+  "runtime_acceptance_complete": false,
+  "native_contract": {
+    "movie": {
+      "call": "0x800faf34",
+      "entry": "0x80068de4",
+      "id": "VM operand byte & 0x7f",
+      "skippable": "VM operand byte & 0x80; original delay slot preserved"
+    },
+    "directory": {
+      "entry": "0x80058dc8",
+      "displaced": [
+        "addiu sp,sp,-64",
+        "move a2,a0"
+      ],
+      "resume": "0x80058dd0"
+    },
+    "save": {
+      "table": "0x8012a484",
+      "entry": "0x8006d460",
+      "directory_call": "0x8006d534 -> 0x80058dc8",
+      "write_calls": [
+        "0x8006d650 -> 0x80058fe0",
+        "0x8006d6bc -> 0x80058fe0"
+      ],
+      "success_return": "0x6006",
+      "error_returns": [
+        "0x5002",
+        "0x5004"
+      ],
+      "native_buffer": "0x801c6000",
+      "native_lengths": [
+        "0x1d00",
+        "0x3e80"
+      ],
+      "return_and_arguments_unchanged": true
+    }
+  }
+}
