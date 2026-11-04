@@ -1,0 +1,151 @@
+{
+  "f_sha256": "8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d",
+  "final_sha256": "94eda13d943f476e7c547571579f3f52b5b6df6177ad0f38621b54f4e03782fc",
+  "rows": [
+    {
+      "f_address": "0x8012da6c",
+      "candidates": [
+        "0x8012ff6c"
+      ],
+      "evidence": [
+        {
+          "f_instruction": "0x80102920",
+          "final_instruction": "0x80107744",
+          "target": "0x8012ff6c",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x801029d8",
+          "final_instruction": "0x801077fc",
+          "target": "0x8012ff6c",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80102a0c",
+          "final_instruction": "0x80107830",
+          "target": "0x8012ff6c",
+          "mode": "lui"
+        }
+      ],
+      "resolved": true
+    },
+    {
+      "f_address": "0x8012eba4",
+      "candidates": [
+        "0x801310a4"
+      ],
+      "evidence": [
+        {
+          "f_instruction": "0x80102980",
+          "final_instruction": "0x801077a4",
+          "target": "0x801310a4",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x801029e8",
+          "final_instruction": "0x8010780c",
+          "target": "0x801310a4",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80102a44",
+          "final_instruction": "0x80107868",
+          "target": "0x801310a4",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80102aa4",
+          "final_instruction": "0x801078c8",
+          "target": "0x801310a4",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80102b08",
+          "final_instruction": "0x8010792c",
+          "target": "0x801310a4",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80103210",
+          "final_instruction": "0x80108034",
+          "target": "0x801310a4",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80103248",
+          "final_instruction": "0x8010806c",
+          "target": "0x801310a4",
+          "mode": "lui"
+        },
+        {
+          "f_instruction": "0x80103270",
+          "final_instruction": "0x80108094",
+          "target": "0x801310a4",
+          "mode": "lui"
+        }
+      ],
+      "resolved": true
+    },
+    {
+      "f_address": "0x80145354",
+      "candidates": [
+        "0x80147834"
+      ],
+      "evidence": [
+        {
+          "f_instruction": "0x80056834",
+          "final_instruction": "0x800591ac",
+          "target": "0x80147834",
+          "mode": "gp"
+        },
+        {
+          "f_instruction": "0x80056880",
+          "final_instruction": "0x800591f8",
+          "target": "0x80147834",
+          "mode": "gp"
+        },
+        {
+          "f_instruction": "0x80056960",
+          "final_instruction": "0x800592d8",
+          "target": "0x80147834",
+          "mode": "gp"
+        },
+        {
+          "f_instruction": "0x8005696c",
+          "final_instruction": "0x800592e4",
+          "target": "0x80147834",
+          "mode": "gp"
+        },
+        {
+          "f_instruction": "0x80056a20",
+          "final_instruction": "0x80059398",
+          "target": "0x80147834",
+          "mode": "gp"
+        },
+        {
+          "f_instruction": "0x80056a6c",
+          "final_instruction": "0x800593e4",
+          "target": "0x80147834",
+          "mode": "gp"
+        },
+        {
+          "f_instruction": "0x80056afc",
+          "final_instruction": "0x80059474",
+          "target": "0x80147834",
+          "mode": "gp"
+        },
+        {
+          "f_instruction": "0x80056b6c",
+          "final_instruction": "0x800594e4",
+          "target": "0x80147834",
+          "mode": "gp"
+        }
+      ],
+      "resolved": true
+    }
+  ],
+  "limits": [
+    "Conservative local data flow, no runtime validation.",
+    "All distinct evidence must agree; no constant delta fallback."
+  ]
+}

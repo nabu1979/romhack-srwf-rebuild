@@ -1,0 +1,363 @@
+{
+  "schema": "srwf-final-clock-runtime-v1",
+  "conditions": {
+    "emulator": "normal DuckStation",
+    "ram_mib": 8,
+    "cpu_percent": 100
+  },
+  "resume_note": "Cold-boot capture resumed after workspace session change; same authenticated code and media. The early resume capture was still silent; later capture completed playback.",
+  "media": {
+    "raw_sha256": "d3b94741ac04afefca0c2424c3e8a5f9ca231e9327622fabcd03f42cfd815bbd",
+    "original_sha256": "1bc6719328bee1e60b0b477edf6535a6a936e068ebb0007f90f21b4c64057a3e",
+    "inserted_sectors": 9913,
+    "original_data_sectors_unchanged_except": [
+      16,
+      22,
+      19656
+    ],
+    "cdda_bytes_preserved": true,
+    "audio_adapter_hooks": true,
+    "custom_bgm_assets": true
+  },
+  "core_sha256": "68a2850f3e70cd9d4b55ff861becb4bc03c24c8ee8bb64f036e22d9a602d2f79",
+  "wrapper_sha256": "fe7ffd5d7434914902d8fe596b9238e3123fa79dcf038bccfa6fc73a8badc2d2",
+  "native_hook_count": 42,
+  "progression": {
+    "native_ticks": 5398,
+    "consumed_ticks": 5398,
+    "score_callbacks": 5398,
+    "yield_calls": 5396
+  },
+  "rows": [
+    {
+      "case": "clock-song1a",
+      "state_sha256": "0468ad4ea6da5f3e4a2ebd7b088c9f1d3cecca345c65504d6a5ebfbff959871e",
+      "core_sha256": "68a2850f3e70cd9d4b55ff861becb4bc03c24c8ee8bb64f036e22d9a602d2f79",
+      "all_code_matches": true,
+      "diagnostics": {
+        "music": {
+          "ticks": 7861,
+          "source_steps": 37167,
+          "at_sample": 5777835,
+          "source_fraction": 3240,
+          "event_budget": 64,
+          "record": 49,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 1,
+          "busy": 0,
+          "fault": 0
+        },
+        "spu_active_voices": 20,
+        "routes_ready": 1,
+        "trial_fault": 0,
+        "active_owner": 0,
+        "active_vab": 1,
+        "main": [
+          7131,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "ticks": [
+          7861,
+          7861,
+          311
+        ],
+        "clock": {
+          "card_gate": [
+            4450,
+            0
+          ],
+          "song_ticks": [
+            26413,
+            0,
+            311,
+            2
+          ],
+          "main_yield": [
+            4449,
+            126,
+            2,
+            0,
+            8029
+          ]
+        }
+      },
+      "setmem8_published": true,
+      "audio_adapter_hooks_enabled": true,
+      "custom_bgm_assets_enabled": true,
+      "limits": [
+        "Boot loader success does not establish custom playback or battle skip."
+      ]
+    },
+    {
+      "case": "clock-song1b",
+      "state_sha256": "9ae4b49df327deb49b329add59f1c8e968c37c8df0cdcce336c59afe8c706048",
+      "core_sha256": "68a2850f3e70cd9d4b55ff861becb4bc03c24c8ee8bb64f036e22d9a602d2f79",
+      "all_code_matches": true,
+      "diagnostics": {
+        "music": {
+          "ticks": 13259,
+          "source_steps": 82253,
+          "at_sample": 9745365,
+          "source_fraction": 960,
+          "event_budget": 64,
+          "record": 49,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 1,
+          "busy": 0,
+          "fault": 0
+        },
+        "spu_active_voices": 21,
+        "routes_ready": 1,
+        "trial_fault": 0,
+        "active_owner": 0,
+        "active_vab": 1,
+        "main": [
+          12122,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "ticks": [
+          13259,
+          13259,
+          311
+        ],
+        "clock": {
+          "card_gate": [
+            9848,
+            0
+          ],
+          "song_ticks": [
+            47189,
+            0,
+            311,
+            2
+          ],
+          "main_yield": [
+            9845,
+            392,
+            2,
+            0,
+            13427
+          ]
+        }
+      },
+      "setmem8_published": true,
+      "audio_adapter_hooks_enabled": true,
+      "custom_bgm_assets_enabled": true,
+      "limits": [
+        "Boot loader success does not establish custom playback or battle skip."
+      ]
+    },
+    {
+      "case": "clock-stop",
+      "state_sha256": "07d861278a618c8f96fee6d4cbbb2c3d6fc881c0ad7442880024a3c5e4bb635f",
+      "core_sha256": "68a2850f3e70cd9d4b55ff861becb4bc03c24c8ee8bb64f036e22d9a602d2f79",
+      "all_code_matches": true,
+      "diagnostics": {
+        "music": {
+          "ticks": 15711,
+          "source_steps": 102732,
+          "at_sample": 11547585,
+          "source_fraction": 5040,
+          "event_budget": 64,
+          "record": 49,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 1,
+          "busy": 0,
+          "fault": 0
+        },
+        "spu_active_voices": 0,
+        "routes_ready": 1,
+        "trial_fault": 0,
+        "active_owner": 0,
+        "active_vab": 1,
+        "main": [
+          14291,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "ticks": [
+          15711,
+          15711,
+          311
+        ],
+        "clock": {
+          "card_gate": [
+            12300,
+            0
+          ],
+          "song_ticks": [
+            56427,
+            0,
+            311,
+            2
+          ],
+          "main_yield": [
+            12293,
+            520,
+            2,
+            0,
+            15879
+          ]
+        }
+      },
+      "setmem8_published": true,
+      "audio_adapter_hooks_enabled": true,
+      "custom_bgm_assets_enabled": true,
+      "limits": [
+        "Boot loader success does not establish custom playback or battle skip."
+      ]
+    },
+    {
+      "case": "clock-resume",
+      "state_sha256": "68fb5028a2f4b3f5daf1ed8740608dc6d6c198dd17d6d540cf3e65e60d4034d3",
+      "core_sha256": "68a2850f3e70cd9d4b55ff861becb4bc03c24c8ee8bb64f036e22d9a602d2f79",
+      "all_code_matches": true,
+      "diagnostics": {
+        "music": {
+          "ticks": 17397,
+          "source_steps": 116814,
+          "at_sample": 12786795,
+          "source_fraction": 4680,
+          "event_budget": 64,
+          "record": 49,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 1,
+          "busy": 0,
+          "fault": 0
+        },
+        "spu_active_voices": 0,
+        "routes_ready": 1,
+        "trial_fault": 0,
+        "active_owner": 0,
+        "active_vab": 1,
+        "main": [
+          15111,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "ticks": [
+          17397,
+          17397,
+          311
+        ],
+        "clock": {
+          "card_gate": [
+            13986,
+            0
+          ],
+          "song_ticks": [
+            61436,
+            0,
+            311,
+            2
+          ],
+          "main_yield": [
+            13976,
+            634,
+            2,
+            0,
+            17565
+          ]
+        }
+      },
+      "setmem8_published": true,
+      "audio_adapter_hooks_enabled": true,
+      "custom_bgm_assets_enabled": true,
+      "limits": [
+        "Boot loader success does not establish custom playback or battle skip."
+      ]
+    },
+    {
+      "case": "clock-resume-settled",
+      "state_sha256": "8bc4e1ed442bed8332e649d0ef09def87789469ed4d0f3b9564c8c28f7548642",
+      "core_sha256": "68a2850f3e70cd9d4b55ff861becb4bc03c24c8ee8bb64f036e22d9a602d2f79",
+      "all_code_matches": true,
+      "diagnostics": {
+        "music": {
+          "ticks": 18831,
+          "source_steps": 128750,
+          "at_sample": 13840785,
+          "source_fraction": 1500,
+          "event_budget": 64,
+          "record": 49,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 1,
+          "busy": 0,
+          "fault": 0
+        },
+        "spu_active_voices": 23,
+        "routes_ready": 1,
+        "trial_fault": 0,
+        "active_owner": 0,
+        "active_vab": 1,
+        "main": [
+          16425,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3
+        ],
+        "ticks": [
+          18831,
+          18831,
+          311
+        ],
+        "clock": {
+          "card_gate": [
+            15415,
+            0
+          ],
+          "song_ticks": [
+            66928,
+            0,
+            311,
+            3
+          ],
+          "main_yield": [
+            15406,
+            712,
+            2,
+            0,
+            18999
+          ]
+        }
+      },
+      "setmem8_published": true,
+      "audio_adapter_hooks_enabled": true,
+      "custom_bgm_assets_enabled": true,
+      "limits": [
+        "Boot loader success does not establish custom playback or battle skip."
+      ]
+    }
+  ],
+  "limits": [
+    "Title/options/sound test and steady music only.",
+    "Battle, full movie and synchronous card save still require their own Final adapters and checks.",
+    "No claim of instant restart or reduced loading latency."
+  ]
+}

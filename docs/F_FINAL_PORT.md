@@ -100,3 +100,14 @@ python tools/inspect_final_boot_probe.py --state PRIVATE/CAPTURE.sav \
 ```
 
 `one-bank.json`は既存`banks.json`から`ps_archive == 45`の1件のみ選ぶ。hookなしは`--hook-plan`と`--archive`を省略、原版曲でのadapter試験は`--archive`だけ省略する。診断版の媒体ファイル名は共通のため、版識別にはbuild.jsonのSHA256を必ず用いる。
+
+
+## 2026-11-05：時計・待機処理の移植と61曲descriptor
+
+`driver/final/audio_clock.c`を追加。Fで採用した曲開始時だけの待越し除去、カード情報取得中の譜面保留、VSync待機／poll時の1フレーム1回のMAIN演奏処理をFinalへ移した。カード状態は`80147834`で単純な+2500移動ではない。VSync frameは`801310a4`、元関数は`80107740`。原版の複数参照と元命令を照合した。[対応根拠](../manifests/final-clock-addresses-20261103.json)。BIOS memcpy/memset veneerもサービス番号42/43で一意照合し、Fで検査済みの元RAM限定高速処理を再利用する。
+
+builderの`--clock`は3つの内部呼出しをソース上で接続し、VSyncと2個のメモリー関数を加えた42 native命令（SetMem含む）を検査する。新adapterはGPレジスタ不使用を命令走査し、未解決symbolなしでリンク。曲開始前の除去・再開・同曲の時計保持・wraparoundの既存host試験をUBSanで通過した。
+
+通常起動からタイトル／オプション／No.1を確認し、同曲継続中のnative tick・消化tick・譜面callbackがそれぞれ5398で一致。待機側からの演奏処理は5396回で、異常フラグなし。停止時はSPU発音0、再開完了後は23声。再開3秒時点はまだ無音の中間状態だったため、即時再開・読込時間短縮の成功とはしていない。[有限の実行記録](../manifests/final-clock-runtime-20261105.json)。この段階の媒体は一曲のみであり、動画と同期カード保存は別途Final対応が残る。
+
+`prepare_final_extra_assets.py`はcanonical candidateの全入力・source lockを認証し、追加5record（28/29/30/31/59）のVABと譜面定義の世代を一致確認する。既存56曲の定義・profile・streamを保持して5曲を追記し、61曲の開始状態をhostで再生成・検査した。`build_final_resident_probe.py --clock --assets PRIVATE/assets61`による全体リンクも成功。BSS終端`805cacf0`で4MiBのloader範囲内。[component識別](../manifests/final-assets61-20261105.json)。61曲版の実行検証は次工程であり、このリンクを全曲動作確認とはしない。effect record62は引き続き対象外のまま調査する。

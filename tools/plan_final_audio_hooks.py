@@ -11,6 +11,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ('baseline', 'exe', 'bindings', 'candidates', 'out'):
         p.add_argument('--'+name, type=Path, required=True)
+    p.add_argument("--clock",action="store_true")
     a = p.parse_args()
     exe = a.exe.read_bytes()
     identity = hashlib.sha256(exe).hexdigest()
@@ -56,8 +57,12 @@ def main():
                          delay=word(address+4), f_address=old))
     if len(rows) != 35 or len({r['address'] for r in rows}) != 35:
         raise ValueError('audio hook coverage')
+    if a.clock:
+        for address,words,name in [(0x80107740,(0x3c028013,0x8c42ff6c),'final_main_wait'),(0x80113a40,(0x240a00a0,0x01400008),'f_memcpy'),(0x80113a50,(0x240a00a0,0x01400008),'f_memset')]:
+            if tuple(word(address+4*i) for i in range(2))!=words:raise ValueError('clock/memory preimage')
+            rows.extend([dict(address=address,preimage=words[0],symbol=name,kind='jump'),dict(address=address+4,preimage=words[1],symbol='displaced_delay',kind='zero')])
     a.out.write_text(json.dumps(dict(exe_sha256=identity, hooks=rows,
-        purpose='native-pass-through diagnostic',
+        purpose='audio connection diagnostic',final_clock=a.clock,
         limits=['No Final BGM index or asset replacement.',
                 'Does not integrate accepted F timing/movie/save/skip fixes.']),indent=2)+'\n')
 

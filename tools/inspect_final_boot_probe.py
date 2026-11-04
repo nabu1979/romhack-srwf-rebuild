@@ -24,5 +24,7 @@ def main():
  spu=inspect_spu(raw)
  voices=[v for v in spu["voices"] if v["phase"] and (v["left"] or v["right"])]
  diagnostics=dict(music=music,spu_active_voices=len(voices),routes_ready=values('routes_ready')[0],trial_fault=values('trial_fault')[0],active_owner=values('active_owner',signed=True)[0],active_vab=values('active_vab',signed=True)[0],main=values('rmp_diagnostics',7),ticks=values('srwf_main_ticks',3))
+ if 'final_main_yield' in m['symbols']:
+  diagnostics['clock']=dict(card_gate=values('final_card_gate',2),song_ticks=values('final_song_ticks',4),main_yield=values('final_main_yield',5))
  a.out.write_text(json.dumps(dict(state_sha256=hashlib.sha256(raw).hexdigest(),core_sha256=m['core_sha256'],all_code_matches=True,diagnostics=diagnostics,setmem8_published=True,audio_adapter_hooks_enabled=m.get("audio_adapter_hooks_enabled",False),custom_bgm_assets_enabled=m.get("custom_bgm_assets_enabled",False),limits=['Boot loader success does not establish custom playback or battle skip.']),indent=2)+'\n')
 if __name__=='__main__':main()
