@@ -12,7 +12,9 @@ def main():
     for name in ('baseline', 'exe', 'bindings', 'candidates', 'out'):
         p.add_argument('--'+name, type=Path, required=True)
     p.add_argument("--clock",action="store_true")
+    p.add_argument("--blocking-io",action="store_true")
     a = p.parse_args()
+    if a.blocking_io and not a.clock:raise ValueError("blocking IO requires clock")
     exe = a.exe.read_bytes()
     identity = hashlib.sha256(exe).hexdigest()
     if identity != '94eda13d943f476e7c547571579f3f52b5b6df6177ad0f38621b54f4e03782fc':
@@ -61,8 +63,13 @@ def main():
         for address,words,name in [(0x80107740,(0x3c028013,0x8c42ff6c),'final_main_wait'),(0x80113a40,(0x240a00a0,0x01400008),'f_memcpy'),(0x80113a50,(0x240a00a0,0x01400008),'f_memset')]:
             if tuple(word(address+4*i) for i in range(2))!=words:raise ValueError('clock/memory preimage')
             rows.extend([dict(address=address,preimage=words[0],symbol=name,kind='jump'),dict(address=address+4,preimage=words[1],symbol='displaced_delay',kind='zero')])
+    if a.blocking_io:
+        for address,expected,name,kind in [(0x800faf34,0x0c01a379,'final_movie_play','call'),(0x80058dc8,0x27bdffc0,'final_directory_silent','jump'),(0x80058dcc,0x00803021,'displaced_delay','zero'),(0x8012a484,0x8006d460,'final_save_silent','pointer')]:
+            if word(address)!=expected:raise ValueError('blocking IO preimage')
+            rows.append(dict(address=address,preimage=expected,symbol=name,kind=kind))
+        if word(0x800faf38)!=0x30a50080:raise ValueError('movie skippable argument')
     a.out.write_text(json.dumps(dict(exe_sha256=identity, hooks=rows,
-        purpose='audio connection diagnostic',final_clock=a.clock,
+        purpose='audio connection diagnostic',final_clock=a.clock,final_blocking_io=a.blocking_io,
         limits=['No Final BGM index or asset replacement.',
                 'Does not integrate accepted F timing/movie/save/skip fixes.']),indent=2)+'\n')
 

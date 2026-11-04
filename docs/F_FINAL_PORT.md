@@ -111,3 +111,14 @@ builderの`--clock`は3つの内部呼出しをソース上で接続し、VSync�
 通常起動からタイトル／オプション／No.1を確認し、同曲継続中のnative tick・消化tick・譜面callbackがそれぞれ5398で一致。待機側からの演奏処理は5396回で、異常フラグなし。停止時はSPU発音0、再開完了後は23声。再開3秒時点はまだ無音の中間状態だったため、即時再開・読込時間短縮の成功とはしていない。[有限の実行記録](../manifests/final-clock-runtime-20261105.json)。この段階の媒体は一曲のみであり、動画と同期カード保存は別途Final対応が残る。
 
 `prepare_final_extra_assets.py`はcanonical candidateの全入力・source lockを認証し、追加5record（28/29/30/31/59）のVABと譜面定義の世代を一致確認する。既存56曲の定義・profile・streamを保持して5曲を追記し、61曲の開始状態をhostで再生成・検査した。`build_final_resident_probe.py --clock --assets PRIVATE/assets61`による全体リンクも成功。BSS終端`805cacf0`で4MiBのloader範囲内。[component識別](../manifests/final-assets61-20261105.json)。61曲版の実行検証は次工程であり、このリンクを全曲動作確認とはしない。effect record62は引き続き対象外のまま調査する。
+
+
+## 2026-11-05：完結編追加曲の発音とIO境界
+
+61曲版の通常起動から、追加record30/28/29/31/59（No.37/38/39/40/59）の切替と譜面進行を確認。各captureのSPU発音は21/17/21/14/22声、bound=1、fault/trial_fault=0。さらに`prepare_final_effect62.py`でF採用済みの明示bus4/EON近似をrecord62（No.41、archive73）へ適用し、62曲descriptorを生成・リンクした。canonicalのadmissionは変更せず、出力側だけ明示policyを要求する。62曲版ではrecord62、SPU24声、bound=1、異常フラグ0を確認した。[追加曲の実行記録](../manifests/final-extra-audio-runtime-20261105.json)。音質やSS DSPとの同等性は未確認で、SPU発音だけを全曲合格とはしない。
+
+戦闘VMの確認・計算・条件分岐・結果反映の対応を`inspect_final_skip_contract.py`で検査した。[対応契約](../manifests/final-skip-contract-20261105.json)。この検査はpatchを出さず、実際の戦闘stateで所有権とmember配置を確かめる工程は残る。FinalのMAP_EFF/MAP_BANKはFと異なるため、Fの表示payloadは流用しない。
+
+`driver/final/blocking_io.c`でF完成版の動画・カード境界をFinalのsymbol参照へ移植した。動画呼出し800faf34→80068de4（idとskippable引数維持）、directory入口80058dc8、save handler表8012a484→8006d460を対象にする。保存handlerはFより処理が増えており、単純な関数先頭一致ではなくVM表の周辺handler群とカード処理の対応を確認した。元EXEのSHAとhook元命令を生成時に固定検査する。
+
+同期IOでは所有中のBGMだけreleaseを短縮してPause/unbindし、戻り値を保持して時間の待越しを捨てる。非同期カード情報取得にはgeneration付きPause leaseを使う。`--clock --blocking-io`でresidentを組み込み、hook plan側にも同flagを指定する。loaderは46命令（SetMem含む）を許可し、saveの関数ポインタhookにも対応する。`python tools/test_final_blocking_io.py`は実際のC本体を使い、引数・戻り値、停止済み曲、エラー、tick wrap、排他、保存、directory、古いgenerationから再開しないことをUBSan付きで検査する。全体リンクは成功したが、動画終了・保存成功・保存後ロードのゲーム内受入れはまだ完了していない。F完成媒体は変更していない。

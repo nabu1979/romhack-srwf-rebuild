@@ -1,0 +1,458 @@
+{
+  "environment": "normal DuckStation, 8MiB, CPU100%, private diagnostic media",
+  "captures": [
+    {
+      "state_sha256": "0c4c48dd85fdef97cf137a7b867822e210c5a9a0d66f33c60ab492278648f4e7",
+      "core_sha256": "847bd3f7afe9830a0587b5da2246a229ffccd85b14f13b07e217ba47941a6981",
+      "all_code_matches": true,
+      "diagnostics": {
+        "music": {
+          "ticks": 15206,
+          "source_steps": 121091,
+          "at_sample": 11176410,
+          "source_fraction": 1320,
+          "event_budget": 64,
+          "record": 30,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 1,
+          "busy": 0,
+          "fault": 0
+        },
+        "spu_active_voices": 21,
+        "routes_ready": 1,
+        "trial_fault": 0,
+        "active_owner": 0,
+        "active_vab": 1,
+        "main": [
+          13613,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6
+        ],
+        "ticks": [
+          15206,
+          15206,
+          252
+        ],
+        "clock": {
+          "card_gate": [
+            14574,
+            74
+          ],
+          "song_ticks": [
+            56606,
+            0,
+            252,
+            7
+          ],
+          "main_yield": [
+            14282,
+            607,
+            244,
+            0,
+            15373
+          ]
+        }
+      },
+      "setmem8_published": true,
+      "audio_adapter_hooks_enabled": true,
+      "custom_bgm_assets_enabled": true,
+      "limits": [
+        "Boot loader success does not establish custom playback or battle skip."
+      ]
+    },
+    {
+      "state_sha256": "3097f0250693f376b773a654ba4a500c5e2ef760460976b59fb814b7507a542b",
+      "core_sha256": "847bd3f7afe9830a0587b5da2246a229ffccd85b14f13b07e217ba47941a6981",
+      "all_code_matches": true,
+      "diagnostics": {
+        "music": {
+          "ticks": 18953,
+          "source_steps": 152337,
+          "at_sample": 13930455,
+          "source_fraction": 540,
+          "event_budget": 64,
+          "record": 28,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 1,
+          "busy": 0,
+          "fault": 0
+        },
+        "spu_active_voices": 17,
+        "routes_ready": 1,
+        "trial_fault": 0,
+        "active_owner": 0,
+        "active_vab": 1,
+        "main": [
+          16937,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8
+        ],
+        "ticks": [
+          18953,
+          18953,
+          252
+        ],
+        "clock": {
+          "card_gate": [
+            18315,
+            74
+          ],
+          "song_ticks": [
+            70738,
+            0,
+            252,
+            8
+          ],
+          "main_yield": [
+            18019,
+            852,
+            244,
+            0,
+            19120
+          ]
+        }
+      },
+      "setmem8_published": true,
+      "audio_adapter_hooks_enabled": true,
+      "custom_bgm_assets_enabled": true,
+      "limits": [
+        "Boot loader success does not establish custom playback or battle skip."
+      ]
+    },
+    {
+      "state_sha256": "d5ad3dfe74a95ee737f87f7b3ee4e114aad05da9b3b2c3013f92d4c960132dd8",
+      "core_sha256": "847bd3f7afe9830a0587b5da2246a229ffccd85b14f13b07e217ba47941a6981",
+      "all_code_matches": true,
+      "diagnostics": {
+        "music": {
+          "ticks": 19609,
+          "source_steps": 157766,
+          "at_sample": 14412615,
+          "source_fraction": 420,
+          "event_budget": 64,
+          "record": 29,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 1,
+          "busy": 0,
+          "fault": 0
+        },
+        "spu_active_voices": 21,
+        "routes_ready": 1,
+        "trial_fault": 0,
+        "active_owner": 0,
+        "active_vab": 1,
+        "main": [
+          17439,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ],
+        "ticks": [
+          19609,
+          19609,
+          252
+        ],
+        "clock": {
+          "card_gate": [
+            18965,
+            74
+          ],
+          "song_ticks": [
+            73049,
+            0,
+            252,
+            9
+          ],
+          "main_yield": [
+            18670,
+            892,
+            244,
+            0,
+            19776
+          ]
+        }
+      },
+      "setmem8_published": true,
+      "audio_adapter_hooks_enabled": true,
+      "custom_bgm_assets_enabled": true,
+      "limits": [
+        "Boot loader success does not establish custom playback or battle skip."
+      ]
+    },
+    {
+      "state_sha256": "bcb1176a8b8bf64ecca15e42cc36d109a43a35147679f355cb39661773701139",
+      "core_sha256": "847bd3f7afe9830a0587b5da2246a229ffccd85b14f13b07e217ba47941a6981",
+      "all_code_matches": true,
+      "diagnostics": {
+        "music": {
+          "ticks": 20266,
+          "source_steps": 163203,
+          "at_sample": 14895510,
+          "source_fraction": 2160,
+          "event_budget": 64,
+          "record": 31,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 1,
+          "busy": 0,
+          "fault": 0
+        },
+        "spu_active_voices": 14,
+        "routes_ready": 1,
+        "trial_fault": 0,
+        "active_owner": 0,
+        "active_vab": 1,
+        "main": [
+          17904,
+          0,
+          0,
+          0,
+          0,
+          0,
+          12
+        ],
+        "ticks": [
+          20266,
+          20266,
+          252
+        ],
+        "clock": {
+          "card_gate": [
+            19616,
+            74
+          ],
+          "song_ticks": [
+            75260,
+            0,
+            252,
+            10
+          ],
+          "main_yield": [
+            19300,
+            944,
+            244,
+            0,
+            20433
+          ]
+        }
+      },
+      "setmem8_published": true,
+      "audio_adapter_hooks_enabled": true,
+      "custom_bgm_assets_enabled": true,
+      "limits": [
+        "Boot loader success does not establish custom playback or battle skip."
+      ]
+    },
+    {
+      "state_sha256": "bf4aa5b846cc50427f0ce0a12247dda85d69ccc6ec60de39253eec3715b2aa28",
+      "core_sha256": "847bd3f7afe9830a0587b5da2246a229ffccd85b14f13b07e217ba47941a6981",
+      "all_code_matches": true,
+      "diagnostics": {
+        "music": {
+          "ticks": 21272,
+          "source_steps": 171564,
+          "at_sample": 15634920,
+          "source_fraction": 180,
+          "event_budget": 64,
+          "record": 59,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 1,
+          "busy": 0,
+          "fault": 0
+        },
+        "spu_active_voices": 22,
+        "routes_ready": 1,
+        "trial_fault": 0,
+        "active_owner": 0,
+        "active_vab": 1,
+        "main": [
+          18743,
+          0,
+          0,
+          0,
+          0,
+          0,
+          13
+        ],
+        "ticks": [
+          21272,
+          21272,
+          252
+        ],
+        "clock": {
+          "card_gate": [
+            20617,
+            74
+          ],
+          "song_ticks": [
+            78946,
+            0,
+            252,
+            11
+          ],
+          "main_yield": [
+            20302,
+            996,
+            244,
+            0,
+            21439
+          ]
+        }
+      },
+      "setmem8_published": true,
+      "audio_adapter_hooks_enabled": true,
+      "custom_bgm_assets_enabled": true,
+      "limits": [
+        "Boot loader success does not establish custom playback or battle skip."
+      ]
+    },
+    {
+      "state_sha256": "1da131f54e061bb6451526328e02cc26cf8e9aee3bb71bc7004f4206d188251e",
+      "core_sha256": "bd05d1dd3a29964dd2e2a136b69e0db71e01be943f1488aa53020c82062fc8eb",
+      "all_code_matches": true,
+      "diagnostics": {
+        "music": {
+          "ticks": 7017,
+          "source_steps": 52828,
+          "at_sample": 5157495,
+          "source_fraction": 660,
+          "event_budget": 64,
+          "record": 62,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 1,
+          "busy": 0,
+          "fault": 0
+        },
+        "spu_active_voices": 24,
+        "routes_ready": 1,
+        "trial_fault": 0,
+        "active_owner": 0,
+        "active_vab": 1,
+        "main": [
+          6179,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "ticks": [
+          7017,
+          7017,
+          252
+        ],
+        "clock": {
+          "card_gate": [
+            6401,
+            74
+          ],
+          "song_ticks": [
+            25412,
+            0,
+            252,
+            4
+          ],
+          "main_yield": [
+            6136,
+            172,
+            244,
+            0,
+            7184
+          ]
+        }
+      },
+      "setmem8_published": true,
+      "audio_adapter_hooks_enabled": true,
+      "custom_bgm_assets_enabled": true,
+      "limits": [
+        "Boot loader success does not establish custom playback or battle skip."
+      ]
+    },
+    {
+      "state_sha256": "92defc49851a2a4e9ee6692f7a8c225051ffdbe603ebdd8d86513ba8c6cc4134",
+      "core_sha256": "bd05d1dd3a29964dd2e2a136b69e0db71e01be943f1488aa53020c82062fc8eb",
+      "all_code_matches": true,
+      "diagnostics": {
+        "music": {
+          "ticks": 10554,
+          "source_steps": 82328,
+          "at_sample": 7757190,
+          "source_fraction": 1860,
+          "event_budget": 64,
+          "record": 36,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 1,
+          "busy": 0,
+          "fault": 0
+        },
+        "spu_active_voices": 24,
+        "routes_ready": 1,
+        "trial_fault": 0,
+        "active_owner": 0,
+        "active_vab": 1,
+        "main": [
+          9244,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "ticks": [
+          10554,
+          10554,
+          252
+        ],
+        "clock": {
+          "card_gate": [
+            9933,
+            74
+          ],
+          "song_ticks": [
+            38589,
+            0,
+            252,
+            5
+          ],
+          "main_yield": [
+            9648,
+            271,
+            244,
+            0,
+            10721
+          ]
+        }
+      },
+      "setmem8_published": true,
+      "audio_adapter_hooks_enabled": true,
+      "custom_bgm_assets_enabled": true,
+      "limits": [
+        "Boot loader success does not establish custom playback or battle skip."
+      ]
+    }
+  ],
+  "limitations": [
+    "Finite playback captures, not all-song listening acceptance.",
+    "Record62 uses the reviewed F bus4/EON approximation, not equivalent SS DSP.",
+    "Battle skip and blocking IO adapters absent from these media."
+  ]
+}

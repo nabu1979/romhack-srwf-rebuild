@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Compile/link a private Final resident probe from authenticated F sources.
-No native hooks installed; assets retain the baseline descriptor set.
+No native hooks installed; optional authenticated Final assets and adapters.
 """
 import argparse,hashlib,json,os,re,subprocess,sys,struct
 from pathlib import Path
@@ -10,7 +10,10 @@ def main():
     for k in ('workspace','baseline','bindings','zig','out','exe'):p.add_argument('--'+k,type=Path,required=True)
     p.add_argument("--clock",action="store_true",help="Final song clock, card-info gate, VSync service and fast memory")
     p.add_argument("--assets",type=Path,help="validated private Final descriptor overlay")
-    a=p.parse_args();meta=json.loads((a.baseline/'build.json').read_text());binding=json.loads(a.bindings.read_text())
+    p.add_argument("--blocking-io",action="store_true",help="Final movie/card suspension; requires --clock")
+    a=p.parse_args()
+    if a.blocking_io and not a.clock:raise ValueError("blocking IO requires clock")
+    meta=json.loads((a.baseline/'build.json').read_text());binding=json.loads(a.bindings.read_text())
     if a.out.exists() or 'private' not in a.out.parts:raise ValueError('fresh private output')
     exe=a.exe.read_bytes()
     if hashlib.sha256(exe).hexdigest()!='94eda13d943f476e7c547571579f3f52b5b6df6177ad0f38621b54f4e03782fc':raise ValueError('Final executable identity')
@@ -26,7 +29,8 @@ def main():
     overlay={}
     if a.assets:
         am=json.loads((a.assets/'report.json').read_text())
-        if am['total_records']!=61 or am['added_records']!=[28,29,30,31,59] or not am['prepared_validated']:raise ValueError('Final descriptor overlay')
+        if am['total_records'] not in (61,62) or am['added_records']!=[28,29,30,31,59]+([62] if am['total_records']==62 else []) or not am['prepared_validated']:raise ValueError('Final descriptor overlay')
+        if am['total_records']==62 and am.get('effect62_policy')!='live_bus4_binary_native_eon_diagnostic_v1':raise ValueError('explicit record62 policy')
         for name,expected in am['files'].items():
             path=a.assets/name
             if hashlib.sha256(path.read_bytes()).hexdigest()!=expected:raise ValueError('overlay source identity')
@@ -62,7 +66,7 @@ def main():
         src=a.out/(str(i)+'-'+original.name);src.write_text(s);obj=src.with_suffix(src.suffix+'.o')
         subprocess.run([str(a.zig),'cc',*FLAGS,'-DSRWF_RR0_DIAGNOSTIC=1','-DSRWF_RR0_RUN_ID=1','-I',str(original.parent),*sum((['-I',str(x)] for x in includes),[]),'-c',str(src),'-o',str(obj)],check=True,env=env)
         objects.append(obj);rows.append(dict(source=rel,original_sha256=expected,source_sha256=hashlib.sha256(s.encode()).hexdigest()))
-    for record in ([28,29,30,31,59] if a.assets else []):
+    for record in (am['added_records'] if a.assets else []):
         src=overlay[f'profile-{record}.c'];obj=a.out/(src.stem+'.extra.o')
         subprocess.run([str(a.zig),'cc',*FLAGS,*sum((['-I',str(x)] for x in includes),[]),'-c',str(src),'-o',str(obj)],check=True,env=env)
         objects.append(obj);rows.append(dict(source=str(src),source_sha256=hashlib.sha256(src.read_bytes()).hexdigest()))
@@ -70,7 +74,13 @@ def main():
         from build_f_skip_input_probe import verify_fixed_gp
         fastmem=repo/'driver/skip/f_fastmem.c'
         generated=a.out/'fastmem.c';generated.write_text('typedef unsigned int u32; typedef unsigned char u8;\n'+fastmem.read_text())
-        sources=[repo/'driver/final/audio_clock.c',repo/'driver/rebuild/song_clock.c',generated]
+        clock_source=repo/'driver/final/audio_clock.c'
+        if a.blocking_io:
+            patched=a.out/'audio_clock.c'
+            patched.write_text('extern void final_card_lease(unsigned int);\n'+clock_source.read_text().replace('    ++final_card_gate[0];','    final_card_lease(state);\n    ++final_card_gate[0];'))
+            clock_source=patched
+        sources=[clock_source,repo/'driver/rebuild/song_clock.c',generated]
+        if a.blocking_io:sources.append(repo/'driver/final/blocking_io.c')
         clock_flags=[x for x in FLAGS if not x.startswith('-mcpu=')]+['-mcpu=mips1+noabicalls']
         for src in sources:
             obj=a.out/(src.stem+'.clock.o')
@@ -83,5 +93,5 @@ def main():
     ld=a.out/'resident.ld';ld.write_bytes((a.baseline/'resident.ld').read_bytes());elf=a.out/'resident.elf'
     subprocess.run([str(a.zig),'cc','-target','mipsel-freestanding','-mcpu=mips1','-msoft-float','-nostdlib','-Wl,--no-gc-sections','-Wl,-e,srwf_psf_init','-Wl,-T,'+str(ld),*map(str,objects),'-o',str(elf)],check=True,env=env)
     if subprocess.check_output(['nm','-u',str(elf)]).strip():raise ValueError('undefined symbols')
-    (a.out/'report.json').write_text(json.dumps(dict(elf_sha256=hashlib.sha256(elf.read_bytes()).hexdigest(),sources=rows,linked=True,final_clock=a.clock,descriptor_count=61 if a.assets else 56,runtime_validated=False,media_emitted=False,limits=['Component link only; validate the matching media at runtime.','Battle skip and movie/save adapters are not integrated.']+(['Final extra banks not linked yet.'] if not a.assets else ['Record62 remains excluded.'])),indent=2)+'\n')
+    (a.out/'report.json').write_text(json.dumps(dict(elf_sha256=hashlib.sha256(elf.read_bytes()).hexdigest(),sources=rows,linked=True,final_clock=a.clock,final_blocking_io=a.blocking_io,descriptor_count=am["total_records"] if a.assets else 56,runtime_validated=False,media_emitted=False,limits=['Component link only; validate the matching media at runtime.','Battle skip is not integrated; movie/save runtime acceptance remains open.']+(['Final extra banks not linked yet.'] if not a.assets else ['Record62 uses an approximate bus4/EON policy.' if am['total_records']==62 else 'Record62 remains excluded.'])),indent=2)+'\n')
 if __name__=='__main__':main()
