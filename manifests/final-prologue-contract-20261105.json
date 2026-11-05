@@ -1,0 +1,43 @@
+{
+  "exe_sha256": "94eda13d943f476e7c547571579f3f52b5b6df6177ad0f38621b54f4e03782fc",
+  "source_sha256": "8b2f35492e56b323f2e795bf4d7207ceb142c91ba105129554530ae2eebc3d57",
+  "state_sha256": "08d297d1c12d435a072329d3ca583f72229be49687178a394877c0feaacc6f33",
+  "mapping": {
+    "0x80145410": "0x80147900",
+    "0x80145614": "0x801479e0",
+    "0x80145618": "0x801479ec",
+    "0x8014563a": "0x80153b5a",
+    "0x8014563c": "0x80153b5c",
+    "0x80191abf": "0x80191f9e",
+    "0x8016a40b": "0x8016a651",
+    "0x800f104c": "0x800f5c58",
+    "0x800f0ab0": "0x800f5634",
+    "0x800f0464": "0x800f4fe8",
+    "0x800f0854": "0x800f53d8",
+    "0x800f0bd0": "0x800f5754"
+  },
+  "native_preimages": {
+    "0x800f49d0": "0x8f840368",
+    "0x800f49d8": "0xac800a28",
+    "0x800f49dc": "0x94423b5c",
+    "0x800f4a24": "0xaf82035c",
+    "0x800f4a28": "0xc03d716",
+    "0x800f4a4c": "0xc03d58d",
+    "0x800f4a54": "0xc03d3fa",
+    "0x800f4a5c": "0xc03d4f6",
+    "0x800f4a64": "0xc03d5d5",
+    "0x800f4a68": "0x0"
+  },
+  "owner": "0x80191f9e",
+  "wait_thread": "0x8016a651",
+  "host_tests_passed": true,
+  "limits": [
+    "Captured prologue owner and static native call contract; accelerated runtime remains to be tested."
+  ],
+  "user_acceptance": {
+    "trial": "SRWFF_SS_BATTLE_SKIP01_TRIAL01",
+    "music": "user reports normal operation",
+    "battle_skip": "user reports normal operation",
+    "prologue": "user reports missing feature; adding in next trial"
+  }
+}

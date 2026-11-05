@@ -175,3 +175,10 @@ resident builder／hook plannerに明示的な`--battle-skip`を追加。認証�
 CHD内部checksum、再展開したrawの全byte一致、ZIP内CRCとCHD hash、分割結合時のZIP hashを確認。[配布識別](../manifests/final-battle-skip01-trial01-drive.json)。起動時の整合性検査に約1分以上かかる。全曲聴感・未移動攻撃・特殊武器・動画終了・全マップ確認は残る。62枠外の14 native cueを未使用とは断定せず、使用箇所とSS対応の調査を継続する。特にarchive68はFのタイトルファンファーレとbyte一致するが、この試験版は原版のまま。
 
 Driveから4分割すべてを再取得し、各byte数とSHA-256がローカルと一致した。単一ZIPへの結合hashと展開CHD hashの検証も完了。アップロード完了だけで配布確認とはせず、再取得一致を配布manifestへ記録した。
+
+
+## 完結編プロローグ早送りの追加
+
+本人がBATTLE_SKIP01_TRIAL01の曲と戦闘スキップの正常動作を確認。一方、Fで実装済みだったプロローグ早送りが完結編に未移植と指摘。F完成版は維持し、Final固有のR1アダプタを追加する。
+
+Finalの最終演出更新callは800f4a64→800f5754。専用state=801479ec、thread pointer=801479e0、held/new input=80153b5c/80153b5a、主VM待機=80191f9e、終了入力待ちthread PC=8016a651。原EXEの8thread loop、4演出更新、signal+0xa28を照合し、認証済みnewgame stateでも8thread・signal0・待ちopcode2を確認。Fと同じ追加5回上限でlocal VMと演出だけを進め、BGM・描画・入力サンプリング・終了通知は多重実行しない。R1解除、START/○優先、対象外場面、終了signal、待ちthread移行のhost試験を実コードでUBSan通過。[対応根拠](../manifests/final-prologue-contract-20261105.json)。通常起動での実行確認は続行中。
