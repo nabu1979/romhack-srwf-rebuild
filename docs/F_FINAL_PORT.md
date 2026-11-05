@@ -144,3 +144,13 @@ builderの`--clock`は3つの内部呼出しをソース上で接続し、VSync�
 同じ正常な会話開始stateから同じ30回の○入力で比較した。修正前は顔atlasの断片が重なり、修正後は正常な顔と文字となった。両方のVM operandは80016243、flagsは23/01で一致。修正後のrequest19回のうち9回を再利用、10回を原処理へ渡し、receiptの残留は0。全adapterコード・hookと既存BGMコードの一致を確認。[比較記録](../manifests/final-portrait-runtime-20261105.json)。stateとスクリーンショットはprivate保持。
 
 `driver/final/portrait.c`とbuilder／hook plannerの`--portrait`を追加。host試験は実際のproduction sourceと生成adaptationの一致を要求し、既存表示、閉じた窓、新規record、sentinel、別窓、古いreceiptを検査する。62曲＋IO＋portraitをresident09／boot09へリンク済み（49 hook）。この時点では通常起動媒体での再確認前であり、制御されたstate比較と区別する。`inject_final_skip_probe.py`は元音声コードとhookを照合したstateのコピーに診断部品だけを配置し、全体の圧縮読戻しも照合する。原本state、原媒体、F完成版は書き換えない。
+
+
+## 2026-11-05：最初の完結編□スキップ実行
+
+第34話でビギナ・ギナを移動後、ビームサーベルでベルガ・ギロスを攻撃する確認画面を取得。VM operand=80011b0f、depth=1、return=80010ff3で、静的に照合した移動後callerと一致した。□の新規入力1回を受理し、演出分岐の迂回1回、戦闘計算1回、結果反映1回でマップへ戻った。敵HPは6200→5191（1009ダメージ）、味方HP/ENは1665/31を維持。
+
+同じ確認stateから○で通常の戦闘アニメーションを再生した対照も実行。計算前・計算後・commit前・commit後の全4 snapshot（actor/unit recordのhash、HP/EN、flags/damage）が□側と完全一致した。通常側も計算・commitは各1回。既存BGMのfault/trial_faultは0。[実行比較](../manifests/final-first-skip-runtime-20261105.json)。これは移動後の非致死1戦の診断であり、敵ターン・未移動・撃墜・特殊武器・マップ上ダメージ表示・通常起動への統合はまだ未完了。
+
+
+Final固有のMAP script/metadataを使用して、ダメージ数字とHPバーを接続した。1009ダメージと反撃1380ダメージの数字・HPバーを画面で確認し、計算結果に対応するHP（敵5191、味方285）を反映した。表示callback/queueは終了時に0へ戻り、display faultは0。最初の1009ダメージ＋反撃MISSの試験では通常再生対照との全4 snapshotも一致した。一方、MISSの細い字形は崩れて見えるため、その描画確認を続ける。[表示試験](../manifests/final-display-runtime-20261105.json)。通常起動への統合前のprivate診断であり、配布版ではない。
