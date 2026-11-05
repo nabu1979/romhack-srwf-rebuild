@@ -1,0 +1,148 @@
+{
+  "environment": "normal DuckStation, 8MiB, CPU100%, same private state and 30 identical confirm pulses",
+  "captures": [
+    {
+      "state_sha256": "ae0cf2069bad1fb689491b2cb26457ba62bdfd009a737329115b1d46e3487e94",
+      "vm_operand": "0x80016243",
+      "face_flags": [
+        35,
+        1
+      ],
+      "patched": false,
+      "visual_corruption": true
+    },
+    {
+      "state_sha256": "2ac310060cc1e38b115667692d4b5914bcdcacf5bc2ae4a4303e85d86252727b",
+      "vm_operand": "0x80016243",
+      "face_flags": [
+        35,
+        1
+      ],
+      "patched": true,
+      "visual_corruption": false
+    }
+  ],
+  "receipt": [
+    0,
+    19,
+    9,
+    10
+  ],
+  "receipt_fields": [
+    "pending_window",
+    "requests",
+    "retained",
+    "forwarded"
+  ],
+  "component": {
+    "kind": "portrait",
+    "final_sha256": "94eda13d943f476e7c547571579f3f52b5b6df6177ad0f38621b54f4e03782fc",
+    "source_sha256": "95fca34ed2773fc1fdb23b91c7448780316e040322687079a9da4d7c47f628d7",
+    "elf_sha256": "7866f69d974242c1b743a6edcf94d7ab1d09ba9bec8c6daf34f75188baed107c",
+    "end": "0x807001e0",
+    "host_tests_passed": true,
+    "gp_unused": true,
+    "display": false,
+    "installed": false,
+    "runtime_validated": false
+  },
+  "patches": [
+    [
+      2147967228,
+      666763208,
+      136052740
+    ],
+    [
+      2147967232,
+      2947547160,
+      0
+    ],
+    [
+      2148705364,
+      2147928920,
+      2154823872
+    ]
+  ],
+  "all_component_code_matches": true,
+  "all_hooks_match": true,
+  "audio": {
+    "state_sha256": "2ac310060cc1e38b115667692d4b5914bcdcacf5bc2ae4a4303e85d86252727b",
+    "core_sha256": "b4daf4c1e2d3630d4e28e0cadad25a070852c4c2563c09070ca59cebd061e93f",
+    "all_code_matches": true,
+    "diagnostics": {
+      "music": {
+        "ticks": 15191,
+        "source_steps": 120940,
+        "at_sample": 11165385,
+        "source_fraction": 4800,
+        "event_budget": 64,
+        "record": 53,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "spu_active_voices": 24,
+      "routes_ready": 1,
+      "trial_fault": 0,
+      "active_owner": 0,
+      "active_vab": 1,
+      "main": [
+        12283,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6
+      ],
+      "ticks": [
+        15191,
+        15191,
+        119
+      ],
+      "clock": {
+        "card_gate": [
+          14557,
+          75
+        ],
+        "song_ticks": [
+          54054,
+          0,
+          119,
+          7
+        ],
+        "main_yield": [
+          14366,
+          708,
+          111,
+          0,
+          15358
+        ]
+      },
+      "blocking_io": {
+        "movie": 0,
+        "save": 0,
+        "directory": 2,
+        "pause": 6,
+        "resume": 6,
+        "error": 0,
+        "discarded": 2,
+        "active": 0,
+        "lease": 0,
+        "generation": 5
+      }
+    },
+    "setmem8_published": true,
+    "audio_adapter_hooks_enabled": true,
+    "custom_bgm_assets_enabled": true,
+    "limits": [
+      "Boot loader success does not establish custom playback or battle skip."
+    ]
+  },
+  "limits": [
+    "Controlled fixed-state comparison only; integrated cold boot still pending.",
+    "No public screenshot, state, game code or PCM."
+  ]
+}

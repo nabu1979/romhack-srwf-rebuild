@@ -14,7 +14,7 @@ def main():
     if hashlib.sha256(Path(loader.__file__).read_bytes()).hexdigest()!='0a26c8a58ba5f37705b0aebc756a48118fd1457e74fb24660a09640479a12c0f':raise ValueError('loader source')
     loader.ORIGINAL_SHA='94eda13d943f476e7c547571579f3f52b5b6df6177ad0f38621b54f4e03782fc';loader.TARGET_NAME='SLPS_019.24;1'
     s=inspect.getsource(loader._scalar_contract)
-    for before,after in [('0x800530e4','0x80055998'),('0x135800','0x137800'),('0x800671b0','0x80069bd8'),('1<=len(out)<=40','1<=len(out)<=46')]:
+    for before,after in [('0x800530e4','0x80055998'),('0x135800','0x137800'),('0x800671b0','0x80069bd8'),('1<=len(out)<=40','1<=len(out)<=49')]:
         if s.count(before)!=1:raise ValueError('loader adaptation')
         s=s.replace(before,after)
     exec(compile(s,'<Final scalar contract>','exec'),loader.__dict__)
@@ -48,9 +48,10 @@ def main():
     patches=[]
     if a.hook_plan:
         plan=json.loads(a.hook_plan.read_text())
-        if plan['exe_sha256']!=loader.ORIGINAL_SHA or len(plan['hooks'])!=((41 if plan.get('final_clock') else 35)+(4 if plan.get('final_blocking_io') else 0)):raise ValueError('audio plan identity')
+        if plan['exe_sha256']!=loader.ORIGINAL_SHA or len(plan['hooks'])!=((41 if plan.get('final_clock') else 35)+(4 if plan.get('final_blocking_io') else 0)+(3 if plan.get('final_portrait') else 0)):raise ValueError('audio plan identity')
         if bool(plan.get('final_clock'))!=bool(report.get('final_clock')):raise ValueError('clock component and hook mismatch')
         if bool(plan.get('final_blocking_io'))!=bool(report.get('final_blocking_io')):raise ValueError('blocking IO component and hook mismatch')
+        if bool(plan.get('final_portrait'))!=bool(report.get('final_portrait')):raise ValueError('portrait component and hook mismatch')
         for row in plan['hooks']:
             kind=row['kind'];target=symbols.get(row['symbol'])
             if kind=='zero':replacement=0

@@ -135,3 +135,12 @@ builderの`--clock`は3つの内部呼出しをソース上で接続し、VSync�
 通常DuckStationを終了して同じboot08をcold bootし、複製したカードのデータ01からインターミッションへ復帰。directory2回、Pause/Resume各6回、error/active/lease/fault/trial_faultは0。保存後の再読込みも有限確認済みとなった。動画終了は引き続き未確認。
 
 `prepare_final_skip_probe.py`はFの所有者・phase付き□入力制御だけをFinalアドレスへ移し、時計・カード・表示を混在させない診断部品を作る。Finalのmenu IDによる選択byte参照を原命令で照合し、未対応native定数があれば拒否する。Fで使った実コードのhost試験をFinalアドレスへ移してUBSanで通過し、MIPSの全GP参照と未解決symbolなしを確認。[部品識別](../manifests/final-skip-component-20261105.json)。この部品は未接続であり、戦闘スキップがゲーム内で動いたことを意味しない。
+
+
+## 2026-11-05：完結編でも発生した会話の顔画像破損
+
+第34話へ向かう会話で、顔画像と文字に別の顔atlasの断片が重なる事象を確認した。F完成版に含まれるportrait reuse guardがFinal側へ未移植だった。Final request=800760fc、show=80072d60、finish=8006cb58／table8012a454、2窓のflags=80147974を原EXEの対応で特定。record0かつ既に表示中の窓についてだけ、Fと同じ一度限りのreceiptで既存sprite/VRAMを保持する。
+
+同じ正常な会話開始stateから同じ30回の○入力で比較した。修正前は顔atlasの断片が重なり、修正後は正常な顔と文字となった。両方のVM operandは80016243、flagsは23/01で一致。修正後のrequest19回のうち9回を再利用、10回を原処理へ渡し、receiptの残留は0。全adapterコード・hookと既存BGMコードの一致を確認。[比較記録](../manifests/final-portrait-runtime-20261105.json)。stateとスクリーンショットはprivate保持。
+
+`driver/final/portrait.c`とbuilder／hook plannerの`--portrait`を追加。host試験は実際のproduction sourceと生成adaptationの一致を要求し、既存表示、閉じた窓、新規record、sentinel、別窓、古いreceiptを検査する。62曲＋IO＋portraitをresident09／boot09へリンク済み（49 hook）。この時点では通常起動媒体での再確認前であり、制御されたstate比較と区別する。`inject_final_skip_probe.py`は元音声コードとhookを照合したstateのコピーに診断部品だけを配置し、全体の圧縮読戻しも照合する。原本state、原媒体、F完成版は書き換えない。

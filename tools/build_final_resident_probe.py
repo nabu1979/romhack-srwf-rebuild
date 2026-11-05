@@ -11,8 +11,9 @@ def main():
     p.add_argument("--clock",action="store_true",help="Final song clock, card-info gate, VSync service and fast memory")
     p.add_argument("--assets",type=Path,help="validated private Final descriptor overlay")
     p.add_argument("--blocking-io",action="store_true",help="Final movie/card suspension; requires --clock")
+    p.add_argument("--portrait",action="store_true",help="Final dialogue portrait reuse guard; requires --clock")
     a=p.parse_args()
-    if a.blocking_io and not a.clock:raise ValueError("blocking IO requires clock")
+    if (a.blocking_io or a.portrait) and not a.clock:raise ValueError("blocking IO requires clock")
     meta=json.loads((a.baseline/'build.json').read_text());binding=json.loads(a.bindings.read_text())
     if a.out.exists() or 'private' not in a.out.parts:raise ValueError('fresh private output')
     exe=a.exe.read_bytes()
@@ -81,6 +82,7 @@ def main():
             clock_source=patched
         sources=[clock_source,repo/'driver/rebuild/song_clock.c',generated]
         if a.blocking_io:sources.append(repo/'driver/final/blocking_io.c')
+        if a.portrait:sources.append(repo/'driver/final/portrait.c')
         clock_flags=[x for x in FLAGS if not x.startswith('-mcpu=')]+['-mcpu=mips1+noabicalls']
         for src in sources:
             obj=a.out/(src.stem+'.clock.o')
@@ -93,5 +95,5 @@ def main():
     ld=a.out/'resident.ld';ld.write_bytes((a.baseline/'resident.ld').read_bytes());elf=a.out/'resident.elf'
     subprocess.run([str(a.zig),'cc','-target','mipsel-freestanding','-mcpu=mips1','-msoft-float','-nostdlib','-Wl,--no-gc-sections','-Wl,-e,srwf_psf_init','-Wl,-T,'+str(ld),*map(str,objects),'-o',str(elf)],check=True,env=env)
     if subprocess.check_output(['nm','-u',str(elf)]).strip():raise ValueError('undefined symbols')
-    (a.out/'report.json').write_text(json.dumps(dict(elf_sha256=hashlib.sha256(elf.read_bytes()).hexdigest(),sources=rows,linked=True,final_clock=a.clock,final_blocking_io=a.blocking_io,descriptor_count=am["total_records"] if a.assets else 56,runtime_validated=False,media_emitted=False,limits=['Component link only; validate the matching media at runtime.','Battle skip is not integrated; movie/save runtime acceptance remains open.']+(['Final extra banks not linked yet.'] if not a.assets else ['Record62 uses an approximate bus4/EON policy.' if am['total_records']==62 else 'Record62 remains excluded.'])),indent=2)+'\n')
+    (a.out/'report.json').write_text(json.dumps(dict(elf_sha256=hashlib.sha256(elf.read_bytes()).hexdigest(),sources=rows,linked=True,final_clock=a.clock,final_blocking_io=a.blocking_io,final_portrait=a.portrait,descriptor_count=am["total_records"] if a.assets else 56,runtime_validated=False,media_emitted=False,limits=['Component link only; validate the matching media at runtime.','Battle skip is not integrated; movie/save runtime acceptance remains open.']+(['Final extra banks not linked yet.'] if not a.assets else ['Record62 uses an approximate bus4/EON policy.' if am['total_records']==62 else 'Record62 remains excluded.'])),indent=2)+'\n')
 if __name__=='__main__':main()

@@ -11,6 +11,7 @@ from build_f_skip_input_probe import verify_fixed_gp
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for k in ('exe','contract','zig','out'):p.add_argument('--'+k,type=Path,required=True)
+    p.add_argument("--base",type=lambda x:int(x,0),choices=[0x80700000,0x80710000],default=0x80700000)
     a=p.parse_args();exe=a.exe.read_bytes();m=json.loads(a.contract.read_text())
     if hashlib.sha256(exe).hexdigest()!=FINAL_SHA or m['final_sha256']!=FINAL_SHA:raise ValueError('Final identity')
     if a.out.exists() or 'private' not in a.out.parts:raise ValueError('fresh private output')
@@ -39,7 +40,7 @@ def main():
     env=dict(os.environ,ZIG_GLOBAL_CACHE_DIR=str(a.out/'cache'),ZIG_LOCAL_CACHE_DIR=str(a.out/'local'))
     obj=a.out/'skip.o';elf=a.out/'skip.elf';ld=a.out/'skip.ld'
     subprocess.run([str(a.zig),'cc',*flags,'-c',str(a.out/'f_skip_probe.c'),'-o',str(obj)],env=env,check=True)
-    ld.write_text('SECTIONS { . = 0x80700000; .text : { *(.text*) } .rodata : { *(.rodata*) } .data : { *(.data*) } .bss : { *(.bss*) *(COMMON) } /DISCARD/ : { *(.MIPS.abiflags) *(.reginfo) *(.pdr) *(.comment) } }')
+    ld.write_text(('SECTIONS { . = BASE; .text : { *(.text*) } .rodata : { *(.rodata*) } .data : { *(.data*) } .bss : { *(.bss*) *(COMMON) } /DISCARD/ : { *(.MIPS.abiflags) *(.reginfo) *(.pdr) *(.comment) } }').replace('BASE',hex(a.base)))
     subprocess.run([str(a.zig),'cc','-target','mipsel-freestanding','-mcpu=mips1+noabicalls','-msoft-float','-nostdlib','-Wl,-e,f_skip_enemy','-Wl,-T,'+str(ld),str(obj),'-o',str(elf)],env=env,check=True)
     if subprocess.check_output(['nm','-u',str(elf)]).strip():raise ValueError('undefined symbol')
     data=elf.read_bytes();off=struct.unpack_from('<I',data,32)[0];ent,n=struct.unpack_from('<HH',data,46)
@@ -47,7 +48,7 @@ def main():
     for row in sections:
         if row[2]&4:verify_fixed_gp(data[row[4]:row[4]+row[5]])
     end=max(r[3]+r[5] for r in sections if r[2]&2 and r[5])
-    if not 0x80700000<end<0x80710000:raise ValueError('probe range')
-    report=dict(final_sha256=FINAL_SHA,source_sha256=hashlib.sha256(source.encode()).hexdigest(),elf_sha256=hashlib.sha256(data).hexdigest(),end=hex(end),host_tests_passed=True,gp_unused=True,display=False,installed=False,runtime_validated=False,menu_evidence={hex(k):hex(v) for k,v in checks.items()},limits=['Isolated diagnostic component, not a release implementation.','Actual Final battle captures and display ownership checks remain required.'])
+    if not a.base<end<a.base+0x10000:raise ValueError('probe range')
+    report=dict(base=a.base,final_sha256=FINAL_SHA,source_sha256=hashlib.sha256(source.encode()).hexdigest(),elf_sha256=hashlib.sha256(data).hexdigest(),end=hex(end),host_tests_passed=True,gp_unused=True,display=False,installed=False,runtime_validated=False,menu_evidence={hex(k):hex(v) for k,v in checks.items()},limits=['Isolated diagnostic component, not a release implementation.','Actual Final battle captures and display ownership checks remain required.'])
     (a.out/'report.json').write_text(json.dumps(report,indent=2)+'\n')
 if __name__=='__main__':main()

@@ -13,8 +13,9 @@ def main():
         p.add_argument('--'+name, type=Path, required=True)
     p.add_argument("--clock",action="store_true")
     p.add_argument("--blocking-io",action="store_true")
+    p.add_argument("--portrait",action="store_true")
     a = p.parse_args()
-    if a.blocking_io and not a.clock:raise ValueError("blocking IO requires clock")
+    if (a.blocking_io or a.portrait) and not a.clock:raise ValueError("blocking IO requires clock")
     exe = a.exe.read_bytes()
     identity = hashlib.sha256(exe).hexdigest()
     if identity != '94eda13d943f476e7c547571579f3f52b5b6df6177ad0f38621b54f4e03782fc':
@@ -68,8 +69,12 @@ def main():
             if word(address)!=expected:raise ValueError('blocking IO preimage')
             rows.append(dict(address=address,preimage=expected,symbol=name,kind=kind))
         if word(0x800faf38)!=0x30a50080:raise ValueError('movie skippable argument')
+    if a.portrait:
+        for address,expected,name,kind in [(0x800760fc,0x27bdffc8,'f_portrait_request','jump'),(0x80076100,0xafb00018,'displaced_delay','zero'),(0x8012a454,0x8006cb58,'f_portrait_finish','pointer')]:
+            if word(address)!=expected:raise ValueError('portrait preimage')
+            rows.append(dict(address=address,preimage=expected,symbol=name,kind=kind))
     a.out.write_text(json.dumps(dict(exe_sha256=identity, hooks=rows,
-        purpose='audio connection diagnostic',final_clock=a.clock,final_blocking_io=a.blocking_io,
+        purpose='audio connection diagnostic',final_clock=a.clock,final_blocking_io=a.blocking_io,final_portrait=a.portrait,
         limits=['No Final BGM index or asset replacement.',
                 'No battle skip. Clock and movie/save hooks are explicit optional flags; runtime acceptance is separate.']),indent=2)+'\n')
 
