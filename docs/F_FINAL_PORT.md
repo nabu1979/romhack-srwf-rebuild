@@ -163,3 +163,6 @@ MISSのUVに白／黒の必要なtexelがあることと実際のGPU packetを�
 resident builder／hook plannerに明示的な`--battle-skip`を追加。認証したprivate componentのsourceとMAP assetをresident内へリンクし、player/enemy/condition/calculation/commitの5 VM table slotだけを原命令照合後に接続する。MAP scriptとmetadataはsymbol参照となり、診断用8071xxxxの固定領域には依存しない。62曲＋clock/IO＋portrait＋skip/displayのresident10／boot10を生成し、BSS末尾805f2630（80600000上限まで55,760byte）で収まった。loaderは合計54 hookに境界検査を拡張し、CDDA／元データ保持と追加sectorの再読戻しを照合した。[統合識別とMISS修正記録](../manifests/final-combined-build-20261105.json)。通常起動試験を続けており、配布版にはしていない。
 
 再現は既存62曲assetsとportrait/IOの手順に続け、`prepare_final_display_probe.py`でFinal原EXE・MAP_EFF・認証済みprompt stateからprivate componentを生成し、resident builderへ`--battle-skip PRIVATE_COMPONENT`、plannerへ`--battle-skip`を指定する。boot builder、media assemblerは既存と同じ。`inspect_final_skip_state.py --boot BOOT_DIRECTORY`で統合コードとhookを認証してからreceiptを読める。原媒体・state・抽出MAP・metadataは引き続き非公開。
+
+
+統合boot10を通常DuckStation（8MiB、CPU100%）でcold bootし、カードデータ01（第33話クリア）から第34話へ進めた。起動コード・54 hook・BGM index・MAP script/metadataの一致を確認。会話の顔と文字も正常。移動後の□攻撃から敵ターンの□反撃まで4戦連続で、accepted/bypassed/calculation/commitが各4となった。非致死、敵攻撃MISS、味方撃墜を含む。撃墜時は原版の台詞を待ってからHP0を反映し、次の確認画面へ進んだ。表示callback/queue残留とdisplay faultは0。音声fault/trial_faultも0。[通常起動からの統合実行記録](../manifests/final-combined-runtime-20261105.json)。停止状態への部品注入による試験とは区別し、全マップ／特殊武器の保証とはしない。

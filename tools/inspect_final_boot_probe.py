@@ -14,6 +14,10 @@ def main():
   if ram[lo-0x80000000:hi-0x80000000]!=core[lo-0x80200000:hi-0x80200000]:raise ValueError('loaded code mismatch')
  for address,_,after in m['contract']['patches']:
   if struct.unpack_from('<I',ram,address-0x80000000)[0]!=after:raise ValueError('loader did not publish hook')
+ for name,size in [('final_map_script',44627),('final_map_meta',782)]:
+  if name in m['symbols']:
+   address=m['symbols'][name]
+   if ram[address-0x80000000:address-0x80000000+size]!=core[address-0x80200000:address-0x80200000+size]:raise ValueError('live Final display asset '+name)
  block=m['contract'].get('index_block')
  if block:
   actual=ram[block['destination']-0x80000000:block['destination']-0x80000000+block['size']]
