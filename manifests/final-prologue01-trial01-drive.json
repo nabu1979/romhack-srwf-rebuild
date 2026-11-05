@@ -1,0 +1,73 @@
+{
+  "raw_sha256": "ea3f683e9e847b73c79114a41196c6df4f6ae14bbbef208adcde46a62575413b",
+  "chd_sha256": "73ae747ae938a58e7d8e51f859218238aab8e907c3cef4ba0c19f956ab0d83f0",
+  "raw_bytes": 574139664,
+  "chd_verify": true,
+  "raw_roundtrip_matches": true,
+  "chd_bytes": 348879596,
+  "zip_sha256": "37cfc4c39641d88169aff12c1f4b479eb9dc9eaa9a48fad83cd6c0f2e12c8b88",
+  "zip_bytes": 348881514,
+  "parts": [
+    {
+      "name": "SRWFF_SS_PROLOGUE01_TRIAL01.zip.001",
+      "bytes": 94371840,
+      "sha256": "8179628033ea9ba75890545b1c9df7c4a5a9f65ecf455f5f30c49a8870c6b316",
+      "drive_id": "1X0LRlNRtsuHvdn9b6rVdZpluqMpKspWB",
+      "url": "https://drive.google.com/file/d/1X0LRlNRtsuHvdn9b6rVdZpluqMpKspWB/view?usp=drivesdk",
+      "drive_readback": {
+        "bytes": 94371840,
+        "sha256": "8179628033ea9ba75890545b1c9df7c4a5a9f65ecf455f5f30c49a8870c6b316"
+      }
+    },
+    {
+      "name": "SRWFF_SS_PROLOGUE01_TRIAL01.zip.002",
+      "bytes": 94371840,
+      "sha256": "7c8e5e2e0ff22a8c8678fbd242e22c5d0e9cb896d219546fb47651a4ab51bbbb",
+      "drive_id": "1grTJeHcrUO9aTqM0HDzNErpDsi1BZSZu",
+      "url": "https://drive.google.com/file/d/1grTJeHcrUO9aTqM0HDzNErpDsi1BZSZu/view?usp=drivesdk",
+      "drive_readback": {
+        "bytes": 94371840,
+        "sha256": "7c8e5e2e0ff22a8c8678fbd242e22c5d0e9cb896d219546fb47651a4ab51bbbb"
+      }
+    },
+    {
+      "name": "SRWFF_SS_PROLOGUE01_TRIAL01.zip.003",
+      "bytes": 94371840,
+      "sha256": "11ff6a22776f16d451ae52cee00b73ba52f00786c2c0c3ec76baed391aad51f6",
+      "drive_id": "1Zfrd_1nLq2sbQHVxeQ5QiEhWqS8wZms0",
+      "url": "https://drive.google.com/file/d/1Zfrd_1nLq2sbQHVxeQ5QiEhWqS8wZms0/view?usp=drivesdk",
+      "drive_readback": {
+        "bytes": 94371840,
+        "sha256": "11ff6a22776f16d451ae52cee00b73ba52f00786c2c0c3ec76baed391aad51f6"
+      }
+    },
+    {
+      "name": "SRWFF_SS_PROLOGUE01_TRIAL01.zip.004",
+      "bytes": 65765994,
+      "sha256": "ca6b628a7045f828045d2f3d2dfd3e26c635898e3cbf78316ee34ce68f511db5",
+      "drive_id": "1ktq-WrTe8k0DELBd3c37PVTV6_mTNSMg",
+      "url": "https://drive.google.com/file/d/1ktq-WrTe8k0DELBd3c37PVTV6_mTNSMg/view?usp=drivesdk",
+      "drive_readback": {
+        "bytes": 65765994,
+        "sha256": "ca6b628a7045f828045d2f3d2dfd3e26c635898e3cbf78316ee34ce68f511db5"
+      }
+    }
+  ],
+  "zip_crc_and_chd_hash_verified": true,
+  "parts_concatenation_verified": true,
+  "version": "SRWFF_SS_PROLOGUE01_TRIAL01",
+  "source_commit": "0362791ba4cdb4855626e8ee796953c06a34df03",
+  "core_sha256": "6a9bfeeb00ba1b398c45694028b723669577c52bdfe09ef43bb5ae3107b9b31d",
+  "drive_folder": "https://drive.google.com/drive/folders/1msj0aXvfCS2spe3ZA4NOSk2O736TPq3X",
+  "readme_drive_id": "1UimPsw8MgwKLb6Oqjqx53G4rT1ZMuys0",
+  "emulator_serial": "SRWFFMODEXE",
+  "boot_exe": "SRWFFMOD.EXE",
+  "drive_readback_all_verified": true,
+  "format": "ZIP_STORED, byte-split at 90 MiB; open .zip.001 with all four parts present",
+  "runtime_manifest": "final-prologue-runtime-20261105.json",
+  "limits": [
+    "Normal DuckStation 8MiB CPU100%; new CHD cold boot required.",
+    "Existing Final card can be assigned to new serial; do not overwrite F card.",
+    "Prior music/battle skip accepted by user; all maps and unmapped native cues remain outside this release validation."
+  ]
+}

@@ -181,10 +181,19 @@ Driveから4分割すべてを再取得し、各byte数とSHA-256がローカル
 
 本人がBATTLE_SKIP01_TRIAL01の曲と戦闘スキップの正常動作を確認。一方、Fで実装済みだったプロローグ早送りが完結編に未移植と指摘。F完成版は維持し、Final固有のR1アダプタを追加する。
 
-Finalの最終演出更新callは800f4a64→800f5754。専用state=801479ec、thread pointer=801479e0、held/new input=80153b5c/80153b5a、主VM待機=80191f9e、終了入力待ちthread PC=8016a651。原EXEの8thread loop、4演出更新、signal+0xa28を照合し、認証済みnewgame stateでも8thread・signal0・待ちopcode2を確認。Fと同じ追加5回上限でlocal VMと演出だけを進め、BGM・描画・入力サンプリング・終了通知は多重実行しない。R1解除、START/○優先、対象外場面、終了signal、待ちthread移行のhost試験を実コードでUBSan通過。[対応根拠](../manifests/final-prologue-contract-20261105.json)。通常起動での実行確認は続行中。
+Finalの最終演出更新callは800f4a64→800f5754。専用state=801479ec、thread pointer=801479e0、held/new input=80153b5c/80153b5a、主VM待機=80191f9e、終了入力待ちthread PC=8016a651。原EXEの8thread loop、4演出更新、signal+0xa28を照合し、認証済みnewgame stateでも8thread・signal0・待ちopcode2を確認。Fと同じ追加5回上限でlocal VMと演出だけを進め、BGM・描画・入力サンプリング・終了通知は多重実行しない。R1解除、START/○優先、対象外場面、終了signal、待ちthread移行のhost試験を実コードでUBSan通過。[対応根拠](../manifests/final-prologue-contract-20261105.json)。通常起動の実測結果は以下を参照。
 
 
 本人から、完結編のDuckStation識別名がF本編と同じとの追加指摘。原因は両方のSYSTEM.CNFが共通名SRWFMOD.EXEを起動していたこと。Final assemblerの標準起動名をSRWFFMOD.EXEへ変更し、期待する識別名をSRWFFMODEXEとした。元SLPS_019.24とloaderの原EXE読込み先は維持する。旧媒体のbyte再現時のみ`--legacy-shared-serial`を明示する。今回の更新版はR1追加と識別名の分離を同時に提供し、通常起動したステートheaderのserialで確認する。ゲーム別カードを利用する場合は、完結編の保存データを持つ既存カードを新しい識別名のゲームへ割り当てる。
 
 
 R1追加版を通常起動した実測では、通常300 VBlankにcallback300・追加0・BGM tick300、R1保持240 VBlankにcallback238・追加1190（callbackごと合計6回）・BGM tick240となった。R1解除後256 VBlankの追加は0。R1保持で自然終了し主人公設定へ到達、さらに255 VBlank保持しても追加数は5029のままで増えない。全採用captureでBGM fault/trial_fault0。[実測記録](../manifests/final-prologue-runtime-20261105.json)。一部の診断は容量整理で退役したcueをstateが再参照し起動できなかったため除外し、メモリー内容を変えず媒体参照先だけを同一byteのCHDへ付け替えて取り直した。採用値は独立した新規F2保存で照合している。
+
+
+## 更新版 SRWFF_SS_PROLOGUE01_TRIAL01
+
+[Drive](https://drive.google.com/drive/folders/1msj0aXvfCS2spe3ZA4NOSk2O736TPq3X)。前版の62曲素材・戦闘スキップを保ち、R1プロローグ早送りとFinal固有serialを追加した。新媒体の通常起動でステートheaderと画面通知のSRWFFMODEXEを照合。既存Finalカードから第33話クリアのインターミッションへロードし、コード・55hook・assets一致、音声fault/trial_fault0を確認した。
+
+ゲーム別カード設定の場合は完結編の保存データがある既存カードを割り当て直す。旧ステートでなく新CHDを通常起動する。Fの保存データを上書きしない。CHD内部検査、raw再展開全byte一致、ZIP CRC・内包CHD hash、4分割結合hashを照合。[配布識別](../manifests/final-prologue01-trial01-drive.json)。共有serialだった初期プロローグ診断媒体は未配布・退役済みで、今回の配布物と区別する。
+
+配布4分割をDriveから再取得し、全てbyte数・SHA-256一致を確認した。実装commitは0362791、配布物の識別情報は上記manifestに固定する。

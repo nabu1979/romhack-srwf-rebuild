@@ -770,10 +770,188 @@
   "observations": [
     "R1 held: six local updates per callback, BGM tick follows VBlank.",
     "Release: no extra updates.",
-    "Natural end reaches protagonist settings; held R1 does not accelerate subsequent scene."
+    "Natural end reaches protagonist settings; held R1 does not accelerate subsequent scene.",
+    "Distinct-serial cold boot loads existing Final memory card to chapter 33 cleared intermission; screenshot and authenticated state checked."
   ],
   "limits": [
-    "Runtime records before separate boot-name change; final distinct serial requires cold-boot confirmation.",
-    "release2/natural-end/after-end captures excluded: emulator failed to reopen retired cue and harness copied stale state. Harness now rejects stale F2 captures."
-  ]
+    "Full gameplay acceptance is separate; this change adds prologue controls and a distinct emulator serial.",
+    "release2/natural-end/after-end captures excluded as stale; only release3/natural3/after3 captures establish release and exit behavior."
+  ],
+  "distinct_serial_cold_boot": {
+    "emulator_serial": "SRWFFMODEXE",
+    "state_sha256": "78e88b20d966c32f1c9fbd59aad246e7285cde8e6d91b6fcbfb9ab1a86a475d1",
+    "core_sha256": "6a9bfeeb00ba1b398c45694028b723669577c52bdfe09ef43bb5ae3107b9b31d",
+    "all_code_matches": true,
+    "diagnostics": {
+      "music": {
+        "ticks": 1914,
+        "source_steps": 10908,
+        "at_sample": 1406790,
+        "source_fraction": 360,
+        "event_budget": 64,
+        "record": 49,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "spu_active_voices": 21,
+      "routes_ready": 1,
+      "trial_fault": 0,
+      "active_owner": 0,
+      "active_vab": 1,
+      "main": [
+        1655,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ticks": [
+        1914,
+        1914,
+        50
+      ],
+      "clock": {
+        "card_gate": [
+          1308,
+          0
+        ],
+        "song_ticks": [
+          6513,
+          0,
+          50,
+          2
+        ],
+        "main_yield": [
+          1304,
+          20,
+          4,
+          0,
+          2081
+        ]
+      },
+      "prologue": {
+        "callback_visits": 1374,
+        "extra_updates": 0
+      },
+      "blocking_io": {
+        "movie": 0,
+        "save": 0,
+        "directory": 0,
+        "pause": 0,
+        "resume": 0,
+        "error": 0,
+        "discarded": 0,
+        "active": 0,
+        "lease": 0,
+        "generation": 0
+      }
+    },
+    "setmem8_published": true,
+    "audio_adapter_hooks_enabled": true,
+    "custom_bgm_assets_enabled": true,
+    "limits": [
+      "Boot loader success does not establish custom playback or battle skip."
+    ]
+  },
+  "distinct_serial_media": {
+    "boot_exe_name": "SRWFFMOD.EXE",
+    "expected_emulator_serial": "SRWFFMODEXE",
+    "raw_sha256": "ea3f683e9e847b73c79114a41196c6df4f6ae14bbbef208adcde46a62575413b",
+    "original_sha256": "1bc6719328bee1e60b0b477edf6535a6a936e068ebb0007f90f21b4c64057a3e",
+    "inserted_sectors": 6957,
+    "original_data_sectors_unchanged_except": [
+      16,
+      22,
+      19656
+    ],
+    "cdda_bytes_preserved": true,
+    "audio_adapter_hooks": true,
+    "custom_bgm_assets": true
+  },
+  "distinct_serial_existing_card_load": {
+    "emulator_serial": "SRWFFMODEXE",
+    "state_sha256": "8a26110965fa395a62eb78ac5203039aac59cfe415cfc3591fdca05da5e66e60",
+    "core_sha256": "6a9bfeeb00ba1b398c45694028b723669577c52bdfe09ef43bb5ae3107b9b31d",
+    "all_code_matches": true,
+    "diagnostics": {
+      "music": {
+        "ticks": 6802,
+        "source_steps": 50898,
+        "at_sample": 4999470,
+        "source_fraction": 3960,
+        "event_budget": 64,
+        "record": 52,
+        "quality": 7,
+        "initialized": 1,
+        "bound": 1,
+        "busy": 0,
+        "fault": 0
+      },
+      "spu_active_voices": 22,
+      "routes_ready": 1,
+      "trial_fault": 0,
+      "active_owner": 0,
+      "active_vab": 1,
+      "main": [
+        5407,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6
+      ],
+      "ticks": [
+        6802,
+        6802,
+        118
+      ],
+      "clock": {
+        "card_gate": [
+          6172,
+          76
+        ],
+        "song_ticks": [
+          23545,
+          0,
+          118,
+          6
+        ],
+        "main_yield": [
+          5995,
+          352,
+          110,
+          0,
+          6969
+        ]
+      },
+      "prologue": {
+        "callback_visits": 3912,
+        "extra_updates": 0
+      },
+      "blocking_io": {
+        "movie": 0,
+        "save": 0,
+        "directory": 2,
+        "pause": 6,
+        "resume": 6,
+        "error": 0,
+        "discarded": 2,
+        "active": 0,
+        "lease": 0,
+        "generation": 5
+      }
+    },
+    "setmem8_published": true,
+    "audio_adapter_hooks_enabled": true,
+    "custom_bgm_assets_enabled": true,
+    "limits": [
+      "Boot loader success does not establish custom playback or battle skip."
+    ]
+  }
 }

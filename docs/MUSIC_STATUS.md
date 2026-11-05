@@ -1,8 +1,9 @@
 # F BGM移植の現在地
 
-**完結編の最新進捗（2026-11-05）：** 62曲descriptorと戦闘スキップを統合。通常起動・カード読込み・会話・味方攻撃・敵反撃・撃墜台詞を確認し、連続戦闘でも計算と結果反映は各1回。MISS描画順も修正。CHD再展開の全バイト一致とZIP検証まで完了。全曲聴感・全場面の受入は残る。[記録](F_FINAL_PORT.md)。
+**完結編の最新進捗（2026-11-05）：** 前版の曲・戦闘スキップは本人が正常動作を確認。未移植だったR1プロローグ早送りを追加し、BGM速度を保った最大6倍更新・解除・自然終了を確認した。起動EXE名を分け、DuckStationの識別名は完結編 `SRWFFMODEXE`、F本編 `SRWFMODEXE`。新識別名での通常起動と既存カード読込みも確認。[記録](F_FINAL_PORT.md)。
 
-完結編の試験版：[SRWFF_SS_BATTLE_SKIP01_TRIAL01（Drive）](https://drive.google.com/drive/folders/17l_xA6Am3kmicQKY81EUyo6cmTxwUwXj)。4分割ZIPを同じフォルダーへ保存して`.zip.001`から展開。通常DuckStation・8MiB・CPU100%。起動時検証に約1分以上。F本編の完成版は変更していない。
+完結編の最新試験版：[SRWFF_SS_PROLOGUE01_TRIAL01（Drive）](https://drive.google.com/drive/folders/1msj0aXvfCS2spe3ZA4NOSk2O736TPq3X)。4分割ZIPを同じフォルダーへ保存し`.zip.001`から展開（`.zip.001.zip`なら最後の`.zip`を削除）。通常DuckStation・8MiB・CPU100%。新CHDを通常起動する。ゲーム別カード設定の場合は完結編の既存カードを割り当て直す。初期検証に約1分以上。F完成版は変更していない。
+
 **2026-11-03：本人指示でFはいったん完成。次の対象はPS版F完結編のSS版BGM移植と戦闘スキップ。** Fの基準は `7fe0f91`／MOVIE_SAVE01_TRIAL01。同じrepoで完結編の媒体・実装・配布を分ける。[完結編の進捗](F_FINAL_PORT.md)。以下の「F完結編は後段／対象外」は過去の方針。
 
 完結編の初期接続記録は履歴として保持する。現状は上記の統合実行記録を参照。
