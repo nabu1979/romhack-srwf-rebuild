@@ -1,0 +1,779 @@
+{
+  "environment": "Normal DuckStation,8MiB,CPU100%",
+  "core_sha256": "6a9bfeeb00ba1b398c45694028b723669577c52bdfe09ef43bb5ae3107b9b31d",
+  "states": {
+    "normal-a": {
+      "state_sha256": "a2dd46466a39454a6ee439e73be7e59445355bbd7dd07a16a9a3b202eaf3e823",
+      "core_sha256": "6a9bfeeb00ba1b398c45694028b723669577c52bdfe09ef43bb5ae3107b9b31d",
+      "all_code_matches": true,
+      "diagnostics": {
+        "music": {
+          "ticks": 7331,
+          "source_steps": 55392,
+          "at_sample": 5388285,
+          "source_fraction": 1440,
+          "event_budget": 64,
+          "record": 51,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 1,
+          "busy": 0,
+          "fault": 0
+        },
+        "spu_active_voices": 23,
+        "routes_ready": 1,
+        "trial_fault": 0,
+        "active_owner": 0,
+        "active_vab": 1,
+        "main": [
+          5999,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "ticks": [
+          7331,
+          7331,
+          50
+        ],
+        "clock": {
+          "card_gate": [
+            6708,
+            74
+          ],
+          "song_ticks": [
+            25943,
+            0,
+            50,
+            5
+          ],
+          "main_yield": [
+            6646,
+            303,
+            4,
+            0,
+            7498
+          ]
+        },
+        "prologue": {
+          "callback_visits": 4688,
+          "extra_updates": 0
+        },
+        "blocking_io": {
+          "movie": 0,
+          "save": 0,
+          "directory": 1,
+          "pause": 3,
+          "resume": 3,
+          "error": 0,
+          "discarded": 2,
+          "active": 0,
+          "lease": 0,
+          "generation": 4
+        }
+      },
+      "setmem8_published": true,
+      "audio_adapter_hooks_enabled": true,
+      "custom_bgm_assets_enabled": true,
+      "limits": [
+        "Single authenticated state; compare intervals to establish acceleration and music clock behavior."
+      ],
+      "vblank": 7498,
+      "vm_operand": "0x80191f9e",
+      "held": 0,
+      "pressed": 0,
+      "local_vm": {
+        "state": "0x80166db4",
+        "threads": 8,
+        "signal": 0,
+        "wait_pc": "0x8016a651",
+        "wait_op": 2
+      }
+    },
+    "normal-b": {
+      "state_sha256": "311efbf3311f54d1a2473ba4fb004e9a94cd119110d32bc104d4a15f19ecc548",
+      "core_sha256": "6a9bfeeb00ba1b398c45694028b723669577c52bdfe09ef43bb5ae3107b9b31d",
+      "all_code_matches": true,
+      "diagnostics": {
+        "music": {
+          "ticks": 7631,
+          "source_steps": 57897,
+          "at_sample": 5608785,
+          "source_fraction": 5040,
+          "event_budget": 64,
+          "record": 51,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 1,
+          "busy": 0,
+          "fault": 0
+        },
+        "spu_active_voices": 12,
+        "routes_ready": 1,
+        "trial_fault": 0,
+        "active_owner": 0,
+        "active_vab": 1,
+        "main": [
+          6299,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "ticks": [
+          7631,
+          7631,
+          50
+        ],
+        "clock": {
+          "card_gate": [
+            7008,
+            74
+          ],
+          "song_ticks": [
+            27143,
+            0,
+            50,
+            5
+          ],
+          "main_yield": [
+            6946,
+            303,
+            4,
+            0,
+            7798
+          ]
+        },
+        "prologue": {
+          "callback_visits": 4988,
+          "extra_updates": 0
+        },
+        "blocking_io": {
+          "movie": 0,
+          "save": 0,
+          "directory": 1,
+          "pause": 3,
+          "resume": 3,
+          "error": 0,
+          "discarded": 2,
+          "active": 0,
+          "lease": 0,
+          "generation": 4
+        }
+      },
+      "setmem8_published": true,
+      "audio_adapter_hooks_enabled": true,
+      "custom_bgm_assets_enabled": true,
+      "limits": [
+        "Single authenticated state; compare intervals to establish acceleration and music clock behavior."
+      ],
+      "vblank": 7798,
+      "vm_operand": "0x80191f9e",
+      "held": 0,
+      "pressed": 0,
+      "local_vm": {
+        "state": "0x80166db4",
+        "threads": 8,
+        "signal": 0,
+        "wait_pc": "0x8016a651",
+        "wait_op": 2
+      }
+    },
+    "held-a": {
+      "state_sha256": "4f88768dba36fe16f6f124303186c07f376dfc57cdf44f8c42be8c9f870ca8df",
+      "core_sha256": "6a9bfeeb00ba1b398c45694028b723669577c52bdfe09ef43bb5ae3107b9b31d",
+      "all_code_matches": true,
+      "diagnostics": {
+        "music": {
+          "ticks": 7872,
+          "source_steps": 59910,
+          "at_sample": 5785920,
+          "source_fraction": 4500,
+          "event_budget": 64,
+          "record": 51,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 1,
+          "busy": 0,
+          "fault": 0
+        },
+        "spu_active_voices": 14,
+        "routes_ready": 1,
+        "trial_fault": 0,
+        "active_owner": 0,
+        "active_vab": 1,
+        "main": [
+          6540,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "ticks": [
+          7872,
+          7872,
+          50
+        ],
+        "clock": {
+          "card_gate": [
+            7249,
+            74
+          ],
+          "song_ticks": [
+            28107,
+            0,
+            50,
+            5
+          ],
+          "main_yield": [
+            7187,
+            303,
+            4,
+            0,
+            8039
+          ]
+        },
+        "prologue": {
+          "callback_visits": 5229,
+          "extra_updates": 910
+        },
+        "blocking_io": {
+          "movie": 0,
+          "save": 0,
+          "directory": 1,
+          "pause": 3,
+          "resume": 3,
+          "error": 0,
+          "discarded": 2,
+          "active": 0,
+          "lease": 0,
+          "generation": 4
+        }
+      },
+      "setmem8_published": true,
+      "audio_adapter_hooks_enabled": true,
+      "custom_bgm_assets_enabled": true,
+      "limits": [
+        "Single authenticated state; compare intervals to establish acceleration and music clock behavior."
+      ],
+      "vblank": 8039,
+      "vm_operand": "0x80191f9e",
+      "held": 8,
+      "pressed": 0,
+      "local_vm": {
+        "state": "0x80166db4",
+        "threads": 8,
+        "signal": 0,
+        "wait_pc": "0x8016a651",
+        "wait_op": 2
+      }
+    },
+    "held-b": {
+      "state_sha256": "1919c9d7c47ecb68db792150a91717dbb56bdf65e8b6a10e87c82723957bb16e",
+      "core_sha256": "6a9bfeeb00ba1b398c45694028b723669577c52bdfe09ef43bb5ae3107b9b31d",
+      "all_code_matches": true,
+      "diagnostics": {
+        "music": {
+          "ticks": 8112,
+          "source_steps": 61915,
+          "at_sample": 5962320,
+          "source_fraction": 2100,
+          "event_budget": 64,
+          "record": 51,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 1,
+          "busy": 0,
+          "fault": 0
+        },
+        "spu_active_voices": 20,
+        "routes_ready": 1,
+        "trial_fault": 0,
+        "active_owner": 0,
+        "active_vab": 1,
+        "main": [
+          6778,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "ticks": [
+          8112,
+          8112,
+          50
+        ],
+        "clock": {
+          "card_gate": [
+            7489,
+            74
+          ],
+          "song_ticks": [
+            29063,
+            0,
+            50,
+            5
+          ],
+          "main_yield": [
+            7427,
+            305,
+            4,
+            0,
+            8279
+          ]
+        },
+        "prologue": {
+          "callback_visits": 5467,
+          "extra_updates": 2100
+        },
+        "blocking_io": {
+          "movie": 0,
+          "save": 0,
+          "directory": 1,
+          "pause": 3,
+          "resume": 3,
+          "error": 0,
+          "discarded": 2,
+          "active": 0,
+          "lease": 0,
+          "generation": 4
+        }
+      },
+      "setmem8_published": true,
+      "audio_adapter_hooks_enabled": true,
+      "custom_bgm_assets_enabled": true,
+      "limits": [
+        "Single authenticated state; compare intervals to establish acceleration and music clock behavior."
+      ],
+      "vblank": 8279,
+      "vm_operand": "0x80191f9e",
+      "held": 8,
+      "pressed": 0,
+      "local_vm": {
+        "state": "0x80166db4",
+        "threads": 8,
+        "signal": 0,
+        "wait_pc": "0x8016a651",
+        "wait_op": 2
+      }
+    },
+    "release3-a": {
+      "state_sha256": "502b68c36228296c258b774b0e8d0fc1f759aac2af9c130462c565e9a8305ab1",
+      "core_sha256": "6a9bfeeb00ba1b398c45694028b723669577c52bdfe09ef43bb5ae3107b9b31d",
+      "all_code_matches": true,
+      "diagnostics": {
+        "music": {
+          "ticks": 10150,
+          "source_steps": 78937,
+          "at_sample": 7460250,
+          "source_fraction": 1740,
+          "event_budget": 64,
+          "record": 51,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 1,
+          "busy": 0,
+          "fault": 0
+        },
+        "spu_active_voices": 15,
+        "routes_ready": 1,
+        "trial_fault": 0,
+        "active_owner": 0,
+        "active_vab": 1,
+        "main": [
+          8814,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "ticks": [
+          10150,
+          10150,
+          50
+        ],
+        "clock": {
+          "card_gate": [
+            9527,
+            74
+          ],
+          "song_ticks": [
+            37211,
+            0,
+            50,
+            5
+          ],
+          "main_yield": [
+            9465,
+            309,
+            4,
+            0,
+            10317
+          ]
+        },
+        "prologue": {
+          "callback_visits": 7503,
+          "extra_updates": 2100
+        },
+        "blocking_io": {
+          "movie": 0,
+          "save": 0,
+          "directory": 1,
+          "pause": 3,
+          "resume": 3,
+          "error": 0,
+          "discarded": 2,
+          "active": 0,
+          "lease": 0,
+          "generation": 4
+        }
+      },
+      "setmem8_published": true,
+      "audio_adapter_hooks_enabled": true,
+      "custom_bgm_assets_enabled": true,
+      "limits": [
+        "Single authenticated state; compare intervals to establish acceleration and music clock behavior."
+      ],
+      "vblank": 10317,
+      "vm_operand": "0x80191f9e",
+      "held": 0,
+      "pressed": 0,
+      "local_vm": {
+        "state": "0x80166db4",
+        "threads": 8,
+        "signal": 0,
+        "wait_pc": "0x8016a651",
+        "wait_op": 2
+      }
+    },
+    "release3-b": {
+      "state_sha256": "6fd0cf7e0d949e384d3d27f6b9c2114316846f76661afc9cced560f88b5da5b2",
+      "core_sha256": "6a9bfeeb00ba1b398c45694028b723669577c52bdfe09ef43bb5ae3107b9b31d",
+      "all_code_matches": true,
+      "diagnostics": {
+        "music": {
+          "ticks": 10406,
+          "source_steps": 81075,
+          "at_sample": 7648410,
+          "source_fraction": 2700,
+          "event_budget": 64,
+          "record": 51,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 1,
+          "busy": 0,
+          "fault": 0
+        },
+        "spu_active_voices": 20,
+        "routes_ready": 1,
+        "trial_fault": 0,
+        "active_owner": 0,
+        "active_vab": 1,
+        "main": [
+          9069,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "ticks": [
+          10406,
+          10406,
+          50
+        ],
+        "clock": {
+          "card_gate": [
+            9783,
+            74
+          ],
+          "song_ticks": [
+            38233,
+            0,
+            50,
+            5
+          ],
+          "main_yield": [
+            9721,
+            311,
+            4,
+            0,
+            10573
+          ]
+        },
+        "prologue": {
+          "callback_visits": 7758,
+          "extra_updates": 2100
+        },
+        "blocking_io": {
+          "movie": 0,
+          "save": 0,
+          "directory": 1,
+          "pause": 3,
+          "resume": 3,
+          "error": 0,
+          "discarded": 2,
+          "active": 0,
+          "lease": 0,
+          "generation": 4
+        }
+      },
+      "setmem8_published": true,
+      "audio_adapter_hooks_enabled": true,
+      "custom_bgm_assets_enabled": true,
+      "limits": [
+        "Single authenticated state; compare intervals to establish acceleration and music clock behavior."
+      ],
+      "vblank": 10573,
+      "vm_operand": "0x80191f9e",
+      "held": 0,
+      "pressed": 0,
+      "local_vm": {
+        "state": "0x80166db4",
+        "threads": 8,
+        "signal": 0,
+        "wait_pc": "0x8016a651",
+        "wait_op": 2
+      }
+    },
+    "natural3-end": {
+      "emulator_serial": "SRWFMODEXE",
+      "state_sha256": "5ba42012d3f36ce42ccb3e6c282e1122b1922ce15149c74b4e8e38e7d27915ec",
+      "core_sha256": "6a9bfeeb00ba1b398c45694028b723669577c52bdfe09ef43bb5ae3107b9b31d",
+      "all_code_matches": true,
+      "diagnostics": {
+        "music": {
+          "ticks": 11978,
+          "source_steps": 94163,
+          "at_sample": 8803830,
+          "source_fraction": 2760,
+          "event_budget": 64,
+          "record": 33,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 1,
+          "busy": 0,
+          "fault": 0
+        },
+        "spu_active_voices": 18,
+        "routes_ready": 1,
+        "trial_fault": 0,
+        "active_owner": 0,
+        "active_vab": 1,
+        "main": [
+          10478,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3
+        ],
+        "ticks": [
+          11978,
+          11978,
+          50
+        ],
+        "clock": {
+          "card_gate": [
+            11350,
+            74
+          ],
+          "song_ticks": [
+            44187,
+            0,
+            50,
+            6
+          ],
+          "main_yield": [
+            11286,
+            346,
+            4,
+            0,
+            12145
+          ]
+        },
+        "prologue": {
+          "callback_visits": 8416,
+          "extra_updates": 5029
+        },
+        "blocking_io": {
+          "movie": 0,
+          "save": 0,
+          "directory": 1,
+          "pause": 3,
+          "resume": 3,
+          "error": 0,
+          "discarded": 2,
+          "active": 0,
+          "lease": 0,
+          "generation": 4
+        }
+      },
+      "setmem8_published": true,
+      "audio_adapter_hooks_enabled": true,
+      "custom_bgm_assets_enabled": true,
+      "limits": [
+        "Single authenticated state; compare intervals to establish acceleration and music clock behavior."
+      ],
+      "vblank": 12145,
+      "vm_operand": "0x80012b34",
+      "held": 8,
+      "pressed": 0,
+      "local_vm": {
+        "state": "0x80166db4",
+        "threads": 8,
+        "signal": 1,
+        "wait_pc": "0x8016a651",
+        "wait_op": 2
+      }
+    },
+    "after3-end": {
+      "emulator_serial": "SRWFMODEXE",
+      "state_sha256": "51b8a5be18ac969cbec816273b0ce44eaba3c3df6e5530db244a2f1c368fbaa7",
+      "core_sha256": "6a9bfeeb00ba1b398c45694028b723669577c52bdfe09ef43bb5ae3107b9b31d",
+      "all_code_matches": true,
+      "diagnostics": {
+        "music": {
+          "ticks": 12233,
+          "source_steps": 96293,
+          "at_sample": 8991255,
+          "source_fraction": 1860,
+          "event_budget": 64,
+          "record": 33,
+          "quality": 7,
+          "initialized": 1,
+          "bound": 1,
+          "busy": 0,
+          "fault": 0
+        },
+        "spu_active_voices": 17,
+        "routes_ready": 1,
+        "trial_fault": 0,
+        "active_owner": 0,
+        "active_vab": 1,
+        "main": [
+          10721,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3
+        ],
+        "ticks": [
+          12233,
+          12233,
+          50
+        ],
+        "clock": {
+          "card_gate": [
+            11605,
+            74
+          ],
+          "song_ticks": [
+            45183,
+            0,
+            50,
+            6
+          ],
+          "main_yield": [
+            11541,
+            354,
+            4,
+            0,
+            12400
+          ]
+        },
+        "prologue": {
+          "callback_visits": 8416,
+          "extra_updates": 5029
+        },
+        "blocking_io": {
+          "movie": 0,
+          "save": 0,
+          "directory": 1,
+          "pause": 3,
+          "resume": 3,
+          "error": 0,
+          "discarded": 2,
+          "active": 0,
+          "lease": 0,
+          "generation": 4
+        }
+      },
+      "setmem8_published": true,
+      "audio_adapter_hooks_enabled": true,
+      "custom_bgm_assets_enabled": true,
+      "limits": [
+        "Single authenticated state; compare intervals to establish acceleration and music clock behavior."
+      ],
+      "vblank": 12400,
+      "vm_operand": "0x80012b34",
+      "held": 8,
+      "pressed": 0,
+      "local_vm": {
+        "state": "0x80166db4",
+        "threads": 8,
+        "signal": 1,
+        "wait_pc": "0x8016a651",
+        "wait_op": 2
+      }
+    }
+  },
+  "intervals": [
+    {
+      "start": "normal-a",
+      "end": "normal-b",
+      "vblank": 300,
+      "callbacks": 300,
+      "extra_updates": 0,
+      "music_ticks": 300
+    },
+    {
+      "start": "held-a",
+      "end": "held-b",
+      "vblank": 240,
+      "callbacks": 238,
+      "extra_updates": 1190,
+      "music_ticks": 240
+    },
+    {
+      "start": "release3-a",
+      "end": "release3-b",
+      "vblank": 256,
+      "callbacks": 255,
+      "extra_updates": 0,
+      "music_ticks": 256
+    },
+    {
+      "start": "natural3-end",
+      "end": "after3-end",
+      "vblank": 255,
+      "callbacks": 0,
+      "extra_updates": 0,
+      "music_ticks": 255
+    }
+  ],
+  "observations": [
+    "R1 held: six local updates per callback, BGM tick follows VBlank.",
+    "Release: no extra updates.",
+    "Natural end reaches protagonist settings; held R1 does not accelerate subsequent scene."
+  ],
+  "limits": [
+    "Runtime records before separate boot-name change; final distinct serial requires cold-boot confirmation.",
+    "release2/natural-end/after-end captures excluded: emulator failed to reopen retired cue and harness copied stale state. Harness now rejects stale F2 captures."
+  ]
+}

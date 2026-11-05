@@ -8,7 +8,9 @@ for k in ('workspace','private'):p.add_argument('--'+k,type=Path,required=True)
 p.add_argument("--archive",type=Path)
 p.add_argument("--boot-name",default="boot01")
 p.add_argument("--media-name",default="media-boot01")
+p.add_argument("--legacy-shared-serial",action="store_true",help="reproduce historical media only; default gives Final its own boot identity")
 a=p.parse_args()
+boot_name=b'SRWFMOD.EXE' if a.legacy_shared_serial else b'SRWFFMOD.EXE'
 sys.path.insert(0,str(a.workspace/'srwf-code-recovery/tools'));import xa_sector as xa
 from psf_trial_media import records,new_record,bi,both
 b=a.private
@@ -26,13 +28,13 @@ with (b/'input/ps.bin').open('rb')as f,mmap.mmap(f.fileno(),0,access=mmap.ACCESS
  root=xa.validate_sector(raw[22*2352:23*2352],22);rs,_=records(root);changed=[];cnf_lba=None
  for _,r,name in rs:
   r=bytearray(r)
-  if name==b'SYSTEM.CNF;1':cnf_lba=both(r,2);cnf=bytes(xa.validate_sector(raw[cnf_lba*2352:(cnf_lba+1)*2352],cnf_lba)[:both(r,10)]).replace(b'SLPS_019.24',b'SRWFMOD.EXE');r[10:18]=bi(len(cnf))
+  if name==b'SYSTEM.CNF;1':cnf_lba=both(r,2);cnf=bytes(xa.validate_sector(raw[cnf_lba*2352:(cnf_lba+1)*2352],cnf_lba)[:both(r,10)]).replace(b'SLPS_019.24',boot_name);r[10:18]=bi(len(cnf))
   if name==b'NULL.DA;1':assert both(r,2)==223650;r[2:10]=bi(223650+n)
   elif name not in (b'\0',b'\1'):assert both(r,2)+(both(r,10)+2047)//2048<=cut
   if name==b'F_BGM.BIN;1' and archive is not None:r[2:10]=bi(bgm_lba);r[10:18]=bi(len(archive))
   changed.append(bytes(r))
  template=next(r for _,r,name in rs if name==b'SLPS_019.24;1')
- changed += [new_record(template,b'FCORE.BIN;1',core_lba,len(core)),new_record(template,b'SRWFMOD.EXE;1',wrap_lba,len(wrapper))]
+ changed += [new_record(template,b'FCORE.BIN;1',core_lba,len(core)),new_record(template,boot_name+b';1',wrap_lba,len(wrapper))]
  newroot=b''.join(changed);assert len(newroot)<=2048
  def sector(lba,data,sub=8):
   s=bytearray(2352);s[:12]=xa.SYNC;s[12:15]=xa.address(lba);s[15]=2;s[16:20]=s[20:24]=bytes([0,0,sub,0]);s[24:2072]=data.ljust(2048,b'\0');return xa.regenerated(s)
@@ -54,5 +56,5 @@ with (b/'input/ps.bin').open('rb')as f,mmap.mmap(f.fileno(),0,access=mmap.ACCESS
     lba=start+i;actual=xa.validate_sector(check[lba*2352:(lba+1)*2352],lba)
     assert actual==data[i*2048:(i+1)*2048].ljust(2048,b'\0')
   h=hashlib.sha256(check).hexdigest()
- (out/'build.json').write_text(json.dumps(dict(raw_sha256=h,original_sha256=hashlib.sha256(raw).hexdigest(),inserted_sectors=n,original_data_sectors_unchanged_except=sorted(patches),cdda_bytes_preserved=True,audio_adapter_hooks=json.loads((boot/"build.json").read_text()).get("audio_adapter_hooks_enabled",False),custom_bgm_assets=archive is not None),indent=2))
+ (out/'build.json').write_text(json.dumps(dict(boot_exe_name=boot_name.decode(),expected_emulator_serial=boot_name.decode().replace('.',''),raw_sha256=h,original_sha256=hashlib.sha256(raw).hexdigest(),inserted_sectors=n,original_data_sectors_unchanged_except=sorted(patches),cdda_bytes_preserved=True,audio_adapter_hooks=json.loads((boot/"build.json").read_text()).get("audio_adapter_hooks_enabled",False),custom_bgm_assets=archive is not None),indent=2))
  print(h,n)

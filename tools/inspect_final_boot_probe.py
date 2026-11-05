@@ -33,5 +33,5 @@ def main():
  if 'f_prologue' in m['symbols']:diagnostics['prologue']=dict(zip(('callback_visits','extra_updates'),values('f_prologue',2)))
  if 'final_io' in m['symbols']:
   diagnostics['blocking_io']=dict(zip('movie save directory pause resume error discarded active lease generation'.split(),values('final_io',10)))
- a.out.write_text(json.dumps(dict(state_sha256=hashlib.sha256(raw).hexdigest(),core_sha256=m['core_sha256'],all_code_matches=True,diagnostics=diagnostics,setmem8_published=True,audio_adapter_hooks_enabled=m.get("audio_adapter_hooks_enabled",False),custom_bgm_assets_enabled=m.get("custom_bgm_assets_enabled",False),limits=['Boot loader success does not establish custom playback or battle skip.']),indent=2)+'\n')
+ a.out.write_text(json.dumps(dict(emulator_serial=raw[136:168].split(b'\0',1)[0].decode('ascii'),state_sha256=hashlib.sha256(raw).hexdigest(),core_sha256=m['core_sha256'],all_code_matches=True,diagnostics=diagnostics,setmem8_published=True,audio_adapter_hooks_enabled=m.get("audio_adapter_hooks_enabled",False),custom_bgm_assets_enabled=m.get("custom_bgm_assets_enabled",False),limits=['Boot loader success does not establish custom playback or battle skip.']),indent=2)+'\n')
 if __name__=='__main__':main()
