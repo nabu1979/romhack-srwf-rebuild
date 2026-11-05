@@ -154,3 +154,12 @@ builderの`--clock`は3つの内部呼出しをソース上で接続し、VSync�
 
 
 Final固有のMAP script/metadataを使用して、ダメージ数字とHPバーを接続した。1009ダメージと反撃1380ダメージの数字・HPバーを画面で確認し、計算結果に対応するHP（敵5191、味方285）を反映した。表示callback/queueは終了時に0へ戻り、display faultは0。最初の1009ダメージ＋反撃MISSの試験では通常再生対照との全4 snapshotも一致した。一方、MISSの細い字形は崩れて見えるため、その描画確認を続ける。[表示試験](../manifests/final-display-runtime-20261105.json)。通常起動への統合前のprivate診断であり、配布版ではない。
+
+
+## 2026-11-05：表示順修正と統合起動データ
+
+MISSのUVに白／黒の必要なtexelがあることと実際のGPU packetを確認した結果、native OTがpacketを先頭へ挿入するため描画順が生成順と逆になることが原因だった。影を先に生成するとGPUでは本文の後に影を描き、細線を消していた。Final adaptationだけを本文→影の生成順へ変更した（F完成版は変更しない）。同じMISS取得stateの46 descriptorの順番だけを入れ替えた描画fixtureで、正常なMISSを確認。これは表示順だけの比較であり、新コードを通常起動した証明とは区別する。実際の生成C関数をhostで実行する`test_final_miss_descriptors.py`も追加し、reverse OTの描画順を検査。修正前を拒否し、修正後をUBSanで通過した。
+
+resident builder／hook plannerに明示的な`--battle-skip`を追加。認証したprivate componentのsourceとMAP assetをresident内へリンクし、player/enemy/condition/calculation/commitの5 VM table slotだけを原命令照合後に接続する。MAP scriptとmetadataはsymbol参照となり、診断用8071xxxxの固定領域には依存しない。62曲＋clock/IO＋portrait＋skip/displayのresident10／boot10を生成し、BSS末尾805f2630（80600000上限まで55,760byte）で収まった。loaderは合計54 hookに境界検査を拡張し、CDDA／元データ保持と追加sectorの再読戻しを照合した。[統合識別とMISS修正記録](../manifests/final-combined-build-20261105.json)。通常起動試験を続けており、配布版にはしていない。
+
+再現は既存62曲assetsとportrait/IOの手順に続け、`prepare_final_display_probe.py`でFinal原EXE・MAP_EFF・認証済みprompt stateからprivate componentを生成し、resident builderへ`--battle-skip PRIVATE_COMPONENT`、plannerへ`--battle-skip`を指定する。boot builder、media assemblerは既存と同じ。`inspect_final_skip_state.py --boot BOOT_DIRECTORY`で統合コードとhookを認証してからreceiptを読める。原媒体・state・抽出MAP・metadataは引き続き非公開。

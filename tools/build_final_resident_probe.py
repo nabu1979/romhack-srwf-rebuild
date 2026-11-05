@@ -12,8 +12,9 @@ def main():
     p.add_argument("--assets",type=Path,help="validated private Final descriptor overlay")
     p.add_argument("--blocking-io",action="store_true",help="Final movie/card suspension; requires --clock")
     p.add_argument("--portrait",action="store_true",help="Final dialogue portrait reuse guard; requires --clock")
+    p.add_argument("--battle-skip",type=Path,help="authenticated private Final display component and assets")
     a=p.parse_args()
-    if (a.blocking_io or a.portrait) and not a.clock:raise ValueError("blocking IO requires clock")
+    if (a.blocking_io or a.portrait or a.battle_skip) and not a.clock:raise ValueError("blocking IO requires clock")
     meta=json.loads((a.baseline/'build.json').read_text());binding=json.loads(a.bindings.read_text())
     if a.out.exists() or 'private' not in a.out.parts:raise ValueError('fresh private output')
     exe=a.exe.read_bytes()
@@ -83,6 +84,23 @@ def main():
         sources=[clock_source,repo/'driver/rebuild/song_clock.c',generated]
         if a.blocking_io:sources.append(repo/'driver/final/blocking_io.c')
         if a.portrait:sources.append(repo/'driver/final/portrait.c')
+        if a.battle_skip:
+            sm=json.loads((a.battle_skip/'report.json').read_text())
+            if sm['final_sha256']!=hashlib.sha256(exe).hexdigest() or not sm['host_tests_passed'] or not sm.get('display'):raise ValueError('Final skip component')
+            for name,key in [('f_skip_probe.c','source_sha256'),('f_skip_display.c','display_source_sha256')]:
+                content=(a.battle_skip/name).read_bytes()
+                if hashlib.sha256(content).hexdigest()!=sm[key]:raise ValueError('skip source identity')
+                (a.out/name).write_bytes(content)
+            source=a.out/'battle_skip.c'
+            source.write_text('extern const unsigned char final_map_script[],final_map_meta[];\n#define F_SKIP_DISPLAY\n#define F_DISPLAY_PACKETS\n#define MAP_SCRIPT ((unsigned int)final_map_script)\n#define MAP_META ((unsigned int)final_map_meta)\n#include "f_skip_probe.c"\n')
+            sources.append(source)
+            assembly=['.section .rodata', '.balign 4']
+            for asset,label in zip(sm['assets'],('final_map_script','final_map_meta')):
+                content=(a.battle_skip/asset['file']).read_bytes()
+                if hashlib.sha256(content).hexdigest()!=asset['sha256']:raise ValueError('skip asset identity')
+                dest=a.out/asset['file'];dest.write_bytes(content)
+                assembly.extend(['.globl '+label,label+':','.incbin "'+str(dest.resolve())+'"','.balign 4'])
+            asset_source=a.out/'battle_assets.S';asset_source.write_text('\n'.join(assembly)+'\n');sources.append(asset_source)
         clock_flags=[x for x in FLAGS if not x.startswith('-mcpu=')]+['-mcpu=mips1+noabicalls']
         for src in sources:
             obj=a.out/(src.stem+'.clock.o')
@@ -95,5 +113,5 @@ def main():
     ld=a.out/'resident.ld';ld.write_bytes((a.baseline/'resident.ld').read_bytes());elf=a.out/'resident.elf'
     subprocess.run([str(a.zig),'cc','-target','mipsel-freestanding','-mcpu=mips1','-msoft-float','-nostdlib','-Wl,--no-gc-sections','-Wl,-e,srwf_psf_init','-Wl,-T,'+str(ld),*map(str,objects),'-o',str(elf)],check=True,env=env)
     if subprocess.check_output(['nm','-u',str(elf)]).strip():raise ValueError('undefined symbols')
-    (a.out/'report.json').write_text(json.dumps(dict(elf_sha256=hashlib.sha256(elf.read_bytes()).hexdigest(),sources=rows,linked=True,final_clock=a.clock,final_blocking_io=a.blocking_io,final_portrait=a.portrait,descriptor_count=am["total_records"] if a.assets else 56,runtime_validated=False,media_emitted=False,limits=['Component link only; validate the matching media at runtime.','Battle skip is not integrated; movie/save runtime acceptance remains open.']+(['Final extra banks not linked yet.'] if not a.assets else ['Record62 uses an approximate bus4/EON policy.' if am['total_records']==62 else 'Record62 remains excluded.'])),indent=2)+'\n')
+    (a.out/'report.json').write_text(json.dumps(dict(elf_sha256=hashlib.sha256(elf.read_bytes()).hexdigest(),sources=rows,linked=True,final_clock=a.clock,final_blocking_io=a.blocking_io,final_portrait=a.portrait,final_battle_skip=bool(a.battle_skip),battle_skip_component=sm if a.battle_skip else None,descriptor_count=am["total_records"] if a.assets else 56,runtime_validated=False,media_emitted=False,limits=['Component link only; validate the matching media at runtime.','Combined cold-boot runtime acceptance remains open.']+(['Final extra banks not linked yet.'] if not a.assets else ['Record62 uses an approximate bus4/EON policy.' if am['total_records']==62 else 'Record62 remains excluded.'])),indent=2)+'\n')
 if __name__=='__main__':main()

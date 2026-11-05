@@ -36,7 +36,13 @@ def main():
     source=(repo/'driver/skip/f_skip_display.c').read_text()
     source=re.sub(r'0x[0-9a-fA-F]{8}',lambda m:hex(mapping.get(int(m[0],16),int(m[0],16))),source)
     for old,new in [('0x12ba','0x12dc'),('0x1370','0x1392'),('0x1521','0x1553'),('0x15c3','0x15f5')]:source=source.replace(old,new)
+    # Native OT insertion prepends packets: emit foreground first so the GPU
+    # draws the offset shadow before the foreground. The opposite order erases
+    # one-pixel strokes of MISS even with correct atlas UV/CLUT values.
+    if source.count('pass?230:231')!=1 or source.count('-(1-pass)')!=2:raise ValueError('MISS draw order preimage')
+    source=source.replace('pass?230:231','pass?231:230').replace('-(1-pass)','-pass')
     (a.out/'f_skip_display.c').write_text(source)
+    subprocess.run([sys.executable,str(repo/'tools/test_final_miss_descriptors.py'),'--source',str(a.out/'f_skip_display.c')],check=True)
     # Cache layout is a diagnostic candidate. Its actual digits and palette
     # must be checked on screen before any release acceptance.
     marker=b'\x08\0\0\0GPU-VRAM'

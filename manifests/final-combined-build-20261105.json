@@ -1,0 +1,54 @@
+{
+  "media": {
+    "raw_sha256": "614c2aac74e5ca7ef74fb5a028ad9bf08eac92e96523c8dba0196a8ffb69a596",
+    "original_sha256": "1bc6719328bee1e60b0b477edf6535a6a936e068ebb0007f90f21b4c64057a3e",
+    "inserted_sectors": 6956,
+    "original_data_sectors_unchanged_except": [
+      16,
+      22,
+      19656
+    ],
+    "cdda_bytes_preserved": true,
+    "audio_adapter_hooks": true,
+    "custom_bgm_assets": true
+  },
+  "core_sha256": "02d10af2e1b0ca25e6a50edc46f98ac0825a491b8bf55b421f71f5b640420eb5",
+  "wrapper_sha256": "12bf2a2927b8f6e7390fe5a11e59551b5c0de0d658ffedcf819465a7df0f1844",
+  "resident_elf_sha256": "c19fd786cb02c6ac687ec19593dbe7396ed32617e58d25e5dbef92c0e3243cc7",
+  "descriptor_count": 62,
+  "native_hook_count": 54,
+  "bss_end": "0x805f2630",
+  "expansion_limit": "0x80600000",
+  "unused_bytes": 55760,
+  "flags": {
+    "final_clock": true,
+    "final_blocking_io": true,
+    "final_portrait": true,
+    "final_battle_skip": true
+  },
+  "skip_sources": {
+    "final_sha256": "94eda13d943f476e7c547571579f3f52b5b6df6177ad0f38621b54f4e03782fc",
+    "source_sha256": "1e5f58525fe71db1333dcbb4c2224bc2b69c402a80b4f76f2c95e38431c1a196",
+    "elf_sha256": "d3acb87e8b37ed87484f9e6c572f76902af52ff39926b56d4a0a4616ad273916",
+    "display_source_sha256": "c0c88693303e1e8d251bb36776b3eea5b78f646359ac34343dc7d2208764d856",
+    "metadata_state_sha256": "238107085a5b71ab6170c2ed7cb95291e40de0dcb47d9aa6f0b784db98515d29"
+  },
+  "miss_order": {
+    "cause": "Native OT prepends packets; previous shadow descriptors execute after foreground and erase strokes.",
+    "fix": "Emit foreground descriptors first, shadow second; GPU draws shadow then foreground.",
+    "host_regression": "Actual generated descriptor writer, UBSan, reverse packet raster: corrected source passes and old source rejected.",
+    "render_fixture": {
+      "source_sha256": "c655a565793b82e34e6bb62311cd5a8ee516fd7508d87b04e6d0424fa71a4d60",
+      "output_sha256": "211eaccce0c09feb9f94fa2fb342bbadd912839695a11552d3a3ca8e1cc40e98",
+      "change": "Swap 23 shadow and 23 foreground descriptors, retaining termination on final descriptor only. No game results or code modified; render-only fixture."
+    },
+    "render_capture_sha256": "88bf466118e11c696d73bcefb6cd404bc15ef2e16016703ff7fdb0066914a357",
+    "visual_result": "MISS readable after descriptor order swap in the same captured miss event.",
+    "limit": "The visual fixture changes only descriptor ordering, not installed code. Combined cold-boot code path remains to be tested."
+  },
+  "limits": [
+    "Combined build, not yet a released CHD.",
+    "Cold-boot/card-load and combined battle acceptance in progress.",
+    "Enemy turn, stationary and lethal battle paths remain unverified."
+  ]
+}
