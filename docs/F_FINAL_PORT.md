@@ -166,3 +166,12 @@ resident builder／hook plannerに明示的な`--battle-skip`を追加。認証�
 
 
 統合boot10を通常DuckStation（8MiB、CPU100%）でcold bootし、カードデータ01（第33話クリア）から第34話へ進めた。起動コード・54 hook・BGM index・MAP script/metadataの一致を確認。会話の顔と文字も正常。移動後の□攻撃から敵ターンの□反撃まで4戦連続で、accepted/bypassed/calculation/commitが各4となった。非致死、敵攻撃MISS、味方撃墜を含む。撃墜時は原版の台詞を待ってからHP0を反映し、次の確認画面へ進んだ。表示callback/queue残留とdisplay faultは0。音声fault/trial_faultも0。[通常起動からの統合実行記録](../manifests/final-combined-runtime-20261105.json)。停止状態への部品注入による試験とは区別し、全マップ／特殊武器の保証とはしない。
+
+
+## 試験版 SRWFF_SS_BATTLE_SKIP01_TRIAL01
+
+[Driveフォルダー](https://drive.google.com/drive/folders/17l_xA6Am3kmicQKY81EUyo6cmTxwUwXj)へCHD入りZIPを4分割して配置。接続ツールの100MiB上限で単一ZIPは拒否されたため、90MiB単位の`.zip.001`〜`.zip.004`を使用する。4個を同じフォルダーへ保存し、`.zip.001`から展開する。先頭名が`.zip.001.zip`になった場合は末尾の余分な`.zip`を除く。同梱READMEに操作・設定・未確認項目を記載。
+
+CHD内部checksum、再展開したrawの全byte一致、ZIP内CRCとCHD hash、分割結合時のZIP hashを確認。[配布識別](../manifests/final-battle-skip01-trial01-drive.json)。起動時の整合性検査に約1分以上かかる。全曲聴感・未移動攻撃・特殊武器・動画終了・全マップ確認は残る。62枠外の14 native cueを未使用とは断定せず、使用箇所とSS対応の調査を継続する。特にarchive68はFのタイトルファンファーレとbyte一致するが、この試験版は原版のまま。
+
+Driveから4分割すべてを再取得し、各byte数とSHA-256がローカルと一致した。単一ZIPへの結合hashと展開CHD hashの検証も完了。アップロード完了だけで配布確認とはせず、再取得一致を配布manifestへ記録した。

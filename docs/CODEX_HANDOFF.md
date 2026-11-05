@@ -1,10 +1,10 @@
 # Codex 引継ぎ：F SS版BGM移植・Preview08
 
-**完結編の最新進捗（2026-11-05）：** 62曲descriptorを生成し、追加6曲の譜面進行・SPU発音と切替を確認。動画・保存境界を移植しhost試験を通過。戦闘スキップはVM対応を特定、実装と実戦検証は残る。まだ配布版ではない。[記録](F_FINAL_PORT.md)。
+**完結編の最新進捗（2026-11-05）：** 62曲＋戦闘スキップを統合した試験版SRWFF_SS_BATTLE_SKIP01_TRIAL01をDriveへ配置。通常起動→カード読込み→会話→連続5戦（味方攻撃・敵反撃・MISS・味方撃墜台詞）を確認。計算／反映各5、表示fault0。[実行記録](F_FINAL_PORT.md)／[配布・hash](../manifests/final-battle-skip01-trial01-drive.json)。
 
 **2026-11-03：本人指示でFはいったん完成。次の対象はPS版F完結編のSS版BGM移植と戦闘スキップ。** Fの基準は `7fe0f91`／MOVIE_SAVE01_TRIAL01。同じrepoで完結編の媒体・実装・配布を分ける。[完結編の進捗](F_FINAL_PORT.md)。以下の「F完結編は後段／対象外」は過去の方針。
 
-完結編は通常起動と最初のSS曲（No.1「時を越えて」）の再生まで進行。配布版・戦闘スキップは未完成。[接続・実行記録](F_FINAL_PORT.md#通常起動と最初のss曲の実行)。
+完結編の現行private生成物はresident10／boot10、display04。通常起動媒体rawのSHAは614c2aac74e5ca7ef74fb5a028ad9bf08eac92e96523c8dba0196a8ffb69a596。rawと単独CHDは容量節約のため検証済みZIPへ集約しており、必要ならZIPまたは原本＋boot10から再生成する。旧診断stateを別resident世代と混ぜない。残件は未移動攻撃／特殊武器／動画終了、全曲聴感、62枠外の14 native cueの用途調査。archive68はFのタイトルファンファーレとbyte一致するが、本試験版では原版を維持。F完成版は変更しない。
 
 **現在の入口：2026-11-02 [MOVIE_SAVE01_TRIAL01](F_MOVIE_SAVE_20261102.md)**。SAVE_CLOCK01を基準に動画adapterとカード無音化を追加。動画再生中の独自演奏を休止。カード保存中は最後の音を残さず停止し、後で通常速度に復帰。連続再生ではなく本人指定の代替策。[配布](../manifests/movie-save01-trial01-drive.json)／[実測](../manifests/movie-save01-runtime-20261102.json)。旧ステートは使わず通常起動する。本人は動画とセーブの改善を確認した（2026-11-03）。動画終端の隣接音声についての個別評価は未報告。
 

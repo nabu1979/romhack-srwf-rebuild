@@ -1,0 +1,76 @@
+{
+  "version": "SRWFF_SS_BATTLE_SKIP01_TRIAL01",
+  "chd_bytes": 348874838,
+  "chd_sha256": "18afea0db540c418b322e6dd9df2d499e03a6b5abe7d8772c260ae9920fc7305",
+  "zip_bytes": 348877516,
+  "zip_sha256": "36efef1481a155ab1a7f463d4b75e660510899c426d5933223b6bb3c0c49e13f",
+  "zip_md5": "685a35b65fc58bf3d539b11016186630",
+  "zip_crc_checked": true,
+  "zip_chd_hash_checked": true,
+  "roundtrip": {
+    "raw_sha256": "614c2aac74e5ca7ef74fb5a028ad9bf08eac92e96523c8dba0196a8ffb69a596",
+    "bytes": 574137312,
+    "exact_source_match": true
+  },
+  "source_commit": "4394ef6f90c50b43fc7737e9dd627ac4e8398874",
+  "core_sha256": "02d10af2e1b0ca25e6a50edc46f98ac0825a491b8bf55b421f71f5b640420eb5",
+  "drive_folder_id": "17l_xA6Am3kmicQKY81EUyo6cmTxwUwXj",
+  "drive_folder_url": "https://drive.google.com/drive/folders/17l_xA6Am3kmicQKY81EUyo6cmTxwUwXj",
+  "upload_status": "complete_verified_readback",
+  "limits": [
+    "Trial release, not complete acceptance of all scenes/audio.",
+    "Cold boot integrity check takes approximately one minute or longer.",
+    "Stationary attacks, special weapons and movie completion remain unverified."
+  ],
+  "packaging": "byte-split ZIP, 90MiB parts, open .zip.001",
+  "parts": [
+    {
+      "name": "SRWFF_SS_BATTLE_SKIP01_TRIAL01.zip.001",
+      "bytes": 94371840,
+      "sha256": "8ff5bf1699978ddf3d80582ed71394a7988f9ee288b68d6d33074ba72c73999a",
+      "md5": "796969476f5a7a8bbb99cae28d33f71f",
+      "drive_id": "1yhP3u3jMcsJhQe2bzG7XiF8piKhFo63_",
+      "drive_url": "https://drive.google.com/file/d/1yhP3u3jMcsJhQe2bzG7XiF8piKhFo63_/view?usp=drivesdk",
+      "drive_readback_sha256": "8ff5bf1699978ddf3d80582ed71394a7988f9ee288b68d6d33074ba72c73999a",
+      "drive_readback_bytes": 94371840,
+      "drive_readback_matches": true
+    },
+    {
+      "name": "SRWFF_SS_BATTLE_SKIP01_TRIAL01.zip.002",
+      "bytes": 94371840,
+      "sha256": "dd8f9b2996287f61d8f8cff6ebb6db6e94e2324494a030a4450bfcc7fbc8a6f8",
+      "md5": "1d0d5ff9215422bcabb1684d85f5bb62",
+      "drive_id": "1dXdzHoi_yzDTD5VCjLIJwYpZwlE-GUlc",
+      "drive_url": "https://drive.google.com/file/d/1dXdzHoi_yzDTD5VCjLIJwYpZwlE-GUlc/view?usp=drivesdk",
+      "drive_readback_sha256": "dd8f9b2996287f61d8f8cff6ebb6db6e94e2324494a030a4450bfcc7fbc8a6f8",
+      "drive_readback_bytes": 94371840,
+      "drive_readback_matches": true
+    },
+    {
+      "name": "SRWFF_SS_BATTLE_SKIP01_TRIAL01.zip.003",
+      "bytes": 94371840,
+      "sha256": "1cc91c8d628372da31d1ef14fe9a5d68b512fac6b7bcf4f1e5ebaad8278a7e70",
+      "md5": "5974d309288f45353c90160ea388c0bc",
+      "drive_id": "1hHx1iYAnVlXwKK0n-Th-W22PvrnAb55k",
+      "drive_url": "https://drive.google.com/file/d/1hHx1iYAnVlXwKK0n-Th-W22PvrnAb55k/view?usp=drivesdk",
+      "drive_readback_sha256": "1cc91c8d628372da31d1ef14fe9a5d68b512fac6b7bcf4f1e5ebaad8278a7e70",
+      "drive_readback_bytes": 94371840,
+      "drive_readback_matches": true
+    },
+    {
+      "name": "SRWFF_SS_BATTLE_SKIP01_TRIAL01.zip.004",
+      "bytes": 65761996,
+      "sha256": "ca106e177b632da2de6dac18a6b3e280c0836e62f21ceb1f0fe3caa17895244c",
+      "md5": "0fc0035d8ace8a59e6d4b273a7f6e1c2",
+      "drive_id": "1EVe3J1Q1OWfZv8pvhi-9B8qL2PEjhIOC",
+      "drive_url": "https://drive.google.com/file/d/1EVe3J1Q1OWfZv8pvhi-9B8qL2PEjhIOC/view?usp=drivesdk",
+      "drive_readback_sha256": "ca106e177b632da2de6dac18a6b3e280c0836e62f21ceb1f0fe3caa17895244c",
+      "drive_readback_bytes": 65761996,
+      "drive_readback_matches": true
+    }
+  ],
+  "parts_concatenation_matches_zip": true,
+  "single_zip_upload_rejected": "Connector HTTP 413 before action invocation: 100MiB file limit. No full ZIP uploaded.",
+  "readme_drive_id": "1ymIIVSzkCDQBO9qOgqBHqZ2FzMSPNlBx",
+  "validation_commit": "1bb6be3706f14d27a379069009760a5d5921480c"
+}
