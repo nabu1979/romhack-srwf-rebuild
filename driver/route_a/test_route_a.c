@@ -44,6 +44,7 @@ int main(void)
         src_r[i * 16 + 1] = 0;
     }
     /* intro 32 blocks, loop 64 blocks, total 96. */
+    memset(&track, 0, sizeof track);
     track.left = src_l; track.right = src_r;
     track.intro_blocks = 32; track.total_blocks = 96; track.pitch = 0x1000;
 

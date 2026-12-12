@@ -62,8 +62,19 @@ static int fill_slot(struct sra_player *p, uint32_t slot)
             uint32_t pos = slot * p->slot_blocks + j;
             uint8_t *dst = scratch + j * BLOCK_BYTES;
             if (block_available(p, abs_block)) {
-                bytes_copy(dst, src + src_index(p, abs_block) * BLOCK_BYTES,
-                           BLOCK_BYTES);
+                uint32_t idx = src_index(p, abs_block);
+                const uint8_t *block;
+                if (p->track.layout == 1) {
+                    /* Interleaved slot pairs: slot s holds L then R. */
+                    uint32_t s = idx / p->slot_blocks;
+                    uint32_t within = idx % p->slot_blocks;
+                    block = p->track.left +
+                        ((s * 2u + ch) * p->slot_blocks + within) *
+                            BLOCK_BYTES;
+                } else {
+                    block = src + idx * BLOCK_BYTES;
+                }
+                bytes_copy(dst, block, BLOCK_BYTES);
             } else {
                 bytes_copy(dst, SILENCE, BLOCK_BYTES);
                 underran = 1;
@@ -120,7 +131,8 @@ int sra_start(struct sra_player *p, const struct sra_track *track,
 {
     uint32_t slot, nslots;
     if (!p || !track || !generation || !valid_config(p) ||
-        !track->left || !track->right || !io.spu_write || !io.key_on ||
+        !track->left || (track->layout == 0 && !track->right) ||
+        track->layout > 1 || !io.spu_write || !io.key_on ||
         !io.key_off || !io.set_volume ||
         track->total_blocks <= track->intro_blocks ||
         loaded_blocks > track->total_blocks ||

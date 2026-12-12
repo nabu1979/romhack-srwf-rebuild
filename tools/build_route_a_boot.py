@@ -37,6 +37,9 @@ HOOKS = [
     (0x80058dc8, 0x27bdffc0, "ra_directory_silent", "jump"),
     (0x80058dcc, 0x00803021, None, "zero"),
     (0x8012a484, 0x8006d460, "ra_save_silent", "pointer"),
+    # PoC-B: synchronous CD read entry (addiu $sp,$sp,-0x28);
+    # veneer waits for a resident chunk, replays it, jumps back.
+    (0x8005a6ac, 0x27bdffd8, "ra_sync_read", "jump"),
 ]
 EXE_SHA = "94eda13d943f476e7c547571579f3f52b5b6df6177ad0f38621b54f4e03782fc"
 

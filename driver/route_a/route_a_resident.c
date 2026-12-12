@@ -47,6 +47,8 @@
 #include "srwf_route_a.h"
 #include "route_a_spu.h"
 #include "route_a_cue.h"
+#include "route_a_cd.h"
+#include "route_a_cd_hw.h"
 #include "route_a_config.h"
 
 #ifndef RA_SS_DEFAULT
@@ -98,9 +100,14 @@ enum {
      * latches it against loop-start updates until key-on). */
     D_SCHED_TICKS, D_SCHED_SLOTS, D_LSAX_RAW, D_LSAX_CHANGES,
     /* TRIAL06: SPU IRQ slot feedback. */
-    D_IRQ_HITS, D_IRQ_FALLBACKS, D_IRQ_PENDING, D_IRQ_NEXT_SLOT
+    D_IRQ_HITS, D_IRQ_FALLBACKS, D_IRQ_PENDING, D_IRQ_NEXT_SLOT,
+    /* PoC-B: disc-stream loader and CD queue arbitration. */
+    D_CD_STATE, D_CD_SLOTS_LOADED, D_CD_CHUNKS, D_CD_YIELDS,
+    D_CD_ERRORS, D_CD_HEAD_TICKS, D_CD_PENDING_TRACK,
+    D_CD_FALLBACKS, D_SYNC_WAITS, D_SYNC_TIMEOUTS, D_NAME_INJECT,
+    D_CD_QUEUE
 };
-volatile uint32_t route_a_diag[48];
+volatile uint32_t route_a_diag[64];
 
 /* Global original/SS toggle: 1 = SS stream for target cues,
  * 0 = everything native.  Non-static so a future UI hook (and an
@@ -223,6 +230,17 @@ static uint32_t irq_hits_track;
 static uint32_t saved_irqa;
 static int irqa_saved;
 static volatile int busy;
+/* PoC-B pending stream start: Play registers the request, the
+ * tick drives the CD loader, playback keys on at head arrival.
+ * pending_track -1 = none; started tracks keep pending fields
+ * for error fallback until stopped. */
+static struct ra_cd_loader cd_loader;
+static int pending_track = -1;
+static int pending_owner = -1;
+static int pending_mode, pending_loops;
+static int pending_started;
+static uint32_t pending_tick;
+static int loader_wanted; /* begin once loader settles to idle */
 
 static uint32_t rd32(uint32_t addr) { return *(volatile uint32_t *)addr; }
 static uint16_t rd16(uint32_t addr) { return *(volatile uint16_t *)addr; }
@@ -445,6 +463,7 @@ static int parse_ras(const struct ra_track_cfg *cfg, struct sra_track *track)
     if (h->channel_bytes != h->total_blocks * 16u ||
         cfg->payload_bytes != 64u + 2u * h->channel_bytes)
         return -1;
+    track->layout = 0;
     track->left = base + 64u;
     track->right = base + 64u + h->channel_bytes;
     track->intro_blocks = h->intro_blocks;
@@ -482,6 +501,159 @@ static void apply_pause(void)
     }
 }
 
+
+/* --- PoC-B disc stream --- */
+static int ensure_ring(void)
+{
+    int addr;
+    if (ring_addr) return 0;
+    addr = ra_native_spu_malloc((int)(RA_RING_BLOCKS * 32u));
+    if (addr < 0x1010 || (addr & 15) ||
+        (uint32_t)addr + RA_RING_BLOCKS * 32u > 512u * 1024u) {
+        route_a_diag[D_MALLOC_FAILS]++;
+        return -1;
+    }
+    ring_addr = (uint32_t)addr;
+    route_a_diag[D_RING_ADDR] = ring_addr;
+    return 0;
+}
+
+static void read_master_volume(void)
+{
+    uint16_t vol_l = rd16(CONTROL + 0x144u);
+    uint16_t vol_r = rd16(CONTROL + 0x146u);
+    if (vol_l <= 127u) master_l = vol_l;
+    if (vol_r <= 127u) master_r = vol_r;
+    route_a_diag[D_MASTER_VOL] = master_l | (master_r << 8);
+}
+
+/* Key on a stream track whose cache holds loaded_blocks. */
+static int start_cached(int idx, int owner, uint32_t loaded_blocks)
+{
+    const struct ra_track_cfg *cfg = &ra_tracks[idx];
+    struct sra_track track;
+    track.layout = 1;
+    track.left = (const uint8_t *)RA_CACHE_BASE;
+    track.right = 0;
+    track.intro_blocks = cfg->intro_blocks;
+    track.total_blocks = cfg->total_blocks;
+    track.pitch = cfg->pitch;
+    assert_reservation();
+    if (!voices_latched || ensure_ring() != 0) return -1;
+    read_master_volume();
+    if (player.playing) stop_stream();
+    prefill_wait = 1;
+    if (sra_start(&player, &track, loaded_blocks, make_io(),
+                  &generation) != SRA_OK) {
+        prefill_wait = 0;
+        route_a_diag[D_FAULTS]++;
+        return -1;
+    }
+    prefill_wait = 0;
+    active_owner = owner;
+    active_track = idx;
+    route_a_diag[D_TARGET_PLAYS]++;
+    route_a_diag[D_ACTIVE_TRACK] = (uint32_t)idx;
+    route_a_diag[D_ACTIVE_OWNER] = (uint32_t)owner;
+    route_a_diag[D_GENERATION] = generation;
+    apply_pause();
+    return 0;
+}
+
+static void cancel_pending(void)
+{
+    pending_track = -1;
+    pending_owner = -1;
+    pending_started = 0;
+    loader_wanted = 0;
+    ra_cd_cancel(&cd_loader, ra_cd_hw_io());
+    route_a_diag[D_CD_PENDING_TRACK] = 0xffffffffu;
+}
+
+/* Loader failure.  This runs in tick context, where calling
+ * native Play is not known safe, so there is no automatic
+ * native fallback here: retry the load twice (queue starvation
+ * timeouts can clear), then give up silent with diag evidence.
+ * Re-selecting the cue retries from Play. */
+static unsigned pending_retries;
+static void stream_fallback(void)
+{
+    route_a_diag[D_CD_FALLBACKS]++;
+    if (!pending_started && pending_track >= 0 && pending_retries < 2u) {
+        pending_retries++;
+        loader_wanted = 1;
+        return;
+    }
+    if (player.playing) stop_stream();
+    cancel_pending();
+}
+
+static void drive_loader(void)
+{
+    unsigned ev;
+    if (io_depth > 0 || card_held) return; /* movie/card own CD */
+    if (loader_wanted &&
+        (cd_loader.state == RA_CD_IDLE ||
+         cd_loader.state == RA_CD_ERROR) &&
+        pending_track >= 0) {
+        const struct ra_track_cfg *cfg = &ra_tracks[pending_track];
+        ra_cd_hw_set_file(cfg->file_id);
+        /* file_lba 0: hw maps sector offsets by file ID. */
+        if (ra_cd_begin(&cd_loader, 0, cfg->file_sectors,
+                        cfg->total_blocks, RA_SLOT_BLOCKS,
+                        RA_HEAD_SLOTS, 1,
+                        (uint8_t *)RA_CACHE_BASE) != 0) {
+            route_a_diag[D_CD_ERRORS]++;
+            stream_fallback();
+            return;
+        }
+        loader_wanted = 0;
+        pending_tick = route_a_diag[D_TICKS];
+    }
+    ev = ra_cd_tick(&cd_loader, ra_cd_hw_io());
+    route_a_diag[D_CD_STATE] = (uint32_t)cd_loader.state;
+    route_a_diag[D_CD_SLOTS_LOADED] = cd_loader.slots_loaded;
+    route_a_diag[D_CD_CHUNKS] = cd_loader.chunks_issued;
+    route_a_diag[D_CD_YIELDS] = cd_loader.yields;
+    route_a_diag[D_CD_QUEUE] = ra_cd_hw_queue_state();
+    if (player.playing && active_track == pending_track &&
+        pending_started)
+        sra_set_loaded(&player, generation, ra_cd_loaded_blocks(&cd_loader));
+    if (ev & RA_CD_EV_HEAD) {
+        route_a_diag[D_CD_HEAD_TICKS] =
+            route_a_diag[D_TICKS] - pending_tick;
+        if (pending_track >= 0 && !pending_started) {
+            if (start_cached(pending_track, pending_owner,
+                             ra_cd_loaded_blocks(&cd_loader)) == 0) {
+                pending_started = 1;
+            } else {
+                route_a_diag[D_CD_ERRORS]++;
+                stream_fallback();
+                return;
+            }
+        }
+    }
+    if (ev & RA_CD_EV_ERROR) {
+        route_a_diag[D_CD_ERRORS]++;
+        if (pending_track >= 0) stream_fallback();
+    }
+}
+
+/* Synchronous-read veneer target: wait only for our own chunk.
+ * Bounded spin; if the queue driver runs in the caller's own
+ * context the chunk cannot progress and the bound expires,
+ * leaving the native -1 behaviour unchanged (diag shows it). */
+void ra_sync_wait_impl(void)
+{
+    unsigned spin;
+    if (!initialized || !ra_cd_hw_our_slot_active()) return;
+    route_a_diag[D_SYNC_WAITS]++;
+    for (spin = 0; spin < 4000000u; spin++) {
+        if (!ra_cd_hw_our_slot_active()) return;
+    }
+    route_a_diag[D_SYNC_TIMEOUTS]++;
+}
+
 int ra_init_impl(void)
 {
     volatile uint8_t *p;
@@ -501,9 +673,34 @@ int ra_init_impl(void)
     ra_spu_init(&spu, (volatile uint16_t *)0x1f801c00u,
                 (volatile uint32_t *)0x1f8010c0u, RA_USE_DMA);
     spu.poll_limit = 20000u;
+    ra_cd_init(&cd_loader);
+    pending_track = -1;
+    pending_owner = -1;
+    route_a_diag[D_CD_PENDING_TRACK] = 0xffffffffu;
     for (i = 0; i < RA_TRACK_COUNT; i++) {
         struct sra_track track;
-        if (parse_ras(&ra_tracks[i], &track) != 0) return 0;
+        if (ra_tracks[i].kind == 1) {
+            /* Point an unused native file ID at the stream file
+             * before the CD driver's initial search pass caches
+             * location/size.  Only claim IDs whose name entry is
+             * still the empty string and whose RAM-archive
+             * pointer is -1 (CD file), as analysed. */
+            uint32_t id = ra_tracks[i].file_id;
+            volatile uint32_t *name_slot =
+                (volatile uint32_t *)(0x801296bcu + id * 4u);
+            volatile uint32_t *ram_slot =
+                (volatile uint32_t *)(0x8012963cu + id * 4u);
+            if (ra_tracks[i].total_blocks <= ra_tracks[i].intro_blocks ||
+                !ra_tracks[i].pitch || ra_tracks[i].pitch > 0x3fffu)
+                return 0;
+            if (*ram_slot == 0xffffffffu && *name_slot &&
+                *(const uint8_t *)*name_slot == 0) {
+                *name_slot = (uint32_t)ra_stream_names[i];
+                route_a_diag[D_NAME_INJECT] |= 1u << i;
+            }
+        } else if (parse_ras(&ra_tracks[i], &track) != 0) {
+            return 0;
+        }
     }
     initialized = 1;
     route_a_diag[D_INIT] = 1;
@@ -537,10 +734,31 @@ void ra_play_impl(int owner, int mode, int loops)
          * when the toggle was flipped OFF mid-track: the switch
          * lands here, at the next track start, not at flip time. */
         if (player.playing) stop_stream();
+        cancel_pending();
         busy = 0;
         if (cookie == 1) ra_native_leave();
         route_a_diag[D_NATIVE_PLAYS]++;
         ra_native_play(owner, mode, loops);
+        return;
+    }
+    if (ra_tracks[idx].kind == 1) {
+        /* Register and return; tick drives the loader and keys
+         * on at head arrival.  Play never blocks on CD. */
+        cookie = ra_native_enter();
+        busy = 1;
+        if (player.playing) stop_stream();
+        cancel_pending();
+        pending_track = idx;
+        pending_owner = owner;
+        pending_mode = mode;
+        pending_loops = loops;
+        pending_started = 0;
+        pending_retries = 0;
+        user_paused = 0;
+        loader_wanted = 1;
+        route_a_diag[D_CD_PENDING_TRACK] = (uint32_t)idx;
+        busy = 0;
+        if (cookie == 1) ra_native_leave();
         return;
     }
     {
@@ -597,6 +815,7 @@ void ra_stop_impl(int owner)
     int cookie = ra_native_enter();
     busy = 1;
     if (player.playing && owner == active_owner) stop_stream();
+    if (owner == pending_owner) cancel_pending();
     busy = 0;
     if (cookie == 1) ra_native_leave();
     ra_native_stop(owner);
@@ -607,6 +826,7 @@ void ra_close_impl(int owner)
     int cookie = ra_native_enter();
     busy = 1;
     if (player.playing && owner == active_owner) stop_stream();
+    if (owner == pending_owner) cancel_pending();
     busy = 0;
     if (cookie == 1) ra_native_leave();
     ra_native_close(owner);
@@ -614,7 +834,9 @@ void ra_close_impl(int owner)
 
 void ra_pause_impl(int owner)
 {
-    if (player.playing && owner == active_owner) {
+    if (owner == pending_owner && !pending_started) {
+        user_paused = 1;
+    } else if (player.playing && owner == active_owner) {
         int cookie = ra_native_enter();
         busy = 1;
         user_paused = 1;
@@ -628,7 +850,9 @@ void ra_pause_impl(int owner)
 
 void ra_resume_impl(int owner)
 {
-    if (player.playing && owner == active_owner) {
+    if (owner == pending_owner && !pending_started) {
+        user_paused = 0;
+    } else if (player.playing && owner == active_owner) {
         int cookie = ra_native_enter();
         busy = 1;
         user_paused = 0;
@@ -643,7 +867,8 @@ void ra_resume_impl(int owner)
 void ra_volume_impl(int owner, int left, int right)
 {
     ra_native_volume(owner, left, right);
-    if (player.playing && owner == active_owner && left >= 0 &&
+    if (((player.playing && owner == active_owner) ||
+         owner == pending_owner) && left >= 0 &&
         left <= 127 && right >= 0 && right <= 127) {
         master_l = (uint16_t)left;
         master_r = (uint16_t)right;
@@ -657,6 +882,7 @@ void ra_all_key_off_impl(int unused)
     int cookie = ra_native_enter();
     busy = 1;
     if (player.playing) stop_stream();
+    cancel_pending();
     busy = 0;
     if (cookie == 1) ra_native_leave();
     /* Native SsUtAllKeyOff skips reserved-mask voices (verified in
@@ -747,6 +973,13 @@ void ra_tick_impl(void)
             if (held) route_a_diag[D_CARD_PAUSES]++;
             apply_pause();
         }
+    }
+    {
+        int cookie = ra_native_enter();
+        busy = 1;
+        drive_loader();
+        busy = 0;
+        if (cookie == 1) ra_native_leave();
     }
     if (!player.playing || player.paused || !voices_latched || !ring_addr)
         return;

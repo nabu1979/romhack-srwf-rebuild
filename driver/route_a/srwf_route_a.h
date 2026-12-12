@@ -38,6 +38,12 @@ struct sra_track {
     uint32_t intro_blocks;
     uint32_t total_blocks; /* intro + one loop */
     uint16_t pitch;        /* SPU pitch register value */
+    /* 0 = planar (left/right are the two channel streams);
+     * 1 = interleaved slot pairs in one cache (RAS2 disc stream):
+     * left is the cache base, each slot of slot_blocks holds the
+     * L slot then the R slot, right is ignored.  The file slot
+     * size must equal the player slot size. */
+    uint8_t layout;
 };
 
 struct sra_io {

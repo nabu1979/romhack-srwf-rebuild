@@ -18,11 +18,20 @@
 
 struct ra_track_cfg {
     uint16_t archive_index; /* F_BGM.BIN entry, for reporting */
-    uint16_t reserved;
+    uint16_t kind;          /* 0 = RAS1 payload, 1 = RAS2 disc stream */
     uint32_t seq_size;      /* bytes at 0x801a0008 */
     uint32_t seq_fnv1a;     /* FNV-1a 32 over those bytes */
     uint32_t payload_offset;/* .ras offset in the payload section */
     uint32_t payload_bytes;
+    /* Disc stream (kind 1): RAS2 file geometry, known at build
+     * time so playback can start on the head chunks while the
+     * header sector is still being validated. */
+    uint32_t disc_lba;
+    uint32_t file_sectors;
+    uint32_t total_blocks;
+    uint32_t intro_blocks;
+    uint16_t pitch;
+    uint16_t file_id;       /* native CD queue file ID (kind 1) */
 };
 
 /* Global original/SS source toggle (docs/ROUTE_A_STREAMING_POC.md

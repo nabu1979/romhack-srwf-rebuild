@@ -171,3 +171,43 @@ ra_native_enter:
  jr $ra
  move $v0,$zero
 .end ra_native_enter
+
+RA_NATIVE ra_native_cd_queue, 0x8005a828
+RA_NATIVE ra_native_cd_slot_done, 0x8005c520
+
+/* Sync-read wait hook (PoC-B): jump hook at 0x8005a6ac displaces
+ * addiu $sp,$sp,-0x28.  The native synchronous read returns -1
+ * unless the CD queue is fully idle, and some callers ignore the
+ * result, so a resident chunk in flight could silently drop a
+ * native load.  Wait (bounded) for our own chunk only, preserving
+ * all argument registers and stack arguments, then replay the
+ * displaced prologue and continue at 0x8005a6b0. */
+.globl ra_sync_read
+.ent ra_sync_read
+ra_sync_read:
+ addu $t0,$sp,$zero
+ addiu $sp,$sp,-48
+ addiu $t1,$zero,-8
+ and $sp,$sp,$t1
+ sw $t0,40($sp)
+ sw $ra,36($sp)
+ sw $gp,32($sp)
+ sw $a0,16($sp)
+ sw $a1,20($sp)
+ sw $a2,24($sp)
+ sw $a3,28($sp)
+ jal ra_sync_wait_impl
+ nop
+ lw $a0,16($sp)
+ lw $a1,20($sp)
+ lw $a2,24($sp)
+ lw $a3,28($sp)
+ lw $gp,32($sp)
+ lw $ra,36($sp)
+ lw $t0,40($sp)
+ nop
+ addu $sp,$t0,$zero
+ addiu $sp,$sp,-0x28
+ j 0x8005a6b0
+ nop
+.end ra_sync_read
