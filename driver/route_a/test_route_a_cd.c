@@ -268,6 +268,36 @@ int main(void)
         assert(cache[23 * 2 * 8192] == 23);
     }
 
+    /* TRIAL04 geometry: head 8 slots, chunk 2 slot pairs.
+     * Head must arrive after header + 4 chunks, and the whole
+     * song in header + ceil(294/2) requests. */
+    build_disc();
+    memset(&fake, 0, sizeof fake);
+    memset(cache, 0xa5, sizeof cache);
+    ra_cd_init(&l);
+    assert(ra_cd_begin(&l, 0, FILE_SECTORS, TOTAL_BLOCKS, SLOT_BLOCKS,
+                       8, 2, cache) == 0);
+    events = 0; ticks = 0; head_tick = -1;
+    while (!(events & RA_CD_EV_DONE) && ticks < 100000) {
+        unsigned ev = ra_cd_tick(&l, &io);
+        assert(!(ev & RA_CD_EV_ERROR));
+        events |= ev;
+        ticks++;
+        if ((ev & RA_CD_EV_HEAD) && head_tick < 0) {
+            head_tick = ticks;
+            assert(l.slots_loaded == 8);
+            /* Header + 4 head chunks, plus the next chunk the
+             * same tick issues after reporting head. */
+            assert(fake.issues == 1 + 4 + 1);
+            assert(ra_cd_loaded_blocks(&l) == 8 * SLOT_BLOCKS);
+        }
+    }
+    assert(head_tick > 0);
+    assert(l.state == RA_CD_DONE);
+    assert(fake.issues == 1 + (SLOTS + 1) / 2);
+    assert(cache[0] == 0 && cache[8192] == 255);
+    assert(cache[293 * 2 * 8192] == 293 % 251);
+
     printf("route_a_cd tests ok (head_tick=%d)\n", head_tick);
     return 0;
 }

@@ -113,7 +113,9 @@ enum {
      * per-track begin counts packed 8 bits each, and the native
      * CD mode word (header +0xc) sampled each loader tick. */
     D_CD_FILE_ID, D_CD_HEADER0, D_CD_START_FAILS, D_CD_HEAD_FNV,
-    D_CD_BEGINS, D_CD_MODE
+    D_CD_BEGINS, D_CD_MODE,
+    /* TRIAL04: tick-side SEQ-change switch detection. */
+    D_SEQ_SWITCHES, D_SEQ_TRACK
 };
 volatile uint32_t route_a_diag[64];
 
@@ -596,6 +598,42 @@ static void stream_fallback(void)
     cancel_pending();
 }
 
+/* Which target track the native SEQ buffer currently holds, or
+ * -1.  Play identifies the cue from this buffer, but a track
+ * change while a stream is playing can reach us as a native
+ * pause/fade/resume cycle with no Play for the new cue (the
+ * TRIAL03 switch symptom: ~3s stop, then the previous track
+ * resumed mid-song), or with Play arriving while the buffer
+ * still holds the previous SEQ.  Polling the buffer in tick
+ * catches the change once the new SEQ lands, whichever path
+ * the native manager took. */
+static int current_seq_track(void)
+{
+    uint32_t word0 = rd32(SEQ_BASE);
+    if (word0 > 8u && word0 <= 49152u &&
+        rd32(SEQ_BASE + 8u) == 0x53455170u /* pQES */)
+        return ra_cue_match(ra_tracks, RA_TRACK_COUNT,
+                            (const uint8_t *)(SEQ_BASE + 8u),
+                            word0 - 8u);
+    return -1;
+}
+
+static void begin_pending_stream(int idx, int owner, int mode,
+                                 int loops)
+{
+    if (player.playing) stop_stream();
+    cancel_pending();
+    pending_track = idx;
+    pending_owner = owner;
+    pending_mode = mode;
+    pending_loops = loops;
+    pending_started = 0;
+    pending_retries = 0;
+    user_paused = 0;
+    loader_wanted = 1;
+    route_a_diag[D_CD_PENDING_TRACK] = (uint32_t)idx;
+}
+
 static void drive_loader(void)
 {
     unsigned ev;
@@ -611,7 +649,7 @@ static void drive_loader(void)
         /* file_lba 0: hw maps sector offsets by file ID. */
         if (ra_cd_begin(&cd_loader, 0, cfg->file_sectors,
                         cfg->total_blocks, RA_SLOT_BLOCKS,
-                        RA_HEAD_SLOTS, 1,
+                        RA_HEAD_SLOTS, RA_CHUNK_SLOTS,
                         (uint8_t *)RA_CACHE_BASE) != 0) {
             route_a_diag[D_CD_ERRORS]++;
             stream_fallback();
@@ -765,17 +803,7 @@ void ra_play_impl(int owner, int mode, int loops)
          * on at head arrival.  Play never blocks on CD. */
         cookie = ra_native_enter();
         busy = 1;
-        if (player.playing) stop_stream();
-        cancel_pending();
-        pending_track = idx;
-        pending_owner = owner;
-        pending_mode = mode;
-        pending_loops = loops;
-        pending_started = 0;
-        pending_retries = 0;
-        user_paused = 0;
-        loader_wanted = 1;
-        route_a_diag[D_CD_PENDING_TRACK] = (uint32_t)idx;
+        begin_pending_stream(idx, owner, mode, loops);
         busy = 0;
         if (cookie == 1) ra_native_leave();
         return;
@@ -996,6 +1024,30 @@ void ra_tick_impl(void)
     {
         int cookie = ra_native_enter();
         busy = 1;
+        /* Track-change detection the Play hook can miss (see
+         * current_seq_track): if the SEQ buffer now holds a
+         * different target track than the one playing or
+         * loading, the native manager has moved on; follow it
+         * instead of resuming the previous stream. */
+        /* Only while a stream is actually playing: during a
+         * pending load the SEQ buffer may still hold the
+         * previous track, which must not switch us back. */
+        if (player.playing &&
+            ra_route_ss_effective(&source_toggle, &st_override, 1)) {
+            int seq_idx = current_seq_track();
+            route_a_diag[D_SEQ_TRACK] = (uint32_t)seq_idx;
+            if (seq_idx >= 0 && ra_tracks[seq_idx].kind == 1 &&
+                seq_idx != active_track &&
+                seq_idx != pending_track) {
+                int owner = active_owner >= 0 ? active_owner
+                                              : pending_owner;
+                if (valid_owner(owner)) {
+                    route_a_diag[D_SEQ_SWITCHES]++;
+                    begin_pending_stream(seq_idx, owner,
+                                         pending_mode, pending_loops);
+                }
+            }
+        }
         drive_loader();
         busy = 0;
         if (cookie == 1) ra_native_leave();

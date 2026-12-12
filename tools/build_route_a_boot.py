@@ -40,6 +40,20 @@ HOOKS = [
     # PoC-B: synchronous CD read entry (addiu $sp,$sp,-0x28);
     # veneer waits for a resident chunk, replays it, jumps back.
     (0x8005a6ac, 0x27bdffd8, "ra_sync_read", "jump"),
+    # PoC-B TRIAL04: native CD data-read step cap.  The queue
+    # driver's data path (state 0x87, 0x8005b0e0) reads at most
+    # 0x1400 bytes per driver step, and each step re-opens the
+    # file through the BIOS helper (open/seek/read/close), so
+    # the effective loader rate was ~5120 bytes per step period
+    # -- about the 50,400 byte/s playback consumption, which
+    # made head arrival take ~10s and starved the first loop.
+    # Raise the cap to 0x4000 (one slot pair) at both the
+    # compare and the load; the step size stays bounded by the
+    # request's remaining bytes, so native loads only complete
+    # in fewer, longer steps.  Immediate must stay <= 0x7fff:
+    # sltiu sign-extends it.
+    (0x8005b1a4, 0x2c621400, 0x2c624000, "word"),
+    (0x8005b1ac, 0x24101400, 0x24104000, "word"),
 ]
 EXE_SHA = "94eda13d943f476e7c547571579f3f52b5b6df6177ad0f38621b54f4e03782fc"
 
@@ -112,6 +126,8 @@ def main():
     for addr, pre, sym, kind in HOOKS:
         if kind == "zero":
             replacement = 0
+        elif kind == "word":
+            replacement = sym
         else:
             target = symbols.get(sym)
             if target is None or not any(lo <= target < hi

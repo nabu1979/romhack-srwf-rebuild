@@ -103,6 +103,8 @@ def main():
     p.add_argument("--slot-blocks", type=int, default=512)
     p.add_argument("--head-slots", type=int, default=12,
                    help="slot pairs resident before playback starts")
+    p.add_argument("--chunk-slots", type=int, default=2,
+                   help="slot pairs per CD queue request")
     a = p.parse_args()
     if a.out.exists() or "private" not in a.out.parts:
         raise ValueError("fresh private output required")
@@ -184,6 +186,7 @@ def main():
            f"#define RA_CACHE_BASE 0x{cache_base:08x}u",
            f"#define RA_CACHE_BYTES {cache_bytes}u",
            f"#define RA_HEAD_SLOTS {a.head_slots}u",
+           f"#define RA_CHUNK_SLOTS {a.chunk_slots}u",
            "static const struct ra_track_cfg ra_tracks[RA_TRACK_COUNT] = {"]
     for t in tracks:
         cfg.append("    {%d, %d, %du, 0x%08xu, %du, %du, %du, %du, "
@@ -236,7 +239,7 @@ def main():
     if symbols.get("__bss_end", 0) > 0x80210000:
         raise ValueError("resident code/BSS exceeds 64KiB cache floor")
     report = dict(cache_base=hex(cache_base), cache_bytes=cache_bytes,
-                  head_slots=a.head_slots,
+                  head_slots=a.head_slots, chunk_slots=a.chunk_slots,
         elf_sha256=hashlib.sha256(elf.read_bytes()).hexdigest(),
         elf_bytes=elf.stat().st_size,
         payload_bytes=len(payload),
