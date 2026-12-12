@@ -13,16 +13,12 @@
     "sha256_evidence": "Delivery report dated 2026-10-30: all remote bytes read back and joined hash verified. Not freshly downloaded or hashed during this handoff.",
     "format": "Raw sequential CHD byte slices, not ZIP",
     "drive_folder": {
-      "name": "SRWF / agent-work",
-      "id": "1hAWYu3fKoarjhxe4nhbB4DJm8jvRSer0",
-      "url": "https://drive.google.com/drive/folders/1hAWYu3fKoarjhxe4nhbB4DJm8jvRSer0"
+      "name": "SRWF / agent-work"
     },
     "parts": [
       {
         "order": 1,
         "filename": "SRWF_F7_SS_PREVIEW08.chd.001",
-        "drive_file_id": "1i4HCTA-cHMJxuh_eMxzRGTaN23pD-htZ",
-        "url": "https://drive.google.com/file/d/1i4HCTA-cHMJxuh_eMxzRGTaN23pD-htZ/view?usp=drivesdk",
         "bytes": 94371840,
         "sha256": null,
         "sha256_status": "Not available in the inspected handoff records",
@@ -31,8 +27,6 @@
       {
         "order": 2,
         "filename": "SRWF_F7_SS_PREVIEW08.chd.002",
-        "drive_file_id": "15NR-yXgZOBXPz_65oPGeoDDDp8S3-Jby",
-        "url": "https://drive.google.com/file/d/15NR-yXgZOBXPz_65oPGeoDDDp8S3-Jby/view?usp=drivesdk",
         "bytes": 94371840,
         "sha256": null,
         "sha256_status": "Not available in the inspected handoff records",
@@ -41,8 +35,6 @@
       {
         "order": 3,
         "filename": "SRWF_F7_SS_PREVIEW08.chd.003",
-        "drive_file_id": "1KetcHdAkfsD00wPlQWTCV9smsgTA0oKP",
-        "url": "https://drive.google.com/file/d/1KetcHdAkfsD00wPlQWTCV9smsgTA0oKP/view?usp=drivesdk",
         "bytes": 94371840,
         "sha256": null,
         "sha256_status": "Not available in the inspected handoff records",
@@ -51,8 +43,6 @@
       {
         "order": 4,
         "filename": "SRWF_F7_SS_PREVIEW08.chd.004",
-        "drive_file_id": "1uy6kOqp6UwsUarkVqU07GPPN73mH0Wy5",
-        "url": "https://drive.google.com/file/d/1uy6kOqp6UwsUarkVqU07GPPN73mH0Wy5/view?usp=drivesdk",
         "bytes": 43972228,
         "sha256": null,
         "sha256_status": "Not available in the inspected handoff records",
@@ -93,8 +83,6 @@
   },
   "older_media05": {
     "purpose": "Diagnostic history, not Preview08 or final product",
-    "manifest_drive_file_id": "1EBciOp6uZCFKbWrhjZhkm9IGsHb4EHG2",
-    "manifest_url": "https://drive.google.com/file/d/1EBciOp6uZCFKbWrhjZhkm9IGsHb4EHG2/view?usp=drivesdk",
     "reported_joined_sha256": "62ff6a8b234ef731f56074c9e70be94e717e802706e3066405912a3829dd2ec0",
     "current_verification": "Metadata listing only; previous delivery report records full byte readback."
   },

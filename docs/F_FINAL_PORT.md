@@ -170,7 +170,7 @@ resident builder／hook plannerに明示的な`--battle-skip`を追加。認証�
 
 ## 試験版 SRWFF_SS_BATTLE_SKIP01_TRIAL01
 
-[Driveフォルダー](https://drive.google.com/drive/folders/17l_xA6Am3kmicQKY81EUyo6cmTxwUwXj)へCHD入りZIPを4分割して配置。接続ツールの100MiB上限で単一ZIPは拒否されたため、90MiB単位の`.zip.001`〜`.zip.004`を使用する。4個を同じフォルダーへ保存し、`.zip.001`から展開する。先頭名が`.zip.001.zip`になった場合は末尾の余分な`.zip`を除く。同梱READMEに操作・設定・未確認項目を記載。
+非公開配布物（場所はrepo外）へCHD入りZIPを4分割して配置。接続ツールの100MiB上限で単一ZIPは拒否されたため、90MiB単位の`.zip.001`〜`.zip.004`を使用する。4個を同じフォルダーへ保存し、`.zip.001`から展開する。先頭名が`.zip.001.zip`になった場合は末尾の余分な`.zip`を除く。同梱READMEに操作・設定・未確認項目を記載。
 
 CHD内部checksum、再展開したrawの全byte一致、ZIP内CRCとCHD hash、分割結合時のZIP hashを確認。[配布識別](../manifests/final-battle-skip01-trial01-drive.json)。起動時の整合性検査に約1分以上かかる。全曲聴感・未移動攻撃・特殊武器・動画終了・全マップ確認は残る。62枠外の14 native cueを未使用とは断定せず、使用箇所とSS対応の調査を継続する。特にarchive68はFのタイトルファンファーレとbyte一致するが、この試験版は原版のまま。
 
@@ -192,7 +192,7 @@ R1追加版を通常起動した実測では、通常300 VBlankにcallback300・
 
 ## 更新版 SRWFF_SS_PROLOGUE01_TRIAL01
 
-[Drive](https://drive.google.com/drive/folders/1msj0aXvfCS2spe3ZA4NOSk2O736TPq3X)。前版の62曲素材・戦闘スキップを保ち、R1プロローグ早送りとFinal固有serialを追加した。新媒体の通常起動でステートheaderと画面通知のSRWFFMODEXEを照合。既存Finalカードから第33話クリアのインターミッションへロードし、コード・55hook・assets一致、音声fault/trial_fault0を確認した。
+非公開配布物（場所はrepo外）。前版の62曲素材・戦闘スキップを保ち、R1プロローグ早送りとFinal固有serialを追加した。新媒体の通常起動でステートheaderと画面通知のSRWFFMODEXEを照合。既存Finalカードから第33話クリアのインターミッションへロードし、コード・55hook・assets一致、音声fault/trial_fault0を確認した。
 
 ゲーム別カード設定の場合は完結編の保存データがある既存カードを割り当て直す。旧ステートでなく新CHDを通常起動する。Fの保存データを上書きしない。CHD内部検査、raw再展開全byte一致、ZIP CRC・内包CHD hash、4分割結合hashを照合。[配布識別](../manifests/final-prologue01-trial01-drive.json)。共有serialだった初期プロローグ診断媒体は未配布・退役済みで、今回の配布物と区別する。
 

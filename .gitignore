@@ -1,3 +1,16 @@
+# Private inputs, generated media, and local work
 private/
+*.chd
+*.iso
+*.bin
+*.cue
+*.zip
+*.zip.*
+*.sav
+*.srm
+*.state
+*.ss[0-9]
+
+# Python
 __pycache__/
 *.pyc

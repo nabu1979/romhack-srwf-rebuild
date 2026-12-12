@@ -2,7 +2,6 @@
   "schema": "srwf-trial-drive-v1",
   "version": "SRWF_F_SS_SAVE_CLOCK01_TRIAL01",
   "basis": "SLIM01_TRIAL01",
-  "folder_url": "https://drive.google.com/drive/folders/11DEtc91yKlwR_nZazRcsDEnjGCOBRn_M",
   "core_sha256": "49266733d418cccaabc38756c8caf79724416f569f5ab8e6bf67d4cda78a9fcf",
   "wrapper_sha256": "03cb430df67499a69d86473fdfdade4a8bfaf2f4c218f55f1f18e21cc85d1a07",
   "adapter": {
@@ -50,44 +49,32 @@
     {
       "name": "SRWF_F_SS_SAVE_CLOCK01_TRIAL01.zip.001",
       "size": 94371840,
-      "sha256": "3c847ed85a39520ced46d4bcb3a7f12409bffddaf3f8509c7c1b381d8a574dfc",
-      "id": "1_AN_EDgNqWbcwvUW6iwvJhpiBGK7zSS5",
-      "url": "https://drive.google.com/file/d/1_AN_EDgNqWbcwvUW6iwvJhpiBGK7zSS5/view?usp=drivesdk"
+      "sha256": "3c847ed85a39520ced46d4bcb3a7f12409bffddaf3f8509c7c1b381d8a574dfc"
     },
     {
       "name": "SRWF_F_SS_SAVE_CLOCK01_TRIAL01.zip.002",
       "size": 94371840,
-      "sha256": "1fd2c24492a9df6dc9470ecd1b4a500b64abc9ff327351212700764a71c09de1",
-      "id": "1nQjlLw26HOzLDw_z8-TE4_k9lTJPg-Vb",
-      "url": "https://drive.google.com/file/d/1nQjlLw26HOzLDw_z8-TE4_k9lTJPg-Vb/view?usp=drivesdk"
+      "sha256": "1fd2c24492a9df6dc9470ecd1b4a500b64abc9ff327351212700764a71c09de1"
     },
     {
       "name": "SRWF_F_SS_SAVE_CLOCK01_TRIAL01.zip.003",
       "size": 94371840,
-      "sha256": "49e36fa5f9ded5f21aafdf770ae641ffb5657b6d060ba4279b6dea8af4e60f19",
-      "id": "1T-lggzP-l-8-CS82stSwRIqvAqVQVf2L",
-      "url": "https://drive.google.com/file/d/1T-lggzP-l-8-CS82stSwRIqvAqVQVf2L/view?usp=drivesdk"
+      "sha256": "49e36fa5f9ded5f21aafdf770ae641ffb5657b6d060ba4279b6dea8af4e60f19"
     },
     {
       "name": "SRWF_F_SS_SAVE_CLOCK01_TRIAL01.zip.004",
       "size": 42458099,
-      "sha256": "c4aff8f9a0217dfa327565d6dcbf82b61fa4bc8d8d3917e99ed712b92e576048",
-      "id": "1ph992tUlWPpayeUw5bsob4GbbiLNW4K5",
-      "url": "https://drive.google.com/file/d/1ph992tUlWPpayeUw5bsob4GbbiLNW4K5/view?usp=drivesdk"
+      "sha256": "c4aff8f9a0217dfa327565d6dcbf82b61fa4bc8d8d3917e99ed712b92e576048"
     },
     {
       "name": "README.txt",
       "size": 1019,
-      "sha256": "59fb0b06ff3a688d11244d342b3c4526277dd33c4aef7a964591448511260a0d",
-      "id": "1vkBRFOOtsG9iz9kdLGp9ssHgNz8V8WQR",
-      "url": "https://drive.google.com/file/d/1vkBRFOOtsG9iz9kdLGp9ssHgNz8V8WQR/view?usp=drivesdk"
+      "sha256": "59fb0b06ff3a688d11244d342b3c4526277dd33c4aef7a964591448511260a0d"
     },
     {
       "name": "SHA256SUMS.txt",
       "size": 420,
-      "sha256": "71c2ff563a10583d12494380b0e3ab93894e7a8f723323792bbfa86640a5ab11",
-      "id": "1ByaSJmZKX21i4Z91d22jRfAkMTTPPN0p",
-      "url": "https://drive.google.com/file/d/1ByaSJmZKX21i4Z91d22jRfAkMTTPPN0p/view?usp=drivesdk"
+      "sha256": "71c2ff563a10583d12494380b0e3ab93894e7a8f723323792bbfa86640a5ab11"
     }
   ],
   "drive_readback": "All six names, sizes and parent IDs matched. Remote content was not re-downloaded.",

@@ -4,49 +4,34 @@
     {
       "name": "SRWF_F_SS_BATTLE_SKIP03_TRIAL01.zip.001",
       "bytes": 94371840,
-      "sha256": "62b9370c2ef048882d338fa8ab4d3a65299cc300b6e1e2c6edaa66a2b712bc6e",
-      "drive_id": "14qeRI14yvVacwZN1PKdJeum2F2-czPda",
-      "url": "https://drive.google.com/file/d/14qeRI14yvVacwZN1PKdJeum2F2-czPda/view?usp=drivesdk"
+      "sha256": "62b9370c2ef048882d338fa8ab4d3a65299cc300b6e1e2c6edaa66a2b712bc6e"
     },
     {
       "name": "SRWF_F_SS_BATTLE_SKIP03_TRIAL01.zip.002",
       "bytes": 94371840,
-      "sha256": "a477c253e100f4f767cb2757fe10e545ff803c28d49d5d00fca1ef885ec4c882",
-      "drive_id": "1ECGlrLwbzv9G51J26KEyA4ZRCZzc52Mh",
-      "url": "https://drive.google.com/file/d/1ECGlrLwbzv9G51J26KEyA4ZRCZzc52Mh/view?usp=drivesdk"
+      "sha256": "a477c253e100f4f767cb2757fe10e545ff803c28d49d5d00fca1ef885ec4c882"
     },
     {
       "name": "SRWF_F_SS_BATTLE_SKIP03_TRIAL01.zip.003",
       "bytes": 94371840,
-      "sha256": "e958b7976c72fc36dcb812d77ff444cd6662ae69f6e5279ab23a90688f772dfd",
-      "drive_id": "1cJq2TfSoKa9FlWsGmdFWANVDwGIGKl66",
-      "url": "https://drive.google.com/file/d/1cJq2TfSoKa9FlWsGmdFWANVDwGIGKl66/view?usp=drivesdk"
+      "sha256": "e958b7976c72fc36dcb812d77ff444cd6662ae69f6e5279ab23a90688f772dfd"
     },
     {
       "name": "SRWF_F_SS_BATTLE_SKIP03_TRIAL01.zip.004",
       "bytes": 42638214,
-      "sha256": "d843629e06ccd5a2ae0ecf09a59c19f5caefd4f5a54e625fce24c5172e2e7158",
-      "drive_id": "13tQx4NJuahfXxu_TOhJ8pPW31S0G_fPg",
-      "url": "https://drive.google.com/file/d/13tQx4NJuahfXxu_TOhJ8pPW31S0G_fPg/view?usp=drivesdk"
+      "sha256": "d843629e06ccd5a2ae0ecf09a59c19f5caefd4f5a54e625fce24c5172e2e7158"
     },
     {
       "name": "README.txt",
       "bytes": 2482,
-      "sha256": "abe783ee94499458d6cf5a97969ef66e53bca47a215b1f688cb81be4fcd35b6a",
-      "drive_id": "1YPEbrIRixt_aF62FAJfN5_UbxNBJ3LQQ",
-      "url": "https://drive.google.com/file/d/1YPEbrIRixt_aF62FAJfN5_UbxNBJ3LQQ/view?usp=drivesdk"
+      "sha256": "abe783ee94499458d6cf5a97969ef66e53bca47a215b1f688cb81be4fcd35b6a"
     },
     {
       "name": "SHA256SUMS.txt",
       "bytes": 501,
-      "sha256": "1f17d3fbfec19726f48ae1d967e249fb8ec37d782056bf5a0eb81b6b2b25a7ee",
-      "drive_id": "1u_8Ye1W3LX4Px6p_Nq69HWdX18gk_oBw",
-      "url": "https://drive.google.com/file/d/1u_8Ye1W3LX4Px6p_Nq69HWdX18gk_oBw/view?usp=drivesdk"
+      "sha256": "1f17d3fbfec19726f48ae1d967e249fb8ec37d782056bf5a0eb81b6b2b25a7ee"
     }
   ],
-  "folder_id": "189EPAwlq69rfe3-JM3dkTVvr_IP-G-jc",
-  "folder_url": "https://drive.google.com/drive/folders/189EPAwlq69rfe3-JM3dkTVvr_IP-G-jc",
-  "parent_folder_id": "1hAWYu3fKoarjhxe4nhbB4DJm8jvRSer0",
   "chd_sha256": "425b9429b4aab0278775d63bbab2565745274ed0b30b7a2c3ae568f99575279a",
   "chd_bytes": 325753530,
   "raw_sha256": "4548577c6c9c6cad9825ef262ccf61ad1ac7ffdb1e5157eedf39f1b9b8b4bf7f",

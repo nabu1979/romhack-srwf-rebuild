@@ -23,7 +23,7 @@ No.59はPSの武器override表8012cb60で武器0x76→要求61→archive67。SS�
 
 ## MUSIC56_TRIAL01
 
-[Drive配布フォルダー](https://drive.google.com/drive/folders/1EfTkJBvoAswoN-xJoQ4VZrhw0-Ag5KgW)。4分割ZIP（`.zip.001`〜`.004`）を同じ場所へ保存し、`.001`から展開する。追加2項目の試験版であり、全60項目の完了ではない。
+非公開配布物（場所はrepo外）。4分割ZIP（`.zip.001`〜`.004`）を同じ場所へ保存し、`.001`から展開する。追加2項目の試験版であり、全60項目の完了ではない。
 
 `menu56-extra-cues`でPS44→SS48、PS67→SS61を追加。既存54項目の割当・音量方針を継承。stage24の演奏状態/BSSが以前のskip配置へ32byte重なるため、skip全体を805c0000へ移し、曲時計・待機時演奏の状態参照をBGM buildのsymbolから結合する。旧54項目の既定値で生成したskip.binはBATTLE_SKIP06とbyte一致した。
 

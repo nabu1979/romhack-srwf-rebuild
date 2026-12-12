@@ -79,4 +79,4 @@ SS dry が未生成の場合は、復元済み `family-pack-work/reference-audio
 
 再実行では JSON、CSV、3 PNG の SHA-256 がすべて一致した。出力 JSON は `97eb59cd1f38b36e19a627ef11dffdc0fec23e0e0b50d66e407ed413dbbf8e6a`、CSV は `982855865cee6480db5dbc23eb0c6a4e869c78cd7ff1b55b98baf327377d1a7e`。グラフは `01_stft_spectrograms.png`、`02_cqt_difference_and_score.png`、`03_local_band_and_pitch.png`。図・統計の受け渡しは Google Drive を使い、元音源・生成 PCM・ゲーム媒体・セーブデータは含めない。
 
-図と一覧を含む ZIP は [Google Drive](https://drive.google.com/file/d/1UReU5iVGnsB5UgiEwVVyQT6yueZPF8U7/view?usp=drivesdk) に配置した。[配布 manifest](../manifests/librosa-no10-poc-drive.json) にサイズとローカル SHA-256、Drive の読戻し範囲を記録している。
+図と一覧を含む ZIP は 非公開配布物（場所はrepo外） に配置した。[配布 manifest](../manifests/librosa-no10-poc-drive.json) にサイズとローカル SHA-256、Drive の読戻し範囲を記録している。

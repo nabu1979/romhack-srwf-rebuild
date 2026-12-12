@@ -53,7 +53,7 @@ MUSIC57_TRIAL01を基準に、使われていない旧playerの開始・更新�
 
 ## 再現
 
-私有原本と復元済みworkspaceが必要。MUSIC57のrawがローカルにない場合は[配布済みZIP](https://drive.google.com/drive/folders/1TWY7hr6HX8RY_xyGedg0FBvxlHjWutoL)からCHDを展開し、chdmanでrawに戻す。基準媒体のbuild.json・core・CUEと組み合わせる。公開repoには媒体・譜面・PCM・ステートを置かない。
+私有原本と復元済みworkspaceが必要。MUSIC57のrawがローカルにない場合は非公開配布物（場所はrepo外）からCHDを展開し、chdmanでrawに戻す。基準媒体のbuild.json・core・CUEと組み合わせる。公開repoには媒体・譜面・PCM・ステートを置かない。
 
 ```sh
 PRIVATE="$RESTORED/srwf-recovery/private"

@@ -48,4 +48,4 @@ python tools/assemble_f_card_silence.py --workspace "$PRIVATE_WORKSPACE" --basel
 
 出力先は`private`を含む新規ディレクトリ。全builderは基準hash・配置・元命令を検査する。通常DuckStation、RAM 8MiB、CPU100%。旧ステートは旧コードを復元するため、新CHDを通常起動してゲーム内セーブから再開する。
 
-[配布とhash](../manifests/movie-save01-trial01-drive.json)／[Drive](https://drive.google.com/drive/folders/1zU7eP2BrLUOwAe_GIJwlIgR48JetqtWI)。`.zip.001`〜`.004`を同じフォルダへ保存し、`.001`を展開する。先頭名が`.zip.001.zip`なら末尾の余分な`.zip`を除く。
+[配布とhash](../manifests/movie-save01-trial01-drive.json)／非公開配布物（場所はrepo外）。`.zip.001`〜`.004`を同じフォルダへ保存し、`.001`を展開する。先頭名が`.zip.001.zip`なら末尾の余分な`.zip`を除く。

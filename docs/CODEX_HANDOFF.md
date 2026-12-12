@@ -2,7 +2,7 @@
 
 **完結編の最新進捗（2026-11-05）：** 前版の曲・戦闘スキップは本人が正常動作を確認。未移植だったR1プロローグ早送りを追加し、BGM速度を保った最大6倍更新・解除・自然終了を確認した。起動EXE名を分け、DuckStationの識別名は完結編 `SRWFFMODEXE`、F本編 `SRWFMODEXE`。新識別名での通常起動と既存カード読込みも確認。[記録](F_FINAL_PORT.md)。
 
-完結編の最新試験版：[SRWFF_SS_PROLOGUE01_TRIAL01（Drive）](https://drive.google.com/drive/folders/1msj0aXvfCS2spe3ZA4NOSk2O736TPq3X)。4分割ZIPを同じフォルダーへ保存し`.zip.001`から展開（`.zip.001.zip`なら最後の`.zip`を削除）。通常DuckStation・8MiB・CPU100%。新CHDを通常起動する。ゲーム別カード設定の場合は完結編の既存カードを割り当て直す。初期検証に約1分以上。F完成版は変更していない。
+完結編の最新試験版：SRWFF_SS_PROLOGUE01_TRIAL01。4分割ZIPを同じフォルダーへ保存し`.zip.001`から展開（`.zip.001.zip`なら最後の`.zip`を削除）。通常DuckStation・8MiB・CPU100%。新CHDを通常起動する。ゲーム別カード設定の場合は完結編の既存カードを割り当て直す。初期検証に約1分以上。F完成版は変更していない。
 
 **2026-11-03：本人指示でFはいったん完成。次の対象はPS版F完結編のSS版BGM移植と戦闘スキップ。** Fの基準は `7fe0f91`／MOVIE_SAVE01_TRIAL01。同じrepoで完結編の媒体・実装・配布を分ける。[完結編の進捗](F_FINAL_PORT.md)。以下の「F完結編は後段／対象外」は過去の方針。
 
@@ -43,7 +43,7 @@
 - ファイル：`SRWF_F7_SS_PREVIEW08.chd`
 - 結合後サイズ：**327,087,748 bytes**
 - SHA-256：`7321679d732d6ba51f4dd45abe125f18a466ab5c6e68e7805bf160a34c562d29`
-- 保管先：[非公開DriveのSRWF / agent-work](https://drive.google.com/drive/folders/1hAWYu3fKoarjhxe4nhbB4DJm8jvRSer0)
+- 保管先：非公開配布物（場所はrepo外）
 - 現物は `.001` ～ `.004` の**生バイト分割**。ZIPではない。番号順の連結で上記CHDになる。
 - ファイルID・サイズ・順番は[成果物manifest](../manifests/codex-handoff-20261031.json)。2026-10-31の直接一覧で存在を再確認した。結合ハッシュは10月30日の全リモート読戻し検証記録による値で、今回の整理時にバイナリを再取得して計算した値ではない。
 - 本人は10月31日にAndroid上で結合でき、以下の試聴・不具合を報告した。

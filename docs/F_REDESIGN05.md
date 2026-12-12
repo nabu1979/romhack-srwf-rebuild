@@ -1,7 +1,7 @@
 # REDESIGN05_TRIAL01
 
 2026-11-01。通常DuckStation、8MiB RAM、CPU100%向け試聴版。
-[Drive配布先](https://drive.google.com/drive/folders/1Q-HtwdvwM7e8MzEnj9AC8JR0Y29QXxOn)／[識別情報](../manifests/redesign05-trial01-drive.json)。
+非公開配布物（場所はrepo外）／[識別情報](../manifests/redesign05-trial01-drive.json)。
 
 REDESIGN04の42ルートから54ルートへ拡大した。元のサウンドテスト53項目と追加No.54をSS版へ置換し、追加No.55〜60はPS原版を保持する。F全場面・全曲音質の完成宣言ではない。
 

@@ -1,8 +1,6 @@
 {
   "release": "SRWF_F_SS_REDESIGN03_TRIAL01",
   "status": "UPLOADED_METADATA_VERIFIED_TRIAL_NOT_FULL_ACCEPTANCE",
-  "folder_id": "1ok91Q8-IT91jpnKV_zljuYiUHbR_zi-K",
-  "folder_url": "https://drive.google.com/drive/folders/1ok91Q8-IT91jpnKV_zljuYiUHbR_zi-K",
   "chd": {
     "name": "SRWF_F_SS_REDESIGN03_TRIAL01.chd",
     "bytes": 326113412,
@@ -14,8 +12,6 @@
       "bytes": 94371840,
       "sha256": "2824bbce80f8349032dd5a27e0d4fff6e488e5e3f3db711bbf336bcae2b31de8",
       "md5": "ade02ee7c28382dac081d6a030525148",
-      "drive_id": "1-stUXOP0ZtEbTlvFoW9kgHlYnqW35DoS",
-      "drive_url": "https://drive.google.com/file/d/1-stUXOP0ZtEbTlvFoW9kgHlYnqW35DoS/view?usp=drivesdk",
       "drive_mime_type": "application/x-zip"
     },
     {
@@ -23,8 +19,6 @@
       "bytes": 94371840,
       "sha256": "40ed597261d1e35a6c61a6ba88776f35ba4044ec4d45b819d6cd8a72701f4cb8",
       "md5": "e33c3dcae0144a6ce05b302cef04614a",
-      "drive_id": "1aXBatG-31Lhn1RIHn9IxMwT-w2QnKZa7",
-      "drive_url": "https://drive.google.com/file/d/1aXBatG-31Lhn1RIHn9IxMwT-w2QnKZa7/view?usp=drivesdk",
       "drive_mime_type": "application/octet-stream"
     },
     {
@@ -32,8 +26,6 @@
       "bytes": 94371840,
       "sha256": "fd461ea9bea63a34c44f27daa7b4bdf8ff99bc9ab7ed7c8045cf591de284adaa",
       "md5": "b1f3ae05eca4b8e1b703cd6e239a1266",
-      "drive_id": "1OHK_f1OsA3s8Pn391dwOh6X7boXzR22J",
-      "drive_url": "https://drive.google.com/file/d/1OHK_f1OsA3s8Pn391dwOh6X7boXzR22J/view?usp=drivesdk",
       "drive_mime_type": "application/octet-stream"
     },
     {
@@ -41,8 +33,6 @@
       "bytes": 42999453,
       "sha256": "46a67fc18458e1297c47d6ca92bb8f11c15be52f37e975732747d1942557e79e",
       "md5": "9a936e31636d69772eebb31206a919f1",
-      "drive_id": "1mFEIiTs7YsZQJUv0Mvb6hhHHYwxz-v7H",
-      "drive_url": "https://drive.google.com/file/d/1mFEIiTs7YsZQJUv0Mvb6hhHHYwxz-v7H/view?usp=drivesdk",
       "drive_mime_type": "application/octet-stream"
     }
   ],

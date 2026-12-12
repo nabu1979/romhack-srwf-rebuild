@@ -1,31 +1,25 @@
 {
   "artifact": "SRWF_F_SS_REDESIGN01_TRIAL01",
   "status": "DELIVERED_RUNTIME_REDESIGN_TRIAL_NOT_BATTLE_ACCEPTED",
-  "folder_id": "1IUC6CzmWE5a_apkWghxzQZVxae0lheHJ",
-  "folder_url": "https://drive.google.com/drive/folders/1IUC6CzmWE5a_apkWghxzQZVxae0lheHJ",
   "format": "Standard split ZIP: keep all four files together; open .zip in ZArchiver or equivalent",
   "files": [
     {
       "name": "SRWF_F_SS_REDESIGN01_TRIAL01.z01",
-      "id": "1lBCc5FkSeFZ4W9KAk2WsDKzmRjTu_LJw",
       "bytes": 94371840,
       "local_sha256": "2ee87a9538d08095877d15636cf2a9a1c973b85234cd72b880524c7b1da756b1"
     },
     {
       "name": "SRWF_F_SS_REDESIGN01_TRIAL01.z02",
-      "id": "1JZhcjMBFGkqGChc0Q8IRMVRQ8kwwd1Iv",
       "bytes": 94371840,
       "local_sha256": "0c8cf6c67b8ded781a5efda9074b86d91cde87253e4bc876cd08cb5fcd1805bb"
     },
     {
       "name": "SRWF_F_SS_REDESIGN01_TRIAL01.z03",
-      "id": "1Gq-l5BlClrUcEII851ilQw7rveLo4G-_",
       "bytes": 94371840,
       "local_sha256": "82f413d198f62fcd7815ff03deca9c277b5f7024a6bdd5cce0cdb658a6b66e73"
     },
     {
       "name": "SRWF_F_SS_REDESIGN01_TRIAL01.zip",
-      "id": "19gYgIWUjPBXX9Ha2t1WbN6NvPXAcVNLl",
       "bytes": 43016331,
       "local_sha256": "87959f67f1e5e6a832aa81da780e100a58506d7c6a9f7a27c5481e28e5f7c069"
     }

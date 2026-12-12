@@ -1,8 +1,6 @@
 {
   "schema": "music57-trial01-drive-v1",
   "release": "MUSIC57_TRIAL01",
-  "folder_id": "1TWY7hr6HX8RY_xyGedg0FBvxlHjWutoL",
-  "folder_url": "https://drive.google.com/drive/folders/1TWY7hr6HX8RY_xyGedg0FBvxlHjWutoL",
   "baseline": "MUSIC56_TRIAL02",
   "converted_soundtest_entries": 57,
   "custom_bgm_routes": 56,
@@ -30,44 +28,32 @@
     {
       "name": "SRWF_F_SS_MUSIC57_TRIAL01.zip.001",
       "size": 94371840,
-      "sha256": "da765b1a97c43e5c80e275b5b29cb8d2c466f61f06c72456c2cf06f692cf7a95",
-      "drive_id": "1GO1QXl2wgn5XjVx4QPzxjBkC2GsYOlhj",
-      "url": "https://drive.google.com/file/d/1GO1QXl2wgn5XjVx4QPzxjBkC2GsYOlhj/view?usp=drivesdk"
+      "sha256": "da765b1a97c43e5c80e275b5b29cb8d2c466f61f06c72456c2cf06f692cf7a95"
     },
     {
       "name": "SRWF_F_SS_MUSIC57_TRIAL01.zip.002",
       "size": 94371840,
-      "sha256": "62f3e3a20a9fb4f161c9927e4fe8919c6517444cc2d7995c54fb0bc24d21bb8b",
-      "drive_id": "1VWRSIUkbRkvubcjuYNpzufFD0t2Ulm6f",
-      "url": "https://drive.google.com/file/d/1VWRSIUkbRkvubcjuYNpzufFD0t2Ulm6f/view?usp=drivesdk"
+      "sha256": "62f3e3a20a9fb4f161c9927e4fe8919c6517444cc2d7995c54fb0bc24d21bb8b"
     },
     {
       "name": "SRWF_F_SS_MUSIC57_TRIAL01.zip.003",
       "size": 94371840,
-      "sha256": "f004e4a2962878c6fb64cb91f8cd3579cba76c8f806e104817fb5bb95bf339e9",
-      "drive_id": "1XZGEpf_gNp1kkgagPaFy7OSk8AQL1TyP",
-      "url": "https://drive.google.com/file/d/1XZGEpf_gNp1kkgagPaFy7OSk8AQL1TyP/view?usp=drivesdk"
+      "sha256": "f004e4a2962878c6fb64cb91f8cd3579cba76c8f806e104817fb5bb95bf339e9"
     },
     {
       "name": "SRWF_F_SS_MUSIC57_TRIAL01.zip.004",
       "size": 42456087,
-      "sha256": "3fae08ef7f447dcdfa48b2dc39177af966cd1f89564ee004df862a34e02164b1",
-      "drive_id": "11eTFPWued0Fol_JEdJc0KJJHPRVRpj1H",
-      "url": "https://drive.google.com/file/d/11eTFPWued0Fol_JEdJc0KJJHPRVRpj1H/view?usp=drivesdk"
+      "sha256": "3fae08ef7f447dcdfa48b2dc39177af966cd1f89564ee004df862a34e02164b1"
     },
     {
       "name": "README.txt",
       "size": 1340,
-      "sha256": "fbd77191dc13bb35f24ce37fbfed979a5c335968bd053ee8517f12ad33218806",
-      "drive_id": "13SFiajfKQCmZHnFscYdppBUeZqzRCgV1",
-      "url": "https://drive.google.com/file/d/13SFiajfKQCmZHnFscYdppBUeZqzRCgV1/view?usp=drivesdk"
+      "sha256": "fbd77191dc13bb35f24ce37fbfed979a5c335968bd053ee8517f12ad33218806"
     },
     {
       "name": "SHA256SUMS.txt",
       "size": 496,
-      "sha256": "8506f62e0038a42103f6063a3d6f4e30b1f81edab210993615c6643541f898aa",
-      "drive_id": "15mmbcqlOkbjts3koX8oWtT58gXcAXiBv",
-      "url": "https://drive.google.com/file/d/15mmbcqlOkbjts3koX8oWtT58gXcAXiBv/view?usp=drivesdk"
+      "sha256": "8506f62e0038a42103f6063a3d6f4e30b1f81edab210993615c6643541f898aa"
     }
   ],
   "verification": {

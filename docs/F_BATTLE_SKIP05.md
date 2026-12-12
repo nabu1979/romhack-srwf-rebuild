@@ -1,6 +1,6 @@
 # BATTLE_SKIP05_TRIAL01：プロローグのR1早送り
 
-2026-11-02。[Drive配布フォルダー](https://drive.google.com/drive/folders/1yPV1QsRPfmUcI_DcWPykCnO0rUJRa1d8)。新規ゲームのプロローグで**R1を押している間、文字と演出を最大6倍**で進める。離すと通常速度。BGMの速度は通常のまま。従来のSTART／○による全文スキップも残す。終了フェードと後続のキャラクター選択は通常速度で処理する。
+2026-11-02。非公開配布物（場所はrepo外）。新規ゲームのプロローグで**R1を押している間、文字と演出を最大6倍**で進める。離すと通常速度。BGMの速度は通常のまま。従来のSTART／○による全文スキップも残す。終了フェードと後続のキャラクター選択は通常速度で処理する。
 
 通常DuckStation、RAM 8MiB、CPU100%。4つの`.zip.001`〜`.004`を同じ場所へ保存し、ZArchiver等で`.001`から展開する。旧ステートは旧コードを復元するため、新CHDから通常起動する。継続プレイにはゲーム内メモリーカードセーブを使う。[配布識別情報](../manifests/battle-skip05-trial01-drive.json)／[検証記録](../manifests/battle-skip05-runtime-20261102.json)。
 
