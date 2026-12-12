@@ -37,33 +37,33 @@ static void test_spu(void)
     CHECK(fake_spu[22 * 8 + 3] == 0x60000 / 8);
     CHECK(fake_spu[22 * 8 + 7] == 0x60000 / 8);
     ra_spu_key_on(&s, (1u << 22) | (1u << 23));
-    CHECK(fake_spu[0x144] == 0);            /* KON lo untouched */
-    CHECK(fake_spu[0x145] == 0xc0);         /* KON hi bits 6,7 */
+    CHECK(fake_spu[0x0c4] == 0);            /* KON lo untouched */
+    CHECK(fake_spu[0x0c5] == 0xc0);         /* KON hi bits 6,7 */
     ra_spu_key_off(&s, 1u << 22);
-    CHECK(fake_spu[0x147] == 0x40);         /* KOF hi bit 6 */
+    CHECK(fake_spu[0x0c7] == 0x40);         /* KOF hi bit 6 */
 
-    fake_spu[0x148] = 0xffff; fake_spu[0x149] = 0xff;
-    fake_spu[0x14a] = 0xffff; fake_spu[0x14b] = 0xff;
-    fake_spu[0x14c] = 0xffff; fake_spu[0x14d] = 0xff;
+    fake_spu[0x0c8] = 0xffff; fake_spu[0x0c9] = 0xff;
+    fake_spu[0x0ca] = 0xffff; fake_spu[0x0cb] = 0xff;
+    fake_spu[0x0cc] = 0xffff; fake_spu[0x0cd] = 0xff;
     ra_spu_clear_masks(&s, (1u << 22) | (1u << 23));
-    CHECK(fake_spu[0x148] == 0xffff && fake_spu[0x149] == 0x3f);
-    CHECK(fake_spu[0x14b] == 0x3f && fake_spu[0x14d] == 0x3f);
+    CHECK(fake_spu[0x0c8] == 0xffff && fake_spu[0x0c9] == 0x3f);
+    CHECK(fake_spu[0x0cb] == 0x3f && fake_spu[0x0cd] == 0x3f);
 
     fake_spu[22 * 8 + 6] = (uint16_t)(0x61230 / 8);
     CHECK(ra_spu_current_addr(&s, 22) == 0x61230);
 
     /* CPU write: SPUCNT mode set then restored, data streamed. */
-    fake_spu[0x155] = 0x8000; /* SPU enable, mode 0 */
+    fake_spu[0x0d5] = 0x8000; /* SPU enable, mode 0 */
     CHECK(ra_spu_write(&s, 0x60000, data, sizeof data, 0) == 0);
-    CHECK(fake_spu[0x153] == 0x60000 / 8);
-    CHECK(fake_spu[0x155] == 0x8000);
-    CHECK(fake_spu[0x154] == (uint16_t)(data[126] | (data[127] << 8)));
+    CHECK(fake_spu[0x0d3] == 0x60000 / 8);
+    CHECK(fake_spu[0x0d5] == 0x8000);
+    CHECK(fake_spu[0x0d4] == (uint16_t)(data[126] | (data[127] << 8)));
 
     /* Native DMA busy: defer without writing. */
     fake_dma[2] = 0x01000000u;
-    fake_spu[0x154] = 0xbeef;
+    fake_spu[0x0d4] = 0xbeef;
     CHECK(ra_spu_write(&s, 0x60000, data, sizeof data, 0) == -1);
-    CHECK(fake_spu[0x154] == 0xbeef);
+    CHECK(fake_spu[0x0d4] == 0xbeef);
     CHECK(s.busy_defers == 1);
     fake_dma[2] = 0;
 
@@ -73,8 +73,8 @@ static void test_spu(void)
     CHECK(s.dma_timeouts == 1);
     CHECK(fake_dma[2] == 0); /* aborted */
     CHECK(fake_dma[1] == ((128u / 64u) << 16 | 16u));
-    CHECK(fake_spu[0x155] == 0x8000);
-    CHECK(fake_spu[0x154] == (uint16_t)(data[126] | (data[127] << 8)));
+    CHECK(fake_spu[0x0d5] == 0x8000);
+    CHECK(fake_spu[0x0d4] == (uint16_t)(data[126] | (data[127] << 8)));
 
     /* Bounds. */
     CHECK(ra_spu_write(&s, 0x60008, data, sizeof data, 0) == -1);

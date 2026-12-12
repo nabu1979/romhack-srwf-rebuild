@@ -656,3 +656,61 @@ captureのエミュレーション時間であり、壁時計は速度根拠に�
 - No.1（44.1kHz、4.81MB）のpayload経路（別ファイル読込み）。
 - 画面構造調査（§9）とUI実装、永続化の決定。
 - PoC-B（CDキュー相乗り）はCD要求API未特定のため未着手。
+
+## 11. 2026-12-12 NO.10無音の切り分け（本人Android確認と原因特定）
+
+本人のAndroid DuckStation（8MiB設定済み）でTRIAL01を確認した結果：
+NO.10以外は鳴り、SEも鳴る。NO.10は30秒待っても無音。NO.10選択後は
+しばらく他曲も鳴らないが、待てば他曲は復帰する。
+
+### 原因（確定）：SPU制御レジスタのアドレス誤り
+
+`driver/route_a/route_a_spu.c` の制御レジスタhalfword indexが全て
++0x80（+256byte）ずれていた。base 0x1f801c00 に対し、KONは
+0x1f801d88（index 0x0c4）が正しいのに 0x144 を使い 0x1f801e88 へ
+書いていた。KOF/PMON/NON/EON/転送アドレス/転送データ/SPUCNT/
+SPUSTATも同様。voiceレジスタ（音量・pitch・開始アドレス・ADSR）だけ
+正しかった。したがってリングはSPU RAMへ書かれず、key-onも発行されず、
+選曲判定で原作再生を止めた対象曲は必ず無音になる。hostテストの
+モックが同じ誤ったindexを共有していたため合格していた。
+
+修正済み（indexを 0x0c4/0x0c6/0x0c8/0x0ca/0x0cc/0x0d3/0x0d4/0x0d5/
+0x0d7 へ、テストも追随、ASan/UBSan合格）。既存
+`driver/srwf_spu_backend.c` のKON 0x1f801d88 とも一致する。
+
+### Wine計測が無音を再現しなかった理由（§10の訂正）
+
+§10の「SS版ループと一致」は誤りだった。capture包絡（10ms RMS）の
+相関は、TRIAL01 capture対原作既定版テンプレート0.903、対SS参照
+0.561（原作対SS自体が0.595）で、Wineで鳴っていたのは原作NO.10である。
+savestateを展開してもRAM内にRAS1 payloadもhook patch済みjalもなく、
+Wine環境ではloaderがhook公開前にfallbackし、未patch原版が動いていた。
+ログでもRAM mapped sizeは起動時8MB→ゲーム開始時2MBで、拡張RAM
+probeが通っていない可能性が高い（fallbackの正確な段階は未特定）。
+現行DuckStationバイナリに旧キーEnable8MBRAMは存在せず、設定は
+CPURAMSize（Installed RAM）系に移行している。CPURAMSize=8MBForcedを
+[Console]/[CPU]へ入れてもWineでは2MBへ戻り、横取りは成立しなかった。
+本人のAndroid環境では8MiB設定でprobeが通りhookが公開されるため、
+上記レジスタ誤りがそのまま無音として顕在化した、という形で全症状と
+一致する（SEが鳴るのは予約voice 22/23以外を使うため。他曲の遅延復帰は
+原作BGM停止状態からの選曲・フェード待ちとみられるが、時間の内訳は
+未計測）。
+
+初期検証との競合説は外れる：loaderはゲームentry前に同期実行され、
+検証完了前にタイトルへ到達しない。2MiB時はprobe失敗→未patch原版
+fallbackで原作が鳴る設計であり、NO.10だけ無音にはならない。CHDと
+bin/cueの差でもない（Wineでは両方fallback、Drive配置版とローカル版の
+SHA-256一致は確認済み）。高速起動・HLE BIOS・CPUクロックは未実測だが、
+いずれも「対象曲だけ無音＋SE正常」の説明にはならない。
+
+### 修正版TRIAL02（未配布）
+
+- `ROUTE_A_POC_A_NO10_TRIAL02` bin 561,791,664byte／SHA-256
+  `30de8a78a49b99594838c0cad43f1ee22589d36b052685ee57fbffebf80b0cf3`、
+  総238,857セクタ、静的検査合格。Driveへは未配置（本人の明示承認待ち）。
+- WineではTRIAL02もfallback原作再生（包絡相関 原作0.913／SS 0.569）で、
+  SS発音の実ゲーム確認はまだどこでも取れていない。成立根拠にしない。
+- 受入条件：本人のAndroid環境でNO.10がSS版で鳴ること、NO.10の後に
+  他曲を選んで遅延なく鳴ること、路線A発音失敗時にも原作再生へ
+  復帰できること（現状は開始失敗時のみfallbackで、key-on後の
+  無音検出・自動復帰は未実装）。

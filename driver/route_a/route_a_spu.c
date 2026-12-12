@@ -1,15 +1,19 @@
 #include "route_a_spu.h"
 
-/* Halfword indices from SPU base 0x1f801c00. */
-#define R_KON_LO 0x144u   /* 0x1f801d88 */
-#define R_KOF_LO 0x146u   /* 0x1f801d8c */
-#define R_PMON_LO 0x148u  /* 0x1f801d90 */
-#define R_NON_LO 0x14au   /* 0x1f801d94 */
-#define R_EON_LO 0x14cu   /* 0x1f801d98 */
-#define R_TADDR 0x153u    /* 0x1f801da6 */
-#define R_TDATA 0x154u    /* 0x1f801da8 */
-#define R_SPUCNT 0x155u   /* 0x1f801daa */
-#define R_SPUSTAT 0x157u  /* 0x1f801dae */
+/* Halfword indices from SPU base 0x1f801c00: (addr - base) / 2.
+ * (2026-12-12 fix: these were +0x80 halfwords = +256 bytes, so
+ * KON/KOF/masks/transfer all hit 0x1f801e88.. instead of
+ * 0x1f801d88.. and the stream never keyed on.  The host mock
+ * shared the wrong indices, so host tests passed.) */
+#define R_KON_LO 0x0c4u   /* 0x1f801d88 */
+#define R_KOF_LO 0x0c6u   /* 0x1f801d8c */
+#define R_PMON_LO 0x0c8u  /* 0x1f801d90 */
+#define R_NON_LO 0x0cau   /* 0x1f801d94 */
+#define R_EON_LO 0x0ccu   /* 0x1f801d98 */
+#define R_TADDR 0x0d3u    /* 0x1f801da6 */
+#define R_TDATA 0x0d4u    /* 0x1f801da8 */
+#define R_SPUCNT 0x0d5u   /* 0x1f801daa */
+#define R_SPUSTAT 0x0d7u  /* 0x1f801dae */
 /* Word indices from DMA base 0x1f8010c0. */
 #define D_MADR 0u
 #define D_BCR 1u
