@@ -10,9 +10,13 @@
  *   There is NO current-address register: +12 is ENVX, not the
  *   playhead.  (TRIAL02 read it as the playhead; ENVX is constant
  *   at sustain, so no slot ever completed and the 1.30s ring
- *   repeated.)  Slot entry is sensed via LSAX instead: a
- *   loop-start flag on each slot's first block copies that
- *   block's address into LSAX, which software can read back.
+ *   repeated.)  LSAX readback cannot drive refill either:
+ *   writing LSAX latches it against loop-start updates until
+ *   the next key-on (PSXSPX; DuckStation ignore_loop_address),
+ *   so TRIAL03's per-slot loop-start sensing went blind after
+ *   the first lap's LSAX rewrite.  LSAX is written once, before
+ *   key-on, to the ring start, and only sampled for diagnostics
+ *   while playing; refill timing comes from tick counting.
  *   0x1f801d88/8a KON, d8c/8e KOF (write-only, single bits),
  *   d90/92 PMON, d94/96 NON, d98/9a EON (full-mask registers),
  *   da4 IRQ addr, da6 transfer addr>>3, da8 transfer data,
@@ -53,10 +57,10 @@ void ra_spu_voice_volume(struct ra_spu *, unsigned voice,
                          uint16_t vol_left, uint16_t vol_right);
 void ra_spu_key_on(struct ra_spu *, uint32_t voice_mask);
 void ra_spu_key_off(struct ra_spu *, uint32_t voice_mask);
-/* LSAX: repeat (loop-start) byte address in SPU RAM.  Hardware
- * copies the current block address here when it decodes a
- * loop-start flag, so reading it back reports the most recently
- * entered loop-start block. */
+/* LSAX: repeat (loop-start) byte address in SPU RAM.  Readable,
+ * and hardware copies the block address here on a loop-start
+ * flag -- unless LSAX was written since key-on, which latches
+ * it.  Diagnostic use only; refill must not depend on it. */
 uint32_t ra_spu_repeat_addr(struct ra_spu *, unsigned voice);
 void ra_spu_set_repeat_addr(struct ra_spu *, unsigned voice,
                             uint32_t addr);

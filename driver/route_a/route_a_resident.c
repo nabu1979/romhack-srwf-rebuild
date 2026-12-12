@@ -92,9 +92,13 @@ enum {
     D_FLUSH_FIXES, D_MALLOC_FAILS, D_SEQ_SIZE, D_SEQ_HASH,
     D_MASTER_VOL, D_STAT_TIMEOUTS, D_DMA_TIMEOUTS, D_GENERATION,
     D_SS_ENABLED, D_TOGGLE_SWITCHES, D_TOGGLE_NATIVE_PLAYS,
-    D_ST_OVERRIDE, D_EFFECTIVE_SS
+    D_ST_OVERRIDE, D_EFFECTIVE_SS,
+    /* TRIAL04: tick-scheduler and LSAX observation.  LSAX is
+     * recorded only; it no longer gates refill (writing it
+     * latches it against loop-start updates until key-on). */
+    D_SCHED_TICKS, D_SCHED_SLOTS, D_LSAX_RAW, D_LSAX_CHANGES
 };
-volatile uint32_t route_a_diag[32];
+volatile uint32_t route_a_diag[40];
 
 /* Global original/SS toggle: 1 = SS stream for target cues,
  * 0 = everything native.  Non-static so a future UI hook (and an
@@ -194,7 +198,8 @@ static uint32_t ring_addr; /* 0 = not allocated */
 static uint16_t master_l, master_r; /* 0..127 */
 static uint16_t player_vol;         /* 0..0x3fff from the model */
 static int prefill_wait;
-static struct ra_ring_poll ring_poll;
+static struct ra_tick_sched tick_sched;
+static uint32_t last_lsax;
 static volatile int busy;
 
 static uint32_t rd32(uint32_t addr) { return *(volatile uint32_t *)addr; }
@@ -312,7 +317,14 @@ static void io_key_on(void *ctx, uint16_t pitch)
     ra_spu_voice_setup(&spu, voices[1],
                        ring_addr + RA_RING_BLOCKS * 16u, pitch, 0,
                        scaled(player_vol, master_r));
-    ra_ring_poll_init(&ring_poll);
+    /* Refill timing is counted from this key-on; LSAX was set
+     * to the ring start by voice_setup above and is never
+     * written again while playing. */
+    ra_tick_sched_init(&tick_sched, RA_SLOT_BLOCKS, pitch);
+    last_lsax = ring_addr;
+    route_a_diag[D_SCHED_TICKS] = 0;
+    route_a_diag[D_SCHED_SLOTS] = 0;
+    route_a_diag[D_LSAX_RAW] = ring_addr;
     ra_spu_key_on(&spu, voice_mask());
 }
 
@@ -636,11 +648,16 @@ int ra_directory_silent_impl(int port, int slot)
     return rc;
 }
 
-/* Audio tick tail (after native SEQ processing and Flush): poll the
- * L voice LSAX for slot entry and refill completed ring slots;
- * poll card state
- * and control volume.  Deferred one tick while a main-side operation
- * holds the busy flag; slot slack (>=0.325s) absorbs that. */
+/* Audio tick tail (after native SEQ processing and Flush): feed
+ * the tick scheduler and refill the ring slots it estimates as
+ * completed; poll card state and control volume.  Deferred one
+ * tick while a main-side operation holds the busy flag; that
+ * tick is then not counted, which only lags the estimate into
+ * the three-slot refill slack.  LSAX is sampled for diagnostics
+ * only: TRIAL03 gated refill on its readback and the ring
+ * repeated, because rewriting LSAX latches it against
+ * loop-start updates until the next key-on (PSXSPX SPU chapter;
+ * DuckStation spu.cpp ignore_loop_address). */
 void ra_tick_impl(void)
 {
     uint32_t card;
@@ -674,34 +691,17 @@ void ra_tick_impl(void)
         }
     }
     {
-        /* Slot entry is sensed via LSAX readback: each slot's
-         * first block has a loop-start flag, so LSAX holds the
-         * entered slot's start address.  (Voice +12 is ENVX, the
-         * envelope level, not a playhead; TRIAL02 polled it and
-         * the ring repeated.) */
         uint32_t lsax = ra_spu_repeat_addr(&spu, voices[0]);
         unsigned nslots = RA_RING_BLOCKS / RA_SLOT_BLOCKS;
-        unsigned slot_bytes = RA_SLOT_BLOCKS * 16u;
-        unsigned entered, slots, i;
-        int rewrite_repeat = 0;
-        if (lsax < ring_addr ||
-            lsax >= ring_addr + RA_RING_BLOCKS * 16u ||
-            (lsax - ring_addr) % slot_bytes) {
-            route_a_diag[D_FAULTS]++;
-            return;
+        unsigned slots, i;
+        if (lsax != last_lsax) {
+            last_lsax = lsax;
+            route_a_diag[D_LSAX_CHANGES]++;
         }
-        entered = (lsax - ring_addr) / slot_bytes;
-        if (ring_poll.lap_pending && entered != 0)
-            route_a_diag[D_LAPS]++;
-        slots = ra_ring_poll_update(&ring_poll, entered, nslots,
-                                    &rewrite_repeat);
-        if (rewrite_repeat) {
-            /* Last slot playing: point the end+repeat jump at
-             * the ring start for both channels before it ends. */
-            ra_spu_set_repeat_addr(&spu, voices[0], ring_addr);
-            ra_spu_set_repeat_addr(&spu, voices[1],
-                                   ring_addr + RA_RING_BLOCKS * 16u);
-        }
+        route_a_diag[D_LSAX_RAW] = lsax;
+        slots = ra_tick_sched_update(&tick_sched);
+        route_a_diag[D_SCHED_TICKS] = tick_sched.ticks;
+        route_a_diag[D_SCHED_SLOTS] = tick_sched.slots_done;
         if (slots >= nslots) {
             route_a_diag[D_FAULTS]++;
             slots = nslots - 1u;

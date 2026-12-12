@@ -86,33 +86,32 @@ int ra_cue_match(const struct ra_track_cfg *cfg, unsigned count,
     return -1;
 }
 
-void ra_ring_poll_init(struct ra_ring_poll *p)
+void ra_tick_sched_init(struct ra_tick_sched *s, uint32_t slot_blocks,
+                        uint16_t pitch)
 {
-    p->last_entered = 0;
-    p->lap_pending = 0;
+    s->slot_blocks = slot_blocks;
+    s->pitch = pitch;
+    s->acc = 0;
+    s->ticks = 0;
+    s->slots_done = 0;
 }
 
-unsigned ra_ring_poll_update(struct ra_ring_poll *p, unsigned entered,
-                             unsigned nslots, int *rewrite_repeat)
+unsigned ra_tick_sched_update(struct ra_tick_sched *s)
 {
-    unsigned refills;
-    *rewrite_repeat = 0;
-    if (!nslots || entered >= nslots) return 0;
-    if (p->lap_pending) {
-        if (entered == 0) return 0; /* last slot or slot 0: same LSAX */
-        /* Lap confirmed: the last slot and slots 0..entered-1
-         * completed since the rewrite. */
-        refills = entered + 1;
-        p->lap_pending = 0;
-    } else {
-        if (entered == p->last_entered) return 0;
-        refills = (entered + nslots - p->last_entered) % nslots;
-        if (!refills) refills = nslots; /* full lap between samples */
+    /* Denominator: 4096 (pitch scale) * 28 samples/block *
+     * slot_blocks.  Numerator per tick: pitch * 735 samples
+     * (44100/60) scaled by 4096.  acc stays below
+     * denom + pitch*735, well inside 32 bits at PoC geometry
+     * (denom 58720256, step 3010560 at pitch 0x1000). */
+    uint32_t denom = 4096u * 28u * s->slot_blocks;
+    unsigned done = 0;
+    if (!denom) return 0;
+    s->ticks++;
+    s->acc += s->pitch * 735u;
+    while (s->acc >= denom) {
+        s->acc -= denom;
+        done++;
+        s->slots_done++;
     }
-    p->last_entered = entered;
-    if (entered == nslots - 1) {
-        *rewrite_repeat = 1;
-        p->lap_pending = 1;
-    }
-    return refills;
+    return done;
 }

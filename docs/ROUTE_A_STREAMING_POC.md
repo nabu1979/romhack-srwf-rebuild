@@ -777,3 +777,94 @@ host検証：ENVX（+12）とLSAX（+14）を区別するレジスタテスト�
   受入条件：NO.10がイントロ約6秒からループへ進み、1.3秒周期の
   繰り返しがないこと、ループ継ぎ目（約68秒周期）で音切れが
   ないこと、NO.10の後に他曲を選んで遅延なく鳴ること。
+
+## 13. 2026-12-12 TRIAL03不変の切り分けとTRIAL04（tickスケジューラ）
+
+本人のAndroid DuckStationでTRIAL03を確認した結果、症状は変わら
+なかった（NO.10が約1.3秒周期で繰り返す）。
+
+### 前提の再検証
+
+- TRIAL03媒体に修正済みresidentは実際に入っていた。bin内
+  FCORE.BIN（LBA 223500から抽出）はboot側FCOREとbyte一致し、
+  SHA-256 `cb0b41fd…`、TRIAL02のcore `f88b6f2e…` とは異なる。
+  組立経路の誤りではない。
+- LSAX読み戻し仕様を一次資料で確認した。LSAX（voice +14）は
+  読み出し可能で、loop-startフラグ通過時にハードウェアが更新
+  した値が返る（PSXSPX SPU章
+  https://psx-spx.consoledev.net/dev/ps1/spu/soundprocessingunitspu/ 、
+  DuckStation `src/core/spu.cpp` commit `e714fd4d` の
+  `ReadVoiceRegister`）。ただし**LSAXへ一度でも書き込むと
+  内部ラッチ（DuckStation `ignore_loop_address`）が立ち、
+  次回key-onまでloop-startフラグによる上書きが止まる**
+  （PSXSPX同章、DuckStation `WriteVoiceRegister` case 0x0E、
+  `spu_tests.cpp` の RepeatAddressLatchCutoff 等で実機挙動
+  として検証済み）。
+- TRIAL03方式はこのラッチと構造的に両立しない。全スロット
+  先頭のloop-startで進入検知できても、最終スロット進入時に
+  リング先頭へ戻すためLSAXを書いた時点でラッチが立ち、
+  次周回から検知が死ぬ。初周回でスロット0〜2は補充されるが、
+  その後は合成された1リング分（1.3003秒）が繰り返される。
+  本人の「変わっていない」はこの形と一致する。§12の
+  「LSAX読み戻しで検知する」前提は、ラッチ条件を欠いた誤り
+  だった。
+
+### 代替方式の評価と採用
+
+- SPU IRQ（IRQ9＋IRQアドレス `0x1F801DA4`）は、ADPCM
+  ストリーミングの標準手段としてPSXSPXに記載がある。ただし
+  全voice共通で1本のみ、capture・リバーブ・SPU RAM転送でも
+  発火し、原作が無効にしている割込みの有効化とハンドラ登録
+  経路の特定が前提になるため、PoC段階では採らない。
+- 採用：決定的tickスケジューラ。原作tick
+  （SsSeqCalledTbyT tail、SsSetTickMode(1)の公称60Hz、
+  docs/PS1_SOUND_CONTRACT.md）の実行回数を数え、消費サンプル
+  数 `pitch * 735 / 4096` サンプル/tickを有理数アキュムレータ
+  でスロット完了へ変換する（`ra_tick_sched_*`）。LSAXは
+  key-on前にリング先頭へ書くだけで、再生中は診断サンプルの
+  み（`route_a_diag` 32〜35：sched ticks／slots、LSAX raw／
+  変化回数）。loop-startフラグはリング先頭ブロックだけに
+  立て、repeat addressは常にリング先頭を指す。
+- 誤差収支：真のtick率がNTSC VBlank 59.940Hzなら推定は
+  0.735サンプル/tick（44サンプル/秒）遅れる。補充期限は
+  スロット完了から3スロット分（43,008サンプル）先にある
+  ため、期限へ届くのは約977秒の連続再生後。逆にVBlank率で
+  推定して真値が60.000Hzだと再生中スロット末尾を上書き
+  するため、公称60Hz推定の方が安全側である。tick欠落
+  （再入bypass、busy中の保留）も同じ遅れとして3スロットの
+  余裕に吸収される。pause中はtickを供給せず、resumeは
+  再key-onでスケジューラを初期化する。R1早送りでtick実行
+  回数がVBlank比で増える場合は推定が先行し得るため、
+  完結編R1経路との接続時に別途確認する（PoC-A residentは
+  R1を含まない）。
+
+### host検証
+
+- スケジューラ単体：スロット完了tick（20／40／59）、1時間分
+  216,000tickで11,074スロット（ドリフト・二重計上なし）、
+  半pitch、再初期化。
+- 実寸シミュレーション：リング2048／スロット512、735
+  サンプル/tickで30,000ブロック連続再生し源列が連続
+  （イントロ→ループ折返し込み）、underrun 0。モックは
+  LSAXラッチ等の誤り前提を共有せず、入力はtick回数のみ。
+- リングモデル／PoC hostテストともASan/UBSan合格
+  （LeakSanitizerは環境都合で無効化して実行）。
+
+### 修正版TRIAL04（未配布）
+
+- `ROUTE_A_POC_A_NO10_TRIAL04` bin 561,791,664byte／SHA-256
+  `965d68cae3ab6459fbcd6e51c1573f7de890672cba1e08909717f3ea881a744f`、
+  総238,857セクタ、静的検査合格（既存データ保持、CDDA尾部
+  一致、bin内FCOREとboot core `8f9755a0…` のbyte一致）。
+  resident ELF `d8af457d…`、`route_a_diag` は `0x802074f4`。
+- CHDは未作成（この環境にchdmanがなく、aptのロックと
+  パッケージリスト不足で導入できなかった）。bin/cueのみ
+  private作業領域 `poc-a/media-no10-trial04/` に配置。
+  Driveへは未配置（本人の明示承認待ち）。
+- tickスケジューラが本人のAndroid DuckStationで成立するかは
+  未確認。受入条件：NO.10がイントロ約6秒からループへ進み
+  1.3秒周期の繰り返しがないこと、約68秒周期のループ継ぎ目
+  で音切れがないこと、NO.10の後に他曲を選んで遅延なく鳴る
+  こと。鳴らない場合はsavestateの `route_a_diag`
+  （`0x802074f4`、特に32〜35）で、tick供給・スロット推定・
+  LSAX実値を切り分けられる。

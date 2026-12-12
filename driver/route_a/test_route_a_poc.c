@@ -108,53 +108,45 @@ static void test_cue(void)
     CHECK(ra_cue_match(cfg, 2, seq_b, 0) == -1);
 }
 
-static void test_poll(void)
+static void test_sched(void)
 {
-    struct ra_ring_poll p;
-    int rw = -1;
-    unsigned total = 0;
-    /* 4 slots.  Normal lap: enter 1,2,3 (rewrite at 3), LSAX
-     * reads 0 during last slot and slot 0 (ignored), enter 1
-     * confirms the lap and completes slots 3 and 0. */
-    ra_ring_poll_init(&p);
-    CHECK(ra_ring_poll_update(&p, 0, 4, &rw) == 0 && rw == 0);
-    CHECK(ra_ring_poll_update(&p, 1, 4, &rw) == 1 && rw == 0);
-    CHECK(ra_ring_poll_update(&p, 1, 4, &rw) == 0);
-    CHECK(ra_ring_poll_update(&p, 2, 4, &rw) == 1 && rw == 0);
-    CHECK(ra_ring_poll_update(&p, 3, 4, &rw) == 1 && rw == 1);
-    CHECK(ra_ring_poll_update(&p, 0, 4, &rw) == 0 && rw == 0);
-    CHECK(ra_ring_poll_update(&p, 0, 4, &rw) == 0);
-    CHECK(ra_ring_poll_update(&p, 1, 4, &rw) == 2 && rw == 0);
-    CHECK(ra_ring_poll_update(&p, 2, 4, &rw) == 1);
-    CHECK(ra_ring_poll_update(&p, 3, 4, &rw) == 1 && rw == 1);
-    CHECK(ra_ring_poll_update(&p, 1, 4, &rw) == 2);
-
-    /* Tick stall skipping entries: 0 -> 3 refills slots 0,1,2
-     * and still rewrites LSAX; lap confirmed at entered 2
-     * refills 3,0,1. */
-    ra_ring_poll_init(&p);
-    CHECK(ra_ring_poll_update(&p, 3, 4, &rw) == 3 && rw == 1);
-    CHECK(ra_ring_poll_update(&p, 0, 4, &rw) == 0);
-    CHECK(ra_ring_poll_update(&p, 2, 4, &rw) == 3 && rw == 0);
-    CHECK(ra_ring_poll_update(&p, 3, 4, &rw) == 1 && rw == 1);
-
-    /* Long-run accounting: 40 laps of single-step entries refill
-     * 4 slots per lap with no drift or double-count; the final
-     * lap's last-slot+slot0 pair is counted at the next lap's
-     * entered==1, hence 159 here. */
-    ra_ring_poll_init(&p);
-    {
-        unsigned lap, entered;
-        for (lap = 0; lap < 40; lap++) {
-            for (entered = 1; entered < 4; entered++)
-                total += ra_ring_poll_update(&p, entered, 4, &rw);
-            total += ra_ring_poll_update(&p, 0, 4, &rw);
-        }
+    struct ra_tick_sched sc;
+    unsigned i, total = 0;
+    /* PoC geometry: slot 512 blocks = 14336 samples; pitch
+     * 0x1000 consumes 735 samples per nominal 60Hz tick, so a
+     * slot completes every 14336/735 = 19.50 ticks.  First
+     * completion lands on tick 20 (20*735=14700 >= 14336),
+     * second on tick 40 (29400 >= 28672), third on tick 59
+     * (43365 >= 43008): the rational accumulator must reproduce
+     * exactly that cadence with no drift. */
+    ra_tick_sched_init(&sc, 512, 0x1000);
+    for (i = 1; i <= 59; i++) {
+        unsigned done = ra_tick_sched_update(&sc);
+        total += done;
+        if (i == 19) CHECK(total == 0);
+        if (i == 20) CHECK(total == 1);
+        if (i == 39) CHECK(total == 1);
+        if (i == 40) CHECK(total == 2);
+        if (i == 58) CHECK(total == 2);
+        if (i == 59) CHECK(total == 3);
     }
-    CHECK(total == 40 * 4 - 1);
-
-    /* Invalid entered is ignored. */
-    CHECK(ra_ring_poll_update(&p, 4, 4, &rw) == 0);
+    CHECK(sc.ticks == 59 && sc.slots_done == 3);
+    /* One hour of ticks: 216000 ticks * 735 samples = 158760000
+     * samples = 11074.22 slots; slots_done must be 11074, i.e.
+     * the accumulator neither drifts nor double-counts. */
+    ra_tick_sched_init(&sc, 512, 0x1000);
+    total = 0;
+    for (i = 0; i < 216000; i++) total += ra_tick_sched_update(&sc);
+    CHECK(total == 11074 && sc.slots_done == 11074);
+    /* Half pitch (32kHz-class track) consumes half as fast:
+     * first slot at tick 40 (40*367.5=14700). */
+    ra_tick_sched_init(&sc, 512, 0x0800);
+    total = 0;
+    for (i = 1; i <= 40; i++) total += ra_tick_sched_update(&sc);
+    CHECK(total == 1);
+    /* Re-init (key-on / resume) resets the estimate. */
+    ra_tick_sched_init(&sc, 512, 0x1000);
+    CHECK(sc.ticks == 0 && sc.slots_done == 0 && sc.acc == 0);
 }
 
 /* Model pause refinement with a recording io. */
@@ -268,15 +260,21 @@ static void test_override(void)
 }
 
 
-/* Full LSAX-sensed streaming simulation at real geometry
- * (ring 2048 blocks, slot 512, tick every 26 blocks ~735 samples
- * at 44.1kHz): a fake playhead walks the ring block by block,
- * hardware copies slot-start addresses into LSAX, the end+repeat
- * block jumps to LSAX, and ticks poll LSAX and refill.  The
- * played source sequence must stay continuous across ring laps
- * and the intro->loop wrap.  This is the TRIAL02 failure mode:
- * polling ENVX instead of LSAX refilled nothing and the first
- * ring lap (2048 blocks = 1.30s at 44.1kHz) repeated. */
+/* Full tick-scheduled streaming simulation at real geometry
+ * (ring 2048 blocks, slot 512): a fake playhead advances 735
+ * samples per tick (nominal 60Hz, pitch 0x1000), the end+repeat
+ * block jumps to the repeat address, and ticks feed the
+ * scheduler and refill.  The repeat address is the ring start
+ * and never moves: only ring block 0 carries a loop-start flag,
+ * and LSAX is never written after key-on.  This models the
+ * TRIAL04 design against the two hardware facts that broke
+ * TRIAL02/03 -- no current-address register (voice +12 is
+ * ENVX), and LSAX writes latching loop-start updates until
+ * key-on (PSXSPX; DuckStation ignore_loop_address) -- neither
+ * of which the mock needs to share for the test to pass: the
+ * scheduler input is tick count only.  The played source
+ * sequence must stay continuous across ring laps and the
+ * intro->loop wrap. */
 static uint8_t sim_ring[2][2048 * 16];
 static void sim_write(void *ctx, unsigned ch, uint32_t off,
                       const uint8_t *data, uint32_t bytes)
@@ -284,15 +282,16 @@ static void sim_write(void *ctx, unsigned ch, uint32_t off,
     (void)ctx;
     memcpy(sim_ring[ch] + off, data, bytes);
 }
-static void test_lsax_stream(void)
+static void test_tick_stream(void)
 {
     struct sra_player p;
     struct sra_track t;
     struct sra_io io;
-    struct ra_ring_poll poll;
+    struct ra_tick_sched sched;
     uint32_t gen = 0, abs_block;
     unsigned pos = 0;       /* playhead block in ring */
-    unsigned lsax = 0;      /* LSAX as block offset in ring */
+    unsigned repeat = 0;    /* repeat address, ring start */
+    unsigned sample_acc = 0;
     static uint8_t l[5000 * 16], r[5000 * 16];
     unsigned i;
     for (i = 0; i < 5000; i++) {
@@ -307,7 +306,7 @@ static void test_lsax_stream(void)
     io.key_off = rec_off; io.set_volume = rec_vol;
     sra_init(&p, 2048, 512);
     CHECK(sra_start(&p, &t, 5000, io, &gen) == SRA_OK);
-    ra_ring_poll_init(&poll);
+    ra_tick_sched_init(&sched, 512, 0x1000);
     for (abs_block = 0; abs_block < 30000; abs_block++) {
         unsigned expect = abs_block < 5000
                               ? abs_block
@@ -316,25 +315,26 @@ static void test_lsax_stream(void)
                          (sim_ring[0][pos * 16 + 3] << 8);
         unsigned got_r = sim_ring[1][pos * 16 + 2] |
                          (sim_ring[1][pos * 16 + 3] << 8);
-        int rw = 0;
-        unsigned refills, k;
-        /* Hardware: loop-start flag copies block addr to LSAX. */
-        if (sim_ring[0][pos * 16 + 1] & 4) lsax = pos;
         if (got_l != expect || got_r != expect) {
-            printf("FAIL lsax stream abs %u pos %u got %u/%u "
+            printf("FAIL tick stream abs %u pos %u got %u/%u "
                    "expect %u\n", abs_block, pos, got_l, got_r, expect);
             failures++;
             break;
         }
-        /* Advance; end+repeat jumps to LSAX. */
+        /* Hardware: loop-start flag copies block addr to the
+         * repeat address; end+repeat jumps there.  Only ring
+         * block 0 has the flag, so repeat stays 0. */
+        if (sim_ring[0][pos * 16 + 1] & 4) repeat = pos;
         if (sim_ring[0][pos * 16 + 1] & 1)
-            pos = lsax;
+            pos = repeat;
         else
             pos = (pos + 1) % 2048;
-        /* Tick every 26 blocks: poll LSAX, refill, rewrite. */
-        if (abs_block % 26 == 25) {
-            refills = ra_ring_poll_update(&poll, lsax / 512, 4, &rw);
-            if (rw) lsax = 0;
+        /* One tick per 735 samples = 26.25 blocks. */
+        sample_acc += 28;
+        while (sample_acc >= 735) {
+            unsigned refills, k;
+            sample_acc -= 735;
+            refills = ra_tick_sched_update(&sched);
             for (k = 0; k < refills; k++)
                 CHECK(sra_on_slot_done(&p, gen) == SRA_OK);
         }
@@ -349,8 +349,8 @@ int main(void)
     test_cue();
     test_toggle();
     test_override();
-    test_poll();
-    test_lsax_stream();
+    test_sched();
+    test_tick_stream();
     test_refine();
     if (failures) {
         printf("%d failures\n", failures);

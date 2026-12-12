@@ -7,7 +7,8 @@
  * Two SPU voices (L/R) loop forever over a small SPU-RAM ring per
  * channel (first block flag 4 = loop start, last block flags 3 =
  * end+repeat).  The CPU refills each ring slot as the playhead leaves
- * it, copying ADPCM blocks from the expanded-RAM cache; the cache
+ * it (timing from the caller's tick scheduler), copying ADPCM
+ * blocks from the expanded-RAM cache; the cache
  * source wraps from the track end back to the loop-start block.
  * Stored blocks carry flag byte 0; refill patches flags only on blocks
  * landing at ring positions 0 and ring_blocks-1.
@@ -24,8 +25,8 @@
  * playback requires loaded_blocks == total_blocks.  If refill reaches
  * unloaded cache it inserts silence blocks, counts an underrun and
  * does not advance the source (playback time slips; it never plays
- * garbage).  Pause/resume granularity is one slot unless the caller
- * refines abs_played from the SPU current-address register.
+ * garbage).  Pause/resume granularity is one slot; the SPU has no
+ * current-address register to refine it with (voice +12 is ENVX).
  */
 
 enum sra_result { SRA_OK = 0, SRA_INVALID = -1, SRA_STALE = -2 };
@@ -71,11 +72,11 @@ int sra_start(struct sra_player *, const struct sra_track *,
               uint32_t loaded_blocks, struct sra_io, uint32_t *generation);
 int sra_set_loaded(struct sra_player *, uint32_t generation,
                    uint32_t loaded_blocks);
-/* Call when the playhead finishes a slot (SPU IRQ on target). */
+/* Call when the playhead finishes a slot (tick scheduler). */
 int sra_on_slot_done(struct sra_player *, uint32_t generation);
 int sra_pause(struct sra_player *, uint32_t generation);
-/* Refine abs_played from the SPU current-address register before
- * pause: abs_blocks must lie within [abs_played, abs_played+slot]. */
+/* Refine abs_played before pause from a caller-side estimate:
+ * abs_blocks must lie within [abs_played, abs_played+slot]. */
 int sra_refine_played(struct sra_player *, uint32_t generation,
                       uint64_t abs_blocks);
 int sra_resume(struct sra_player *, uint32_t generation);

@@ -67,15 +67,17 @@ static void fill_slot(struct sra_player *p, uint32_t slot)
                 bytes_copy(dst, SILENCE, BLOCK_BYTES);
                 underran = 1;
             }
-            /* Loop-start flag on every slot's first block: the
-             * hardware copies that block's address into LSAX,
-             * which is how the adapter senses slot entry (there
-             * is no current-address register).  End+repeat only
-             * on the ring's last block; the adapter rewrites
-             * LSAX to the ring start while the last slot plays,
-             * so the end jump wraps the whole ring instead of
-             * repeating the last slot. */
-            dst[1] = (uint8_t)((pos % p->slot_blocks == 0 ? 4 : 0) |
+            /* Loop-start flag only on the ring's first block, so
+             * the repeat address always names the ring start and
+             * the end+repeat jump on the last block wraps the
+             * whole ring.  Per-slot loop-start flags (TRIAL03)
+             * would move the repeat address to the last slot,
+             * and rewriting LSAX to fix that latches it against
+             * further loop-start updates until key-on (PSXSPX;
+             * DuckStation ignore_loop_address), which blinded
+             * slot-entry sensing after one lap.  Refill timing
+             * comes from the tick scheduler instead. */
+            dst[1] = (uint8_t)((pos == 0 ? 4 : 0) |
                                (pos == p->ring_blocks - 1 ? 3 : 0));
         }
         if (underran && ch == 0) p->underruns++;
