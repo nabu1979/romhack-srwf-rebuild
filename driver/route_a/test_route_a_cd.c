@@ -56,23 +56,29 @@ static int fake_native_busy(void *ctx)
     return fake.native_busy;
 }
 
-static void build_disc(void)
+static void build_disc_geo(uint32_t total_blocks, uint32_t slots,
+                           uint32_t file_sectors, uint32_t intro)
 {
     uint32_t i;
     memset(disc, 0, sizeof disc);
     memcpy(disc, "RAS2", 4);
     /* rate, pitch, intro, loop, total, intro_end, loop_end,
      * channel_bytes, slot_blocks, file_sectors */
-    uint32_t fields[] = {44100, 4096, 1036, TOTAL_BLOCKS - 1036,
-                         TOTAL_BLOCKS, 29005, 4205587,
-                         TOTAL_BLOCKS * 16, SLOT_BLOCKS, FILE_SECTORS};
+    uint32_t fields[] = {44100, 4096, intro, total_blocks - intro,
+                         total_blocks, 29005, 4205587,
+                         total_blocks * 16, SLOT_BLOCKS, file_sectors};
     memcpy(disc + 4, fields, sizeof fields);
-    for (i = 0; i < SLOTS; i++) {
+    for (i = 0; i < slots; i++) {
         /* L slot filled with slot index, R slot with 255-index. */
         memset(disc + (1 + i * 8) * 2048, (int)(i % 251), 8192);
         memset(disc + (1 + i * 8 + 4) * 2048, (int)(255 - i % 251),
                8192);
     }
+}
+
+static void build_disc(void)
+{
+    build_disc_geo(TOTAL_BLOCKS, SLOTS, FILE_SECTORS, 1036);
 }
 
 int main(void)
@@ -198,6 +204,69 @@ int main(void)
     while (!ra_cd_cancel(&l, &io) && ticks++ < 100)
         ra_cd_tick(&l, &io);
     assert(l.state == RA_CD_IDLE);
+
+    /* Two-song switching (TRIAL03): No.1 geometry loads to head
+     * (24 slots), is cancelled mid-load with a chunk in flight,
+     * No.10 geometry (107090 blocks, 210 slots, 1681 sectors,
+     * intro 9362) then loads from the same cache to done, and
+     * switching back to No.1 reloads cleanly.  The fake disc is
+     * rebuilt per song, as the file ID switch would present a
+     * different file; cache contents must follow the new song,
+     * never the previous one. */
+    {
+        struct ra_cd_loader l2;
+        unsigned ev2;
+        int t2;
+        build_disc();
+        memset(&fake, 0, sizeof fake);
+        memset(cache, 0xa5, sizeof cache);
+        ra_cd_init(&l2);
+        assert(ra_cd_begin(&l2, 0, FILE_SECTORS, TOTAL_BLOCKS,
+                           SLOT_BLOCKS, 24, 1, cache) == 0);
+        ev2 = 0; t2 = 0;
+        while (!(ev2 & RA_CD_EV_HEAD) && t2++ < 10000)
+            ev2 = ra_cd_tick(&l2, &io);
+        assert(ev2 & RA_CD_EV_HEAD);
+        assert(l2.slots_loaded >= 24);
+        assert(ra_cd_loaded_blocks(&l2) == 24 * SLOT_BLOCKS);
+        assert(cache[0] == 0 && cache[8192] == 255);
+        /* Cancel with the next chunk in flight; cache must not be
+         * reused until the read settles. */
+        assert(l2.in_flight);
+        t2 = 0;
+        while (!ra_cd_cancel(&l2, &io) && t2++ < 100)
+            ra_cd_tick(&l2, &io);
+        assert(l2.state == RA_CD_IDLE);
+        /* Switch to No.10 geometry on the same cache. */
+        build_disc_geo(107090, 210, 1681, 9362);
+        memset(&fake, 0, sizeof fake);
+        memset(cache, 0x5a, sizeof cache);
+        assert(ra_cd_begin(&l2, 0, 1681, 107090, SLOT_BLOCKS,
+                           24, 1, cache) == 0);
+        ev2 = 0; t2 = 0;
+        while (!(ev2 & RA_CD_EV_DONE) && t2++ < 100000) {
+            ev2 |= ra_cd_tick(&l2, &io);
+            assert(!(ev2 & RA_CD_EV_ERROR));
+        }
+        assert(ev2 & RA_CD_EV_HEAD);
+        assert(l2.state == RA_CD_DONE);
+        assert(ra_cd_loaded_blocks(&l2) == 107090);
+        assert(fake.issues == 1 + 210);
+        assert(cache[0] == 0 && cache[8192] == 255);
+        assert(cache[209 * 2 * 8192] == 209 % 251);
+        /* Switch back to No.1; head content follows. */
+        build_disc();
+        memset(&fake, 0, sizeof fake);
+        memset(cache, 0xa5, sizeof cache);
+        assert(ra_cd_begin(&l2, 0, FILE_SECTORS, TOTAL_BLOCKS,
+                           SLOT_BLOCKS, 24, 1, cache) == 0);
+        ev2 = 0; t2 = 0;
+        while (!(ev2 & RA_CD_EV_HEAD) && t2++ < 10000)
+            ev2 = ra_cd_tick(&l2, &io);
+        assert(ev2 & RA_CD_EV_HEAD);
+        assert(cache[0] == 0 && cache[8192] == 255);
+        assert(cache[23 * 2 * 8192] == 23);
+    }
 
     printf("route_a_cd tests ok (head_tick=%d)\n", head_tick);
     return 0;

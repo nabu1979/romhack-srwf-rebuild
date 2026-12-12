@@ -105,7 +105,15 @@ enum {
     D_CD_STATE, D_CD_SLOTS_LOADED, D_CD_CHUNKS, D_CD_YIELDS,
     D_CD_ERRORS, D_CD_HEAD_TICKS, D_CD_PENDING_TRACK,
     D_CD_FALLBACKS, D_SYNC_WAITS, D_SYNC_TIMEOUTS, D_NAME_INJECT,
-    D_CD_QUEUE
+    D_CD_QUEUE,
+    /* TRIAL03 stage discrimination for the ID-12 silence:
+     * which file ID the loader began on, the first header word
+     * actually read, start_cached failures, FNV-1a of the first
+     * 256 cache bytes at head arrival (head content proof),
+     * per-track begin counts packed 8 bits each, and the native
+     * CD mode word (header +0xc) sampled each loader tick. */
+    D_CD_FILE_ID, D_CD_HEADER0, D_CD_START_FAILS, D_CD_HEAD_FNV,
+    D_CD_BEGINS, D_CD_MODE
 };
 volatile uint32_t route_a_diag[64];
 
@@ -598,6 +606,8 @@ static void drive_loader(void)
         pending_track >= 0) {
         const struct ra_track_cfg *cfg = &ra_tracks[pending_track];
         ra_cd_hw_set_file(cfg->file_id);
+        route_a_diag[D_CD_FILE_ID] = cfg->file_id;
+        route_a_diag[D_CD_BEGINS] += 1u << (pending_track * 8);
         /* file_lba 0: hw maps sector offsets by file ID. */
         if (ra_cd_begin(&cd_loader, 0, cfg->file_sectors,
                         cfg->total_blocks, RA_SLOT_BLOCKS,
@@ -616,18 +626,27 @@ static void drive_loader(void)
     route_a_diag[D_CD_CHUNKS] = cd_loader.chunks_issued;
     route_a_diag[D_CD_YIELDS] = cd_loader.yields;
     route_a_diag[D_CD_QUEUE] = ra_cd_hw_queue_state();
+    route_a_diag[D_CD_MODE] = rd32(0x8014fec8u + 0xcu);
+    route_a_diag[D_CD_HEADER0] =
+        (uint32_t)cd_loader.header[0] |
+        ((uint32_t)cd_loader.header[1] << 8) |
+        ((uint32_t)cd_loader.header[2] << 16) |
+        ((uint32_t)cd_loader.header[3] << 24);
     if (player.playing && active_track == pending_track &&
         pending_started)
         sra_set_loaded(&player, generation, ra_cd_loaded_blocks(&cd_loader));
     if (ev & RA_CD_EV_HEAD) {
         route_a_diag[D_CD_HEAD_TICKS] =
             route_a_diag[D_TICKS] - pending_tick;
+        route_a_diag[D_CD_HEAD_FNV] =
+            ra_fnv1a((const uint8_t *)RA_CACHE_BASE, 256u);
         if (pending_track >= 0 && !pending_started) {
             if (start_cached(pending_track, pending_owner,
                              ra_cd_loaded_blocks(&cd_loader)) == 0) {
                 pending_started = 1;
             } else {
                 route_a_diag[D_CD_ERRORS]++;
+                route_a_diag[D_CD_START_FAILS]++;
                 stream_fallback();
                 return;
             }

@@ -136,7 +136,15 @@ def main():
                            disc_name="", **meta))
         payload += blob
         payload += bytes((-len(payload)) % 16)
-    unused_ids = [11, 12, 23, 24, 25, 26, 27, 28]
+    # ID 12 is deliberately last: in PoC-B TRIAL02 the track on
+    # ID 12 / RAS00002.BIN (No.10) was silent even when selected
+    # first, while ID 11 / RAS00001.BIN (No.1) played.  Static
+    # checks (name injection target, directory record, RAS2
+    # header, media placement) found no ID-12-specific defect,
+    # so the cause is unproven; TRIAL03 routes the second track
+    # through ID 23 to bypass whatever ID-12-specific path it
+    # was, and adds diagnostics to distinguish the stages.
+    unused_ids = [11, 23, 24, 25, 26, 27, 28, 12]
     for spec in a.stream_track:
         index_s, _, rest = spec.partition(":")
         path_s, _, lba_s = rest.rpartition(":")
