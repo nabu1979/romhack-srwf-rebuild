@@ -67,7 +67,15 @@ static void fill_slot(struct sra_player *p, uint32_t slot)
                 bytes_copy(dst, SILENCE, BLOCK_BYTES);
                 underran = 1;
             }
-            dst[1] = (uint8_t)((pos == 0 ? 4 : 0) |
+            /* Loop-start flag on every slot's first block: the
+             * hardware copies that block's address into LSAX,
+             * which is how the adapter senses slot entry (there
+             * is no current-address register).  End+repeat only
+             * on the ring's last block; the adapter rewrites
+             * LSAX to the ring start while the last slot plays,
+             * so the end jump wraps the whole ring instead of
+             * repeating the last slot. */
+            dst[1] = (uint8_t)((pos % p->slot_blocks == 0 ? 4 : 0) |
                                (pos == p->ring_blocks - 1 ? 3 : 0));
         }
         if (underran && ch == 0) p->underruns++;

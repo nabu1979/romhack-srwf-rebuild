@@ -80,9 +80,17 @@ void ra_spu_key_off(struct ra_spu *s, uint32_t voice_mask)
     key_bits(s, R_KOF_LO, voice_mask);
 }
 
-uint32_t ra_spu_current_addr(struct ra_spu *s, unsigned voice)
+uint32_t ra_spu_repeat_addr(struct ra_spu *s, unsigned voice)
 {
-    return (uint32_t)s->spu[voice * 8u + 6u] << 3;
+    /* LSAX is voice register +14 (halfword 7), NOT +12: +12 is
+     * ENVX, the envelope level. */
+    return (uint32_t)s->spu[voice * 8u + 7u] << 3;
+}
+
+void ra_spu_set_repeat_addr(struct ra_spu *s, unsigned voice,
+                            uint32_t addr)
+{
+    s->spu[voice * 8u + 7u] = (uint16_t)(addr >> 3);
 }
 
 void ra_spu_clear_masks(struct ra_spu *s, uint32_t voice_mask)

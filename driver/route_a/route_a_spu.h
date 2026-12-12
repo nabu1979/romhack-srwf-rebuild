@@ -5,8 +5,14 @@
 /* Route A PoC-A: direct SPU register layer for the two reserved stream
  * voices.  Register map (PS1 SPU, base 0x1f801c00):
  *   voice v: +16v volume L/R (+0/+2), pitch +4, start addr>>3 +6,
- *            ADSR1 +8, ADSR2 +10, current addr>>3 +12 (read),
- *            repeat addr>>3 +14
+ *            ADSR1 +8, ADSR2 +10, ENVX (envelope level) +12,
+ *            repeat addr>>3 +14 (LSAX)
+ *   There is NO current-address register: +12 is ENVX, not the
+ *   playhead.  (TRIAL02 read it as the playhead; ENVX is constant
+ *   at sustain, so no slot ever completed and the 1.30s ring
+ *   repeated.)  Slot entry is sensed via LSAX instead: a
+ *   loop-start flag on each slot's first block copies that
+ *   block's address into LSAX, which software can read back.
  *   0x1f801d88/8a KON, d8c/8e KOF (write-only, single bits),
  *   d90/92 PMON, d94/96 NON, d98/9a EON (full-mask registers),
  *   da4 IRQ addr, da6 transfer addr>>3, da8 transfer data,
@@ -47,8 +53,13 @@ void ra_spu_voice_volume(struct ra_spu *, unsigned voice,
                          uint16_t vol_left, uint16_t vol_right);
 void ra_spu_key_on(struct ra_spu *, uint32_t voice_mask);
 void ra_spu_key_off(struct ra_spu *, uint32_t voice_mask);
-/* Current playhead byte address in SPU RAM. */
-uint32_t ra_spu_current_addr(struct ra_spu *, unsigned voice);
+/* LSAX: repeat (loop-start) byte address in SPU RAM.  Hardware
+ * copies the current block address here when it decodes a
+ * loop-start flag, so reading it back reports the most recently
+ * entered loop-start block. */
+uint32_t ra_spu_repeat_addr(struct ra_spu *, unsigned voice);
+void ra_spu_set_repeat_addr(struct ra_spu *, unsigned voice,
+                            uint32_t addr);
 /* Clear reserved bits in PMON/NON/EON hardware registers. */
 void ra_spu_clear_masks(struct ra_spu *, uint32_t voice_mask);
 /* Copy bytes (multiple of 16) into SPU RAM.  Returns 0, or -1 if a

@@ -194,7 +194,7 @@ static uint32_t ring_addr; /* 0 = not allocated */
 static uint16_t master_l, master_r; /* 0..127 */
 static uint16_t player_vol;         /* 0..0x3fff from the model */
 static int prefill_wait;
-static uint32_t poll_last_pos, poll_carry;
+static struct ra_ring_poll ring_poll;
 static volatile int busy;
 
 static uint32_t rd32(uint32_t addr) { return *(volatile uint32_t *)addr; }
@@ -312,8 +312,7 @@ static void io_key_on(void *ctx, uint16_t pitch)
     ra_spu_voice_setup(&spu, voices[1],
                        ring_addr + RA_RING_BLOCKS * 16u, pitch, 0,
                        scaled(player_vol, master_r));
-    poll_last_pos = 0;
-    poll_carry = 0;
+    ra_ring_poll_init(&ring_poll);
     ra_spu_key_on(&spu, voice_mask());
 }
 
@@ -392,15 +391,8 @@ static void apply_pause(void)
     int desired = user_paused || io_depth > 0 || card_held;
     if (!player.playing || desired == player.paused) return;
     if (desired) {
-        uint32_t pos, offset;
-        if (voices_latched && ring_addr) {
-            pos = (ra_spu_current_addr(&spu, voices[0]) - ring_addr) / 16u;
-            offset = ra_poll_offset_in_slot(pos, player.next_slot,
-                                            RA_RING_BLOCKS, RA_SLOT_BLOCKS);
-            if (offset < RA_SLOT_BLOCKS)
-                sra_refine_played(&player, generation,
-                                  player.abs_played + offset);
-        }
+        /* No playhead register exists (voice +12 is ENVX), so
+         * pause/resume granularity stays one slot. */
         if (sra_pause(&player, generation) == SRA_OK)
             route_a_diag[D_PAUSES]++;
     } else {
@@ -645,7 +637,8 @@ int ra_directory_silent_impl(int port, int slot)
 }
 
 /* Audio tick tail (after native SEQ processing and Flush): poll the
- * L voice playhead and refill completed ring slots; poll card state
+ * L voice LSAX for slot entry and refill completed ring slots;
+ * poll card state
  * and control volume.  Deferred one tick while a main-side operation
  * holds the busy flag; slot slack (>=0.325s) absorbs that. */
 void ra_tick_impl(void)
@@ -681,14 +674,36 @@ void ra_tick_impl(void)
         }
     }
     {
-        uint32_t pos = (ra_spu_current_addr(&spu, voices[0]) - ring_addr) /
-                       16u;
-        unsigned slots = ra_poll_slots(pos, &poll_last_pos, &poll_carry,
-                                       RA_RING_BLOCKS, RA_SLOT_BLOCKS);
+        /* Slot entry is sensed via LSAX readback: each slot's
+         * first block has a loop-start flag, so LSAX holds the
+         * entered slot's start address.  (Voice +12 is ENVX, the
+         * envelope level, not a playhead; TRIAL02 polled it and
+         * the ring repeated.) */
+        uint32_t lsax = ra_spu_repeat_addr(&spu, voices[0]);
         unsigned nslots = RA_RING_BLOCKS / RA_SLOT_BLOCKS;
-        unsigned i;
-        if (slots >= nslots) {
+        unsigned slot_bytes = RA_SLOT_BLOCKS * 16u;
+        unsigned entered, slots, i;
+        int rewrite_repeat = 0;
+        if (lsax < ring_addr ||
+            lsax >= ring_addr + RA_RING_BLOCKS * 16u ||
+            (lsax - ring_addr) % slot_bytes) {
+            route_a_diag[D_FAULTS]++;
+            return;
+        }
+        entered = (lsax - ring_addr) / slot_bytes;
+        if (ring_poll.lap_pending && entered != 0)
             route_a_diag[D_LAPS]++;
+        slots = ra_ring_poll_update(&ring_poll, entered, nslots,
+                                    &rewrite_repeat);
+        if (rewrite_repeat) {
+            /* Last slot playing: point the end+repeat jump at
+             * the ring start for both channels before it ends. */
+            ra_spu_set_repeat_addr(&spu, voices[0], ring_addr);
+            ra_spu_set_repeat_addr(&spu, voices[1],
+                                   ring_addr + RA_RING_BLOCKS * 16u);
+        }
+        if (slots >= nslots) {
+            route_a_diag[D_FAULTS]++;
             slots = nslots - 1u;
         }
         for (i = 0; i < slots; i++)

@@ -47,10 +47,17 @@ int main(void)
     sra_init(&p, RING_BLOCKS, SLOT_BLOCKS);
     assert(sra_start(&p, &track, 96, io, &gen) == SRA_OK);
     assert(key_ons == 1 && last_volume == 0x3fff);
-    /* Prefill: ring holds source blocks 0..63, flags at ring ends. */
+    /* Prefill: ring holds source blocks 0..63.  Every slot's
+     * first block carries a loop-start flag (LSAX slot-entry
+     * sensing); only the ring's last block is end+repeat. */
     assert(ring[0][0] == 0 && ring[0][1] == 4);
-    assert(ring[0][63 * 16] == 63 && ring[0][63 * 16 + 1] == 3);
+    assert(ring[0][16 * 16 + 1] == 4);
+    assert(ring[0][32 * 16 + 1] == 4);
+    assert(ring[0][48 * 16 + 1] == 4);
+    assert(ring[0][17] == 0 && ring[0][63 * 16 + 1] == 3);
+    assert(ring[0][63 * 16] == 63);
     assert(ring[1][16] == 254 && ring[1][17] == 0);
+    assert(ring[1][16 * 16 + 1] == 4 && ring[1][63 * 16 + 1] == 3);
 
     /* Play 8 slots: copies advance 64..127, wrapping 96 -> 32. */
     for (slot = 0; slot < 8; slot++)

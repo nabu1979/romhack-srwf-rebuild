@@ -72,18 +72,33 @@ uint32_t ra_fnv1a(const uint8_t *data, uint32_t bytes);
 int ra_cue_match(const struct ra_track_cfg *cfg, unsigned count,
                  const uint8_t *seq, uint32_t seq_size);
 
-/* Ring polling: given the playhead block position inside the ring
- * (0..ring_blocks-1) and the previous sampled position, return how
- * many whole slots completed since, updating *carry_blocks (blocks
- * into the current slot).  Assumes the playhead advanced less than
- * one full ring since the last sample (tick 16.7ms vs ring >=1.3s).
- */
-unsigned ra_poll_slots(uint32_t pos_blocks, uint32_t *last_pos,
-                       uint32_t *carry_blocks, uint32_t ring_blocks,
-                       uint32_t slot_blocks);
-/* Blocks the playhead is into the slot that next_slot indexes, for
- * pause refinement; returns slot_blocks if pos is outside that slot
- * (caller then keeps slot granularity). */
-uint32_t ra_poll_offset_in_slot(uint32_t pos_blocks, uint32_t next_slot,
-                                uint32_t ring_blocks, uint32_t slot_blocks);
+/* Ring slot-entry polling via LSAX readback.
+ *
+ * There is no SPU current-address register (voice +12 is ENVX).
+ * Instead, every slot's first block carries a loop-start flag, so
+ * the hardware copies that block's address into LSAX when the
+ * playhead enters the slot; the adapter polls LSAX each tick and
+ * reports the entered slot index here.
+ *
+ * The ring's last block carries end+repeat.  When the last slot
+ * is entered, the caller must rewrite LSAX to the ring start
+ * (rewrite_repeat=1) before that slot ends, or the end jump
+ * would repeat the last slot.  After the rewrite LSAX reads as
+ * slot 0 while the playhead is still in the last slot, so the
+ * lap is only confirmed when LSAX next shows slot >= 1; that
+ * transition completes both the last slot and slot 0 (2 refills
+ * for entered==1).  entered==0 readings while lap_pending are
+ * ignored.
+ *
+ * Returns how many completed slots to refill now (the model's
+ * next_slot order).  Assumes the playhead advanced less than one
+ * full ring since the last sample; a longer stall repeats stale
+ * ring data and the count is capped by the caller. */
+struct ra_ring_poll {
+    unsigned last_entered; /* slot LSAX last reported, 0 at start */
+    int lap_pending;       /* LSAX rewritten, lap unconfirmed */
+};
+void ra_ring_poll_init(struct ra_ring_poll *p);
+unsigned ra_ring_poll_update(struct ra_ring_poll *p, unsigned entered,
+                             unsigned nslots, int *rewrite_repeat);
 #endif

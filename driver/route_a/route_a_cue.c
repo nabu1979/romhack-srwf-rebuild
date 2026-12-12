@@ -86,27 +86,33 @@ int ra_cue_match(const struct ra_track_cfg *cfg, unsigned count,
     return -1;
 }
 
-unsigned ra_poll_slots(uint32_t pos_blocks, uint32_t *last_pos,
-                       uint32_t *carry_blocks, uint32_t ring_blocks,
-                       uint32_t slot_blocks)
+void ra_ring_poll_init(struct ra_ring_poll *p)
 {
-    uint32_t delta, total;
-    if (!ring_blocks || !slot_blocks) return 0;
-    pos_blocks %= ring_blocks;
-    delta = (pos_blocks + ring_blocks - (*last_pos % ring_blocks)) %
-            ring_blocks;
-    *last_pos = pos_blocks;
-    total = *carry_blocks + delta;
-    *carry_blocks = total % slot_blocks;
-    return total / slot_blocks;
+    p->last_entered = 0;
+    p->lap_pending = 0;
 }
 
-uint32_t ra_poll_offset_in_slot(uint32_t pos_blocks, uint32_t next_slot,
-                                uint32_t ring_blocks, uint32_t slot_blocks)
+unsigned ra_ring_poll_update(struct ra_ring_poll *p, unsigned entered,
+                             unsigned nslots, int *rewrite_repeat)
 {
-    uint32_t start, offset;
-    if (!ring_blocks || !slot_blocks) return slot_blocks;
-    start = (next_slot * slot_blocks) % ring_blocks;
-    offset = (pos_blocks % ring_blocks + ring_blocks - start) % ring_blocks;
-    return offset < slot_blocks ? offset : slot_blocks;
+    unsigned refills;
+    *rewrite_repeat = 0;
+    if (!nslots || entered >= nslots) return 0;
+    if (p->lap_pending) {
+        if (entered == 0) return 0; /* last slot or slot 0: same LSAX */
+        /* Lap confirmed: the last slot and slots 0..entered-1
+         * completed since the rewrite. */
+        refills = entered + 1;
+        p->lap_pending = 0;
+    } else {
+        if (entered == p->last_entered) return 0;
+        refills = (entered + nslots - p->last_entered) % nslots;
+        if (!refills) refills = nslots; /* full lap between samples */
+    }
+    p->last_entered = entered;
+    if (entered == nslots - 1) {
+        *rewrite_repeat = 1;
+        p->lap_pending = 1;
+    }
+    return refills;
 }

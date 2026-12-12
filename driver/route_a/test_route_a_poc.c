@@ -49,8 +49,17 @@ static void test_spu(void)
     CHECK(fake_spu[0x0c8] == 0xffff && fake_spu[0x0c9] == 0x3f);
     CHECK(fake_spu[0x0cb] == 0x3f && fake_spu[0x0cd] == 0x3f);
 
-    fake_spu[22 * 8 + 6] = (uint16_t)(0x61230 / 8);
-    CHECK(ra_spu_current_addr(&s, 22) == 0x61230);
+    /* LSAX is halfword 7 (+14); halfword 6 (+12) is ENVX, the
+     * envelope level.  TRIAL02 read +12 as a playhead: ENVX is
+     * constant at sustain, so no slot completed and the ring
+     * repeated.  Pin both registers so the mock cannot share
+     * that mistake again. */
+    fake_spu[22 * 8 + 6] = 0x7fff; /* ENVX at sustain */
+    fake_spu[22 * 8 + 7] = (uint16_t)(0x61230 / 8);
+    CHECK(ra_spu_repeat_addr(&s, 22) == 0x61230);
+    ra_spu_set_repeat_addr(&s, 22, 0x60000);
+    CHECK(fake_spu[22 * 8 + 7] == 0x60000 / 8);
+    CHECK(fake_spu[22 * 8 + 6] == 0x7fff); /* ENVX untouched */
 
     /* CPU write: SPUCNT mode set then restored, data streamed. */
     fake_spu[0x0d5] = 0x8000; /* SPU enable, mode 0 */
@@ -101,18 +110,51 @@ static void test_cue(void)
 
 static void test_poll(void)
 {
-    uint32_t last = 0, carry = 0;
-    /* ring 2048 blocks, slot 512. */
-    CHECK(ra_poll_slots(100, &last, &carry, 2048, 512) == 0);
-    CHECK(carry == 100);
-    CHECK(ra_poll_slots(600, &last, &carry, 2048, 512) == 1);
-    CHECK(carry == 88);
-    /* Wrap past ring end: 600 -> 100 is 1548 blocks. */
-    CHECK(ra_poll_slots(100, &last, &carry, 2048, 512) == 3);
-    CHECK(carry == 88 + 1548 - 3 * 512);
-    CHECK(ra_poll_offset_in_slot(600, 1, 2048, 512) == 88);
-    CHECK(ra_poll_offset_in_slot(100, 1, 2048, 512) == 512);
-    CHECK(ra_poll_offset_in_slot(10, 0, 2048, 512) == 10);
+    struct ra_ring_poll p;
+    int rw = -1;
+    unsigned total = 0;
+    /* 4 slots.  Normal lap: enter 1,2,3 (rewrite at 3), LSAX
+     * reads 0 during last slot and slot 0 (ignored), enter 1
+     * confirms the lap and completes slots 3 and 0. */
+    ra_ring_poll_init(&p);
+    CHECK(ra_ring_poll_update(&p, 0, 4, &rw) == 0 && rw == 0);
+    CHECK(ra_ring_poll_update(&p, 1, 4, &rw) == 1 && rw == 0);
+    CHECK(ra_ring_poll_update(&p, 1, 4, &rw) == 0);
+    CHECK(ra_ring_poll_update(&p, 2, 4, &rw) == 1 && rw == 0);
+    CHECK(ra_ring_poll_update(&p, 3, 4, &rw) == 1 && rw == 1);
+    CHECK(ra_ring_poll_update(&p, 0, 4, &rw) == 0 && rw == 0);
+    CHECK(ra_ring_poll_update(&p, 0, 4, &rw) == 0);
+    CHECK(ra_ring_poll_update(&p, 1, 4, &rw) == 2 && rw == 0);
+    CHECK(ra_ring_poll_update(&p, 2, 4, &rw) == 1);
+    CHECK(ra_ring_poll_update(&p, 3, 4, &rw) == 1 && rw == 1);
+    CHECK(ra_ring_poll_update(&p, 1, 4, &rw) == 2);
+
+    /* Tick stall skipping entries: 0 -> 3 refills slots 0,1,2
+     * and still rewrites LSAX; lap confirmed at entered 2
+     * refills 3,0,1. */
+    ra_ring_poll_init(&p);
+    CHECK(ra_ring_poll_update(&p, 3, 4, &rw) == 3 && rw == 1);
+    CHECK(ra_ring_poll_update(&p, 0, 4, &rw) == 0);
+    CHECK(ra_ring_poll_update(&p, 2, 4, &rw) == 3 && rw == 0);
+    CHECK(ra_ring_poll_update(&p, 3, 4, &rw) == 1 && rw == 1);
+
+    /* Long-run accounting: 40 laps of single-step entries refill
+     * 4 slots per lap with no drift or double-count; the final
+     * lap's last-slot+slot0 pair is counted at the next lap's
+     * entered==1, hence 159 here. */
+    ra_ring_poll_init(&p);
+    {
+        unsigned lap, entered;
+        for (lap = 0; lap < 40; lap++) {
+            for (entered = 1; entered < 4; entered++)
+                total += ra_ring_poll_update(&p, entered, 4, &rw);
+            total += ra_ring_poll_update(&p, 0, 4, &rw);
+        }
+    }
+    CHECK(total == 40 * 4 - 1);
+
+    /* Invalid entered is ignored. */
+    CHECK(ra_ring_poll_update(&p, 4, 4, &rw) == 0);
 }
 
 /* Model pause refinement with a recording io. */
@@ -225,6 +267,82 @@ static void test_override(void)
     CHECK(g.ss_enabled == 1);
 }
 
+
+/* Full LSAX-sensed streaming simulation at real geometry
+ * (ring 2048 blocks, slot 512, tick every 26 blocks ~735 samples
+ * at 44.1kHz): a fake playhead walks the ring block by block,
+ * hardware copies slot-start addresses into LSAX, the end+repeat
+ * block jumps to LSAX, and ticks poll LSAX and refill.  The
+ * played source sequence must stay continuous across ring laps
+ * and the intro->loop wrap.  This is the TRIAL02 failure mode:
+ * polling ENVX instead of LSAX refilled nothing and the first
+ * ring lap (2048 blocks = 1.30s at 44.1kHz) repeated. */
+static uint8_t sim_ring[2][2048 * 16];
+static void sim_write(void *ctx, unsigned ch, uint32_t off,
+                      const uint8_t *data, uint32_t bytes)
+{
+    (void)ctx;
+    memcpy(sim_ring[ch] + off, data, bytes);
+}
+static void test_lsax_stream(void)
+{
+    struct sra_player p;
+    struct sra_track t;
+    struct sra_io io;
+    struct ra_ring_poll poll;
+    uint32_t gen = 0, abs_block;
+    unsigned pos = 0;       /* playhead block in ring */
+    unsigned lsax = 0;      /* LSAX as block offset in ring */
+    static uint8_t l[5000 * 16], r[5000 * 16];
+    unsigned i;
+    for (i = 0; i < 5000; i++) {
+        memset(l + i * 16, 0, 16);
+        memset(r + i * 16, 0, 16);
+        l[i * 16 + 2] = r[i * 16 + 2] = (uint8_t)i;
+        l[i * 16 + 3] = r[i * 16 + 3] = (uint8_t)(i >> 8);
+    }
+    t.left = l; t.right = r;
+    t.intro_blocks = 1000; t.total_blocks = 5000; t.pitch = 0x1000;
+    io.context = 0; io.spu_write = sim_write; io.key_on = rec_key;
+    io.key_off = rec_off; io.set_volume = rec_vol;
+    sra_init(&p, 2048, 512);
+    CHECK(sra_start(&p, &t, 5000, io, &gen) == SRA_OK);
+    ra_ring_poll_init(&poll);
+    for (abs_block = 0; abs_block < 30000; abs_block++) {
+        unsigned expect = abs_block < 5000
+                              ? abs_block
+                              : 1000 + (abs_block - 5000) % 4000;
+        unsigned got_l = sim_ring[0][pos * 16 + 2] |
+                         (sim_ring[0][pos * 16 + 3] << 8);
+        unsigned got_r = sim_ring[1][pos * 16 + 2] |
+                         (sim_ring[1][pos * 16 + 3] << 8);
+        int rw = 0;
+        unsigned refills, k;
+        /* Hardware: loop-start flag copies block addr to LSAX. */
+        if (sim_ring[0][pos * 16 + 1] & 4) lsax = pos;
+        if (got_l != expect || got_r != expect) {
+            printf("FAIL lsax stream abs %u pos %u got %u/%u "
+                   "expect %u\n", abs_block, pos, got_l, got_r, expect);
+            failures++;
+            break;
+        }
+        /* Advance; end+repeat jumps to LSAX. */
+        if (sim_ring[0][pos * 16 + 1] & 1)
+            pos = lsax;
+        else
+            pos = (pos + 1) % 2048;
+        /* Tick every 26 blocks: poll LSAX, refill, rewrite. */
+        if (abs_block % 26 == 25) {
+            refills = ra_ring_poll_update(&poll, lsax / 512, 4, &rw);
+            if (rw) lsax = 0;
+            for (k = 0; k < refills; k++)
+                CHECK(sra_on_slot_done(&p, gen) == SRA_OK);
+        }
+    }
+    CHECK(p.underruns == 0);
+    CHECK(sra_stop(&p, gen) == SRA_OK);
+}
+
 int main(void)
 {
     test_spu();
@@ -232,6 +350,7 @@ int main(void)
     test_toggle();
     test_override();
     test_poll();
+    test_lsax_stream();
     test_refine();
     if (failures) {
         printf("%d failures\n", failures);
