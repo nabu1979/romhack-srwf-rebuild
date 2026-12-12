@@ -54,6 +54,15 @@ HOOKS = [
     # sltiu sign-extends it.
     (0x8005b1a4, 0x2c621400, 0x2c624000, "word"),
     (0x8005b1ac, 0x24101400, 0x24104000, "word"),
+    # TRIAL06: main-context loader drive at the CD driver entry
+    # (addiu $sp,$sp,-0x78); veneer replays it and continues at
+    # 0x8005c204.  Fade call sites in the BGM manager (crescendo
+    # fade-out, decrescendo fade-in) and the second resume site
+    # in the fade-in handler, which TRIAL05 did not hook.
+    (0x8005c200, 0x27bdff88, "ra_cd_driver", "jump"),
+    (0x80057760, 0x0c03f0e4, "ra_fade_out", "call"),
+    (0x80057870, 0x0c03f073, "ra_fade_in", "call"),
+    (0x80057840, 0x0c03fba2, "ra_resume", "call"),
 ]
 EXE_SHA = "94eda13d943f476e7c547571579f3f52b5b6df6177ad0f38621b54f4e03782fc"
 

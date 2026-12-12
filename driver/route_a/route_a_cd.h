@@ -63,6 +63,16 @@ struct ra_cd_loader {
     uint8_t state;
     uint8_t head_reported;
     uint8_t in_flight;
+    /* TRIAL06 early prefetch: while head_only is set the loader
+     * stops issuing once head_slots are resident, and head slots
+     * land in head_dst instead of the cache, so prefetching the
+     * next track during the native fade/load sequence does not
+     * overwrite the cache the playing stream is still reading.
+     * ra_cd_adopt() clears head_only; the caller copies head_dst
+     * into the cache before starting playback.  head_slots must
+     * be a multiple of chunk_slots so no chunk straddles the
+     * head/cache boundary. */
+    uint8_t head_only;
     uint32_t file_lba;
     uint32_t file_sectors;
     uint32_t total_blocks;
@@ -75,6 +85,7 @@ struct ra_cd_loader {
     uint32_t flight_ticks;   /* ticks since issue, for timeout */
     uint32_t timeout_ticks;
     uint8_t *cache;          /* interleaved slot pairs land here */
+    uint8_t *head_dst;       /* head slots land here if non-NULL */
     /* Diagnostics. */
     uint32_t chunks_issued;
     uint32_t yields;         /* ticks deferred to native CD work */
@@ -89,6 +100,15 @@ int ra_cd_begin(struct ra_cd_loader *, uint32_t file_lba,
                 uint32_t file_sectors, uint32_t total_blocks,
                 uint32_t slot_blocks, uint32_t head_slots,
                 uint32_t chunk_slots, uint8_t *cache);
+/* Begin in head-only prefetch mode: head slots go to head_dst
+ * and issuing stops at head_slots until ra_cd_adopt(). */
+int ra_cd_begin_prefetch(struct ra_cd_loader *, uint32_t file_lba,
+                         uint32_t file_sectors, uint32_t total_blocks,
+                         uint32_t slot_blocks, uint32_t head_slots,
+                         uint32_t chunk_slots, uint8_t *cache,
+                         uint8_t *head_dst);
+/* Adopt a prefetch: resume issuing past the head. */
+void ra_cd_adopt(struct ra_cd_loader *);
 /* Advance one tick; returns ra_cd_event bits raised this tick. */
 unsigned ra_cd_tick(struct ra_cd_loader *, const struct ra_cd_io *);
 /* Cancel; returns 1 once no read is in flight (cache reusable). */

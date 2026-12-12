@@ -298,6 +298,56 @@ int main(void)
     assert(cache[0] == 0 && cache[8192] == 255);
     assert(cache[293 * 2 * 8192] == 293 % 251);
 
+    /* TRIAL06 early prefetch: head 4 slots, chunk 2, head slots
+     * land in a side buffer and issuing pauses at the head until
+     * adoption, leaving the cache (still read by the playing
+     * stream) untouched.  After adoption + caller copy, the
+     * whole track lands contiguously in the cache. */
+    {
+        static uint8_t head_buf[4 * 2 * SLOT_BLOCKS * 16];
+        unsigned issues_at_head;
+        build_disc();
+        memset(&fake, 0, sizeof fake);
+        memset(cache, 0xa5, sizeof cache);
+        memset(head_buf, 0x5a, sizeof head_buf);
+        ra_cd_init(&l);
+        assert(ra_cd_begin_prefetch(&l, 0, FILE_SECTORS, TOTAL_BLOCKS,
+                                    SLOT_BLOCKS, 4, 2, cache,
+                                    head_buf) == 0);
+        events = 0; ticks = 0;
+        while (!(events & RA_CD_EV_HEAD) && ticks++ < 10000)
+            events = ra_cd_tick(&l, &io);
+        assert(events & RA_CD_EV_HEAD);
+        assert(l.slots_loaded == 4);
+        assert(fake.issues == 1 + 2);
+        assert(head_buf[0] == 0 && head_buf[8192] == 255);
+        assert(head_buf[3 * 2 * 8192] == 3);
+        assert(cache[0] == 0xa5 && cache[4 * 2 * 8192] == 0xa5);
+        issues_at_head = fake.issues;
+        for (ticks = 0; ticks < 50; ticks++)
+            assert(ra_cd_tick(&l, &io) == RA_CD_EV_NONE);
+        assert(fake.issues == issues_at_head);
+        assert(l.state == RA_CD_LOADING);
+        ra_cd_adopt(&l);
+        memcpy(cache, head_buf, sizeof head_buf);
+        events = 0; ticks = 0;
+        while (!(events & RA_CD_EV_DONE) && ticks++ < 100000) {
+            unsigned ev = ra_cd_tick(&l, &io);
+            assert(!(ev & RA_CD_EV_ERROR));
+            events |= ev;
+        }
+        assert(l.state == RA_CD_DONE);
+        assert(fake.issues == 1 + (SLOTS + 1) / 2);
+        assert(cache[0] == 0 && cache[8192] == 255);
+        assert(cache[4 * 2 * 8192] == 4);
+        assert(cache[293 * 2 * 8192] == 293 % 251);
+        /* Straddling geometry is rejected. */
+        ra_cd_init(&l);
+        assert(ra_cd_begin_prefetch(&l, 0, FILE_SECTORS, TOTAL_BLOCKS,
+                                    SLOT_BLOCKS, 5, 2, cache,
+                                    head_buf) != 0);
+    }
+
     printf("route_a_cd tests ok (head_tick=%d)\n", head_tick);
     return 0;
 }

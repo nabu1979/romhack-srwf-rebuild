@@ -36,6 +36,8 @@ RA_ENTRY ra_stop
 RA_ENTRY ra_close
 RA_ENTRY ra_pause
 RA_ENTRY ra_resume
+RA_ENTRY ra_fade_out
+RA_ENTRY ra_fade_in
 RA_ENTRY ra_volume
 RA_ENTRY ra_all_key_off
 RA_ENTRY ra_movie_play
@@ -123,6 +125,8 @@ RA_NATIVE ra_native_stop, 0x801006bc
 RA_NATIVE ra_native_close, 0x800fc0d8
 RA_NATIVE ra_native_pause, 0x800fec78
 RA_NATIVE ra_native_resume, 0x800fee88
+RA_NATIVE ra_native_crescendo, 0x800fc390
+RA_NATIVE ra_native_decrescendo, 0x800fc1cc
 RA_NATIVE ra_native_volume, 0x80100c2c
 RA_NATIVE ra_native_all_key_off, 0x80100fec
 RA_NATIVE ra_native_spu_malloc, 0x801069fc
@@ -211,3 +215,33 @@ ra_sync_read:
  j 0x8005a6b0
  nop
 .end ra_sync_read
+
+/* CD driver entry hook (TRIAL06): jump hook at 0x8005c200
+ * displaces addiu $sp,$sp,-0x78.  The CD driver and the BGM
+ * manager runner both run from the main frame loop callback
+ * table (0x80159fd0), so driving the stream loader here, just
+ * before the native driver step, serializes chunk issue/poll
+ * with every native CD queue user.  Driving it from the audio
+ * tick (interrupt context) raced the queue API's slot
+ * allocator and pending-count update.  No arguments. */
+.globl ra_cd_driver
+.ent ra_cd_driver
+ra_cd_driver:
+ addu $t0,$sp,$zero
+ addiu $sp,$sp,-48
+ addiu $t1,$zero,-8
+ and $sp,$sp,$t1
+ sw $t0,40($sp)
+ sw $ra,36($sp)
+ sw $gp,32($sp)
+ jal ra_cd_drive_impl
+ nop
+ lw $gp,32($sp)
+ lw $ra,36($sp)
+ lw $t0,40($sp)
+ nop
+ addu $sp,$t0,$zero
+ addiu $sp,$sp,-0x78
+ j 0x8005c204
+ nop
+.end ra_cd_driver
