@@ -16,17 +16,34 @@
  * which caches location/size like any native file.
  *
  * Arbitration policy: a chunk is issued only when the queue is
- * fully idle (driver state 2, no pending, none running), so
- * native work always goes first and a resident chunk delays
- * later native work by at most one chunk (8 sectors).  The
- * synchronous-read entry 0x8005a6ac bypasses the queue and
- * fails (-1) while anything runs, with some callers ignoring
- * the result; a veneer there waits (bounded) for our own chunk
- * only.  Movie streaming also bypasses the queue; the resident
+ * idle (driver state 2, no pending), so native work always
+ * goes first and a resident chunk delays later native work by
+ * at most one chunk (8 sectors).  The header running index is
+ * NOT part of the idle test: the driver (0x8005c444) returns
+ * to state 2 when pending reaches 0 without clearing running,
+ * and only the promotion pass (0x8005a938, run when pending
+ * is nonzero) resets it to -1.  After the first native load
+ * completes, running therefore keeps pointing at the finished
+ * slot while the queue is idle; requiring running == -1 made
+ * the loader yield forever and no chunk was ever issued
+ * (PoC-B TRIAL01, both tracks silent).  The
+ * synchronous-read entry 0x8005a6ac returns -1 unless the
+ * driver is in state 2, then queues through 0x80059de8; a
+ * resident chunk in flight (state 3) could therefore drop a
+ * native load whose caller ignores the result, so a veneer
+ * there waits (bounded) for our own chunk only.  Movie
+ * streaming also bypasses the queue; the resident
  * stops issuing while movie/card IO is active.
  *
  * In this binding the loader's "lba" is the sector offset
  * within the stream file (track base 0). */
+/* Queue idle test, split out for host tests: driver state 2
+ * (queue processing) and no pending requests.  The running
+ * index is deliberately not consulted (see above). */
+static inline int ra_cd_hw_queue_idle(unsigned state, unsigned pending)
+{
+    return state == 2u && pending == 0u;
+}
 const struct ra_cd_io *ra_cd_hw_io(void);
 void ra_cd_hw_set_file(unsigned file_id);
 /* 1 while a resident chunk is queued or running. */

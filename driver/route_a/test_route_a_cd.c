@@ -1,4 +1,5 @@
 #include "route_a_cd.h"
+#include "route_a_cd_hw.h"
 #include "srwf_route_a.h"
 #include <assert.h>
 #include <stdio.h>
@@ -80,6 +81,19 @@ int main(void)
     struct ra_cd_io io = {0, fake_issue, fake_poll, fake_native_busy, 0};
     unsigned events = 0;
     int ticks = 0, head_tick = -1;
+
+    /* Queue idle test (TRIAL01 regression): the native driver
+     * returns to state 2 with pending 0 after a load completes
+     * but leaves the running index pointing at the finished
+     * slot, so idle must not consult running.  State 2 with
+     * pending 0 is idle; running (3), initial search (0/1),
+     * shell error (5) and any pending work are not. */
+    assert(ra_cd_hw_queue_idle(2, 0));
+    assert(!ra_cd_hw_queue_idle(2, 1));
+    assert(!ra_cd_hw_queue_idle(3, 0));
+    assert(!ra_cd_hw_queue_idle(0, 0));
+    assert(!ra_cd_hw_queue_idle(1, 0));
+    assert(!ra_cd_hw_queue_idle(5, 0));
 
     build_disc();
     memset(&fake, 0, sizeof fake);

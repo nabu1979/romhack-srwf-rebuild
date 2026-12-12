@@ -28,11 +28,12 @@ unsigned ra_cd_hw_queue_state(void)
 static int hw_native_busy(void *ctx)
 {
     (void)ctx;
-    /* Fully idle only: driver in queue-processing state, no
-     * pending requests, none running.  Anything else (initial
-     * search, native load, XA voice, shell re-init) defers us. */
-    return rd32(CD_HEADER) != 2u || rd32(CD_HEADER + 4u) != 0u ||
-           (int32_t)rd32(CD_HEADER + 8u) != -1;
+    /* Idle only: driver in queue-processing state and no
+     * pending requests.  Anything else (initial search,
+     * native load, XA voice, shell re-init) defers us.  The
+     * running index (header +8) stays stale after completion
+     * and must not be tested; see route_a_cd_hw.h. */
+    return !ra_cd_hw_queue_idle(rd32(CD_HEADER), rd32(CD_HEADER + 4u));
 }
 
 static int hw_issue(void *ctx, uint32_t sector_offset, uint32_t sectors,
