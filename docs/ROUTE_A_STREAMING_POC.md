@@ -237,3 +237,78 @@ driver/route_a/srwf_route_a.c driver/route_a/test_route_a.c`。
 - 次の承認事項：代表曲PoCを実ゲーム媒体として組む段階で、対象曲の
   選定と、F本編・完結編のどちらを先にやるかの決定が要る。
   pushは本人の明示承認があるまで行わない。
+
+## 7. 2026-12-12 完結編優先PoCの進捗（入力同定・全曲実尺・復元検証）
+
+本人が完結編優先で代表曲PoCへ進むと決定し、入力を取得して以下を実施した。
+凍結基準と現行試験版は未変更。原作イメージ・抽出物・BIOSはrepo外で管理し、
+サイズ・SHA-256で識別する。配布場所はrepoに書かない。
+
+### 入力同定（全てrepo記録とSHA-256一致、推測なし）
+
+| 入力 | 展開CHDサイズ | SHA-256 | 照合先 |
+|---|---:|---|---|
+| SS版F完結編 | 322,113,670 | `9716575744565586aea82d95dd8ad1b77a2a8303fe21fceceb30502286d767f3` | final-inputs `ss_chd` |
+| PS版F完結編 | 340,291,923 | `64d755b4c39e3a1bc5263d335d87a00c9392adb69f77bd53be19c66364fac4ec` | final-inputs `ps_chd` |
+| SS版F | 363,841,443 | `221f113e260f0ef443184461d2b6f65255dd92f88c809af55ce3423b71f25e6b` | music-trial `ss-f` |
+| PS版F | 327,228,438 | `4ec1cda36f4ae69394ca8e6a54ac759737bc059dd4d3432524afdc7caeda2937` | music-trial `ps-f` |
+| 現行試験版 | 348,879,596 | `73ae747ae938a58e7d8e51f859218238aab8e907c3cef4ba0c19f956ab0d83f0` | final-prologue01-trial01 |
+
+- CHD展開（chdman 0.264と自作libchdr展開がbyte一致）：PS完結編raw
+  237,150セクタ／557,776,800byte、SHA-256 `1bc67193…` がmanifestと一致。
+  SS完結編raw 221,262セクタ／520,408,224byte。
+- ISO抽出で `BGM.BIN` 12,548,666／`97730ba4…`、`SDDRVS.TSK` 25,316、
+  `F_BGM.BIN` 16,716,164／`e052a1a0…`、`SLPS_019.24` 1,277,952／
+  `94eda13d…` を実抽出値として確認した。
+- PS/SS BIOS各524,288byteも取得済み（repo外）。
+- DuckStation 0.1-13173（AppImage展開、Xvfb下で起動確認）と
+  mednafen 1.29.0を整備した。実ゲーム起動・音声は未確認。
+
+### 全曲実尺とレート決定
+
+[manifests/route-a-song-durations-20261212.json](../manifests/route-a-song-durations-20261212.json)
+（生成: [tools/route_a_song_durations.py](../tools/route_a_song_durations.py)、
+再実行でbyte一致）。
+
+- SS全65 record解析成功（validated_first_loop 61、validated_end 4、
+  unsupported 0、ppqn全曲480）。
+- 完結編62枠（イントロ＋ループ1周、ループなしは全尺、native変換）：
+  合計3,893.138秒、平均62.793秒、中央値65.923秒、最大113.153秒
+  （archive 25／SS record 25）、最小2.106秒（archive 44／SS record 48）。
+  ループなしはSS record 46・48・56・61の4曲。62枠内でrecord重複なし。
+- tick→秒はnative変換（88サンプルISR＋整数テンポ）がcapture尺の正。
+  名目変換との差は平均−0.190%（合計7.529秒）。
+- 容量（空き250.548MB、ヘッダ・セクタ切り上げ込み）：22.05kHz
+  98.173MB、32.0kHz 142.449MB、**44.1kHz 196.276MB（余り54.272MB）**。
+  ループなし曲をゲート終了まで伸ばしても44.1kHzで196.618MB。
+- **採用レート：全曲44.1kHzステレオ。** 曲別レート引き下げは容量上不要。
+  未対応native 14枠は62枠に含まれず、その扱いは未確認。F本編は未測定。
+
+### 復元チェーンとresidentビルドの再現確認
+
+- checkpoint復元5段（33→106→family→effect_clock→fixed1760_rr0）全段PASS。
+- canonical candidate生成、stage25 baseline生成（core `0ebece01…` が
+  F_FINAL_PORT.md記載値と一致）、完結編residentビルド
+  （ELF SHA-256 `294caded…` がfinal-resident-link manifestと一致）、
+  35 hook生成（final-audio-hooks manifestと一致）まで再現した。
+- zig 0.16.0をrepo外toolchainへ取得し、MIPS-I生成を確認した。
+- 静的解析で確定：Play hook 800573e0の引数にcue番号はなく、直前の
+  SsSeqOpen相当とSEQマーカーで判定する既存経路が正本。Flush
+  （80102aec）はEON 8014f54a／NON 8014fe7cを毎回全書きする。
+  allocator 8010405cは `*(8012f9fc)` のbitを除外する（setter未特定）。
+  SpuMalloc相当coreは801069fc。CD状態表は801314c4、worker 8010ae14。
+  CD要求スロット表と要求APIは未特定。
+
+### 代表曲と未完事項
+
+- 代表曲候補：SS record 5（完結編No.10「THE WINNER」、既知問題曲）と
+  SS record 49（完結編No.1「時を越えて」、通常曲）。代替は16・36。
+- SS参照WAV生成（固定ssfplayソース commit `a28e0d7e…`、blob 139件）は
+  取得・commit/tree照合まで完了したが、実行リスク確認のためビルド・
+  実行は本人の明示確認待ちで未実施。したがって `.ras` 生成、PoC媒体
+  組立、実ゲーム計測（切替レイテンシ、ボイス/SE共存、ループ継ぎ目、
+  動画・セーブ復帰）はすべて未実施であり、合成信号で代用していない。
+- PoC構成案：PoC-A（代表曲1曲をRAM常駐、他曲原版）でvoice予約・
+  SE共存・Flush干渉・継ぎ目・pause/resumeを測り、PoC-B（冒頭2秒先行＋
+  CDキュー相乗り）でCD仲裁とシーク込みレイテンシを測る。residentは
+  路線A専用へ置換する案が本命。
