@@ -77,9 +77,40 @@ int ra_route_ss_effective(const struct ra_source_toggle *global,
                           int cue_matched);
 
 uint32_t ra_fnv1a(const uint8_t *data, uint32_t bytes);
+uint32_t ra_fnv1a_update(uint32_t hash, const uint8_t *data,
+                         uint32_t bytes);
 /* Index into cfg, or -1.  seq_size is the measured size in RAM. */
 int ra_cue_match(const struct ra_track_cfg *cfg, unsigned count,
                  const uint8_t *seq, uint32_t seq_size);
+
+/* Incremental SEQ scan for tick-side track-change detection.
+ *
+ * Hashing a whole SEQ (12-14KiB for the PoC tracks) inside the
+ * audio tick costs ~20 cycles/byte (byte loop with a multiply),
+ * i.e. ~8.6ms of a 16.7ms frame at 33.868MHz -- every tick,
+ * for as long as a stream plays.  TRIAL04 did exactly that and
+ * the sound test stopped accepting input once a track started
+ * (the tick is callback/interrupt context; a handler that long
+ * starves the main loop that polls the pad).  The scan instead
+ * hashes at most `budget` bytes per call (~0.6ms at 1024), so
+ * a full identification takes ceil(size/budget) ticks
+ * (~0.23s for 14KiB) and repeats.  A buffer swapped mid-scan
+ * yields a hash matching nothing; the next cycle identifies
+ * the new SEQ.  A size change restarts the scan. */
+struct ra_seq_scan {
+    uint32_t pos;  /* bytes hashed so far in this cycle */
+    uint32_t size; /* SEQ size this cycle is hashing */
+    uint32_t hash; /* running FNV-1a */
+};
+void ra_seq_scan_reset(struct ra_seq_scan *s);
+/* Hash up to budget more bytes of seq[0..seq_size).  Returns
+ * the matched cfg index when a cycle completes with a match,
+ * -1 when a cycle completes with no match, -2 while a cycle
+ * is still in progress. */
+int ra_seq_scan_step(struct ra_seq_scan *s,
+                     const struct ra_track_cfg *cfg, unsigned count,
+                     const uint8_t *seq, uint32_t seq_size,
+                     uint32_t budget);
 
 /* Deterministic tick scheduler for ring refill.
  *

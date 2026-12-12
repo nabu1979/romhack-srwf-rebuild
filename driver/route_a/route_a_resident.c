@@ -115,9 +115,14 @@ enum {
     D_CD_FILE_ID, D_CD_HEADER0, D_CD_START_FAILS, D_CD_HEAD_FNV,
     D_CD_BEGINS, D_CD_MODE,
     /* TRIAL04: tick-side SEQ-change switch detection. */
-    D_SEQ_SWITCHES, D_SEQ_TRACK
+    D_SEQ_SWITCHES, D_SEQ_TRACK,
+    /* TRIAL05: switch-path discrimination.  Pause/resume hook
+     * call counts, switches taken at resume, completed
+     * incremental SEQ scans, last Play cue index. */
+    D_PAUSE_CALLS, D_RESUME_CALLS, D_RESUME_SWITCHES,
+    D_SEQ_SCANS, D_PLAY_IDX
 };
-volatile uint32_t route_a_diag[64];
+volatile uint32_t route_a_diag[96];
 
 /* Global original/SS toggle: 1 = SS stream for target cues,
  * 0 = everything native.  Non-static so a future UI hook (and an
@@ -251,6 +256,12 @@ static int pending_mode, pending_loops;
 static int pending_started;
 static uint32_t pending_tick;
 static int loader_wanted; /* begin once loader settles to idle */
+/* Incremental SEQ scan state for tick-side switch detection.
+ * Budget per tick bounds the hash cost inside the audio tick;
+ * see ra_seq_scan in route_a_cue.h for why a whole-SEQ hash
+ * per tick (TRIAL04) starved pad input. */
+static struct ra_seq_scan seq_scan;
+#define RA_SEQ_SCAN_BUDGET 1024u
 
 static uint32_t rd32(uint32_t addr) { return *(volatile uint32_t *)addr; }
 static uint16_t rd16(uint32_t addr) { return *(volatile uint16_t *)addr; }
@@ -606,7 +617,14 @@ static void stream_fallback(void)
  * resumed mid-song), or with Play arriving while the buffer
  * still holds the previous SEQ.  Polling the buffer in tick
  * catches the change once the new SEQ lands, whichever path
- * the native manager took. */
+ * the native manager took.
+ *
+ * The whole-SEQ hash here is for event contexts only (Play,
+ * resume).  TRIAL04 also called it every audio tick while a
+ * stream played: 12-14KiB at ~20 cycles/byte is ~8.6ms of a
+ * 16.7ms frame inside callback context, and the sound test
+ * stopped accepting input once a track started.  The tick
+ * therefore uses the incremental scan below instead. */
 static int current_seq_track(void)
 {
     uint32_t word0 = rd32(SEQ_BASE);
@@ -615,6 +633,22 @@ static int current_seq_track(void)
         return ra_cue_match(ra_tracks, RA_TRACK_COUNT,
                             (const uint8_t *)(SEQ_BASE + 8u),
                             word0 - 8u);
+    return -1;
+}
+
+/* Tick-side variant: hash at most RA_SEQ_SCAN_BUDGET bytes.
+ * Returns a cfg index or -1 on a completed scan cycle, -2
+ * while a cycle is in progress. */
+static int scan_seq_track(void)
+{
+    uint32_t word0 = rd32(SEQ_BASE);
+    if (word0 > 8u && word0 <= 49152u &&
+        rd32(SEQ_BASE + 8u) == 0x53455170u /* pQES */)
+        return ra_seq_scan_step(&seq_scan, ra_tracks,
+                                RA_TRACK_COUNT,
+                                (const uint8_t *)(SEQ_BASE + 8u),
+                                word0 - 8u, RA_SEQ_SCAN_BUDGET);
+    ra_seq_scan_reset(&seq_scan);
     return -1;
 }
 
@@ -779,6 +813,7 @@ void ra_play_impl(int owner, int mode, int loops)
         idx = ra_cue_match(ra_tracks, RA_TRACK_COUNT,
                            (const uint8_t *)(SEQ_BASE + 8u), word0 - 8u);
     }
+    route_a_diag[D_PLAY_IDX] = (uint32_t)idx;
     adopt_toggle_pokes();
     if (!ra_route_ss_effective(&source_toggle, &st_override, idx >= 0) ||
         !valid_owner(owner)) {
@@ -881,6 +916,7 @@ void ra_close_impl(int owner)
 
 void ra_pause_impl(int owner)
 {
+    route_a_diag[D_PAUSE_CALLS]++;
     if (owner == pending_owner && !pending_started) {
         user_paused = 1;
     } else if (player.playing && owner == active_owner) {
@@ -897,8 +933,38 @@ void ra_pause_impl(int owner)
 
 void ra_resume_impl(int owner)
 {
+    route_a_diag[D_RESUME_CALLS]++;
     if (owner == pending_owner && !pending_started) {
         user_paused = 0;
+    } else if (player.playing && owner == active_owner &&
+               ra_route_ss_effective(&source_toggle, &st_override,
+                                     1)) {
+        /* A track change can arrive as pause/fade/resume with
+         * the new SEQ already in the buffer and no Play for
+         * the new cue (TRIAL03 switch symptom).  Identify the
+         * buffer once here -- event context, not per tick --
+         * and follow it instead of resuming the old stream. */
+        int seq_idx = current_seq_track();
+        route_a_diag[D_SEQ_TRACK] = (uint32_t)seq_idx;
+        if (seq_idx >= 0 && ra_tracks[seq_idx].kind == 1 &&
+            seq_idx != active_track && seq_idx != pending_track) {
+            int cookie = ra_native_enter();
+            busy = 1;
+            route_a_diag[D_RESUME_SWITCHES]++;
+            begin_pending_stream(seq_idx, owner, pending_mode,
+                                 pending_loops);
+            busy = 0;
+            if (cookie == 1) ra_native_leave();
+            return;
+        }
+        {
+            int cookie = ra_native_enter();
+            busy = 1;
+            user_paused = 0;
+            apply_pause();
+            busy = 0;
+            if (cookie == 1) ra_native_leave();
+        }
     } else if (player.playing && owner == active_owner) {
         int cookie = ra_native_enter();
         busy = 1;
@@ -1034,8 +1100,11 @@ void ra_tick_impl(void)
          * previous track, which must not switch us back. */
         if (player.playing &&
             ra_route_ss_effective(&source_toggle, &st_override, 1)) {
-            int seq_idx = current_seq_track();
-            route_a_diag[D_SEQ_TRACK] = (uint32_t)seq_idx;
+            int seq_idx = scan_seq_track();
+            if (seq_idx != -2) {
+                route_a_diag[D_SEQ_TRACK] = (uint32_t)seq_idx;
+                route_a_diag[D_SEQ_SCANS]++;
+            }
             if (seq_idx >= 0 && ra_tracks[seq_idx].kind == 1 &&
                 seq_idx != active_track &&
                 seq_idx != pending_track) {

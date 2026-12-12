@@ -125,6 +125,60 @@ static void test_cue(void)
     CHECK(ra_cue_match(cfg, 2, seq_b, sizeof seq_b - 1) == 1);
     CHECK(ra_cue_match(cfg, 2, seq_a, sizeof seq_b - 1) == -1);
     CHECK(ra_cue_match(cfg, 2, seq_b, 0) == -1);
+
+    /* Incremental scan: budget-bounded steps must reproduce
+     * the whole-SEQ identification, repeat cycles, restart on
+     * size change, and report no-match for a buffer swapped
+     * mid-cycle (the next cycle then identifies it). */
+    {
+        struct ra_seq_scan scan;
+        int rc = -2, steps = 0;
+        ra_seq_scan_reset(&scan);
+        while (rc == -2 && steps < 100) {
+            rc = ra_seq_scan_step(&scan, cfg, 2, seq_b,
+                                  sizeof seq_b - 1, 4);
+            steps++;
+        }
+        CHECK(rc == 1);
+        CHECK(steps == (int)((sizeof seq_b - 1 + 3) / 4));
+        /* Next cycle repeats the identification. */
+        rc = -2;
+        while (rc == -2)
+            rc = ra_seq_scan_step(&scan, cfg, 2, seq_b,
+                                  sizeof seq_b - 1, 1024);
+        CHECK(rc == 1);
+        /* Size change mid-cycle restarts on the new SEQ. */
+        CHECK(ra_seq_scan_step(&scan, cfg, 2, seq_b,
+                               sizeof seq_b - 1, 4) == -2);
+        rc = -2;
+        while (rc == -2)
+            rc = ra_seq_scan_step(&scan, cfg, 2, seq_a,
+                                  sizeof seq_a - 1, 4);
+        CHECK(rc == 0);
+        /* Same-size swap mid-cycle: mixed hash matches
+         * nothing; the following cycle identifies seq_b. */
+        {
+            static const uint8_t seq_c[] = "pQES....track-c-seq-bytes!";
+            struct ra_track_cfg cfg_c = cfg[1];
+            cfg_c.seq_fnv1a = ra_fnv1a(seq_c, sizeof seq_c - 1);
+            ra_seq_scan_reset(&scan);
+            CHECK(ra_seq_scan_step(&scan, &cfg_c, 1, seq_c,
+                                   sizeof seq_c - 1, 8) == -2);
+            rc = -2;
+            while (rc == -2)
+                rc = ra_seq_scan_step(&scan, &cfg_c, 1, seq_b,
+                                      sizeof seq_b - 1, 8);
+            CHECK(rc == -1);
+            rc = -2;
+            while (rc == -2)
+                rc = ra_seq_scan_step(&scan, &cfg_c, 1, seq_c,
+                                      sizeof seq_c - 1, 8);
+            CHECK(rc == 0);
+        }
+        CHECK(ra_seq_scan_step(&scan, cfg, 2, seq_a, 0, 4) == -1);
+        CHECK(ra_seq_scan_step(&scan, cfg, 2, seq_a,
+                               sizeof seq_a - 1, 0) == -1);
+    }
 }
 
 static void test_sched(void)

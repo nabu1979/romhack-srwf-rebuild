@@ -57,15 +57,20 @@ int ra_route_ss_effective(const struct ra_source_toggle *global,
                               : global->ss_enabled;
 }
 
-uint32_t ra_fnv1a(const uint8_t *data, uint32_t bytes)
+uint32_t ra_fnv1a_update(uint32_t h, const uint8_t *data,
+                         uint32_t bytes)
 {
-    uint32_t h = 2166136261u;
     uint32_t i;
     for (i = 0; i < bytes; i++) {
         h ^= data[i];
         h *= 16777619u;
     }
     return h;
+}
+
+uint32_t ra_fnv1a(const uint8_t *data, uint32_t bytes)
+{
+    return ra_fnv1a_update(2166136261u, data, bytes);
 }
 
 int ra_cue_match(const struct ra_track_cfg *cfg, unsigned count,
@@ -82,6 +87,42 @@ int ra_cue_match(const struct ra_track_cfg *cfg, unsigned count,
             hashed = 1;
         }
         if (cfg[i].seq_fnv1a == hash) return (int)i;
+    }
+    return -1;
+}
+
+void ra_seq_scan_reset(struct ra_seq_scan *s)
+{
+    s->pos = 0;
+    s->size = 0;
+    s->hash = 2166136261u;
+}
+
+int ra_seq_scan_step(struct ra_seq_scan *s,
+                     const struct ra_track_cfg *cfg, unsigned count,
+                     const uint8_t *seq, uint32_t seq_size,
+                     uint32_t budget)
+{
+    uint32_t n;
+    unsigned i;
+    if (!cfg || !seq || !seq_size || !budget) return -1;
+    if (s->size != seq_size) {
+        s->size = seq_size;
+        s->pos = 0;
+        s->hash = 2166136261u;
+    }
+    n = seq_size - s->pos;
+    if (n > budget) n = budget;
+    s->hash = ra_fnv1a_update(s->hash, seq + s->pos, n);
+    s->pos += n;
+    if (s->pos < seq_size) return -2;
+    /* Cycle complete; restart for the next one. */
+    s->pos = 0;
+    s->size = 0;
+    for (i = 0; i < count; i++) {
+        if (cfg[i].seq_size == seq_size &&
+            cfg[i].seq_fnv1a == s->hash)
+            return (int)i;
     }
     return -1;
 }
