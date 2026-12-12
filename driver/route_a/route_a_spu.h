@@ -1,0 +1,59 @@
+#ifndef ROUTE_A_SPU_H
+#define ROUTE_A_SPU_H
+#include <stdint.h>
+
+/* Route A PoC-A: direct SPU register layer for the two reserved stream
+ * voices.  Register map (PS1 SPU, base 0x1f801c00):
+ *   voice v: +16v volume L/R (+0/+2), pitch +4, start addr>>3 +6,
+ *            ADSR1 +8, ADSR2 +10, current addr>>3 +12 (read),
+ *            repeat addr>>3 +14
+ *   0x1f801d88/8a KON, d8c/8e KOF (write-only, single bits),
+ *   d90/92 PMON, d94/96 NON, d98/9a EON (full-mask registers),
+ *   da4 IRQ addr, da6 transfer addr>>3, da8 transfer data,
+ *   daa SPUCNT, dae SPUSTAT.
+ * DMA4 (SPU DMA) at 0x1f8010c0: MADR +0, BCR +4, CHCR +8,
+ * DPCR 0x1f8010f0.
+ *
+ * The layer never touches master volume, reverb configuration, IRQ
+ * address/enable or voices outside the reserved pair, except clearing
+ * the reserved bits in PMON/NON/EON.  SPUCNT transfer-mode bits are
+ * saved and restored around every transfer.
+ *
+ * Transfer path: CPU writes through SPUDATA by default
+ * (RA_SPU_USE_DMA=0).  The DMA4 path is implemented behind the same
+ * interface but is NOT verified on hardware/emulator yet; on DMA
+ * timeout it falls back to CPU writes of the same bytes (idempotent).
+ * Refill returns -1 without writing when a native SPU DMA transfer is
+ * busy, so the caller can retry next tick (slot slack is >=0.325s).
+ */
+
+struct ra_spu {
+    volatile uint16_t *spu; /* 0x1f801c00 */
+    volatile uint32_t *dma; /* 0x1f8010c0 */
+    uint32_t poll_limit;    /* bounded waits, in register reads */
+    uint32_t use_dma;
+    uint32_t stat_timeouts;
+    uint32_t dma_timeouts;
+    uint32_t busy_defers;
+};
+
+void ra_spu_init(struct ra_spu *, volatile uint16_t *spu,
+                 volatile uint32_t *dma, uint32_t use_dma);
+
+/* Configure one reserved voice for ring playback (no key on). */
+void ra_spu_voice_setup(struct ra_spu *, unsigned voice, uint32_t ring_addr,
+                        uint16_t pitch, uint16_t vol_left, uint16_t vol_right);
+void ra_spu_voice_volume(struct ra_spu *, unsigned voice,
+                         uint16_t vol_left, uint16_t vol_right);
+void ra_spu_key_on(struct ra_spu *, uint32_t voice_mask);
+void ra_spu_key_off(struct ra_spu *, uint32_t voice_mask);
+/* Current playhead byte address in SPU RAM. */
+uint32_t ra_spu_current_addr(struct ra_spu *, unsigned voice);
+/* Clear reserved bits in PMON/NON/EON hardware registers. */
+void ra_spu_clear_masks(struct ra_spu *, uint32_t voice_mask);
+/* Copy bytes (multiple of 16) into SPU RAM.  Returns 0, or -1 if a
+ * native transfer is busy and nothing was written (retry later).
+ * With wait=1, busy is waited out (bounded) instead of deferring. */
+int ra_spu_write(struct ra_spu *, uint32_t spu_addr, const uint8_t *data,
+                 uint32_t bytes, int wait);
+#endif

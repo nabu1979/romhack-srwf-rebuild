@@ -1,0 +1,698 @@
+/* Route A PoC-A resident adapter (F Final / SLPS_019.24).
+ *
+ * Replaces the score resident for this PoC: target tracks (config
+ * table, identified by SEQ size+FNV-1a at the native SEQ buffer)
+ * stream from a .ras payload held in expanded RAM through two
+ * reserved SPU voices and a 64KiB SPU-RAM ring; every other cue is
+ * passed through to the native API unchanged.  Native archive, index
+ * and VAB handling are untouched (archive_policy preserved-native),
+ * so loader failure still falls back to the original EXE.
+ *
+ * Native addresses (docs/PS1_SOUND_CONTRACT.md, final-address
+ * bindings, Flush/allocator disassembly 2026-12-12):
+ *   SEQ buffer 0x801a0000 (SEQ at +8), SEQ context table 0x8015b0f8,
+ *   control block 0x80154828 (volume +0x144/+0x146),
+ *   voice records 0x801500b8 stride 54 (state +29, callbacks +30/+42),
+ *   voice count 0x801545e8, reserved-voice mask 0x8012f9fc (read by
+ *   allocator and SsUtAllKeyOff; setter not identified, so the bits
+ *   are re-asserted every tick/flush),
+ *   KON shadow 0x8014f500, KOF shadow 0x8015bc08,
+ *   EON shadow 0x8014f54a, NON shadow 0x8014fe7c,
+ *   card state 0x80147834 (1/3 = card access, from audio_clock.c).
+ * SPU RAM ring is allocated once via native SpuMalloc (0x801069fc)
+ * at first target Play and never freed; allocation failure falls
+ * back to native Play for that cue.
+ *
+ * Source toggle (section 9): route_a_ss_enabled is the global
+ * original/SS switch, default SS (RA_SS_DEFAULT, build option
+ * --native-default flips it).  It is consulted only at Play: OFF
+ * passes even matched target cues to native Play.  Flipping it
+ * while a stream plays does not stop or restart that track; the
+ * next Play decides.  No UI writes it yet; ra_set_ss_enabled() is
+ * the entry point a future UI hook will call, and direct pokes of
+ * the variable (emulator) are picked up at the next Play/tick.
+ *
+ * Sound-test override (section 9): route_a_st_override_active /
+ * route_a_st_ss_enabled are a separate audition-only switch.  A
+ * future sound-test entry hook calls ra_st_enter() (inherits the
+ * global value), the in-screen UI calls ra_set_st_ss_enabled(),
+ * and the exit hook calls ra_st_exit() (discards the choice).
+ * While active it wins over the global at Play; the global is
+ * never modified from inside the sound test.  Entry/exit/input/
+ * draw hooks are not identified yet, so nothing calls these in
+ * game; emulator pokes (set ss var, then active=1) are adopted
+ * at the next Play/tick for PoC-A A/B checks.
+ */
+#include <stdint.h>
+#include "srwf_route_a.h"
+#include "route_a_spu.h"
+#include "route_a_cue.h"
+#include "route_a_config.h"
+
+#ifndef RA_SS_DEFAULT
+#define RA_SS_DEFAULT 1
+#endif
+
+extern uint8_t __bss_start[], __bss_end[];
+extern const uint8_t __ra_payload_start[], __ra_payload_end[];
+
+/* Native calls with fixed GP, in route_a_entry.S. */
+extern int ra_native_enter(void);
+extern void ra_native_leave(void);
+extern void ra_native_play(int, int, int);
+extern void ra_native_stop(int);
+extern void ra_native_close(int);
+extern void ra_native_pause(int);
+extern void ra_native_resume(int);
+extern void ra_native_volume(int, int, int);
+extern void ra_native_all_key_off(int);
+extern int ra_native_spu_malloc(int);
+extern int ra_native_movie(int, int);
+extern int ra_native_save(void);
+extern int ra_native_directory(int, int);
+
+#define SEQ_BASE 0x801a0000u
+#define SEQ_CTX_TABLE 0x8015b0f8u
+#define CONTROL 0x80154828u
+#define VOICE_RECORDS 0x801500b8u
+#define VOICE_COUNT 0x801545e8u
+#define RESERVED_MASK 0x8012f9fcu
+#define KON_SHADOW 0x8014f500u
+#define KOF_SHADOW 0x8015bc08u
+#define EON_SHADOW 0x8014f54au
+#define NON_SHADOW 0x8014fe7cu
+#define CARD_STATE 0x80147834u
+
+/* Diagnostics, readable in an emulator memory view. */
+enum {
+    D_INIT = 0, D_PLAYS, D_TARGET_PLAYS, D_NATIVE_PLAYS, D_STOPS,
+    D_PAUSES, D_RESUMES, D_TICKS, D_REFILLS, D_UNDERRUNS,
+    D_WRITE_DEFERS, D_LAPS, D_FAULTS, D_RING_ADDR, D_VOICES,
+    D_ACTIVE_TRACK, D_ACTIVE_OWNER, D_IO_PAUSES, D_CARD_PAUSES,
+    D_FLUSH_FIXES, D_MALLOC_FAILS, D_SEQ_SIZE, D_SEQ_HASH,
+    D_MASTER_VOL, D_STAT_TIMEOUTS, D_DMA_TIMEOUTS, D_GENERATION,
+    D_SS_ENABLED, D_TOGGLE_SWITCHES, D_TOGGLE_NATIVE_PLAYS,
+    D_ST_OVERRIDE, D_EFFECTIVE_SS
+};
+volatile uint32_t route_a_diag[32];
+
+/* Global original/SS toggle: 1 = SS stream for target cues,
+ * 0 = everything native.  Non-static so a future UI hook (and an
+ * emulator memory poke) can reach it by symbol. */
+volatile uint32_t route_a_ss_enabled;
+static struct ra_source_toggle source_toggle;
+
+/* Sound-test audition override, separate from the global above. */
+volatile uint32_t route_a_st_override_active;
+volatile uint32_t route_a_st_ss_enabled;
+static struct ra_source_override st_override;
+
+static void sync_toggle_diag(void)
+{
+    route_a_diag[D_SS_ENABLED] = route_a_ss_enabled ? 1u : 0u;
+    route_a_diag[D_TOGGLE_SWITCHES] = source_toggle.switches;
+    /* packed: bit1 = override active, bit0 = override SS value;
+     * enters count in the high half. */
+    route_a_diag[D_ST_OVERRIDE] =
+        (st_override.active ? 2u : 0u) |
+        (st_override.ss_enabled ? 1u : 0u) |
+        ((uint32_t)st_override.enters << 16);
+    route_a_diag[D_EFFECTIVE_SS] = (uint32_t)ra_route_ss_effective(
+        &source_toggle, &st_override, 1);
+}
+
+/* Adopt direct pokes of the toggle/override variables (emulator)
+ * as state.  Poke protocol for the override: set
+ * route_a_st_ss_enabled first, then route_a_st_override_active=1. */
+static void adopt_toggle_pokes(void)
+{
+    if ((route_a_ss_enabled ? 1 : 0) != source_toggle.ss_enabled)
+        ra_toggle_set(&source_toggle, route_a_ss_enabled ? 1 : 0);
+    if ((route_a_st_ss_enabled ? 1 : 0) != st_override.ss_enabled &&
+        st_override.active)
+        ra_override_set(&st_override, route_a_st_ss_enabled ? 1 : 0);
+    if ((route_a_st_override_active ? 1 : 0) != st_override.active) {
+        if (route_a_st_override_active) {
+            ra_override_enter(&st_override, source_toggle.ss_enabled);
+            ra_override_set(&st_override,
+                            route_a_st_ss_enabled ? 1 : 0);
+        } else {
+            ra_override_exit(&st_override);
+        }
+    }
+    sync_toggle_diag();
+}
+
+/* Entry point for a future options-screen UI hook.  Deliberately
+ * does not stop or restart a playing stream; the next Play
+ * applies the new value. */
+void ra_set_ss_enabled(int ss_enabled)
+{
+    ra_toggle_set(&source_toggle, ss_enabled);
+    route_a_ss_enabled = source_toggle.ss_enabled ? 1u : 0u;
+    sync_toggle_diag();
+}
+
+/* Entry points for future sound-test hooks (not yet identified).
+ * Enter inherits the global value; exit discards the audition
+ * choice; in-screen flips never touch the global. */
+void ra_st_enter(void)
+{
+    ra_override_enter(&st_override, source_toggle.ss_enabled);
+    route_a_st_override_active = 1;
+    route_a_st_ss_enabled = st_override.ss_enabled ? 1u : 0u;
+    sync_toggle_diag();
+}
+
+void ra_st_exit(void)
+{
+    ra_override_exit(&st_override);
+    route_a_st_override_active = 0;
+    route_a_st_ss_enabled = 0;
+    sync_toggle_diag();
+}
+
+void ra_set_st_ss_enabled(int ss_enabled)
+{
+    if (ra_override_set(&st_override, ss_enabled))
+        route_a_st_ss_enabled = st_override.ss_enabled ? 1u : 0u;
+    sync_toggle_diag();
+}
+
+static struct sra_player player;
+static struct ra_spu spu;
+static uint32_t generation;
+static int initialized;
+static int active_owner;
+static int active_track;
+static int user_paused;
+static int io_depth;
+static int card_held;
+static unsigned voices[2];
+static int voices_latched;
+static uint32_t ring_addr; /* 0 = not allocated */
+static uint16_t master_l, master_r; /* 0..127 */
+static uint16_t player_vol;         /* 0..0x3fff from the model */
+static int prefill_wait;
+static uint32_t poll_last_pos, poll_carry;
+static volatile int busy;
+
+static uint32_t rd32(uint32_t addr) { return *(volatile uint32_t *)addr; }
+static uint16_t rd16(uint32_t addr) { return *(volatile uint16_t *)addr; }
+static void wr16(uint32_t addr, uint16_t v)
+{
+    *(volatile uint16_t *)addr = v;
+}
+static uint32_t voice_mask(void)
+{
+    return (1u << voices[0]) | (1u << voices[1]);
+}
+
+static int valid_owner(int owner)
+{
+    return owner >= 0 && owner < 5 &&
+           rd32(SEQ_CTX_TABLE + (uint32_t)owner * 4u) != 0;
+}
+
+/* Latch the reserved pair once the native voice count is known, then
+ * keep the allocator/AllKeyOff exclusion and the voice records in a
+ * state native code will not allocate, steal or auto-key-off. */
+static void assert_reservation(void)
+{
+    uint32_t count = *(volatile uint8_t *)VOICE_COUNT;
+    unsigned i;
+    if (count < 2u || count > 24u) return;
+    if (!voices_latched) {
+        voices[0] = RA_VOICE_L;
+        voices[1] = RA_VOICE_R;
+        if (voices[0] >= count || voices[1] >= count ||
+            voices[0] == voices[1]) {
+            voices[0] = count - 2u;
+            voices[1] = count - 1u;
+        }
+        voices_latched = 1;
+        route_a_diag[D_VOICES] = voices[0] | (voices[1] << 8);
+    }
+    *(volatile uint32_t *)RESERVED_MASK |= voice_mask();
+    for (i = 0; i < 2; i++) {
+        uint8_t *rec = (uint8_t *)(VOICE_RECORDS + voices[i] * 54u);
+        rec[29] = 1;                    /* state: in use, not noise */
+        wr16((uint32_t)rec + 6u, 0x7fffu); /* envelope field nonzero */
+        wr16((uint32_t)rec + 16u, 0xffffu); /* owner/vab/program/key */
+        wr16((uint32_t)rec + 18u, 0xffffu);
+        wr16((uint32_t)rec + 20u, 0xffffu);
+        wr16((uint32_t)rec + 22u, 0xffffu);
+        wr16((uint32_t)rec + 26u, 0x7fffu); /* priority: steal last */
+        wr16((uint32_t)rec + 30u, 0);       /* auto-update callbacks */
+        wr16((uint32_t)rec + 42u, 0);
+    }
+}
+
+static void clear_shadow_bits(void)
+{
+    static const uint32_t shadows[4] = {KON_SHADOW, KOF_SHADOW,
+                                        EON_SHADOW, NON_SHADOW};
+    unsigned i;
+    if (!voices_latched) return;
+    for (i = 0; i < 4; i++) {
+        wr16(shadows[i],
+             (uint16_t)(rd16(shadows[i]) & ~(uint16_t)voice_mask()));
+        *(volatile uint8_t *)(shadows[i] + 2u) &=
+            (uint8_t)~(voice_mask() >> 16);
+    }
+}
+
+/* Called after every native Flush (hook wrapper): Flush rewrites
+ * EON/NON from shadow, so clear both shadow (next Flush) and the
+ * hardware registers (this Flush), and re-assert the reservation. */
+void ra_flush_fix_impl(void)
+{
+    if (!initialized) return;
+    assert_reservation();
+    clear_shadow_bits();
+    if (voices_latched) ra_spu_clear_masks(&spu, voice_mask());
+    route_a_diag[D_FLUSH_FIXES]++;
+}
+
+static uint16_t scaled(uint16_t vol, uint16_t master)
+{
+    return (uint16_t)(((uint32_t)vol * master) / 127u);
+}
+
+static void apply_volume(void)
+{
+    if (!voices_latched) return;
+    ra_spu_voice_volume(&spu, voices[0], scaled(player_vol, master_l), 0);
+    ra_spu_voice_volume(&spu, voices[1], 0, scaled(player_vol, master_r));
+}
+
+/* --- sra_io callbacks --- */
+static void io_spu_write(void *ctx, unsigned channel, uint32_t offset,
+                         const uint8_t *data, uint32_t bytes)
+{
+    (void)ctx;
+    if (ra_spu_write(&spu, ring_addr + channel * (RA_RING_BLOCKS * 16u) +
+                               offset,
+                     data, bytes, prefill_wait) != 0)
+        route_a_diag[D_WRITE_DEFERS]++;
+    else
+        route_a_diag[D_REFILLS]++;
+    route_a_diag[D_STAT_TIMEOUTS] = spu.stat_timeouts;
+    route_a_diag[D_DMA_TIMEOUTS] = spu.dma_timeouts;
+}
+
+static void io_key_on(void *ctx, uint16_t pitch)
+{
+    (void)ctx;
+    assert_reservation();
+    clear_shadow_bits();
+    ra_spu_clear_masks(&spu, voice_mask());
+    ra_spu_voice_setup(&spu, voices[0], ring_addr, pitch,
+                       scaled(player_vol, master_l), 0);
+    ra_spu_voice_setup(&spu, voices[1],
+                       ring_addr + RA_RING_BLOCKS * 16u, pitch, 0,
+                       scaled(player_vol, master_r));
+    poll_last_pos = 0;
+    poll_carry = 0;
+    ra_spu_key_on(&spu, voice_mask());
+}
+
+static void io_key_off(void *ctx)
+{
+    (void)ctx;
+    if (!voices_latched) return;
+    /* Zero volume first: release-rate tail must not leak into
+     * pause/stop regardless of ADSR2. */
+    ra_spu_voice_volume(&spu, voices[0], 0, 0);
+    ra_spu_voice_volume(&spu, voices[1], 0, 0);
+    ra_spu_key_off(&spu, voice_mask());
+}
+
+static void io_set_volume(void *ctx, uint16_t left, uint16_t right)
+{
+    (void)ctx;
+    (void)right;
+    player_vol = left;
+    apply_volume();
+}
+
+static struct sra_io make_io(void)
+{
+    struct sra_io io;
+    io.context = 0;
+    io.spu_write = io_spu_write;
+    io.key_on = io_key_on;
+    io.key_off = io_key_off;
+    io.set_volume = io_set_volume;
+    return io;
+}
+
+/* --- .ras payload --- */
+struct ras_header {
+    uint32_t magic, rate, pitch, intro_blocks, loop_blocks, total_blocks;
+    uint32_t intro_end, loop_end, channel_bytes;
+};
+
+static int parse_ras(const struct ra_track_cfg *cfg, struct sra_track *track)
+{
+    const uint8_t *base = __ra_payload_start + cfg->payload_offset;
+    const struct ras_header *h = (const struct ras_header *)base;
+    if (cfg->payload_offset + cfg->payload_bytes >
+        (uint32_t)(__ra_payload_end - __ra_payload_start))
+        return -1;
+    if (cfg->payload_bytes < 64u || h->magic != 0x31534152u /* RAS1 */)
+        return -1;
+    if (!h->pitch || h->pitch > 0x3fffu || h->total_blocks <= h->intro_blocks)
+        return -1;
+    if (h->channel_bytes != h->total_blocks * 16u ||
+        cfg->payload_bytes != 64u + 2u * h->channel_bytes)
+        return -1;
+    track->left = base + 64u;
+    track->right = base + 64u + h->channel_bytes;
+    track->intro_blocks = h->intro_blocks;
+    track->total_blocks = h->total_blocks;
+    track->pitch = (uint16_t)h->pitch;
+    return 0;
+}
+
+static void stop_stream(void)
+{
+    if (player.playing) {
+        sra_stop(&player, generation);
+        route_a_diag[D_STOPS]++;
+    }
+    active_owner = -1;
+    active_track = -1;
+    route_a_diag[D_ACTIVE_TRACK] = 0xffffffffu;
+    route_a_diag[D_ACTIVE_OWNER] = 0xffffffffu;
+}
+
+static void apply_pause(void)
+{
+    int desired = user_paused || io_depth > 0 || card_held;
+    if (!player.playing || desired == player.paused) return;
+    if (desired) {
+        uint32_t pos, offset;
+        if (voices_latched && ring_addr) {
+            pos = (ra_spu_current_addr(&spu, voices[0]) - ring_addr) / 16u;
+            offset = ra_poll_offset_in_slot(pos, player.next_slot,
+                                            RA_RING_BLOCKS, RA_SLOT_BLOCKS);
+            if (offset < RA_SLOT_BLOCKS)
+                sra_refine_played(&player, generation,
+                                  player.abs_played + offset);
+        }
+        if (sra_pause(&player, generation) == SRA_OK)
+            route_a_diag[D_PAUSES]++;
+    } else {
+        prefill_wait = 1;
+        if (sra_resume(&player, generation) == SRA_OK)
+            route_a_diag[D_RESUMES]++;
+        prefill_wait = 0;
+    }
+}
+
+int ra_init_impl(void)
+{
+    volatile uint8_t *p;
+    unsigned i;
+    for (p = __bss_start; p < __bss_end; p++) *p = 0;
+    active_owner = -1;
+    active_track = -1;
+    ra_toggle_init(&source_toggle, RA_SS_DEFAULT);
+    route_a_ss_enabled = source_toggle.ss_enabled ? 1u : 0u;
+    ra_override_init(&st_override);
+    route_a_st_override_active = 0;
+    route_a_st_ss_enabled = 0;
+    sync_toggle_diag();
+    master_l = master_r = 127;
+    player_vol = 0x3fffu;
+    sra_init(&player, RA_RING_BLOCKS, RA_SLOT_BLOCKS);
+    ra_spu_init(&spu, (volatile uint16_t *)0x1f801c00u,
+                (volatile uint32_t *)0x1f8010c0u, RA_USE_DMA);
+    spu.poll_limit = 20000u;
+    for (i = 0; i < RA_TRACK_COUNT; i++) {
+        struct sra_track track;
+        if (parse_ras(&ra_tracks[i], &track) != 0) return 0;
+    }
+    initialized = 1;
+    route_a_diag[D_INIT] = 1;
+    route_a_diag[D_ACTIVE_TRACK] = 0xffffffffu;
+    route_a_diag[D_ACTIVE_OWNER] = 0xffffffffu;
+    return 1;
+}
+
+void ra_play_impl(int owner, int mode, int loops)
+{
+    int cookie, idx = -1;
+    uint32_t word0 = rd32(SEQ_BASE);
+    route_a_diag[D_PLAYS]++;
+    if (word0 > 8u && word0 <= 49152u &&
+        rd32(SEQ_BASE + 8u) == 0x53455170u /* pQES */) {
+        route_a_diag[D_SEQ_SIZE] = word0 - 8u;
+        route_a_diag[D_SEQ_HASH] =
+            ra_fnv1a((const uint8_t *)(SEQ_BASE + 8u), word0 - 8u);
+        idx = ra_cue_match(ra_tracks, RA_TRACK_COUNT,
+                           (const uint8_t *)(SEQ_BASE + 8u), word0 - 8u);
+    }
+    adopt_toggle_pokes();
+    if (!ra_route_ss_effective(&source_toggle, &st_override, idx >= 0) ||
+        !valid_owner(owner)) {
+        if (idx >= 0 &&
+            !ra_route_ss_effective(&source_toggle, &st_override, 1))
+            route_a_diag[D_TOGGLE_NATIVE_PLAYS]++;
+        cookie = ra_native_enter();
+        busy = 1;
+        /* A native Play supersedes any playing stream, including
+         * when the toggle was flipped OFF mid-track: the switch
+         * lands here, at the next track start, not at flip time. */
+        if (player.playing) stop_stream();
+        busy = 0;
+        if (cookie == 1) ra_native_leave();
+        route_a_diag[D_NATIVE_PLAYS]++;
+        ra_native_play(owner, mode, loops);
+        return;
+    }
+    {
+        struct sra_track track;
+        uint16_t vol_l = rd16(CONTROL + 0x144u);
+        uint16_t vol_r = rd16(CONTROL + 0x146u);
+        cookie = ra_native_enter();
+        busy = 1;
+        assert_reservation();
+        if (!voices_latched || parse_ras(&ra_tracks[idx], &track) != 0)
+            goto fallback;
+        if (!ring_addr) {
+            int addr = ra_native_spu_malloc((int)(RA_RING_BLOCKS * 32u));
+            if (addr < 0x1010 || (addr & 15) ||
+                (uint32_t)addr + RA_RING_BLOCKS * 32u > 512u * 1024u) {
+                route_a_diag[D_MALLOC_FAILS]++;
+                goto fallback;
+            }
+            ring_addr = (uint32_t)addr;
+            route_a_diag[D_RING_ADDR] = ring_addr;
+        }
+        if (vol_l <= 127u) master_l = vol_l;
+        if (vol_r <= 127u) master_r = vol_r;
+        route_a_diag[D_MASTER_VOL] = master_l | (master_r << 8);
+        if (player.playing) stop_stream();
+        user_paused = 0;
+        prefill_wait = 1;
+        if (sra_start(&player, &track, track.total_blocks, make_io(),
+                      &generation) != SRA_OK) {
+            prefill_wait = 0;
+            route_a_diag[D_FAULTS]++;
+            goto fallback;
+        }
+        prefill_wait = 0;
+        active_owner = owner;
+        active_track = idx;
+        route_a_diag[D_TARGET_PLAYS]++;
+        route_a_diag[D_ACTIVE_TRACK] = (uint32_t)idx;
+        route_a_diag[D_ACTIVE_OWNER] = (uint32_t)owner;
+        route_a_diag[D_GENERATION] = generation;
+        busy = 0;
+        if (cookie == 1) ra_native_leave();
+        return;
+    fallback:
+        busy = 0;
+        if (cookie == 1) ra_native_leave();
+        route_a_diag[D_NATIVE_PLAYS]++;
+        ra_native_play(owner, mode, loops);
+    }
+}
+
+void ra_stop_impl(int owner)
+{
+    int cookie = ra_native_enter();
+    busy = 1;
+    if (player.playing && owner == active_owner) stop_stream();
+    busy = 0;
+    if (cookie == 1) ra_native_leave();
+    ra_native_stop(owner);
+}
+
+void ra_close_impl(int owner)
+{
+    int cookie = ra_native_enter();
+    busy = 1;
+    if (player.playing && owner == active_owner) stop_stream();
+    busy = 0;
+    if (cookie == 1) ra_native_leave();
+    ra_native_close(owner);
+}
+
+void ra_pause_impl(int owner)
+{
+    if (player.playing && owner == active_owner) {
+        int cookie = ra_native_enter();
+        busy = 1;
+        user_paused = 1;
+        apply_pause();
+        busy = 0;
+        if (cookie == 1) ra_native_leave();
+    } else {
+        ra_native_pause(owner);
+    }
+}
+
+void ra_resume_impl(int owner)
+{
+    if (player.playing && owner == active_owner) {
+        int cookie = ra_native_enter();
+        busy = 1;
+        user_paused = 0;
+        apply_pause();
+        busy = 0;
+        if (cookie == 1) ra_native_leave();
+    } else {
+        ra_native_resume(owner);
+    }
+}
+
+void ra_volume_impl(int owner, int left, int right)
+{
+    ra_native_volume(owner, left, right);
+    if (player.playing && owner == active_owner && left >= 0 &&
+        left <= 127 && right >= 0 && right <= 127) {
+        master_l = (uint16_t)left;
+        master_r = (uint16_t)right;
+        route_a_diag[D_MASTER_VOL] = master_l | (master_r << 8);
+        apply_volume();
+    }
+}
+
+void ra_all_key_off_impl(int unused)
+{
+    int cookie = ra_native_enter();
+    busy = 1;
+    if (player.playing) stop_stream();
+    busy = 0;
+    if (cookie == 1) ra_native_leave();
+    /* Native SsUtAllKeyOff skips reserved-mask voices (verified in
+     * disassembly), so the reserved pair survives it. */
+    ra_native_all_key_off(unused);
+}
+
+/* Blocking movie/card IO: pause the stream, run native, resume.
+ * Card access outside these wrappers is caught by the tick poll of
+ * the card state word. */
+static void io_begin(void)
+{
+    int cookie = ra_native_enter();
+    busy = 1;
+    io_depth++;
+    route_a_diag[D_IO_PAUSES]++;
+    apply_pause();
+    busy = 0;
+    if (cookie == 1) ra_native_leave();
+}
+
+static void io_end(void)
+{
+    int cookie = ra_native_enter();
+    busy = 1;
+    if (io_depth > 0) io_depth--;
+    apply_pause();
+    busy = 0;
+    if (cookie == 1) ra_native_leave();
+}
+
+int ra_movie_play_impl(int id, int skippable)
+{
+    int rc;
+    io_begin();
+    rc = ra_native_movie(id, skippable);
+    io_end();
+    return rc;
+}
+
+int ra_save_silent_impl(void)
+{
+    int rc;
+    io_begin();
+    rc = ra_native_save();
+    io_end();
+    return rc;
+}
+
+int ra_directory_silent_impl(int port, int slot)
+{
+    int rc;
+    io_begin();
+    rc = ra_native_directory(port, slot);
+    io_end();
+    return rc;
+}
+
+/* Audio tick tail (after native SEQ processing and Flush): poll the
+ * L voice playhead and refill completed ring slots; poll card state
+ * and control volume.  Deferred one tick while a main-side operation
+ * holds the busy flag; slot slack (>=0.325s) absorbs that. */
+void ra_tick_impl(void)
+{
+    uint32_t card;
+    if (!initialized) return;
+    route_a_diag[D_TICKS]++;
+    /* Reflect direct pokes in diagnostics; never act on the toggle
+     * here, so a mid-track flip leaves the stream playing. */
+    adopt_toggle_pokes();
+    assert_reservation();
+    if (busy) return;
+    card = rd32(CARD_STATE);
+    {
+        int held = (card == 1u || card == 3u);
+        if (held != card_held) {
+            card_held = held;
+            if (held) route_a_diag[D_CARD_PAUSES]++;
+            apply_pause();
+        }
+    }
+    if (!player.playing || player.paused || !voices_latched || !ring_addr)
+        return;
+    {
+        uint16_t vol_l = rd16(CONTROL + 0x144u);
+        uint16_t vol_r = rd16(CONTROL + 0x146u);
+        if (vol_l <= 127u && vol_r <= 127u &&
+            (vol_l != master_l || vol_r != master_r)) {
+            master_l = vol_l;
+            master_r = vol_r;
+            route_a_diag[D_MASTER_VOL] = master_l | (master_r << 8);
+            apply_volume();
+        }
+    }
+    {
+        uint32_t pos = (ra_spu_current_addr(&spu, voices[0]) - ring_addr) /
+                       16u;
+        unsigned slots = ra_poll_slots(pos, &poll_last_pos, &poll_carry,
+                                       RA_RING_BLOCKS, RA_SLOT_BLOCKS);
+        unsigned nslots = RA_RING_BLOCKS / RA_SLOT_BLOCKS;
+        unsigned i;
+        if (slots >= nslots) {
+            route_a_diag[D_LAPS]++;
+            slots = nslots - 1u;
+        }
+        for (i = 0; i < slots; i++)
+            sra_on_slot_done(&player, generation);
+        route_a_diag[D_UNDERRUNS] = player.underruns;
+    }
+}

@@ -163,6 +163,18 @@ int sra_pause(struct sra_player *p, uint32_t generation)
     return SRA_OK;
 }
 
+int sra_refine_played(struct sra_player *p, uint32_t generation,
+                      uint64_t abs_blocks)
+{
+    if (!p || p->generation != generation) return SRA_STALE;
+    if (!p->playing || p->paused) return SRA_OK;
+    if (abs_blocks < p->abs_played ||
+        abs_blocks > p->abs_played + p->slot_blocks)
+        return SRA_INVALID;
+    p->abs_played = abs_blocks;
+    return SRA_OK;
+}
+
 int sra_resume(struct sra_player *p, uint32_t generation)
 {
     uint32_t slot, nslots;

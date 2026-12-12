@@ -74,6 +74,10 @@ int sra_set_loaded(struct sra_player *, uint32_t generation,
 /* Call when the playhead finishes a slot (SPU IRQ on target). */
 int sra_on_slot_done(struct sra_player *, uint32_t generation);
 int sra_pause(struct sra_player *, uint32_t generation);
+/* Refine abs_played from the SPU current-address register before
+ * pause: abs_blocks must lie within [abs_played, abs_played+slot]. */
+int sra_refine_played(struct sra_player *, uint32_t generation,
+                      uint64_t abs_blocks);
 int sra_resume(struct sra_player *, uint32_t generation);
 int sra_stop(struct sra_player *, uint32_t generation);
 int sra_set_volume(struct sra_player *, uint32_t generation, uint16_t volume);
