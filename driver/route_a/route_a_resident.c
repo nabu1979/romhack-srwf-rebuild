@@ -96,9 +96,11 @@ enum {
     /* TRIAL04: tick-scheduler and LSAX observation.  LSAX is
      * recorded only; it no longer gates refill (writing it
      * latches it against loop-start updates until key-on). */
-    D_SCHED_TICKS, D_SCHED_SLOTS, D_LSAX_RAW, D_LSAX_CHANGES
+    D_SCHED_TICKS, D_SCHED_SLOTS, D_LSAX_RAW, D_LSAX_CHANGES,
+    /* TRIAL06: SPU IRQ slot feedback. */
+    D_IRQ_HITS, D_IRQ_FALLBACKS, D_IRQ_PENDING, D_IRQ_NEXT_SLOT
 };
-volatile uint32_t route_a_diag[40];
+volatile uint32_t route_a_diag[48];
 
 /* Global original/SS toggle: 1 = SS stream for target cues,
  * 0 = everything native.  Non-static so a future UI hook (and an
@@ -200,6 +202,26 @@ static uint16_t player_vol;         /* 0..0x3fff from the model */
 static int prefill_wait;
 static struct ra_tick_sched tick_sched;
 static uint32_t last_lsax;
+/* SPU IRQ slot feedback state (TRIAL06).  irq_next_slot is the
+ * ring slot whose start address is armed in IRQA; when the
+ * playhead enters it the STATX IRQ9 flag sets, the previous
+ * slot is complete and gets refilled.  pending_refills counts
+ * completed slots not yet written back (write deferral retries
+ * on later ticks; the source position does not advance until
+ * the write succeeds).  refilled_slots is the total written
+ * back since key-on, compared against the tick estimate only
+ * as a watchdog: if the estimate runs more than two slots
+ * ahead of IRQ-driven refills, the IRQ path is presumed dead
+ * and refill falls back to tick counting (TRIAL04 behaviour)
+ * for the rest of the track. */
+static unsigned irq_next_slot;
+static unsigned pending_refills;
+static uint32_t refilled_slots;
+static int irq_armed;
+static int irq_dead;
+static uint32_t irq_hits_track;
+static uint32_t saved_irqa;
+static int irqa_saved;
 static volatile int busy;
 
 static uint32_t rd32(uint32_t addr) { return *(volatile uint32_t *)addr; }
@@ -292,18 +314,48 @@ static void apply_volume(void)
 }
 
 /* --- sra_io callbacks --- */
-static void io_spu_write(void *ctx, unsigned channel, uint32_t offset,
-                         const uint8_t *data, uint32_t bytes)
+static int io_spu_write(void *ctx, unsigned channel, uint32_t offset,
+                        const uint8_t *data, uint32_t bytes)
 {
+    int rc;
     (void)ctx;
-    if (ra_spu_write(&spu, ring_addr + channel * (RA_RING_BLOCKS * 16u) +
-                               offset,
-                     data, bytes, prefill_wait) != 0)
+    rc = ra_spu_write(&spu, ring_addr + channel * (RA_RING_BLOCKS * 16u) +
+                                offset,
+                      data, bytes, prefill_wait);
+    if (rc != 0)
         route_a_diag[D_WRITE_DEFERS]++;
     else
         route_a_diag[D_REFILLS]++;
     route_a_diag[D_STAT_TIMEOUTS] = spu.stat_timeouts;
     route_a_diag[D_DMA_TIMEOUTS] = spu.dma_timeouts;
+    return rc;
+}
+
+static uint32_t slot_irq_addr(unsigned slot)
+{
+    return ring_addr + slot * RA_SLOT_BLOCKS * 16u;
+}
+
+static void irq_arm_next(void)
+{
+    ra_spu_irq_arm(&spu, slot_irq_addr(irq_next_slot));
+    irq_armed = 1;
+    route_a_diag[D_IRQ_NEXT_SLOT] = irq_next_slot;
+}
+
+static void irq_disarm(void)
+{
+    if (!irq_armed) return;
+    ra_spu_irq_ack(&spu);
+    if (irqa_saved) {
+        /* Restore the native IRQ address; enable stays cleared
+         * (native state was disabled in every observed build;
+         * if it was enabled, the flag poll below would have
+         * consumed native IRQs, which the diag counters show). */
+        ra_spu_irq_arm(&spu, saved_irqa);
+        ra_spu_irq_ack(&spu);
+    }
+    irq_armed = 0;
 }
 
 static void io_key_on(void *ctx, uint16_t pitch)
@@ -319,18 +371,33 @@ static void io_key_on(void *ctx, uint16_t pitch)
                        scaled(player_vol, master_r));
     /* Refill timing is counted from this key-on; LSAX was set
      * to the ring start by voice_setup above and is never
-     * written again while playing. */
+     * written again while playing.  Slot completion feedback
+     * comes from the SPU IRQ flag armed at the slot-1 boundary;
+     * the tick scheduler runs only as a watchdog/fallback. */
     ra_tick_sched_init(&tick_sched, RA_SLOT_BLOCKS, pitch);
     last_lsax = ring_addr;
     route_a_diag[D_SCHED_TICKS] = 0;
     route_a_diag[D_SCHED_SLOTS] = 0;
     route_a_diag[D_LSAX_RAW] = ring_addr;
+    if (!irqa_saved) {
+        saved_irqa = ra_spu_irq_addr(&spu);
+        irqa_saved = 1;
+    }
+    irq_next_slot = 1u % (RA_RING_BLOCKS / RA_SLOT_BLOCKS);
+    pending_refills = 0;
+    refilled_slots = 0;
+    irq_dead = 0;
+    irq_hits_track = 0;
+    route_a_diag[D_IRQ_PENDING] = 0;
+    irq_arm_next();
     ra_spu_key_on(&spu, voice_mask());
 }
 
 static void io_key_off(void *ctx)
 {
     (void)ctx;
+    irq_disarm();
+    pending_refills = 0;
     if (!voices_latched) return;
     /* Zero volume first: release-rate tail must not leak into
      * pause/stop regardless of ADSR2. */
@@ -648,16 +715,20 @@ int ra_directory_silent_impl(int port, int slot)
     return rc;
 }
 
-/* Audio tick tail (after native SEQ processing and Flush): feed
- * the tick scheduler and refill the ring slots it estimates as
- * completed; poll card state and control volume.  Deferred one
- * tick while a main-side operation holds the busy flag; that
- * tick is then not counted, which only lags the estimate into
- * the three-slot refill slack.  LSAX is sampled for diagnostics
- * only: TRIAL03 gated refill on its readback and the ring
- * repeated, because rewriting LSAX latches it against
- * loop-start updates until the next key-on (PSXSPX SPU chapter;
- * DuckStation spu.cpp ignore_loop_address). */
+/* Audio tick tail (after native SEQ processing and Flush): poll
+ * the SPU IRQ flag for slot completion and refill; poll card
+ * state and control volume.  The tick scheduler runs only as a
+ * watchdog/fallback if the IRQ flag never fires.  Open-loop tick
+ * counting alone (TRIAL04/05) repeats one ring lap (1.3003s)
+ * every time the estimate lag crosses the three-slot slack:
+ * the user's video alignment shows exactly that, every ~9.5s,
+ * i.e. an effective tick supply ~13% below nominal in the
+ * sound-test screen on their Android DuckStation.  The IRQ flag
+ * latches, so busy-skipped ticks no longer lose completions.
+ * LSAX is sampled for diagnostics only: TRIAL03 gated refill on
+ * its readback and the ring repeated, because rewriting LSAX
+ * latches it against loop-start updates until the next key-on
+ * (PSXSPX SPU chapter; DuckStation ignore_loop_address). */
 void ra_tick_impl(void)
 {
     uint32_t card;
@@ -693,21 +764,57 @@ void ra_tick_impl(void)
     {
         uint32_t lsax = ra_spu_repeat_addr(&spu, voices[0]);
         unsigned nslots = RA_RING_BLOCKS / RA_SLOT_BLOCKS;
-        unsigned slots, i;
+        unsigned est_slots;
         if (lsax != last_lsax) {
             last_lsax = lsax;
             route_a_diag[D_LSAX_CHANGES]++;
         }
         route_a_diag[D_LSAX_RAW] = lsax;
-        slots = ra_tick_sched_update(&tick_sched);
+        est_slots = ra_tick_sched_update(&tick_sched);
         route_a_diag[D_SCHED_TICKS] = tick_sched.ticks;
         route_a_diag[D_SCHED_SLOTS] = tick_sched.slots_done;
-        if (slots >= nslots) {
-            route_a_diag[D_FAULTS]++;
-            slots = nslots - 1u;
+        if (!irq_dead && irq_armed && ra_spu_irq_pending(&spu)) {
+            /* Playhead entered irq_next_slot: the previous slot
+             * is complete.  Acknowledge and re-arm at the
+             * following boundary BEFORE refilling, so the
+             * refill transfer (which also traps the IRQ) never
+             * writes through the armed address. */
+            ra_spu_irq_ack(&spu);
+            route_a_diag[D_IRQ_HITS]++;
+            irq_hits_track++;
+            pending_refills++;
+            irq_next_slot = (irq_next_slot + 1u) % nslots;
+            irq_arm_next();
         }
-        for (i = 0; i < slots; i++)
-            sra_on_slot_done(&player, generation);
+        if (!irq_dead && irq_hits_track == 0 &&
+            tick_sched.slots_done > refilled_slots + pending_refills + 2u) {
+            /* Watchdog: the tick estimate is more than two slots
+             * ahead of IRQ-driven refills, so the IRQ flag path
+             * is presumed dead (enable semantics, native IRQ
+             * use, emulator difference).  Fall back to tick
+             * counting for the rest of the track -- the TRIAL04
+             * behaviour, which played the first loop correctly
+             * -- rather than repeating the ring. */
+            irq_dead = 1;
+            route_a_diag[D_IRQ_FALLBACKS]++;
+            irq_disarm();
+            pending_refills += tick_sched.slots_done -
+                               (refilled_slots + pending_refills);
+        } else if (irq_dead) {
+            pending_refills += est_slots;
+        }
+        if (pending_refills >= nslots) {
+            route_a_diag[D_FAULTS]++;
+            pending_refills = nslots - 1u;
+        }
+        while (pending_refills > 0) {
+            int rc = sra_on_slot_done(&player, generation);
+            if (rc == SRA_DEFERRED) break; /* retry next tick */
+            if (rc != SRA_OK) { pending_refills = 0; break; }
+            pending_refills--;
+            refilled_slots++;
+        }
+        route_a_diag[D_IRQ_PENDING] = pending_refills;
         route_a_diag[D_UNDERRUNS] = player.underruns;
     }
 }

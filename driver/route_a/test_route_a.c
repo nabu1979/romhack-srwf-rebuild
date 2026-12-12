@@ -11,12 +11,15 @@ static uint8_t ring[2][RING_BLOCKS * 16];
 static unsigned key_ons, key_offs;
 static uint16_t last_volume;
 
-static void spu_write(void *ctx, unsigned ch, uint32_t off,
-                      const uint8_t *data, uint32_t bytes)
+static int write_fail_next;
+static int spu_write(void *ctx, unsigned ch, uint32_t off,
+                     const uint8_t *data, uint32_t bytes)
 {
     (void)ctx;
+    if (write_fail_next) { write_fail_next = 0; return -1; }
     assert(ch < 2 && off + bytes <= sizeof ring[0]);
     memcpy(ring[ch] + off, data, bytes);
+    return 0;
 }
 static void key_on(void *ctx, uint16_t pitch)
 { (void)ctx; assert(pitch == 0x1000); key_ons++; }
@@ -96,6 +99,23 @@ int main(void)
     assert(sra_set_loaded(&p, gen, 50) == SRA_INVALID); /* no rewind */
     for (slot = 0; slot < 4; slot++)
         assert(sra_on_slot_done(&p, gen) == SRA_OK);
+    assert(sra_stop(&p, gen) == SRA_OK);
+
+    /* Deferred ring write: source position must not advance and
+     * the same slot is retried, so a busy native transfer cannot
+     * leave stale content to be replayed (TRIAL06). */
+    track.total_blocks = 96;
+    sra_init(&p, RING_BLOCKS, SLOT_BLOCKS);
+    assert(sra_start(&p, &track, 96, io, &gen) == SRA_OK);
+    {
+        uint64_t copied = p.abs_copied;
+        unsigned next = p.next_slot;
+        write_fail_next = 1; /* first channel write refused */
+        assert(sra_on_slot_done(&p, gen) == SRA_DEFERRED);
+        assert(p.abs_copied == copied && p.next_slot == next);
+        assert(sra_on_slot_done(&p, gen) == SRA_OK); /* retry */
+        assert(p.abs_copied == copied + SLOT_BLOCKS);
+    }
     assert(sra_stop(&p, gen) == SRA_OK);
 
     /* Invalid geometry rejected. */

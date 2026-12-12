@@ -29,7 +29,8 @@
  * current-address register to refine it with (voice +12 is ENVX).
  */
 
-enum sra_result { SRA_OK = 0, SRA_INVALID = -1, SRA_STALE = -2 };
+enum sra_result { SRA_OK = 0, SRA_DEFERRED = 1,
+                  SRA_INVALID = -1, SRA_STALE = -2 };
 
 struct sra_track {
     const uint8_t *left;   /* intro+loop ADPCM blocks, flag bytes 0 */
@@ -41,9 +42,14 @@ struct sra_track {
 
 struct sra_io {
     void *context;
-    /* Copy bytes into channel ring at byte offset (SPU DMA on target). */
-    void (*spu_write)(void *, unsigned channel, uint32_t ring_offset,
-                      const uint8_t *data, uint32_t bytes);
+    /* Copy bytes into channel ring at byte offset (SPU DMA on
+     * target).  Returns 0 on success, nonzero if nothing was
+     * written (native transfer busy): the caller then retries
+     * the same slot later and the source position does not
+     * advance, so a deferred write cannot silently leave stale
+     * ring content to be replayed as scattered duplication. */
+    int (*spu_write)(void *, unsigned channel, uint32_t ring_offset,
+                     const uint8_t *data, uint32_t bytes);
     void (*key_on)(void *, uint16_t pitch);
     void (*key_off)(void *);
     void (*set_volume)(void *, uint16_t left, uint16_t right);
@@ -72,7 +78,10 @@ int sra_start(struct sra_player *, const struct sra_track *,
               uint32_t loaded_blocks, struct sra_io, uint32_t *generation);
 int sra_set_loaded(struct sra_player *, uint32_t generation,
                    uint32_t loaded_blocks);
-/* Call when the playhead finishes a slot (tick scheduler). */
+/* Call when the playhead finishes a slot (IRQ flag poll, with
+ * the tick scheduler as watchdog/fallback).  Returns
+ * SRA_DEFERRED if the ring write was refused; call again on a
+ * later tick to retry the same slot. */
 int sra_on_slot_done(struct sra_player *, uint32_t generation);
 int sra_pause(struct sra_player *, uint32_t generation);
 /* Refine abs_played before pause from a caller-side estimate:

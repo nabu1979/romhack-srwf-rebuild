@@ -49,9 +49,10 @@ static int block_available(const struct sra_player *p, uint64_t abs_block)
  * host model allocation-free: slot_blocks must be <= 1024. */
 static uint8_t scratch[1024 * BLOCK_BYTES];
 
-static void fill_slot(struct sra_player *p, uint32_t slot)
+static int fill_slot(struct sra_player *p, uint32_t slot)
 {
     unsigned ch;
+    int write_failed = 0;
     uint32_t j;
     for (ch = 0; ch < 2; ch++) {
         const uint8_t *src = ch ? p->track.right : p->track.left;
@@ -81,14 +82,17 @@ static void fill_slot(struct sra_player *p, uint32_t slot)
                                (pos == p->ring_blocks - 1 ? 3 : 0));
         }
         if (underran && ch == 0) p->underruns++;
-        p->io.spu_write(p->io.context, ch, slot * p->slot_blocks * BLOCK_BYTES,
-                        scratch, p->slot_blocks * BLOCK_BYTES);
+        if (p->io.spu_write(p->io.context, ch,
+                            slot * p->slot_blocks * BLOCK_BYTES,
+                            scratch, p->slot_blocks * BLOCK_BYTES) != 0)
+            write_failed = 1;
     }
     /* Advance only over blocks that were actually available; silence
      * inserted for unloaded cache does not consume source.  If the
      * slot straddled the loaded frontier, the unavailable tail will
      * be retried on the next slot, so playback slips by whole slots
      * in the worst case rather than skipping source. */
+    if (write_failed) return -1; /* source does not advance */
     {
         uint32_t advance = 0;
         while (advance < p->slot_blocks &&
@@ -100,6 +104,7 @@ static void fill_slot(struct sra_player *p, uint32_t slot)
              * then the retried tail.  Counted as underrun above. */
         }
     }
+    return 0;
 }
 
 static int valid_config(const struct sra_player *p)
@@ -133,7 +138,8 @@ int sra_start(struct sra_player *p, const struct sra_track *track,
     p->playing = 1;
     p->paused = 0;
     nslots = p->ring_blocks / p->slot_blocks;
-    for (slot = 0; slot < nslots; slot++) fill_slot(p, slot);
+    for (slot = 0; slot < nslots; slot++)
+        if (fill_slot(p, slot) != 0) { p->playing = 0; return SRA_DEFERRED; }
     p->io.set_volume(p->io.context, p->volume, p->volume);
     p->io.key_on(p->io.context, p->track.pitch);
     *generation = p->generation;
@@ -157,7 +163,7 @@ int sra_on_slot_done(struct sra_player *p, uint32_t generation)
     if (!p || p->generation != generation) return SRA_STALE;
     if (!p->playing || p->paused) return SRA_OK;
     nslots = p->ring_blocks / p->slot_blocks;
-    fill_slot(p, p->next_slot);
+    if (fill_slot(p, p->next_slot) != 0) return SRA_DEFERRED;
     p->abs_played += p->slot_blocks;
     p->next_slot = (p->next_slot + 1) % nslots;
     return SRA_OK;
@@ -195,7 +201,8 @@ int sra_resume(struct sra_player *p, uint32_t generation)
     p->abs_copied = p->abs_played;
     p->next_slot = 0;
     nslots = p->ring_blocks / p->slot_blocks;
-    for (slot = 0; slot < nslots; slot++) fill_slot(p, slot);
+    for (slot = 0; slot < nslots; slot++)
+        if (fill_slot(p, slot) != 0) return SRA_DEFERRED;
     p->paused = 0;
     p->io.key_on(p->io.context, p->track.pitch);
     return SRA_OK;

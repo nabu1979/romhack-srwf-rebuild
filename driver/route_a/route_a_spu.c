@@ -10,6 +10,7 @@
 #define R_PMON_LO 0x0c8u  /* 0x1f801d90 */
 #define R_NON_LO 0x0cau   /* 0x1f801d94 */
 #define R_EON_LO 0x0ccu   /* 0x1f801d98 */
+#define R_IRQA 0x0d2u     /* 0x1f801da4 */
 #define R_TADDR 0x0d3u    /* 0x1f801da6 */
 #define R_TDATA 0x0d4u    /* 0x1f801da8 */
 #define R_SPUCNT 0x0d5u   /* 0x1f801daa */
@@ -24,6 +25,8 @@
 #define SPUCNT_MODE_MANUAL 0x0010u /* transfer mode 1: CPU write */
 #define SPUCNT_MODE_DMA_WR 0x0020u /* transfer mode 2: DMA write */
 #define SPUSTAT_BUSY 0x0400u       /* bit10, unverified; bounded poll */
+#define SPUCNT_IRQ9 0x0040u        /* ATTR bit6: enable/acknowledge */
+#define SPUSTAT_IRQ9 0x0040u       /* STATX bit6: IRQ9 flag */
 #define DMA_CHCR_START 0x01000000u
 #define DMA_CHCR_SPU_WRITE 0x01000201u /* unverified on hardware */
 
@@ -179,4 +182,25 @@ int ra_spu_write(struct ra_spu *s, uint32_t spu_addr, const uint8_t *data,
     if (s->use_dma && dma_write(s, spu_addr, data, bytes) == 0) return 0;
     cpu_write(s, spu_addr, data, bytes);
     return 0;
+}
+
+void ra_spu_irq_arm(struct ra_spu *s, uint32_t spu_addr)
+{
+    s->spu[R_IRQA] = (uint16_t)(spu_addr >> 3);
+    s->spu[R_SPUCNT] = (uint16_t)(s->spu[R_SPUCNT] | SPUCNT_IRQ9);
+}
+
+int ra_spu_irq_pending(struct ra_spu *s)
+{
+    return (s->spu[R_SPUSTAT] & SPUSTAT_IRQ9) != 0;
+}
+
+void ra_spu_irq_ack(struct ra_spu *s)
+{
+    s->spu[R_SPUCNT] = (uint16_t)(s->spu[R_SPUCNT] & ~SPUCNT_IRQ9);
+}
+
+uint32_t ra_spu_irq_addr(struct ra_spu *s)
+{
+    return (uint32_t)s->spu[R_IRQA] << 3;
 }

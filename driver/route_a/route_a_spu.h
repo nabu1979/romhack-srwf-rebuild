@@ -24,10 +24,31 @@
  * DMA4 (SPU DMA) at 0x1f8010c0: MADR +0, BCR +4, CHCR +8,
  * DPCR 0x1f8010f0.
  *
- * The layer never touches master volume, reverb configuration, IRQ
- * address/enable or voices outside the reserved pair, except clearing
- * the reserved bits in PMON/NON/EON.  SPUCNT transfer-mode bits are
- * saved and restored around every transfer.
+ * The layer never touches master volume, reverb configuration or
+ * voices outside the reserved pair, except clearing the reserved
+ * bits in PMON/NON/EON and driving the SPU IRQ address/enable for
+ * ring-slot feedback (below).  SPUCNT transfer-mode bits are
+ * saved and restored around every transfer; the IRQ9 enable bit
+ * is preserved across transfers.
+ *
+ * Ring feedback (TRIAL06): the tick-count scheduler is open-loop;
+ * if the real tick supply runs even ~1% below the nominal 60Hz
+ * (frame drops, busy-skip, timer rate), the refill estimate lags
+ * the playhead by a growing amount and, once the lag passes the
+ * three-slot ring slack (~0.975s), the playhead re-enters slots
+ * that still hold the previous lap's content -- scattered
+ * duplication that worsens with playing time.  The SPU IRQ
+ * address (0x1f801da4) plus the STATX IRQ9 flag (bit6) give true
+ * playhead feedback: arm IRQA at the next slot boundary, poll the
+ * flag from the tick, acknowledge by clearing ATTR bit6, refill
+ * the completed slot and re-arm at the following boundary
+ * (PSXSPX SPU Interrupt: voice reads from the IRQ address trigger
+ * it; ATTR bit6 is enable/acknowledge).  Data transfers also
+ * trap the IRQ, so IRQA must never point inside the slot being
+ * refilled; the resident arms it at the next boundary before
+ * writing the completed slot.  The CPU interrupt itself is not
+ * used (no handler registration); only the flag is polled, so
+ * the native interrupt mask is untouched.
  *
  * Transfer path: CPU writes through SPUDATA by default
  * (RA_SPU_USE_DMA=0).  The DMA4 path is implemented behind the same
@@ -71,4 +92,12 @@ void ra_spu_clear_masks(struct ra_spu *, uint32_t voice_mask);
  * With wait=1, busy is waited out (bounded) instead of deferring. */
 int ra_spu_write(struct ra_spu *, uint32_t spu_addr, const uint8_t *data,
                  uint32_t bytes, int wait);
+/* SPU IRQ address feedback.  arm: set IRQA (byte address, 16-byte
+ * aligned) and set ATTR bit6.  pending: STATX bit6.  ack: clear
+ * ATTR bit6 (acknowledge); the caller re-arms at the next
+ * boundary.  irq_addr reads IRQA back (save/restore). */
+void ra_spu_irq_arm(struct ra_spu *, uint32_t spu_addr);
+int ra_spu_irq_pending(struct ra_spu *);
+void ra_spu_irq_ack(struct ra_spu *);
+uint32_t ra_spu_irq_addr(struct ra_spu *);
 #endif

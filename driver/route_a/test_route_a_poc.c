@@ -85,6 +85,25 @@ static void test_spu(void)
     CHECK(fake_spu[0x0d5] == 0x8000);
     CHECK(fake_spu[0x0d4] == (uint16_t)(data[126] | (data[127] << 8)));
 
+    /* SPU IRQ feedback (TRIAL06): IRQA is halfword 0x0d2
+     * (0x1f801da4), ATTR bit6 enable/acknowledge, STATX bit6
+     * flag.  Pin the indices so the mock cannot share an
+     * off-by-one-register mistake. */
+    fake_spu[0x0d5] = 0x8000; /* SPU enable, IRQ disabled */
+    fake_spu[0x0d7] = 0;
+    ra_spu_irq_arm(&s, 0x60800);
+    CHECK(fake_spu[0x0d2] == 0x60800 / 8);
+    CHECK(fake_spu[0x0d5] == 0x8040);
+    CHECK(ra_spu_irq_addr(&s) == 0x60800);
+    CHECK(ra_spu_irq_pending(&s) == 0);
+    fake_spu[0x0d7] = 0x0040; /* hardware sets IRQ9 flag */
+    CHECK(ra_spu_irq_pending(&s) == 1);
+    ra_spu_irq_ack(&s);
+    CHECK(fake_spu[0x0d5] == 0x8000); /* ack clears enable only */
+    ra_spu_irq_arm(&s, 0x61000);
+    CHECK(fake_spu[0x0d2] == 0x61000 / 8 && fake_spu[0x0d5] == 0x8040);
+    ra_spu_irq_ack(&s);
+
     /* Bounds. */
     CHECK(ra_spu_write(&s, 0x60008, data, sizeof data, 0) == -1);
     CHECK(ra_spu_write(&s, 512u * 1024u - 64u, data, sizeof data, 0) == -1);
@@ -151,10 +170,11 @@ static void test_sched(void)
 
 /* Model pause refinement with a recording io. */
 static uint8_t chan_l[64 * 16], chan_r[64 * 16];
-static void rec_write(void *ctx, unsigned ch, uint32_t off,
-                      const uint8_t *data, uint32_t bytes)
+static int rec_write(void *ctx, unsigned ch, uint32_t off,
+                     const uint8_t *data, uint32_t bytes)
 {
     (void)ctx; (void)ch; (void)off; (void)data; (void)bytes;
+    return 0;
 }
 static void rec_key(void *ctx, uint16_t pitch) { (void)ctx; (void)pitch; }
 static void rec_off(void *ctx) { (void)ctx; }
@@ -276,11 +296,12 @@ static void test_override(void)
  * sequence must stay continuous across ring laps and the
  * intro->loop wrap. */
 static uint8_t sim_ring[2][2048 * 16];
-static void sim_write(void *ctx, unsigned ch, uint32_t off,
-                      const uint8_t *data, uint32_t bytes)
+static int sim_write(void *ctx, unsigned ch, uint32_t off,
+                     const uint8_t *data, uint32_t bytes)
 {
     (void)ctx;
     memcpy(sim_ring[ch] + off, data, bytes);
+    return 0;
 }
 static void test_tick_stream(void)
 {
