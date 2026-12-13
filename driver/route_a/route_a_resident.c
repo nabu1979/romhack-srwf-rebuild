@@ -69,6 +69,7 @@ extern void ra_native_resume(int);
 extern void ra_native_volume(int, int, int);
 extern void ra_native_all_key_off(int);
 extern int ra_native_spu_malloc(int);
+extern int ra_native_spu_free(int);
 extern int ra_native_movie(int, int);
 extern int ra_native_save(void);
 extern int ra_native_directory(int, int);
@@ -144,7 +145,23 @@ enum {
     D_WATCH_TIMEOUTS, D_WATCH_SNAP_SIZE, D_WATCH_SNAP_HASH,
     D_WATCH_FOLLOW_IDX, D_WATCH_NATIVE_STOPS
 };
-volatile uint32_t route_a_diag[96];
+volatile uint32_t route_a_diag[192];
+
+/* TRIAL13 diagnosis: native manager transition trace.  Sampled
+ * once per CD-driver-entry drive (main context, ~per frame);
+ * an entry is appended only when the packed state changes.
+ * diag[96] = entry count, diag[97] = last packed A,
+ * diag[98] = last packed B, diag[99] = last SEQ word0.
+ * Entries start at diag[100], 4 words each, ring of 22:
+ *   tick, A, B, SEQ word0
+ * A = bgm | load<<8 | play<<16 | (owner+1)<<24
+ * B = cd_state | cd_pending<<8 | loader_state<<16 |
+ *     (flags | plays<<4) << 24, where flags =
+ *     watch_active | player.playing<<1 | (pending_track+1)<<2.
+ * diag[94] counts ring releases (see free_ring). */
+#define RA_TRACE_BASE 100u
+#define RA_TRACE_MAX 22u
+static void trace_sample(void);
 
 /* Global original/SS toggle: 1 = SS stream for target cues,
  * 0 = everything native.  Non-static so a future UI hook (and an
@@ -303,6 +320,41 @@ static void sample_text_word(unsigned diag_index)
     route_a_diag[diag_index] = rd32((uint32_t)sra_start + 12u);
 }
 static uint16_t rd16(uint32_t addr) { return *(volatile uint16_t *)addr; }
+static uint8_t rd8(uint32_t addr) { return *(volatile uint8_t *)addr; }
+
+static void trace_sample(void)
+{
+    uint32_t a = (uint32_t)rd8(CONTROL + 0x148u) |
+                 ((uint32_t)rd8(CONTROL + 0x14au) << 8) |
+                 ((uint32_t)rd8(CONTROL + 0x14bu) << 16) |
+                 (((uint32_t)(rd32(CONTROL + 0x14cu) + 1u) & 0xffu) << 24);
+    uint32_t flags = (watch_active ? 1u : 0u) |
+                     (player.playing ? 2u : 0u) |
+                     ((uint32_t)(pending_track + 1) << 2);
+    uint32_t b = (rd32(0x8014fec8u) & 0xffu) |
+                 ((rd32(0x8014fec8u + 4u) & 0xffu) << 8) |
+                 (((uint32_t)cd_loader.state & 0xffu) << 16) |
+                 (((flags | (route_a_diag[D_PLAYS] << 4)) & 0xffu) << 24);
+    uint32_t seq0 = rd32(SEQ_BASE);
+    uint32_t n;
+    /* CD/loader bytes toggle every chunk and would fill the
+     * trace before the switch; only manager/identity changes
+     * are recorded (b's low 24 bits are still stored). */
+    if (a == route_a_diag[97] &&
+        (b & 0xff000000u) == (route_a_diag[98] & 0xff000000u) &&
+        seq0 == route_a_diag[99])
+        return;
+    route_a_diag[97] = a;
+    route_a_diag[98] = b;
+    route_a_diag[99] = seq0;
+    n = route_a_diag[96];
+    route_a_diag[RA_TRACE_BASE + (n % RA_TRACE_MAX) * 4u] =
+        route_a_diag[D_TICKS];
+    route_a_diag[RA_TRACE_BASE + (n % RA_TRACE_MAX) * 4u + 1u] = a;
+    route_a_diag[RA_TRACE_BASE + (n % RA_TRACE_MAX) * 4u + 2u] = b;
+    route_a_diag[RA_TRACE_BASE + (n % RA_TRACE_MAX) * 4u + 3u] = seq0;
+    route_a_diag[96] = n + 1u;
+}
 static void wr16(uint32_t addr, uint16_t v)
 {
     *(volatile uint16_t *)addr = v;
@@ -541,6 +593,23 @@ static void stop_stream(void)
     active_track = -1;
     route_a_diag[D_ACTIVE_TRACK] = 0xffffffffu;
     route_a_diag[D_ACTIVE_OWNER] = 0xffffffffu;
+}
+
+/* TRIAL13: the 64KiB ring, allocated once and never freed,
+ * fragments the SPU RAM heap; the native manager's VAB
+ * allocation (cmd1 stage1) then fails for large VABs
+ * (bgm=5 NO.10) and the selection sequence ends without
+ * Play.  Release the ring when the manager stops/closes the
+ * old cue -- that is before the VAB allocation in stage1 --
+ * and let ensure_ring() reallocate at the next stream start.
+ * diag[94] counts releases. */
+static void free_ring(void)
+{
+    if (!ring_addr) return;
+    ra_native_spu_free((int)ring_addr);
+    ring_addr = 0;
+    route_a_diag[D_RING_ADDR] = 0;
+    route_a_diag[94]++;
 }
 
 static void apply_pause(void)
@@ -838,6 +907,7 @@ void ra_cd_drive_impl(void)
         rd32((uint32_t)sra_start + 12u) != 0x27bdffb8u)
         route_a_diag[D_TEXT_CHANGE_DRIVE_AT] =
             route_a_diag[D_CD_DRIVES];
+    trace_sample();
     cd_loader.hold_issue = cd_loader.in_flight;
     drive_loader();
     cd_loader.hold_issue = 0;
@@ -1049,8 +1119,13 @@ void ra_stop_impl(int owner)
         watch_active = 0;
         route_a_diag[D_WATCH_CLEARS]++;
     }
-    if (player.playing && owner == active_owner) stop_stream();
-    if (owner == pending_owner) cancel_pending();
+    if (player.playing && owner == active_owner) {
+        stop_stream();
+        free_ring();
+    } else if (owner == pending_owner) {
+        cancel_pending();
+        if (!player.playing) free_ring();
+    }
     busy = 0;
     if (cookie == 1) ra_native_leave();
     ra_native_stop(owner);
@@ -1060,8 +1135,13 @@ void ra_close_impl(int owner)
 {
     int cookie = ra_native_enter();
     busy = 1;
-    if (player.playing && owner == active_owner) stop_stream();
-    if (owner == pending_owner) cancel_pending();
+    if (player.playing && owner == active_owner) {
+        stop_stream();
+        free_ring();
+    } else if (owner == pending_owner) {
+        cancel_pending();
+        if (!player.playing) free_ring();
+    }
     busy = 0;
     if (cookie == 1) ra_native_leave();
     ra_native_close(owner);

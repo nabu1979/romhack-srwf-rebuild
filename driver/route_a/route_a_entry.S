@@ -126,6 +126,7 @@ RA_NATIVE ra_native_resume, 0x800fee88
 RA_NATIVE ra_native_volume, 0x80100c2c
 RA_NATIVE ra_native_all_key_off, 0x80100fec
 RA_NATIVE ra_native_spu_malloc, 0x801069fc
+RA_NATIVE ra_native_spu_free, 0x801065dc
 RA_NATIVE ra_native_movie, 0x80068de4
 RA_NATIVE ra_native_save, 0x8006d460
 
