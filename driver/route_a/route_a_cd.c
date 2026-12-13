@@ -26,7 +26,7 @@ static uint32_t slot_pair_sectors(const struct ra_cd_loader *l)
     return 2u * l->slot_blocks * BLOCK_BYTES / SECTOR_BYTES;
 }
 
-int ra_cd_begin(struct ra_cd_loader *l, uint32_t file_lba,
+int ra_cd_begin(struct ra_cd_loader *l, uint32_t container_offset_sectors,
                 uint32_t file_sectors, uint32_t total_blocks,
                 uint32_t slot_blocks, uint32_t head_slots,
                 uint32_t chunk_slots, uint8_t *cache)
@@ -45,7 +45,7 @@ int ra_cd_begin(struct ra_cd_loader *l, uint32_t file_lba,
     l->head_reported = 0;
     l->in_flight = 0;
     l->hold_issue = 0;
-    l->file_lba = file_lba;
+    l->container_offset_sectors = container_offset_sectors;
     l->file_sectors = file_sectors;
     l->total_blocks = total_blocks;
     l->slot_blocks = slot_blocks;
@@ -156,7 +156,8 @@ unsigned ra_cd_tick(struct ra_cd_loader *l, const struct ra_cd_io *io)
         return events;
     }
     if (l->state == RA_CD_HEADER) {
-        if (io->issue(io->context, l->file_lba, 1, l->header) != 0) {
+        if (io->issue(io->context, l->container_offset_sectors, 1,
+                      l->header) != 0) {
             l->yields++;
             return events;
         }
@@ -164,7 +165,7 @@ unsigned ra_cd_tick(struct ra_cd_loader *l, const struct ra_cd_io *io)
     } else {
         uint32_t remain = l->slots_total - l->slots_loaded;
         uint32_t n = remain < l->chunk_slots ? remain : l->chunk_slots;
-        uint32_t lba = l->file_lba + 1u +
+        uint32_t lba = l->container_offset_sectors + 1u +
                        l->slots_loaded * slot_pair_sectors(l);
         uint8_t *dst = l->cache +
                        l->slots_loaded * 2u * l->slot_blocks * BLOCK_BYTES;

@@ -349,6 +349,44 @@ int main(void)
     assert(l.slots_loaded == 8);
     assert(ra_cd_loaded_blocks(&l) == 8 * SLOT_BLOCKS);
 
+    /* Container offset: a small RAS2 (5120 blocks, 10 slots,
+     * 81 sectors) placed at sector 1000 of the container must
+     * be read from there -- header issue at the offset, chunk
+     * issues offset-relative, cache content from the slice,
+     * never from sector 0. */
+    {
+        uint32_t i;
+        memset(disc, 0xee, sizeof disc);
+        memcpy(disc + 1000 * 2048, "RAS2", 4);
+        uint32_t fields[] = {44100, 4096, 100, 5020, 5120,
+                             2800, 143360, 5120 * 16, SLOT_BLOCKS, 81};
+        memcpy(disc + 1000 * 2048 + 4, fields, sizeof fields);
+        for (i = 0; i < 10; i++) {
+            memset(disc + (1001 + i * 8) * 2048, (int)(i + 40), 8192);
+            memset(disc + (1001 + i * 8 + 4) * 2048, (int)(200 - i),
+                   8192);
+        }
+        memset(&fake, 0, sizeof fake);
+        memset(cache, 0xa5, sizeof cache);
+        ra_cd_init(&l);
+        assert(ra_cd_begin(&l, 1000, 81, 5120, SLOT_BLOCKS,
+                           8, 2, cache) == 0);
+        assert(ra_cd_tick(&l, &io) == RA_CD_EV_NONE);
+        assert(fake.lba == 1000 && fake.sectors == 1);
+        events = 0; ticks = 0;
+        while (!(events & RA_CD_EV_DONE) && ticks++ < 10000) {
+            events |= ra_cd_tick(&l, &io);
+            assert(!(events & RA_CD_EV_ERROR));
+        }
+        assert(events & RA_CD_EV_HEAD);
+        assert(l.state == RA_CD_DONE);
+        assert(ra_cd_loaded_blocks(&l) == 5120);
+        assert(fake.issues == 1 + 5);
+        assert(cache[0] == 40 && cache[8192] == 200);
+        assert(cache[9 * 2 * 8192] == 49);
+        assert(cache[9 * 2 * 8192 + 8192] == 191);
+    }
+
     printf("route_a_cd tests ok (head_tick=%d)\n", head_tick);
     return 0;
 }

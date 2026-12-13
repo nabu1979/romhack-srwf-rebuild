@@ -2,9 +2,10 @@
  *
  * Replaces the score resident for this PoC: target tracks (config
  * table, identified by SEQ size+FNV-1a at the native SEQ buffer)
- * stream from a .ras payload held in expanded RAM through two
- * reserved SPU voices and a 64KiB SPU-RAM ring; every other cue is
- * passed through to the native API unchanged.  Native archive, index
+ * stream from the single RASALL.BIN container on disc (native CD
+ * queue file ID 11, per-track sector offset in the config table)
+ * through two reserved SPU voices and a 64KiB SPU-RAM ring;
+ * every other cue is passed through to the native API unchanged.  Native archive, index
  * and VAB handling are untouched (archive_policy preserved-native),
  * so loader failure still falls back to the original EXE.
  *
@@ -109,8 +110,13 @@ enum {
      * which file ID the loader began on, the first header word
      * actually read, start_cached failures, FNV-1a of the first
      * 256 cache bytes at head arrival (head content proof),
-     * per-track begin counts packed 8 bits each, and the native
-     * CD mode word (header +0xc) sampled each loader tick. */
+     * loader begins (low 16 bits: total count, high 16 bits:
+     * last begun config index; the old 8-bits-per-track packing
+     * was undefined for index >= 4 once the table grew past the
+     * 2-track PoC), and the native CD mode word (header +0xc)
+     * sampled each loader tick.  D_NAME_INJECT is 1 | file_id<<8
+     * once the single container name has been injected (the old
+     * per-track bitmask was undefined for index >= 32). */
     D_CD_FILE_ID, D_CD_HEADER0, D_CD_START_FAILS, D_CD_HEAD_FNV,
     D_CD_BEGINS, D_CD_MODE,
     /* TRIAL04: tick-side SEQ-change switch detection. */
@@ -849,9 +855,14 @@ static void drive_loader(void)
         const struct ra_track_cfg *cfg = &ra_tracks[pending_track];
         ra_cd_hw_set_file(cfg->file_id);
         route_a_diag[D_CD_FILE_ID] = cfg->file_id;
-        route_a_diag[D_CD_BEGINS] += 1u << (pending_track * 8);
-        /* file_lba 0: hw maps sector offsets by file ID. */
-        if (ra_cd_begin(&cd_loader, 0, cfg->file_sectors,
+        route_a_diag[D_CD_BEGINS] =
+            ((uint32_t)pending_track << 16) |
+            ((route_a_diag[D_CD_BEGINS] + 1u) & 0xffffu);
+        /* The loader's sector offsets are container-relative:
+         * hw passes offset*2048 to the native queue API, which
+         * resolves it inside the RASALL.BIN file (ID 11). */
+        if (ra_cd_begin(&cd_loader, cfg->container_offset_sectors,
+                        cfg->file_sectors,
                         cfg->total_blocks, RA_SLOT_BLOCKS,
                         RA_HEAD_SLOTS, RA_CHUNK_SLOTS,
                         (uint8_t *)RA_CACHE_BASE) != 0) {
@@ -967,29 +978,41 @@ int ra_init_impl(void)
     pending_track = -1;
     pending_owner = -1;
     route_a_diag[D_CD_PENDING_TRACK] = 0xffffffffu;
-    for (i = 0; i < RA_TRACK_COUNT; i++) {
-        struct sra_track track;
-        if (ra_tracks[i].kind == 1) {
-            /* Point an unused native file ID at the stream file
-             * before the CD driver's initial search pass caches
-             * location/size.  Only claim IDs whose name entry is
-             * still the empty string and whose RAM-archive
-             * pointer is -1 (CD file), as analysed. */
-            uint32_t id = ra_tracks[i].file_id;
+    {
+        int have_stream = 0;
+        for (i = 0; i < RA_TRACK_COUNT; i++) {
+            struct sra_track track;
+            if (ra_tracks[i].kind == 1) {
+                if (ra_tracks[i].total_blocks <=
+                        ra_tracks[i].intro_blocks ||
+                    !ra_tracks[i].pitch ||
+                    ra_tracks[i].pitch > 0x3fffu ||
+                    ra_tracks[i].file_id != RA_CONTAINER_FILE_ID)
+                    return 0;
+                have_stream = 1;
+            } else if (parse_ras(&ra_tracks[i], &track) != 0) {
+                return 0;
+            }
+        }
+        if (have_stream) {
+            /* Point the one unused native file ID at the
+             * container file before the CD driver's initial
+             * search pass caches location/size.  Only claim the
+             * ID if its name entry is still the empty string and
+             * its RAM-archive pointer is -1 (CD file), as
+             * analysed.  Every stream track shares this ID; the
+             * per-track sector offset selects the RAS2 inside
+             * the container. */
+            uint32_t id = RA_CONTAINER_FILE_ID;
             volatile uint32_t *name_slot =
                 (volatile uint32_t *)(0x801296bcu + id * 4u);
             volatile uint32_t *ram_slot =
                 (volatile uint32_t *)(0x8012963cu + id * 4u);
-            if (ra_tracks[i].total_blocks <= ra_tracks[i].intro_blocks ||
-                !ra_tracks[i].pitch || ra_tracks[i].pitch > 0x3fffu)
-                return 0;
             if (*ram_slot == 0xffffffffu && *name_slot &&
                 *(const uint8_t *)*name_slot == 0) {
-                *name_slot = (uint32_t)ra_stream_names[i];
-                route_a_diag[D_NAME_INJECT] |= 1u << i;
+                *name_slot = (uint32_t)ra_container_name;
+                route_a_diag[D_NAME_INJECT] = 1u | (id << 8);
             }
-        } else if (parse_ras(&ra_tracks[i], &track) != 0) {
-            return 0;
         }
     }
     initialized = 1;

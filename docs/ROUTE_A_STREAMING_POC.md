@@ -3108,3 +3108,134 @@ shift）。
 切替、ゲーム内BGM切替、戦闘ボイス/SE共存、動画・
 カード保存復帰、実機動作。切替不成立・入力不能の
 条件（§29）も未特定のまま。
+
+## 34. 全曲コンテナ統合（TRIAL23/24）
+
+本人優先順位（全曲展開、SS/PS切替、フェードアウト、ゲーム内
+切替）の第一項目。全62曲RAS2（44.1kHzステレオ、総96,518
+セクタ／197,668,864byte、生成失敗0）を単一コンテナ
+RASALL.BINへ連結し、原作CDキュー未使用ファイルID 11のみで
+読む形へ統合した。62ファイル方式は未使用IDが8枠のみで
+成立しない。
+
+### 実装
+
+- 設定表62件：SEQ size+FNV-1a識別は現行のまま。62件に
+  size+hash衝突なし（size衝突はarch0/arch41の12,296byte
+  のみでhashが異なる）。最大SEQはarch69の33,552byteで
+  residentの49152上限内。最大キャッシュはarch25の
+  5,718,016byteで上限6,225,920byte内。
+- `disc_lba`（未使用）を`container_offset_sectors`へ読み替え、
+  ローダーの全チャンクoffsetへ加算する。hw層は従来どおり
+  offset*2048を原作キューAPIへ渡すため、ファイル内offset
+  として解決される。名前注入はID 11へ1回だけ
+  （`ra_container_name`単一文字列）。
+- 62件化で未定義になる診断を修正：D_CD_BEGINSは
+  「下位16bit=開始総数、上位16bit=最後の開始index」、
+  D_NAME_INJECTは`1|file_id<<8`。
+- residentビルダー：--stream-trackの第3要素をコンテナ内
+  セクタoffsetへ変更し、--containerで各RAS2とコンテナ
+  スライスのバイト一致を検証。SEQ衝突・重複archive・
+  スライス重なりはビルドエラー。旧1曲1ファイル方式は廃止。
+  disc LBAが不要になったため媒体組立は1パスで済む。
+- ループなし4曲（arch42/44/52/67）：intro=total-1、
+  loop_blocks=1、末尾blockは両chとも全ゼロ無音。現行
+  プレイヤーは末尾で無音blockをループし続ける形で再生
+  可能。曲終了検出・自動停止は未実装（次曲要求で置換
+  される。無音ループ中もvoice/ringは保持される）。
+- 未対応native 14枠（arch55-64,66,68,75,76）は設定表に
+  なく常時原作再生。空き枠arch65/77/78も対象外。
+- hostテスト3本（ring／PoC／CD、ASan/UBSan）合格。
+  CDテストへコンテナoffset読みケースを追加。
+
+### 2曲コンテナ検証（TRIAL23）
+
+arch45（No.1、offset 0）＋arch5（NO.10、offset 2,353）の
+RASALL.BIN（4,034セクタ）で媒体を組み、Wine DuckStation
+（RAMSize=8MBForced）で確認した。
+
+- タイトル→オプション「サウンド」PS既定→SS切替→
+  サウンドセレクトNo.1再生：TARGET_PLAYS=1、CD DONE
+  （294/294 slot）、UNDERRUNS=0、NAME_INJECT=0xb01、
+  CD_FILE_ID=11、ヘッダRAS2。
+- No.1→NO.10切替（1回目のrun）：offset 2,353から読み、
+  TARGET_PLAYS=2、ACTIVE_TRACK=1、CD DONE（210/210）、
+  UNDERRUNS=0、capture非無音。offset読込み成立。
+- 他曲復帰（NO.10→No.1）は未成立：再生要求でfade-outは
+  受理されたがmanagerがload状態で止まりPlayへ進まなかった。
+  CD DONE後に切り替えた2回目のrunではNo.1→NO.10切替
+  自体が同じ形で止まった。62曲媒体でも、停止ボタンを
+  挟んだ2曲目要求（No.5→No.18）で同じ停止を再現した。
+  §29の切替不成立条件未特定の再現であり、コンテナ
+  offset読込みとは切り分けて扱う。このため代表曲確認は
+  切替経路を使わずfresh bootごとに1曲ずつ行った。
+- サウンドセレクトの前曲ボタンはNo.1からNo.60へ
+  巻き戻らない（実測）。代表曲到達は次曲ボタンで行った。
+- 媒体：ROUTE_A_CONTAINER2_TRIAL23（private作業領域
+  `work/container-all/container2-trial23/`、repo外）、
+  bin 567,718,704byte SHA-256
+  `e46e71da4208a2cce062118bbbd37adba2d823252b9c698ef0171d23220b29df`、
+  CHD 350,614,107byte SHA-256
+  `af9fd92fb7cd0441dec142b0931d882d0d7701878b4d690376dd8d9e099f9cec`
+  （chdman verify合格）、総241,377セクタ、挿入4,227
+  セクタ、route_a_diagは0x8020ae34。
+
+### 62曲媒体（TRIAL24）と静的検査
+
+- RASALL.BIN 96,518セクタ／197,668,864byte、SHA-256
+  `3bd0c32b2d704d061126c625403a3bb73801c1a0eedaa70c7bdc4ca193d003ac`。
+  各スライスSHA-256が生成index.jsonと62/62一致。
+- ROUTE_A_ALL62_TRIAL24（private作業領域
+  `work/container-all/container62-trial24/`、repo外）、
+  bin 785,243,424byte SHA-256
+  `5cb8794a2e6ca0740c85c0759e605b493c8537d157016b6ff04bce28fb1aca56`、
+  CHD 517,142,069byte SHA-256
+  `5dbf9b870b59c5dd69dd6894a7410d87e5045a44e0ab5708e3019a476f3eece6`
+  （chdman verify合格）。
+- 挿入96,712セクタ（FCORE 25＋wrapper 19＋RASALL
+  96,518＋PAD 150）、総333,862セクタ（360,000未満、
+  余り26,138セクタ）。
+- root directoryにRASALL.BIN;1（LBA 223,544、サイズ
+  一致）、NULL.DAは挿入分だけ後退。挿入前データの差分は
+  PVD・root・SYSTEM.CNFの3セクタのみ、CDDA尾部は
+  バイト一致。ディスク上のRASALL.BIN内容SHA-256も一致。
+- route_a_diagは0x8020b7b4。
+
+### 代表曲確認（fresh boot個別、Wine DuckStation）
+
+タイトル（PS既定・原作再生）→オプションSS切替→
+サウンドセレクトで次曲ボタンにより到達し再生。
+全曲ともTARGET_PLAYS=1、ACTIVE_TRACKは設定表indexと
+一致、CD_ERRORS=0、NAME_INJECT=0xb01、CD_FILE_ID=11、
+capture非無音（5秒窓の有音数／全窓）。
+
+| サウンドテスト | archive | 観点 | CD | UNDERRUNS | capture |
+|---|---|---|---|---|---|
+| No.5 | 0 | size衝突・offset 0 | DONE 170/170 slot | 0 | RMS -22.8dB、38/52窓 |
+| No.18 | 14 | 補正あり | DONE 154/154 | 0 | -19.6dB、31/31 |
+| No.32 | 25 | 最長 | DONE 349/349 | 0 | -18.8dB、45/45 |
+| No.39 | 69 | SEQ最大33,552byte | DONE 238/238 | 1 | -18.7dB、48/48 |
+| No.42 | 32 | offset 55,168 | DONE 256/256 | 0 | -19.9dB、44/44 |
+| No.51 | 41 | size衝突 | DONE 203/203 | 0 | -19.2dB、45/45 |
+| No.53 | 51 | 最短ループ | DONE 52/52 | 0 | -19.4dB、38/38 |
+| No.54 | 42 | 非ループ | DONE 54/54 | 0 | -19.6dB、37/39 |
+| No.57 | 52 | 非ループ | DONE 53/53 | 0 | -19.6dB、37/39 |
+
+- arch32はsnapshot時点で252/256 slot、終了時
+  savestateでDONE 256/256を確認した。
+- arch69は2回のrunともUNDERRUNS=1。CD DONEと再生自体は
+  成立しcaptureも非無音だが、このWine環境ではローダー
+  速度が再生位置に一度追いつかなかった。実機・本人環境
+  で起きるかは未確認。
+- 全曲を実ゲームで確認したわけではない。未確認の53曲は
+  静的検査（スライス一致・設定表・容量）のみ。
+
+### 未確認事項
+
+- 切替不成立の条件（§29のまま）。ゲーム内BGM切替、
+  戦闘ボイス/SE共存、マップ読込み競合、動画・カード
+  保存復帰も未確認。
+- ループなし曲の終了検出・自動停止。
+- arch69のunderrunが本人環境・実機で起きるか。
+- 本人環境・実機での動作、永続化（§32のまま）。
+- ローカル成功は本人環境・実機の保証ではない。

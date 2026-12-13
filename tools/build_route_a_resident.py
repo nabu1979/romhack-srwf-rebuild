@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
-"""Build the Route A PoC-A resident (F Final) into a private directory.
+"""Build the Route A resident (F Final) into a private directory.
 
-Inputs are private: one or two .ras payloads plus the native
-F_BGM.BIN archive (only SEQ size+FNV-1a per target entry are baked
-into the generated config; no original bytes enter the resident).
-Payloads are incbin'ed into a .rapayload section after BSS, so the
-loader's FCORE.BIN image carries code+payload within its 4MiB
-contract (80200000..80600000).  Swapping a payload = rerun this
-script with the new .ras, then build_route_a_boot.py and
-assemble_route_a_media.py.
+Inputs are private: the native F_BGM.BIN archive (only SEQ
+size+FNV-1a per target entry are baked into the generated config;
+no original bytes enter the resident) plus either .ras payloads
+(incbin'ed into a .rapayload section after BSS, within the
+loader's 4MiB FCORE.BIN contract 80200000..80600000) or RAS2
+disc-stream tracks.  Stream tracks all live in the single
+RASALL.BIN container file (native CD queue file ID 11): each
+--stream-track gives the track's sector offset inside the
+container, and --container optionally verifies that the container
+bytes at that offset are exactly the track's RAS2.  The old
+one-file-per-track layout is gone: the native queue has only 8
+unused file IDs, so it cannot scale past 8 tracks.
 """
 import argparse, hashlib, json, os, struct, subprocess
 from pathlib import Path
@@ -89,10 +93,15 @@ def main():
                    metavar="ARCHIVE_INDEX:PAYLOAD.ras",
                    help="repeatable RAS1 payload track")
     p.add_argument("--stream-track", action="append", default=[],
-                   metavar="ARCHIVE_INDEX:FILE.ras2:LBA",
-                   help="repeatable RAS2 disc-stream track; LBA is "
-                        "where assemble_route_a_media.py will place "
-                        "the file (verified against its report)")
+                   metavar="ARCHIVE_INDEX:FILE.ras2:OFFSET_SECTORS",
+                   help="repeatable RAS2 disc-stream track; "
+                        "OFFSET_SECTORS is the sector offset of "
+                        "this RAS2 inside the RASALL.BIN container")
+    p.add_argument("--container", type=Path, default=None,
+                   help="RASALL.BIN container file; when given, "
+                        "every stream track's RAS2 is verified "
+                        "byte-for-byte against the container slice "
+                        "at its offset")
     p.add_argument("--voices", default="22,23")
     p.add_argument("--use-dma", action="store_true",
                    help="SPU DMA refill (unverified; default CPU write)")
@@ -140,38 +149,67 @@ def main():
                            payload_offset=len(payload),
                            payload_bytes=len(blob),
                            payload_sha256=hashlib.sha256(blob).hexdigest(),
-                           disc_lba=0, file_sectors=0, file_id=0,
-                           disc_name="", **meta))
+                           container_offset_sectors=0,
+                           file_sectors=0, file_id=0, **meta))
         payload += blob
         payload += bytes((-len(payload)) % 16)
-    # ID 12 is deliberately last: in PoC-B TRIAL02 the track on
-    # ID 12 / RAS00002.BIN (No.10) was silent even when selected
-    # first, while ID 11 / RAS00001.BIN (No.1) played.  Static
-    # checks (name injection target, directory record, RAS2
-    # header, media placement) found no ID-12-specific defect,
-    # so the cause is unproven; TRIAL03 routes the second track
-    # through ID 23 to bypass whatever ID-12-specific path it
-    # was, and adds diagnostics to distinguish the stages.
-    unused_ids = [11, 23, 24, 25, 26, 27, 28, 12]
+    # Every stream track shares native file ID 11, the one ID
+    # proven to play in PoC-B (TRIAL02: the track on ID 12 was
+    # silent for an unproven ID-specific reason; ID 11 played).
+    # Tracks are distinguished by sector offset inside the
+    # container, which the native queue API takes as a byte
+    # offset within the file.
+    container = a.container.read_bytes() if a.container else None
+    if container is not None and len(container) % 2048:
+        raise ValueError("container must be sector aligned")
     for spec in a.stream_track:
         index_s, _, rest = spec.partition(":")
-        path_s, _, lba_s = rest.rpartition(":")
+        path_s, _, off_s = rest.rpartition(":")
         index, blob = int(index_s), Path(path_s).read_bytes()
+        offset = int(off_s)
         seq = archive_seq(archive, index)
         meta = parse_ras2(blob, path_s)
         if meta["slot_blocks"] != a.slot_blocks:
             raise ValueError(f"{path_s}: slot_blocks != resident slot")
-        n_stream = sum(1 for t in tracks if t["kind"] == 1)
-        if n_stream >= len(unused_ids):
-            raise ValueError("no unused native file ID left")
+        if offset < 0:
+            raise ValueError(f"{path_s}: negative container offset")
+        if container is not None:
+            start = offset * 2048
+            if container[start:start + len(blob)] != blob:
+                raise ValueError(
+                    f"{path_s}: container slice at sector {offset} "
+                    "does not match the RAS2")
         tracks.append(dict(kind=1, archive_index=index, seq_size=len(seq),
                            seq_fnv1a=fnv1a(seq),
                            payload_offset=0, payload_bytes=0,
                            payload_sha256=hashlib.sha256(blob).hexdigest(),
-                           disc_lba=int(lba_s),
-                           file_id=unused_ids[n_stream],
-                           disc_name="RAS%05d.BIN" % (n_stream + 1),
+                           container_offset_sectors=offset,
+                           file_id=11,
                            **meta))
+    # Identification must be unambiguous and container slices
+    # must not overlap: a size+hash collision would play the
+    # wrong track, an overlap would corrupt both.
+    seen_seq, seen_archive, spans = {}, set(), []
+    for t in tracks:
+        key = (t["seq_size"], t["seq_fnv1a"])
+        if key in seen_seq:
+            raise ValueError(
+                f"SEQ size+hash collision: archive "
+                f"{seen_seq[key]} and {t['archive_index']}")
+        seen_seq[key] = t["archive_index"]
+        if t["archive_index"] in seen_archive:
+            raise ValueError(f"duplicate archive {t['archive_index']}")
+        seen_archive.add(t["archive_index"])
+        if t["kind"] == 1:
+            spans.append((t["container_offset_sectors"],
+                          t["container_offset_sectors"] +
+                          t["file_sectors"], t["archive_index"]))
+    spans.sort()
+    for (s0, e0, a0), (s1, _e1, a1) in zip(spans, spans[1:]):
+        if s1 < e0:
+            raise ValueError(
+                f"container overlap: archive {a0} [{s0},{e0}) and "
+                f"archive {a1} at {s1}")
     # Whole-song cache in expanded RAM above code/BSS (<=64KiB,
     # asserted after link) and any payload.  8MiB RAM ends at
     # 0x80800000; the loader probe verifies distinct 2MiB banks.
@@ -198,15 +236,14 @@ def main():
         cfg.append("    {%d, %d, %du, 0x%08xu, %du, %du, %du, %du, "
                    "%du, %du, %d, %d}," % (
             t["archive_index"], t["kind"], t["seq_size"], t["seq_fnv1a"],
-            t["payload_offset"], t["payload_bytes"], t["disc_lba"],
+            t["payload_offset"], t["payload_bytes"],
+            t["container_offset_sectors"],
             t["file_sectors"], t["total_blocks"], t["intro_blocks"],
             t["pitch"], t["file_id"]))
     cfg.append("};")
-    cfg.append("static const char *const ra_stream_names[RA_TRACK_COUNT] = {")
-    for t in tracks:
-        name = ("\\" + t["disc_name"]) if t["kind"] == 1 else ""
-        cfg.append('    "%s",' % name.replace("\\", "\\\\"))
-    cfg.append("};")
+    cfg.append("#define RA_CONTAINER_FILE_ID 11u")
+    cfg.append('static const char ra_container_name[] = '
+               '"\\\\RASALL.BIN";')
     (a.out / "route_a_config.h").write_text("\n".join(cfg) + "\n")
     (a.out / "payload.S").write_text(
         '.section .rapayload,"a"\n.balign 16\n'
@@ -251,6 +288,10 @@ def main():
         payload_bytes=len(payload),
         payload_sha256=hashlib.sha256(payload).hexdigest(),
         tracks=tracks, voices=voices, use_dma=a.use_dma,
+        container=(dict(bytes=len(container),
+                        sectors=len(container) // 2048,
+                        sha256=hashlib.sha256(container).hexdigest())
+                   if container is not None else None),
         ss_default=0 if a.native_default else 1,
         ring_blocks=a.ring_blocks, slot_blocks=a.slot_blocks,
         symbols={k: hex(v) for k, v in sorted(symbols.items())

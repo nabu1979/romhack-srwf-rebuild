@@ -4,7 +4,8 @@
 
 /* Route A PoC-B CD loader state machine (host model).
  *
- * Loads a RAS2 stream file (tools/route_a_ras2.py) from disc into
+ * Loads one RAS2 stream (tools/route_a_ras2.py) out of the
+ * single RASALL.BIN container on disc into
  * the expanded-RAM cache in slot-pair chunks: header sector first
  * (validated against the build-time config), then interleaved
  * L/R slot pairs in file order.  Playback may start once head_slots
@@ -69,7 +70,7 @@ struct ra_cd_loader {
      * main-loop frame with an idle native queue separates
      * chunks (native synchronous reads need that window). */
     uint8_t hold_issue;
-    uint32_t file_lba;
+    uint32_t container_offset_sectors;
     uint32_t file_sectors;
     uint32_t total_blocks;
     uint32_t slot_blocks;
@@ -91,7 +92,7 @@ struct ra_cd_loader {
 void ra_cd_init(struct ra_cd_loader *);
 /* Begin loading; head_slots/chunk_slots are in slot pairs.
  * Returns 0 on success, -1 on bad geometry. */
-int ra_cd_begin(struct ra_cd_loader *, uint32_t file_lba,
+int ra_cd_begin(struct ra_cd_loader *, uint32_t container_offset_sectors,
                 uint32_t file_sectors, uint32_t total_blocks,
                 uint32_t slot_blocks, uint32_t head_slots,
                 uint32_t chunk_slots, uint8_t *cache);

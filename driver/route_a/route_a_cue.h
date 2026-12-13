@@ -23,10 +23,14 @@ struct ra_track_cfg {
     uint32_t seq_fnv1a;     /* FNV-1a 32 over those bytes */
     uint32_t payload_offset;/* .ras offset in the payload section */
     uint32_t payload_bytes;
-    /* Disc stream (kind 1): RAS2 file geometry, known at build
-     * time so playback can start on the head chunks while the
-     * header sector is still being validated. */
-    uint32_t disc_lba;
+    /* Disc stream (kind 1): RAS2 geometry inside the single
+     * RASALL.BIN container, known at build time so playback
+     * can start on the head chunks while the header sector is
+     * still being validated.  container_offset_sectors is the
+     * sector offset of this track's RAS2 header within the
+     * container file (native CD queue file ID 11 for every
+     * track); the loader adds it to every chunk offset. */
+    uint32_t container_offset_sectors;
     uint32_t file_sectors;
     uint32_t total_blocks;
     uint32_t intro_blocks;
