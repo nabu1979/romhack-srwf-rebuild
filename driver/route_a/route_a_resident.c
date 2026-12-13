@@ -266,7 +266,9 @@ static int prefill_wait;
 /* Stream fade gain 0..256 following cmd5/cmd6 (see cue.h). */
 static unsigned fade_gain = 256;
 static unsigned fade_target = 256;
-static unsigned fade_step;
+static unsigned fade_from = 256;
+static unsigned fade_frames;
+static unsigned fade_elapsed;
 static struct ra_tick_sched tick_sched;
 static uint32_t last_lsax;
 /* SPU IRQ slot feedback state (TRIAL06).  irq_next_slot is the
@@ -455,8 +457,8 @@ static void apply_volume(void)
 
 static void fade_reset(void)
 {
-    fade_gain = fade_target = 256;
-    fade_step = 0;
+    fade_gain = fade_target = fade_from = 256;
+    fade_frames = fade_elapsed = 0;
     route_a_diag[190] = fade_gain;
 }
 
@@ -1242,9 +1244,10 @@ void ra_fade_out_impl(int owner, int vol, int frames)
     route_a_diag[188]++;
     route_a_diag[191] = (uint32_t)frames;
     if (player.playing && owner == active_owner && frames > 0) {
+        fade_from = fade_gain;
         fade_target = 0;
-        fade_step = ra_fade_step(fade_gain, fade_target,
-                                 (unsigned)frames);
+        fade_frames = (unsigned)frames;
+        fade_elapsed = 0;
     }
     ra_native_crescendo(owner, vol, frames);
 }
@@ -1254,9 +1257,10 @@ void ra_fade_in_impl(int owner, int vol, int frames)
     route_a_diag[189]++;
     route_a_diag[191] = (uint32_t)frames;
     if (player.playing && owner == active_owner && frames > 0) {
+        fade_from = fade_gain;
         fade_target = 256;
-        fade_step = ra_fade_step(fade_gain, fade_target,
-                                 (unsigned)frames);
+        fade_frames = (unsigned)frames;
+        fade_elapsed = 0;
     }
     ra_native_decrescendo(owner, vol, frames);
 }
@@ -1381,7 +1385,9 @@ void ra_tick_impl(void)
         }
     }
     if (fade_gain != fade_target) {
-        fade_gain = ra_fade_advance(fade_gain, fade_target, fade_step);
+        fade_elapsed++;
+        fade_gain = ra_fade_gain_at(fade_from, fade_target,
+                                    fade_frames, fade_elapsed);
         route_a_diag[190] = fade_gain;
         apply_volume();
     }

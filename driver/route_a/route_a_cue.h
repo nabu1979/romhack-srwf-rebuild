@@ -190,26 +190,22 @@ enum ra_watch_decision ra_watch_decide(uint32_t snap_size,
  * which only enqueues the fade-out, never silences it at all.
  * Pure helpers, host-tested; the resident owns the state and
  * advances the gain once per audio tick. */
-static inline unsigned ra_fade_step(unsigned gain, unsigned target,
-                                    unsigned frames)
+/* Exact-duration ramp: gain after `elapsed` of `frames` ticks,
+ * linearly from `from` to `target`.  A fixed integer step rounded
+ * up (256/127 -> 3) finished a 127-frame fade in 86 ticks
+ * (~1.43s at 60Hz instead of the native 2.12s), which the user
+ * heard as no fade-out at all; interpolating over the full frame
+ * count keeps the stream fade the same length as the native one. */
+static inline unsigned ra_fade_gain_at(unsigned from, unsigned target,
+                                       unsigned frames, unsigned elapsed)
 {
-    unsigned dist = gain > target ? gain - target : target - gain;
-    unsigned step;
-    if (!dist) return 0;
-    if (!frames) frames = 1;
-    step = (dist + frames - 1u) / frames;
-    return step ? step : 1u;
-}
-static inline unsigned ra_fade_advance(unsigned gain, unsigned target,
-                                       unsigned step)
-{
-    if (gain < target) {
-        gain += step;
-        if (gain > target) gain = target;
-    } else if (gain > target) {
-        gain = gain > step ? gain - step : 0;
-        if (gain < target) gain = target;
+    unsigned dist;
+    if (!frames || elapsed >= frames) return target;
+    if (from > target) {
+        dist = from - target;
+        return from - (dist * elapsed) / frames;
     }
-    return gain;
+    dist = target - from;
+    return from + (dist * elapsed) / frames;
 }
 #endif
