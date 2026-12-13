@@ -66,8 +66,16 @@ extern void ra_native_stop(int);
 extern void ra_native_close(int);
 extern void ra_native_pause(int);
 extern void ra_native_resume(int);
-extern void ra_native_crescendo(int, int);
-extern void ra_native_decrescendo(int, int);
+extern void ra_native_crescendo(int, int, int);
+extern void ra_native_decrescendo(int, int, int);
+extern int ra_native_cmd0(void);
+extern int ra_native_cmd1(void);
+extern int ra_native_cmd2(void);
+extern int ra_native_archive_load(int, int, int);
+extern void ra_native_se_stop_all(void);
+extern void ra_native_se_stop(int);
+extern void ra_native_vab_close(int);
+extern void ra_native_cd_driver(void);
 extern void ra_native_volume(int, int, int);
 extern void ra_native_all_key_off(int);
 extern int ra_native_spu_malloc(int);
@@ -125,7 +133,10 @@ enum {
     D_SEQ_SCANS, D_PLAY_IDX,
     /* TRIAL06: early prefetch / fade / main-context loader. */
     D_EARLY_PREFETCH, D_ADOPTIONS, D_FADE_OUTS, D_FADE_INS,
-    D_CD_DRIVES, D_MANAGER
+    D_CD_DRIVES, D_MANAGER,
+    /* TRIAL07: manager-sequence short-circuit + sync hold. */
+    D_SC_BEGINS, D_SC_STARTS, D_SC_WAITS, D_SC_ESCAPES,
+    D_SC_TRACK, D_SYNC_STEPS
 };
 volatile uint32_t route_a_diag[96];
 
@@ -279,6 +290,26 @@ static int pending_head_ready;
 static unsigned fade_gain = 256;
 static unsigned fade_target = 256;
 static unsigned fade_step;
+/* TRIAL07 manager-sequence short-circuit (section 23): when
+ * cmd0 names a kind-1 target and the effective source is SS,
+ * the native archive/SEQ/VAB load is skipped entirely and the
+ * RAS2 head load runs instead.  sc_track is the cfg index
+ * latched at cmd0 (-1 = native sequence); it stays latched
+ * until cmd2 starts the stream or an escape converts back to
+ * the native sequence, so flipping the global toggle or the
+ * sound-test override mid-sequence cannot half-apply: the
+ * flip lands at the next cue request, as at Play.  The stream
+ * owner in this mode is the manager's own -1 (no native SEQ
+ * owner exists); every native passthrough below guards
+ * owner < 0 so the sentinel never reaches the native library,
+ * whose context table would be indexed at -1. */
+static int sc_track = -1;
+static unsigned sc_bgm;
+/* Sync-read hold (section 23): while set, drive_loader polls
+ * but issues nothing, so the sync veneer can drive the native
+ * CD driver to idle and let the native synchronous read queue
+ * ahead of the next stream chunk. */
+static int sync_hold;
 
 static uint32_t rd32(uint32_t addr) { return *(volatile uint32_t *)addr; }
 static uint16_t rd16(uint32_t addr) { return *(volatile uint16_t *)addr; }
@@ -725,13 +756,15 @@ static void drive_loader(void)
      * ra_cd_drive_impl).  Start the head load as soon as the
      * manager names a target track, and abandon an unadopted
      * prefetch if the manager moved on to something else. */
-    if (ra_route_ss_effective(&source_toggle, &st_override, 1)) {
+    if (!sync_hold &&
+        ra_route_ss_effective(&source_toggle, &st_override, 1)) {
         int mgr = manager_target_track();
         if (mgr >= 0 && mgr != active_track &&
-            mgr != pending_track)
+            mgr != pending_track && sc_track < 0)
             begin_early_prefetch(mgr);
         else if (pending_track >= 0 && !pending_adopted &&
                  !pending_started && mgr != pending_track &&
+                 sc_track < 0 &&
                  *(volatile uint8_t *)(CONTROL + 0x14au) == 0 &&
                  *(volatile uint8_t *)(CONTROL + 0x14bu) != 0x83u)
             cancel_pending();
@@ -760,6 +793,7 @@ static void drive_loader(void)
         loader_wanted = 0;
         pending_tick = route_a_diag[D_TICKS];
     }
+    cd_loader.hold_issue = sync_hold ? 1u : 0u;
     ev = ra_cd_tick(&cd_loader, ra_cd_hw_io());
     route_a_diag[D_CD_STATE] = (uint32_t)cd_loader.state;
     route_a_diag[D_CD_SLOTS_LOADED] = cd_loader.slots_loaded;
@@ -827,19 +861,268 @@ void ra_cd_drive_impl(void)
     if (cookie == 1) ra_native_leave();
 }
 
-/* Synchronous-read veneer target: wait only for our own chunk.
- * Bounded spin; if the queue driver runs in the caller's own
- * context the chunk cannot progress and the bound expires,
- * leaving the native -1 behaviour unchanged (diag shows it). */
+/* --- Manager-sequence short-circuit (section 23) ---
+ *
+ * The command table (0x801295b8) entries for cmd0/cmd1/cmd2
+ * point here.  Native sequence for a cue request
+ * (0x800e71b8): cmd5 fade-out, cmd0 archive load, cmd1 staged
+ * SEQ/VAB load, cmd2 start (Play hook), cmd3 volume.  For a
+ * kind-1 target with SS effective, cmd0 skips the archive
+ * read (266-273KiB, 17 driver steps for the PoC tracks) and
+ * starts the RAS2 head load instead; cmd1 waits for fade-out
+ * completion and head arrival, then runs the native stop
+ * block; cmd2 starts the stream directly, identified by BGM
+ * number rather than SEQ hash.  SEQ/VAB are never loaded.
+ *
+ * Switch connection (future UI, section 9): the decision is
+ * read once at cmd0 from ra_route_ss_effective(), i.e. the
+ * sound-test override while it is active, else the global
+ * toggle.  Options UI flips the global via
+ * ra_set_ss_enabled(); sound-test entry/exit/flip call
+ * ra_st_enter()/ra_st_exit()/ra_set_st_ss_enabled().  A flip
+ * mid-sequence or mid-track applies at the next cue request;
+ * a sound-test flip that should be heard immediately must
+ * re-request the cue, which runs a fresh cmd0 decision.
+ * PS-selected and non-target cues take the native handlers
+ * with no resident interference beyond cancelling a stale
+ * unadopted prefetch. */
+void ra_stop_impl(int owner);
+void ra_close_impl(int owner);
+
+static void mgr_dequeue(void)
+{
+    unsigned count = *(volatile uint8_t *)(CONTROL + 0x149u);
+    uint32_t head;
+    if (!count) return;
+    head = rd32(CONTROL + 0x14u) + 4u;
+    if (head == rd32(CONTROL + 0x118u)) head = CONTROL + 0x18u;
+    *(volatile uint32_t *)(CONTROL + 0x14u) = head;
+    *(volatile uint8_t *)(CONTROL + 0x149u) =
+        (uint8_t)(count - 1u);
+}
+
+static int sc_head_ready(void)
+{
+    return pending_track == sc_track &&
+           (pending_head_ready || pending_started ||
+            cd_loader.slots_loaded >= RA_HEAD_SLOTS);
+}
+
+int ra_cmd0_impl(void)
+{
+    unsigned bgm, archive;
+    int idx, cookie;
+    if (!initialized) return ra_native_cmd0();
+    adopt_toggle_pokes();
+    bgm = rd16(CONTROL + 0xeu);
+    if (bgm >= 0x50u) bgm = 0;
+    archive = *(volatile uint8_t *)(MGR_TRACK_TABLE + bgm);
+    idx = ra_sc_decide(ra_tracks, RA_TRACK_COUNT, bgm, archive,
+                       ra_route_ss_effective(&source_toggle,
+                                             &st_override, 1));
+    if (idx < 0) {
+        sc_track = -1;
+        route_a_diag[D_SC_TRACK] = 0xffffffffu;
+        if (pending_track >= 0 && !pending_adopted &&
+            !pending_started) {
+            cookie = ra_native_enter();
+            busy = 1;
+            cancel_pending();
+            busy = 0;
+            if (cookie == 1) ra_native_leave();
+        }
+        return ra_native_cmd0();
+    }
+    cookie = ra_native_enter();
+    busy = 1;
+    sc_track = idx;
+    sc_bgm = bgm;
+    route_a_diag[D_SC_BEGINS]++;
+    route_a_diag[D_SC_TRACK] = (uint32_t)idx;
+    *(volatile uint8_t *)(CONTROL + 0x148u) = (uint8_t)bgm;
+    wr16(CONTROL + 0x144u, 0);
+    wr16(CONTROL + 0x146u, 0);
+    *(volatile uint8_t *)(CONTROL + 0x14au) = 1;
+    /* Keep an unadopted head prefetch for the same track (the
+     * drive poll may have started it during a previous
+     * sequence); otherwise register afresh.  A playing stream
+     * is left alone until cmd1's stop block. */
+    if (!(pending_track == idx && !pending_started &&
+          !pending_adopted))
+        begin_early_prefetch(idx);
+    mgr_dequeue();
+    drive_loader();
+    busy = 0;
+    if (cookie == 1) ra_native_leave();
+    return 1;
+}
+
+int ra_cmd1_impl(void)
+{
+    unsigned state;
+    int cookie, owner, vab;
+    if (!initialized || sc_track < 0) return ra_native_cmd1();
+    state = *(volatile uint8_t *)(CONTROL + 0x14bu);
+    if (pending_track != sc_track) {
+        /* Head load failed and fallback cancelled the pending
+         * track: convert back to the native sequence by
+         * queueing the archive read cmd0 skipped.  The cmd1
+         * command word still encodes stage 0, so the native
+         * handler picks the sequence up next frame. */
+        unsigned archive =
+            *(volatile uint8_t *)(MGR_TRACK_TABLE + sc_bgm);
+        if (ra_native_archive_load((int)archive, 0x801c0000,
+                                   0x30000) != 0) {
+            sc_track = -1;
+            route_a_diag[D_SC_TRACK] = 0xffffffffu;
+            route_a_diag[D_SC_ESCAPES]++;
+            *(volatile uint8_t *)(CONTROL + 0x14au) = 1;
+        }
+        return 1;
+    }
+    if (state == 0x83u || !sc_head_ready()) {
+        route_a_diag[D_SC_WAITS]++;
+        return 1; /* retry next frame, command stays queued */
+    }
+    cookie = ra_native_enter();
+    busy = 1;
+    if (state == 0x81u || state == 0x82u || state == 0x84u) {
+        /* Native cmd1 stage-0 stop block, replicated: SE stop,
+         * volume zero, stop/close the old owner, close its
+         * VAB, manager back to idle.  Stop/close go through
+         * our hooks so a playing stream stops; the pending
+         * prefetch (owner -2) is untouched. */
+        ra_native_se_stop_all();
+        ra_native_se_stop(1);
+        ra_native_se_stop(2);
+        ra_native_se_stop(3);
+        owner = (int)(int16_t)rd16(CONTROL + 0x14cu);
+        wr16(CONTROL + 0x144u, 0);
+        wr16(CONTROL + 0x146u, 0);
+        if (owner != -1) {
+            if (player.playing && active_owner == -1)
+                stop_stream();
+            ra_native_volume(owner, 0, 0);
+            busy = 0;
+            if (cookie == 1) ra_native_leave();
+            ra_stop_impl(owner);
+            ra_close_impl(owner);
+            cookie = ra_native_enter();
+            busy = 1;
+        } else if (player.playing) {
+            stop_stream();
+        }
+        wr16(CONTROL + 0x14cu, 0xffffu);
+        vab = (int)(int16_t)rd16(CONTROL + 0x14eu);
+        if (vab != -1) {
+            ra_native_vab_close(vab);
+            wr16(CONTROL + 0x14eu, 0xffffu);
+        }
+        *(volatile uint8_t *)(CONTROL + 0x14bu) = 0x80u;
+    }
+    *(volatile uint8_t *)(CONTROL + 0x14au) = 2;
+    mgr_dequeue();
+    busy = 0;
+    if (cookie == 1) ra_native_leave();
+    return 1;
+}
+
+int ra_cmd2_impl(void)
+{
+    int cookie, idx;
+    if (!initialized || sc_track < 0) return ra_native_cmd2();
+    if (*(volatile uint8_t *)(CONTROL + 0x14au) != 2u) {
+        route_a_diag[D_SC_WAITS]++;
+        return 1; /* cmd1 has not completed; retry */
+    }
+    idx = sc_track;
+    cookie = ra_native_enter();
+    busy = 1;
+    if (pending_track != idx) {
+        /* Lost between cmd1 and cmd2 (loader error after head
+         * arrival): no SEQ was loaded to fall back to, so end
+         * the sequence silent with diag evidence rather than
+         * wedging the manager queue. */
+        route_a_diag[D_SC_ESCAPES]++;
+        *(volatile uint8_t *)(CONTROL + 0x14au) = 0;
+        *(volatile uint8_t *)(CONTROL + 0x14bu) = 0x80u;
+        sc_track = -1;
+        route_a_diag[D_SC_TRACK] = 0xffffffffu;
+        mgr_dequeue();
+        busy = 0;
+        if (cookie == 1) ra_native_leave();
+        return 1;
+    }
+    pending_owner = -1;
+    pending_mode = 1;
+    pending_loops = *(volatile uint8_t *)(CONTROL + 0xcu);
+    pending_adopted = 1;
+    user_paused = 0;
+    route_a_diag[D_ADOPTIONS]++;
+    route_a_diag[D_SC_STARTS]++;
+    ra_cd_adopt(&cd_loader);
+    if (pending_started && player.playing && active_track == idx) {
+        active_owner = -1;
+        route_a_diag[D_ACTIVE_OWNER] = 0xffffffffu;
+    } else if (sc_head_ready()) {
+        pending_head_ready = 0;
+        if (start_cached(idx, -1,
+                         ra_cd_loaded_blocks(&cd_loader)) == 0)
+            pending_started = 1;
+        else {
+            route_a_diag[D_CD_ERRORS]++;
+            route_a_diag[D_CD_START_FAILS]++;
+            stream_fallback();
+        }
+    }
+    drive_loader();
+    *(volatile uint8_t *)(CONTROL + 0x14au) = 0;
+    *(volatile uint8_t *)(CONTROL + 0x14bu) = 0x81u;
+    sc_track = -1;
+    route_a_diag[D_SC_TRACK] = 0xffffffffu;
+    mgr_dequeue();
+    busy = 0;
+    if (cookie == 1) ra_native_leave();
+    return 1;
+}
+
+/* Synchronous-read veneer target (section 23).  The native
+ * synchronous read (0x8005a6ac) returns -1 unless the CD
+ * driver is in queue state 2, and callers may ignore the
+ * result.  While a stream chunk executes the driver sits in
+ * state 3, and TRIAL06 re-issued the next chunk at the driver
+ * entry before any other main-loop code ran, so a synchronous
+ * read (options-screen transition load) could be refused on
+ * every frame for the whole track load: the options screen
+ * never opened.  The old bounded spin could not help because
+ * the driver advances only from the main loop the spin was
+ * blocking.
+ *
+ * Instead: hold new chunk issuing, then drive the native CD
+ * driver directly (its hooked entry polls the loader with the
+ * hold set, then steps the native state machine) until our
+ * slot settles and the driver is back in state 2.  The native
+ * read then queues ahead of the next chunk; the loader yields
+ * while native work is pending, as usual.  Bounded: a chunk is
+ * two driver steps, promotion and completion a few more; the
+ * bound only guards against a wedged slot, in which case the
+ * native -1 behaviour is unchanged. */
 void ra_sync_wait_impl(void)
 {
-    unsigned spin;
-    if (!initialized || !ra_cd_hw_our_slot_active()) return;
+    unsigned step;
+    if (!initialized || busy || !ra_cd_hw_our_slot_active()) return;
     route_a_diag[D_SYNC_WAITS]++;
-    for (spin = 0; spin < 4000000u; spin++) {
-        if (!ra_cd_hw_our_slot_active()) return;
+    sync_hold = 1;
+    for (step = 0; step < 64u; step++) {
+        if (!ra_cd_hw_our_slot_active() &&
+            rd32(0x8014fec8u) == 2u)
+            break;
+        ra_native_cd_driver();
+        route_a_diag[D_SYNC_STEPS]++;
     }
-    route_a_diag[D_SYNC_TIMEOUTS]++;
+    if (ra_cd_hw_our_slot_active() || rd32(0x8014fec8u) != 2u)
+        route_a_diag[D_SYNC_TIMEOUTS]++;
+    sync_hold = 0;
 }
 
 int ra_init_impl(void)
@@ -864,6 +1147,9 @@ int ra_init_impl(void)
     ra_cd_init(&cd_loader);
     pending_track = -1;
     pending_owner = -1;
+    sc_track = -1;
+    sync_hold = 0;
+    route_a_diag[D_SC_TRACK] = 0xffffffffu;
     fade_gain = fade_target = 256;
     fade_step = 0;
     route_a_diag[D_CD_PENDING_TRACK] = 0xffffffffu;
@@ -929,7 +1215,7 @@ void ra_play_impl(int owner, int mode, int loops)
         busy = 0;
         if (cookie == 1) ra_native_leave();
         route_a_diag[D_NATIVE_PLAYS]++;
-        ra_native_play(owner, mode, loops);
+        if (owner >= 0) ra_native_play(owner, mode, loops);
         return;
     }
     if (ra_tracks[idx].kind == 1) {
@@ -1029,7 +1315,7 @@ void ra_stop_impl(int owner)
     if (owner == pending_owner) cancel_pending();
     busy = 0;
     if (cookie == 1) ra_native_leave();
-    ra_native_stop(owner);
+    if (owner >= 0) ra_native_stop(owner);
 }
 
 void ra_close_impl(int owner)
@@ -1040,7 +1326,7 @@ void ra_close_impl(int owner)
     if (owner == pending_owner) cancel_pending();
     busy = 0;
     if (cookie == 1) ra_native_leave();
-    ra_native_close(owner);
+    if (owner >= 0) ra_native_close(owner);
 }
 
 void ra_pause_impl(int owner)
@@ -1055,7 +1341,7 @@ void ra_pause_impl(int owner)
         apply_pause();
         busy = 0;
         if (cookie == 1) ra_native_leave();
-    } else {
+    } else if (owner >= 0) {
         ra_native_pause(owner);
     }
 }
@@ -1077,7 +1363,7 @@ void ra_resume_impl(int owner)
         apply_pause();
         busy = 0;
         if (cookie == 1) ra_native_leave();
-    } else {
+    } else if (owner >= 0) {
         ra_native_resume(owner);
     }
 }
@@ -1088,7 +1374,13 @@ void ra_resume_impl(int owner)
  * the audio tick over the same count.  Native call always
  * runs: the native SEQ volume must follow the manager state
  * machine regardless of which source is audible. */
-void ra_fade_out_impl(int owner, int duration)
+/* Native crescendo/decrescendo take (owner, volume, duration):
+ * the manager call sites load a1 with the volume byte (+0xc)
+ * and a2 with the computed frame count.  TRIAL06 declared two
+ * arguments and ramped over a1; a2 survived only because the
+ * compiled impl never touched it.  Declare all three and ramp
+ * over the real duration. */
+void ra_fade_out_impl(int owner, int volume, int duration)
 {
     route_a_diag[D_FADE_OUTS]++;
     if (player.playing && owner == active_owner && duration > 0) {
@@ -1097,10 +1389,10 @@ void ra_fade_out_impl(int owner, int duration)
                     (unsigned)duration;
         if (!fade_step) fade_step = 1;
     }
-    ra_native_crescendo(owner, duration);
+    if (owner >= 0) ra_native_crescendo(owner, volume, duration);
 }
 
-void ra_fade_in_impl(int owner, int duration)
+void ra_fade_in_impl(int owner, int volume, int duration)
 {
     route_a_diag[D_FADE_INS]++;
     if (player.playing && owner == active_owner && duration > 0) {
@@ -1109,12 +1401,12 @@ void ra_fade_in_impl(int owner, int duration)
                     (unsigned)duration;
         if (!fade_step) fade_step = 1;
     }
-    ra_native_decrescendo(owner, duration);
+    if (owner >= 0) ra_native_decrescendo(owner, volume, duration);
 }
 
 void ra_volume_impl(int owner, int left, int right)
 {
-    ra_native_volume(owner, left, right);
+    if (owner >= 0) ra_native_volume(owner, left, right);
     if (((player.playing && owner == active_owner) ||
          owner == pending_owner) && left >= 0 &&
         left <= 127 && right >= 0 && right <= 127) {

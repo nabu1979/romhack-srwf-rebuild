@@ -418,12 +418,58 @@ static void test_tick_stream(void)
     CHECK(sra_stop(&p, gen) == SRA_OK);
 }
 
+static void test_sc_decide(void)
+{
+    /* Two kind-1 targets (archive 45 = No.1 cue 48, archive 5
+     * = NO.10 cue 5) and one kind-0 payload track. */
+    static const struct ra_track_cfg cfg[3] = {
+        {45, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+        {5, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+        {9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    };
+    struct ra_source_toggle g;
+    struct ra_source_override o;
+    /* Global SS (default): targets short-circuit, others not. */
+    ra_toggle_init(&g, 1);
+    ra_override_init(&o);
+    CHECK(ra_sc_decide(cfg, 3, 48, 45,
+                       ra_route_ss_effective(&g, &o, 1)) == 0);
+    CHECK(ra_sc_decide(cfg, 3, 5, 5,
+                       ra_route_ss_effective(&g, &o, 1)) == 1);
+    CHECK(ra_sc_decide(cfg, 3, 9, 9,
+                       ra_route_ss_effective(&g, &o, 1)) == -1);
+    CHECK(ra_sc_decide(cfg, 3, 20, 20,
+                       ra_route_ss_effective(&g, &o, 1)) == -1);
+    CHECK(ra_sc_decide(cfg, 3, 0x50, 45, 1) == -1);
+    /* Global PS: no short-circuit (native sequence untouched). */
+    ra_toggle_set(&g, 0);
+    CHECK(ra_sc_decide(cfg, 3, 48, 45,
+                       ra_route_ss_effective(&g, &o, 1)) == -1);
+    /* Sound-test override PS over global SS: no short-circuit
+     * inside the screen; global itself is unchanged. */
+    ra_toggle_set(&g, 1);
+    ra_override_enter(&o, g.ss_enabled);
+    ra_override_set(&o, 0);
+    CHECK(ra_sc_decide(cfg, 3, 48, 45,
+                       ra_route_ss_effective(&g, &o, 1)) == -1);
+    CHECK(g.ss_enabled == 1);
+    /* Override SS over global PS: short-circuit inside only. */
+    ra_toggle_set(&g, 0);
+    ra_override_set(&o, 1);
+    CHECK(ra_sc_decide(cfg, 3, 5, 5,
+                       ra_route_ss_effective(&g, &o, 1)) == 1);
+    ra_override_exit(&o);
+    CHECK(ra_sc_decide(cfg, 3, 5, 5,
+                       ra_route_ss_effective(&g, &o, 1)) == -1);
+}
+
 int main(void)
 {
     test_spu();
     test_cue();
     test_toggle();
     test_override();
+    test_sc_decide();
     test_sched();
     test_tick_stream();
     test_refine();

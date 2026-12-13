@@ -60,6 +60,7 @@ static int begin_common(struct ra_cd_loader *l, uint32_t file_lba,
     l->cache = cache;
     l->head_dst = head_dst;
     l->head_only = head_only ? 1u : 0u;
+    l->hold_issue = 0;
     l->chunks_issued = 0;
     l->yields = 0;
     l->errors = 0;
@@ -181,6 +182,10 @@ unsigned ra_cd_tick(struct ra_cd_loader *l, const struct ra_cd_io *io)
     if (l->head_only && l->state == RA_CD_LOADING &&
         l->slots_loaded >= l->head_slots)
         return events;
+
+    /* Sync-read hold: completion above is reported, but no new
+     * chunk is issued until the caller clears hold_issue. */
+    if (l->hold_issue) return events;
 
     /* Issue the next chunk only while the native CD path is idle;
      * native work always wins the drive between chunks. */

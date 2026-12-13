@@ -76,6 +76,19 @@ int ra_route_ss_effective(const struct ra_source_toggle *global,
                           const struct ra_source_override *override_,
                           int cue_matched);
 
+/* Short-circuit decision for the native BGM manager sequence
+ * (section 22/23): at cmd0 the manager names the cue (BGM
+ * number, mapped through the native cue->archive table by the
+ * caller).  Returns the cfg index to stream when the archive
+ * is a kind-1 target AND the effective source (global toggle,
+ * or sound-test override while active) is SS; -1 otherwise, in
+ * which case the native archive/SEQ/VAB sequence runs
+ * untouched.  The decision is latched at cmd0 for the whole
+ * sequence: flipping either switch mid-sequence takes effect
+ * at the next cue request, matching the Play-time rule. */
+int ra_sc_decide(const struct ra_track_cfg *cfg, unsigned count,
+                 unsigned bgm, unsigned archive, int ss_effective);
+
 uint32_t ra_fnv1a(const uint8_t *data, uint32_t bytes);
 uint32_t ra_fnv1a_update(uint32_t hash, const uint8_t *data,
                          uint32_t bytes);

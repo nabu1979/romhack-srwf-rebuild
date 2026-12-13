@@ -63,6 +63,13 @@ HOOKS = [
     (0x80057760, 0x0c03f0e4, "ra_fade_out", "call"),
     (0x80057870, 0x0c03f073, "ra_fade_in", "call"),
     (0x80057840, 0x0c03fba2, "ra_resume", "call"),
+    # TRIAL07: BGM manager command table entries cmd0/cmd1/cmd2
+    # -> short-circuit handlers (pointer patches; native
+    # handlers remain callable from the resident).  See
+    # docs/ROUTE_A_STREAMING_POC.md section 23.
+    (0x801295b8, 0x80056c94, "ra_cmd0", "pointer"),
+    (0x801295bc, 0x80056d7c, "ra_cmd1", "pointer"),
+    (0x801295c0, 0x80057318, "ra_cmd2", "pointer"),
 ]
 EXE_SHA = "94eda13d943f476e7c547571579f3f52b5b6df6177ad0f38621b54f4e03782fc"
 

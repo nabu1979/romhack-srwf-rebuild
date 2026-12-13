@@ -348,6 +348,53 @@ int main(void)
                                     head_buf) != 0);
     }
 
+    /* TRIAL07 sync-read hold: an in-flight chunk completes and
+     * is reported, but no new chunk is issued while hold_issue
+     * is set, leaving the native queue idle for a synchronous
+     * read.  Clearing the hold resumes issuing. */
+    {
+        unsigned issues_before;
+        build_disc();
+        memset(&fake, 0, sizeof fake);
+        ra_cd_init(&l);
+        assert(ra_cd_begin(&l, 0, FILE_SECTORS, TOTAL_BLOCKS,
+                           SLOT_BLOCKS, 4, 2, cache) == 0);
+        /* Header + first chunk issued and completed. */
+        events = 0; ticks = 0;
+        while (l.slots_loaded < 2 && ticks++ < 1000)
+            events = ra_cd_tick(&l, &io);
+        assert(l.slots_loaded == 2);
+        /* Next chunk in flight; hold before it completes. */
+        assert(l.in_flight);
+        l.hold_issue = 1;
+        issues_before = fake.issues;
+        events = 0;
+        for (ticks = 0; ticks < 50; ticks++)
+            events |= ra_cd_tick(&l, &io);
+        assert(l.slots_loaded == 4);
+        assert(events & RA_CD_EV_HEAD);
+        assert(!l.in_flight);
+        assert(fake.issues == issues_before);
+        assert(l.state == RA_CD_LOADING);
+        /* Hold from idle-pending also blocks the header issue. */
+        ra_cd_init(&l);
+        memset(&fake, 0, sizeof fake);
+        assert(ra_cd_begin(&l, 0, FILE_SECTORS, TOTAL_BLOCKS,
+                           SLOT_BLOCKS, 4, 2, cache) == 0);
+        l.hold_issue = 1;
+        for (ticks = 0; ticks < 10; ticks++)
+            assert(ra_cd_tick(&l, &io) == RA_CD_EV_NONE);
+        assert(fake.issues == 0);
+        l.hold_issue = 0;
+        events = 0; ticks = 0;
+        while (!(events & RA_CD_EV_DONE) && ticks++ < 100000) {
+            unsigned ev = ra_cd_tick(&l, &io);
+            assert(!(ev & RA_CD_EV_ERROR));
+            events |= ev;
+        }
+        assert(l.state == RA_CD_DONE);
+    }
+
     printf("route_a_cd tests ok (head_tick=%d)\n", head_tick);
     return 0;
 }

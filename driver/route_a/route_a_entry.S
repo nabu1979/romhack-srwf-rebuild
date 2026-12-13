@@ -43,6 +43,13 @@ RA_ENTRY ra_all_key_off
 RA_ENTRY ra_movie_play
 RA_ENTRY ra_save_silent
 RA_ENTRY ra_directory_silent
+/* BGM manager command handlers (cmd0/1/2), reached through the
+ * command table at 0x801295b8 (pointer patches, no displaced
+ * instruction).  Impl returns the handler result in $v0, which
+ * the veneer preserves. */
+RA_ENTRY ra_cmd0
+RA_ENTRY ra_cmd1
+RA_ENTRY ra_cmd2
 
 /* Flush wrapper: hook replaces jal 0x80102aec at 0x800ff7e0 inside
  * SsSeqCalledTbyT.  Run native Flush with native GP, then the
@@ -178,6 +185,20 @@ ra_native_enter:
 
 RA_NATIVE ra_native_cd_queue, 0x8005a828
 RA_NATIVE ra_native_cd_slot_done, 0x8005c520
+/* Native BGM manager handlers and helpers for the short-circuit
+ * (section 23): cmd0 archive load, cmd1 staged load, cmd2
+ * start; the archive queue function cmd0 calls; the SE stop
+ * calls and VAB close in cmd1's stop block; and the CD driver
+ * entry itself (hooked: calling it runs the loader drive with
+ * hold_issue set, then one native driver step). */
+RA_NATIVE ra_native_cmd0, 0x80056c94
+RA_NATIVE ra_native_cmd1, 0x80056d7c
+RA_NATIVE ra_native_cmd2, 0x80057318
+RA_NATIVE ra_native_archive_load, 0x800588c0
+RA_NATIVE ra_native_se_stop_all, 0x80058734
+RA_NATIVE ra_native_se_stop, 0x800587cc
+RA_NATIVE ra_native_vab_close, 0x8010655c
+RA_NATIVE ra_native_cd_driver, 0x8005c200
 
 /* Sync-read wait hook (PoC-B): jump hook at 0x8005a6ac displaces
  * addiu $sp,$sp,-0x28.  The native synchronous read returns -1

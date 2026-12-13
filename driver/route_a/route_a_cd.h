@@ -73,6 +73,16 @@ struct ra_cd_loader {
      * be a multiple of chunk_slots so no chunk straddles the
      * head/cache boundary. */
     uint8_t head_only;
+    /* TRIAL07 sync-read hold: while set, ra_cd_tick still polls
+     * an in-flight chunk to completion (and reports head/done)
+     * but issues nothing new.  The native synchronous read
+     * returns -1 unless the CD driver is in queue state 2, and
+     * the loader re-issuing at the driver entry left no idle
+     * window for it (options screen never opened, section 23);
+     * the sync veneer holds issuing, drives the native driver
+     * until the queue is idle, then lets the native read queue
+     * ahead of the next chunk. */
+    uint8_t hold_issue;
     uint32_t file_lba;
     uint32_t file_sectors;
     uint32_t total_blocks;
