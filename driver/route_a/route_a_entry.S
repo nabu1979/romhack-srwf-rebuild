@@ -36,20 +36,11 @@ RA_ENTRY ra_stop
 RA_ENTRY ra_close
 RA_ENTRY ra_pause
 RA_ENTRY ra_resume
-RA_ENTRY ra_fade_out
-RA_ENTRY ra_fade_in
 RA_ENTRY ra_volume
 RA_ENTRY ra_all_key_off
 RA_ENTRY ra_movie_play
 RA_ENTRY ra_save_silent
 RA_ENTRY ra_directory_silent
-/* BGM manager command handlers (cmd0/1/2), reached through the
- * command table at 0x801295b8 (pointer patches, no displaced
- * instruction).  Impl returns the handler result in $v0, which
- * the veneer preserves. */
-RA_ENTRY ra_cmd0
-RA_ENTRY ra_cmd1
-RA_ENTRY ra_cmd2
 
 /* Flush wrapper: hook replaces jal 0x80102aec at 0x800ff7e0 inside
  * SsSeqCalledTbyT.  Run native Flush with native GP, then the
@@ -132,8 +123,6 @@ RA_NATIVE ra_native_stop, 0x801006bc
 RA_NATIVE ra_native_close, 0x800fc0d8
 RA_NATIVE ra_native_pause, 0x800fec78
 RA_NATIVE ra_native_resume, 0x800fee88
-RA_NATIVE ra_native_crescendo, 0x800fc390
-RA_NATIVE ra_native_decrescendo, 0x800fc1cc
 RA_NATIVE ra_native_volume, 0x80100c2c
 RA_NATIVE ra_native_all_key_off, 0x80100fec
 RA_NATIVE ra_native_spu_malloc, 0x801069fc
@@ -185,20 +174,6 @@ ra_native_enter:
 
 RA_NATIVE ra_native_cd_queue, 0x8005a828
 RA_NATIVE ra_native_cd_slot_done, 0x8005c520
-/* Native BGM manager handlers and helpers for the short-circuit
- * (section 23): cmd0 archive load, cmd1 staged load, cmd2
- * start; the archive queue function cmd0 calls; the SE stop
- * calls and VAB close in cmd1's stop block; and the CD driver
- * entry itself (hooked: calling it runs the loader drive with
- * hold_issue set, then one native driver step). */
-RA_NATIVE ra_native_cmd0, 0x80056c94
-RA_NATIVE ra_native_cmd1, 0x80056d7c
-RA_NATIVE ra_native_cmd2, 0x80057318
-RA_NATIVE ra_native_archive_load, 0x800588c0
-RA_NATIVE ra_native_se_stop_all, 0x80058734
-RA_NATIVE ra_native_se_stop, 0x800587cc
-RA_NATIVE ra_native_vab_close, 0x8010655c
-RA_NATIVE ra_native_cd_driver, 0x8005c200
 
 /* Sync-read wait hook (PoC-B): jump hook at 0x8005a6ac displaces
  * addiu $sp,$sp,-0x28.  The native synchronous read returns -1
@@ -237,21 +212,10 @@ ra_sync_read:
  nop
 .end ra_sync_read
 
-/* CD driver entry hook (TRIAL06): jump hook at 0x8005c200
- * displaces addiu $sp,$sp,-0x78.  The CD driver and the BGM
- * manager runner both run from the main frame loop callback
- * table (0x80159fd0), so driving the stream loader here, just
- * before the native driver step, serializes chunk issue/poll
- * with every native CD queue user.  Driving it from the audio
- * tick (interrupt context) raced the queue API's slot
- * allocator and pending-count update.  No arguments.
- *
- * TRIAL08: the native step is called as a subroutine (replay
- * the displaced prologue, jal the body at 0x8005c204, whose
- * epilogue returns here) so ra_cd_drive_impl /
- * ra_cd_drive_end_impl bracket the whole step with the
- * in_driver flag; the sync-read veneer uses it to never drive
- * the driver recursively from inside a step (section 24). */
+/* CD driver entry hook (TRIAL09): jump hook at 0x8005c200
+ * displaces addiu $sp,$sp,-0x78.  Drive the stream loader in
+ * main context just before the native driver step; replay the
+ * displaced prologue and continue at 0x8005c204.  No args. */
 .globl ra_cd_driver
 .ent ra_cd_driver
 ra_cd_driver:
@@ -264,17 +228,12 @@ ra_cd_driver:
  sw $gp,32($sp)
  jal ra_cd_drive_impl
  nop
- addiu $sp,$sp,-0x78
- jal 0x8005c204
- nop
- addiu $sp,$sp,0x78
- jal ra_cd_drive_end_impl
- nop
  lw $gp,32($sp)
  lw $ra,36($sp)
  lw $t0,40($sp)
  nop
  addu $sp,$t0,$zero
- jr $ra
+ addiu $sp,$sp,-0x78
+ j 0x8005c204
  nop
 .end ra_cd_driver

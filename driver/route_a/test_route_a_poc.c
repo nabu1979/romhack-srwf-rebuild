@@ -418,96 +418,12 @@ static void test_tick_stream(void)
     CHECK(sra_stop(&p, gen) == SRA_OK);
 }
 
-static void test_sc_decide(void)
-{
-    /* Two kind-1 targets (archive 45 = No.1 cue 48, archive 5
-     * = NO.10 cue 5) and one kind-0 payload track. */
-    static const struct ra_track_cfg cfg[3] = {
-        {45, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-        {5, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-        {9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-    };
-    struct ra_source_toggle g;
-    struct ra_source_override o;
-    /* Global SS (default): targets short-circuit, others not. */
-    ra_toggle_init(&g, 1);
-    ra_override_init(&o);
-    CHECK(ra_sc_decide(cfg, 3, 48, 45,
-                       ra_route_ss_effective(&g, &o, 1)) == 0);
-    CHECK(ra_sc_decide(cfg, 3, 5, 5,
-                       ra_route_ss_effective(&g, &o, 1)) == 1);
-    CHECK(ra_sc_decide(cfg, 3, 9, 9,
-                       ra_route_ss_effective(&g, &o, 1)) == -1);
-    CHECK(ra_sc_decide(cfg, 3, 20, 20,
-                       ra_route_ss_effective(&g, &o, 1)) == -1);
-    CHECK(ra_sc_decide(cfg, 3, 0x50, 45, 1) == -1);
-    /* Global PS: no short-circuit (native sequence untouched). */
-    ra_toggle_set(&g, 0);
-    CHECK(ra_sc_decide(cfg, 3, 48, 45,
-                       ra_route_ss_effective(&g, &o, 1)) == -1);
-    /* Sound-test override PS over global SS: no short-circuit
-     * inside the screen; global itself is unchanged. */
-    ra_toggle_set(&g, 1);
-    ra_override_enter(&o, g.ss_enabled);
-    ra_override_set(&o, 0);
-    CHECK(ra_sc_decide(cfg, 3, 48, 45,
-                       ra_route_ss_effective(&g, &o, 1)) == -1);
-    CHECK(g.ss_enabled == 1);
-    /* Override SS over global PS: short-circuit inside only. */
-    ra_toggle_set(&g, 0);
-    ra_override_set(&o, 1);
-    CHECK(ra_sc_decide(cfg, 3, 5, 5,
-                       ra_route_ss_effective(&g, &o, 1)) == 1);
-    ra_override_exit(&o);
-    CHECK(ra_sc_decide(cfg, 3, 5, 5,
-                       ra_route_ss_effective(&g, &o, 1)) == -1);
-}
-
-static void test_sc_wait_and_dequeue(void)
-{
-    /* Manager ring: base CONTROL+0x18, end CONTROL+0x118
-     * (64 words).  Dequeue advances by 4 and wraps AT the end
-     * address; TRIAL07 compared against the word stored there,
-     * so the last-slot dequeue would not wrap (section 24). */
-    const uint32_t base = 0x80154840u, end = 0x80154940u;
-    uint32_t head = base;
-    int i;
-    for (i = 0; i < 64; i++)
-        head = ra_mgr_dequeue_next(head, base, end);
-    CHECK(head == base); /* full lap wraps exactly */
-    CHECK(ra_mgr_dequeue_next(end - 4u, base, end) == base);
-    CHECK(ra_mgr_dequeue_next(base, base, end) == base + 4u);
-    CHECK(ra_mgr_dequeue_next(end - 8u, base, end) == end - 4u);
-
-    /* cmd1 wait bound: fade max 127 frames plus head transfer
-     * must fit; past the bound the sequence escapes native. */
-    CHECK(!ra_sc_wait_expired(0));
-    CHECK(!ra_sc_wait_expired(127));
-    CHECK(!ra_sc_wait_expired(RA_SC_WAIT_LIMIT));
-    CHECK(ra_sc_wait_expired(RA_SC_WAIT_LIMIT + 1u));
-    CHECK(RA_SC_WAIT_LIMIT > 127u);
-
-    /* Sync veneer drive condition: drive while our slot is
-     * active; one extra step to return an empty queue from
-     * state 3 to 2; never drive through native pending work
-     * once our slot has settled. */
-    CHECK(ra_sync_should_drive(1, 3, 1));
-    CHECK(ra_sync_should_drive(1, 2, 0));
-    CHECK(ra_sync_should_drive(0, 3, 0));
-    CHECK(!ra_sync_should_drive(0, 3, 1));
-    CHECK(!ra_sync_should_drive(0, 2, 0));
-    CHECK(!ra_sync_should_drive(0, 1, 0));
-    CHECK(!ra_sync_should_drive(0, 5, 0));
-}
-
 int main(void)
 {
     test_spu();
     test_cue();
     test_toggle();
     test_override();
-    test_sc_decide();
-    test_sc_wait_and_dequeue();
     test_sched();
     test_tick_stream();
     test_refine();

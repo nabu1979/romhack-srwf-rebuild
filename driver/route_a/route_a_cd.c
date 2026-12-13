@@ -26,17 +26,14 @@ static uint32_t slot_pair_sectors(const struct ra_cd_loader *l)
     return 2u * l->slot_blocks * BLOCK_BYTES / SECTOR_BYTES;
 }
 
-static int begin_common(struct ra_cd_loader *l, uint32_t file_lba,
-                        uint32_t file_sectors, uint32_t total_blocks,
-                        uint32_t slot_blocks, uint32_t head_slots,
-                        uint32_t chunk_slots, uint8_t *cache,
-                        uint8_t *head_dst, int head_only)
+int ra_cd_begin(struct ra_cd_loader *l, uint32_t file_lba,
+                uint32_t file_sectors, uint32_t total_blocks,
+                uint32_t slot_blocks, uint32_t head_slots,
+                uint32_t chunk_slots, uint8_t *cache)
 {
     uint32_t slots_total;
     if (!l || !cache || !slot_blocks || !chunk_slots || !total_blocks)
         return -1;
-    if (head_dst && head_slots % chunk_slots)
-        return -1; /* a chunk would straddle head/cache */
     if ((2u * slot_blocks * BLOCK_BYTES) % SECTOR_BYTES)
         return -1;
     slots_total = (total_blocks + slot_blocks - 1u) / slot_blocks;
@@ -47,6 +44,7 @@ static int begin_common(struct ra_cd_loader *l, uint32_t file_lba,
     l->state = RA_CD_HEADER;
     l->head_reported = 0;
     l->in_flight = 0;
+    l->hold_issue = 0;
     l->file_lba = file_lba;
     l->file_sectors = file_sectors;
     l->total_blocks = total_blocks;
@@ -58,40 +56,10 @@ static int begin_common(struct ra_cd_loader *l, uint32_t file_lba,
     l->flight_slots = 0;
     l->flight_ticks = 0;
     l->cache = cache;
-    l->head_dst = head_dst;
-    l->head_only = head_only ? 1u : 0u;
-    l->hold_issue = 0;
     l->chunks_issued = 0;
     l->yields = 0;
     l->errors = 0;
     return 0;
-}
-
-int ra_cd_begin(struct ra_cd_loader *l, uint32_t file_lba,
-                uint32_t file_sectors, uint32_t total_blocks,
-                uint32_t slot_blocks, uint32_t head_slots,
-                uint32_t chunk_slots, uint8_t *cache)
-{
-    return begin_common(l, file_lba, file_sectors, total_blocks,
-                        slot_blocks, head_slots, chunk_slots, cache,
-                        0, 0);
-}
-
-int ra_cd_begin_prefetch(struct ra_cd_loader *l, uint32_t file_lba,
-                         uint32_t file_sectors, uint32_t total_blocks,
-                         uint32_t slot_blocks, uint32_t head_slots,
-                         uint32_t chunk_slots, uint8_t *cache,
-                         uint8_t *head_dst)
-{
-    if (!head_dst) return -1;
-    return begin_common(l, file_lba, file_sectors, total_blocks,
-                        slot_blocks, head_slots, chunk_slots, cache,
-                        head_dst, 1);
-}
-
-void ra_cd_adopt(struct ra_cd_loader *l)
-{
-    if (l) l->head_only = 0;
 }
 
 uint32_t ra_cd_loaded_blocks(const struct ra_cd_loader *l)
@@ -177,16 +145,10 @@ unsigned ra_cd_tick(struct ra_cd_loader *l, const struct ra_cd_io *io)
         return RA_CD_EV_NONE;
     }
 
-    /* Prefetch pause: head resident, waiting for adoption.  The
-     * cache still belongs to the playing stream. */
-    if (l->head_only && l->state == RA_CD_LOADING &&
-        l->slots_loaded >= l->head_slots)
+    if (l->hold_issue) {
+        l->yields++;
         return events;
-
-    /* Sync-read hold: completion above is reported, but no new
-     * chunk is issued until the caller clears hold_issue. */
-    if (l->hold_issue) return events;
-
+    }
     /* Issue the next chunk only while the native CD path is idle;
      * native work always wins the drive between chunks. */
     if (io->native_busy(io->context)) {
@@ -204,10 +166,7 @@ unsigned ra_cd_tick(struct ra_cd_loader *l, const struct ra_cd_io *io)
         uint32_t n = remain < l->chunk_slots ? remain : l->chunk_slots;
         uint32_t lba = l->file_lba + 1u +
                        l->slots_loaded * slot_pair_sectors(l);
-        uint8_t *base = (l->head_dst &&
-                         l->slots_loaded < l->head_slots)
-                            ? l->head_dst : l->cache;
-        uint8_t *dst = base +
+        uint8_t *dst = l->cache +
                        l->slots_loaded * 2u * l->slot_blocks * BLOCK_BYTES;
         if (io->issue(io->context, lba, n * slot_pair_sectors(l),
                       dst) != 0) {

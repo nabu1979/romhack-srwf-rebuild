@@ -89,25 +89,3 @@ int ra_cd_hw_our_slot_active(void)
 {
     return our_slot >= 0 && !hw_poll(0);
 }
-
-int ra_cd_hw_recover_stuck(void)
-{
-    uint32_t state;
-    if (our_slot < 0) return 0;
-    state = rd32(CD_SLOTS + (uint32_t)our_slot * CD_SLOT_BYTES);
-    if (state == 0x80u || state == 0x81u || state == 0x8au) {
-        our_slot = -1;
-        return 0;
-    }
-    *(volatile uint32_t *)(CD_SLOTS +
-                           (uint32_t)our_slot * CD_SLOT_BYTES) =
-        0x8au;
-    if (rd32(CD_HEADER + 4u) > 0u)
-        *(volatile uint32_t *)(CD_HEADER + 4u) =
-            rd32(CD_HEADER + 4u) - 1u;
-    if ((int)rd32(CD_HEADER + 8u) == our_slot)
-        *(volatile uint32_t *)(CD_HEADER + 8u) = 0xffffffffu;
-    ra_cd_hw_diag[3]++;
-    our_slot = -1;
-    return 1;
-}

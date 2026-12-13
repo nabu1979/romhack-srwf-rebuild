@@ -63,25 +63,11 @@ struct ra_cd_loader {
     uint8_t state;
     uint8_t head_reported;
     uint8_t in_flight;
-    /* TRIAL06 early prefetch: while head_only is set the loader
-     * stops issuing once head_slots are resident, and head slots
-     * land in head_dst instead of the cache, so prefetching the
-     * next track during the native fade/load sequence does not
-     * overwrite the cache the playing stream is still reading.
-     * ra_cd_adopt() clears head_only; the caller copies head_dst
-     * into the cache before starting playback.  head_slots must
-     * be a multiple of chunk_slots so no chunk straddles the
-     * head/cache boundary. */
-    uint8_t head_only;
-    /* TRIAL07 sync-read hold: while set, ra_cd_tick still polls
-     * an in-flight chunk to completion (and reports head/done)
-     * but issues nothing new.  The native synchronous read
-     * returns -1 unless the CD driver is in queue state 2, and
-     * the loader re-issuing at the driver entry left no idle
-     * window for it (options screen never opened, section 23);
-     * the sync veneer holds issuing, drives the native driver
-     * until the queue is idle, then lets the native read queue
-     * ahead of the next chunk. */
+    /* TRIAL09: when set, poll/completion still run but no new
+     * chunk is issued this drive.  The resident sets it on the
+     * drive that may observe a completion, so at least one
+     * main-loop frame with an idle native queue separates
+     * chunks (native synchronous reads need that window). */
     uint8_t hold_issue;
     uint32_t file_lba;
     uint32_t file_sectors;
@@ -95,7 +81,6 @@ struct ra_cd_loader {
     uint32_t flight_ticks;   /* ticks since issue, for timeout */
     uint32_t timeout_ticks;
     uint8_t *cache;          /* interleaved slot pairs land here */
-    uint8_t *head_dst;       /* head slots land here if non-NULL */
     /* Diagnostics. */
     uint32_t chunks_issued;
     uint32_t yields;         /* ticks deferred to native CD work */
@@ -110,15 +95,6 @@ int ra_cd_begin(struct ra_cd_loader *, uint32_t file_lba,
                 uint32_t file_sectors, uint32_t total_blocks,
                 uint32_t slot_blocks, uint32_t head_slots,
                 uint32_t chunk_slots, uint8_t *cache);
-/* Begin in head-only prefetch mode: head slots go to head_dst
- * and issuing stops at head_slots until ra_cd_adopt(). */
-int ra_cd_begin_prefetch(struct ra_cd_loader *, uint32_t file_lba,
-                         uint32_t file_sectors, uint32_t total_blocks,
-                         uint32_t slot_blocks, uint32_t head_slots,
-                         uint32_t chunk_slots, uint8_t *cache,
-                         uint8_t *head_dst);
-/* Adopt a prefetch: resume issuing past the head. */
-void ra_cd_adopt(struct ra_cd_loader *);
 /* Advance one tick; returns ra_cd_event bits raised this tick. */
 unsigned ra_cd_tick(struct ra_cd_loader *, const struct ra_cd_io *);
 /* Cancel; returns 1 once no read is in flight (cache reusable). */

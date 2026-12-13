@@ -76,64 +76,6 @@ int ra_route_ss_effective(const struct ra_source_toggle *global,
                           const struct ra_source_override *override_,
                           int cue_matched);
 
-/* Short-circuit decision for the native BGM manager sequence
- * (section 22/23): at cmd0 the manager names the cue (BGM
- * number, mapped through the native cue->archive table by the
- * caller).  Returns the cfg index to stream when the archive
- * is a kind-1 target AND the effective source (global toggle,
- * or sound-test override while active) is SS; -1 otherwise, in
- * which case the native archive/SEQ/VAB sequence runs
- * untouched.  The decision is latched at cmd0 for the whole
- * sequence: flipping either switch mid-sequence takes effect
- * at the next cue request, matching the Play-time rule. */
-int ra_sc_decide(const struct ra_track_cfg *cfg, unsigned count,
-                 unsigned bgm, unsigned archive, int ss_effective);
-
-/* Manager command-ring dequeue arithmetic (section 24).  The
- * ring is 64 command words at CONTROL+0x18; the head pointer
- * (CONTROL+0x14) advances by 4 and wraps to the ring base when
- * it reaches CONTROL+0x118 -- the ADDRESS one past the last
- * slot, as every native handler computes it (addiu $v1,$s0,
- * 0x118; bne head+4,$v1).  TRIAL07 compared against the word
- * STORED at CONTROL+0x118 (the last ring slot's command word),
- * so a resident dequeue at the ring end would not wrap and the
- * head would walk into the manager fields behind the ring.
- * Pure form for host tests: given head/base/end addresses,
- * return the next head. */
-uint32_t ra_mgr_dequeue_next(uint32_t head, uint32_t base,
-                             uint32_t end);
-
-/* Short-circuit cmd1 wait bound (section 24).  cmd1 retries
- * every frame until fade-out completes (<=127 frames) and the
- * RAS2 head is resident (5 CD steps once issued).  The first
- * cue after boot is a target track (archive 45, No.1), so a
- * head load starved by boot/title CD work blocks the manager
- * queue -- and with it whatever game progress waits on the
- * sequence -- for as long as the starvation lasts; TRIAL07
- * never showed the title menu.  The wait is therefore bounded:
- * past RA_SC_WAIT_LIMIT frames cmd1 abandons the short-circuit
- * and queues the native archive load it skipped, converting
- * back to the native sequence.  240 frames (4s nominal) is
- * above the fade maximum plus head transfer with margin, so a
- * healthy switch never escapes. */
-#define RA_SC_WAIT_LIMIT 240u
-int ra_sc_wait_expired(unsigned wait_frames);
-
-/* Synchronous-read veneer drive condition (section 24).  The
- * veneer drives the native CD driver directly only while our
- * own chunk is in flight, plus the one extra step that flips
- * the driver from state 3 back to state 2 once the queue is
- * empty (pending 0), because the native synchronous read
- * refuses unless state is 2 and our chunk is what left it at
- * 3.  TRIAL07 drove until state 2 unconditionally, which also
- * drives through unrelated native queue work (and XA state)
- * that happened to be pending behind our chunk, from an
- * arbitrary main-loop context.  Once our slot settles and
- * native work remains, state 3 is native behaviour and the
- * veneer stops. */
-int ra_sync_should_drive(int slot_active, unsigned driver_state,
-                         unsigned pending);
-
 uint32_t ra_fnv1a(const uint8_t *data, uint32_t bytes);
 uint32_t ra_fnv1a_update(uint32_t hash, const uint8_t *data,
                          uint32_t bytes);
