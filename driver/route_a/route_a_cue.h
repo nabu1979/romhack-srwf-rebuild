@@ -155,4 +155,30 @@ void ra_tick_sched_init(struct ra_tick_sched *s, uint32_t slot_blocks,
 /* Feed one audio tick; returns how many ring slots the estimate
  * says completed on this tick (0 or 1 at PoC geometry). */
 unsigned ra_tick_sched_update(struct ra_tick_sched *s);
+
+/* Unidentified-Play watch (TRIAL10 switch diagnosis).  A track
+ * change away from a playing stream can reach Play before the
+ * new SEQ has landed in the buffer (buffer invalid or still the
+ * previous SEQ), so Play classifies it native, stops the stream,
+ * and the native SEQ then plays -- silently, because the fade
+ * left master volume at 0 and nothing re-keys the stream.  The
+ * tick-side SEQ scan cannot catch it either: it only runs while
+ * a stream is playing, which the native branch just stopped.
+ * The watch snapshots the buffer identity at that Play and, for
+ * a bounded window, waits for the buffer to change: a changed
+ * buffer holding a target cue is followed as a stream; a
+ * changed buffer holding anything else is a genuine native cue
+ * and clears the watch; an unchanged buffer keeps waiting (the
+ * previous target SEQ still sitting there must not restart it).
+ * Pure decision, host-tested; the resident owns the state. */
+enum ra_watch_decision {
+    RA_WATCH_WAIT = 0,   /* buffer unchanged, keep watching */
+    RA_WATCH_FOLLOW = 1, /* changed to a target cue: stream it */
+    RA_WATCH_CLEAR = 2   /* changed to native, or window expired */
+};
+enum ra_watch_decision ra_watch_decide(uint32_t snap_size,
+                                       uint32_t snap_hash,
+                                       uint32_t cur_size,
+                                       uint32_t cur_hash,
+                                       int cur_idx, int expired);
 #endif

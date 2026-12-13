@@ -156,3 +156,14 @@ unsigned ra_tick_sched_update(struct ra_tick_sched *s)
     }
     return done;
 }
+
+enum ra_watch_decision ra_watch_decide(uint32_t snap_size,
+                                       uint32_t snap_hash,
+                                       uint32_t cur_size,
+                                       uint32_t cur_hash,
+                                       int cur_idx, int expired)
+{
+    if (cur_size == snap_size && cur_hash == snap_hash)
+        return expired ? RA_WATCH_CLEAR : RA_WATCH_WAIT;
+    return cur_idx >= 0 ? RA_WATCH_FOLLOW : RA_WATCH_CLEAR;
+}

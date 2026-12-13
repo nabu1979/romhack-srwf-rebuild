@@ -122,7 +122,27 @@ enum {
     D_PAUSE_CALLS, D_RESUME_CALLS, D_RESUME_SWITCHES,
     D_SEQ_SCANS, D_PLAY_IDX,
     /* TRIAL09: main-context loader drives at CD driver entry. */
-    D_CD_DRIVES
+    D_CD_DRIVES,
+    /* TRIAL10 diagnosis: start_cached inputs and sra_start rc,
+     * recorded on every attempt so a head-arrival failure shows
+     * which validation/write stage rejected it. */
+    D_START_RC, D_START_LOADED, D_START_TOTAL, D_START_INTRO,
+    D_START_RING_SLOT, D_START_PLAYER_GEN, D_START_TRACK_LEFT,
+    D_START_ATTEMPTS, D_START_INVALID_MASK, D_DRIVE_COOKIE,
+    D_START_IO, D_START_LAYOUT_PITCH,
+    /* Word at sra_start+12 sampled at init/play/head/after:
+     * savestate showed it overwritten with 0x00000002, which
+     * removes sra_start's frame allocation.  Stage samples
+     * locate when the overwrite lands. */
+    D_TEXT_WORD_INIT, D_TEXT_WORD_PLAY, D_TEXT_WORD_HEAD,
+    D_TEXT_WORD_AFTER, D_TEXT_CHANGE_TICK, D_TEXT_CHANGE_PLAYS,
+    D_TEXT_CHANGE_DRIVES, D_TEXT_CHANGE_WORD,
+    D_TEXT_CHANGE_DRIVE_AT, D_TEXT_WORD_PLAY_LAST,
+    /* TRIAL10 switch: unidentified-Play watch counters and the
+     * last watch snapshot/follow identity. */
+    D_WATCH_SETS, D_WATCH_FOLLOWS, D_WATCH_CLEARS,
+    D_WATCH_TIMEOUTS, D_WATCH_SNAP_SIZE, D_WATCH_SNAP_HASH,
+    D_WATCH_FOLLOW_IDX, D_WATCH_NATIVE_STOPS
 };
 volatile uint32_t route_a_diag[96];
 
@@ -264,8 +284,24 @@ static int loader_wanted; /* begin once loader settles to idle */
  * per tick (TRIAL04) starved pad input. */
 static struct ra_seq_scan seq_scan;
 #define RA_SEQ_SCAN_BUDGET 1024u
+/* Unidentified-Play watch state (see ra_watch_decide).  Armed
+ * only when a Play that supersedes a playing/pending stream
+ * cannot identify its cue from the SEQ buffer yet; the tick
+ * then waits for the new SEQ to land and follows it if it is a
+ * target cue.  Window is generous against archive load + fade
+ * (~5s measured) and bounded so a genuine native cue whose SEQ
+ * never changes the buffer cannot hijack a later track. */
+static int watch_active;
+static int watch_owner, watch_mode, watch_loops;
+static uint32_t watch_snap_size, watch_snap_hash;
+static uint32_t watch_deadline_tick;
+#define RA_WATCH_WINDOW_TICKS 900u
 
 static uint32_t rd32(uint32_t addr) { return *(volatile uint32_t *)addr; }
+static void sample_text_word(unsigned diag_index)
+{
+    route_a_diag[diag_index] = rd32((uint32_t)sra_start + 12u);
+}
 static uint16_t rd16(uint32_t addr) { return *(volatile uint16_t *)addr; }
 static void wr16(uint32_t addr, uint16_t v)
 {
@@ -566,11 +602,47 @@ static int start_cached(int idx, int owner, uint32_t loaded_blocks)
     read_master_volume();
     if (player.playing) stop_stream();
     prefill_wait = 1;
-    if (sra_start(&player, &track, loaded_blocks, make_io(),
-                  &generation) != SRA_OK) {
-        prefill_wait = 0;
-        route_a_diag[D_FAULTS]++;
-        return -1;
+    route_a_diag[D_START_ATTEMPTS]++;
+    route_a_diag[D_START_LOADED] = loaded_blocks;
+    route_a_diag[D_START_TOTAL] = track.total_blocks;
+    route_a_diag[D_START_INTRO] = track.intro_blocks;
+    route_a_diag[D_START_RING_SLOT] =
+        player.ring_blocks | (player.slot_blocks << 16);
+    route_a_diag[D_START_PLAYER_GEN] = player.generation;
+    route_a_diag[D_START_TRACK_LEFT] = (uint32_t)track.left;
+    {
+        struct sra_io io = make_io();
+        uint32_t mask = 0;
+        if (!player.ring_blocks || !player.slot_blocks ||
+            player.ring_blocks % player.slot_blocks ||
+            player.ring_blocks / player.slot_blocks < 2 ||
+            player.slot_blocks > 1024u)
+            mask |= 1u;
+        if (!track.left) mask |= 2u;
+        if (track.layout == 0 && !track.right) mask |= 4u;
+        if (track.layout > 1) mask |= 8u;
+        if (!io.spu_write || !io.key_on || !io.key_off ||
+            !io.set_volume)
+            mask |= 16u;
+        if (track.total_blocks <= track.intro_blocks) mask |= 32u;
+        if (loaded_blocks > track.total_blocks) mask |= 64u;
+        if (player.generation == 0xffffffffu) mask |= 128u;
+        route_a_diag[D_START_INVALID_MASK] = mask;
+        route_a_diag[D_START_IO] =
+            (uint32_t)io.spu_write ^ (uint32_t)io.key_on ^
+            (uint32_t)io.key_off ^ (uint32_t)io.set_volume;
+        route_a_diag[D_START_LAYOUT_PITCH] =
+            track.layout | ((uint32_t)track.pitch << 8);
+        sample_text_word(D_TEXT_WORD_HEAD);
+        int rc = sra_start(&player, &track, loaded_blocks, io,
+                           &generation);
+        route_a_diag[D_START_RC] = (uint32_t)rc;
+        sample_text_word(D_TEXT_WORD_AFTER);
+        if (rc != SRA_OK) {
+            prefill_wait = 0;
+            route_a_diag[D_FAULTS]++;
+            return -1;
+        }
     }
     prefill_wait = 0;
     active_owner = owner;
@@ -604,6 +676,15 @@ static void stream_fallback(void)
     route_a_diag[D_CD_FALLBACKS]++;
     if (!pending_started && pending_track >= 0 && pending_retries < 2u) {
         pending_retries++;
+        /* Cancel the current load so the retry can actually
+         * begin: drive_loader only begins from IDLE/ERROR, and
+         * a start failure at head arrival leaves the loader in
+         * LOADING with head_reported set, so merely setting
+         * loader_wanted made the retry unreachable and froze
+         * the pending track (TRIAL09).  Cancel settles through
+         * CANCELLING if a chunk is in flight; the next drives
+         * then re-begin and head fires again. */
+        ra_cd_cancel(&cd_loader, ra_cd_hw_io());
         loader_wanted = 1;
         return;
     }
@@ -657,6 +738,7 @@ static int scan_seq_track(void)
 static void begin_pending_stream(int idx, int owner, int mode,
                                  int loops)
 {
+    watch_active = 0;
     if (player.playing) stop_stream();
     cancel_pending();
     pending_track = idx;
@@ -749,8 +831,13 @@ void ra_cd_drive_impl(void)
     int cookie;
     if (!initialized || busy) return;
     cookie = ra_native_enter();
+    route_a_diag[D_DRIVE_COOKIE] = (uint32_t)cookie;
     busy = 1;
     route_a_diag[D_CD_DRIVES]++;
+    if (!route_a_diag[D_TEXT_CHANGE_DRIVE_AT] &&
+        rd32((uint32_t)sra_start + 12u) != 0x27bdffb8u)
+        route_a_diag[D_TEXT_CHANGE_DRIVE_AT] =
+            route_a_diag[D_CD_DRIVES];
     cd_loader.hold_issue = cd_loader.in_flight;
     drive_loader();
     cd_loader.hold_issue = 0;
@@ -823,6 +910,7 @@ int ra_init_impl(void)
     }
     initialized = 1;
     route_a_diag[D_INIT] = 1;
+    sample_text_word(D_TEXT_WORD_INIT);
     route_a_diag[D_ACTIVE_TRACK] = 0xffffffffu;
     route_a_diag[D_ACTIVE_OWNER] = 0xffffffffu;
     return 1;
@@ -832,12 +920,18 @@ void ra_play_impl(int owner, int mode, int loops)
 {
     int cookie, idx = -1;
     uint32_t word0 = rd32(SEQ_BASE);
+    uint32_t buf_size = 0, buf_hash = 0;
     route_a_diag[D_PLAYS]++;
+    if (route_a_diag[D_PLAYS] == 1)
+        sample_text_word(D_TEXT_WORD_PLAY);
+    sample_text_word(D_TEXT_WORD_PLAY_LAST);
     if (word0 > 8u && word0 <= 49152u &&
         rd32(SEQ_BASE + 8u) == 0x53455170u /* pQES */) {
-        route_a_diag[D_SEQ_SIZE] = word0 - 8u;
-        route_a_diag[D_SEQ_HASH] =
+        buf_size = word0 - 8u;
+        buf_hash =
             ra_fnv1a((const uint8_t *)(SEQ_BASE + 8u), word0 - 8u);
+        route_a_diag[D_SEQ_SIZE] = buf_size;
+        route_a_diag[D_SEQ_HASH] = buf_hash;
         idx = ra_cue_match(ra_tracks, RA_TRACK_COUNT,
                            (const uint8_t *)(SEQ_BASE + 8u), word0 - 8u);
     }
@@ -850,6 +944,33 @@ void ra_play_impl(int owner, int mode, int loops)
             route_a_diag[D_TOGGLE_NATIVE_PLAYS]++;
         cookie = ra_native_enter();
         busy = 1;
+        /* Unidentified cue while SS is effective: the new SEQ
+         * may not have landed yet (the TRIAL10 NO.1->NO.10
+         * switch classified native and the native SEQ played
+         * silently under the fade; in the NO.10-first order the
+         * manager stops the stream before Play, so gating the
+         * watch on a playing/pending stream misses it).  Arm
+         * unconditionally: the decision logic makes it safe for
+         * genuine native cues -- an already-landed native SEQ
+         * never changes the buffer (timeout clear), a landing
+         * native SEQ changes it to a non-target (clear), and
+         * only a change to a target cue is followed.  A
+         * toggle-OFF Play never arms it: SS ineffective means
+         * native is the requested source. */
+        if (idx < 0 && valid_owner(owner) &&
+            ra_route_ss_effective(&source_toggle, &st_override, 1)) {
+            watch_active = 1;
+            watch_owner = owner;
+            watch_mode = mode;
+            watch_loops = loops;
+            watch_snap_size = buf_size;
+            watch_snap_hash = buf_hash;
+            watch_deadline_tick =
+                route_a_diag[D_TICKS] + RA_WATCH_WINDOW_TICKS;
+            route_a_diag[D_WATCH_SETS]++;
+            route_a_diag[D_WATCH_SNAP_SIZE] = buf_size;
+            route_a_diag[D_WATCH_SNAP_HASH] = buf_hash;
+        }
         /* A native Play supersedes any playing stream, including
          * when the toggle was flipped OFF mid-track: the switch
          * lands here, at the next track start, not at flip time. */
@@ -924,6 +1045,10 @@ void ra_stop_impl(int owner)
 {
     int cookie = ra_native_enter();
     busy = 1;
+    if (watch_active && owner == watch_owner) {
+        watch_active = 0;
+        route_a_diag[D_WATCH_CLEARS]++;
+    }
     if (player.playing && owner == active_owner) stop_stream();
     if (owner == pending_owner) cancel_pending();
     busy = 0;
@@ -1101,6 +1226,15 @@ void ra_tick_impl(void)
     uint32_t card;
     if (!initialized) return;
     route_a_diag[D_TICKS]++;
+    if (!route_a_diag[D_TEXT_CHANGE_TICK] &&
+        rd32((uint32_t)sra_start + 12u) != 0x27bdffb8u) {
+        route_a_diag[D_TEXT_CHANGE_TICK] = route_a_diag[D_TICKS];
+        route_a_diag[D_TEXT_CHANGE_PLAYS] = route_a_diag[D_PLAYS];
+        route_a_diag[D_TEXT_CHANGE_DRIVES] =
+            route_a_diag[D_CD_DRIVES];
+        route_a_diag[D_TEXT_CHANGE_WORD] =
+            rd32((uint32_t)sra_start + 12u);
+    }
     /* Reflect direct pokes in diagnostics; never act on the toggle
      * here, so a mid-track flip leaves the stream playing. */
     adopt_toggle_pokes();
@@ -1118,6 +1252,58 @@ void ra_tick_impl(void)
     {
         int cookie = ra_native_enter();
         busy = 1;
+        /* Unidentified-Play watch: the stream was already
+         * stopped by the native branch, so the playing-only
+         * scan below can never see the new SEQ land.  Poll the
+         * buffer incrementally; an invalid buffer is a load in
+         * flight, not a landed native cue, so it only expires.
+         * On follow, stop the native SEQ for that owner first:
+         * it is playing (silently, under the fade) and would
+         * sound alongside the stream once volume returns. */
+        if (watch_active &&
+            ra_route_ss_effective(&source_toggle, &st_override, 1)) {
+            uint32_t word0 = rd32(SEQ_BASE);
+            int expired =
+                route_a_diag[D_TICKS] >= watch_deadline_tick;
+            if (word0 > 8u && word0 <= 49152u &&
+                rd32(SEQ_BASE + 8u) == 0x53455170u) {
+                int seq_idx = scan_seq_track();
+                if (seq_idx != -2) {
+                    enum ra_watch_decision d = ra_watch_decide(
+                        watch_snap_size, watch_snap_hash,
+                        word0 - 8u, seq_scan.hash, seq_idx,
+                        expired);
+                    if (d == RA_WATCH_FOLLOW &&
+                        ra_tracks[seq_idx].kind == 1 &&
+                        valid_owner(watch_owner)) {
+                        int owner = watch_owner;
+                        int mode = watch_mode;
+                        int loops = watch_loops;
+                        route_a_diag[D_WATCH_FOLLOWS]++;
+                        route_a_diag[D_WATCH_FOLLOW_IDX] =
+                            (uint32_t)seq_idx;
+                        route_a_diag[D_WATCH_NATIVE_STOPS]++;
+                        ra_native_stop(owner);
+                        begin_pending_stream(seq_idx, owner, mode,
+                                             loops);
+                    } else if (d != RA_WATCH_WAIT) {
+                        watch_active = 0;
+                        route_a_diag[D_WATCH_CLEARS]++;
+                        if (expired)
+                            route_a_diag[D_WATCH_TIMEOUTS]++;
+                    }
+                }
+            } else if (expired) {
+                watch_active = 0;
+                route_a_diag[D_WATCH_CLEARS]++;
+                route_a_diag[D_WATCH_TIMEOUTS]++;
+            }
+        } else if (watch_active) {
+            /* Toggle flipped OFF while watching: native is now
+             * the requested source; do not follow. */
+            watch_active = 0;
+            route_a_diag[D_WATCH_CLEARS]++;
+        }
         /* Track-change detection the Play hook can miss (see
          * current_seq_track): if the SEQ buffer now holds a
          * different target track than the one playing or

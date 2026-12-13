@@ -318,6 +318,37 @@ int main(void)
     assert(cache[0] == 0 && cache[8192] == 255);
     assert(cache[293 * 2 * 8192] == 293 % 251);
 
+    /* Start-failure retry reachability (TRIAL09): head arrival
+     * leaves the loader in LOADING with head_reported set.  The
+     * resident fallback cancels the load before re-arming, so
+     * the loader must settle to IDLE and a fresh begin must
+     * report head again.  Without the cancel the retry was
+     * unreachable: begin only runs from IDLE/ERROR and head
+     * never re-fires. */
+    build_disc();
+    memset(&fake, 0, sizeof fake);
+    ra_cd_init(&l);
+    assert(ra_cd_begin(&l, 0, FILE_SECTORS, TOTAL_BLOCKS, SLOT_BLOCKS,
+                       8, 2, cache) == 0);
+    events = 0; ticks = 0;
+    while (!(events & RA_CD_EV_HEAD) && ticks++ < 10000)
+        events = ra_cd_tick(&l, &io);
+    assert(events & RA_CD_EV_HEAD);
+    assert(l.state == RA_CD_LOADING && l.head_reported);
+    /* Simulated start_cached failure: cancel, then re-begin. */
+    ticks = 0;
+    while (!ra_cd_cancel(&l, &io) && ticks++ < 100)
+        ra_cd_tick(&l, &io);
+    assert(l.state == RA_CD_IDLE);
+    assert(ra_cd_begin(&l, 0, FILE_SECTORS, TOTAL_BLOCKS, SLOT_BLOCKS,
+                       8, 2, cache) == 0);
+    events = 0; ticks = 0;
+    while (!(events & RA_CD_EV_HEAD) && ticks++ < 10000)
+        events = ra_cd_tick(&l, &io);
+    assert(events & RA_CD_EV_HEAD);
+    assert(l.slots_loaded == 8);
+    assert(ra_cd_loaded_blocks(&l) == 8 * SLOT_BLOCKS);
+
     printf("route_a_cd tests ok (head_tick=%d)\n", head_tick);
     return 0;
 }

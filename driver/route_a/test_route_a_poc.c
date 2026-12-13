@@ -179,6 +179,26 @@ static void test_cue(void)
         CHECK(ra_seq_scan_step(&scan, cfg, 2, seq_a,
                                sizeof seq_a - 1, 0) == -1);
     }
+
+    /* Unidentified-Play watch decision: unchanged buffer waits
+     * (previous target SEQ must not restart), changed-to-target
+     * follows, changed-to-native clears, expiry clears even if
+     * unchanged, and an invalid snapshot (size/hash 0) follows
+     * the first valid target that lands. */
+    CHECK(ra_watch_decide(12720, 0xbd3203eeu, 12720, 0xbd3203eeu,
+                          0, 0) == RA_WATCH_WAIT);
+    CHECK(ra_watch_decide(12720, 0xbd3203eeu, 12720, 0xbd3203eeu,
+                          0, 1) == RA_WATCH_CLEAR);
+    CHECK(ra_watch_decide(12720, 0xbd3203eeu, 14336, 0x07238623u,
+                          1, 0) == RA_WATCH_FOLLOW);
+    CHECK(ra_watch_decide(12720, 0xbd3203eeu, 21844, 0x24ee271du,
+                          -1, 0) == RA_WATCH_CLEAR);
+    CHECK(ra_watch_decide(0, 0, 14336, 0x07238623u, 1, 0) ==
+          RA_WATCH_FOLLOW);
+    CHECK(ra_watch_decide(0, 0, 0, 0, -1, 0) == RA_WATCH_WAIT);
+    /* Same size, different hash is still a change. */
+    CHECK(ra_watch_decide(14336, 0x11111111u, 14336, 0x07238623u,
+                          1, 0) == RA_WATCH_FOLLOW);
 }
 
 static void test_sched(void)
