@@ -147,7 +147,7 @@ enum {
     D_WATCH_TIMEOUTS, D_WATCH_SNAP_SIZE, D_WATCH_SNAP_HASH,
     D_WATCH_FOLLOW_IDX, D_WATCH_NATIVE_STOPS
 };
-volatile uint32_t route_a_diag[192];
+volatile uint32_t route_a_diag[256];
 
 /* TRIAL13 diagnosis: native manager transition trace.  Sampled
  * once per CD-driver-entry drive (main context, ~per frame);
@@ -269,6 +269,7 @@ static unsigned fade_target = 256;
 static unsigned fade_from = 256;
 static unsigned fade_frames;
 static unsigned fade_elapsed;
+static int fade_sweep; /* hardware volume sweep owns the pair */
 static struct ra_tick_sched tick_sched;
 static uint32_t last_lsax;
 /* SPU IRQ slot feedback state (TRIAL06).  irq_next_slot is the
@@ -450,7 +451,20 @@ static uint16_t faded(uint16_t vol, uint16_t master)
 
 static void apply_volume(void)
 {
+    /* diag[212..215]: last written left volume, master/gain
+     * packed, latched/playing, apply count. */
+    route_a_diag[212] = faded(player_vol, master_l);
+    route_a_diag[213] = master_l | (master_r << 8) | (fade_gain << 16);
+    route_a_diag[214] = (voices_latched ? 1u : 0u) |
+                        (player.playing ? 2u : 0u) |
+                        ((uint32_t)voices[0] << 8) |
+                        ((uint32_t)voices[1] << 16);
+    route_a_diag[215]++;
     if (!voices_latched) return;
+    /* While the hardware sweep runs, manual writes would cancel
+     * it; let it reach zero, then pin silence manually. */
+    if (fade_sweep && fade_gain > 0) return;
+    fade_sweep = 0;
     ra_spu_voice_volume(&spu, voices[0], faded(player_vol, master_l), 0);
     ra_spu_voice_volume(&spu, voices[1], 0, faded(player_vol, master_r));
 }
@@ -459,6 +473,7 @@ static void fade_reset(void)
 {
     fade_gain = fade_target = fade_from = 256;
     fade_frames = fade_elapsed = 0;
+    fade_sweep = 0;
     route_a_diag[190] = fade_gain;
 }
 
@@ -605,6 +620,13 @@ static int parse_ras(const struct ra_track_cfg *cfg, struct sra_track *track)
 
 static void stop_stream(void)
 {
+    /* diag[208..211]: last stop tick, gain, fade elapsed,
+     * fade frames -- whether a switch cut the stream before
+     * the fade ramp finished. */
+    route_a_diag[208] = route_a_diag[D_TICKS];
+    route_a_diag[209] = fade_gain;
+    route_a_diag[210] = fade_elapsed;
+    route_a_diag[211] = fade_frames;
     if (player.playing) {
         sra_stop(&player, generation);
         route_a_diag[D_STOPS]++;
@@ -1241,6 +1263,19 @@ void ra_resume_impl(int owner)
  * [191]=last frame count. */
 void ra_fade_out_impl(int owner, int vol, int frames)
 {
+    /* diag[192..207]: last four fade-out calls, 4 words each:
+     * tick, owner+1 | playing<<8 | (active_owner+1)<<16 |
+     * gain<<24 (gain capped at 255), vol, frames.  Switch-time
+     * fade absence (TRIAL15) needs the accepted/rejected and
+     * frame-count evidence per call, not just the last call. */
+    unsigned slot = 192u + (route_a_diag[188] & 3u) * 4u;
+    route_a_diag[slot] = route_a_diag[D_TICKS];
+    route_a_diag[slot + 1u] =
+        (uint32_t)(owner + 1) | (player.playing ? 0x100u : 0u) |
+        ((uint32_t)(active_owner + 1) << 16) |
+        ((fade_gain > 255u ? 255u : fade_gain) << 24);
+    route_a_diag[slot + 2u] = (uint32_t)vol;
+    route_a_diag[slot + 3u] = (uint32_t)frames;
     route_a_diag[188]++;
     route_a_diag[191] = (uint32_t)frames;
     if (player.playing && owner == active_owner && frames > 0) {
@@ -1248,6 +1283,36 @@ void ra_fade_out_impl(int owner, int vol, int frames)
         fade_target = 0;
         fade_frames = (unsigned)frames;
         fade_elapsed = 0;
+        /* Hardware volume sweep, linear decrease.  The tick
+         * ramp alone is guest-CPU-time, not audio-time: a track
+         * change blocks the guest in archive CD steps, ticks
+         * defer and then burst, so the gain fell in milliseconds
+         * of audio time and the old track cut abruptly
+         * (TRIAL15 user report; TRIAL16DIAG/17/18DIAG captures:
+         * fade accepted, 127 frames, gain 0 before stop, RMS
+         * full level then -70dB in one 0.25s window).  The stop
+         * button has no archive load, so its tick ramp spread
+         * over audio time and faded audibly.  Sweep shift 15
+         * steps -8 (internal 0..0x7fff) every 16 samples:
+         * from the usual faded level (~0x58xx internal) zero
+         * in about 1.0s.  Shift 16 (about 2.0s) was measured
+         * first (TRIAL19): RMS fell -17 to -32dB over 1.25s
+         * but the manager stop cut the tail before zero, so
+         * the sweep must finish inside the observed
+         * fade-to-stop audio window.  Shift scales with the
+         * frame count.  PSXSPX SPU volume sweep. */
+        if (voices_latched) {
+            unsigned shift = 15;
+            int f = frames;
+            while (f >= 254 && shift < 20) { f >>= 1; shift++; }
+            while (f < 127 && shift > 12) { f <<= 1; shift--; }
+            fade_sweep = 1;
+            ra_spu_voice_volume(&spu, voices[0],
+                                (uint16_t)(0xa000u | (shift << 2)), 0);
+            ra_spu_voice_volume(&spu, voices[1], 0,
+                                (uint16_t)(0xa000u | (shift << 2)));
+            route_a_diag[216] = shift;
+        }
     }
     ra_native_crescendo(owner, vol, frames);
 }
@@ -1261,6 +1326,7 @@ void ra_fade_in_impl(int owner, int vol, int frames)
         fade_target = 256;
         fade_frames = (unsigned)frames;
         fade_elapsed = 0;
+        fade_sweep = 0;
     }
     ra_native_decrescendo(owner, vol, frames);
 }
