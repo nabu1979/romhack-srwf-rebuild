@@ -35,7 +35,7 @@ struct ra_track_cfg {
 };
 
 /* Global original/SS source toggle (docs/ROUTE_A_STREAMING_POC.md
- * section 9).  ss_enabled=1 routes matched target cues to the SS
+ * sections 9 and 32).  ss_enabled=1 routes matched target cues to the SS
  * stream; 0 passes every cue, matched or not, to the native API.
  * The decision is taken only at Play time, so flipping the toggle
  * while a track plays never stops or restarts the current track:
@@ -51,30 +51,15 @@ int ra_toggle_set(struct ra_source_toggle *t, int ss_enabled);
 /* 1 = stream this cue as SS, 0 = native Play. */
 int ra_toggle_route_ss(const struct ra_source_toggle *t, int cue_matched);
 
-/* Sound-test audition override (section 9, added decision): a
- * separate variable from the global (options-screen) toggle.  On
- * entering the sound test it is initialized from the global value;
- * flips inside the screen never touch the global; on exit it is
- * discarded, so the next entry again starts from the global value
- * (predictability over remembering the last audition choice).
- * While active it takes priority over the global at Play time. */
-struct ra_source_override {
-    int active;
-    int ss_enabled;
-    unsigned enters; /* entries, for diagnostics */
-};
-void ra_override_init(struct ra_source_override *o);
-/* Enter: activate, inheriting the current global value. */
-void ra_override_enter(struct ra_source_override *o, int global_ss);
-/* Exit: deactivate and discard the audition choice. */
-void ra_override_exit(struct ra_source_override *o);
-/* Flip inside the screen; no-op (returns 0) while inactive, so a
- * stray call outside the sound test cannot arm the override. */
-int ra_override_set(struct ra_source_override *o, int ss_enabled);
-/* Effective Play decision: override if active, else global. */
-int ra_route_ss_effective(const struct ra_source_toggle *global,
-                          const struct ra_source_override *override_,
-                          int cue_matched);
+/* Options "sound" SS/PS switch (docs section 32): the effective
+ * source is the global toggle only; there is no sound-test
+ * audition override.  The resident syncs the toggle from the
+ * game config flags word (*(0x801476d0)+0x14, fixed address
+ * 0x8019ba68) bit4, formerly mono/stereo: bit4=0 selects SS,
+ * bit4=1 selects PS (original), which is also the boot default
+ * because the game initializes bit4=1.  Other bits belong to
+ * other config items and are ignored here. */
+int ra_ss_from_config_flags(uint32_t config_flags);
 
 uint32_t ra_fnv1a(const uint8_t *data, uint32_t bytes);
 uint32_t ra_fnv1a_update(uint32_t hash, const uint8_t *data,

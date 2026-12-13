@@ -20,41 +20,9 @@ int ra_toggle_route_ss(const struct ra_source_toggle *t, int cue_matched)
     return cue_matched && t->ss_enabled;
 }
 
-void ra_override_init(struct ra_source_override *o)
+int ra_ss_from_config_flags(uint32_t config_flags)
 {
-    o->active = 0;
-    o->ss_enabled = 0;
-    o->enters = 0;
-}
-
-void ra_override_enter(struct ra_source_override *o, int global_ss)
-{
-    o->active = 1;
-    o->ss_enabled = global_ss ? 1 : 0;
-    o->enters++;
-}
-
-void ra_override_exit(struct ra_source_override *o)
-{
-    o->active = 0;
-    o->ss_enabled = 0; /* discarded; next enter re-inherits global */
-}
-
-int ra_override_set(struct ra_source_override *o, int ss_enabled)
-{
-    ss_enabled = ss_enabled ? 1 : 0;
-    if (!o->active || o->ss_enabled == ss_enabled) return 0;
-    o->ss_enabled = ss_enabled;
-    return 1;
-}
-
-int ra_route_ss_effective(const struct ra_source_toggle *global,
-                          const struct ra_source_override *override_,
-                          int cue_matched)
-{
-    if (!cue_matched) return 0;
-    return override_->active ? override_->ss_enabled
-                              : global->ss_enabled;
+    return (config_flags & 0x10u) ? 0 : 1;
 }
 
 uint32_t ra_fnv1a_update(uint32_t h, const uint8_t *data,

@@ -23,25 +23,21 @@
  * at first target Play and never freed; allocation failure falls
  * back to native Play for that cue.
  *
- * Source toggle (section 9): route_a_ss_enabled is the global
- * original/SS switch, default SS (RA_SS_DEFAULT, build option
- * --native-default flips it).  It is consulted only at Play: OFF
- * passes even matched target cues to native Play.  Flipping it
- * while a stream plays does not stop or restart that track; the
- * next Play decides.  No UI writes it yet; ra_set_ss_enabled() is
- * the entry point a future UI hook will call, and direct pokes of
- * the variable (emulator) are picked up at the next Play/tick.
- *
- * Sound-test override (section 9): route_a_st_override_active /
- * route_a_st_ss_enabled are a separate audition-only switch.  A
- * future sound-test entry hook calls ra_st_enter() (inherits the
- * global value), the in-screen UI calls ra_set_st_ss_enabled(),
- * and the exit hook calls ra_st_exit() (discards the choice).
- * While active it wins over the global at Play; the global is
- * never modified from inside the sound test.  Entry/exit/input/
- * draw hooks are not identified yet, so nothing calls these in
- * game; emulator pokes (set ss var, then active=1) are adopted
- * at the next Play/tick for PoC-A A/B checks.
+ * Source toggle (sections 9 and 32): route_a_ss_enabled mirrors
+ * the global original/SS switch, which is the options-screen
+ * "sound" item (formerly mono/stereo, relabelled SS/PS by the
+ * boot patches).  The resident syncs it every tick and at Play
+ * from the game config flags word 0x8019ba68 bit4 (0=SS,
+ * 1=PS/original); the game initializes bit4=1, so boot is PS
+ * until the user selects SS in the options.  It is consulted
+ * only at Play: PS passes even matched target cues to native
+ * Play, and flipping it while a stream plays does not stop or
+ * restart that track; the next Play decides.  There is no
+ * sound-test audition override: the effective source is the
+ * global setting only, so auditioning means flipping the
+ * option and re-entering the sound select.  RA_SS_DEFAULT is
+ * only the pre-sync initial value (default PS); the config
+ * word wins from the first sync on.
  */
 #include <stdint.h>
 #include "srwf_route_a.h"
@@ -52,7 +48,7 @@
 #include "route_a_config.h"
 
 #ifndef RA_SS_DEFAULT
-#define RA_SS_DEFAULT 1
+#define RA_SS_DEFAULT 0
 #endif
 
 extern uint8_t __bss_start[], __bss_end[];
@@ -97,7 +93,7 @@ enum {
     D_FLUSH_FIXES, D_MALLOC_FAILS, D_SEQ_SIZE, D_SEQ_HASH,
     D_MASTER_VOL, D_STAT_TIMEOUTS, D_DMA_TIMEOUTS, D_GENERATION,
     D_SS_ENABLED, D_TOGGLE_SWITCHES, D_TOGGLE_NATIVE_PLAYS,
-    D_ST_OVERRIDE, D_EFFECTIVE_SS,
+    D_CONFIG_FLAGS, D_EFFECTIVE_SS,
     /* TRIAL04: tick-scheduler and LSAX observation.  LSAX is
      * recorded only; it no longer gates refill (writing it
      * latches it against loop-start updates until key-on). */
@@ -166,85 +162,66 @@ volatile uint32_t route_a_diag[256];
 static void trace_sample(void);
 
 /* Global original/SS toggle: 1 = SS stream for target cues,
- * 0 = everything native.  Non-static so a future UI hook (and an
- * emulator memory poke) can reach it by symbol. */
+ * 0 = everything native (PS).  Non-static so an emulator memory
+ * view can read it by symbol; it is an output mirror of the
+ * config sync below, not an input (pokes are overwritten). */
 volatile uint32_t route_a_ss_enabled;
 static struct ra_source_toggle source_toggle;
 
-/* Sound-test audition override, separate from the global above. */
-volatile uint32_t route_a_st_override_active;
-volatile uint32_t route_a_st_ss_enabled;
-static struct ra_source_override st_override;
+/* Game config flags word: *(0x801476d0)+0x14 with the struct at
+ * fixed 0x8019ba54, so the word is 0x8019ba68; bit4 is the
+ * options "sound" value.  The pointer is static EXE data, but
+ * the flags word is BSS: it reads 0 (which would mean SS) from
+ * resident init until the game writes the config defaults
+ * (0x1d1, bit4=1).  Tick sync can observe that transient
+ * (TRIAL21 switches counted it), so the word is not trusted
+ * until a nonzero flags word -- or a cmd12 mono request in
+ * the manager byte, which only a real SS/mono selection
+ * issues -- has been seen; until then the PS default holds.
+ * After that latch every value is trusted, including an
+ * all-zero flags word from turning every config item off. */
+#define CONFIG_FLAGS 0x8019ba68u
+static int config_seen;
+/* Manager mono byte (cmd12 state, display index in the in-game
+ * config) and the SEQ driver mono flag it drives through the
+ * setters at 0x8010650c/0x8010651c.  The boot patch makes the
+ * mono setter write 0, so the driver flag must stay 0 (stereo)
+ * in both SS and PS selections; diag[217] packs the current
+ * pair and diag[218] latches any tick/play sample with the
+ * driver flag set after the config struct exists. */
+#define MANAGER_MONO_BYTE 0x80154961u
+#define DRIVER_MONO_FLAG 0x8015190cu
+
+static uint32_t rd32(uint32_t addr) { return *(volatile uint32_t *)addr; }
+static uint16_t rd16(uint32_t addr) { return *(volatile uint16_t *)addr; }
+static uint8_t rd8(uint32_t addr) { return *(volatile uint8_t *)addr; }
 
 static void sync_toggle_diag(void)
 {
     route_a_diag[D_SS_ENABLED] = route_a_ss_enabled ? 1u : 0u;
     route_a_diag[D_TOGGLE_SWITCHES] = source_toggle.switches;
-    /* packed: bit1 = override active, bit0 = override SS value;
-     * enters count in the high half. */
-    route_a_diag[D_ST_OVERRIDE] =
-        (st_override.active ? 2u : 0u) |
-        (st_override.ss_enabled ? 1u : 0u) |
-        ((uint32_t)st_override.enters << 16);
-    route_a_diag[D_EFFECTIVE_SS] = (uint32_t)ra_route_ss_effective(
-        &source_toggle, &st_override, 1);
+    route_a_diag[D_EFFECTIVE_SS] =
+        (uint32_t)ra_toggle_route_ss(&source_toggle, 1);
 }
 
-/* Adopt direct pokes of the toggle/override variables (emulator)
- * as state.  Poke protocol for the override: set
- * route_a_st_ss_enabled first, then route_a_st_override_active=1. */
-static void adopt_toggle_pokes(void)
+/* Sync the global toggle from the options "sound" config bit.
+ * Called every audio tick and at Play, so a flip in the options
+ * (or the in-game config, same bit) applies from the next Play;
+ * a playing stream is never stopped or restarted by a flip. */
+static void sync_source_toggle(void)
 {
-    if ((route_a_ss_enabled ? 1 : 0) != source_toggle.ss_enabled)
-        ra_toggle_set(&source_toggle, route_a_ss_enabled ? 1 : 0);
-    if ((route_a_st_ss_enabled ? 1 : 0) != st_override.ss_enabled &&
-        st_override.active)
-        ra_override_set(&st_override, route_a_st_ss_enabled ? 1 : 0);
-    if ((route_a_st_override_active ? 1 : 0) != st_override.active) {
-        if (route_a_st_override_active) {
-            ra_override_enter(&st_override, source_toggle.ss_enabled);
-            ra_override_set(&st_override,
-                            route_a_st_ss_enabled ? 1 : 0);
-        } else {
-            ra_override_exit(&st_override);
-        }
+    uint32_t flags = rd32(CONFIG_FLAGS);
+    route_a_diag[D_CONFIG_FLAGS] = flags;
+    route_a_diag[217] = rd8(MANAGER_MONO_BYTE) |
+                        ((uint32_t)rd8(DRIVER_MONO_FLAG) << 8);
+    if (rd8(DRIVER_MONO_FLAG)) route_a_diag[218] = 1;
+    if (!config_seen && !flags && !rd8(MANAGER_MONO_BYTE)) {
+        sync_toggle_diag();
+        return;
     }
-    sync_toggle_diag();
-}
-
-/* Entry point for a future options-screen UI hook.  Deliberately
- * does not stop or restart a playing stream; the next Play
- * applies the new value. */
-void ra_set_ss_enabled(int ss_enabled)
-{
-    ra_toggle_set(&source_toggle, ss_enabled);
+    config_seen = 1;
+    ra_toggle_set(&source_toggle, ra_ss_from_config_flags(flags));
     route_a_ss_enabled = source_toggle.ss_enabled ? 1u : 0u;
-    sync_toggle_diag();
-}
-
-/* Entry points for future sound-test hooks (not yet identified).
- * Enter inherits the global value; exit discards the audition
- * choice; in-screen flips never touch the global. */
-void ra_st_enter(void)
-{
-    ra_override_enter(&st_override, source_toggle.ss_enabled);
-    route_a_st_override_active = 1;
-    route_a_st_ss_enabled = st_override.ss_enabled ? 1u : 0u;
-    sync_toggle_diag();
-}
-
-void ra_st_exit(void)
-{
-    ra_override_exit(&st_override);
-    route_a_st_override_active = 0;
-    route_a_st_ss_enabled = 0;
-    sync_toggle_diag();
-}
-
-void ra_set_st_ss_enabled(int ss_enabled)
-{
-    if (ra_override_set(&st_override, ss_enabled))
-        route_a_st_ss_enabled = st_override.ss_enabled ? 1u : 0u;
     sync_toggle_diag();
 }
 
@@ -323,13 +300,10 @@ static uint32_t watch_snap_size, watch_snap_hash;
 static uint32_t watch_deadline_tick;
 #define RA_WATCH_WINDOW_TICKS 900u
 
-static uint32_t rd32(uint32_t addr) { return *(volatile uint32_t *)addr; }
 static void sample_text_word(unsigned diag_index)
 {
     route_a_diag[diag_index] = rd32((uint32_t)sra_start + 12u);
 }
-static uint16_t rd16(uint32_t addr) { return *(volatile uint16_t *)addr; }
-static uint8_t rd8(uint32_t addr) { return *(volatile uint8_t *)addr; }
 
 static void trace_sample(void)
 {
@@ -982,9 +956,6 @@ int ra_init_impl(void)
     active_track = -1;
     ra_toggle_init(&source_toggle, RA_SS_DEFAULT);
     route_a_ss_enabled = source_toggle.ss_enabled ? 1u : 0u;
-    ra_override_init(&st_override);
-    route_a_st_override_active = 0;
-    route_a_st_ss_enabled = 0;
     sync_toggle_diag();
     master_l = master_r = 127;
     player_vol = 0x3fffu;
@@ -1049,11 +1020,11 @@ void ra_play_impl(int owner, int mode, int loops)
                            (const uint8_t *)(SEQ_BASE + 8u), word0 - 8u);
     }
     route_a_diag[D_PLAY_IDX] = (uint32_t)idx;
-    adopt_toggle_pokes();
-    if (!ra_route_ss_effective(&source_toggle, &st_override, idx >= 0) ||
+    sync_source_toggle();
+    if (!ra_toggle_route_ss(&source_toggle, idx >= 0) ||
         !valid_owner(owner)) {
         if (idx >= 0 &&
-            !ra_route_ss_effective(&source_toggle, &st_override, 1))
+            !ra_toggle_route_ss(&source_toggle, 1))
             route_a_diag[D_TOGGLE_NATIVE_PLAYS]++;
         cookie = ra_native_enter();
         busy = 1;
@@ -1071,7 +1042,7 @@ void ra_play_impl(int owner, int mode, int loops)
          * toggle-OFF Play never arms it: SS ineffective means
          * native is the requested source. */
         if (idx < 0 && valid_owner(owner) &&
-            ra_route_ss_effective(&source_toggle, &st_override, 1)) {
+            ra_toggle_route_ss(&source_toggle, 1)) {
             watch_active = 1;
             watch_owner = owner;
             watch_mode = mode;
@@ -1214,7 +1185,7 @@ void ra_resume_impl(int owner)
     if (owner == pending_owner && !pending_started) {
         user_paused = 0;
     } else if (player.playing && owner == active_owner &&
-               ra_route_ss_effective(&source_toggle, &st_override,
+               ra_toggle_route_ss(&source_toggle,
                                      1)) {
         /* A track change can arrive as pause/fade/resume with
          * the new SEQ already in the buffer and no Play for
@@ -1436,9 +1407,9 @@ void ra_tick_impl(void)
         route_a_diag[D_TEXT_CHANGE_WORD] =
             rd32((uint32_t)sra_start + 12u);
     }
-    /* Reflect direct pokes in diagnostics; never act on the toggle
+    /* Sync the options "sound" bit; never act on the toggle
      * here, so a mid-track flip leaves the stream playing. */
-    adopt_toggle_pokes();
+    sync_source_toggle();
     assert_reservation();
     if (busy) return;
     card = rd32(CARD_STATE);
@@ -1469,7 +1440,7 @@ void ra_tick_impl(void)
          * it is playing (silently, under the fade) and would
          * sound alongside the stream once volume returns. */
         if (watch_active &&
-            ra_route_ss_effective(&source_toggle, &st_override, 1)) {
+            ra_toggle_route_ss(&source_toggle, 1)) {
             uint32_t word0 = rd32(SEQ_BASE);
             int expired =
                 route_a_diag[D_TICKS] >= watch_deadline_tick;
@@ -1521,7 +1492,7 @@ void ra_tick_impl(void)
          * pending load the SEQ buffer may still hold the
          * previous track, which must not switch us back. */
         if (player.playing &&
-            ra_route_ss_effective(&source_toggle, &st_override, 1)) {
+            ra_toggle_route_ss(&source_toggle, 1)) {
             int seq_idx = scan_seq_track();
             if (seq_idx != -2) {
                 route_a_diag[D_SEQ_TRACK] = (uint32_t)seq_idx;

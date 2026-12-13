@@ -97,8 +97,14 @@ def main():
     p.add_argument("--use-dma", action="store_true",
                    help="SPU DMA refill (unverified; default CPU write)")
     p.add_argument("--native-default", action="store_true",
-                   help="boot with the source toggle OFF (original "
-                        "sound); default is SS on")
+                   help="accepted for compatibility; PS (original "
+                        "sound) is now the boot default, matching "
+                        "the options sound item")
+    p.add_argument("--ss-default", action="store_true",
+                   help="pre-sync initial toggle SS; the options "
+                        "config bit overrides it from the first "
+                        "tick/Play sync, so this only affects a "
+                        "Play before the config struct exists")
     p.add_argument("--ring-blocks", type=int, default=2048)
     p.add_argument("--slot-blocks", type=int, default=512)
     p.add_argument("--head-slots", type=int, default=12,
@@ -180,7 +186,7 @@ def main():
            f"#define RA_VOICE_L {voices[0]}",
            f"#define RA_VOICE_R {voices[1]}",
            f"#define RA_USE_DMA {1 if a.use_dma else 0}",
-           f"#define RA_SS_DEFAULT {0 if a.native_default else 1}",
+           f"#define RA_SS_DEFAULT {1 if a.ss_default else 0}",
            f"#define RA_RING_BLOCKS {a.ring_blocks}u",
            f"#define RA_SLOT_BLOCKS {a.slot_blocks}u",
            f"#define RA_CACHE_BASE 0x{cache_base:08x}u",

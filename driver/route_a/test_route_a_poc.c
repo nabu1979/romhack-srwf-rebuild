@@ -308,7 +308,7 @@ static void test_toggle(void)
 {
     struct ra_source_toggle t;
     int playing_ss; /* route decided at the current track's Play */
-    /* Default SS: matched cue streams, unmatched (incl. native-only
+    /* SS selected: matched cue streams, unmatched (incl. native-only
      * slots) stays native. */
     ra_toggle_init(&t, 1);
     CHECK(t.ss_enabled == 1 && t.switches == 0);
@@ -330,49 +330,23 @@ static void test_toggle(void)
     CHECK(playing_ss == 0);
     CHECK(ra_toggle_route_ss(&t, 1) == 1);
     CHECK(t.switches == 2);
-    /* Native-default build: OFF from boot. */
+    /* PS default at boot: OFF until SS is selected. */
     ra_toggle_init(&t, 0);
     CHECK(t.ss_enabled == 0 && ra_toggle_route_ss(&t, 1) == 0);
     /* Any nonzero value normalizes to ON. */
     CHECK(ra_toggle_set(&t, 7) == 1 && t.ss_enabled == 1);
 }
 
-static void test_override(void)
+static void test_config_flags(void)
 {
-    struct ra_source_toggle g;
-    struct ra_source_override o;
-    ra_toggle_init(&g, 0); /* global: original */
-    ra_override_init(&o);
-    /* Inactive: global decides; stray set cannot arm it. */
-    CHECK(ra_route_ss_effective(&g, &o, 1) == 0);
-    CHECK(ra_override_set(&o, 1) == 0 && o.active == 0);
-    /* Enter inherits global OFF; flip inside wins over global
-     * without modifying it.  Unmatched cue stays native. */
-    ra_override_enter(&o, g.ss_enabled);
-    CHECK(o.active == 1 && o.ss_enabled == 0 && o.enters == 1);
-    CHECK(ra_override_set(&o, 1) == 1);
-    CHECK(ra_route_ss_effective(&g, &o, 1) == 1);
-    CHECK(ra_route_ss_effective(&g, &o, 0) == 0);
-    CHECK(g.ss_enabled == 0);
-    /* Exit discards: back to global.  Re-enter re-inherits the
-     * global value, not the previous audition choice. */
-    ra_override_exit(&o);
-    CHECK(o.active == 0);
-    CHECK(ra_route_ss_effective(&g, &o, 1) == 0);
-    ra_override_enter(&o, g.ss_enabled);
-    CHECK(o.ss_enabled == 0 && o.enters == 2);
-    /* Global flipped while inside (options unreachable in
-     * practice): override still wins until exit. */
-    ra_toggle_set(&g, 1);
-    CHECK(ra_route_ss_effective(&g, &o, 1) == 0);
-    ra_override_exit(&o);
-    CHECK(ra_route_ss_effective(&g, &o, 1) == 1);
-    /* Enter with global SS inherits SS. */
-    ra_override_enter(&o, g.ss_enabled);
-    CHECK(o.ss_enabled == 1);
-    CHECK(ra_override_set(&o, 0) == 1);
-    CHECK(ra_route_ss_effective(&g, &o, 1) == 0);
-    CHECK(g.ss_enabled == 1);
+    /* Options "sound" bit4: 0 = SS, 1 = PS (boot default).
+     * Other config bits must not affect the mapping. */
+    CHECK(ra_ss_from_config_flags(0) == 1);
+    CHECK(ra_ss_from_config_flags(0x10u) == 0);
+    CHECK(ra_ss_from_config_flags(0xffffffefu) == 1);
+    CHECK(ra_ss_from_config_flags(0xffffffffu) == 0);
+    CHECK(ra_ss_from_config_flags(0x20u | 0x80u | 0x100u) == 1);
+    CHECK(ra_ss_from_config_flags(0x10u | 0x20u | 0x80u) == 0);
 }
 
 
@@ -465,7 +439,7 @@ int main(void)
     test_spu();
     test_cue();
     test_toggle();
-    test_override();
+    test_config_flags();
     test_sched();
     test_tick_stream();
     test_refine();

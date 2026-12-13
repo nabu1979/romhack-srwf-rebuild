@@ -68,6 +68,24 @@ HOOKS = [
     (0x80057760, 0x0c03f0e4, "ra_fade_out", "call"),
     (0x80057870, 0x0c03f073, "ra_fade_in", "call"),
     (0x80057840, 0x0c03fba2, "ra_resume", "call"),
+    # Options "sound" SS/PS switch (docs section 32): the value
+    # strings are text resource sub23 at 0x8001f176, two 4-byte
+    # entries indexed by config bit4 (0=mono, 1=stereo).  The
+    # entries are unaligned, so three aligned word patches cover
+    # them while preserving the neighbouring bytes (23 ff / ff ee):
+    # index0 "SS\0\0" (28 28 00 00, bit4=0), index1 "PS\0\0"
+    # (25 28 00 00, bit4=1, the boot default).  Glyph codes are
+    # ASCII-0x2b (S=0x28, space=0x00 verified, P=0x25).
+    (0x8001f174, 0xbdd1ff23, 0x2828ff23, "word"),
+    (0x8001f178, 0xb5a8dad8, 0x28250000, "word"),
+    (0x8001f17c, 0xeeff99db, 0xeeff0000, "word"),
+    # Stereo fixed: the mono setter at 0x8010650c is
+    # addiu $v0,$zero,1; lui $at,0x8015; jr $ra;
+    # sb $v0,0x190c($at) (driver mono flag 0x8015190c).  Writing
+    # 0 instead makes every cmd12 path leave the driver in
+    # stereo, so selecting SS (bit4=0, formerly mono) does not
+    # mono-ize native playback.  Same change as the strings.
+    (0x8010650c, 0x24020001, 0x24020000, "word"),
 ]
 EXE_SHA = "94eda13d943f476e7c547571579f3f52b5b6df6177ad0f38621b54f4e03782fc"
 
