@@ -181,4 +181,35 @@ enum ra_watch_decision ra_watch_decide(uint32_t snap_size,
                                        uint32_t cur_size,
                                        uint32_t cur_hash,
                                        int cur_idx, int expired);
+/* Stream fade gain (0..256) following the native manager's
+ * crescendo/decrescendo.  Those calls move only the native SEQ
+ * volume; without this the stream plays at full volume through
+ * the whole fade-out (cmd5, up to 127 frames) and is cut by the
+ * stop hook, so the previous SS track is heard at full volume
+ * at the head of the next cue -- and the sound-test stop button,
+ * which only enqueues the fade-out, never silences it at all.
+ * Pure helpers, host-tested; the resident owns the state and
+ * advances the gain once per audio tick. */
+static inline unsigned ra_fade_step(unsigned gain, unsigned target,
+                                    unsigned frames)
+{
+    unsigned dist = gain > target ? gain - target : target - gain;
+    unsigned step;
+    if (!dist) return 0;
+    if (!frames) frames = 1;
+    step = (dist + frames - 1u) / frames;
+    return step ? step : 1u;
+}
+static inline unsigned ra_fade_advance(unsigned gain, unsigned target,
+                                       unsigned step)
+{
+    if (gain < target) {
+        gain += step;
+        if (gain > target) gain = target;
+    } else if (gain > target) {
+        gain = gain > step ? gain - step : 0;
+        if (gain < target) gain = target;
+    }
+    return gain;
+}
 #endif

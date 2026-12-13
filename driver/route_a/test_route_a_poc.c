@@ -199,6 +199,29 @@ static void test_cue(void)
     /* Same size, different hash is still a change. */
     CHECK(ra_watch_decide(14336, 0x11111111u, 14336, 0x07238623u,
                           1, 0) == RA_WATCH_FOLLOW);
+
+    /* Fade gain: 127-frame fade-out from full reaches 0 in at
+     * most 127 ticks and never undershoots; fade-in back to
+     * full likewise; zero frames still steps (no stuck gain). */
+    {
+        unsigned gain = 256, step = ra_fade_step(gain, 0, 127), n = 0;
+        CHECK(step == 3);
+        while (gain != 0 && n < 200) {
+            gain = ra_fade_advance(gain, 0, step);
+            n++;
+        }
+        CHECK(gain == 0 && n <= 127);
+        step = ra_fade_step(gain, 256, 127);
+        n = 0;
+        while (gain != 256 && n < 200) {
+            gain = ra_fade_advance(gain, 256, step);
+            n++;
+        }
+        CHECK(gain == 256 && n <= 127);
+        CHECK(ra_fade_step(256, 0, 0) == 256);
+        CHECK(ra_fade_advance(10, 0, 256) == 0);
+        CHECK(ra_fade_step(0, 0, 127) == 0);
+    }
 }
 
 static void test_sched(void)

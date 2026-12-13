@@ -58,6 +58,16 @@ HOOKS = [
     # (addiu $sp,$sp,-0x78); veneer replays it, continues at
     # 0x8005c204.  Only new hook over the TRIAL05 base.
     (0x8005c200, 0x27bdff88, "ra_cd_driver", "jump"),
+    # Fade linkage: manager crescendo (cmd5 fade-out) and
+    # decrescendo (cmd6 fade-in) call sites, plus the fade-in
+    # handler's resume site (unhooked in TRIAL05/09/13, so a
+    # fade-in resume never reached the stream).  Without these
+    # the stream ignores the fade: full volume through cmd5,
+    # cut by the stop hook, and the sound-test stop button
+    # (fade-out only) never silences it.
+    (0x80057760, 0x0c03f0e4, "ra_fade_out", "call"),
+    (0x80057870, 0x0c03f073, "ra_fade_in", "call"),
+    (0x80057840, 0x0c03fba2, "ra_resume", "call"),
 ]
 EXE_SHA = "94eda13d943f476e7c547571579f3f52b5b6df6177ad0f38621b54f4e03782fc"
 

@@ -66,6 +66,8 @@ extern void ra_native_stop(int);
 extern void ra_native_close(int);
 extern void ra_native_pause(int);
 extern void ra_native_resume(int);
+extern void ra_native_crescendo(int, int, int);
+extern void ra_native_decrescendo(int, int, int);
 extern void ra_native_volume(int, int, int);
 extern void ra_native_all_key_off(int);
 extern int ra_native_spu_malloc(int);
@@ -261,6 +263,10 @@ static uint32_t ring_addr; /* 0 = not allocated */
 static uint16_t master_l, master_r; /* 0..127 */
 static uint16_t player_vol;         /* 0..0x3fff from the model */
 static int prefill_wait;
+/* Stream fade gain 0..256 following cmd5/cmd6 (see cue.h). */
+static unsigned fade_gain = 256;
+static unsigned fade_target = 256;
+static unsigned fade_step;
 static struct ra_tick_sched tick_sched;
 static uint32_t last_lsax;
 /* SPU IRQ slot feedback state (TRIAL06).  irq_next_slot is the
@@ -435,11 +441,23 @@ static uint16_t scaled(uint16_t vol, uint16_t master)
     return (uint16_t)(((uint32_t)vol * master) / 127u);
 }
 
+static uint16_t faded(uint16_t vol, uint16_t master)
+{
+    return (uint16_t)(((uint32_t)scaled(vol, master) * fade_gain) / 256u);
+}
+
 static void apply_volume(void)
 {
     if (!voices_latched) return;
-    ra_spu_voice_volume(&spu, voices[0], scaled(player_vol, master_l), 0);
-    ra_spu_voice_volume(&spu, voices[1], 0, scaled(player_vol, master_r));
+    ra_spu_voice_volume(&spu, voices[0], faded(player_vol, master_l), 0);
+    ra_spu_voice_volume(&spu, voices[1], 0, faded(player_vol, master_r));
+}
+
+static void fade_reset(void)
+{
+    fade_gain = fade_target = 256;
+    fade_step = 0;
+    route_a_diag[190] = fade_gain;
 }
 
 /* --- sra_io callbacks --- */
@@ -494,10 +512,10 @@ static void io_key_on(void *ctx, uint16_t pitch)
     clear_shadow_bits();
     ra_spu_clear_masks(&spu, voice_mask());
     ra_spu_voice_setup(&spu, voices[0], ring_addr, pitch,
-                       scaled(player_vol, master_l), 0);
+                       faded(player_vol, master_l), 0);
     ra_spu_voice_setup(&spu, voices[1],
                        ring_addr + RA_RING_BLOCKS * 16u, pitch, 0,
-                       scaled(player_vol, master_r));
+                       faded(player_vol, master_r));
     /* Refill timing is counted from this key-on; LSAX was set
      * to the ring start by voice_setup above and is never
      * written again while playing.  Slot completion feedback
@@ -670,6 +688,7 @@ static int start_cached(int idx, int owner, uint32_t loaded_blocks)
     if (!voices_latched || ensure_ring() != 0) return -1;
     read_master_volume();
     if (player.playing) stop_stream();
+    fade_reset();
     prefill_wait = 1;
     route_a_diag[D_START_ATTEMPTS]++;
     route_a_diag[D_START_LOADED] = loaded_blocks;
@@ -1085,6 +1104,7 @@ void ra_play_impl(int owner, int mode, int loops)
         if (vol_r <= 127u) master_r = vol_r;
         route_a_diag[D_MASTER_VOL] = master_l | (master_r << 8);
         if (player.playing) stop_stream();
+        fade_reset();
         user_paused = 0;
         prefill_wait = 1;
         if (sra_start(&player, &track, track.total_blocks, make_io(),
@@ -1210,6 +1230,37 @@ void ra_resume_impl(int owner)
     }
 }
 
+/* Fade hooks at the manager's crescendo (cmd5 fade-out) and
+ * decrescendo (cmd6 fade-in) call sites.  Args are (owner,
+ * volume, frames): the +0xa counter is frames.  The stream gain
+ * ramps in the audio tick over the same frame count.  Native
+ * call always runs with the original args.  diag[188]=fade-out
+ * calls, [189]=fade-in calls, [190]=current gain,
+ * [191]=last frame count. */
+void ra_fade_out_impl(int owner, int vol, int frames)
+{
+    route_a_diag[188]++;
+    route_a_diag[191] = (uint32_t)frames;
+    if (player.playing && owner == active_owner && frames > 0) {
+        fade_target = 0;
+        fade_step = ra_fade_step(fade_gain, fade_target,
+                                 (unsigned)frames);
+    }
+    ra_native_crescendo(owner, vol, frames);
+}
+
+void ra_fade_in_impl(int owner, int vol, int frames)
+{
+    route_a_diag[189]++;
+    route_a_diag[191] = (uint32_t)frames;
+    if (player.playing && owner == active_owner && frames > 0) {
+        fade_target = 256;
+        fade_step = ra_fade_step(fade_gain, fade_target,
+                                 (unsigned)frames);
+    }
+    ra_native_decrescendo(owner, vol, frames);
+}
+
 void ra_volume_impl(int owner, int left, int right)
 {
     ra_native_volume(owner, left, right);
@@ -1328,6 +1379,11 @@ void ra_tick_impl(void)
             if (held) route_a_diag[D_CARD_PAUSES]++;
             apply_pause();
         }
+    }
+    if (fade_gain != fade_target) {
+        fade_gain = ra_fade_advance(fade_gain, fade_target, fade_step);
+        route_a_diag[190] = fade_gain;
+        apply_volume();
     }
     {
         int cookie = ra_native_enter();

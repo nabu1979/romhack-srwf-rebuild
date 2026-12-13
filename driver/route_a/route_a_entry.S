@@ -36,6 +36,8 @@ RA_ENTRY ra_stop
 RA_ENTRY ra_close
 RA_ENTRY ra_pause
 RA_ENTRY ra_resume
+RA_ENTRY ra_fade_out
+RA_ENTRY ra_fade_in
 RA_ENTRY ra_volume
 RA_ENTRY ra_all_key_off
 RA_ENTRY ra_movie_play
@@ -123,6 +125,8 @@ RA_NATIVE ra_native_stop, 0x801006bc
 RA_NATIVE ra_native_close, 0x800fc0d8
 RA_NATIVE ra_native_pause, 0x800fec78
 RA_NATIVE ra_native_resume, 0x800fee88
+RA_NATIVE ra_native_crescendo, 0x800fc390
+RA_NATIVE ra_native_decrescendo, 0x800fc1cc
 RA_NATIVE ra_native_volume, 0x80100c2c
 RA_NATIVE ra_native_all_key_off, 0x80100fec
 RA_NATIVE ra_native_spu_malloc, 0x801069fc
