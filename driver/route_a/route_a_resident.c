@@ -136,7 +136,10 @@ enum {
     D_CD_DRIVES, D_MANAGER,
     /* TRIAL07: manager-sequence short-circuit + sync hold. */
     D_SC_BEGINS, D_SC_STARTS, D_SC_WAITS, D_SC_ESCAPES,
-    D_SC_TRACK, D_SYNC_STEPS
+    D_SC_TRACK, D_SYNC_STEPS,
+    /* TRIAL08: cmd1 wait bound / stuck-slot recovery / sync
+     * veneer reentrancy guard (section 24). */
+    D_SC_WAIT_MAX, D_CD_RECOVERIES, D_SYNC_NESTED
 };
 volatile uint32_t route_a_diag[96];
 
@@ -305,11 +308,25 @@ static unsigned fade_step;
  * whose context table would be indexed at -1. */
 static int sc_track = -1;
 static unsigned sc_bgm;
+/* TRIAL08 (section 24): frames cmd1/cmd2 have spent waiting
+ * in the current short-circuit sequence.  Bounded by
+ * RA_SC_WAIT_LIMIT so a starved head load converts back to
+ * the native sequence instead of blocking the manager queue
+ * (and title progress behind it) indefinitely. */
+static unsigned sc_wait_frames;
 /* Sync-read hold (section 23): while set, drive_loader polls
  * but issues nothing, so the sync veneer can drive the native
  * CD driver to idle and let the native synchronous read queue
  * ahead of the next stream chunk. */
 static int sync_hold;
+/* TRIAL08 (section 24): sync_active marks the sync veneer's
+ * direct-drive loop so a nested synchronous read (from code
+ * the driver step reaches) does not drive the driver
+ * recursively; in_driver brackets the native CD driver step
+ * itself (veneer calls it as a subroutine) so a synchronous
+ * read issued from inside the driver never re-enters it. */
+static int sync_active;
+static int in_driver;
 
 static uint32_t rd32(uint32_t addr) { return *(volatile uint32_t *)addr; }
 static uint16_t rd16(uint32_t addr) { return *(volatile uint16_t *)addr; }
@@ -830,6 +847,13 @@ static void drive_loader(void)
     }
     if (ev & RA_CD_EV_ERROR) {
         route_a_diag[D_CD_ERRORS]++;
+        /* A chunk that timed out may still occupy its native
+         * queue slot (retry state), wedging every native load
+         * behind it; recover the slot before retrying or
+         * giving up (section 24).  Header/geometry errors have
+         * no slot in flight and recover nothing. */
+        if (ra_cd_hw_recover_stuck())
+            route_a_diag[D_CD_RECOVERIES]++;
         if (pending_track >= 0) stream_fallback();
     }
 }
@@ -853,12 +877,21 @@ static void drive_loader(void)
 void ra_cd_drive_impl(void)
 {
     int cookie;
+    in_driver = 1;
     if (!initialized || busy) return;
     cookie = ra_native_enter();
     busy = 1;
     drive_loader();
     busy = 0;
     if (cookie == 1) ra_native_leave();
+}
+
+/* Called by the CD driver veneer after the native driver step
+ * returns (the veneer calls the step as a subroutine), so
+ * in_driver brackets the whole native step (section 24). */
+void ra_cd_drive_end_impl(void)
+{
+    in_driver = 0;
 }
 
 /* --- Manager-sequence short-circuit (section 23) ---
@@ -892,11 +925,14 @@ void ra_close_impl(int owner);
 static void mgr_dequeue(void)
 {
     unsigned count = *(volatile uint8_t *)(CONTROL + 0x149u);
-    uint32_t head;
     if (!count) return;
-    head = rd32(CONTROL + 0x14u) + 4u;
-    if (head == rd32(CONTROL + 0x118u)) head = CONTROL + 0x18u;
-    *(volatile uint32_t *)(CONTROL + 0x14u) = head;
+    /* Wrap at the ring-end ADDRESS CONTROL+0x118, as every
+     * native handler computes it; TRIAL07 dereferenced it
+     * (the last slot's command word), so a dequeue at the
+     * ring end would not wrap (section 24). */
+    *(volatile uint32_t *)(CONTROL + 0x14u) =
+        ra_mgr_dequeue_next(rd32(CONTROL + 0x14u),
+                            CONTROL + 0x18u, CONTROL + 0x118u);
     *(volatile uint8_t *)(CONTROL + 0x149u) =
         (uint8_t)(count - 1u);
 }
@@ -937,6 +973,7 @@ int ra_cmd0_impl(void)
     busy = 1;
     sc_track = idx;
     sc_bgm = bgm;
+    sc_wait_frames = 0;
     route_a_diag[D_SC_BEGINS]++;
     route_a_diag[D_SC_TRACK] = (uint32_t)idx;
     *(volatile uint8_t *)(CONTROL + 0x148u) = (uint8_t)bgm;
@@ -957,6 +994,25 @@ int ra_cmd0_impl(void)
     return 1;
 }
 
+/* Convert a short-circuit sequence back to the native one by
+ * queueing the archive read cmd0 skipped.  The cmd1 command
+ * word still encodes stage 0, so the native handler picks the
+ * sequence up next frame.  Returns 1 once the archive read is
+ * queued; 0 while the native queue refuses it (retry). */
+static int sc_escape_to_native(void)
+{
+    unsigned archive =
+        *(volatile uint8_t *)(MGR_TRACK_TABLE + sc_bgm);
+    if (ra_native_archive_load((int)archive, 0x801c0000,
+                               0x30000) == 0)
+        return 0;
+    sc_track = -1;
+    route_a_diag[D_SC_TRACK] = 0xffffffffu;
+    route_a_diag[D_SC_ESCAPES]++;
+    *(volatile uint8_t *)(CONTROL + 0x14au) = 1;
+    return 1;
+}
+
 int ra_cmd1_impl(void)
 {
     unsigned state;
@@ -965,23 +1021,30 @@ int ra_cmd1_impl(void)
     state = *(volatile uint8_t *)(CONTROL + 0x14bu);
     if (pending_track != sc_track) {
         /* Head load failed and fallback cancelled the pending
-         * track: convert back to the native sequence by
-         * queueing the archive read cmd0 skipped.  The cmd1
-         * command word still encodes stage 0, so the native
-         * handler picks the sequence up next frame. */
-        unsigned archive =
-            *(volatile uint8_t *)(MGR_TRACK_TABLE + sc_bgm);
-        if (ra_native_archive_load((int)archive, 0x801c0000,
-                                   0x30000) != 0) {
-            sc_track = -1;
-            route_a_diag[D_SC_TRACK] = 0xffffffffu;
-            route_a_diag[D_SC_ESCAPES]++;
-            *(volatile uint8_t *)(CONTROL + 0x14au) = 1;
-        }
+         * track: convert back to the native sequence. */
+        sc_escape_to_native();
         return 1;
     }
     if (state == 0x83u || !sc_head_ready()) {
         route_a_diag[D_SC_WAITS]++;
+        if (++sc_wait_frames > route_a_diag[D_SC_WAIT_MAX])
+            route_a_diag[D_SC_WAIT_MAX] = sc_wait_frames;
+        if (ra_sc_wait_expired(sc_wait_frames)) {
+            /* Head starved (or fade stuck) past the bound:
+             * abandon the short-circuit rather than block the
+             * manager queue indefinitely -- at boot the first
+             * cue is a target track and title progress waits
+             * behind this sequence (section 24).  Cancel the
+             * prefetch first so the loader stops competing
+             * with the native archive read; an in-flight chunk
+             * settles through the loader's cancelling state. */
+            cookie = ra_native_enter();
+            busy = 1;
+            cancel_pending();
+            busy = 0;
+            if (cookie == 1) ra_native_leave();
+            sc_escape_to_native();
+        }
         return 1; /* retry next frame, command stays queued */
     }
     cookie = ra_native_enter();
@@ -1033,7 +1096,18 @@ int ra_cmd2_impl(void)
     if (!initialized || sc_track < 0) return ra_native_cmd2();
     if (*(volatile uint8_t *)(CONTROL + 0x14au) != 2u) {
         route_a_diag[D_SC_WAITS]++;
-        return 1; /* cmd1 has not completed; retry */
+        if (!ra_sc_wait_expired(++sc_wait_frames))
+            return 1; /* cmd1 has not completed; retry */
+        /* Inconsistent state past the bound: mirror the
+         * native cmd2, which dequeues without starting when
+         * the load state is not 2, rather than wedge the
+         * manager queue (section 24). */
+        route_a_diag[D_SC_ESCAPES]++;
+        *(volatile uint8_t *)(CONTROL + 0x14au) = 0;
+        sc_track = -1;
+        route_a_diag[D_SC_TRACK] = 0xffffffffu;
+        mgr_dequeue();
+        return 1;
     }
     idx = sc_track;
     cookie = ra_native_enter();
@@ -1101,27 +1175,51 @@ int ra_cmd2_impl(void)
  * Instead: hold new chunk issuing, then drive the native CD
  * driver directly (its hooked entry polls the loader with the
  * hold set, then steps the native state machine) until our
- * slot settles and the driver is back in state 2.  The native
- * read then queues ahead of the next chunk; the loader yields
- * while native work is pending, as usual.  Bounded: a chunk is
- * two driver steps, promotion and completion a few more; the
- * bound only guards against a wedged slot, in which case the
- * native -1 behaviour is unchanged. */
+ * slot settles.  The native read then queues ahead of the
+ * next chunk; the loader yields while native work is pending,
+ * as usual.  Bounded: a chunk is two driver steps, promotion
+ * and completion a few more; the bound only guards against a
+ * wedged slot, in which case the native -1 behaviour is
+ * unchanged.
+ *
+ * TRIAL08 narrowing (section 24): TRIAL07 drove until state 2
+ * unconditionally, i.e. also through unrelated native queue
+ * work pending behind our chunk, from an arbitrary main-loop
+ * context, and with no guard against a synchronous read
+ * issued from inside the driver step itself re-entering the
+ * driver.  Now the loop drives only while our slot is active
+ * (plus the one step that returns an empty queue to state 2;
+ * ra_sync_should_drive), and never drives recursively:
+ * sync_active covers nesting through this veneer, in_driver
+ * covers entry from inside the native driver step.  In both
+ * nested cases the hold is still set so the loader stops
+ * issuing, and the native read keeps its original -1/retry
+ * behaviour for that frame. */
 void ra_sync_wait_impl(void)
 {
     unsigned step;
     if (!initialized || busy || !ra_cd_hw_our_slot_active()) return;
+    if (sync_active || in_driver) {
+        /* No hold here: nobody would clear it on the in_driver
+         * path.  The caller's next-frame retry reaches the
+         * veneer from main context and drives then. */
+        route_a_diag[D_SYNC_NESTED]++;
+        return;
+    }
     route_a_diag[D_SYNC_WAITS]++;
     sync_hold = 1;
+    sync_active = 1;
     for (step = 0; step < 64u; step++) {
-        if (!ra_cd_hw_our_slot_active() &&
-            rd32(0x8014fec8u) == 2u)
+        if (!ra_sync_should_drive(ra_cd_hw_our_slot_active(),
+                                  rd32(0x8014fec8u),
+                                  rd32(0x8014fec8u + 4u)))
             break;
         ra_native_cd_driver();
         route_a_diag[D_SYNC_STEPS]++;
     }
-    if (ra_cd_hw_our_slot_active() || rd32(0x8014fec8u) != 2u)
+    if (ra_cd_hw_our_slot_active())
         route_a_diag[D_SYNC_TIMEOUTS]++;
+    sync_active = 0;
     sync_hold = 0;
 }
 
@@ -1148,7 +1246,10 @@ int ra_init_impl(void)
     pending_track = -1;
     pending_owner = -1;
     sc_track = -1;
+    sc_wait_frames = 0;
     sync_hold = 0;
+    sync_active = 0;
+    in_driver = 0;
     route_a_diag[D_SC_TRACK] = 0xffffffffu;
     fade_gain = fade_target = 256;
     fade_step = 0;

@@ -48,6 +48,17 @@ const struct ra_cd_io *ra_cd_hw_io(void);
 void ra_cd_hw_set_file(unsigned file_id);
 /* 1 while a resident chunk is queued or running. */
 int ra_cd_hw_our_slot_active(void);
+/* Recover a resident slot that never settled (loader timeout,
+ * section 24): mark it done (0x8a), drop it from the pending
+ * count and clear the running index if it points at it, so a
+ * wedged resident chunk cannot block the native queue behind
+ * it forever.  Only call between driver steps (main context,
+ * not inside the driver): data execution is synchronous per
+ * step (open/seek/read/close in the BIOS helper), so no
+ * transfer is in flight between steps and the slot will not
+ * be touched again once marked done and un-promoted.
+ * Returns 1 if a slot was recovered. */
+int ra_cd_hw_recover_stuck(void);
 /* Packed queue observation: state | pending<<8 | (running+1)<<16. */
 unsigned ra_cd_hw_queue_state(void);
 /* Diagnostics: 0 issued, 1 queue-full rejects, 2 slot id. */

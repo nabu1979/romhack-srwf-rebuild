@@ -244,7 +244,14 @@ ra_sync_read:
  * before the native driver step, serializes chunk issue/poll
  * with every native CD queue user.  Driving it from the audio
  * tick (interrupt context) raced the queue API's slot
- * allocator and pending-count update.  No arguments. */
+ * allocator and pending-count update.  No arguments.
+ *
+ * TRIAL08: the native step is called as a subroutine (replay
+ * the displaced prologue, jal the body at 0x8005c204, whose
+ * epilogue returns here) so ra_cd_drive_impl /
+ * ra_cd_drive_end_impl bracket the whole step with the
+ * in_driver flag; the sync-read veneer uses it to never drive
+ * the driver recursively from inside a step (section 24). */
 .globl ra_cd_driver
 .ent ra_cd_driver
 ra_cd_driver:
@@ -257,12 +264,17 @@ ra_cd_driver:
  sw $gp,32($sp)
  jal ra_cd_drive_impl
  nop
+ addiu $sp,$sp,-0x78
+ jal 0x8005c204
+ nop
+ addiu $sp,$sp,0x78
+ jal ra_cd_drive_end_impl
+ nop
  lw $gp,32($sp)
  lw $ra,36($sp)
  lw $t0,40($sp)
  nop
  addu $sp,$t0,$zero
- addiu $sp,$sp,-0x78
- j 0x8005c204
+ jr $ra
  nop
 .end ra_cd_driver

@@ -68,6 +68,25 @@ int ra_sc_decide(const struct ra_track_cfg *cfg, unsigned count,
     return -1;
 }
 
+uint32_t ra_mgr_dequeue_next(uint32_t head, uint32_t base,
+                             uint32_t end)
+{
+    head += 4u;
+    return head == end ? base : head;
+}
+
+int ra_sc_wait_expired(unsigned wait_frames)
+{
+    return wait_frames > RA_SC_WAIT_LIMIT;
+}
+
+int ra_sync_should_drive(int slot_active, unsigned driver_state,
+                         unsigned pending)
+{
+    if (slot_active) return 1;
+    return driver_state == 3u && pending == 0u;
+}
+
 uint32_t ra_fnv1a_update(uint32_t h, const uint8_t *data,
                          uint32_t bytes)
 {
