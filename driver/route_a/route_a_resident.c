@@ -442,9 +442,14 @@ static void apply_volume(void)
     route_a_diag[215]++;
     if (!voices_latched) return;
     /* While the hardware sweep runs, manual writes would cancel
-     * it; let it reach zero, then pin silence manually. */
-    if (fade_sweep && fade_gain > 0) return;
-    fade_sweep = 0;
+     * it.  The tick ramp reaching gain 0 must not pin silence
+     * either: on a track change the ticks burst after archive
+     * CD steps, so the manual zero cut the sweep early in audio
+     * time and the old track stopped at full level (TRIAL24
+     * user report).  The sweep owns the pair until stop/start
+     * (io_key_off zeroes, fade_reset/start clear the flag);
+     * for the stop button it simply reaches and holds zero. */
+    if (fade_sweep) return;
     ra_spu_voice_volume(&spu, voices[0], faded(player_vol, master_l), 0);
     ra_spu_voice_volume(&spu, voices[1], 0, faded(player_vol, master_r));
 }
@@ -1286,25 +1291,36 @@ void ra_fade_out_impl(int owner, int vol, int frames)
          * fade accepted, 127 frames, gain 0 before stop, RMS
          * full level then -70dB in one 0.25s window).  The stop
          * button has no archive load, so its tick ramp spread
-         * over audio time and faded audibly.  Sweep shift 15
-         * steps -8 (internal 0..0x7fff) every 16 samples:
-         * from the usual faded level (~0x58xx internal) zero
-         * in about 1.0s.  Shift 16 (about 2.0s) was measured
-         * first (TRIAL19): RMS fell -17 to -32dB over 1.25s
-         * but the manager stop cut the tail before zero, so
-         * the sweep must finish inside the observed
-         * fade-to-stop audio window.  Shift scales with the
-         * frame count.  PSXSPX SPU volume sweep. */
+         * over audio time and faded audibly.
+         *
+         * PS fade derived from disassembly: cmd5 sets
+         * delta=-vol (max -127), frames=vol*1 (max 127) in the
+         * channel context (+0x48/+0x9c); the tick update at
+         * 0x800ffa0c increments elapsed (+0xa0) each 60Hz tick
+         * and sets channel volume offset = delta*elapsed/frames
+         * clamped 0..127 -- linear amplitude 127->0 over
+         * 127 ticks, about 2.12s.
+         *
+         * Sweep match, calibrated by capture: shift 15 step 2
+         * reached -20dB in about 1.0s of audio (TRIAL25 first
+         * build), roughly half the PS curve (-6dB at 1.06s,
+         * -20dB at 1.91s for linear amplitude over 2.12s), so
+         * shift 16 step 2 (half rate) is the match.  The
+         * previous shift 15 step 0 was faster still and the
+         * user heard the stop fade worsen and no switch fade
+         * (TRIAL24).  Duration scales with the starting level,
+         * as the PS frame count scales with vol.  Shift scales
+         * with the frame count. */
         if (voices_latched) {
-            unsigned shift = 15;
+            unsigned shift = 16;
             int f = frames;
             while (f >= 254 && shift < 20) { f >>= 1; shift++; }
             while (f < 127 && shift > 12) { f <<= 1; shift--; }
             fade_sweep = 1;
             ra_spu_voice_volume(&spu, voices[0],
-                                (uint16_t)(0xa000u | (shift << 2)), 0);
+                                (uint16_t)(0xa000u | (shift << 2) | 2u), 0);
             ra_spu_voice_volume(&spu, voices[1], 0,
-                                (uint16_t)(0xa000u | (shift << 2)));
+                                (uint16_t)(0xa000u | (shift << 2) | 2u));
             route_a_diag[216] = shift;
         }
     }
