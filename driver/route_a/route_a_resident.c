@@ -240,8 +240,30 @@ static void sync_source_toggle(void)
     }
     config_seen = 1;
     {
+        /* The manager mono byte is the authoritative toggle
+         * state: cmd12 sets it on every user flip (options
+         * and in-game config) and on config-load sync, while
+         * the config flags word alone is not.  Leaving the
+         * options reloads the flags word from the card (or
+         * defaults when no SYS save exists), resetting bit4
+         * to PS even though the user just selected SS and
+         * the manager byte still holds SS (measured
+         * TRIAL47: flags 0x1d1, manager byte 1, title back
+         * to PS and the option showing PS on re-entry).
+         * Follow the manager byte and write bit4 back to
+         * match, so the selection survives the reload and
+         * applies everywhere from then on (stereo/mono
+         * scope).  Card persistence itself still rides the
+         * existing SYS/DAT save path for bit4. */
         int was_ss = source_toggle.ss_enabled;
-        ra_toggle_set(&source_toggle, ra_ss_from_config_flags(flags));
+        int ss = rd8(MANAGER_MONO_BYTE) != 0;
+        uint32_t want = ss ? (flags & ~0x10u) : (flags | 0x10u);
+        if (want != flags) {
+            *(volatile uint32_t *)CONFIG_FLAGS = want;
+            route_a_diag[D_CONFIG_FLAGS] = want;
+            route_a_diag[234]++;
+        }
+        ra_toggle_set(&source_toggle, ss);
         if (was_ss && !source_toggle.ss_enabled)
             flip_stop_pending = 1;
     }
@@ -256,9 +278,31 @@ static void sync_source_toggle(void)
  * is unchanged.  diag[219] = sound-select entries<<8 |
  * options entries<<16. */
 static int st_active;
+/* Sound-select track index byte (0-based, savestate diff
+ * No.1=0 / No.32=31).  Generation resets it on every entry;
+ * keep the last selection while moving sound-select ->
+ * options -> sound-select, and drop it when the options
+ * are entered from anywhere else (title included, where
+ * resetting is acceptable per user decision).
+ * diag[236] = saved index+1, [237] = restore writes. */
+#define ST_SELECTION 0x80154dbeu
+static int st_saved_selection = -1;
+static int st_restore_frames;
+static int st_inject_step;
+static int st_inject_wait;
 void ra_sound_select_enter_impl(void)
 {
     st_active = 1;
+    if (st_saved_selection > 0) {
+        /* Writing the index byte alone does not redraw the
+         * static track title (TRIAL50: byte=1, display
+         * NO.1), so replay the selection with pad injection:
+         * right,right to the next button, circle once per
+         * saved index, left,left back to play. */
+        st_restore_frames = 1;
+        st_inject_step = 0;
+        st_inject_wait = 120;
+    }
     route_a_diag[219] =
         (((route_a_diag[219] >> 8) + 1u & 0xffu) << 8) |
         (route_a_diag[219] & 0xff0000u);
@@ -266,16 +310,47 @@ void ra_sound_select_enter_impl(void)
 
 void ra_options_enter_impl(void)
 {
+    if (!st_active) {
+        st_saved_selection = -1;
+        route_a_diag[236] = 0;
+    }
     st_active = 0;
     route_a_diag[219] = (route_a_diag[219] & 0xff00u) |
         (((route_a_diag[219] >> 16) + 1u & 0xffu) << 16);
 }
 
-/* Pad input update wrapper target.  Empty since the display
- * re-entry injection was removed; kept so the boot patch
- * set is unchanged. */
+/* Pad input update wrapper target: selection-restore
+ * injection (see ra_sound_select_enter_impl).  Pad words at
+ * 0x80153b58: pressed +2, held +4, repeat +6, mirrored
+ * second pad +18/+20/+22.  Bits: circle 0x0020, right
+ * 0x2000, left 0x8000. */
 void ra_input_inject_impl(void)
 {
+    volatile uint16_t *pad;
+    uint16_t bit;
+    int total;
+    if (!st_restore_frames || !st_active) return;
+    if (st_inject_wait > 0) {
+        st_inject_wait--;
+        return;
+    }
+    total = 2 + st_saved_selection + 2;
+    if (st_inject_step >= total) {
+        st_restore_frames = 0;
+        return;
+    }
+    if (st_inject_step < 2)
+        bit = 0x2000u;
+    else if (st_inject_step < 2 + st_saved_selection)
+        bit = 0x0020u;
+    else
+        bit = 0x8000u;
+    pad = (volatile uint16_t *)0x80153b58u;
+    pad[1] |= bit; pad[2] |= bit; pad[3] |= bit;
+    pad[9] |= bit; pad[10] |= bit; pad[11] |= bit;
+    route_a_diag[237]++;
+    st_inject_step++;
+    st_inject_wait = 12;
 }
 
 static struct sra_player player;
@@ -849,14 +924,6 @@ static int scan_seq_track(void)
 static void begin_pending_stream(int idx, int owner, int mode,
                                  int loops)
 {
-    /* Options-menu BGM gate (see ra_play_impl): the resume /
-     * SEQ-scan / watch follow paths must not stream it either;
-     * the native SEQ is already playing there. */
-    if (idx == 46 && !st_active) {
-        route_a_diag[233]++;
-        watch_active = 0;
-        return;
-    }
     watch_active = 0;
     if (player.playing) stop_stream();
     cancel_pending();
@@ -926,7 +993,12 @@ static void drive_loader(void)
             route_a_diag[D_TICKS] - pending_tick;
         route_a_diag[D_CD_HEAD_FNV] =
             ra_fnv1a((const uint8_t *)RA_CACHE_BASE, 256u);
-        if (pending_track >= 0 && !pending_started) {
+        if (pending_track >= 0 && !pending_started &&
+            !ra_toggle_route_ss(&source_toggle, 1)) {
+            /* Flipped to PS before the head arrived: do not
+             * start; cancel so the loader settles. */
+            cancel_pending();
+        } else if (pending_track >= 0 && !pending_started) {
             if (start_cached(pending_track, pending_owner,
                              ra_cd_loaded_blocks(&cd_loader)) == 0) {
                 pending_started = 1;
@@ -969,16 +1041,24 @@ void ra_cd_drive_impl(void)
         route_a_diag[D_TEXT_CHANGE_DRIVE_AT] =
             route_a_diag[D_CD_DRIVES];
     trace_sample();
+    if (st_active && !st_restore_frames) {
+        st_saved_selection = rd8(ST_SELECTION);
+        route_a_diag[236] = (uint32_t)st_saved_selection + 1u;
+    }
     if (flip_stop_pending) {
         flip_stop_pending = 0;
         if (player.playing) {
+            /* Stop the voices only.  Freeing the ring and
+             * cancelling the loader here (TRIAL46 form) froze
+             * the options-exit title load when the options
+             * BGM itself was streaming (TRIAL47, gate removed):
+             * the in-flight chunk then errored behind the
+             * native synchronous read.  Letting the loader
+             * settle (issue held while native/card work runs)
+             * and keeping the ring until the manager's own
+             * stop/close releases it avoids that path. */
             stop_stream();
-            free_ring();
             route_a_diag[232]++;
-        }
-        if (pending_track >= 0) {
-            cancel_pending();
-            if (!player.playing) free_ring();
         }
     }
     cd_loader.hold_issue = cd_loader.in_flight ||
@@ -1105,16 +1185,15 @@ void ra_play_impl(int owner, int mode, int loops)
     }
     route_a_diag[D_PLAY_IDX] = (uint32_t)idx;
     sync_source_toggle();
-    /* Options-menu BGM (archive 46, manager bgm 50) stays
-     * native: streaming it while the options exit path runs
-     * its card save / title load froze on a black screen
-     * (TRIAL40-43; the loader chunk in flight blocks the
-     * native synchronous read, and stopping it at the config
-     * flip did not recover).  Sound-select and in-game cues
-     * are unaffected.  diag[233] counts gated plays. */
-    if ((idx == 46 && !st_active &&
-         (route_a_diag[233]++, 1)) ||
-        !ra_toggle_route_ss(&source_toggle, idx >= 0) ||
+    /* SS/PS scope matches stereo/mono: once the config is
+     * loaded, every matched cue follows the setting, with no
+     * scene gate (options-menu BGM archive 46 included).
+     * The TRIAL46 archive-46 native gate was removed for
+     * this; the remaining freeze mitigations (pending-loader
+     * cancel on stop/close, in-flight chunk poll during
+     * movie/card, native CD step during sync waits, stream
+     * stop on SS->PS flip) stay in place. */
+    if (!ra_toggle_route_ss(&source_toggle, idx >= 0) ||
         !valid_owner(owner)) {
         if (idx >= 0 &&
             !ra_toggle_route_ss(&source_toggle, 1))
@@ -1377,6 +1456,14 @@ void ra_fade_out_impl(int owner, int vol, int frames)
         }
         busy = 0;
         if (cookie == 1) ra_native_leave();
+        /* The native SEQ of the same cue is still loaded
+         * under the stream; when the stream stops instantly
+         * it becomes audible at full volume until the fade
+         * counter catches up (previous track bleeding into
+         * the switch).  Zero the native owner volume here;
+         * the next Play's volume command restores it. */
+        ra_native_volume(owner, 0, 0);
+        route_a_diag[235]++;
     }
     ra_native_crescendo(owner, vol, frames);
 }
