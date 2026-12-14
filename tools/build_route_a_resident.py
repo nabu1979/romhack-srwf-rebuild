@@ -116,9 +116,9 @@ def main():
                         "Play before the config struct exists")
     p.add_argument("--ring-blocks", type=int, default=2048)
     p.add_argument("--slot-blocks", type=int, default=512)
-    p.add_argument("--head-slots", type=int, default=12,
+    p.add_argument("--head-slots", type=int, default=16,
                    help="slot pairs resident before playback starts")
-    p.add_argument("--chunk-slots", type=int, default=2,
+    p.add_argument("--chunk-slots", type=int, default=8,
                    help="slot pairs per CD queue request")
     a = p.parse_args()
     if a.out.exists() or "private" not in a.out.parts:

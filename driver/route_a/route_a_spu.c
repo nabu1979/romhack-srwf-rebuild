@@ -50,11 +50,15 @@ void ra_spu_voice_setup(struct ra_spu *s, unsigned voice, uint32_t ring_addr,
     v[1] = vol_right;
     v[2] = pitch;
     v[3] = (uint16_t)(ring_addr >> 3);
-    /* Instant attack, maximum sustain (starting point from the
-     * existing backend test values; release is bypassed by zeroing
-     * volume before key-off in the adapter). */
+    /* Instant attack, maximum sustain, fastest release.
+     * ADSR2 release shift is bits 4-0: the old 0x001f was the
+     * SLOWEST release, so after key-off (volume zeroed) the
+     * envelope stayed up and any later volume write for the
+     * pending cue resurrected the freed ring as a 1.3s repeat
+     * behind the next screen, persisting over SS/PS flips
+     * (TRIAL52 user report, reproduced in capture). */
     v[4] = 0x00ffu; /* ADSR1 */
-    v[5] = 0x001fu; /* ADSR2 */
+    v[5] = 0x0000u; /* ADSR2: release shift 0 */
     v[7] = (uint16_t)(ring_addr >> 3); /* repeat = ring start */
 }
 

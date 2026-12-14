@@ -173,6 +173,7 @@ volatile uint32_t route_a_diag[256];
 #define RA_TRACE_BASE 100u
 #define RA_TRACE_MAX 22u
 static void trace_sample(void);
+static void service_refill(int from_tick);
 
 /* Global original/SS toggle: 1 = SS stream for target cues,
  * 0 = everything native (PS).  Non-static so an emulator memory
@@ -574,6 +575,15 @@ static void apply_volume(void)
                         ((uint32_t)voices[1] << 16);
     route_a_diag[215]++;
     if (!voices_latched) return;
+    if (!player.playing || player.paused) {
+        /* Volume commands for a pending cue must not resurrect
+         * the stopped stream voices (see ADSR2 note in
+         * route_a_spu.c); master is already recorded above and
+         * applies at key-on. */
+        ra_spu_voice_volume(&spu, voices[0], 0, 0);
+        ra_spu_voice_volume(&spu, voices[1], 0, 0);
+        return;
+    }
     ra_spu_voice_volume(&spu, voices[0], scaled(player_vol, master_l), 0);
     ra_spu_voice_volume(&spu, voices[1], 0, scaled(player_vol, master_r));
 }
@@ -1098,8 +1108,7 @@ void ra_cd_drive_impl(void)
     }
     cd_loader.hold_issue = cd_loader.in_flight ||
                            io_depth > 0 || card_held ||
-                           cd_idle_drives <
-                               (cd_transition_hold ? 30 : 8);
+                           cd_idle_drives < 30;
     drive_loader();
     cd_loader.hold_issue = 0;
     busy = 0;
@@ -1122,6 +1131,7 @@ void ra_sync_wait_impl(void)
         return;
     if (ra_cd_hw_queue_idle_now()) return;
     route_a_diag[D_SYNC_WAITS]++;
+    route_a_diag[241]++;
     /* Spinning alone deadlocks: the CD driver step that would
      * complete our chunk runs in the main frame loop, which is
      * blocked inside this synchronous read (options exit to
@@ -1144,6 +1154,21 @@ void ra_sync_wait_impl(void)
     last_step_tick = start_tick - 1u;
     for (spin = 0; spin < 4000000u; spin++) {
         uint32_t tick;
+        /* The audio tick is a main-loop callback and does not
+         * run while this spin blocks the main thread, so ring
+         * refill starved for the whole generation load and the
+         * 1.3s ring repeated audibly (TRIAL52 user report:
+         * repeat behind the options screen, persisting over
+         * SS/PS flips because the flip stop also needs the
+         * tick/CD drive).  Poll the SPU IRQ flag and refill
+         * here; the flag latches at each slot boundary
+         * regardless of tick supply.  diag[240] counts slots
+         * refilled from this path. */
+        if (!busy) {
+            busy = 1;
+            service_refill(0);
+            busy = 0;
+        }
         if (ra_cd_hw_queue_idle_now()) {
             cd_idle_drives = 0;
             return;
@@ -1759,6 +1784,15 @@ void ra_tick_impl(void)
         busy = 0;
         if (cookie == 1) ra_native_leave();
     }
+    service_refill(1);
+}
+
+/* Ring refill service, shared by the audio tick and the
+ * synchronous-read wait spin (see ra_sync_wait_impl).  With
+ * from_tick=0 only the IRQ-flag path runs: the tick scheduler
+ * does not advance while the main thread spins. */
+static void service_refill(int from_tick)
+{
     if (!player.playing || player.paused || !voices_latched || !ring_addr)
         return;
     {
@@ -1781,9 +1815,12 @@ void ra_tick_impl(void)
             route_a_diag[D_LSAX_CHANGES]++;
         }
         route_a_diag[D_LSAX_RAW] = lsax;
-        est_slots = ra_tick_sched_update(&tick_sched);
-        route_a_diag[D_SCHED_TICKS] = tick_sched.ticks;
-        route_a_diag[D_SCHED_SLOTS] = tick_sched.slots_done;
+        est_slots = 0;
+        if (from_tick) {
+            est_slots = ra_tick_sched_update(&tick_sched);
+            route_a_diag[D_SCHED_TICKS] = tick_sched.ticks;
+            route_a_diag[D_SCHED_SLOTS] = tick_sched.slots_done;
+        }
         if (!irq_dead && irq_armed && ra_spu_irq_pending(&spu)) {
             /* Playhead entered irq_next_slot: the previous slot
              * is complete.  Acknowledge and re-arm at the
@@ -1797,7 +1834,7 @@ void ra_tick_impl(void)
             irq_next_slot = (irq_next_slot + 1u) % nslots;
             irq_arm_next();
         }
-        if (!irq_dead && irq_hits_track == 0 &&
+        if (from_tick && !irq_dead && irq_hits_track == 0 &&
             tick_sched.slots_done > refilled_slots + pending_refills + 2u) {
             /* Watchdog: the tick estimate is more than two slots
              * ahead of IRQ-driven refills, so the IRQ flag path
@@ -1811,7 +1848,7 @@ void ra_tick_impl(void)
             irq_disarm();
             pending_refills += tick_sched.slots_done -
                                (refilled_slots + pending_refills);
-        } else if (irq_dead) {
+        } else if (irq_dead && from_tick) {
             pending_refills += est_slots;
         }
         if (pending_refills >= nslots) {
@@ -1824,6 +1861,7 @@ void ra_tick_impl(void)
             if (rc != SRA_OK) { pending_refills = 0; break; }
             pending_refills--;
             refilled_slots++;
+            if (!from_tick) route_a_diag[240]++;
         }
         route_a_diag[D_IRQ_PENDING] = pending_refills;
         route_a_diag[D_UNDERRUNS] = player.underruns;
