@@ -179,6 +179,89 @@ ra_native_enter:
 
 RA_NATIVE ra_native_cd_queue, 0x8005a828
 RA_NATIVE ra_native_cd_slot_done, 0x8005c520
+/* BGM manager command enqueue (one command word in $a0). */
+RA_NATIVE ra_native_enqueue, 0x80056b0c
+
+/* Sound-select / options generation entry hooks: jump hooks
+ * displace the prologue addiu; the veneer records which screen
+ * is being generated (SELECT toggle is live only in the sound
+ * select), replays the addiu and continues at entry+4.  Args
+ * are preserved; generation return values are untouched. */
+.macro RA_SCREEN_ENTER name, impl, framesize, resume
+.globl \name
+.ent \name
+\name:
+ addu $t0,$sp,$zero
+ addiu $sp,$sp,-48
+ addiu $t1,$zero,-8
+ and $sp,$sp,$t1
+ sw $t0,40($sp)
+ sw $ra,36($sp)
+ sw $gp,32($sp)
+ sw $a0,16($sp)
+ sw $a1,20($sp)
+ sw $a2,24($sp)
+ sw $a3,28($sp)
+ jal \impl
+ nop
+ lw $a0,16($sp)
+ lw $a1,20($sp)
+ lw $a2,24($sp)
+ lw $a3,28($sp)
+ lw $gp,32($sp)
+ lw $ra,36($sp)
+ lw $t0,40($sp)
+ nop
+ addu $sp,$t0,$zero
+ addiu $sp,$sp,-\framesize
+ j \resume
+ nop
+.end \name
+.endm
+
+RA_SCREEN_ENTER ra_sound_select_enter, ra_sound_select_enter_impl, 32, 0x800ba708
+RA_SCREEN_ENTER ra_options_enter, ra_options_enter_impl, 72, 0x800b9710
+
+/* Pad input update wrapper: jump hook at 0x800560c0 displaces
+ * addiu $sp,$sp,-24.  Call the native body as a subroutine,
+ * then run the SELECT-toggle screen re-entry injection so
+ * the injected pressed bits are seen by the menu VM in the
+ * same frame (injecting from the CD driver entry was
+ * overwritten by the next input update, TRIAL30). */
+.globl ra_input_update
+.ent ra_input_update
+ra_input_update:
+ addu $t0,$sp,$zero
+ addiu $sp,$sp,-48
+ addiu $t1,$zero,-8
+ and $sp,$sp,$t1
+ sw $t0,40($sp)
+ sw $ra,36($sp)
+ sw $gp,32($sp)
+ sw $a0,16($sp)
+ sw $a1,20($sp)
+ sw $a2,24($sp)
+ sw $a3,28($sp)
+ jal 1f
+ nop
+ jal ra_input_inject_impl
+ nop
+ lw $a0,16($sp)
+ lw $a1,20($sp)
+ lw $a2,24($sp)
+ lw $a3,28($sp)
+ lw $gp,32($sp)
+ lw $ra,36($sp)
+ lw $t0,40($sp)
+ nop
+ addu $sp,$t0,$zero
+ jr $ra
+ nop
+1:
+ addiu $sp,$sp,-24
+ j 0x800560c4
+ nop
+.end ra_input_update
 
 /* Sync-read wait hook (PoC-B): jump hook at 0x8005a6ac displaces
  * addiu $sp,$sp,-0x28.  The native synchronous read returns -1

@@ -86,6 +86,15 @@ HOOKS = [
     # stereo, so selecting SS (bit4=0, formerly mono) does not
     # mono-ize native playback.  Same change as the strings.
     (0x8010650c, 0x24020001, 0x24020000, "word"),
+    # Sound-select SELECT toggle: generation-entry jump hooks
+    # (addiu $sp,$sp,-32 at the sound select 0x800ba704,
+    # addiu $sp,$sp,-72 at the options 0x800b970c); veneers
+    # record the screen, replay the addiu, continue at +4.
+    (0x800ba704, 0x27bdffe0, "ra_sound_select_enter", "jump"),
+    (0x800b970c, 0x27bdffb8, "ra_options_enter", "jump"),
+    # Pad input update wrapper (addiu $sp,$sp,-24 at
+    # 0x800560c0) for the SELECT-toggle re-entry injection.
+    (0x800560c0, 0x27bdffe8, "ra_input_update", "jump"),
 ]
 EXE_SHA = "94eda13d943f476e7c547571579f3f52b5b6df6177ad0f38621b54f4e03782fc"
 

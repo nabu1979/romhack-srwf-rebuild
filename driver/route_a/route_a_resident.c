@@ -32,13 +32,17 @@
  * 1=PS/original); the game initializes bit4=1, so boot is PS
  * until the user selects SS in the options.  It is consulted
  * only at Play: PS passes even matched target cues to native
- * Play, and flipping it while a stream plays does not stop or
- * restart that track; the next Play decides.  There is no
- * sound-test audition override: the effective source is the
- * global setting only, so auditioning means flipping the
- * option and re-entering the sound select.  RA_SS_DEFAULT is
- * only the pre-sync initial value (default PS); the config
- * word wins from the first sync on.
+ * Play.  There is no sound-test audition override: the
+ * effective source is the global setting only.  In the sound
+ * select, SELECT flips that same global setting (config bit4
+ * plus the cmd12 manager update, exactly like the options
+ * item) and re-requests the currently playing track from the
+ * start in the new source (cmd5 fade-out -> cmd0/1/2/3, the
+ * native selection sequence); the options value drawn behind
+ * the sound-select overlay shows the new mode.  When nothing
+ * is playing the flip applies from the next Play.
+ * RA_SS_DEFAULT is only the pre-sync initial value (default
+ * PS); the config word wins from the first sync on.
  */
 #include <stdint.h>
 #include "srwf_route_a.h"
@@ -72,6 +76,7 @@ extern int ra_native_spu_free(int);
 extern int ra_native_movie(int, int);
 extern int ra_native_save(void);
 extern int ra_native_directory(int, int);
+extern void ra_native_enqueue(int);
 
 #define SEQ_BASE 0x801a0000u
 #define SEQ_CTX_TABLE 0x8015b0f8u
@@ -229,6 +234,171 @@ static void sync_source_toggle(void)
     ra_toggle_set(&source_toggle, ra_ss_from_config_flags(flags));
     route_a_ss_enabled = source_toggle.ss_enabled ? 1u : 0u;
     sync_toggle_diag();
+}
+
+/* Sound-select SELECT toggle.  Screen state comes from the
+ * generation-entry hooks (sound select 0x800ba704 sets,
+ * options 0x800b970c clears; both run once per screen entry,
+ * the sound select resets its transport cursor there).
+ * Pad pressed-edge word 0x80153b5a, SELECT = 0x0100 (held
+ * word +2, measured in the sound select with SELECT held:
+ * held/prev 0x0100, edge 0).  SELECT has no native use in
+ * this screen (held SELECT changed nothing on screen).
+ * diag[219] = st_active | sound-select entries<<8 |
+ * options entries<<16, diag[220] = flips, diag[221] =
+ * restarts | last bgm<<8 | queue-short skips<<16,
+ * diag[222] = last pressed word seen while active. */
+#define PAD_PRESSED 0x80153b5au
+#define PAD_SELECT 0x0100u
+#define PAD_CIRCLE 0x0020u
+#define PAD_CROSS 0x0040u
+static int st_active;
+static int st_inject_stage;
+static int st_inject_count;
+static int st_inject_tries;
+static int st_enter_count;
+static int st_enter_at_flip;
+
+void ra_sound_select_enter_impl(void)
+{
+    st_active = 1;
+    st_enter_count++;
+    route_a_diag[219] = 1u |
+        (((route_a_diag[219] >> 8) + 1u & 0xffu) << 8) |
+        (route_a_diag[219] & 0xff0000u);
+}
+
+void ra_options_enter_impl(void)
+{
+    st_active = 0;
+    route_a_diag[219] = (route_a_diag[219] & 0xff00u) |
+        (((route_a_diag[219] >> 16) + 1u & 0xffu) << 16);
+}
+
+/* Flip the global source exactly like the options item
+ * (script handler 0x800b8cd0: enqueue cmd12 with the mono
+ * argument for SS / stereo for PS, then flip config bit4),
+ * then, if a track is playing, re-request it from the start
+ * with the native selection sequence (cmd5 fade-out, cmd0
+ * bgm, cmd1, cmd2, cmd3 volume -- the words the sound-test
+ * play handler at 0x800e7c64 enqueues).  Runs in main
+ * context at the CD driver entry, like every other manager
+ * queue user. */
+static void st_select_flip(void)
+{
+    uint32_t flags = rd32(CONFIG_FLAGS);
+    unsigned queued = rd8(CONTROL + 0x149u);
+    int playing = rd8(CONTROL + 0x14bu) == 0x81u;
+    unsigned bgm = rd8(CONTROL + 0x148u);
+    if (playing && 63u - queued < 6u) {
+        route_a_diag[221] += 0x10000u; /* no room: flip only */
+        playing = 0;
+    }
+    /* No cmd12: its only effects are the manager mono byte
+     * and the patched-out mono setter, and queueing it ahead
+     * of the restart sequence left the SS->PS switch with
+     * dead menu input (TRIAL34/35/37).  Config bit4 alone
+     * drives the display index and sync_source_toggle. */
+    *(volatile uint32_t *)CONFIG_FLAGS = flags ^ 0x10u;
+    config_seen = 1;
+    sync_source_toggle();
+    route_a_diag[220]++;
+    /* The options value behind the overlay is drawn once at
+     * generation time (TRIAL26: flip+restart worked, display
+     * stayed PS; TRIAL27: calling the generation functions
+     * directly erased all text, since text rendering is done
+     * by the script VM after generation; TRIAL28/29: direct
+     * glyph draw into the text image did not reach the
+     * screen).  Re-enter the sound select through the native
+     * input path instead: inject cross (exit to options,
+     * which redraws the value) then circle (re-enter, cursor
+     * stays on the sound-select item).  The restart sequence
+     * below is already queued, so playback is unaffected
+     * apart from the screen flicker. */
+    st_inject_stage = 3;
+    st_inject_count = 0;
+    st_inject_tries = 0;
+    st_enter_at_flip = st_enter_count;
+    st_active = 0;
+    if (!playing) return;
+    ra_native_enqueue(0x0501007f);
+    ra_native_enqueue((int)(bgm << 16));
+    ra_native_enqueue(0x01000000);
+    ra_native_enqueue(0x02000000);
+    ra_native_enqueue(0x03005858);
+    route_a_diag[221] = (route_a_diag[221] & 0xff0000u) |
+                        (bgm << 8) |
+                        ((route_a_diag[221] + 1u) & 0xffu);
+}
+
+static void st_poll_select(void)
+{
+    uint16_t pressed;
+    if (st_inject_stage) return;
+    if (!st_active) return;
+    pressed = rd16(PAD_PRESSED);
+    if (pressed) route_a_diag[222] = pressed;
+    if (pressed & PAD_SELECT) st_select_flip();
+}
+
+/* Called from the pad input update wrapper after the native
+ * update, once per frame.  Stage 1 injects cross once to
+ * exit to options (which redraws the value), waits 90
+ * frames, stage 2 injects circle every 30 frames until the
+ * sound-select generation hook reports re-entry.  A single
+ * circle 15 or 60 frames after cross was ignored
+ * (TRIAL32/33); repeating until re-entry worked for
+ * PS->SS, but SS->PS exit did not call the options
+ * generation hook, so completion is judged by the
+ * sound-select entry count, not st_active (TRIAL34). */
+void ra_input_inject_impl(void)
+{
+    volatile uint16_t *pad;
+    uint16_t bit;
+    if (!st_inject_stage) return;
+    if (st_enter_count != st_enter_at_flip) {
+        st_inject_stage = 0;
+        return;
+    }
+    if (st_inject_stage == 3) {
+        /* Wait 360 frames for the restarted track load to
+         * settle: injecting cross during the SS->PS native
+         * load removed the overlay without regenerating
+         * options, leaving the old value on screen and
+         * circle unaccepted (TRIAL35).  A queue-empty
+         * condition never held during SS streaming
+         * (TRIAL36), so this is a fixed delay. */
+        if (++st_inject_count >= 360) {
+            st_inject_stage = 1;
+            st_inject_count = 2;
+            st_inject_tries = 0;
+        }
+        return;
+    }
+    if (--st_inject_count > 0) return;
+    if (st_inject_stage == 1 && st_inject_tries >= 1) {
+        st_inject_stage = 2;
+        st_inject_tries = 0;
+        st_inject_count = 30;
+        return;
+    }
+    if (++st_inject_tries > 40) {
+        st_inject_stage = 0;
+        route_a_diag[224] |= 0x100u;
+        return;
+    }
+    pad = (volatile uint16_t *)(PAD_PRESSED - 2u);
+    bit = (uint16_t)(st_inject_stage == 1 ?
+                     PAD_CROSS : PAD_CIRCLE);
+    /* pressed +2, held +4, repeat +6, and the mirrored
+     * second pad at +18/+20/+22 (TRIAL31 pressed-only
+     * injection was not seen by the menu VM). */
+    pad[1] |= bit; pad[2] |= bit; pad[3] |= bit;
+    pad[9] |= bit; pad[10] |= bit; pad[11] |= bit;
+    route_a_diag[223]++;
+    route_a_diag[224] = st_inject_tries |
+                        ((uint32_t)st_inject_stage << 8);
+    st_inject_count = st_inject_stage == 1 ? 90 : 30;
 }
 
 static struct sra_player player;
@@ -941,6 +1111,7 @@ void ra_cd_drive_impl(void)
         route_a_diag[D_TEXT_CHANGE_DRIVE_AT] =
             route_a_diag[D_CD_DRIVES];
     trace_sample();
+    st_poll_select();
     cd_loader.hold_issue = cd_loader.in_flight;
     drive_loader();
     cd_loader.hold_issue = 0;
