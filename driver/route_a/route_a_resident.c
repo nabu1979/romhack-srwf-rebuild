@@ -38,9 +38,12 @@
  * plus the cmd12 manager update, exactly like the options
  * item) and re-requests the currently playing track from the
  * start in the new source (cmd5 fade-out -> cmd0/1/2/3, the
- * native selection sequence); the options value drawn behind
- * the sound-select overlay shows the new mode.  When nothing
- * is playing the flip applies from the next Play.
+ * native selection sequence).  The value drawn behind the
+ * sound-select overlay is static generation-time text and is
+ * not redrawn in-screen (re-entry cost ~6 s, rejected); the
+ * options screen shows the new mode after leaving the sound
+ * select.  When nothing is playing the flip applies from
+ * the next Play.
  * RA_SS_DEFAULT is only the pre-sync initial value (default
  * PS); the config word wins from the first sync on.
  */
@@ -250,14 +253,13 @@ static void sync_source_toggle(void)
  * diag[222] = last pressed word seen while active. */
 #define PAD_PRESSED 0x80153b5au
 #define PAD_SELECT 0x0100u
-#define PAD_CIRCLE 0x0020u
-#define PAD_CROSS 0x0040u
 static int st_active;
-static int st_inject_stage;
-static int st_inject_count;
-static int st_inject_tries;
 static int st_enter_count;
-static int st_enter_at_flip;
+/* SELECT restart timing (diag[225..228]): flip tick, Play
+ * tick, audible-start tick (SS head key-on / native Play),
+ * and direction (1 = to SS, 0 = to PS).  Ticks are the
+ * 60 Hz audio tick counter D_TICKS. */
+static int st_flip_pending;
 
 void ra_sound_select_enter_impl(void)
 {
@@ -303,23 +305,11 @@ static void st_select_flip(void)
     config_seen = 1;
     sync_source_toggle();
     route_a_diag[220]++;
-    /* The options value behind the overlay is drawn once at
-     * generation time (TRIAL26: flip+restart worked, display
-     * stayed PS; TRIAL27: calling the generation functions
-     * directly erased all text, since text rendering is done
-     * by the script VM after generation; TRIAL28/29: direct
-     * glyph draw into the text image did not reach the
-     * screen).  Re-enter the sound select through the native
-     * input path instead: inject cross (exit to options,
-     * which redraws the value) then circle (re-enter, cursor
-     * stays on the sound-select item).  The restart sequence
-     * below is already queued, so playback is unaffected
-     * apart from the screen flicker. */
-    st_inject_stage = 3;
-    st_inject_count = 0;
-    st_inject_tries = 0;
-    st_enter_at_flip = st_enter_count;
-    st_active = 0;
+    route_a_diag[225] = route_a_diag[D_TICKS];
+    route_a_diag[226] = 0;
+    route_a_diag[227] = 0;
+    route_a_diag[228] = route_a_ss_enabled ? 1u : 0u;
+    st_flip_pending = playing;
     if (!playing) return;
     ra_native_enqueue(0x0501007f);
     ra_native_enqueue((int)(bgm << 16));
@@ -334,71 +324,19 @@ static void st_select_flip(void)
 static void st_poll_select(void)
 {
     uint16_t pressed;
-    if (st_inject_stage) return;
     if (!st_active) return;
     pressed = rd16(PAD_PRESSED);
     if (pressed) route_a_diag[222] = pressed;
     if (pressed & PAD_SELECT) st_select_flip();
 }
 
-/* Called from the pad input update wrapper after the native
- * update, once per frame.  Stage 1 injects cross once to
- * exit to options (which redraws the value), waits 90
- * frames, stage 2 injects circle every 30 frames until the
- * sound-select generation hook reports re-entry.  A single
- * circle 15 or 60 frames after cross was ignored
- * (TRIAL32/33); repeating until re-entry worked for
- * PS->SS, but SS->PS exit did not call the options
- * generation hook, so completion is judged by the
- * sound-select entry count, not st_active (TRIAL34). */
+/* Pad input update wrapper target.  The display re-entry
+ * injection that lived here was removed: the ~6 s wait and
+ * flicker were rejected, and the options value is redrawn
+ * naturally when the sound select is left.  The wrapper
+ * hook itself is kept so the boot patch set is unchanged. */
 void ra_input_inject_impl(void)
 {
-    volatile uint16_t *pad;
-    uint16_t bit;
-    if (!st_inject_stage) return;
-    if (st_enter_count != st_enter_at_flip) {
-        st_inject_stage = 0;
-        return;
-    }
-    if (st_inject_stage == 3) {
-        /* Wait 360 frames for the restarted track load to
-         * settle: injecting cross during the SS->PS native
-         * load removed the overlay without regenerating
-         * options, leaving the old value on screen and
-         * circle unaccepted (TRIAL35).  A queue-empty
-         * condition never held during SS streaming
-         * (TRIAL36), so this is a fixed delay. */
-        if (++st_inject_count >= 360) {
-            st_inject_stage = 1;
-            st_inject_count = 2;
-            st_inject_tries = 0;
-        }
-        return;
-    }
-    if (--st_inject_count > 0) return;
-    if (st_inject_stage == 1 && st_inject_tries >= 1) {
-        st_inject_stage = 2;
-        st_inject_tries = 0;
-        st_inject_count = 30;
-        return;
-    }
-    if (++st_inject_tries > 40) {
-        st_inject_stage = 0;
-        route_a_diag[224] |= 0x100u;
-        return;
-    }
-    pad = (volatile uint16_t *)(PAD_PRESSED - 2u);
-    bit = (uint16_t)(st_inject_stage == 1 ?
-                     PAD_CROSS : PAD_CIRCLE);
-    /* pressed +2, held +4, repeat +6, and the mirrored
-     * second pad at +18/+20/+22 (TRIAL31 pressed-only
-     * injection was not seen by the menu VM). */
-    pad[1] |= bit; pad[2] |= bit; pad[3] |= bit;
-    pad[9] |= bit; pad[10] |= bit; pad[11] |= bit;
-    route_a_diag[223]++;
-    route_a_diag[224] = st_inject_tries |
-                        ((uint32_t)st_inject_stage << 8);
-    st_inject_count = st_inject_stage == 1 ? 90 : 30;
 }
 
 static struct sra_player player;
@@ -1072,6 +1010,10 @@ static void drive_loader(void)
             if (start_cached(pending_track, pending_owner,
                              ra_cd_loaded_blocks(&cd_loader)) == 0) {
                 pending_started = 1;
+                if (st_flip_pending) {
+                    route_a_diag[227] = route_a_diag[D_TICKS];
+                    st_flip_pending = 0;
+                }
             } else {
                 route_a_diag[D_CD_ERRORS]++;
                 route_a_diag[D_CD_START_FAILS]++;
@@ -1205,6 +1147,8 @@ void ra_play_impl(int owner, int mode, int loops)
     uint32_t word0 = rd32(SEQ_BASE);
     uint32_t buf_size = 0, buf_hash = 0;
     route_a_diag[D_PLAYS]++;
+    if (st_flip_pending && !route_a_diag[226])
+        route_a_diag[226] = route_a_diag[D_TICKS];
     if (route_a_diag[D_PLAYS] == 1)
         sample_text_word(D_TEXT_WORD_PLAY);
     sample_text_word(D_TEXT_WORD_PLAY_LAST);
@@ -1262,6 +1206,10 @@ void ra_play_impl(int owner, int mode, int loops)
         busy = 0;
         if (cookie == 1) ra_native_leave();
         route_a_diag[D_NATIVE_PLAYS]++;
+        if (st_flip_pending) {
+            route_a_diag[227] = route_a_diag[D_TICKS];
+            st_flip_pending = 0;
+        }
         ra_native_play(owner, mode, loops);
         return;
     }
