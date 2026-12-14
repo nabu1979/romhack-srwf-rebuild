@@ -36,12 +36,24 @@ static int hw_native_busy(void *ctx)
     return !ra_cd_hw_queue_idle(rd32(CD_HEADER), rd32(CD_HEADER + 4u));
 }
 
+static int hw_poll(void *ctx);
+
+int ra_cd_hw_queue_idle_now(void)
+{
+    return ra_cd_hw_queue_idle(rd32(CD_HEADER), rd32(CD_HEADER + 4u));
+}
+
 static int hw_issue(void *ctx, uint32_t sector_offset, uint32_t sectors,
                     uint8_t *dst)
 {
     int slot;
     (void)ctx;
     if (hw_native_busy(0)) return -1;
+    /* Never queue a second resident chunk while the previous
+     * one is still in the native queue (e.g. after a loader
+     * error/retry): its DMA would land in the cache under the
+     * new load and the slot tracking would lose it. */
+    if (our_slot >= 0 && !hw_poll(0)) return -1;
     slot = ra_native_cd_queue((int)current_file_id,
                               (int)(sector_offset * 2048u), dst,
                               (int)(sectors * 2048u));

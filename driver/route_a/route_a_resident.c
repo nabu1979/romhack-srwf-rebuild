@@ -201,6 +201,24 @@ static int config_seen;
  * cancels the loader so neither competes with the following
  * native load / card save.  diag[232] counts these stops. */
 static int flip_stop_pending;
+/* Loader issue arbitration against native screen generation
+ * (TRIAL51 user report, reproduced locally TRIAL52): issuing a
+ * chunk in a momentary queue-idle gap during generation lets
+ * the chunk occupy the queue while the native code issues its
+ * next load; synchronous reads then return -1 and callers that
+ * ignore the result drop the load (options background garbage
+ * / black screen, input dead in the user environment), and a
+ * fast options exit froze on a black title with the queue in
+ * state 3 / pending 0.  The loader therefore only issues after
+ * the queue has been continuously idle for a gap of CD drives:
+ * a short gap normally, and a long gap while a screen
+ * transition may still be loading (set at options/sound-select
+ * generation entry, at every stream Play registration, and at
+ * every cmd5 immediate stop).  diag[238] counts transition
+ * holds released, [239] the idle-drive count at the last
+ * chunk issue gate sample. */
+static int cd_idle_drives;
+static int cd_transition_hold;
 /* Manager mono byte (cmd12 state, display index in the in-game
  * config) and the SEQ driver mono flag it drives through the
  * setters at 0x8010650c/0x8010651c.  The boot patch makes the
@@ -293,6 +311,8 @@ static int st_inject_wait;
 void ra_sound_select_enter_impl(void)
 {
     st_active = 1;
+    cd_transition_hold = 1;
+    cd_idle_drives = 0;
     if (st_saved_selection > 0) {
         /* Writing the index byte alone does not redraw the
          * static track title (TRIAL50: byte=1, display
@@ -310,6 +330,8 @@ void ra_sound_select_enter_impl(void)
 
 void ra_options_enter_impl(void)
 {
+    cd_transition_hold = 1;
+    cd_idle_drives = 0;
     if (!st_active) {
         st_saved_selection = -1;
         route_a_diag[236] = 0;
@@ -935,6 +957,8 @@ static void begin_pending_stream(int idx, int owner, int mode,
     pending_retries = 0;
     user_paused = 0;
     loader_wanted = 1;
+    cd_transition_hold = 1;
+    cd_idle_drives = 0;
     route_a_diag[D_CD_PENDING_TRACK] = (uint32_t)idx;
 }
 
@@ -1061,8 +1085,21 @@ void ra_cd_drive_impl(void)
             route_a_diag[232]++;
         }
     }
+    if (ra_cd_hw_queue_idle_now()) {
+        if (cd_idle_drives < 100000) cd_idle_drives++;
+    } else {
+        cd_idle_drives = 0;
+    }
+    route_a_diag[239] = (uint32_t)cd_idle_drives;
+    if (cd_transition_hold && cd_idle_drives >= 30) {
+        /* Generation loads have settled: resume normal gaps. */
+        cd_transition_hold = 0;
+        route_a_diag[238]++;
+    }
     cd_loader.hold_issue = cd_loader.in_flight ||
-                           io_depth > 0 || card_held;
+                           io_depth > 0 || card_held ||
+                           cd_idle_drives <
+                               (cd_transition_hold ? 30 : 8);
     drive_loader();
     cd_loader.hold_issue = 0;
     busy = 0;
@@ -1076,7 +1113,14 @@ void ra_cd_drive_impl(void)
 void ra_sync_wait_impl(void)
 {
     unsigned spin;
-    if (!initialized || busy || !ra_cd_hw_our_slot_active()) return;
+    uint32_t start_tick, last_step_tick;
+    if (!initialized || busy) return;
+    if (!ra_cd_hw_our_slot_active() &&
+        cd_loader.state != RA_CD_HEADER &&
+        cd_loader.state != RA_CD_LOADING &&
+        cd_loader.state != RA_CD_CANCELLING)
+        return;
+    if (ra_cd_hw_queue_idle_now()) return;
     route_a_diag[D_SYNC_WAITS]++;
     /* Spinning alone deadlocks: the CD driver step that would
      * complete our chunk runs in the main frame loop, which is
@@ -1085,16 +1129,37 @@ void ra_sync_wait_impl(void)
      * request pending behind it, TRIAL40/41).  Advance the
      * native driver ourselves, polling the loader with issue
      * held so no new chunk is queued ahead of the native
-     * read.  diag[231] counts driver steps taken here. */
-    for (spin = 0; spin < 100000u; spin++) {
-        if (!ra_cd_hw_our_slot_active()) return;
-        ra_native_cd_driver_step();
-        route_a_diag[231]++;
-        busy = 1;
-        cd_loader.hold_issue = 1;
-        drive_loader();
-        cd_loader.hold_issue = 0;
-        busy = 0;
+     * read.  Wait for the queue to be fully idle, not just for
+     * our slot to finish: the native synchronous read returns
+     * -1 unless the driver is back in state 2 with nothing
+     * pending, and callers that ignore the result drop the
+     * load (TRIAL51 options background corruption, reproduced
+     * TRIAL52; the old wait returned on slot completion while
+     * the queue was still busy).  Step the driver at most once
+     * per audio tick instead of every spin iteration: the old
+     * form stepped it thousands of times per wait, far outside
+     * its frame-callback contract.  diag[231] counts driver
+     * steps taken here. */
+    start_tick = route_a_diag[D_TICKS];
+    last_step_tick = start_tick - 1u;
+    for (spin = 0; spin < 4000000u; spin++) {
+        uint32_t tick;
+        if (ra_cd_hw_queue_idle_now()) {
+            cd_idle_drives = 0;
+            return;
+        }
+        tick = route_a_diag[D_TICKS];
+        if (tick - start_tick > 900u) break;
+        if (tick != last_step_tick || (spin & 0x3fffu) == 0x3fffu) {
+            last_step_tick = tick;
+            ra_native_cd_driver_step();
+            route_a_diag[231]++;
+            busy = 1;
+            cd_loader.hold_issue = 1;
+            drive_loader();
+            cd_loader.hold_issue = 0;
+            busy = 0;
+        }
     }
     route_a_diag[D_SYNC_TIMEOUTS]++;
 }
@@ -1116,6 +1181,16 @@ int ra_init_impl(void)
                 (volatile uint32_t *)0x1f8010c0u, RA_USE_DMA);
     spu.poll_limit = 20000u;
     ra_cd_init(&cd_loader);
+    /* A chunk queued behind native generation loads can take
+     * far longer than the loader model's 600-tick timeout
+     * (measured TRIAL52: CD_ERRORS during options re-entry).
+     * Timing out abandons the in-flight chunk in the native
+     * queue; the retry then queues a second resident chunk
+     * whose DMA lands under the new load.  Never time out in
+     * the resident: a genuinely stuck chunk leaves the stream
+     * silent, which the bounded sync-read wait still protects
+     * native loads from. */
+    cd_loader.timeout_ticks = 360000u;
     pending_track = -1;
     pending_owner = -1;
     route_a_diag[D_CD_PENDING_TRACK] = 0xffffffffu;
@@ -1454,6 +1529,8 @@ void ra_fade_out_impl(int owner, int vol, int frames)
             route_a_diag[229]++;
             route_a_diag[230] = route_a_diag[D_TICKS];
         }
+        cd_transition_hold = 1;
+        cd_idle_drives = 0;
         busy = 0;
         if (cookie == 1) ra_native_leave();
         /* The native SEQ of the same cue is still loaded

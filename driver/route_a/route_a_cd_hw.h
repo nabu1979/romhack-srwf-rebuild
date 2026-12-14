@@ -46,6 +46,8 @@ static inline int ra_cd_hw_queue_idle(unsigned state, unsigned pending)
 }
 const struct ra_cd_io *ra_cd_hw_io(void);
 void ra_cd_hw_set_file(unsigned file_id);
+/* 1 while the native queue is fully idle right now. */
+int ra_cd_hw_queue_idle_now(void);
 /* 1 while a resident chunk is queued or running. */
 int ra_cd_hw_our_slot_active(void);
 /* Packed queue observation: state | pending<<8 | (running+1)<<16. */
