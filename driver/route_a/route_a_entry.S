@@ -177,6 +177,32 @@ ra_native_enter:
  move $v0,$zero
 .end ra_native_enter
 
+/* CD driver step as a subroutine: entry 0x8005c200 is jump-hooked
+ * by ra_cd_driver; replay its displaced prologue and continue at
+ * 0x8005c204, like ra_native_directory.  Used by the sync-read
+ * wait to advance the queue while the main thread is spinning in
+ * it (otherwise our in-flight chunk can never complete). */
+.globl ra_native_cd_driver_step
+.ent ra_native_cd_driver_step
+ra_native_cd_driver_step:
+ addiu $sp,$sp,-32
+ sw $gp,24($sp)
+ sw $ra,28($sp)
+ lui $gp,0x8014
+ ori $gp,$gp,0x7684
+ jal 1f
+ nop
+ lw $gp,24($sp)
+ lw $ra,28($sp)
+ addiu $sp,$sp,32
+ jr $ra
+ nop
+1:
+ addiu $sp,$sp,-0x78
+ j 0x8005c204
+ nop
+.end ra_native_cd_driver_step
+
 RA_NATIVE ra_native_cd_queue, 0x8005a828
 RA_NATIVE ra_native_cd_slot_done, 0x8005c520
 /* BGM manager command enqueue (one command word in $a0). */
@@ -185,7 +211,8 @@ RA_NATIVE ra_native_enqueue, 0x80056b0c
 /* Sound-select / options generation entry hooks: jump hooks
  * displace the prologue addiu; the veneer records which screen
  * is being generated (SELECT toggle is live only in the sound
- * select), replays the addiu and continues at entry+4.  Args
+ * select; SELECT toggle removed), replays the addiu and
+ * continues at entry+4.  Args
  * are preserved; generation return values are untouched. */
 .macro RA_SCREEN_ENTER name, impl, framesize, resume
 .globl \name

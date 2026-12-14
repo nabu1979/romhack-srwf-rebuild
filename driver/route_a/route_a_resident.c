@@ -33,17 +33,15 @@
  * until the user selects SS in the options.  It is consulted
  * only at Play: PS passes even matched target cues to native
  * Play.  There is no sound-test audition override: the
- * effective source is the global setting only.  In the sound
- * select, SELECT flips that same global setting (config bit4
- * plus the cmd12 manager update, exactly like the options
- * item) and re-requests the currently playing track from the
- * start in the new source (cmd5 fade-out -> cmd0/1/2/3, the
- * native selection sequence).  The value drawn behind the
- * sound-select overlay is static generation-time text and is
- * not redrawn in-screen (re-entry cost ~6 s, rejected); the
- * options screen shows the new mode after leaving the sound
- * select.  When nothing is playing the flip applies from
- * the next Play.
+ * effective source is the global setting only.  Switching
+ * sources is done manually in the options (a sound-select
+ * SELECT toggle was tried in TRIAL38/39 and removed by user
+ * decision).  SS streams have no fade-out: a cmd5 fade-out
+ * stops the stream immediately (stop button, next-track
+ * start, leaving to the options), because the sweep fade was
+ * not audible as a fade in the user environment, only as
+ * extended playback, and the stop button did not stop.
+ * Native (PS) fade is untouched.
  * RA_SS_DEFAULT is only the pre-sync initial value (default
  * PS); the config word wins from the first sync on.
  */
@@ -80,6 +78,7 @@ extern int ra_native_movie(int, int);
 extern int ra_native_save(void);
 extern int ra_native_directory(int, int);
 extern void ra_native_enqueue(int);
+extern void ra_native_cd_driver_step(void);
 
 #define SEQ_BASE 0x801a0000u
 #define SEQ_CTX_TABLE 0x8015b0f8u
@@ -196,6 +195,12 @@ static struct ra_source_toggle source_toggle;
  * all-zero flags word from turning every config item off. */
 #define CONFIG_FLAGS 0x8019ba68u
 static int config_seen;
+/* Set when the config flips SS->PS while a stream is playing
+ * or loading (options exit reloads the config word, resetting
+ * SS to PS); the CD drive (main context) stops the stream and
+ * cancels the loader so neither competes with the following
+ * native load / card save.  diag[232] counts these stops. */
+static int flip_stop_pending;
 /* Manager mono byte (cmd12 state, display index in the in-game
  * config) and the SEQ driver mono flag it drives through the
  * setters at 0x8010650c/0x8010651c.  The boot patch makes the
@@ -234,38 +239,27 @@ static void sync_source_toggle(void)
         return;
     }
     config_seen = 1;
-    ra_toggle_set(&source_toggle, ra_ss_from_config_flags(flags));
+    {
+        int was_ss = source_toggle.ss_enabled;
+        ra_toggle_set(&source_toggle, ra_ss_from_config_flags(flags));
+        if (was_ss && !source_toggle.ss_enabled)
+            flip_stop_pending = 1;
+    }
     route_a_ss_enabled = source_toggle.ss_enabled ? 1u : 0u;
     sync_toggle_diag();
 }
 
-/* Sound-select SELECT toggle.  Screen state comes from the
- * generation-entry hooks (sound select 0x800ba704 sets,
- * options 0x800b970c clears; both run once per screen entry,
- * the sound select resets its transport cursor there).
- * Pad pressed-edge word 0x80153b5a, SELECT = 0x0100 (held
- * word +2, measured in the sound select with SELECT held:
- * held/prev 0x0100, edge 0).  SELECT has no native use in
- * this screen (held SELECT changed nothing on screen).
- * diag[219] = st_active | sound-select entries<<8 |
- * options entries<<16, diag[220] = flips, diag[221] =
- * restarts | last bgm<<8 | queue-short skips<<16,
- * diag[222] = last pressed word seen while active. */
-#define PAD_PRESSED 0x80153b5au
-#define PAD_SELECT 0x0100u
+/* Screen generation-entry hooks.  They only count entries in
+ * diag[219] now: the sound-select SELECT toggle that used
+ * the screen state was removed (user decision, TRIAL39
+ * follow-up), and the hooks are kept so the boot patch set
+ * is unchanged.  diag[219] = sound-select entries<<8 |
+ * options entries<<16. */
 static int st_active;
-static int st_enter_count;
-/* SELECT restart timing (diag[225..228]): flip tick, Play
- * tick, audible-start tick (SS head key-on / native Play),
- * and direction (1 = to SS, 0 = to PS).  Ticks are the
- * 60 Hz audio tick counter D_TICKS. */
-static int st_flip_pending;
-
 void ra_sound_select_enter_impl(void)
 {
     st_active = 1;
-    st_enter_count++;
-    route_a_diag[219] = 1u |
+    route_a_diag[219] =
         (((route_a_diag[219] >> 8) + 1u & 0xffu) << 8) |
         (route_a_diag[219] & 0xff0000u);
 }
@@ -277,64 +271,9 @@ void ra_options_enter_impl(void)
         (((route_a_diag[219] >> 16) + 1u & 0xffu) << 16);
 }
 
-/* Flip the global source exactly like the options item
- * (script handler 0x800b8cd0: enqueue cmd12 with the mono
- * argument for SS / stereo for PS, then flip config bit4),
- * then, if a track is playing, re-request it from the start
- * with the native selection sequence (cmd5 fade-out, cmd0
- * bgm, cmd1, cmd2, cmd3 volume -- the words the sound-test
- * play handler at 0x800e7c64 enqueues).  Runs in main
- * context at the CD driver entry, like every other manager
- * queue user. */
-static void st_select_flip(void)
-{
-    uint32_t flags = rd32(CONFIG_FLAGS);
-    unsigned queued = rd8(CONTROL + 0x149u);
-    int playing = rd8(CONTROL + 0x14bu) == 0x81u;
-    unsigned bgm = rd8(CONTROL + 0x148u);
-    if (playing && 63u - queued < 6u) {
-        route_a_diag[221] += 0x10000u; /* no room: flip only */
-        playing = 0;
-    }
-    /* No cmd12: its only effects are the manager mono byte
-     * and the patched-out mono setter, and queueing it ahead
-     * of the restart sequence left the SS->PS switch with
-     * dead menu input (TRIAL34/35/37).  Config bit4 alone
-     * drives the display index and sync_source_toggle. */
-    *(volatile uint32_t *)CONFIG_FLAGS = flags ^ 0x10u;
-    config_seen = 1;
-    sync_source_toggle();
-    route_a_diag[220]++;
-    route_a_diag[225] = route_a_diag[D_TICKS];
-    route_a_diag[226] = 0;
-    route_a_diag[227] = 0;
-    route_a_diag[228] = route_a_ss_enabled ? 1u : 0u;
-    st_flip_pending = playing;
-    if (!playing) return;
-    ra_native_enqueue(0x0501007f);
-    ra_native_enqueue((int)(bgm << 16));
-    ra_native_enqueue(0x01000000);
-    ra_native_enqueue(0x02000000);
-    ra_native_enqueue(0x03005858);
-    route_a_diag[221] = (route_a_diag[221] & 0xff0000u) |
-                        (bgm << 8) |
-                        ((route_a_diag[221] + 1u) & 0xffu);
-}
-
-static void st_poll_select(void)
-{
-    uint16_t pressed;
-    if (!st_active) return;
-    pressed = rd16(PAD_PRESSED);
-    if (pressed) route_a_diag[222] = pressed;
-    if (pressed & PAD_SELECT) st_select_flip();
-}
-
-/* Pad input update wrapper target.  The display re-entry
- * injection that lived here was removed: the ~6 s wait and
- * flicker were rejected, and the options value is redrawn
- * naturally when the sound select is left.  The wrapper
- * hook itself is kept so the boot patch set is unchanged. */
+/* Pad input update wrapper target.  Empty since the display
+ * re-entry injection was removed; kept so the boot patch
+ * set is unchanged. */
 void ra_input_inject_impl(void)
 {
 }
@@ -354,13 +293,6 @@ static uint32_t ring_addr; /* 0 = not allocated */
 static uint16_t master_l, master_r; /* 0..127 */
 static uint16_t player_vol;         /* 0..0x3fff from the model */
 static int prefill_wait;
-/* Stream fade gain 0..256 following cmd5/cmd6 (see cue.h). */
-static unsigned fade_gain = 256;
-static unsigned fade_target = 256;
-static unsigned fade_from = 256;
-static unsigned fade_frames;
-static unsigned fade_elapsed;
-static int fade_sweep; /* hardware volume sweep owns the pair */
 static struct ra_tick_sched tick_sched;
 static uint32_t last_lsax;
 /* SPU IRQ slot feedback state (TRIAL06).  irq_next_slot is the
@@ -532,42 +464,21 @@ static uint16_t scaled(uint16_t vol, uint16_t master)
     return (uint16_t)(((uint32_t)vol * master) / 127u);
 }
 
-static uint16_t faded(uint16_t vol, uint16_t master)
-{
-    return (uint16_t)(((uint32_t)scaled(vol, master) * fade_gain) / 256u);
-}
 
 static void apply_volume(void)
 {
     /* diag[212..215]: last written left volume, master/gain
      * packed, latched/playing, apply count. */
-    route_a_diag[212] = faded(player_vol, master_l);
-    route_a_diag[213] = master_l | (master_r << 8) | (fade_gain << 16);
+    route_a_diag[212] = scaled(player_vol, master_l);
+    route_a_diag[213] = master_l | (master_r << 8);
     route_a_diag[214] = (voices_latched ? 1u : 0u) |
                         (player.playing ? 2u : 0u) |
                         ((uint32_t)voices[0] << 8) |
                         ((uint32_t)voices[1] << 16);
     route_a_diag[215]++;
     if (!voices_latched) return;
-    /* While the hardware sweep runs, manual writes would cancel
-     * it.  The tick ramp reaching gain 0 must not pin silence
-     * either: on a track change the ticks burst after archive
-     * CD steps, so the manual zero cut the sweep early in audio
-     * time and the old track stopped at full level (TRIAL24
-     * user report).  The sweep owns the pair until stop/start
-     * (io_key_off zeroes, fade_reset/start clear the flag);
-     * for the stop button it simply reaches and holds zero. */
-    if (fade_sweep) return;
-    ra_spu_voice_volume(&spu, voices[0], faded(player_vol, master_l), 0);
-    ra_spu_voice_volume(&spu, voices[1], 0, faded(player_vol, master_r));
-}
-
-static void fade_reset(void)
-{
-    fade_gain = fade_target = fade_from = 256;
-    fade_frames = fade_elapsed = 0;
-    fade_sweep = 0;
-    route_a_diag[190] = fade_gain;
+    ra_spu_voice_volume(&spu, voices[0], scaled(player_vol, master_l), 0);
+    ra_spu_voice_volume(&spu, voices[1], 0, scaled(player_vol, master_r));
 }
 
 /* --- sra_io callbacks --- */
@@ -622,10 +533,10 @@ static void io_key_on(void *ctx, uint16_t pitch)
     clear_shadow_bits();
     ra_spu_clear_masks(&spu, voice_mask());
     ra_spu_voice_setup(&spu, voices[0], ring_addr, pitch,
-                       faded(player_vol, master_l), 0);
+                       scaled(player_vol, master_l), 0);
     ra_spu_voice_setup(&spu, voices[1],
                        ring_addr + RA_RING_BLOCKS * 16u, pitch, 0,
-                       faded(player_vol, master_r));
+                       scaled(player_vol, master_r));
     /* Refill timing is counted from this key-on; LSAX was set
      * to the ring start by voice_setup above and is never
      * written again while playing.  Slot completion feedback
@@ -713,13 +624,9 @@ static int parse_ras(const struct ra_track_cfg *cfg, struct sra_track *track)
 
 static void stop_stream(void)
 {
-    /* diag[208..211]: last stop tick, gain, fade elapsed,
-     * fade frames -- whether a switch cut the stream before
-     * the fade ramp finished. */
+    /* diag[208]: last stop tick.  diag[229] counts immediate
+     * stops at cmd5 (see ra_fade_out_impl). */
     route_a_diag[208] = route_a_diag[D_TICKS];
-    route_a_diag[209] = fade_gain;
-    route_a_diag[210] = fade_elapsed;
-    route_a_diag[211] = fade_frames;
     if (player.playing) {
         sra_stop(&player, generation);
         route_a_diag[D_STOPS]++;
@@ -805,7 +712,6 @@ static int start_cached(int idx, int owner, uint32_t loaded_blocks)
     if (!voices_latched || ensure_ring() != 0) return -1;
     read_master_volume();
     if (player.playing) stop_stream();
-    fade_reset();
     prefill_wait = 1;
     route_a_diag[D_START_ATTEMPTS]++;
     route_a_diag[D_START_LOADED] = loaded_blocks;
@@ -943,6 +849,14 @@ static int scan_seq_track(void)
 static void begin_pending_stream(int idx, int owner, int mode,
                                  int loops)
 {
+    /* Options-menu BGM gate (see ra_play_impl): the resume /
+     * SEQ-scan / watch follow paths must not stream it either;
+     * the native SEQ is already playing there. */
+    if (idx == 46 && !st_active) {
+        route_a_diag[233]++;
+        watch_active = 0;
+        return;
+    }
     watch_active = 0;
     if (player.playing) stop_stream();
     cancel_pending();
@@ -960,8 +874,14 @@ static void begin_pending_stream(int idx, int owner, int mode,
 static void drive_loader(void)
 {
     unsigned ev;
-    if (io_depth > 0 || card_held) return; /* movie/card own CD */
-    if (loader_wanted &&
+    /* Movie/card own the CD for new work, but an in-flight
+     * chunk must still be polled to completion here: blocking
+     * the tick leaves our queue slot occupied while native
+     * synchronous reads spin on it (sync veneer timeouts and
+     * a black-screen stall on options exit, TRIAL40).  The
+     * caller sets hold_issue in that state, so no new chunk
+     * is issued. */
+    if (io_depth == 0 && !card_held && loader_wanted &&
         (cd_loader.state == RA_CD_IDLE ||
          cd_loader.state == RA_CD_ERROR) &&
         pending_track >= 0) {
@@ -1010,10 +930,6 @@ static void drive_loader(void)
             if (start_cached(pending_track, pending_owner,
                              ra_cd_loaded_blocks(&cd_loader)) == 0) {
                 pending_started = 1;
-                if (st_flip_pending) {
-                    route_a_diag[227] = route_a_diag[D_TICKS];
-                    st_flip_pending = 0;
-                }
             } else {
                 route_a_diag[D_CD_ERRORS]++;
                 route_a_diag[D_CD_START_FAILS]++;
@@ -1053,8 +969,20 @@ void ra_cd_drive_impl(void)
         route_a_diag[D_TEXT_CHANGE_DRIVE_AT] =
             route_a_diag[D_CD_DRIVES];
     trace_sample();
-    st_poll_select();
-    cd_loader.hold_issue = cd_loader.in_flight;
+    if (flip_stop_pending) {
+        flip_stop_pending = 0;
+        if (player.playing) {
+            stop_stream();
+            free_ring();
+            route_a_diag[232]++;
+        }
+        if (pending_track >= 0) {
+            cancel_pending();
+            if (!player.playing) free_ring();
+        }
+    }
+    cd_loader.hold_issue = cd_loader.in_flight ||
+                           io_depth > 0 || card_held;
     drive_loader();
     cd_loader.hold_issue = 0;
     busy = 0;
@@ -1068,10 +996,25 @@ void ra_cd_drive_impl(void)
 void ra_sync_wait_impl(void)
 {
     unsigned spin;
-    if (!initialized || !ra_cd_hw_our_slot_active()) return;
+    if (!initialized || busy || !ra_cd_hw_our_slot_active()) return;
     route_a_diag[D_SYNC_WAITS]++;
-    for (spin = 0; spin < 4000000u; spin++) {
+    /* Spinning alone deadlocks: the CD driver step that would
+     * complete our chunk runs in the main frame loop, which is
+     * blocked inside this synchronous read (options exit to
+     * title froze black with our slot in flight and a native
+     * request pending behind it, TRIAL40/41).  Advance the
+     * native driver ourselves, polling the loader with issue
+     * held so no new chunk is queued ahead of the native
+     * read.  diag[231] counts driver steps taken here. */
+    for (spin = 0; spin < 100000u; spin++) {
         if (!ra_cd_hw_our_slot_active()) return;
+        ra_native_cd_driver_step();
+        route_a_diag[231]++;
+        busy = 1;
+        cd_loader.hold_issue = 1;
+        drive_loader();
+        cd_loader.hold_issue = 0;
+        busy = 0;
     }
     route_a_diag[D_SYNC_TIMEOUTS]++;
 }
@@ -1147,8 +1090,6 @@ void ra_play_impl(int owner, int mode, int loops)
     uint32_t word0 = rd32(SEQ_BASE);
     uint32_t buf_size = 0, buf_hash = 0;
     route_a_diag[D_PLAYS]++;
-    if (st_flip_pending && !route_a_diag[226])
-        route_a_diag[226] = route_a_diag[D_TICKS];
     if (route_a_diag[D_PLAYS] == 1)
         sample_text_word(D_TEXT_WORD_PLAY);
     sample_text_word(D_TEXT_WORD_PLAY_LAST);
@@ -1164,7 +1105,16 @@ void ra_play_impl(int owner, int mode, int loops)
     }
     route_a_diag[D_PLAY_IDX] = (uint32_t)idx;
     sync_source_toggle();
-    if (!ra_toggle_route_ss(&source_toggle, idx >= 0) ||
+    /* Options-menu BGM (archive 46, manager bgm 50) stays
+     * native: streaming it while the options exit path runs
+     * its card save / title load froze on a black screen
+     * (TRIAL40-43; the loader chunk in flight blocks the
+     * native synchronous read, and stopping it at the config
+     * flip did not recover).  Sound-select and in-game cues
+     * are unaffected.  diag[233] counts gated plays. */
+    if ((idx == 46 && !st_active &&
+         (route_a_diag[233]++, 1)) ||
+        !ra_toggle_route_ss(&source_toggle, idx >= 0) ||
         !valid_owner(owner)) {
         if (idx >= 0 &&
             !ra_toggle_route_ss(&source_toggle, 1))
@@ -1206,10 +1156,6 @@ void ra_play_impl(int owner, int mode, int loops)
         busy = 0;
         if (cookie == 1) ra_native_leave();
         route_a_diag[D_NATIVE_PLAYS]++;
-        if (st_flip_pending) {
-            route_a_diag[227] = route_a_diag[D_TICKS];
-            st_flip_pending = 0;
-        }
         ra_native_play(owner, mode, loops);
         return;
     }
@@ -1246,8 +1192,7 @@ void ra_play_impl(int owner, int mode, int loops)
         if (vol_r <= 127u) master_r = vol_r;
         route_a_diag[D_MASTER_VOL] = master_l | (master_r << 8);
         if (player.playing) stop_stream();
-        fade_reset();
-        user_paused = 0;
+            user_paused = 0;
         prefill_wait = 1;
         if (sra_start(&player, &track, track.total_blocks, make_io(),
                       &generation) != SRA_OK) {
@@ -1284,7 +1229,8 @@ void ra_stop_impl(int owner)
     if (player.playing && owner == active_owner) {
         stop_stream();
         free_ring();
-    } else if (owner == pending_owner) {
+    }
+    if (owner == pending_owner) {
         cancel_pending();
         if (!player.playing) free_ring();
     }
@@ -1300,7 +1246,8 @@ void ra_close_impl(int owner)
     if (player.playing && owner == active_owner) {
         stop_stream();
         free_ring();
-    } else if (owner == pending_owner) {
+    }
+    if (owner == pending_owner) {
         cancel_pending();
         if (!player.playing) free_ring();
     }
@@ -1374,89 +1321,73 @@ void ra_resume_impl(int owner)
 
 /* Fade hooks at the manager's crescendo (cmd5 fade-out) and
  * decrescendo (cmd6 fade-in) call sites.  Args are (owner,
- * volume, frames): the +0xa counter is frames.  The stream gain
- * ramps in the audio tick over the same frame count.  Native
- * call always runs with the original args.  diag[188]=fade-out
- * calls, [189]=fade-in calls, [190]=current gain,
- * [191]=last frame count. */
+ * volume, frames).  SS streams do not fade (user decision
+ * after TRIAL39: the sweep was not heard as a fade, only as
+ * extended playback, and the stop button did not stop): a
+ * cmd5 for the playing stream's owner stops it immediately
+ * -- gain zero and key-off via stop_stream, ring released
+ * before any following VAB allocation -- and a cmd5 for a
+ * pending (still loading) stream cancels the load.  This
+ * covers the stop button (cmd5 with no follow-up), next
+ * track start (cmd5 -> load -> Play) and leaving the sound
+ * select to the options.  The native call always runs with
+ * the original args, so PS/native fade is unchanged.
+ * diag[188]=fade-out calls, [189]=fade-in calls,
+ * [191]=last frame count, [229]=immediate stops at cmd5,
+ * [230]=last immediate-stop tick.  diag[192..207] keeps the
+ * last four fade-out calls (tick, owner+1 | playing<<8 |
+ * (active_owner+1)<<16, vol, frames). */
 void ra_fade_out_impl(int owner, int vol, int frames)
 {
-    /* diag[192..207]: last four fade-out calls, 4 words each:
-     * tick, owner+1 | playing<<8 | (active_owner+1)<<16 |
-     * gain<<24 (gain capped at 255), vol, frames.  Switch-time
-     * fade absence (TRIAL15) needs the accepted/rejected and
-     * frame-count evidence per call, not just the last call. */
     unsigned slot = 192u + (route_a_diag[188] & 3u) * 4u;
     route_a_diag[slot] = route_a_diag[D_TICKS];
     route_a_diag[slot + 1u] =
         (uint32_t)(owner + 1) | (player.playing ? 0x100u : 0u) |
-        ((uint32_t)(active_owner + 1) << 16) |
-        ((fade_gain > 255u ? 255u : fade_gain) << 24);
+        ((uint32_t)(active_owner + 1) << 16);
     route_a_diag[slot + 2u] = (uint32_t)vol;
     route_a_diag[slot + 3u] = (uint32_t)frames;
     route_a_diag[188]++;
     route_a_diag[191] = (uint32_t)frames;
-    if (player.playing && owner == active_owner && frames > 0) {
-        fade_from = fade_gain;
-        fade_target = 0;
-        fade_frames = (unsigned)frames;
-        fade_elapsed = 0;
-        /* Hardware volume sweep, linear decrease.  The tick
-         * ramp alone is guest-CPU-time, not audio-time: a track
-         * change blocks the guest in archive CD steps, ticks
-         * defer and then burst, so the gain fell in milliseconds
-         * of audio time and the old track cut abruptly
-         * (TRIAL15 user report; TRIAL16DIAG/17/18DIAG captures:
-         * fade accepted, 127 frames, gain 0 before stop, RMS
-         * full level then -70dB in one 0.25s window).  The stop
-         * button has no archive load, so its tick ramp spread
-         * over audio time and faded audibly.
-         *
-         * PS fade derived from disassembly: cmd5 sets
-         * delta=-vol (max -127), frames=vol*1 (max 127) in the
-         * channel context (+0x48/+0x9c); the tick update at
-         * 0x800ffa0c increments elapsed (+0xa0) each 60Hz tick
-         * and sets channel volume offset = delta*elapsed/frames
-         * clamped 0..127 -- linear amplitude 127->0 over
-         * 127 ticks, about 2.12s.
-         *
-         * Sweep match, calibrated by capture: shift 15 step 2
-         * reached -20dB in about 1.0s of audio (TRIAL25 first
-         * build), roughly half the PS curve (-6dB at 1.06s,
-         * -20dB at 1.91s for linear amplitude over 2.12s), so
-         * shift 16 step 2 (half rate) is the match.  The
-         * previous shift 15 step 0 was faster still and the
-         * user heard the stop fade worsen and no switch fade
-         * (TRIAL24).  Duration scales with the starting level,
-         * as the PS frame count scales with vol.  Shift scales
-         * with the frame count. */
-        if (voices_latched) {
-            unsigned shift = 16;
-            int f = frames;
-            while (f >= 254 && shift < 20) { f >>= 1; shift++; }
-            while (f < 127 && shift > 12) { f <<= 1; shift--; }
-            fade_sweep = 1;
-            ra_spu_voice_volume(&spu, voices[0],
-                                (uint16_t)(0xa000u | (shift << 2) | 2u), 0);
-            ra_spu_voice_volume(&spu, voices[1], 0,
-                                (uint16_t)(0xa000u | (shift << 2) | 2u));
-            route_a_diag[216] = shift;
+    if ((player.playing && owner == active_owner) ||
+        (pending_track >= 0 && !pending_started &&
+         owner == pending_owner) ||
+        (watch_active && owner == watch_owner)) {
+        int cookie = ra_native_enter();
+        busy = 1;
+        if (watch_active && owner == watch_owner) {
+            watch_active = 0;
+            route_a_diag[D_WATCH_CLEARS]++;
         }
+        if (player.playing && owner == active_owner) {
+            stop_stream();
+            free_ring();
+            /* The pending loader is still filling this
+             * track's cache; cancel it too, or it keeps
+             * issuing CD chunks against the following native
+             * load (options-exit freeze, TRIAL40). */
+            if (owner == pending_owner) cancel_pending();
+            route_a_diag[229]++;
+            route_a_diag[230] = route_a_diag[D_TICKS];
+        } else if (pending_track >= 0 && !pending_started &&
+                   owner == pending_owner) {
+            cancel_pending();
+            if (!player.playing) free_ring();
+            route_a_diag[229]++;
+            route_a_diag[230] = route_a_diag[D_TICKS];
+        }
+        busy = 0;
+        if (cookie == 1) ra_native_leave();
     }
     ra_native_crescendo(owner, vol, frames);
 }
 
 void ra_fade_in_impl(int owner, int vol, int frames)
 {
+    /* No SS fade-in either: the stream starts at full volume
+     * at head arrival.  Native decrescendo runs unchanged. */
+    (void)owner;
     route_a_diag[189]++;
     route_a_diag[191] = (uint32_t)frames;
-    if (player.playing && owner == active_owner && frames > 0) {
-        fade_from = fade_gain;
-        fade_target = 256;
-        fade_frames = (unsigned)frames;
-        fade_elapsed = 0;
-        fade_sweep = 0;
-    }
     ra_native_decrescendo(owner, vol, frames);
 }
 
@@ -1578,13 +1509,6 @@ void ra_tick_impl(void)
             if (held) route_a_diag[D_CARD_PAUSES]++;
             apply_pause();
         }
-    }
-    if (fade_gain != fade_target) {
-        fade_elapsed++;
-        fade_gain = ra_fade_gain_at(fade_from, fade_target,
-                                    fade_frames, fade_elapsed);
-        route_a_diag[190] = fade_gain;
-        apply_volume();
     }
     {
         int cookie = ra_native_enter();
