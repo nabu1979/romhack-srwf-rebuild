@@ -11,6 +11,9 @@ volatile unsigned int route_a_diag[256];
 const unsigned char __ra_payload_start[8192];
 u32 portrait_request_native(u32 a,u32 b,u32 c,u32 d,u32 e){(void)a;(void)b;(void)c;(void)d;(void)e;return 0x6005;}
 void portrait_show_native(u32 window){(void)window;}
+void ra_voice_battle_calculation(void){}
+void ra_voice_battle_commit(void){}
+void ra_voice_battle_committed(void){}
 u8 memory[0x200000] __attribute__((aligned(4)));
 static u32 calls[4], observed;
 u32 native_call(u32 a) {

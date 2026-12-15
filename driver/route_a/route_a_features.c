@@ -323,14 +323,19 @@ u32 ra_skip_condition(void) {
  }
  return result;
 }
+extern void ra_voice_battle_calculation(void);
+extern void ra_voice_battle_commit(void);
+extern void ra_voice_battle_committed(void);
 u32 ra_skip_calculation(void) {
  u32 result;
+ ra_voice_battle_calculation();
  snapshot(0);ra_skip_state.calculations++;ra_features_diag();result=native_call(0x800972ac);snapshot(1);return result;
 }
 u32 ra_skip_commit(void) {
- u32 result,i;
+ u32 result,i,is_commit=M(0x80147900,u32)==0x80011c22;
  ra_skip_state.commit_depth=M(0x80147920,u32);
  for(i=0;i<7;i++)ra_skip_state.commit_prefix[i]=M(0x8014fe80+4*i,u32);
+ if(is_commit)ra_voice_battle_commit();
  snapshot(2);
  if(ra_skip_pause && ra_skip_state.phase==3 && M(0x80147900,u32)==0x80011c22 && commit_owner())return 0;
  if(ra_skip_state.phase==3){
@@ -339,7 +344,9 @@ u32 ra_skip_commit(void) {
  }
  ra_features_diag();ra_skip_state.last_commit_operand=M(0x80147900,u32);ra_skip_state.commits++;
  if(ra_skip_state.phase==3)ra_skip_state.phase=0;
- result=native_call(0x8009897c);snapshot(3);return result;
+ result=native_call(0x8009897c);snapshot(3);
+ if(is_commit)ra_voice_battle_committed();
+ return result;
 }
 
 /* Dialogue portrait reuse guard (driver/final/portrait.c).

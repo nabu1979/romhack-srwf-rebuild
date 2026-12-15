@@ -1,6 +1,16 @@
-/* Route A voice diagnostics (F Final / SLPS_019.24), section 43.
+/* Route A voice stop + diagnostics (F Final / SLPS_019.24),
+ * sections 43-44.
  *
- * Observation only: no gameplay or audio behaviour changes.
+ * Section 44 behaviour (alpha-3 style, speed change itself is
+ * not implemented yet): voices always play at natural speed.
+ * Pressing Circle during a battle animation sets a latch for
+ * that battle; while latched, a new voice request first stops
+ * the playing/waiting voices, and at battle commit any
+ * animation-side voice still playing is stopped.  Post-
+ * animation voices (defeat dialogue and the like, requested
+ * after the merge point) are not stopped at commit.  Without
+ * the latch, behaviour is exactly native.  The section 43
+ * diagnostics are retained.
  * The native sound manager command table (0x801295b8, stride 4)
  * holds cmd13 voice play (0x80058254) at +13*4 and cmd14 voice
  * stop (0x80058388) at +14*4; both pointer slots are hooked.
@@ -35,6 +45,12 @@
  *   273 cmd13 assigned a slot   274 cmd13 assigned none
  *   275 trace entry count
  *   276 resident chunk slot state mask (state & 31)
+ *   277 latch sets              278 interrupt stops (running)
+ *   279 battle-end stops        280 waiting voices discarded
+ *   281 self Mute+Pause (header+0xc != 1)
+ *   282 chunk slots excluded    283 battles seen (calculation)
+ *   284 commits seen            285 packed battle/latch/post
+ *   286 post-animation voices   287 last stop tick
  * Trace ring at 288..511: 14 entries of 16 words.
  *   +0 tick (audio ticks)       +1 kind<<24 | index<<8 | channel
  *   +2 VM operand pointer       +3 VM depth | skip phase<<8
@@ -46,16 +62,27 @@
  *   +12 manager word raw        +13 calculations|commits<<16
  *   +14 voice running|waiting<<8|(chunk slot+1)<<16|chunk type<<24
  *   +15 assigned slot+1 (cmd13) / duration (completion) / 0
- * kind: 13 = cmd13 request, 14 = cmd14 stop, 15 = completion.
+ * kind: 13 = cmd13 request, 14 = cmd14 stop, 15 = completion,
+ * 16 = interrupt stop, 17 = battle-end stop.
  * The snapshot is taken before the native handler runs, so the
  * queue state is the state the request arrived into.
  */
 #include <stdint.h>
 
 extern volatile uint32_t route_a_diag[];
+#ifdef RA_VOICE_HOST_TEST
+extern uint8_t memory[];
+extern int ra_voice_test_chunk_slot;
+extern uint32_t ra_voice_test_native(uint32_t addr);
+extern uint32_t ra_voice_test_cd_cmd(uint32_t cmd);
+static int ra_cd_hw_our_slot_index(void)
+{ return ra_voice_test_chunk_slot; }
+#else
 extern int ra_cd_hw_our_slot_index(void);
+#endif
 /* Battle-skip state (route_a_features.c); phase is field 0. */
-extern volatile struct { uint32_t phase; } ra_skip_state;
+struct RaSkipPhase { uint32_t phase; };
+extern volatile struct RaSkipPhase ra_skip_state;
 
 #define CD_HEADER 0x8014fec8u
 #define CD_SLOTS 0x80154618u
@@ -71,7 +98,46 @@ extern volatile struct { uint32_t phase; } ra_skip_state;
 #define VD_ENTRY_WORDS 16u
 #define VD_ENTRIES 14u
 
+#ifdef RA_VOICE_HOST_TEST
+static uint32_t rd32(uint32_t addr)
+{ return *(volatile uint32_t *)(memory + (addr & 0x1fffffu)); }
+static void wr32(uint32_t addr, uint32_t v)
+{ *(volatile uint32_t *)(memory + (addr & 0x1fffffu)) = v; }
+static uint16_t rd16(uint32_t addr)
+{ return *(volatile uint16_t *)(memory + (addr & 0x1fffffu)); }
+static void wr8(uint32_t addr, uint8_t v)
+{ memory[addr & 0x1fffffu] = v; }
+#else
 static uint32_t rd32(uint32_t addr) { return *(volatile uint32_t *)addr; }
+static void wr32(uint32_t addr, uint32_t v)
+{ *(volatile uint32_t *)addr = v; }
+static uint16_t rd16(uint32_t addr) { return *(volatile uint16_t *)addr; }
+static void wr8(uint32_t addr, uint8_t v) { *(volatile uint8_t *)addr = v; }
+#endif
+
+typedef uint32_t (*native_fn)(void);
+static uint32_t call_native(uint32_t addr)
+{
+#ifdef RA_VOICE_HOST_TEST
+    return ra_voice_test_native(addr);
+#else
+    return ((native_fn)addr)();
+#endif
+}
+/* CD command sender used by the native stop body
+ * (0x8005a31c): cmd in a0, zero parameters, result byte
+ * stored at CD header +0x31.  Mute = 0x0b, Pause = 0x09. */
+static void cd_cmd(uint32_t cmd)
+{
+    uint32_t r;
+#ifdef RA_VOICE_HOST_TEST
+    r = ra_voice_test_cd_cmd(cmd);
+#else
+    r = ((uint32_t (*)(uint32_t, uint32_t, uint32_t))0x8010872cu)
+        (cmd, 0, 0);
+#endif
+    wr8(CD_HEADER + 0x31u, (uint8_t)r);
+}
 
 static uint32_t slot_word(unsigned slot, unsigned off)
 {
@@ -171,7 +237,145 @@ static void trace_fill(uint32_t *e, unsigned kind, uint32_t index,
     e[15] = 0;
 }
 
-typedef uint32_t (*native_fn)(void);
+/* ---- Section 44: voice stop ----
+ * Battle window: calculation hook (route_a_features.c) opens
+ * it, commit hook closes it.  The latch arms only after
+ * Circle has been seen released inside the battle, so the
+ * confirmation press that started the battle does not latch
+ * by itself; pressing Circle during the animation does.
+ * Slot classes: 1 = requested during the animation,
+ * 2 = requested after the merge point (post-animation),
+ * 0 = anything else. */
+#define PAD_PRESSED 0x80153b5au
+#define PAD_HELD 0x80153b5cu
+#define PAD_PRESSED2 0x80153b6au
+#define PAD_HELD2 0x80153b6cu
+#define CIRCLE_BIT 0x0020u
+#define MERGE_LO 0x80011ba0u
+#define MERGE_HI 0x80011c25u
+
+static int battle_active;
+static int ff_latch;
+static int latch_armed;
+static int post_animation;
+static int commit_seen;
+static uint8_t slot_class[8];
+
+static void voice_state_diag(void)
+{
+    route_a_diag[VD_BASE + 29] =
+        (uint32_t)battle_active | ((uint32_t)ff_latch << 8) |
+        ((uint32_t)post_animation << 16) |
+        ((uint32_t)latch_armed << 24);
+}
+
+static int operand_is_post(void)
+{
+    uint32_t op = rd32(VM_OPERAND);
+    return op >= MERGE_LO && op <= MERGE_HI;
+}
+
+/* Stop voices in the native queue.  animation_only != 0
+ * stops only class-1 (animation-side) voices, for battle
+ * end; otherwise every voice slot is stopped, for the
+ * next-voice interrupt.  The resident BGM chunk slot is
+ * always excluded, and Mute+Pause is sent directly so the
+ * header+0xc == 1 condition of the native stop body does
+ * not decide whether the sound actually stops.  Slot
+ * completion and pending-count handling mirror the native
+ * stop body 0x8005a31c.  Returns running voices stopped. */
+static unsigned stop_voices(int animation_only, unsigned kind)
+{
+    unsigned i, stopped = 0, discarded = 0;
+    int chunk = ra_cd_hw_our_slot_index();
+    uint32_t run = rd32(CD_HEADER + 8u);
+    uint32_t *e = 0;
+
+    for (i = 0; i < 8; i++) {
+        uint32_t state, type;
+        if ((int)i == chunk) {
+            if (slot_word(i, 4) == 2u &&
+                slot_word(i, 0) != 0x80u)
+                route_a_diag[VD_BASE + 26]++;
+            continue;
+        }
+        state = slot_word(i, 0);
+        type = slot_word(i, 4);
+        if (type != 2u)
+            continue;
+        if (animation_only && slot_class[i] != 1u)
+            continue;
+        if (voice_running_state(state) && run == i) {
+            if (!e) {
+                e = trace_next();
+                trace_fill(e, kind, req_index[i], i);
+            }
+            if (rd32(CD_HEADER + 0xcu) != 1u)
+                route_a_diag[VD_BASE + 25]++;
+            cd_cmd(0x0bu); /* Mute */
+            cd_cmd(0x09u); /* Pause */
+            wr32(CD_SLOTS + i * CD_SLOT_BYTES, 0x80u);
+            wr32(CD_HEADER + 4u, rd32(CD_HEADER + 4u) - 1u);
+            slot_class[i] = 0;
+            prev_state[i] = 0x80u;
+            prev_type[i] = 2u;
+            stopped++;
+        } else if (state == 0x83u) {
+            wr32(CD_SLOTS + i * CD_SLOT_BYTES, 0x80u);
+            wr32(CD_HEADER + 4u, rd32(CD_HEADER + 4u) - 1u);
+            slot_class[i] = 0;
+            prev_state[i] = 0x80u;
+            prev_type[i] = 2u;
+            discarded++;
+        }
+    }
+    if (stopped || discarded) {
+        if (!e) {
+            e = trace_next();
+            trace_fill(e, kind, 0, 0);
+        }
+        e[15] = stopped | (discarded << 8);
+        route_a_diag[VD_BASE + 24] += discarded;
+        route_a_diag[VD_BASE + 31] = route_a_diag[D_TICKS];
+    }
+    return stopped;
+}
+
+void ra_voice_battle_calculation(void)
+{
+    if (!battle_active) {
+        battle_active = 1;
+        ff_latch = 0;
+        latch_armed = 0;
+        post_animation = 0;
+        commit_seen = 0;
+        route_a_diag[VD_BASE + 27]++;
+    }
+    voice_state_diag();
+}
+
+/* Called at the first commit entry of a battle, before the
+ * native commit (and before the skip display step). */
+void ra_voice_battle_commit(void)
+{
+    if (!battle_active || commit_seen)
+        return;
+    commit_seen = 1;
+    route_a_diag[VD_BASE + 28]++;
+    if (ff_latch)
+        route_a_diag[VD_BASE + 23] += stop_voices(1, 17);
+    voice_state_diag();
+}
+
+void ra_voice_battle_committed(void)
+{
+    battle_active = 0;
+    ff_latch = 0;
+    latch_armed = 0;
+    post_animation = 0;
+    commit_seen = 0;
+    voice_state_diag();
+}
 
 uint32_t ra_voice_cmd13(void)
 {
@@ -195,7 +399,11 @@ uint32_t ra_voice_cmd13(void)
         before_state[i] = (uint8_t)slot_word(i, 0);
     e = trace_next();
     trace_fill(e, 13, (word >> 8) & 0xffffu, word & 0xffu);
-    result = ((native_fn)0x80058254u)();
+    if (battle_active && operand_is_post())
+        post_animation = 1;
+    if (battle_active && ff_latch)
+        route_a_diag[VD_BASE + 22] += stop_voices(0, 16);
+    result = call_native(0x80058254u);
     for (i = 0; i < 8; i++) {
         if (slot_word(i, 4) == 2u && slot_word(i, 0) == 0x83u &&
             slot_word(i, 0x10u) == ((word >> 8) & 0xffffu) &&
@@ -209,6 +417,10 @@ uint32_t ra_voice_cmd13(void)
         e[15] = (uint32_t)(assigned + 1);
         req_tick[assigned] = route_a_diag[D_TICKS];
         req_index[assigned] = (word >> 8) & 0xffffu;
+        slot_class[assigned] = !battle_active ? 0 :
+            (post_animation ? 2u : 1u);
+        if (slot_class[assigned] == 2u)
+            route_a_diag[VD_BASE + 30]++;
     } else {
         route_a_diag[VD_BASE + 18]++;
     }
@@ -232,7 +444,14 @@ uint32_t ra_voice_cmd14(void)
         route_a_diag[VD_BASE + 13] += 0x10000u;
     e = trace_next();
     trace_fill(e, 14, 0, 0);
-    return ((native_fn)0x80058388u)();
+    {
+        uint32_t result = call_native(0x80058388u);
+        unsigned i;
+        for (i = 0; i < 8; i++)
+            if (slot_word(i, 0) == 0x80u)
+                slot_class[i] = 0;
+        return result;
+    }
 }
 
 /* Called from the CD-drive entry (main context, about once per
@@ -245,6 +464,20 @@ void ra_voice_diag_poll(void)
     int chunk;
 
     note_mode(rd32(CD_HEADER + 0xcu));
+    if (battle_active) {
+        uint16_t held = (uint16_t)(rd16(PAD_HELD) | rd16(PAD_HELD2));
+        if (operand_is_post())
+            post_animation = 1;
+        if (!ff_latch) {
+            if (!(held & CIRCLE_BIT))
+                latch_armed = 1;
+            else if (latch_armed) {
+                ff_latch = 1;
+                route_a_diag[VD_BASE + 21]++;
+            }
+        }
+        voice_state_diag();
+    }
     chunk = ra_cd_hw_our_slot_index();
     if (chunk >= 0) {
         uint32_t type = slot_word((unsigned)chunk, 4);
@@ -281,6 +514,7 @@ void ra_voice_diag_poll(void)
             e = trace_next();
             trace_fill(e, 15, req_index[i], i);
             e[15] = dur;
+            slot_class[i] = 0;
         }
         prev_state[i] = (uint8_t)state;
         prev_type[i] = (uint8_t)type;
