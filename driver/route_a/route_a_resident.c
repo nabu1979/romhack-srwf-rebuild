@@ -202,6 +202,14 @@ static int config_seen;
  * cancels the loader so neither competes with the following
  * native load / card save.  diag[232] counts these stops. */
 static int flip_stop_pending;
+/* Set on any user flip (SS->PS or PS->SS) once the config is
+ * trusted: the CD drive re-requests the current BGM cue with
+ * the native selection sequence so the selected source starts
+ * at flip time instead of staying silent (SS->PS: the stream
+ * is stopped and the native SEQ was muted) or staying on the
+ * old source (PS->SS) until the next cue.  diag[209] counts
+ * re-requests, [210] skips, [211] packs bgm | ss<<8. */
+static int flip_rerequest_pending;
 /* Loader issue arbitration against native screen generation
  * (TRIAL51 user report, reproduced locally TRIAL52): issuing a
  * chunk in a momentary queue-idle gap during generation lets
@@ -285,6 +293,8 @@ static void sync_source_toggle(void)
         ra_toggle_set(&source_toggle, ss);
         if (was_ss && !source_toggle.ss_enabled)
             flip_stop_pending = 1;
+        if (was_ss != source_toggle.ss_enabled)
+            flip_rerequest_pending = 1;
     }
     route_a_ss_enabled = source_toggle.ss_enabled ? 1u : 0u;
     sync_toggle_diag();
@@ -1240,6 +1250,52 @@ void ra_cd_drive_impl(void)
              * stop/close releases it avoids that path. */
             stop_stream();
             route_a_diag[232]++;
+        }
+    }
+    if (flip_rerequest_pending && io_depth == 0 && !card_held) {
+        /* Re-request the current cue in the newly selected
+         * source (user report: in-game config flip left
+         * silence until the next cue).  The word sequence is
+         * the native selection sequence the sound-test play
+         * handler enqueues (cmd5 fade, cmd0 bgm, cmd1, cmd2,
+         * cmd3 volume), proven in the SELECT-toggle form
+         * (sections 36-37).  Volume rides the manager's
+         * current L/R so in-game levels survive; the loop
+         * word is the sound-test form.  Only while a cue is
+         * actually playing (manager state 0x81) and the
+         * manager queue has room for the five words. */
+        unsigned bgm = rd8(CONTROL + 0x148u);
+        unsigned queued = rd8(CONTROL + 0x149u);
+        flip_rerequest_pending = 0;
+        int target = 0, ti;
+        for (ti = 0; ti < RA_TRACK_COUNT; ti++)
+            if (ra_tracks[ti].kind == 1 &&
+                ra_tracks[ti].ss_record == bgm)
+                target = 1;
+        if (rd8(CONTROL + 0x14bu) == 0x81u && bgm != 0 &&
+            target && 63u - queued >= 6u) {
+            unsigned vol_l = rd16(CONTROL + 0x144u);
+            unsigned vol_r = rd16(CONTROL + 0x146u);
+            if (vol_l > 127u) vol_l = 0x58u;
+            if (vol_r > 127u) vol_r = 0x58u;
+            /* Force the prefetch poll to see the re-request
+             * as a fresh BGM byte change is unnecessary: the
+             * native cmd0/cmd1 sequence reaches Play, which
+             * registers the stream (SS) or plays native
+             * (PS).  Drop any stale prefetch first. */
+            if (prefetch_active) cancel_pending();
+            last_bgm_valid = 0;
+            ra_native_enqueue(0x0501007f);
+            ra_native_enqueue((int)(bgm << 16));
+            ra_native_enqueue(0x01000000);
+            ra_native_enqueue(0x02000000);
+            ra_native_enqueue((int)(0x03000000u |
+                                    (vol_r << 8) | vol_l));
+            route_a_diag[209]++;
+            route_a_diag[211] = bgm |
+                ((uint32_t)source_toggle.ss_enabled << 8);
+        } else {
+            route_a_diag[210]++;
         }
     }
     if (ra_cd_hw_queue_idle_now()) {

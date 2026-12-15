@@ -267,11 +267,13 @@ static void trace_fill(uint32_t *e, unsigned kind, uint32_t index,
 #define PAD_PRESSED2 0x80153b6au
 #define PAD_HELD2 0x80153b6cu
 #define CIRCLE_BIT 0x0020u
+#define CROSS_BIT 0x0040u
 #define MERGE_LO 0x80011ba0u
 #define MERGE_HI 0x80011c25u
 
 static int battle_active;
 static int ff_latch;
+static int x_latch; /* Cross: end animation (section 47) */
 static int post_animation;
 static int commit_seen;
 static uint8_t slot_class[8];
@@ -359,6 +361,7 @@ void ra_voice_battle_calculation(void)
     if (!battle_active) {
         battle_active = 1;
         ff_latch = 0;
+        x_latch = 0;
         post_animation = 0;
         commit_seen = 0;
         route_a_diag[VD_FF + 2] = frame_counter;
@@ -387,6 +390,7 @@ void ra_voice_battle_committed(void)
 {
     battle_active = 0;
     ff_latch = 0;
+    x_latch = 0;
     post_animation = 0;
     commit_seen = 0;
     voice_state_diag();
@@ -398,7 +402,7 @@ void ra_voice_battle_committed(void)
  * Square-skip display), up to RA_FF_EXTRA more steps run in
  * the same frame.  Each extra step re-checks the window so
  * reaching the merge point or commit stops the burst. */
-#define RA_FF_EXTRA 3u
+#define RA_FF_EXTRA 5u
 /* Section 46: the VM burst alone only compressed the
  * script's waits; the animation itself is driven by the
  * task-pool logic update 0x8005dc28 (pool at header
@@ -418,21 +422,35 @@ void ra_voice_battle_committed(void)
  * at its wait point, while everything between lines runs
  * fast.  The section 44 stops remain: a next voice request
  * or battle end still stops a playing animation voice. */
-#define RA_FF_TASK_EXTRA 1u
+#define RA_FF_TASK_EXTRA 2u
+#define RA_X_EXTRA 15u
+#define RA_X_TASK_EXTRA 2u
+static int x_held(void)
+{
+    return battle_active && !commit_seen && !post_animation &&
+           ra_skip_state.phase != 3u &&
+           ((rd16(PAD_HELD) | rd16(PAD_HELD2)) & CROSS_BIT);
+}
 static int ff_held(void)
 {
     return battle_active && !commit_seen && !post_animation &&
            ra_skip_state.phase != 3u &&
-           ((rd16(PAD_HELD) | rd16(PAD_HELD2)) & CIRCLE_BIT);
+           (x_latch || x_held() ||
+            ((rd16(PAD_HELD) | rd16(PAD_HELD2)) & CIRCLE_BIT));
 }
 void ra_ff_task_update(void)
 {
     unsigned extra;
     call_native(0x8005dc28u);
+    if (!x_latch && x_held()) {
+        x_latch = 1;
+        route_a_diag[VD_FF + 10]++;
+        route_a_diag[VD_FF + 11] = frame_counter;
+    }
     if (!ff_held())
         return;
     route_a_diag[VD_FF + 9]++;
-    for (extra = 0; extra < RA_FF_TASK_EXTRA; extra++) {
+    for (extra = 0; extra < (x_latch ? RA_X_TASK_EXTRA : RA_FF_TASK_EXTRA); extra++) {
         if (!ff_held() || operand_is_post())
             break;
         call_native(0x8005dc28u);
@@ -445,6 +463,21 @@ void ra_ff_vm_step(void)
     frame_counter++;
     route_a_diag[VD_FF + 6] = frame_counter;
     call_native(0x8006ad74u);
+    if (!x_latch && x_held()) {
+        x_latch = 1;
+        route_a_diag[VD_FF + 10]++;
+        route_a_diag[VD_FF + 11] = frame_counter;
+    }
+    if (x_latch && battle_active && !commit_seen) {
+        unsigned vi;
+        for (vi = 0; vi < 8; vi++)
+            if (slot_word(vi, 4) == 2u &&
+                (slot_word(vi, 0) == 0x8bu || slot_word(vi, 0) == 0x8cu) &&
+                frame_counter - req_frame[vi] >= 2u) {
+                route_a_diag[VD_BASE + 22] += stop_voices(0, 16);
+                break;
+            }
+    }
     if (!ff_held())
         return;
     if (!ff_latch) {
@@ -453,7 +486,7 @@ void ra_ff_vm_step(void)
         route_a_diag[VD_FF + 5]++;
     }
     route_a_diag[VD_FF + 0]++;
-    for (extra = 0; extra < RA_FF_EXTRA; extra++) {
+    for (extra = 0; extra < (x_latch ? RA_X_EXTRA : RA_FF_EXTRA); extra++) {
         if (!battle_active || commit_seen || post_animation ||
             operand_is_post())
             break;

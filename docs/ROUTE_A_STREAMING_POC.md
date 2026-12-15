@@ -4381,3 +4381,79 @@ TRIAL58ではこの呼出しへhookし、○保持中は論理更新を
   CHD 516,858,788byte、SHA-256
   `f67d43ea37e4812dd563d145b24d7a7debbbdc2ec782df9eba209041316d6b45`、
   chdman verify合格。`route_a_diag`は`0x802108e8`。
+
+## 47. CD設定前提化・切替再要求・早送り・×終了（TRIAL59）
+
+本人決定（2026-12-16）：DuckStation設定を前提にした作りにする。
+基準環境は本人の DuckStation for Android (arm64)
+0.1-13217-g2ae73a6e8、RAM 16MB、VRAM 2MB、
+CD-ROM Read/Seek Speedup Maximum、Preload Image to RAM ON、
+起動・メモリーカード・読み込み中早送り ON、
+オーバークロック OFF、Apply Image Patches OFF、Rewinding OFF。
+8MiB拡張RAM時点で実機では成立していないため、
+CD speedup前提は実機成立の観点で追加の代償にならない。
+設定が効いていない環境は体験保証の対象外とする。
+ゲーム別設定は `profiles/SRWFFMODEXE.ini`
+（識別名 SRWFFMODEXE、gamesettings配下へ置く）。
+検証環境は Wine DuckStation 0.1-13173-gada626051
+（本人版より44ビルド古い）、Software renderer 1x、
+Recompiler、BIOS SCPH-7000系 NTSC-J。
+Android版との差（レンダラ、CPU実行、解像度、PGXP、
+BIOS、正確な設定キー解釈）は未確認として残る。
+検証ハーネスの既定を上記前提へ合わせた。
+Read/Seek Maximumの内部値は0（1=None、2〜6=倍率、0=Maximum）。
+255はローカル版で起動が止まった。
+Preloadは `LoadImageToRAM`、RAM16は `RAMSize=16MBForced`
+（ログで RAM mapped 16MB を確認。8MB savestate読込みで
+8MBへ戻る）、VRAM2は `GPUVRAMSize=2`（反映ログなし、未検証）。
+読み込み中早送りのキーは推定で、ON/OFF単独比較は未実施。
+
+実測（TRIAL58そのまま、Maximum+Preload）：
+第34話会話 head 403tick→137tick、無音約6.8秒→約2.35秒
+（PS側約2.6秒と同水準）。Read/Seek=2でも137tickで床。
+UNDERRUNS=0、CD_ERRORS=0、繰り返しなし。
+戦闘は通常1085→673フレーム、○現行503フレーム。
+本人確認：顔グラフィック切替含め諸々解決、早送りも良好。
+顔グラフィック保持は不要と判断され実装しない。
+曲読み込み競合対策（prefetch、queue-behind、head16、
+idle gap）は、head 137tickが床で外す利益がなく、
+外すと等速環境の破綻条件へ戻るため現行維持とした。
+RAM16MBの複数曲保持は、headが床で効果が小さく
+loader再設計が要るため未実装。キャッシュ上限は
+従来0x80800000固定のまま。VRAM2MBの用途は
+顔保持不要のため見当たらず、前提記録のみ。
+
+実装：
+- PS/SS切替時再要求。マネージャbyte反転を検出し、
+  再生中・対象曲・キュー残量ありのとき原作選曲列
+  （cmd5→cmd0→cmd1→cmd2→cmd3、音量は現在値）を
+  CD駆動文脈で投入する。diag[209]=再要求数。
+  ゲーム内システム設定での両方向実測は未実施
+  （マップ到達actions未整備）。オプション経路では
+  経路Aで再要求3回、会話ロード時1回、画面・入力正常、
+  CD_ERRORS=0。cmd2ループ語とcmd3音量byte順は未検証。
+- ○早送り：task追加2＋VM追加5。同一戦闘で
+  通常673→464フレーム、約1.45倍。1.6倍（421）には
+  届かない。VM追加7は509で悪化。ボイスは切らない。
+- ×戦闘アニメーション終了：真のVM巻き戻しではなく
+  極端な早送り。×ラッチでtask追加2＋VM追加15、
+  ボイスは再生2フレーム後に停止。同一戦闘で
+  338フレーム、計算・確定各1回、cmd13 4回。
+  task追加4以上は進行停止（確定未到達）を実測し棄却。
+  即時終了ではない。結果一致のsnapshot比較、
+  MISS・防御・回避・撃破・敵ターン等は未検証。
+
+検証（合わせた環境、TRIAL59）：
+経路A往復・再入場、経路Bサウンドテスト、会話文字送り、
+戦闘通常・○・×・□（□は1フレーム、cmd13 0回）。
+captureに繰り返しなし、UNDERRUNS=0、CD_ERRORS=0
+（戦闘runは主diagが読めずcapture判定）。
+有限試験であり全場面の保証ではない。
+
+媒体（private作業領域、Drive未配置）：
+- `ROUTE_A_ALL62_TRIAL59`、総333,901セクタ。
+  bin 785,335,152byte、SHA-256
+  `b6ec1c1c157c4c3f8950d286ca8d9dac4ac66a80a396634fcfa9f881597402f0`。
+  CHD 516,788,280byte、SHA-256
+  `d3a3bdbbef2b70358ee6fa0fdbe126face42bca5a28cd5613d23a42b79225f7e`、
+  chdman verify合格。`route_a_diag`は`0x80210da8`。
