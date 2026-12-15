@@ -59,7 +59,7 @@
  *   284 commits seen            285 packed battle/latch/post
  *   286 post-animation voices   287 last stop tick
  * Trace ring at 288..479: 12 entries of 16 words.
- * Fast-forward counters at 480..487 (see VD_FF).
+ * Fast-forward counters at 480..489 (see VD_FF).
  *   +0 tick (audio ticks)       +1 kind<<24 | index<<8 | channel
  *   +2 VM operand pointer       +3 VM depth | skip phase<<8
  *   +4 VM return stack[0]       +5 VM return stack[depth-1]
@@ -85,8 +85,11 @@ extern uint32_t ra_voice_test_native(uint32_t addr);
 extern uint32_t ra_voice_test_cd_cmd(uint32_t cmd);
 static int ra_cd_hw_our_slot_index(void)
 { return ra_voice_test_chunk_slot; }
+static int ra_cd_hw_is_our_slot(int slot)
+{ return slot >= 0 && slot == ra_voice_test_chunk_slot; }
 #else
 extern int ra_cd_hw_our_slot_index(void);
+extern int ra_cd_hw_is_our_slot(int slot);
 #endif
 /* Battle-skip state (route_a_features.c); phase is field 0. */
 struct RaSkipPhase { uint32_t phase; };
@@ -298,13 +301,12 @@ static int operand_is_post(void)
 static unsigned stop_voices(int animation_only, unsigned kind)
 {
     unsigned i, stopped = 0, discarded = 0;
-    int chunk = ra_cd_hw_our_slot_index();
     uint32_t run = rd32(CD_HEADER + 8u);
     uint32_t *e = 0;
 
     for (i = 0; i < 8; i++) {
         uint32_t state, type;
-        if ((int)i == chunk) {
+        if (ra_cd_hw_is_our_slot((int)i)) {
             if (slot_word(i, 4) == 2u &&
                 slot_word(i, 0) != 0x80u)
                 route_a_diag[VD_BASE + 26]++;
@@ -396,26 +398,54 @@ void ra_voice_battle_committed(void)
  * Square-skip display), up to RA_FF_EXTRA more steps run in
  * the same frame.  Each extra step re-checks the window so
  * reaching the merge point or commit stops the burst. */
-#define RA_FF_EXTRA 7u
-/* The battle script waits for each voice to finish before
- * issuing the next one, so extra VM steps alone leave the
- * voice length as the floor (measured: interrupt stops
- * never occurred).  While Circle is held, an animation
- * voice that has played for this many frames is stopped
- * (Mute+Pause, slot completed) so the script advances and
- * the next voice starts; the voice itself always plays at
- * natural speed until then.  15 frames = 0.25 s. */
-#define RA_FF_VOICE_GRACE 15u
+#define RA_FF_EXTRA 3u
+/* Section 46: the VM burst alone only compressed the
+ * script's waits; the animation itself is driven by the
+ * task-pool logic update 0x8005dc28 (pool at header
+ * 0x801514c8 +16, 64 entries x 40 bytes; per entry it
+ * decrements script timers, steps the entry script via
+ * 0x80061674/0x8006170c and integrates positions; it does
+ * not draw).  Its only call site is 0x8005d8c0 inside the
+ * per-frame task function 0x8005d524, between the spawn
+ * queue timers and the draw calls 0x8005ddcc/0x8005f05c.
+ * ra_ff_task_update is hooked at that call site and, while
+ * Circle is held in a battle, runs the logic update extra
+ * times in the same frame so the movement itself speeds
+ * up.  Spawn-queue timers and drawing still run once per
+ * frame.  Voices are no longer cut at 0.25 s (the TRIAL57
+ * form read as "the voices just disappear"): a voice plays
+ * to its end at natural speed and the script waits for it
+ * at its wait point, while everything between lines runs
+ * fast.  The section 44 stops remain: a next voice request
+ * or battle end still stops a playing animation voice. */
+#define RA_FF_TASK_EXTRA 1u
+static int ff_held(void)
+{
+    return battle_active && !commit_seen && !post_animation &&
+           ra_skip_state.phase != 3u &&
+           ((rd16(PAD_HELD) | rd16(PAD_HELD2)) & CIRCLE_BIT);
+}
+void ra_ff_task_update(void)
+{
+    unsigned extra;
+    call_native(0x8005dc28u);
+    if (!ff_held())
+        return;
+    route_a_diag[VD_FF + 9]++;
+    for (extra = 0; extra < RA_FF_TASK_EXTRA; extra++) {
+        if (!ff_held() || operand_is_post())
+            break;
+        call_native(0x8005dc28u);
+        route_a_diag[VD_FF + 8]++;
+    }
+}
 void ra_ff_vm_step(void)
 {
-    unsigned extra, i;
+    unsigned extra;
     frame_counter++;
     route_a_diag[VD_FF + 6] = frame_counter;
     call_native(0x8006ad74u);
-    if (!battle_active || commit_seen || post_animation ||
-        ra_skip_state.phase == 3u)
-        return;
-    if (!((rd16(PAD_HELD) | rd16(PAD_HELD2)) & CIRCLE_BIT))
+    if (!ff_held())
         return;
     if (!ff_latch) {
         ff_latch = 1;
@@ -423,14 +453,6 @@ void ra_ff_vm_step(void)
         route_a_diag[VD_FF + 5]++;
     }
     route_a_diag[VD_FF + 0]++;
-    for (i = 0; i < 8; i++) {
-        if (slot_class[i] == 1u && slot_word(i, 4) == 2u &&
-            voice_running_state(slot_word(i, 0)) &&
-            frame_counter - req_frame[i] >= RA_FF_VOICE_GRACE) {
-            route_a_diag[VD_FF + 7] += stop_voices(1, 16);
-            break;
-        }
-    }
     for (extra = 0; extra < RA_FF_EXTRA; extra++) {
         if (!battle_active || commit_seen || post_animation ||
             operand_is_post())

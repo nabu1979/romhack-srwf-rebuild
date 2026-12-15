@@ -4222,3 +4222,162 @@ R1プロローグ早送りと顔画像guardの再確認、SE要求
   CHD 517,396,015byte、SHA-256
   `aaf69724e8128cf9edb4e3c1ccc20d7a45569bce17e0cd4a3437661f6b02f880`、
   chdman verify合格。`route_a_diag`は`0x80210038`。
+
+## 46. TRIAL58：SE干渉対策・曲開始の前倒し・早送りの見直し
+
+2026-12-15、TRIAL57確認で本人が「seと曲が干渉しあって
+ないかな。文字送りするたびに止まったり速まったりする。
+曲の出始めをPS並みにしないとゲームとしての体験が悪
+すぎる」「早送りになってる？体感的に全く感じない。
+ボイスがなくなってるだけ」と指摘した。3課題を
+TRIAL58へまとめた。
+
+### SEと曲の干渉
+
+ローカル再現（Wine DuckStation、8MiB RAM、第34話
+会話archive49、○文字送り44回）：TRIAL57でも無音窓・
+1.3003秒lag非無音完全一致・速度変化は検出されず、
+UNDERRUNS=0だった。本人環境の症状はローカルでは
+再現していない。PS側対照とサウンドテストSE連打対照
+は未実施。
+
+原因候補として最も整合するのはrefillの取りこぼしで
+ある。refillはaudio tick尾でSPU IRQ flagをpollするが、
+tickはmain loop callbackで、文字送りのページ生成・
+顔画像読込み等でmainが止まるとtickが0.325秒（ring
+slot長）以上空き、複数IRQ境界が1bit latchに潰れて
+refill先がplayheadとずれる。再生中slotへの上書きは
+「速まる」、旧データ繰り返しは「止まる」として聞こ
+える。同期読込み待ちspinのrefillにも、cache完了後は
+働かない穴があった。SEが予約voice 22/23のpitch・
+音量・PMON/NON/EON maskへ触る経路も、Flush wrapper
+hookが1箇所しかないため排除できていない。
+
+対策（推測修正ではなく、機構として穴を塞ぐ範囲）：
+- refillをaudio tickに加えCD駆動入口と同期読込み待ち
+  spin（loader状態によらず）からも呼ぶ。IRQ flagは
+  最初にpollした文脈が1境界につき1回だけ消費する。
+- service_refill冒頭で毎回PMON/NON/EON予約bit消去、
+  両voiceのpitch書戻し、音量再assertを行う。ADSRは
+  envelope摂動を避けるため書き戻さない。
+
+本人環境で効くかは未確認である。
+
+### 曲の出始め
+
+内訳実測（第34話会話、TRIAL57）：cmd5即時停止から
+開始まで621tick（10.35秒）。うちcmd5→Play相当138
+tick、Play→head483tick。loaderはPlay（SEQ hash特定）
+後でなければ開始できず、発行はCDキュー完全idle＋
+idle gap30駆動が条件で、画面生成読込み中はほぼ
+発行できなかった。
+
+対策：
+- マネージャBGM byte（CONTROL+0x148、SS record番号
+  そのものと実測確定）の変化をCD駆動でpollし、SS
+  有効・再生中/pendingなし・load byte≠0なら対象曲の
+  loaderを先行開始する（prefetch）。PlayでSEQ hashを
+  再確認してadoptionする。誤判定でも無駄な読込みで
+  済み、誤再生しない。マネージャのall-key-offが
+  prefetchをcancelしていたため、prefetch中はcancel
+  しないよう分けた（初回ビルドでadoption 0回・
+  cancel 2回を実測して特定）。
+- RAS2ヘッダセクタ読込みを廃止。設定表のtotal/
+  pitch/file_sectorsはビルド時にコンテナスライスと
+  照合済みであることに依存する。
+- 同一曲cache再利用：停止後に同じ曲を再選択したら
+  常駐headから開始しfrontierから読込み再開する。
+- queue-behind発行：head到達までとfrontier 48slot
+  未満の間、chunkを原作要求の後ろへ積む。原作要求が
+  先に走り、同期読込みベニアがキュー完全idleまで
+  待つため、chunkは同期読込みを落とさず遅らせるだけ
+  である（TRIAL52の破綻条件に触れない）。以降は
+  idleキュー＋gap8駆動へ戻る。
+- loaderに2chunk pipeline（max_flight）を実装したが、
+  駆動は単一飛行のままにした。pipelineでは開始が
+  head183tickまで早まったが生成backlogで後続chunkが
+  飢餓しUNDERRUNS=4だった。head8単一飛行は開始
+  149tickでUNDERRUNS=4〜9、head24は無音439tickで
+  clean、head16単一飛行が開始403tick・UNDERRUNS=0で
+  最良だった。生成読込みのCD総量が律速であり、曲を
+  早く始めるほど生成と供給が競合する。
+
+結果（第34話会話）：cmd5→開始621tick（10.35秒）→
+403tick（6.72秒）、capture無音10.4秒→6.8秒、
+UNDERRUNS=0、CD_ERRORS=0、非無音完全一致なし。
+タイトルSS head310tick、オプション330tick、サウンド
+セレクト切替205〜332tick。PS側の同遷移は無音約2.6秒
+（フェード可聴分を含む）で、PS並みには届いていない。
+残りの律速は画面生成読込みのCD総量とhead16slot
+（256KiB）の転送である。SEQ/VABアーカイブ読込みの
+短絡（§22設計）は今回も入れていない。入れる場合は
+単独変数で、cmd1がheadを待たない非同期待ちへの
+再設計から始めること。
+
+### ○早送り
+
+戦闘アニメーションの動き本体はtask pool
+（header 0x801514c8、poolは+16、64件×40byte）の
+論理更新0x8005dc28で駆動される。呼出し元は
+0x8005d8c0の1箇所で、spawn queueタイマと描画
+（0x8005ddcc/0x8005f05c）の間にある。論理更新は
+entry script step（0x80061674/0x8006170c）と位置
+積分・カウンタ減算のみで描画しない。0x80113a70は
+BIOS syscall stub（jr 0xa0）で、§45で繰り返しても
+効果がなかったのはこのためである。
+
+TRIAL58ではこの呼出しへhookし、○保持中は論理更新を
+追加1回、VM stepを追加3回実行する。ボイス0.25秒
+切りは廃止し、ボイスは等倍で最後まで流れてscriptが
+待ち地点で待つ形へ戻した。次のボイス要求時と戦闘
+終了時の停止（§44）は残る。
+
+実測（同一戦闘、命中・反撃、最終確認savestate移植）：
+- 通常1085フレーム（§45）。
+- TRIAL57（VM追加7・0.25秒切り）：825フレーム、
+  ボイス4件すべて切断。
+- TRIAL58（task追加1・VM追加3・切らない）：907〜938
+  フレーム、cmd13 4回・完了4回、早期停止0回。
+  ボイス総量約507フレームが下限で、台詞区間は等倍、
+  無台詞区間は約578→約400フレーム（約1.4倍）。
+- task追加3＋VM追加7では台詞画面で進行が止まった
+  （確定到達せず）。task追加2は959フレームで追加1
+  より悪かった。spawn queueタイマは繰り返していない
+  ため、出現タイミングが律速として残る。
+- □スキップ：cmd13 0回、計算・確定各1回、マップ
+  復帰正常。
+
+体感倍率は全体で約1.2倍にとどまる。ボイスを切る形
+（825フレーム）と切らない形（907〜938フレーム）の
+どちらを採るかは本人の判断材料として提示する。
+
+### 検証
+
+- 経路A（PS往復2回→SS選択→タイトル→オプション
+  再入場→高速退出→再入場、SS往復）：画面・入力
+  正常、CD_ERRORS=0、UNDERRUNS=0、captureに非無音
+  完全一致なし。
+- 経路B（SSでNO.1再生・停止・再再生→NO.2切替→
+  オプション復帰→NO.2選曲維持→NO.32再生→復帰→
+  NO.32維持→タイトル）：画面・入力正常、
+  CD_ERRORS=0、UNDERRUNS=0、選曲維持成立。
+- 第34話会話の文字送り44回：無音は遷移時のみ、
+  繰り返し・速度変化なし。
+- hostテスト：CD（pipeline・begin_at再開含む）、
+  ring、voice（切らない形・task追加含む）合格。
+  featuresはhostビルド手段（32bit libc不在）のため
+  今回未実行。PoC既存7件失敗は従来通り。
+
+未確認：SE干渉の本人環境での解消、PS側対照、
+プロローグ・マップ・戦闘の曲切替開始時間の網羅、
+撃破と撃墜台詞、MISS・防御・回避・敵ターン、
+連続戦闘、動画・カード復帰、本人環境・実機。
+有限試験であり全場面の保証ではない。
+
+媒体（private作業領域、Drive未配置）：
+- `ROUTE_A_ALL62_TRIAL58`、総333,900セクタ。
+  bin 785,332,800byte、SHA-256
+  `49d49f24e9270f4bd6b066f7fbd4fb0693c8c10ca9fbe729c64a039532f32096`。
+  CHD 516,858,788byte、SHA-256
+  `f67d43ea37e4812dd563d145b24d7a7debbbdc2ec782df9eba209041316d6b45`、
+  chdman verify合格。`route_a_diag`は`0x802108e8`。

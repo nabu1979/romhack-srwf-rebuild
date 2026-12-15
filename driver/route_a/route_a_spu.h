@@ -76,6 +76,9 @@ void ra_spu_voice_setup(struct ra_spu *, unsigned voice, uint32_t ring_addr,
                         uint16_t pitch, uint16_t vol_left, uint16_t vol_right);
 void ra_spu_voice_volume(struct ra_spu *, unsigned voice,
                          uint16_t vol_left, uint16_t vol_right);
+/* Rewrite the pitch register only (TRIAL58 reassert against
+ * native shadow writes landing on the reserved pair). */
+void ra_spu_voice_pitch(struct ra_spu *, unsigned voice, uint16_t pitch);
 void ra_spu_key_on(struct ra_spu *, uint32_t voice_mask);
 void ra_spu_key_off(struct ra_spu *, uint32_t voice_mask);
 /* LSAX: repeat (loop-start) byte address in SPU RAM.  Readable,

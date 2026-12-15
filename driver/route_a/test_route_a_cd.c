@@ -50,6 +50,39 @@ static int fake_poll(void *ctx)
     memcpy(fake.dst, disc + fake.lba * 2048, fake.sectors * 2048);
     return 1;
 }
+/* FIFO fake: up to two reads queued, each lands 5 ticks
+ * after the previous one (queue-behind pipeline). */
+static struct {
+    struct { uint32_t lba, sectors; uint8_t *dst; int ticks; } q[4];
+    int n;
+    unsigned issues;
+} fifo;
+static int fifo_issue(void *ctx, uint32_t lba, uint32_t sectors,
+                      uint8_t *dst)
+{
+    (void)ctx;
+    assert(fifo.n < 4);
+    fifo.q[fifo.n].lba = lba;
+    fifo.q[fifo.n].sectors = sectors;
+    fifo.q[fifo.n].dst = dst;
+    fifo.q[fifo.n].ticks = 5;
+    fifo.n++;
+    fifo.issues++;
+    return 0;
+}
+static int fifo_poll(void *ctx)
+{
+    (void)ctx;
+    if (!fifo.n) return 1;
+    if (--fifo.q[0].ticks > 0) return 0;
+    memcpy(fifo.q[0].dst, disc + fifo.q[0].lba * 2048,
+           fifo.q[0].sectors * 2048);
+    fifo.q[0] = fifo.q[1];
+    fifo.q[1] = fifo.q[2];
+    fifo.q[2] = fifo.q[3];
+    fifo.n--;
+    return 1;
+}
 static int fake_native_busy(void *ctx)
 {
     (void)ctx;
@@ -124,8 +157,8 @@ int main(void)
     assert(head_tick > 0);
     assert(l.state == RA_CD_DONE);
     assert(ra_cd_loaded_blocks(&l) == TOTAL_BLOCKS);
-    /* Header + 294 slot pairs, one pair per chunk. */
-    assert(fake.issues == 1 + SLOTS);
+    /* 294 slot pairs, one pair per chunk; no header read. */
+    assert(fake.issues == SLOTS);
     /* Cache holds interleaved slot pairs. */
     assert(cache[0] == 0 && cache[8192] == 255);
     assert(cache[2 * 8192] == 1 && cache[3 * 8192] == 254);
@@ -179,26 +212,40 @@ int main(void)
         assert(p.abs_copied > 12 * SLOT_BLOCKS);
     }
 
-    /* Header mismatch is an error, not a silent stream. */
+    /* TRIAL58 cache reuse: begin_at with the head already
+     * resident reports no head event (head_reported preset),
+     * issues only the remaining chunks, and a full-cache
+     * begin_at is DONE immediately with no issues. */
     memset(&fake, 0, sizeof fake);
-    disc[0] = 'X';
     ra_cd_init(&l);
-    assert(ra_cd_begin(&l, 0, FILE_SECTORS, TOTAL_BLOCKS, SLOT_BLOCKS,
-                       12, 1, cache) == 0);
-    events = 0;
-    ticks = 0;
-    while (!events && ticks++ < 100)
-        events = ra_cd_tick(&l, &io);
-    assert(events & RA_CD_EV_ERROR);
-    assert(l.state == RA_CD_ERROR);
-    disc[0] = 'R';
+    assert(ra_cd_begin_at(&l, 0, FILE_SECTORS, TOTAL_BLOCKS,
+                          SLOT_BLOCKS, 8, 2, cache, 8) == 0);
+    assert(l.state == RA_CD_LOADING && l.head_reported);
+    assert(l.slots_loaded == 8);
+    events = 0; ticks = 0;
+    while (!(events & RA_CD_EV_DONE) && ticks++ < 100000) {
+        unsigned ev = ra_cd_tick(&l, &io);
+        assert(!(ev & RA_CD_EV_HEAD));
+        assert(!(ev & RA_CD_EV_ERROR));
+        events |= ev;
+    }
+    assert(events & RA_CD_EV_DONE);
+    assert(fake.issues == (SLOTS - 8 + 1) / 2);
+    memset(&fake, 0, sizeof fake);
+    assert(ra_cd_begin_at(&l, 0, FILE_SECTORS, TOTAL_BLOCKS,
+                          SLOT_BLOCKS, 8, 2, cache, SLOTS) == 0);
+    assert(l.state == RA_CD_DONE);
+    assert(ra_cd_tick(&l, &io) == RA_CD_EV_NONE);
+    assert(fake.issues == 0);
+    assert(ra_cd_begin_at(&l, 0, FILE_SECTORS, TOTAL_BLOCKS,
+                          SLOT_BLOCKS, 8, 2, cache, SLOTS + 1) != 0);
 
     /* Cancel waits for the in-flight read to settle. */
     memset(&fake, 0, sizeof fake);
     ra_cd_init(&l);
     assert(ra_cd_begin(&l, 0, FILE_SECTORS, TOTAL_BLOCKS, SLOT_BLOCKS,
                        12, 1, cache) == 0);
-    assert(ra_cd_tick(&l, &io) == RA_CD_EV_NONE); /* header issued */
+    assert(ra_cd_tick(&l, &io) == RA_CD_EV_NONE); /* chunk issued */
     assert(ra_cd_cancel(&l, &io) == 0);
     ticks = 0;
     while (!ra_cd_cancel(&l, &io) && ticks++ < 100)
@@ -207,13 +254,13 @@ int main(void)
 
     /* TRIAL09 hold_issue: a drive that observes a completion
      * must not issue the next chunk in the same drive; the
-     * following drive issues it.  Header completes under hold,
-     * no chunk follows until hold clears. */
+     * following drive issues it.  A chunk completes under
+     * hold, no chunk follows until hold clears. */
     memset(&fake, 0, sizeof fake);
     ra_cd_init(&l);
     assert(ra_cd_begin(&l, 0, FILE_SECTORS, TOTAL_BLOCKS, SLOT_BLOCKS,
                        12, 1, cache) == 0);
-    assert(ra_cd_tick(&l, &io) == RA_CD_EV_NONE); /* header issued */
+    assert(ra_cd_tick(&l, &io) == RA_CD_EV_NONE); /* chunk issued */
     assert(fake.issues == 1 && l.in_flight);
     l.hold_issue = 1;
     ticks = 0;
@@ -271,7 +318,7 @@ int main(void)
         assert(ev2 & RA_CD_EV_HEAD);
         assert(l2.state == RA_CD_DONE);
         assert(ra_cd_loaded_blocks(&l2) == 107090);
-        assert(fake.issues == 1 + 210);
+        assert(fake.issues == 210);
         assert(cache[0] == 0 && cache[8192] == 255);
         assert(cache[209 * 2 * 8192] == 209 % 251);
         /* Switch back to No.1; head content follows. */
@@ -289,8 +336,8 @@ int main(void)
     }
 
     /* TRIAL04 geometry: head 8 slots, chunk 2 slot pairs.
-     * Head must arrive after header + 4 chunks, and the whole
-     * song in header + ceil(294/2) requests. */
+     * Head must arrive after 4 chunks, and the whole song in
+     * ceil(294/2) requests. */
     build_disc();
     memset(&fake, 0, sizeof fake);
     memset(cache, 0xa5, sizeof cache);
@@ -306,15 +353,15 @@ int main(void)
         if ((ev & RA_CD_EV_HEAD) && head_tick < 0) {
             head_tick = ticks;
             assert(l.slots_loaded == 8);
-            /* Header + 4 head chunks, plus the next chunk the
-             * same tick issues after reporting head. */
-            assert(fake.issues == 1 + 4 + 1);
+            /* 4 head chunks, plus the next chunk the same
+             * tick issues after reporting head. */
+            assert(fake.issues == 4 + 1);
             assert(ra_cd_loaded_blocks(&l) == 8 * SLOT_BLOCKS);
         }
     }
     assert(head_tick > 0);
     assert(l.state == RA_CD_DONE);
-    assert(fake.issues == 1 + (SLOTS + 1) / 2);
+    assert(fake.issues == (SLOTS + 1) / 2);
     assert(cache[0] == 0 && cache[8192] == 255);
     assert(cache[293 * 2 * 8192] == 293 % 251);
 
@@ -351,8 +398,9 @@ int main(void)
 
     /* Container offset: a small RAS2 (5120 blocks, 10 slots,
      * 81 sectors) placed at sector 1000 of the container must
-     * be read from there -- header issue at the offset, chunk
-     * issues offset-relative, cache content from the slice,
+     * be read from there -- chunk issues offset-relative
+     * (first chunk at offset+1, past the header sector),
+     * cache content from the slice,
      * never from sector 0. */
     {
         uint32_t i;
@@ -372,7 +420,7 @@ int main(void)
         assert(ra_cd_begin(&l, 1000, 81, 5120, SLOT_BLOCKS,
                            8, 2, cache) == 0);
         assert(ra_cd_tick(&l, &io) == RA_CD_EV_NONE);
-        assert(fake.lba == 1000 && fake.sectors == 1);
+        assert(fake.lba == 1001 && fake.sectors == 16);
         events = 0; ticks = 0;
         while (!(events & RA_CD_EV_DONE) && ticks++ < 10000) {
             events |= ra_cd_tick(&l, &io);
@@ -381,10 +429,45 @@ int main(void)
         assert(events & RA_CD_EV_HEAD);
         assert(l.state == RA_CD_DONE);
         assert(ra_cd_loaded_blocks(&l) == 5120);
-        assert(fake.issues == 1 + 5);
+        assert(fake.issues == 5);
         assert(cache[0] == 40 && cache[8192] == 200);
         assert(cache[9 * 2 * 8192] == 49);
         assert(cache[9 * 2 * 8192 + 8192] == 191);
+    }
+
+    /* Pipeline: max_flight 2 queues the second chunk behind
+     * the first before either completes; slots_loaded still
+     * advances in order and head fires at 8. */
+    {
+        struct ra_cd_io fio = {0, fifo_issue, fifo_poll,
+                               fake_native_busy, 0};
+        build_disc();
+        memset(&fifo, 0, sizeof fifo);
+        memset(&fake, 0, sizeof fake);
+        fake.native_busy = 1; /* queue-behind: busy is ignored
+                               * for the second chunk */
+        ra_cd_init(&l);
+        assert(ra_cd_begin(&l, 0, FILE_SECTORS, TOTAL_BLOCKS,
+                           SLOT_BLOCKS, 8, 8, cache) == 0);
+        l.max_flight = 4;
+        /* First issue is still native-busy gated in the
+         * model; the resident's queue-behind bypass lives
+         * in the hw issue, so clear busy for issue one. */
+        fake.native_busy = 0;
+        assert(ra_cd_tick(&l, &fio) == RA_CD_EV_NONE);
+        assert(fifo.issues == 4 && l.in_flight == 4);
+        assert(l.slots_issued == 32 && l.slots_loaded == 0);
+        events = 0; ticks = 0;
+        while (!(events & RA_CD_EV_DONE) && ticks++ < 100000) {
+            events |= ra_cd_tick(&l, &fio);
+            assert(!(events & RA_CD_EV_ERROR));
+            assert(l.in_flight <= 4);
+            assert(l.slots_loaded <= l.slots_issued);
+        }
+        assert(events & RA_CD_EV_HEAD);
+        assert(l.state == RA_CD_DONE);
+        assert(l.slots_loaded == SLOTS);
+        assert(cache[0] == 0 && cache[8192] == 255);
     }
 
     printf("route_a_cd tests ok (head_tick=%d)\n", head_tick);

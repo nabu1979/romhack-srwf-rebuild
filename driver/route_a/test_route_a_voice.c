@@ -14,6 +14,7 @@ int ra_voice_test_chunk_slot = -1;
 static uint32_t cd_cmds[16];
 static unsigned cd_cmd_count;
 static unsigned vm_step_count;
+static unsigned task_update_count;
 
 uint32_t ra_voice_test_cd_cmd(uint32_t cmd)
 {
@@ -45,6 +46,10 @@ uint32_t ra_voice_test_native(uint32_t addr)
         vm_step_count++;
         return 0;
     }
+    if (addr == 0x8005dc28u) {
+        task_update_count++;
+        return 0;
+    }
     assert(addr == 0x80058388u);
     for (i = 0; i < 8; i++)
         if (slot_word(i, 4) == 2u && slot_word(i, 0) != 0x80u) {
@@ -70,6 +75,7 @@ static void setup(void)
     memset(req_frame, 0, sizeof(req_frame));
     cd_cmd_count = 0;
     vm_step_count = 0;
+    task_update_count = 0;
     ra_voice_test_chunk_slot = -1;
     wr32(CD_HEADER + 0xcu, 1u);      /* mode */
     wr32(CD_HEADER + 8u, 0xffffffffu); /* running: none */
@@ -139,9 +145,10 @@ int main(void)
     wr32(PAD_HELD, CIRCLE_BIT);
     ra_ff_vm_step();
     assert(vm_step_count == 3u + RA_FF_EXTRA + 1u);
-    /* Voice grace: held Circle stops an animation voice
-     * after RA_FF_VOICE_GRACE frames so the script can
-     * advance; before that it keeps playing. */
+    /* No voice cut: held Circle never stops a playing
+     * animation voice by itself; it plays to its end and
+     * the script waits.  The task logic update repeats
+     * while Circle is held in battle, once otherwise. */
     setup();
     ra_voice_battle_calculation();
     request_voice(10);
@@ -149,15 +156,18 @@ int main(void)
     wr32(PAD_HELD, CIRCLE_BIT);
     {
         unsigned f;
-        for (f = 0; f < RA_FF_VOICE_GRACE - 1u; f++)
+        for (f = 0; f < 60u; f++)
             ra_ff_vm_step();
         assert(slot_word(0, 0) == 0x8cu);
-        ra_ff_vm_step();
-        assert(slot_word(0, 0) == 0x80u);
-        assert(route_a_diag[VD_FF + 7] == 1u);
-        assert(cd_cmd_count == 2u); /* Mute + Pause */
+        assert(cd_cmd_count == 0u);
     }
+    ra_ff_task_update();
+    assert(task_update_count == 1u + RA_FF_TASK_EXTRA);
+    assert(route_a_diag[VD_FF + 8] == RA_FF_TASK_EXTRA);
+    assert(route_a_diag[VD_FF + 9] == 1u);
     wr32(PAD_HELD, 0);
+    ra_ff_task_update();
+    assert(task_update_count == 2u + RA_FF_TASK_EXTRA);
 
     /* Outside a battle: no extra steps. */
     setup();

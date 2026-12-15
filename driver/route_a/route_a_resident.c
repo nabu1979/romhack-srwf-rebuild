@@ -425,6 +425,25 @@ static int pending_mode, pending_loops;
 static int pending_started;
 static uint32_t pending_tick;
 static int loader_wanted; /* begin once loader settles to idle */
+/* TRIAL58 head-start shortening.  prefetch_active: the loader
+ * was started from the manager BGM byte change (cmd0 time,
+ * before Play identifies the cue by SEQ hash) and pending_owner
+ * is still -1; Play adopts it if the SEQ identity matches.
+ * cache_track: which track's slot pairs the cache currently
+ * holds (cd_loader.slots_loaded of them), for same-track reuse
+ * after a stop.  resume_slots: frontier a loader begin should
+ * resume from instead of reloading the head.
+ * diag[220]=prefetch starts, [221]=adoptions,
+ * [222]=prefetch head-ready before Play, [223]=prefetch
+ * cancels, [224]=last adoption tick, [225]=slots resident at
+ * adoption, [226]=last prefetch start tick, [227]=last stream
+ * start tick, [228]=same-track cache reuses,
+ * [233]=slots refilled from the CD-drive context. */
+static int prefetch_active;
+static int cache_track = -1;
+static uint32_t resume_slots;
+static uint8_t last_bgm;
+static int last_bgm_valid;
 /* Incremental SEQ scan state for tick-side switch detection.
  * Budget per tick bounds the hash cost inside the audio tick;
  * see ra_seq_scan in route_a_cue.h for why a whole-SEQ hash
@@ -875,10 +894,13 @@ static int start_cached(int idx, int owner, uint32_t loaded_blocks)
 
 static void cancel_pending(void)
 {
+    if (prefetch_active) route_a_diag[223]++;
+    prefetch_active = 0;
     pending_track = -1;
     pending_owner = -1;
     pending_started = 0;
     loader_wanted = 0;
+    resume_slots = 0;
     ra_cd_cancel(&cd_loader, ra_cd_hw_io());
     route_a_diag[D_CD_PENDING_TRACK] = 0xffffffffu;
 }
@@ -958,18 +980,104 @@ static void begin_pending_stream(int idx, int owner, int mode,
 {
     watch_active = 0;
     if (player.playing) stop_stream();
-    cancel_pending();
-    pending_track = idx;
-    pending_owner = owner;
-    pending_mode = mode;
-    pending_loops = loops;
-    pending_started = 0;
-    pending_retries = 0;
-    user_paused = 0;
-    loader_wanted = 1;
+    if (pending_track == idx && !pending_started &&
+        (prefetch_active ||
+         cd_loader.state == RA_CD_LOADING ||
+         cd_loader.state == RA_CD_DONE)) {
+        /* Adopt the prefetch (or an identical pending load):
+         * the cache frontier is kept, only ownership lands.
+         * Identity was just verified by SEQ hash at Play, so
+         * a prefetch keyed on the manager BGM byte cannot
+         * start the wrong track.  drive_loader keys on at
+         * once if the head is already resident. */
+        prefetch_active = 0;
+        pending_owner = owner;
+        pending_mode = mode;
+        pending_loops = loops;
+        pending_retries = 0;
+        user_paused = 0;
+        if (cd_loader.state == RA_CD_IDLE ||
+            cd_loader.state == RA_CD_ERROR)
+            loader_wanted = 1;
+        route_a_diag[221]++;
+        route_a_diag[224] = route_a_diag[D_TICKS];
+        route_a_diag[225] = cd_loader.slots_loaded;
+        route_a_diag[D_CD_PENDING_TRACK] = (uint32_t)idx;
+        return;
+    }
+    {
+        /* Same-track cache reuse: a stop cancels the pending
+         * load but leaves the resident slot pairs in cache.
+         * Re-selecting that track (sound-test replay, SS->PS
+         * ->SS) starts from the resident head and resumes
+         * loading at the frontier instead of re-reading. */
+        uint32_t reuse = 0;
+        if (cache_track == idx &&
+            cd_loader.slots_loaded >= RA_HEAD_SLOTS)
+            reuse = cd_loader.slots_loaded;
+        cancel_pending();
+        pending_track = idx;
+        pending_owner = owner;
+        pending_mode = mode;
+        pending_loops = loops;
+        pending_started = 0;
+        pending_retries = 0;
+        user_paused = 0;
+        loader_wanted = 1;
+        resume_slots = reuse;
+        if (reuse) route_a_diag[228]++;
+    }
     cd_transition_hold = 1;
     cd_idle_drives = 0;
     route_a_diag[D_CD_PENDING_TRACK] = (uint32_t)idx;
+}
+
+/* Prefetch poll (CD-drive context): when the manager BGM byte
+ * changes to a target cue while no stream is playing, start
+ * the loader immediately so the head read overlaps the native
+ * fade gate and SEQ/VAB archive load instead of starting
+ * after them at Play.  The byte is the SS record number
+ * (measured: options 50, intermission 52, dialogue 53);
+ * adoption at Play re-verifies identity by SEQ hash, and a
+ * mismatch cancels through the normal pending path.  Issue
+ * arbitration is unchanged: chunks still wait for a
+ * continuously idle queue (TRIAL52), so prefetch cannot
+ * insert itself into a generation load; it only removes the
+ * Play-time registration delay and the idle-gap restart. */
+static void prefetch_poll(void)
+{
+    uint8_t bgm = rd8(CONTROL + 0x148u);
+    uint8_t load = rd8(CONTROL + 0x14au);
+    int i;
+    if (last_bgm_valid && bgm == last_bgm)
+        return;
+    last_bgm = bgm;
+    last_bgm_valid = 1;
+    if (!ra_toggle_route_ss(&source_toggle, 1) ||
+        player.playing || pending_track >= 0 || watch_active ||
+        io_depth > 0 || card_held || load == 0)
+        return;
+    for (i = 0; i < RA_TRACK_COUNT; i++) {
+        if (ra_tracks[i].kind == 1 &&
+            ra_tracks[i].ss_record == bgm) {
+            pending_track = i;
+            pending_owner = -1;
+            pending_mode = 0;
+            pending_loops = 0;
+            pending_started = 0;
+            pending_retries = 0;
+            prefetch_active = 1;
+            loader_wanted = 1;
+            resume_slots =
+                cache_track == i &&
+                cd_loader.slots_loaded >= RA_HEAD_SLOTS
+                    ? cd_loader.slots_loaded : 0;
+            route_a_diag[220]++;
+            route_a_diag[226] = route_a_diag[D_TICKS];
+            route_a_diag[D_CD_PENDING_TRACK] = (uint32_t)i;
+            return;
+        }
+    }
 }
 
 static void drive_loader(void)
@@ -995,16 +1103,19 @@ static void drive_loader(void)
         /* The loader's sector offsets are container-relative:
          * hw passes offset*2048 to the native queue API, which
          * resolves it inside the RASALL.BIN file (ID 11). */
-        if (ra_cd_begin(&cd_loader, cfg->container_offset_sectors,
-                        cfg->file_sectors,
-                        cfg->total_blocks, RA_SLOT_BLOCKS,
-                        RA_HEAD_SLOTS, RA_CHUNK_SLOTS,
-                        (uint8_t *)RA_CACHE_BASE) != 0) {
+        if (ra_cd_begin_at(&cd_loader, cfg->container_offset_sectors,
+                           cfg->file_sectors,
+                           cfg->total_blocks, RA_SLOT_BLOCKS,
+                           RA_HEAD_SLOTS, RA_CHUNK_SLOTS,
+                           (uint8_t *)RA_CACHE_BASE,
+                           resume_slots) != 0) {
             route_a_diag[D_CD_ERRORS]++;
             stream_fallback();
             return;
         }
         loader_wanted = 0;
+        resume_slots = 0;
+        cache_track = pending_track;
         pending_tick = route_a_diag[D_TICKS];
     }
     ev = ra_cd_tick(&cd_loader, ra_cd_hw_io());
@@ -1032,10 +1143,16 @@ static void drive_loader(void)
             /* Flipped to PS before the head arrived: do not
              * start; cancel so the loader settles. */
             cancel_pending();
+        } else if (pending_track >= 0 && !pending_started &&
+                   pending_owner < 0) {
+            /* Prefetch head resident before Play; adoption
+             * starts it.  Loading continues meanwhile. */
+            route_a_diag[222]++;
         } else if (pending_track >= 0 && !pending_started) {
             if (start_cached(pending_track, pending_owner,
                              ra_cd_loaded_blocks(&cd_loader)) == 0) {
                 pending_started = 1;
+                route_a_diag[227] = route_a_diag[D_TICKS];
             } else {
                 route_a_diag[D_CD_ERRORS]++;
                 route_a_diag[D_CD_START_FAILS]++;
@@ -1047,6 +1164,33 @@ static void drive_loader(void)
     if (ev & RA_CD_EV_ERROR) {
         route_a_diag[D_CD_ERRORS]++;
         if (pending_track >= 0) stream_fallback();
+        return;
+    }
+    /* Adoption / cache-reuse start: the head was already
+     * resident when Play registered the pending stream, so
+     * no head event will fire for it.  Key on here, in CD
+     * drive context, on the first drive after registration. */
+    if (pending_track >= 0 && !pending_started &&
+        pending_owner >= 0 &&
+        cd_loader.slots_loaded >= RA_HEAD_SLOTS &&
+        (cd_loader.state == RA_CD_LOADING ||
+         cd_loader.state == RA_CD_DONE ||
+         cd_loader.state == RA_CD_CANCELLING ||
+         cd_loader.state == RA_CD_IDLE)) {
+        if (!ra_toggle_route_ss(&source_toggle, 1)) {
+            cancel_pending();
+        } else if (start_cached(pending_track, pending_owner,
+                                ra_cd_loaded_blocks(&cd_loader))
+                   == 0) {
+            pending_started = 1;
+            route_a_diag[227] = route_a_diag[D_TICKS];
+            route_a_diag[D_CD_HEAD_TICKS] =
+                route_a_diag[D_TICKS] - pending_tick;
+        } else {
+            route_a_diag[D_CD_ERRORS]++;
+            route_a_diag[D_CD_START_FAILS]++;
+            stream_fallback();
+        }
     }
 }
 
@@ -1083,6 +1227,7 @@ void ra_cd_drive_impl(void)
     }
     if (flip_stop_pending) {
         flip_stop_pending = 0;
+        if (prefetch_active) cancel_pending();
         if (player.playing) {
             /* Stop the voices only.  Freeing the ring and
              * cancelling the loader here (TRIAL46 form) froze
@@ -1108,9 +1253,59 @@ void ra_cd_drive_impl(void)
         cd_transition_hold = 0;
         route_a_diag[238]++;
     }
-    cd_loader.hold_issue = cd_loader.in_flight ||
-                           io_depth > 0 || card_held ||
-                           cd_idle_drives < 30;
+    /* TRIAL58: refill from the CD-drive context too.  The
+     * audio tick is a main-loop callback; a text-advance
+     * page generation / portrait load that blocks the main
+     * thread past one ring slot (0.325s) collapses several
+     * IRQ boundaries into the single latched flag, after
+     * which the re-armed boundary sits behind the playhead
+     * and refill desyncs (repeat = stops, overwrite of the
+     * playing slot = speeds up; user report on TRIAL57).
+     * The CD driver entry runs in the same main contexts
+     * that issue native loads, so servicing refill here --
+     * and in the sync-read wait regardless of loader state
+     * -- narrows the starvation window to blocks that run
+     * neither callback.  The IRQ flag is still consumed
+     * exactly once per boundary by whichever context polls
+     * first. */
+    service_refill(2);
+    prefetch_poll();
+    /* Queue-behind head issue (section 46).  Waiting for a
+     * fully idle queue starved the prefetch loader for the
+     * whole generation load sequence (ep34 dialogue: no
+     * chunk issued for 137 ticks after the BGM byte
+     * changed, start 427 ticks after the fade command,
+     * idle gap 8 or 30 made no difference because the queue
+     * never idles during generation).  Until the stream
+     * has started and the frontier is 48 slots (15.6 s)
+     * ahead, a chunk is appended behind the native
+     * requests already queued; native work ahead of it
+     * still runs first, and the sync-read veneer waits for
+     * a fully idle queue, so the chunk delays a native
+     * synchronous read instead of dropping it (the TRIAL52
+     * failure mode).  After that, supply returns to
+     * idle-queue-only issue with an 8-drive gap. */
+    {
+        int behind = pending_track >= 0 &&
+                     (!pending_started ||
+                      cd_loader.slots_loaded < 48u);
+        ra_cd_hw_set_queue_behind(behind);
+        /* Pipelining two chunks queued behind generation
+         * started earlier (head 183 vs 403 ticks) but then
+         * underran 4 slots while the generation backlog
+         * starved the following chunks; single-flight
+         * queue-behind with head 16 was clean.  Keep the
+         * loader pipeline code, drive it single-flight. */
+        cd_loader.max_flight = 1;
+        if (behind && cd_loader.in_flight < 2 &&
+            io_depth == 0 && !card_held &&
+            !ra_cd_hw_queue_idle_now())
+            route_a_diag[234]++;
+        cd_loader.hold_issue =
+            cd_loader.in_flight >= cd_loader.max_flight ||
+            io_depth > 0 || card_held ||
+            (!behind && cd_idle_drives < 8);
+    }
     drive_loader();
     cd_loader.hold_issue = 0;
     busy = 0;
@@ -1126,12 +1321,26 @@ void ra_sync_wait_impl(void)
     unsigned spin;
     uint32_t start_tick, last_step_tick;
     if (!initialized || busy) return;
+    /* TRIAL58: service refill even when our loader is done
+     * or idle.  The old gate returned before the spin when
+     * no chunk was active, so a native synchronous read
+     * (portrait/text load on text advance) blocked the main
+     * thread -- and with it the audio tick -- while the
+     * ring played on unrefilled. */
     if (!ra_cd_hw_our_slot_active() &&
-        cd_loader.state != RA_CD_HEADER &&
         cd_loader.state != RA_CD_LOADING &&
-        cd_loader.state != RA_CD_CANCELLING)
+        cd_loader.state != RA_CD_CANCELLING) {
+        busy = 1;
+        service_refill(0);
+        busy = 0;
         return;
-    if (ra_cd_hw_queue_idle_now()) return;
+    }
+    if (ra_cd_hw_queue_idle_now()) {
+        busy = 1;
+        service_refill(0);
+        busy = 0;
+        return;
+    }
     route_a_diag[D_SYNC_WAITS]++;
     route_a_diag[241]++;
     /* Spinning alone deadlocks: the CD driver step that would
@@ -1331,9 +1540,15 @@ void ra_play_impl(int owner, int mode, int loops)
         }
         /* A native Play supersedes any playing stream, including
          * when the toggle was flipped OFF mid-track: the switch
-         * lands here, at the next track start, not at flip time. */
+         * lands here, at the next track start, not at flip time.
+         * Exception: an unidentified cue with SS effective may
+         * still land as the prefetched target (watch above);
+         * keep the prefetch for adoption, and cancel it when
+         * the watch expires or clears in the tick. */
         if (player.playing) stop_stream();
-        cancel_pending();
+        if (!(idx < 0 && prefetch_active &&
+              ra_toggle_route_ss(&source_toggle, 1)))
+            cancel_pending();
         busy = 0;
         if (cookie == 1) ra_native_leave();
         route_a_diag[D_NATIVE_PLAYS]++;
@@ -1600,7 +1815,12 @@ void ra_all_key_off_impl(int unused)
     int cookie = ra_native_enter();
     busy = 1;
     if (player.playing) stop_stream();
-    cancel_pending();
+    /* A prefetch has no owner yet and is not a playing cue;
+     * the manager's all-key-off during its load sequence
+     * must not cancel it (TRIAL58 first build: both
+     * prefetches were cancelled before Play, adoptions 0,
+     * and only cache reuse saved the head). */
+    if (!prefetch_active) cancel_pending();
     busy = 0;
     if (cookie == 1) ra_native_leave();
     /* Native SsUtAllKeyOff skips reserved-mask voices (verified in
@@ -1740,6 +1960,7 @@ void ra_tick_impl(void)
                                              loops);
                     } else if (d != RA_WATCH_WAIT) {
                         watch_active = 0;
+                        if (prefetch_active) cancel_pending();
                         route_a_diag[D_WATCH_CLEARS]++;
                         if (expired)
                             route_a_diag[D_WATCH_TIMEOUTS]++;
@@ -1747,6 +1968,7 @@ void ra_tick_impl(void)
                 }
             } else if (expired) {
                 watch_active = 0;
+                if (prefetch_active) cancel_pending();
                 route_a_diag[D_WATCH_CLEARS]++;
                 route_a_diag[D_WATCH_TIMEOUTS]++;
             }
@@ -1789,14 +2011,30 @@ void ra_tick_impl(void)
     service_refill(1);
 }
 
-/* Ring refill service, shared by the audio tick and the
- * synchronous-read wait spin (see ra_sync_wait_impl).  With
- * from_tick=0 only the IRQ-flag path runs: the tick scheduler
- * does not advance while the main thread spins. */
+/* Ring refill service, shared by the audio tick (1), the
+ * synchronous-read wait spin (0, see ra_sync_wait_impl) and
+ * the CD-drive entry (2).  Only the tick advances the tick
+ * scheduler; the other contexts run the IRQ-flag path only,
+ * because the tick count does not advance while the main
+ * thread spins or drives CD work. */
 static void service_refill(int from_tick)
 {
     if (!player.playing || player.paused || !voices_latched || !ring_addr)
         return;
+    /* TRIAL58: re-assert pitch, volume and the PMON/NON/EON
+     * reserved bits on every service.  Native Flush rewrites
+     * EON/NON from shadow and can write voice shadow fields;
+     * only one Flush call site is wrapped by ra_flush_fix,
+     * so an SE issued through another path could leave the
+     * reserved pair pitch-modulated or re-pitched until the
+     * next wrapped Flush.  Pitch/volume register writes
+     * while playing are the native vibrato/volume mechanism
+     * itself; ADSR is deliberately not rewritten (envelope
+     * counter perturbation). */
+    ra_spu_clear_masks(&spu, voice_mask());
+    ra_spu_voice_pitch(&spu, voices[0], player.track.pitch);
+    ra_spu_voice_pitch(&spu, voices[1], player.track.pitch);
+    apply_volume();
     {
         uint16_t vol_l = rd16(CONTROL + 0x144u);
         uint16_t vol_r = rd16(CONTROL + 0x146u);
@@ -1863,7 +2101,8 @@ static void service_refill(int from_tick)
             if (rc != SRA_OK) { pending_refills = 0; break; }
             pending_refills--;
             refilled_slots++;
-            if (!from_tick) route_a_diag[240]++;
+            if (from_tick == 0) route_a_diag[240]++;
+            else if (from_tick == 2) route_a_diag[233]++;
         }
         route_a_diag[D_IRQ_PENDING] = pending_refills;
         route_a_diag[D_UNDERRUNS] = player.underruns;

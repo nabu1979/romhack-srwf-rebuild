@@ -46,12 +46,23 @@ static inline int ra_cd_hw_queue_idle(unsigned state, unsigned pending)
 }
 const struct ra_cd_io *ra_cd_hw_io(void);
 void ra_cd_hw_set_file(unsigned file_id);
+/* Queue-behind issue (section 46): while set, a chunk may be
+ * appended behind native requests already in the queue
+ * instead of waiting for a fully idle queue.  The resident
+ * sets it only until the head is resident and the frontier
+ * is comfortably ahead; the sync-read veneer waits for a
+ * fully idle queue, so a queued chunk delays a native
+ * synchronous read rather than dropping it. */
+void ra_cd_hw_set_queue_behind(int on);
 /* 1 while the native queue is fully idle right now. */
 int ra_cd_hw_queue_idle_now(void);
 /* 1 while a resident chunk is queued or running. */
 int ra_cd_hw_our_slot_active(void);
 /* Resident chunk slot index while queued/running, else -1. */
 int ra_cd_hw_our_slot_index(void);
+/* 1 if this native queue slot is a resident chunk (up to four
+ * may be queued while pipelining). */
+int ra_cd_hw_is_our_slot(int slot);
 /* Packed queue observation: state | pending<<8 | (running+1)<<16. */
 unsigned ra_cd_hw_queue_state(void);
 /* Diagnostics: 0 issued, 1 queue-full rejects, 2 slot id. */

@@ -70,6 +70,11 @@ void ra_spu_voice_volume(struct ra_spu *s, unsigned voice,
     v[1] = vol_right;
 }
 
+void ra_spu_voice_pitch(struct ra_spu *s, unsigned voice, uint16_t pitch)
+{
+    s->spu[voice * 8u + 2u] = pitch;
+}
+
 static void key_bits(struct ra_spu *s, unsigned reg_lo, uint32_t mask)
 {
     /* Write-only registers: single-mask writes, never read/modify. */

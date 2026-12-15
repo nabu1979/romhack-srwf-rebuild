@@ -36,6 +36,16 @@ struct ra_track_cfg {
     uint32_t intro_blocks;
     uint16_t pitch;
     uint16_t file_id;       /* native CD queue file ID (kind 1) */
+    /* SS record number the native manager reports in its BGM
+     * byte (control block +0x148) for this cue, or 0xffff if
+     * unknown.  Measured TRIAL58: intermission archive48 ->
+     * byte 52, dialogue archive49 -> byte 53, options
+     * archive46 -> byte 50, matching the SS record each RAS2
+     * was rendered from.  Used only to prefetch the head
+     * before Play identifies the cue by SEQ hash; Play
+     * adoption re-checks identity, so a wrong record can
+     * waste a load but cannot play the wrong track. */
+    uint16_t ss_record;
 };
 
 /* Global original/SS source toggle (docs/ROUTE_A_STREAMING_POC.md

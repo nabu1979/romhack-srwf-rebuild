@@ -118,6 +118,10 @@ HOOKS = [
     # call site in the frame update; veneer runs the native
     # step plus extra steps while Circle is held in battle.
     (0x8006a2bc, 0x0c01ab5d, "ra_ff_vm_step", "call"),
+    # Task-pool logic update call site inside the per-frame
+    # task function (section 46): veneer repeats the logic
+    # update while Circle is held in battle.
+    (0x8005d8c0, 0x0c01770a, "ra_ff_task_update", "call"),
 ]
 EXE_SHA = "94eda13d943f476e7c547571579f3f52b5b6df6177ad0f38621b54f4e03782fc"
 

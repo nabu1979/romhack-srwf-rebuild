@@ -6,9 +6,13 @@
  *
  * Loads one RAS2 stream (tools/route_a_ras2.py) out of the
  * single RASALL.BIN container on disc into
- * the expanded-RAM cache in slot-pair chunks: header sector first
- * (validated against the build-time config), then interleaved
- * L/R slot pairs in file order.  Playback may start once head_slots
+ * the expanded-RAM cache in slot-pair chunks: interleaved
+ * L/R slot pairs in file order, starting after the RAS2 header
+ * sector.  The header sector itself is not read (TRIAL58): the
+ * config table carries total/pitch/file_sectors verified at
+ * build time against the container slice, and the extra issue
+ * (idle-gap wait plus a 1-sector read) only delayed head
+ * arrival.  Playback may start once head_slots
  * are resident (RA_CD_EV_HEAD); loading continues in the
  * background until the whole track is cached (RA_CD_EV_DONE),
  * after which the loop wrap needs no further CD traffic.
@@ -63,7 +67,12 @@ struct ra_cd_io {
 struct ra_cd_loader {
     uint8_t state;
     uint8_t head_reported;
-    uint8_t in_flight;
+    uint8_t in_flight;   /* reads issued, not yet completed (<=4) */
+    uint8_t max_flight;  /* resident raises to 4 while queue-behind
+                          * issue is active, so the next chunk is
+                          * already queued behind the head chunk
+                          * instead of behind the whole native
+                          * generation backlog (section 46) */
     /* TRIAL09: when set, poll/completion still run but no new
      * chunk is issued this drive.  The resident sets it on the
      * drive that may observe a completion, so at least one
@@ -78,7 +87,8 @@ struct ra_cd_loader {
     uint32_t slots_loaded;
     uint32_t head_slots;
     uint32_t chunk_slots;    /* slot pairs per CD read */
-    uint32_t flight_slots;   /* slot pairs in the in-flight read */
+    uint32_t flight_slots[4]; /* slot pairs per queued read, FIFO */
+    uint32_t slots_issued;   /* frontier including in-flight reads */
     uint32_t flight_ticks;   /* ticks since issue, for timeout */
     uint32_t timeout_ticks;
     uint8_t *cache;          /* interleaved slot pairs land here */
@@ -96,6 +106,15 @@ int ra_cd_begin(struct ra_cd_loader *, uint32_t container_offset_sectors,
                 uint32_t file_sectors, uint32_t total_blocks,
                 uint32_t slot_blocks, uint32_t head_slots,
                 uint32_t chunk_slots, uint8_t *cache);
+/* As ra_cd_begin, but the first start_slots slot pairs are
+ * already resident in cache (same-track cache reuse after a
+ * stop, TRIAL58): loading resumes at that frontier and head is
+ * reported immediately if start_slots >= head_slots. */
+int ra_cd_begin_at(struct ra_cd_loader *, uint32_t container_offset_sectors,
+                   uint32_t file_sectors, uint32_t total_blocks,
+                   uint32_t slot_blocks, uint32_t head_slots,
+                   uint32_t chunk_slots, uint8_t *cache,
+                   uint32_t start_slots);
 /* Advance one tick; returns ra_cd_event bits raised this tick. */
 unsigned ra_cd_tick(struct ra_cd_loader *, const struct ra_cd_io *);
 /* Cancel; returns 1 once no read is in flight (cache reusable). */
