@@ -394,6 +394,7 @@ static int active_owner;
 static int active_track;
 static int user_paused;
 static int io_depth;
+static int movie_depth;
 static int card_held;
 static unsigned voices[2];
 static int voices_latched;
@@ -450,8 +451,27 @@ static int loader_wanted; /* begin once loader settles to idle */
  * start tick, [228]=same-track cache reuses,
  * [233]=slots refilled from the CD-drive context. */
 static int prefetch_active;
-static int cache_track = -1;
+static int cache_track[2] = {-1, -1};
+static uint32_t cache_slots[2];
+static int cache_cur;
+static int pending_slot;
+static int active_slot;
 static uint32_t resume_slots;
+/* TRIAL60: two whole-song cache slots in 16MB RAM (map song
+ * retained across a battle), plus in-game fade gain. */
+static int fade_gain = 127;
+static int fade_step;
+static int fade_out_pending;
+static uint32_t cache_base_for(int slot)
+{
+    return RA_CACHE_BASE + (uint32_t)slot * 0x600000u;
+}
+static int choose_cache_slot(int idx)
+{
+    if (cache_track[0] == idx) return 0;
+    if (cache_track[1] == idx) return 1;
+    return player.playing ? (active_slot ^ 1) : cache_cur ^ 1;
+}
 static uint8_t last_bgm;
 static int last_bgm_valid;
 /* Incremental SEQ scan state for tick-side switch detection.
@@ -613,8 +633,10 @@ static void apply_volume(void)
         ra_spu_voice_volume(&spu, voices[1], 0, 0);
         return;
     }
-    ra_spu_voice_volume(&spu, voices[0], scaled(player_vol, master_l), 0);
-    ra_spu_voice_volume(&spu, voices[1], 0, scaled(player_vol, master_r));
+    ra_spu_voice_volume(&spu, voices[0],
+        scaled(scaled(player_vol, master_l), (uint16_t)fade_gain), 0);
+    ra_spu_voice_volume(&spu, voices[1], 0,
+        scaled(scaled(player_vol, master_r), (uint16_t)fade_gain));
 }
 
 /* --- sra_io callbacks --- */
@@ -792,7 +814,10 @@ static void free_ring(void)
 
 static void apply_pause(void)
 {
-    int desired = user_paused || io_depth > 0 || card_held;
+    /* TRIAL60: card/directory access no longer pauses the
+     * stream (PS does not stop; CD/card speedup premise).
+     * Movie playback still pauses. */
+    int desired = user_paused || movie_depth > 0;
     if (!player.playing || desired == player.paused) return;
     if (desired) {
         /* No playhead register exists (voice +12 is ENVX), so
@@ -839,7 +864,7 @@ static int start_cached(int idx, int owner, uint32_t loaded_blocks)
     const struct ra_track_cfg *cfg = &ra_tracks[idx];
     struct sra_track track;
     track.layout = 1;
-    track.left = (const uint8_t *)RA_CACHE_BASE;
+    track.left = (const uint8_t *)cache_base_for(pending_slot);
     track.right = 0;
     track.intro_blocks = cfg->intro_blocks;
     track.total_blocks = cfg->total_blocks;
@@ -894,6 +919,9 @@ static int start_cached(int idx, int owner, uint32_t loaded_blocks)
     prefill_wait = 0;
     active_owner = owner;
     active_track = idx;
+    active_slot = pending_slot;
+    fade_out_pending = 0;
+    if (!st_active) { fade_gain = 0; fade_step = 3; } else fade_gain = 127;
     route_a_diag[D_TARGET_PLAYS]++;
     route_a_diag[D_ACTIVE_TRACK] = (uint32_t)idx;
     route_a_diag[D_ACTIVE_OWNER] = (uint32_t)owner;
@@ -989,7 +1017,7 @@ static void begin_pending_stream(int idx, int owner, int mode,
                                  int loops)
 {
     watch_active = 0;
-    if (player.playing) stop_stream();
+    if (player.playing && !fade_out_pending) stop_stream();
     if (pending_track == idx && !pending_started &&
         (prefetch_active ||
          cd_loader.state == RA_CD_LOADING ||
@@ -1022,9 +1050,10 @@ static void begin_pending_stream(int idx, int owner, int mode,
          * ->SS) starts from the resident head and resumes
          * loading at the frontier instead of re-reading. */
         uint32_t reuse = 0;
-        if (cache_track == idx &&
-            cd_loader.slots_loaded >= RA_HEAD_SLOTS)
-            reuse = cd_loader.slots_loaded;
+        pending_slot = choose_cache_slot(idx);
+        if (cache_track[pending_slot] == idx &&
+            cache_slots[pending_slot] >= RA_HEAD_SLOTS)
+            reuse = cache_slots[pending_slot];
         cancel_pending();
         pending_track = idx;
         pending_owner = owner;
@@ -1078,10 +1107,11 @@ static void prefetch_poll(void)
             pending_retries = 0;
             prefetch_active = 1;
             loader_wanted = 1;
+            pending_slot = choose_cache_slot(i);
             resume_slots =
-                cache_track == i &&
-                cd_loader.slots_loaded >= RA_HEAD_SLOTS
-                    ? cd_loader.slots_loaded : 0;
+                cache_track[pending_slot] == i &&
+                cache_slots[pending_slot] >= RA_HEAD_SLOTS
+                    ? cache_slots[pending_slot] : 0;
             route_a_diag[220]++;
             route_a_diag[226] = route_a_diag[D_TICKS];
             route_a_diag[D_CD_PENDING_TRACK] = (uint32_t)i;
@@ -1117,7 +1147,7 @@ static void drive_loader(void)
                            cfg->file_sectors,
                            cfg->total_blocks, RA_SLOT_BLOCKS,
                            RA_HEAD_SLOTS, RA_CHUNK_SLOTS,
-                           (uint8_t *)RA_CACHE_BASE,
+                           (uint8_t *)cache_base_for(pending_slot),
                            resume_slots) != 0) {
             route_a_diag[D_CD_ERRORS]++;
             stream_fallback();
@@ -1125,10 +1155,13 @@ static void drive_loader(void)
         }
         loader_wanted = 0;
         resume_slots = 0;
-        cache_track = pending_track;
+        cache_cur = pending_slot;
+        cache_track[cache_cur] = pending_track;
         pending_tick = route_a_diag[D_TICKS];
     }
     ev = ra_cd_tick(&cd_loader, ra_cd_hw_io());
+    if (cache_track[cache_cur] >= 0)
+        cache_slots[cache_cur] = cd_loader.slots_loaded;
     route_a_diag[D_CD_STATE] = (uint32_t)cd_loader.state;
     route_a_diag[D_CD_SLOTS_LOADED] = cd_loader.slots_loaded;
     route_a_diag[D_CD_CHUNKS] = cd_loader.chunks_issued;
@@ -1147,7 +1180,7 @@ static void drive_loader(void)
         route_a_diag[D_CD_HEAD_TICKS] =
             route_a_diag[D_TICKS] - pending_tick;
         route_a_diag[D_CD_HEAD_FNV] =
-            ra_fnv1a((const uint8_t *)RA_CACHE_BASE, 256u);
+            ra_fnv1a((const uint8_t *)cache_base_for(cache_cur), 256u);
         if (pending_track >= 0 && !pending_started &&
             !ra_toggle_route_ss(&source_toggle, 1)) {
             /* Flipped to PS before the head arrived: do not
@@ -1810,7 +1843,16 @@ void ra_fade_out_impl(int owner, int vol, int frames)
             watch_active = 0;
             route_a_diag[D_WATCH_CLEARS]++;
         }
-        if (player.playing && owner == active_owner) {
+        if (player.playing && owner == active_owner && !st_active) {
+            /* In-game: fade over the native frame count
+             * (capped) while the next cue loads into the
+             * other cache slot; tick stops at gain zero. */
+            int f = frames > 0 ? frames : 60;
+            if (f > 90) f = 90;
+            fade_step = -(127 / f + 1);
+            fade_out_pending = 1;
+            route_a_diag[240]++;
+        } else if (player.playing && owner == active_owner) {
             stop_stream();
             free_ring();
             /* The pending loader is still filling this
@@ -1911,8 +1953,10 @@ static void io_end(void)
 int ra_movie_play_impl(int id, int skippable)
 {
     int rc;
+    movie_depth++;
     io_begin();
     rc = ra_native_movie(id, skippable);
+    if (movie_depth > 0) movie_depth--;
     io_end();
     return rc;
 }
@@ -1966,6 +2010,19 @@ void ra_tick_impl(void)
     /* Sync the options "sound" bit; never act on the toggle
      * here, so a mid-track flip leaves the stream playing. */
     sync_source_toggle();
+    if (fade_step != 0) {
+        fade_gain += fade_step;
+        if (fade_gain >= 127) { fade_gain = 127; fade_step = 0; }
+        if (fade_gain <= 0) {
+            fade_gain = 0; fade_step = 0;
+            if (fade_out_pending) {
+                fade_out_pending = 0;
+                if (player.playing) { stop_stream(); free_ring(); }
+                fade_gain = 127;
+            }
+        }
+        route_a_diag[239] = (uint32_t)fade_gain;
+    }
     assert_reservation();
     if (busy) return;
     card = rd32(CARD_STATE);

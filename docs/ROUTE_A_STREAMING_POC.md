@@ -4457,3 +4457,42 @@ captureに繰り返しなし、UNDERRUNS=0、CD_ERRORS=0
   CHD 516,788,280byte、SHA-256
   `d3a3bdbbef2b70358ee6fa0fdbe126face42bca5a28cd5613d23a42b79225f7e`、
   chdman verify合格。`route_a_diag`は`0x80210da8`。
+
+## 48. 環境デフォルト化と切替安定化（TRIAL60、2026-12-16）
+
+- 本人判断（06:20）でVRAMは1MBデフォルト、読み込み中早送りは
+  DuckStationデフォルトへ戻した。推定キーは前提にしない。
+  前提はRAM 16MB、CD Read/Seek Maximum、Preload ON。
+  本人環境のVRAM 2MB・読み込み中早送りONには依存しない。
+  `profiles/SRWFFMODEXE.ini` と検証ハーネスを合わせた。
+- TRIAL59をその環境で再検証した。経路A/B、会話、戦闘
+  通常・○・×・□ともcaptureに繰り返し区間なし、
+  UNDERRUNS=0、CD_ERRORS=0（経路A/B・会話）。
+- 本人確認（06:36、07:19、07:22）：戦闘終了・マップ復帰で
+  曲がスムーズにつながらない、メモリーカード読み書きで
+  SS側だけ曲が止まる（PSは止まらない）、戦闘の出入りと
+  曲の切り替わりで再生が不安定。
+- 共通原因は切替経路の整合だった。SSはcmd5で即時停止し
+  次曲head到達まで無音（遷移無音2.35〜3.55秒実測）、
+  カード／directory処理は意図的にpauseしていた。
+- TRIAL60の変更：(1) 16MB RAMに全曲キャッシュを2スロット
+  持ち、マップ曲を戦闘中も保持して復帰時に再読込みしない。
+  (2) ゲーム内cmd5は即時停止せず、原作frames（上限90tick）
+  でフェードアウトしながら次曲を他スロットへ読み、開始時は
+  約42tickでフェードインする。サウンドテストは従来通り
+  即時停止。(3) カード／directoryアクセスではpauseしない。
+  動画再生中のpauseは維持。
+- 検証（VRAM 1MB・読み込み中早送りデフォルト環境）：
+  戦闘通常・○・×・□ captureに無音窓・繰り返しなし。
+  経路AはUNDERRUNS=0、CD_ERRORS=0、後半の再入場では
+  CD_CHUNKS=0（キャッシュ再利用）。遷移無音は残る
+  （フェードと画面生成の時間を含む）。
+- 媒体：`ROUTE_A_ALL62_TRIAL60`、bin 785,335,152byte、
+  SHA-256 `0a69196e86dd28f81f8aec879b73833746183941c5591c72245ffe6d96214ee6`。
+  CHD 516,788,596byte、SHA-256
+  `2fe68cf3fc84fd5172fd66ac0bbdd5d96820a66bbf3446cf05524ff431f4f476`、
+  chdman verify合格。`route_a_diag`は`0x802111c8`。
+- 未確認：曲が変わる戦闘でのマップ復帰の聴感、カード
+  保存・ロード場面のcapture、ゲーム内システム設定での
+  PS/SS両方向、連続戦闘、本人環境。有限試験であり
+  全場面の保証ではない。
