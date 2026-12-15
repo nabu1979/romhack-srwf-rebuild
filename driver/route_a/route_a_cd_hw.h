@@ -50,6 +50,8 @@ void ra_cd_hw_set_file(unsigned file_id);
 int ra_cd_hw_queue_idle_now(void);
 /* 1 while a resident chunk is queued or running. */
 int ra_cd_hw_our_slot_active(void);
+/* Resident chunk slot index while queued/running, else -1. */
+int ra_cd_hw_our_slot_index(void);
 /* Packed queue observation: state | pending<<8 | (running+1)<<16. */
 unsigned ra_cd_hw_queue_state(void);
 /* Diagnostics: 0 issued, 1 queue-full rejects, 2 slot id. */

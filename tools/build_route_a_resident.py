@@ -299,6 +299,7 @@ def main():
     for name in ("srwf_route_a.c", "route_a_spu.c", "route_a_cue.c",
                  "route_a_cd.c", "route_a_cd_hw.c",
                  "route_a_resident.c", "route_a_features.c",
+                 "route_a_voice_diag.c",
                  "route_a_freestanding.c",
                  "route_a_entry.S"):
         obj = a.out / (name + ".o")

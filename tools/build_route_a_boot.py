@@ -108,6 +108,12 @@ HOOKS = [
     (0x80076100, 0xafb00018, None, "zero"),
     (0x8012a454, 0x8006cb58, "ra_portrait_finish", "pointer"),
     (0x800f4a64, 0x0c03d5d5, "ra_prologue_update", "call"),
+    # Voice diagnostics (section 43): sound manager command
+    # table 0x801295b8 stride 4; cmd13 voice play handler
+    # 0x80058254 at +52, cmd14 voice stop handler 0x80058388
+    # at +56.  Observation-only wrappers record and call through.
+    (0x801295ec, 0x80058254, "ra_voice_cmd13", "pointer"),
+    (0x801295f0, 0x80058388, "ra_voice_cmd14", "pointer"),
 ]
 EXE_SHA = "94eda13d943f476e7c547571579f3f52b5b6df6177ad0f38621b54f4e03782fc"
 

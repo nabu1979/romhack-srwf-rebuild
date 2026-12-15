@@ -37,7 +37,7 @@
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
-extern volatile unsigned int route_a_diag[256];
+extern volatile unsigned int route_a_diag[];
 extern const unsigned char __ra_payload_start[];
 #ifdef RA_FEATURES_HOST_TEST
 extern u8 memory[];

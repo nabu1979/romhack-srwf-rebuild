@@ -101,3 +101,8 @@ int ra_cd_hw_our_slot_active(void)
 {
     return our_slot >= 0 && !hw_poll(0);
 }
+
+int ra_cd_hw_our_slot_index(void)
+{
+    return our_slot >= 0 && !hw_poll(0) ? our_slot : -1;
+}

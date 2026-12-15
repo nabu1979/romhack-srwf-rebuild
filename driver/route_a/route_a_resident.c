@@ -156,7 +156,7 @@ enum {
     D_WATCH_TIMEOUTS, D_WATCH_SNAP_SIZE, D_WATCH_SNAP_HASH,
     D_WATCH_FOLLOW_IDX, D_WATCH_NATIVE_STOPS
 };
-volatile uint32_t route_a_diag[256];
+volatile uint32_t route_a_diag[512]; /* [256..511] voice diag, section 43 */
 
 /* TRIAL13 diagnosis: native manager transition trace.  Sampled
  * once per CD-driver-entry drive (main context, ~per frame);
@@ -1062,10 +1062,12 @@ static void drive_loader(void)
  * idle) keep a window -- the TRIAL06 options failure mode.
  * Everything else stays at TRIAL05: head 8, SEQ scan, no
  * fade hook, no prefetch, no manager short-circuit. */
+extern void ra_voice_diag_poll(void);
 void ra_cd_drive_impl(void)
 {
     int cookie;
     if (!initialized || busy) return;
+    ra_voice_diag_poll();
     cookie = ra_native_enter();
     route_a_diag[D_DRIVE_COOKIE] = (uint32_t)cookie;
     busy = 1;
