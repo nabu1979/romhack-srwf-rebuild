@@ -95,6 +95,19 @@ HOOKS = [
     # Pad input update wrapper (addiu $sp,$sp,-24 at
     # 0x800560c0) for the SELECT-toggle re-entry injection.
     (0x800560c0, 0x27bdffe8, "ra_input_update", "jump"),
+    # Original-project features (section 42): battle skip VM
+    # handler pointer slots, portrait reuse guard, R1 prologue
+    # fast-forward.  Preimages from plan_final_audio_hooks.py
+    # (--battle-skip/--portrait/--prologue), re-verified here.
+    (0x8012a44c, 0x8006c68c, "ra_skip_player", "pointer"),
+    (0x8012a424, 0x8006b96c, "ra_skip_enemy", "pointer"),
+    (0x8012e6f4, 0x800c4b30, "ra_skip_condition", "pointer"),
+    (0x8012e2cc, 0x800972ac, "ra_skip_calculation", "pointer"),
+    (0x8012e2d0, 0x8009897c, "ra_skip_commit", "pointer"),
+    (0x800760fc, 0x27bdffc8, "ra_portrait_request", "jump"),
+    (0x80076100, 0xafb00018, None, "zero"),
+    (0x8012a454, 0x8006cb58, "ra_portrait_finish", "pointer"),
+    (0x800f4a64, 0x0c03d5d5, "ra_prologue_update", "call"),
 ]
 EXE_SHA = "94eda13d943f476e7c547571579f3f52b5b6df6177ad0f38621b54f4e03782fc"
 

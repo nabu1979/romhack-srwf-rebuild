@@ -3779,3 +3779,124 @@ hostテスト：ring／CD合格、PoCは既存7件失敗のまま。
 ボイス/SE共存、動画・カード保存復帰、カードへの
 永続化実測。ローカル成功は本人環境・実機の保証では
 ない。
+
+## 42. 旧機能の移植（TRIAL55、2026-12-15）
+
+本人指示「音の切り替えだけでなく、元のプロジェクトに
+ある戦闘スキップなどもひととおり実装してほしい」への
+対応。まず旧機能を洗い出した。
+
+### 旧機能一覧と路線Aへの有無（TRIAL54時点）
+
+| 旧機能 | 分類 |
+|---|---|
+| 完結編62枠SS BGM（旧ドライバ方式） | 路線Aで置換済み（未対応14枠は旧版同様native） |
+| □戦闘スキップ＋マップ上HP／ダメージ／MISS表示 | 入っていない |
+| R1プロローグ早送り | 入っていない |
+| 会話顔画像の再利用guard | 入っていない |
+| DuckStation識別名分離 | 入っている |
+| 動画中BGM休止・復帰 | 入っている（実測未了） |
+| カード保存中BGM無音化 | 入っている（実測未了） |
+| 同期directory処理中の無音化 | 入っている |
+| 非同期card-info待ち中の演奏保留 | 相当処理あり（tickでpollしpause） |
+| 曲開始時tick除去・保存／動画後tick負債破棄 | 不要（譜面tick queueがない） |
+| VSync待ち時のMAIN譜面処理 | 不要（同上） |
+| fastmem（BIOS memcpy／memset高速化） | 入っていない。要否未判定（譜面滞留対策としては不要、遷移短縮効果は未測定） |
+| サウンドテスト整理・タイトルファンファーレSS化・F追加cue | F本編のみ。完結編旧版にもなし |
+| V2専用化、SEQ／VAB変換・bank寿命・voice割当等の旧演奏基盤 | 不要（録音streamへ置換） |
+| SS曲fade-out／fade-in | 置換済み（本人決定でSS即時停止） |
+| ループなし曲の自然終了 | 入っていない（末尾無音を繰り返す） |
+| 8MiB拡張RAM前提・loader失敗時原版fallback | 入っている |
+
+### 実装
+
+- `driver/route_a/route_a_features.c` を新設。戦闘
+  スキップ＋表示は `driver/skip/f_skip_probe.c` と
+  `f_skip_display.c` の全nativeアドレスを
+  `manifests/final-skip-contract-20261105.json` と
+  `final-display-contract-20261105.json` の対応表で
+  完結編アドレスへ解決したもの（旧完結編ビルドが
+  private生成していたものと同じ対応。MISS descriptor
+  順は完結編適応の本文→影）。顔画像guardとプロローグ
+  早送りは `driver/final/portrait.c`／`prologue.c` の
+  シンボル名変更版。
+- hookは `tools/build_route_a_boot.py` へ9件追加
+  （戦闘VM handler pointer 5件、顔画像3件、
+  プロローグcall 1件）。preimageはビルド時にEXEと
+  再照合される。hook総数45件。
+- MAP表示素材（原版MAP_EFF.BINとmap-meta 782byte）は
+  private payloadとしてresident末尾へ置く。
+  `tools/build_route_a_resident.py` がSHA-256固定検査
+  （MAP_EFF.BIN `79000660…7534`、map-meta
+  `35108aea…1296`）をしてから組み込む。素材がない
+  ビルドでは表示準備が失敗し、戦闘スキップは発動
+  しない（原作戦闘のまま）。
+- 表示状態とpacket poolでBSSが64KiBを超えたため、
+  キャッシュ床を `0x80210000` から `0x80220000` へ
+  上げた。最長曲キャッシュは収まる（ビルド時assert）。
+- 診断は `route_a_diag[242..255]`（accepted、bypassed、
+  calculations、commits、cancelled、表示phase／fault／
+  prepared、顔画像requests／retained／forwarded、
+  プロローグcallbacks／extra updates、最終gate operand、
+  表示mask／side、素材有無）。commitsのdiag同期は
+  increment前なので1つ遅れる（状態側の値が正）。
+- hostテスト `driver/route_a/test_route_a_features.c`
+  を追加。完結編アドレス版のスキップ状態機械（旧
+  `test_f_skip_probe.c` を対応表で変換）、顔画像guard、
+  プロローグguardを検査し合格。表示素材はhostに
+  ないため表示準備は空maskで成功扱いにする。
+  ring／CD hostテストも合格。
+
+### ローカル検証（Wine DuckStation、TRIAL55）
+
+既存経路：
+- 経路A（タイトル↔オプション往復、SS／PS切替、
+  再入場複数回）：画面・入力正常、captureに非無音の
+  完全一致区間なし、CD_ERRORS=0、UNDERRUNS=0。
+- 経路B（サウンドテスト再生・停止・再再生・No.2／
+  No.32切替・選曲維持・オプション復帰）：ただし
+  後述のカード保存でSYSがSSになっていたため、
+  このrunはPS側で実行された。選曲維持は成立、
+  完全一致区間なし、CD_ERRORS=0。SS側のサウンド
+  テストはTRIAL54検証と経路Aで確認済みの範囲に留まる。
+
+ゲーム内（新規開始から到達）：
+- PS新規開始：プロローグ表示正常（R1未使用）。
+- SS選択→新規開始→R1保持：プロローグが主人公設定
+  画面まで進み、extra updates 8,274回。SS BGM
+  （archive29）再生、UNDERRUNS=0、CD_ERRORS=0、
+  完全一致区間なし。
+- 主人公・副主人公設定→インタミッション到達。
+  カードへデータ01を保存でき、保存中pause／resume
+  が成立（pause／resume各39回）。保存後の起動で
+  オプション表示がSSになっており、SYSへの永続化と
+  保存済みSSでの起動を確認した（デモ戦闘は未確認）。
+- 第34話会話：両windowの顔画像正常。顔画像guardは
+  requests 51、retained 20、forwarded 31。SS BGMは
+  会話archive49→マップarchive4へ切替。マップ到達。
+- 戦闘スキップ：移動後攻撃の最終確認で□を押し、
+  戦闘アニメーションなしでマップへ戻り、行動済み
+  表示になった。accepted／bypassed／calculations／
+  commits各1、表示phase 7（完了）、fault 0、素材あり。
+  その後ユニット能力画面を開閉でき、入力も正常。
+  HPバー／ダメージ数字の表示そのものはスクリーン
+  ショットの間隔で捉えていない。
+- ゲーム内capture全体で、リング1周lagの非無音
+  完全一致区間は0.025秒の1件のみ（第34話会話中）。
+  UNDERRUNSはマップ到達までに累計6。CD_ERRORS=0。
+
+試していない範囲：PS側の戦闘スキップとR1早送り、
+移動前攻撃・反撃・撃破時のスキップ、MISS／ダメージ
+表示の目視、戦闘ボイス／SE共存の聴感、動画再生中
+の休止・復帰、保存済みSS起動からのデモ戦闘、
+fastmemの要否、ループなし曲の自然終了、本人環境・
+実機。有限試験であり全場面の保証ではない。
+
+媒体（private作業領域、Drive未配置）：
+- `ROUTE_A_ALL62_TRIAL55`、bin 785,321,040byte、
+  SHA-256
+  `d2c445aec607eede22830b972147fd6aacd7d79b497b35e4c620f64e1556a664`
+- CHD 517,470,273byte、SHA-256
+  `2b2d32f05d2ad87d8ca83102825b7f702b39ad4035e5920fdd8dfcb2d5d8a3e4`
+  （chdman verify合格）、総333,895セクタ、
+  `route_a_diag`は`0x8020e818`。
