@@ -1,16 +1,23 @@
-/* Route A voice stop + diagnostics (F Final / SLPS_019.24),
- * sections 43-44.
+/* Route A voice stop + Circle fast-forward + diagnostics
+ * (F Final / SLPS_019.24), sections 43-45.
  *
- * Section 44 behaviour (alpha-3 style, speed change itself is
- * not implemented yet): voices always play at natural speed.
- * Pressing Circle during a battle animation sets a latch for
- * that battle; while latched, a new voice request first stops
- * the playing/waiting voices, and at battle commit any
- * animation-side voice still playing is stopped.  Post-
- * animation voices (defeat dialogue and the like, requested
- * after the merge point) are not stopped at commit.  Without
- * the latch, behaviour is exactly native.  The section 43
- * diagnostics are retained.
+ * Alpha-3 style behaviour: voices always play at natural
+ * speed.  Holding Circle during a battle animation runs
+ * extra native VM steps per frame (ra_ff_vm_step, hooked at
+ * the VM step call site 0x8006a2bc; the native step
+ * 0x8006ad74 executes script handlers until one returns a
+ * wait code, so extra steps advance frame waits and polls
+ * while native cleanup still runs in order).  Holding
+ * Circle from the attack confirmation therefore fast-
+ * forwards from the animation start.  Fast-forwarding sets
+ * a latch for that battle; while latched, a new voice
+ * request first stops the playing/waiting voices, and at
+ * battle commit any animation-side voice still playing is
+ * stopped.  Post-animation voices (defeat dialogue and the
+ * like, requested after the merge point) are not stopped
+ * at commit, and extra steps stop at the merge point.
+ * Without Circle held, behaviour is exactly native.  The
+ * section 43 diagnostics are retained.
  * The native sound manager command table (0x801295b8, stride 4)
  * holds cmd13 voice play (0x80058254) at +13*4 and cmd14 voice
  * stop (0x80058388) at +14*4; both pointer slots are hooked.
@@ -51,7 +58,8 @@
  *   282 chunk slots excluded    283 battles seen (calculation)
  *   284 commits seen            285 packed battle/latch/post
  *   286 post-animation voices   287 last stop tick
- * Trace ring at 288..511: 14 entries of 16 words.
+ * Trace ring at 288..479: 12 entries of 16 words.
+ * Fast-forward counters at 480..487 (see VD_FF).
  *   +0 tick (audio ticks)       +1 kind<<24 | index<<8 | channel
  *   +2 VM operand pointer       +3 VM depth | skip phase<<8
  *   +4 VM return stack[0]       +5 VM return stack[depth-1]
@@ -96,7 +104,10 @@ extern volatile struct RaSkipPhase ra_skip_state;
 #define VD_BASE 256u
 #define VD_TRACE 288u
 #define VD_ENTRY_WORDS 16u
-#define VD_ENTRIES 14u
+#define VD_ENTRIES 12u
+#define VD_FF 480u /* ff frames, extra steps, battle start frame,
+                     commit frame, last battle duration (frames),
+                     ff battles, frame counter, early voice stops */
 
 #ifdef RA_VOICE_HOST_TEST
 static uint32_t rd32(uint32_t addr)
@@ -151,6 +162,8 @@ static int voice_running_state(uint32_t state)
 
 /* Per-slot request bookkeeping for duration measurement. */
 static uint32_t req_tick[8];
+static uint32_t req_frame[8];
+static uint32_t frame_counter;
 static uint32_t req_index[8];
 static uint8_t prev_state[8];
 static uint8_t prev_type[8];
@@ -239,10 +252,10 @@ static void trace_fill(uint32_t *e, unsigned kind, uint32_t index,
 
 /* ---- Section 44: voice stop ----
  * Battle window: calculation hook (route_a_features.c) opens
- * it, commit hook closes it.  The latch arms only after
- * Circle has been seen released inside the battle, so the
- * confirmation press that started the battle does not latch
- * by itself; pressing Circle during the animation does.
+ * it, commit hook closes it.  The latch is set by
+ * ra_ff_vm_step whenever Circle is held inside the battle
+ * window, including a confirmation press held through into
+ * the animation.
  * Slot classes: 1 = requested during the animation,
  * 2 = requested after the merge point (post-animation),
  * 0 = anything else. */
@@ -256,7 +269,6 @@ static void trace_fill(uint32_t *e, unsigned kind, uint32_t index,
 
 static int battle_active;
 static int ff_latch;
-static int latch_armed;
 static int post_animation;
 static int commit_seen;
 static uint8_t slot_class[8];
@@ -265,8 +277,7 @@ static void voice_state_diag(void)
 {
     route_a_diag[VD_BASE + 29] =
         (uint32_t)battle_active | ((uint32_t)ff_latch << 8) |
-        ((uint32_t)post_animation << 16) |
-        ((uint32_t)latch_armed << 24);
+        ((uint32_t)post_animation << 16);
 }
 
 static int operand_is_post(void)
@@ -346,9 +357,9 @@ void ra_voice_battle_calculation(void)
     if (!battle_active) {
         battle_active = 1;
         ff_latch = 0;
-        latch_armed = 0;
         post_animation = 0;
         commit_seen = 0;
+        route_a_diag[VD_FF + 2] = frame_counter;
         route_a_diag[VD_BASE + 27]++;
     }
     voice_state_diag();
@@ -361,6 +372,9 @@ void ra_voice_battle_commit(void)
     if (!battle_active || commit_seen)
         return;
     commit_seen = 1;
+    route_a_diag[VD_FF + 3] = frame_counter;
+    route_a_diag[VD_FF + 4] =
+        route_a_diag[VD_FF + 3] - route_a_diag[VD_FF + 2];
     route_a_diag[VD_BASE + 28]++;
     if (ff_latch)
         route_a_diag[VD_BASE + 23] += stop_voices(1, 17);
@@ -371,9 +385,59 @@ void ra_voice_battle_committed(void)
 {
     battle_active = 0;
     ff_latch = 0;
-    latch_armed = 0;
     post_animation = 0;
     commit_seen = 0;
+    voice_state_diag();
+}
+
+/* Circle fast-forward (section 45): hooked at the native VM
+ * step call site.  One native step always runs; while Circle
+ * is held inside a battle (before the merge point, not in
+ * Square-skip display), up to RA_FF_EXTRA more steps run in
+ * the same frame.  Each extra step re-checks the window so
+ * reaching the merge point or commit stops the burst. */
+#define RA_FF_EXTRA 7u
+/* The battle script waits for each voice to finish before
+ * issuing the next one, so extra VM steps alone leave the
+ * voice length as the floor (measured: interrupt stops
+ * never occurred).  While Circle is held, an animation
+ * voice that has played for this many frames is stopped
+ * (Mute+Pause, slot completed) so the script advances and
+ * the next voice starts; the voice itself always plays at
+ * natural speed until then.  15 frames = 0.25 s. */
+#define RA_FF_VOICE_GRACE 15u
+void ra_ff_vm_step(void)
+{
+    unsigned extra, i;
+    frame_counter++;
+    route_a_diag[VD_FF + 6] = frame_counter;
+    call_native(0x8006ad74u);
+    if (!battle_active || commit_seen || post_animation ||
+        ra_skip_state.phase == 3u)
+        return;
+    if (!((rd16(PAD_HELD) | rd16(PAD_HELD2)) & CIRCLE_BIT))
+        return;
+    if (!ff_latch) {
+        ff_latch = 1;
+        route_a_diag[VD_BASE + 21]++;
+        route_a_diag[VD_FF + 5]++;
+    }
+    route_a_diag[VD_FF + 0]++;
+    for (i = 0; i < 8; i++) {
+        if (slot_class[i] == 1u && slot_word(i, 4) == 2u &&
+            voice_running_state(slot_word(i, 0)) &&
+            frame_counter - req_frame[i] >= RA_FF_VOICE_GRACE) {
+            route_a_diag[VD_FF + 7] += stop_voices(1, 16);
+            break;
+        }
+    }
+    for (extra = 0; extra < RA_FF_EXTRA; extra++) {
+        if (!battle_active || commit_seen || post_animation ||
+            operand_is_post())
+            break;
+        call_native(0x8006ad74u);
+        route_a_diag[VD_FF + 1]++;
+    }
     voice_state_diag();
 }
 
@@ -416,6 +480,7 @@ uint32_t ra_voice_cmd13(void)
         route_a_diag[VD_BASE + 17]++;
         e[15] = (uint32_t)(assigned + 1);
         req_tick[assigned] = route_a_diag[D_TICKS];
+        req_frame[assigned] = frame_counter;
         req_index[assigned] = (word >> 8) & 0xffffu;
         slot_class[assigned] = !battle_active ? 0 :
             (post_animation ? 2u : 1u);
@@ -465,17 +530,8 @@ void ra_voice_diag_poll(void)
 
     note_mode(rd32(CD_HEADER + 0xcu));
     if (battle_active) {
-        uint16_t held = (uint16_t)(rd16(PAD_HELD) | rd16(PAD_HELD2));
         if (operand_is_post())
             post_animation = 1;
-        if (!ff_latch) {
-            if (!(held & CIRCLE_BIT))
-                latch_armed = 1;
-            else if (latch_armed) {
-                ff_latch = 1;
-                route_a_diag[VD_BASE + 21]++;
-            }
-        }
         voice_state_diag();
     }
     chunk = ra_cd_hw_our_slot_index();

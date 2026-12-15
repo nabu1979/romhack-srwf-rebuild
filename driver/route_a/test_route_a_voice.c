@@ -1,6 +1,7 @@
-/* Host test for route_a_voice_diag.c section 44 voice stop:
- * latch, next-voice interrupt, battle-end stop, post-animation
- * protection, resident chunk exclusion, self Mute+Pause. */
+/* Host test for route_a_voice_diag.c sections 44-45: voice
+ * stop latch, next-voice interrupt, battle-end stop,
+ * post-animation protection, resident chunk exclusion, self
+ * Mute+Pause, Circle fast-forward extra VM steps. */
 #include <assert.h>
 #include <string.h>
 #define RA_VOICE_HOST_TEST
@@ -12,6 +13,7 @@ uint8_t memory[0x200000] __attribute__((aligned(4)));
 int ra_voice_test_chunk_slot = -1;
 static uint32_t cd_cmds[16];
 static unsigned cd_cmd_count;
+static unsigned vm_step_count;
 
 uint32_t ra_voice_test_cd_cmd(uint32_t cmd)
 {
@@ -39,6 +41,10 @@ uint32_t ra_voice_test_native(uint32_t addr)
         }
         return 0;
     }
+    if (addr == 0x8006ad74u) {
+        vm_step_count++;
+        return 0;
+    }
     assert(addr == 0x80058388u);
     for (i = 0; i < 8; i++)
         if (slot_word(i, 4) == 2u && slot_word(i, 0) != 0x80u) {
@@ -54,13 +60,16 @@ static void setup(void)
     memset(memory, 0, sizeof(memory));
     memset((void *)route_a_diag, 0, sizeof(route_a_diag));
     ra_skip_state.phase = 0;
-    battle_active = ff_latch = latch_armed = 0;
+    battle_active = ff_latch = 0;
     post_animation = commit_seen = 0;
     memset(slot_class, 0, sizeof(slot_class));
     memset(prev_state, 0, sizeof(prev_state));
     memset(prev_type, 0, sizeof(prev_type));
     poll_seen = 0;
+    frame_counter = 0;
+    memset(req_frame, 0, sizeof(req_frame));
     cd_cmd_count = 0;
+    vm_step_count = 0;
     ra_voice_test_chunk_slot = -1;
     wr32(CD_HEADER + 0xcu, 1u);      /* mode */
     wr32(CD_HEADER + 8u, 0xffffffffu); /* running: none */
@@ -84,11 +93,9 @@ static void make_running(unsigned slot)
 
 static void latch(void)
 {
-    /* Circle released (arm), then pressed (latch). */
-    wr32(PAD_HELD, 0);
-    ra_voice_diag_poll();
+    /* Circle held in battle: fast-forward sets the latch. */
     wr32(PAD_HELD, CIRCLE_BIT);
-    ra_voice_diag_poll();
+    ra_ff_vm_step();
     wr32(PAD_HELD, 0);
     assert(ff_latch);
 }
@@ -106,15 +113,57 @@ int main(void)
     assert(cd_cmd_count == 0);
     assert(rd32(CD_HEADER + 4u) == 2u);
 
-    /* Confirmation press held into the battle does not latch;
-     * release + press does. */
+    /* No Circle: one native VM step, no latch.  Circle held
+     * from the confirmation into the battle fast-forwards
+     * from the start and latches. */
     setup();
     ra_voice_battle_calculation();
+    ra_ff_vm_step();
+    assert(vm_step_count == 1u && !ff_latch);
     wr32(PAD_HELD, CIRCLE_BIT);
-    ra_voice_diag_poll();
-    assert(!ff_latch);
-    latch();
+    ra_ff_vm_step();
+    assert(vm_step_count == 1u + 1u + RA_FF_EXTRA);
+    assert(ff_latch);
     assert(route_a_diag[VD_BASE + 21] == 1u);
+    assert(route_a_diag[VD_FF + 0] == 1u);
+    assert(route_a_diag[VD_FF + 1] == RA_FF_EXTRA);
+    /* Released: back to one step, latch stays for the battle. */
+    wr32(PAD_HELD, 0);
+    ra_ff_vm_step();
+    assert(vm_step_count == 2u + RA_FF_EXTRA + 1u);
+    assert(ff_latch);
+    /* Post-animation: no extra steps even with Circle held. */
+    wr32(VM_OPERAND, 0x80011bb0u);
+    ra_voice_diag_poll();
+    assert(post_animation);
+    wr32(PAD_HELD, CIRCLE_BIT);
+    ra_ff_vm_step();
+    assert(vm_step_count == 3u + RA_FF_EXTRA + 1u);
+    /* Voice grace: held Circle stops an animation voice
+     * after RA_FF_VOICE_GRACE frames so the script can
+     * advance; before that it keeps playing. */
+    setup();
+    ra_voice_battle_calculation();
+    request_voice(10);
+    make_running(0);
+    wr32(PAD_HELD, CIRCLE_BIT);
+    {
+        unsigned f;
+        for (f = 0; f < RA_FF_VOICE_GRACE - 1u; f++)
+            ra_ff_vm_step();
+        assert(slot_word(0, 0) == 0x8cu);
+        ra_ff_vm_step();
+        assert(slot_word(0, 0) == 0x80u);
+        assert(route_a_diag[VD_FF + 7] == 1u);
+        assert(cd_cmd_count == 2u); /* Mute + Pause */
+    }
+    wr32(PAD_HELD, 0);
+
+    /* Outside a battle: no extra steps. */
+    setup();
+    wr32(PAD_HELD, CIRCLE_BIT);
+    ra_ff_vm_step();
+    assert(vm_step_count == 1u && !ff_latch);
 
     /* Latched interrupt: running + waiting voices stop, the
      * resident chunk slot (even if typed as voice) and the

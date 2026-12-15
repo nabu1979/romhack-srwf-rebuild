@@ -114,6 +114,10 @@ HOOKS = [
     # at +56.  Observation-only wrappers record and call through.
     (0x801295ec, 0x80058254, "ra_voice_cmd13", "pointer"),
     (0x801295f0, 0x80058388, "ra_voice_cmd14", "pointer"),
+    # Circle fast-forward (section 45): the native VM step
+    # call site in the frame update; veneer runs the native
+    # step plus extra steps while Circle is held in battle.
+    (0x8006a2bc, 0x0c01ab5d, "ra_ff_vm_step", "call"),
 ]
 EXE_SHA = "94eda13d943f476e7c547571579f3f52b5b6df6177ad0f38621b54f4e03782fc"
 
