@@ -79,6 +79,8 @@ extern int ra_native_spu_malloc(int);
 extern int ra_native_spu_free(int);
 extern int ra_native_movie(int, int);
 extern int ra_native_save(void);
+extern int ra_native_sys_load(void);
+extern int ra_native_sys_expand(void);
 extern int ra_native_directory(int, int);
 extern void ra_native_enqueue(int);
 extern void ra_native_cd_driver_step(void);
@@ -933,8 +935,12 @@ static int start_cached(int idx, int owner, uint32_t loaded_blocks)
     active_slot = pending_slot;
     fade_out_pending = 0;
     fade_freeze_master = 0;
-    if (!st_active) { fade_gain = 0; fade_step = 3; }
-    else { fade_gain = 127; fade_step = 0; }
+    /* No fade-in anywhere (section 52): the native PS
+     * original starts at immediate full volume, and the
+     * user approved the sound-test form for the whole
+     * game. */
+    fade_gain = 127;
+    fade_step = 0;
     route_a_diag[D_TARGET_PLAYS]++;
     route_a_diag[D_ACTIVE_TRACK] = (uint32_t)idx;
     route_a_diag[D_ACTIVE_OWNER] = (uint32_t)owner;
@@ -1205,8 +1211,7 @@ static void drive_loader(void)
              * starts it.  Loading continues meanwhile. */
             route_a_diag[222]++;
         } else if (pending_track >= 0 && !pending_started &&
-                   !(st_active && fade_out_pending &&
-                     player.playing)) {
+                   !(fade_out_pending && player.playing)) {
             /* Sound-test switch: hold the next start until
              * the fade-out tail finishes (TRIAL62); the
              * adoption branch below starts it on a later
@@ -1235,7 +1240,7 @@ static void drive_loader(void)
      * drive context, on the first drive after registration. */
     if (pending_track >= 0 && !pending_started &&
         pending_owner >= 0 &&
-        !(st_active && fade_out_pending && player.playing) &&
+        !(fade_out_pending && player.playing) &&
         cd_loader.slots_loaded >= RA_HEAD_SLOTS &&
         (cd_loader.state == RA_CD_LOADING ||
          cd_loader.state == RA_CD_DONE ||
@@ -1271,10 +1276,77 @@ static void drive_loader(void)
  * Everything else stays at TRIAL05: head 8, SEQ scan, no
  * fade hook, no prefetch, no manager short-circuit. */
 extern void ra_voice_diag_poll(void);
+
+/* Boot SYS load (section 52): the saved SS/PS selection only
+ * reached the title through the options screen, whose exit
+ * lands on the title menu where the demo timer does not run
+ * (original behaviour), so no SS demo path existed.  Read
+ * the SYS file once at the title, through the native load /
+ * expand handlers the script uses on options entry, so the
+ * saved selection applies from the PRESS START screen and
+ * the demo included -- the stereo/mono scope, moved to the
+ * first title BGM.  No SYS (or a corrupt one) leaves the
+ * boot PS default untouched: expand runs only on a verified
+ * load.  diag[242] attempts, [243] load rc, [244] expand
+ * rc, [245] state byte before | after<<8, [246] flags word
+ * after. */
+static int boot_sys_done;
+static void maybe_boot_sys_load(void)
+{
+    uint32_t state_ptr;
+    uint8_t state_byte;
+    int rc;
+    if (boot_sys_done || !config_seen || io_depth > 0 ||
+        card_held)
+        return;
+    /* Title BGM (No.1, SS record 49) actually playing: the
+     * title generation loads have settled and the card
+     * subsystem is up.  Runs before the critical section
+     * below; the native card read blocks like it does in
+     * script context. */
+    if (rd8(CONTROL + 0x148u) != 49u ||
+        rd8(CONTROL + 0x14bu) != 0x81u)
+        return;
+    boot_sys_done = 1;
+    state_ptr = rd32(0x80147900u);
+    if (!state_ptr) return;
+    state_byte = rd8(state_ptr + 1u);
+    route_a_diag[242]++;
+    busy = 1;
+    /* The byte is the script operand: bit7 and bits5-4 are
+     * the bu%1d%1d card digits, low nibble the file slot
+     * (0 = SYS).  At the title it holds unrelated script
+     * data (measured 0xa1 -> bu12, load rc 0x5002), so set
+     * it outright: bu00 first, then bu10 (card slot 2). */
+    *(volatile uint8_t *)(state_ptr + 1u) = 0x00u;
+    rc = ra_native_sys_load();
+    route_a_diag[243] = (uint32_t)rc;
+    if (rc == 0x5002) {
+        *(volatile uint8_t *)(state_ptr + 1u) = 0x10u;
+        rc = ra_native_sys_load();
+        route_a_diag[243] |= (uint32_t)rc << 16;
+    }
+    if (rc == 0x6006) {
+        /* Expand rejects a zero operand byte when the SYS
+         * marker at buffer+0x2028 is 0xfe (measured rc
+         * 0x5002 with the bu00 operand); in script flow the
+         * operand has advanced by then.  Present a nonzero
+         * byte for the expand call only. */
+        *(volatile uint8_t *)(state_ptr + 1u) = 0x01u;
+        route_a_diag[244] = (uint32_t)ra_native_sys_expand();
+    }
+    *(volatile uint8_t *)(state_ptr + 1u) = state_byte;
+    busy = 0;
+    route_a_diag[245] = state_byte |
+        ((uint32_t)rd8(state_ptr + 1u) << 8);
+    route_a_diag[246] = rd32(CONFIG_FLAGS);
+}
+
 void ra_cd_drive_impl(void)
 {
     int cookie;
     if (!initialized || busy) return;
+    maybe_boot_sys_load();
     ra_voice_diag_poll();
     cookie = ra_native_enter();
     route_a_diag[D_DRIVE_COOKIE] = (uint32_t)cookie;
@@ -1862,18 +1934,10 @@ void ra_fade_out_impl(int owner, int vol, int frames)
             watch_active = 0;
             route_a_diag[D_WATCH_CLEARS]++;
         }
-        if (player.playing && owner == active_owner && !st_active) {
-            /* In-game: fade over the native frame count
-             * (capped) while the next cue loads into the
-             * other cache slot; tick stops at gain zero. */
-            int f = frames > 0 ? frames : 60;
-            if (f > 90) f = 90;
-            fade_step = -(127 / f + 1);
-            fade_out_pending = 1;
-            fade_freeze_master = 0;
-            route_a_diag[240]++;
-        } else if (player.playing && owner == active_owner) {
-            /* Sound test only: short fade-out, step
+        if (player.playing && owner == active_owner) {
+            /* Short fade-out everywhere (section 52, user
+             * approved the TRIAL62 sound-test form for the
+             * whole game), step
              * -3/tick from gain 127 = ~43 ticks (~0.72s),
              * about half the native PS 88-tick silence
              * arrival (section 49) but long enough to hear

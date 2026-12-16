@@ -133,6 +133,14 @@ RA_NATIVE ra_native_spu_malloc, 0x801069fc
 RA_NATIVE ra_native_spu_free, 0x801065dc
 RA_NATIVE ra_native_movie, 0x80068de4
 RA_NATIVE ra_native_save, 0x8006d460
+/* SYS file load / expand VM handlers (section 52): load reads
+ * the file selected by the state byte at *(0x80147900)+1 low
+ * nibble (0 = BISLPS-01727SRWFSYS) into 0x801c0000 and
+ * verifies the checksum; expand copies it into the game
+ * state and re-syncs the manager mono byte from the config
+ * flags via 0x800ce5fc(1). */
+RA_NATIVE ra_native_sys_load, 0x8006d29c
+RA_NATIVE ra_native_sys_expand, 0x8006d810
 
 /* Directory entry 0x80058dc8 is jump-hooked; its displaced prologue
  * is addiu $sp,$sp,-64 / move $a2,$a0, body continues 0x80058dd0. */
