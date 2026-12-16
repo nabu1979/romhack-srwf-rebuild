@@ -36,11 +36,14 @@
  * effective source is the global setting only.  Switching
  * sources is done manually in the options (a sound-select
  * SELECT toggle was tried in TRIAL38/39 and removed by user
- * decision).  SS streams have no fade-out: a cmd5 fade-out
- * stops the stream immediately (stop button, next-track
- * start, leaving to the options), because the sweep fade was
- * not audible as a fade in the user environment, only as
- * extended playback, and the stop button did not stop.
+ * decision).  SS streams originally had no fade-out (the
+ * sweep fade was not audible as a fade in the user
+ * environment, only as extended playback, and the stop
+ * button did not stop).  TRIAL60 added an in-game fade;
+ * TRIAL61 adds a short sound-test-only fade-out (step
+ * -6/tick, ~22 ticks) at cmd5, with no fade-in: the
+ * native PS original has no start fade-in either
+ * (section 49), so starts stay at immediate full volume.
  * Native (PS) fade is untouched.
  * RA_SS_DEFAULT is only the pre-sync initial value (default
  * PS); the config word wins from the first sync on.
@@ -1806,13 +1809,11 @@ void ra_resume_impl(int owner)
 
 /* Fade hooks at the manager's crescendo (cmd5 fade-out) and
  * decrescendo (cmd6 fade-in) call sites.  Args are (owner,
- * volume, frames).  SS streams do not fade (user decision
- * after TRIAL39: the sweep was not heard as a fade, only as
- * extended playback, and the stop button did not stop): a
- * cmd5 for the playing stream's owner stops it immediately
- * -- gain zero and key-off via stop_stream, ring released
- * before any following VAB allocation -- and a cmd5 for a
- * pending (still loading) stream cancels the load.  This
+ * volume, frames).  A cmd5 for the playing stream's owner
+ * fades it out (in-game: native frame count capped;
+ * sound test: short fixed step, TRIAL61) and the tick
+ * stops it at gain zero; a cmd5 for a pending (still
+ * loading) stream cancels the load.  This
  * covers the stop button (cmd5 with no follow-up), next
  * track start (cmd5 -> load -> Play) and leaving the sound
  * select to the options.  The native call always runs with
@@ -1853,12 +1854,19 @@ void ra_fade_out_impl(int owner, int vol, int frames)
             fade_out_pending = 1;
             route_a_diag[240]++;
         } else if (player.playing && owner == active_owner) {
-            stop_stream();
-            free_ring();
-            /* The pending loader is still filling this
-             * track's cache; cancel it too, or it keeps
-             * issuing CD chunks against the following native
-             * load (options-exit freeze, TRIAL40). */
+            /* Sound test only (TRIAL61): short fade-out,
+             * step -6/tick from gain 127 = ~22 ticks
+             * (~0.37s), clearly shorter than the native PS
+             * 88-tick silence arrival (section 49).  No
+             * fade-in anywhere in the sound test: starts
+             * stay at immediate full volume, as native.
+             * The tick stops the stream and frees the ring
+             * at gain zero.  Cancel the pending loader now
+             * so it does not issue CD chunks against the
+             * following native load (options-exit freeze,
+             * TRIAL40); the resident cache is retained. */
+            fade_step = -6;
+            fade_out_pending = 1;
             if (owner == pending_owner) cancel_pending();
             route_a_diag[229]++;
             route_a_diag[230] = route_a_diag[D_TICKS];
