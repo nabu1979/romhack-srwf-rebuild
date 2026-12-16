@@ -40,8 +40,8 @@
  * sweep fade was not audible as a fade in the user
  * environment, only as extended playback, and the stop
  * button did not stop).  TRIAL60 added an in-game fade;
- * TRIAL61 adds a short sound-test-only fade-out (step
- * -6/tick, ~22 ticks) at cmd5, with no fade-in: the
+ * TRIAL61/62 add a short sound-test-only fade-out (step
+ * -3/tick, ~43 ticks) at cmd5, with no fade-in: the
  * native PS original has no start fade-in either
  * (section 49), so starts stay at immediate full volume.
  * Native (PS) fade is untouched.
@@ -465,6 +465,14 @@ static uint32_t resume_slots;
 static int fade_gain = 127;
 static int fade_step;
 static int fade_out_pending;
+/* TRIAL62: while a sound-test fade-out runs, freeze the
+ * master volume copied from the manager.  The native cmd5
+ * fade also decays the manager volume (88 -> 0 over 88
+ * ticks); multiplying both decays made the TRIAL61
+ * 22-tick fade effectively inaudible (double attenuation,
+ * -20dB in ~0.25s).  With the master frozen, fade_gain is
+ * the only attenuation. */
+static int fade_freeze_master;
 static uint32_t cache_base_for(int slot)
 {
     return RA_CACHE_BASE + (uint32_t)slot * 0x600000u;
@@ -924,7 +932,9 @@ static int start_cached(int idx, int owner, uint32_t loaded_blocks)
     active_track = idx;
     active_slot = pending_slot;
     fade_out_pending = 0;
-    if (!st_active) { fade_gain = 0; fade_step = 3; } else fade_gain = 127;
+    fade_freeze_master = 0;
+    if (!st_active) { fade_gain = 0; fade_step = 3; }
+    else { fade_gain = 127; fade_step = 0; }
     route_a_diag[D_TARGET_PLAYS]++;
     route_a_diag[D_ACTIVE_TRACK] = (uint32_t)idx;
     route_a_diag[D_ACTIVE_OWNER] = (uint32_t)owner;
@@ -1194,7 +1204,14 @@ static void drive_loader(void)
             /* Prefetch head resident before Play; adoption
              * starts it.  Loading continues meanwhile. */
             route_a_diag[222]++;
-        } else if (pending_track >= 0 && !pending_started) {
+        } else if (pending_track >= 0 && !pending_started &&
+                   !(st_active && fade_out_pending &&
+                     player.playing)) {
+            /* Sound-test switch: hold the next start until
+             * the fade-out tail finishes (TRIAL62); the
+             * adoption branch below starts it on a later
+             * drive once the tick has stopped the old
+             * stream.  Loading continues meanwhile. */
             if (start_cached(pending_track, pending_owner,
                              ra_cd_loaded_blocks(&cd_loader)) == 0) {
                 pending_started = 1;
@@ -1218,6 +1235,7 @@ static void drive_loader(void)
      * drive context, on the first drive after registration. */
     if (pending_track >= 0 && !pending_started &&
         pending_owner >= 0 &&
+        !(st_active && fade_out_pending && player.playing) &&
         cd_loader.slots_loaded >= RA_HEAD_SLOTS &&
         (cd_loader.state == RA_CD_LOADING ||
          cd_loader.state == RA_CD_DONE ||
@@ -1852,21 +1870,32 @@ void ra_fade_out_impl(int owner, int vol, int frames)
             if (f > 90) f = 90;
             fade_step = -(127 / f + 1);
             fade_out_pending = 1;
+            fade_freeze_master = 0;
             route_a_diag[240]++;
         } else if (player.playing && owner == active_owner) {
-            /* Sound test only (TRIAL61): short fade-out,
-             * step -6/tick from gain 127 = ~22 ticks
-             * (~0.37s), clearly shorter than the native PS
-             * 88-tick silence arrival (section 49).  No
-             * fade-in anywhere in the sound test: starts
-             * stay at immediate full volume, as native.
-             * The tick stops the stream and frees the ring
-             * at gain zero.  Cancel the pending loader now
-             * so it does not issue CD chunks against the
-             * following native load (options-exit freeze,
-             * TRIAL40); the resident cache is retained. */
-            fade_step = -6;
+            /* Sound test only: short fade-out, step
+             * -3/tick from gain 127 = ~43 ticks (~0.72s),
+             * about half the native PS 88-tick silence
+             * arrival (section 49) but long enough to hear
+             * as a fade.  TRIAL61 used -6/tick (~22 ticks)
+             * on top of the native manager-volume decay
+             * and the user heard no fade at all; the master
+             * is frozen for the duration (fade_freeze_master)
+             * so fade_gain is the only attenuation: -6dB at
+             * ~21 ticks, -20dB at ~38 ticks.  No fade-in
+             * anywhere in the sound test: starts stay at
+             * immediate full volume, as native.  The tick
+             * stops the stream and frees the ring at gain
+             * zero, and drive_loader holds the next track's
+             * start until then so a fast cache-resident
+             * head does not cut the tail.  Cancel the
+             * pending loader now so it does not issue CD
+             * chunks against the following native load
+             * (options-exit freeze, TRIAL40); the resident
+             * cache is retained. */
+            fade_step = -3;
             fade_out_pending = 1;
+            fade_freeze_master = 1;
             if (owner == pending_owner) cancel_pending();
             route_a_diag[229]++;
             route_a_diag[230] = route_a_diag[D_TICKS];
@@ -2025,6 +2054,7 @@ void ra_tick_impl(void)
             fade_gain = 0; fade_step = 0;
             if (fade_out_pending) {
                 fade_out_pending = 0;
+                fade_freeze_master = 0;
                 if (player.playing) { stop_stream(); free_ring(); }
                 fade_gain = 127;
             }
@@ -2159,7 +2189,8 @@ static void service_refill(int from_tick)
     {
         uint16_t vol_l = rd16(CONTROL + 0x144u);
         uint16_t vol_r = rd16(CONTROL + 0x146u);
-        if (vol_l <= 127u && vol_r <= 127u &&
+        if (!fade_freeze_master &&
+            vol_l <= 127u && vol_r <= 127u &&
             (vol_l != master_l || vol_r != master_r)) {
             master_l = vol_l;
             master_r = vol_r;
