@@ -358,15 +358,16 @@ static unsigned stop_voices(int animation_only, unsigned kind)
 
 void ra_voice_battle_calculation(void)
 {
-    if (!battle_active) {
-        battle_active = 1;
-        ff_latch = 0;
-        x_latch = 0;
-        post_animation = 0;
-        commit_seen = 0;
-        route_a_diag[VD_FF + 2] = frame_counter;
-        route_a_diag[VD_BASE + 27]++;
-    }
+    /* TRIAL65: reset every calculation, even if a previous
+     * battle never reached committed() and battle_active
+     * leaked; otherwise the next battle's latches stay dead. */
+    battle_active = 1;
+    ff_latch = 0;
+    x_latch = 0;
+    post_animation = 0;
+    commit_seen = 0;
+    route_a_diag[VD_FF + 2] = frame_counter;
+    route_a_diag[VD_BASE + 27]++;
     voice_state_diag();
 }
 
@@ -427,16 +428,23 @@ void ra_voice_battle_committed(void)
 #define RA_X_TASK_EXTRA 2u
 static int x_held(void)
 {
-    return battle_active && !commit_seen && !post_animation &&
+    /* TRIAL65: post_animation (merge-range operand seen)
+     * must not kill Cross.  Attack->counter transitions can
+     * pass the operand through the merge range mid-battle;
+     * the latch then kept stopping voices while extra
+     * execution ceased -- the user report "only the voice
+     * stops".  Cross runs until commit. */
+    return battle_active && !commit_seen &&
            ra_skip_state.phase != 3u &&
            ((rd16(PAD_HELD) | rd16(PAD_HELD2)) & CROSS_BIT);
 }
 static int ff_held(void)
 {
-    return battle_active && !commit_seen && !post_animation &&
+    return battle_active && !commit_seen &&
            ra_skip_state.phase != 3u &&
            (x_latch || x_held() ||
-            ((rd16(PAD_HELD) | rd16(PAD_HELD2)) & CIRCLE_BIT));
+            (!post_animation &&
+             ((rd16(PAD_HELD) | rd16(PAD_HELD2)) & CIRCLE_BIT)));
 }
 void ra_ff_task_update(void)
 {
@@ -451,8 +459,9 @@ void ra_ff_task_update(void)
         return;
     route_a_diag[VD_FF + 9]++;
     for (extra = 0; extra < (x_latch ? RA_X_TASK_EXTRA : RA_FF_TASK_EXTRA); extra++) {
-        if (!ff_held() || operand_is_post())
+        if (!ff_held() || (!x_latch && operand_is_post()))
             break;
+        if (x_latch && post_animation) route_a_diag[495]++;
         call_native(0x8005dc28u);
         route_a_diag[VD_FF + 8]++;
     }
@@ -487,8 +496,8 @@ void ra_ff_vm_step(void)
     }
     route_a_diag[VD_FF + 0]++;
     for (extra = 0; extra < (x_latch ? RA_X_EXTRA : RA_FF_EXTRA); extra++) {
-        if (!battle_active || commit_seen || post_animation ||
-            operand_is_post())
+        if (!battle_active || commit_seen ||
+            (!x_latch && (post_animation || operand_is_post())))
             break;
         call_native(0x8006ad74u);
         route_a_diag[VD_FF + 1]++;
@@ -518,8 +527,10 @@ uint32_t ra_voice_cmd13(void)
         before_state[i] = (uint8_t)slot_word(i, 0);
     e = trace_next();
     trace_fill(e, 13, (word >> 8) & 0xffffu, word & 0xffu);
-    if (battle_active && operand_is_post())
+    if (battle_active && operand_is_post() && !post_animation) {
         post_animation = 1;
+        route_a_diag[494] = frame_counter;
+    }
     if (battle_active && ff_latch)
         route_a_diag[VD_BASE + 22] += stop_voices(0, 16);
     result = call_native(0x80058254u);
@@ -585,8 +596,10 @@ void ra_voice_diag_poll(void)
 
     note_mode(rd32(CD_HEADER + 0xcu));
     if (battle_active) {
-        if (operand_is_post())
+        if (operand_is_post() && !post_animation) {
             post_animation = 1;
+            route_a_diag[494] = frame_counter;
+        }
         voice_state_diag();
     }
     chunk = ra_cd_hw_our_slot_index();

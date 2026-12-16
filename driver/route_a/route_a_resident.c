@@ -1084,6 +1084,7 @@ static void begin_pending_stream(int idx, int owner, int mode,
         loader_wanted = 1;
         resume_slots = reuse;
         if (reuse) route_a_diag[228]++;
+        route_a_diag[491] = reuse;
     }
     cd_transition_hold = 1;
     cd_idle_drives = 0;
@@ -1239,7 +1240,12 @@ static void drive_loader(void)
      * no head event will fire for it.  Key on here, in CD
      * drive context, on the first drive after registration. */
     if (pending_track >= 0 && !pending_started &&
-        pending_owner >= 0 &&
+        pending_owner >= 0 && loader_wanted &&
+        cd_loader.slots_loaded >= RA_HEAD_SLOTS)
+        route_a_diag[490]++; /* TRIAL65: adoption guard blocks */
+    if (pending_track >= 0 && !pending_started &&
+        pending_owner >= 0 && !loader_wanted &&
+        cache_cur == pending_slot &&
         !(fade_out_pending && player.playing) &&
         cd_loader.slots_loaded >= RA_HEAD_SLOTS &&
         (cd_loader.state == RA_CD_LOADING ||
@@ -1468,17 +1474,34 @@ void ra_cd_drive_impl(void)
      * failure mode).  After that, supply returns to
      * idle-queue-only issue with an 8-drive gap. */
     {
+        /* TRIAL65: queue-behind by lead over the copy
+         * position, not absolute frontier.  A same-track
+         * cache reuse starting at >=48 slots (No.3 after
+         * the options screen) otherwise loses queue-behind
+         * supply from the first frame.  While behind and
+         * the frontier is still under 48 slots, pipeline
+         * up to 4 chunks: the interrupt-message voice
+         * (XA) otherwise slips between single-flight
+         * chunks and delays head arrival until the voice
+         * ends, then starves the ring mid-voice.  Four
+         * chunks queued at once put the voice behind a
+         * 32-slot (10.4 s) frontier.  Section 46 pipeline
+         * underruns were generation-backlog starvation at
+         * pipeline 2 / frontier 16; re-verify dialogue. */
+        uint32_t copied_slots = player.playing
+            ? (uint32_t)(player.abs_copied / RA_SLOT_BLOCKS) : 0;
         int behind = pending_track >= 0 &&
                      (!pending_started ||
-                      cd_loader.slots_loaded < 48u);
+                      cd_loader.slots_loaded <= copied_slots + 48u);
+        if (pending_track >= 0 && pending_started &&
+            cd_loader.slots_loaded > copied_slots) {
+            uint32_t lead = cd_loader.slots_loaded - copied_slots;
+            if (!route_a_diag[492] || lead < route_a_diag[492])
+                route_a_diag[492] = lead;
+        }
         ra_cd_hw_set_queue_behind(behind);
-        /* Pipelining two chunks queued behind generation
-         * started earlier (head 183 vs 403 ticks) but then
-         * underran 4 slots while the generation backlog
-         * starved the following chunks; single-flight
-         * queue-behind with head 16 was clean.  Keep the
-         * loader pipeline code, drive it single-flight. */
-        cd_loader.max_flight = 1;
+        cd_loader.max_flight =
+            (behind && cd_loader.slots_loaded < 48u) ? 4 : 1;
         if (behind && cd_loader.in_flight < 2 &&
             io_depth == 0 && !card_held &&
             !ra_cd_hw_queue_idle_now())

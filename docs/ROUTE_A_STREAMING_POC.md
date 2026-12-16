@@ -4932,3 +4932,97 @@ Preload ON、VRAM 1MB、読み込み中早送りデフォルト）
 - タイトルメニュー×→PRESS STARTの実装。
 - push、mainマージ、Driveアップロードは行っていない。
   試験媒体は最新のみ残す。
+
+## 54. TRIAL65（No.3途切れ・中断ボイス・×戦闘終了）
+
+本人確認（2026-12-17 00:28〜00:33 JST）：TRIAL64で
+No.4・5は改善、No.3だけ途切れ不変。中断ボイス
+メッセージ未修正。×戦闘終了はボイスが止まるだけ。
+
+### No.3だけ途切れる原因候補と修正
+
+- No.3はarchive46／ss_record 50、尺37.9秒、117slot、
+  コンテナoffset 77,006セクタ。オプション画面BGMと
+  同一曲であり、サウンドテストでNo.3を選ぶ経路だけが
+  同一曲キャッシュ再利用（部分常駐）を通る。No.4・5は
+  fresh loadのため、head16／chunk8で改善しNo.3だけ
+  不変だった事実と整合する。曲データ静的デコードでは
+  冒頭無音0.50秒以外に曲中無音なし。Wineでは再現
+  しなかった（再利用経路通過をdiagで確認済み）。
+- 候補1（本命）：adoption競合。drive_loaderの開始分岐が
+  loaderの帰属（pending_track用にbegin済みか）を
+  確認せず、旧曲loaderのslots_loaded由来のloaded_blocks
+  で開始し得た。未常駐区間を申告を信じてコピーし、
+  その区間は二度と正しく再生されない。開始分岐に
+  `!loader_wanted && cache_cur == pending_slot` を追加し、
+  begin済みloaderだけが開始を許可する形にした。
+  diag[490]=guardで弾いた回数、diag[491]=最終reuse
+  slot数。
+- 候補2：reuse 48slot以上で即開始した曲はqueue-behind
+  供給を最初から失っていた。queue-behind判定を累計
+  frontierから再生位置に対する先行量
+  （slots_loaded <= copied_slots + 48）へ変更した。
+  diag[492]=先行量最小値。
+- ローカル再現なしのままの修正であり、根拠は上記の
+  経路固有性とコード上の競合。未確認範囲は本人環境。
+
+### 中断ボイスメッセージ
+
+- 場面はゲーム中断時に流れる中断メッセージ（全8種、
+  ボイスと専用BGM同時）。機構は単一飛行loaderのchunk間に
+  XAボイスが割り込む競合で、head到達がボイス終了まで
+  遅れ、開始後も次chunkがボイス区間の後ろへ並んで
+  リングが枯渇し無音slotが入る。
+- 修正：behindかつfrontier 48slot未満の間はpipeline 4
+  （chunk 4件を先にキューへ積み、ボイスを32slot＝
+  10.4秒分のfrontierの後ろへ置く）。§46のpipeline
+  underrunはgeneration backlog starvationだったため、
+  会話・経路A/B・戦闘ボイスでの再検証が必要。
+  中断メッセージ場面そのものの再現実測は未実施。
+
+### ×戦闘終了
+
+- TRIAL59以降×機構自体は無変更で、ローカル同一戦闘
+  では成立していた。本人環境で「ボイスが止まるだけ」に
+  なる経路として、post_animation（合流範囲operand通過）
+  が一度立つと追加実行だけ止まりボイス停止は続く形と、
+  battle_active残留で次戦闘のラッチが死ぬ形を特定した。
+- 修正：×はpost_animationでもcommitまで追加実行する
+  （○は従来通りpostで停止）。calculationでは残留有無に
+  よらずラッチ類を毎回初期化する。diag[494]=post設定
+  frame、diag[495]=post後×追加実行数。
+- 訂正：§52の戦闘検証は移植savestate読込み失敗で
+  デモ戦闘を見ており無効だった。移植手順を修正した。
+- 検証（修正版移植、同一戦闘、敵攻撃＋反撃）：
+  通常675frame、○464frame、×333frame。計算・確定
+  各1回、cmd13 4回、4点snapshotとHP結果
+  （285／5191）が通常・○・×で完全一致。
+  □再検証は未完了。SS再生中の戦闘での×は未確認。
+
+### タイトルメニュー×→PRESS START（未成立）
+
+- 状態機械はビジュアルscriptのチャンネル2と特定した
+  （PRESS START区間0x8016a748付近、カーソル区間
+  0x8016a7f0〜0x8016a8dd、×分岐なし）。
+- チャンネル2をPRESS START区間へ巻き戻す実装を試したが、
+  scriptが短時間でメニューへ戻り画面が戻らなかった
+  （発火自体はdiagで確認）。半端な表示崩れを残さない
+  ため実装は除去し、TRIAL65には入れていない。
+  逆遷移scriptまたは項目表示の消去方法の特定が残る。
+
+### TRIAL65媒体と検証
+
+- 媒体：`ROUTE_A_ALL62_TRIAL65.chd`、517,170,580byte、
+  SHA-256
+  `0c8d58b22e89149959e68872c143e4fdc7be53b824dba10b6bdbf6e7f0a92a62`、
+  chdman verify合格、総333,902セクタ、
+  route_a_diagは0x80211508。bin SHA-256
+  `69a681a42c8e9cc16aa4c9cdb06e73b3df093f008127d8b3567e983960779eaa`。
+- 検証（Wine DuckStation）：No.3・4・5連続再生
+  （capture 224.1秒）で無音は切替2箇所のみ、曲中無音・
+  繰り返しなし。戦闘通常・○・×は上記の通り。
+- 未実施：中断メッセージ場面の再現、経路A/B、会話
+  文字送り、デモ開始、□再検証、本人環境。
+  pipeline 4で§46型underrunが再発しないことの確認が
+  残る。push、mainマージ、Driveアップロードは
+  行っていない。試験媒体は最新のみ残す。
