@@ -1072,7 +1072,18 @@ static void begin_pending_stream(int idx, int owner, int mode,
         pending_slot = choose_cache_slot(idx);
         if (cache_track[pending_slot] == idx &&
             cache_slots[pending_slot] >= RA_HEAD_SLOTS)
-            reuse = cache_slots[pending_slot];
+            /* TRIAL66: cap reuse at the head.  A frontier
+             * claimed from a load that overlapped card /
+             * generation work (boot options No.3) is not
+             * trusted beyond the head: the rest is re-read
+             * every selection under fresh-load supply
+             * conditions (pipeline + queue-behind), while
+             * the resident head still starts immediately.
+             * Full reuse preserved any hole in the claimed
+             * frontier forever (user: No.3 unchanged in
+             * TRIAL65, normal after game-end title route
+             * where no card access overlaps the load). */
+            reuse = RA_HEAD_SLOTS;
         cancel_pending();
         pending_track = idx;
         pending_owner = owner;
@@ -1131,7 +1142,7 @@ static void prefetch_poll(void)
             resume_slots =
                 cache_track[pending_slot] == i &&
                 cache_slots[pending_slot] >= RA_HEAD_SLOTS
-                    ? cache_slots[pending_slot] : 0;
+                    ? RA_HEAD_SLOTS : 0; /* TRIAL66 cap */
             route_a_diag[220]++;
             route_a_diag[226] = route_a_diag[D_TICKS];
             route_a_diag[D_CD_PENDING_TRACK] = (uint32_t)i;

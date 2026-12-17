@@ -5026,3 +5026,73 @@ No.4・5は改善、No.3だけ途切れ不変。中断ボイス
   pipeline 4で§46型underrunが再発しないことの確認が
   残る。push、mainマージ、Driveアップロードは
   行っていない。試験媒体は最新のみ残す。
+
+## 55. TRIAL66（No.3状態依存・カードアクセス・インターミッション）
+
+本人確認（2026-12-17 13:19〜13:27 JST）：TRIAL65で
+No.3改善なし。インターミッション遷移で曲が崩れる。
+中断ボイスメッセージは治った（TRIAL65 pipeline 4が
+効いた形、ローカル再現実測は未取得）。マップセーブ→
+ゲーム終了→タイトル→オプションではNo.3正常。
+起動直後オプションではメモリーカードアクセスが必ず
+発生し、そこが違いだという本人の切り分け。
+
+### 切り分け
+
+- 曲データ・コンテナ配置・SEQ特定・ループ位置に
+  No.3固有の異常なし（静的デコード、他曲比較）。
+  No.3固有なのは経路だけ：オプションBGMと同一曲で
+  サウンドテスト選択だけが同一曲キャッシュ再利用を
+  通り、BGM byte不変でprefetchも発火しない。
+- 起動直後オプションのSYSカードアクセスはhook外で
+  io_depthにも入らず、card_heldはtick pollの遅延
+  ラッチのみ。TRIAL63起動時SYS読込みはスクリプト
+  既読状態を再現しないため、オプション入口で
+  再アクセスする形とみられる（既読フラグ番地未特定）。
+  カード／画面生成でloader供給とring refillが止まる
+  間も再生が続き、再利用frontier申告に穴ができれば
+  その区間は二度と読み直されない。
+- インターミッション入口（archive48/ss52、fresh load）
+  も同型で、CD Maximumでもlead_min=1slotまで落ち、
+  CD等速ではTRIAL65で曲中無音0.60秒・UNDERRUNS=2を
+  再現した。共通項は再利用そのものではなく、
+  カード／生成とfresh loaderの重なり。
+
+### TRIAL66の変更（最終形）
+
+- 同一曲キャッシュ再利用をhead 16slotへcapした
+  （begin_pending_streamとprefetch_poll）。開始は
+  常駐headから即時、frontier以降は毎回再読し、
+  fresh loadと同じ供給条件（pipeline＋queue-behind）
+  に置く。代償は再選択ごとの残り再読（CD転送）と、
+  head自体に穴がある場合は直らないこと。
+- 試して外したもの：key-on保留32slot（初回曲が
+  無音＋underrun storm）、refill catch-up（同型の
+  破綻、A/BでTRIAL65 clean／66b破綻を確認）、
+  タイトルメニュー×→PRESS START（表示は戻るが
+  STARTでメニューが開かず、○で隠れた選択が実行
+  されるため除去。逆遷移scriptは存在せず、
+  var[4]が主因という特定までは済んでいる）。
+
+### 検証（Wine DuckStation、RAM16、CD Maximum）
+
+- □スキップ再検証とSS再生中×（TRIAL65）：□は
+  1フレーム、計算・確定各1回、cmd13 0回。SS×は
+  通常636→379フレーム、結果一致、UNDERRUNS=0。
+- TRIAL66c（最終形）全7run UNDERRUNS=0、
+  CD_ERRORS=0。タイトル放置デモ到達、起動→
+  オプション→No.3/4/5連続（reuse[491]=16確認）、
+  ロード→インターミッション2回＋CD等速1回とも
+  到達し曲中無音なし（CD等速はTRIAL65の無音が
+  消えた）、経路A/B相当（SS/PS切替、再入場、
+  タイトル往復）成立。
+- 媒体：`ROUTE_A_ALL62_TRIAL66.chd`、517,170,611byte、
+  SHA-256
+  `ce2e11afcc501f5bb963340e8fe815ec686c571f6281adcc9e2056349aab4912`、
+  chdman verify合格、総333,902セクタ、
+  route_a_diagは0x80211518。場所は
+  container62-trial66c/media。旧媒体は最新のみ残す。
+- 未確認：本人環境でNo.3とインターミッションが
+  改善するか、タイトル×（未実装のまま）、
+  Androidのカード所要時間と最速入力。
+  push、mainマージ、Driveアップロードは行っていない。
