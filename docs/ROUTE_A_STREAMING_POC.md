@@ -5096,3 +5096,158 @@ No.3改善なし。インターミッション遷移で曲が崩れる。
   改善するか、タイトル×（未実装のまま）、
   Androidのカード所要時間と最速入力。
   push、mainマージ、Driveアップロードは行っていない。
+
+## 56. TRIAL67（No.3再現条件・tick推定二重加算・IRQ desync自己回復）
+
+本人確認（2026-12-18）：TRIAL66でも起動直後
+オプション経由のNo.3途切れは改善なし。TRIAL64〜66
+3回連続でNo.3だけ不変。マップセーブ→ゲーム終了→
+タイトル→オプションでは正常。No.4・5改善済み、
+中断ボイス正常、PS/SS切替・□スキップ確認済み。
+タイトル×→PRESS STARTは実装しない。
+
+### 画像待ち最速入力とローカル再現の試行
+
+- 画面生成完了を画像待ちで検出してから最速で押す
+  harnessにした（オプション画面・サウンドセレクト画面
+  の参照画像一致を待って0.3〜0.9秒で入力）。
+  生成中に押す形では入力が生成・カードアクセス中に
+  落ちてサウンドセレクトへ入らないことを確認した。
+- TRIAL66媒体、本人寄せ設定（VRAM 2MB、起動・
+  カード・読み込み中早送りON、RAM16、CD Maximum、
+  Preload ON）でNo.3へ到達（オプション画面完成から
+  再生まで約10秒）。diag: target plays=3、
+  reuse[491]=16、UNDERRUNS=0、CD_ERRORS=0、
+  lead_min[492]=1。capture 116.8秒、無音は遷移
+  4箇所のみ、No.3は連続しループ周期の完全一致
+  繰り返しが広く成立、slot周期（0.325/0.650/2.601秒）
+  の繰り返しなし、clickなし。途切れは再現しなかった。
+- 対照（早送りOFF・VRAM 1MB）でも同じく再現なし
+  （target=3、reuse=16、UNDERRUNS=0、capture
+  109.5秒、無音は遷移のみ、slot周期繰り返しなし）。
+- つまりWine検証環境では、生成完了直後の最速入力でも
+  本人環境のNo.3途切れは再現しない。差はAndroid版の
+  カード所要時間・早送りの効き方・SPU IRQ意味論の
+  いずれか（未特定）。下記の構造的欠陥は再現の有無に
+  かかわらずコード上で確定するため、その根拠で修正した。
+
+### 候補の切り分け
+
+- 候補2（同一BGM省略）：VMのBGM命令ハンドラ
+  0x800e71b8を逆アセンブルし、BGM byte一致かつ
+  manager状態0x81で選曲列（cmd5,0,1,2,3）を丸ごと
+  省略して戻ることを確認した。ただしローカルの
+  サウンドセレクト経路では、>>選択の時点で
+  フェードアウトと再開始が起き（traceでplay状態
+  129→131→128→129、target plays=3、reuse=16）、
+  最速入力でも省略には当たらなかった。本人の入力
+  経路で省略に当たるかは未確認。省略に当たって
+  壊れたオプションBGMが続く場合でも、下記の
+  desync自己回復が効けば継続再生は正常化する。
+- 候補1（IRQ境界取りこぼし）：ringは4slot×0.325秒、
+  refillはSPU IRQフラグ（1bitラッチ）をpollして
+  pendingを1だけ増やす。全poll文脈（audio tick、
+  CD drive、同期読み待ち）が2境界（約0.65秒）以上
+  止まると不足分が永久に残り、再武装した境界が
+  再生位置の後ろに来て、refillは1周に1slotしか
+  進まず恒常的に途切れる。watchdogはIRQが一度も
+  来ていない場合しか効かなかった。構造的欠陥として
+  確定。
+  - 意図的なpoll抑止試験：No.3再生中にservice_refill
+    を90tick（約5境界分）止める一時媒体を作って
+    確認した。Wine DuckStationでは抑止解除後に
+    IRQ hitがほぼ通常数まで戻り（317、通常320）、
+    captureは短い繰り返しの後にループ周期の完全
+    一致へ戻った。つまりWine版のSPU IRQは、再生
+    位置の後ろに武装しても速やかに発火して自己回復
+    する意味論で、この経路ではローカル再現できない。
+    Android版（より新しいビルド）で同じ意味論かは
+    未確認。試験媒体は破棄した。
+- tick推定の二重加算（実測で確定）：service_refillの
+  tick推定更新が `if (from_tick)` で、CD drive文脈
+  （from_tick=2）も推定を進めていた。TRIAL66実測で
+  schedticks=9132に対しNo.3再生tick差は4701、
+  schedslots=468に対し実slotは約268。推定が約2倍に
+  膨らんでいた。TRIAL66bのcatch-upがloader frontier
+  の先までrefillしてunderrun stormになった原因は
+  これで説明が付く。修正後はschedticksが実tick差と
+  一致した（4624=4624）。ただしtick供給自体が公称
+  より遅く、schedslotsは実slotより遅れるため、
+  推定で取りこぼし数を復元する形には使えない。
+- watchdogの早送り競合（構造）：IRQ未着のまま推定が
+  2slot先行するとtick駆動refillへ切り替わり、その
+  トラック中ずっと戻らなかった。読み込み中早送りでは
+  guest tickが音声時間より速く進むため、画面生成・
+  カードアクセス中に推定だけがringを何周も先行し、
+  最初のIRQ境界より前にwatchdogが発火してrefillを
+  再生位置とfrontierの先へ走らせる形があり得る。
+  オプションBGM・No.3・インターミッション入口は
+  いずれも生成・読み込みとkey-onが重なる経路で、
+  マップセーブ経由で正常という条件差とも矛盾しない。
+  本人環境で実際に発火したかは未確認（diagの
+  IRQ fallbacksで判別できる）。
+- インターミッション入口：fresh loadで同一曲再利用
+  でも同一BGM省略でも説明できない。共通項は
+  生成・カード・読み込みとkey-onの重なりで、
+  上記desync／watchdog競合のどちらでも説明できる。
+  loader供給不足（underrun無音）は別要因として残り、
+  diag UNDERRUNSで判別する。
+
+### TRIAL67の変更
+
+- tick推定・watchdog・IRQ未着時refillはaudio tick
+  文脈（from_tick==1）だけに限定した（二重加算修正）。
+- IRQ desync自己回復：IRQ hitが1回以上ある状態で
+  最終hitから56tick（slot間隔19.5tickとring1周
+  78tickの間）を超えたら、取りこぼしと判定して
+  abs_playedから再key-onする。ringは再生済み位置
+  から詰め直すためfrontierを跨がず、短い繰り返しの
+  後に正常化する。diag[493]=再同期回数、
+  diag[496]=発火時のtick gap（66bのcatch-up
+  カウンタとは別意味）。判定はroute_a_cueの
+  ra_refill_desyncedに切り出し、host testを追加した。
+- watchdog硬化：発火閾値を2slot→16slotへ。IRQ未着で
+  推定が1周先行したら同じ境界を再武装する（nativeの
+  SPU作業がSPUCNTのIRQ enableを落とした場合の回復）。
+  fallback中もIRQを武装したままpollし、遅れてflagが
+  来たらtick駆動をやめて再同期する。
+- 最終形はVRAM 2MB・読み込み中早送りONに依存しない。
+
+### 検証（Wine DuckStation、RAM16、CD Maximum）
+
+- host test合格（desync判定の境界値含む）。
+- 本人寄せ設定・画像待ち最速No.3：target=3、
+  reuse=16、UNDERRUNS=0、再同期[493]=0（誤発火なし）、
+  capture無音は遷移のみ、No.3ループ周期一致、
+  slot周期繰り返しなし、clickなし。
+- 対照（早送りOFF・VRAM 1MB）最速No.3：同上clean、
+  再同期0。
+- インターミッション（本人寄せ設定）：active=48、
+  UNDERRUNS=0、再同期0、capture無音は遷移のみ、
+  インターミッションループ周期一致、slot周期
+  繰り返しなし。
+- 往復・再入場（オプション→タイトル→オプション
+  再入場→PRESS START→メニュー）：target=5、
+  reuse=16、UNDERRUNS=0、再同期0、無音は遷移のみ。
+- 最終媒体での再確認：本人寄せ最速No.3と
+  インターミッションを再実行しcleanを確認した。
+- 試していない範囲：本人環境（Android）での改善、
+  CD等速インターミッション（TRIAL67では未実施）、
+  実機、長時間の連続プレイ、戦闘・会話経路の
+  再検証（TRIAL66から変更していない経路）。
+
+### 媒体
+
+- `ROUTE_A_ALL62_TRIAL67.chd`、517,171,002byte、
+  SHA-256
+  `fa07e266a561f83f69c5e84a0e3fa6a18327fe053a77bf373a12ab50be985fb5`、
+  chdman verify合格、総333,902セクタ、
+  route_a_diagは0x80211798。場所は
+  container62-trial67/media。旧媒体と抑止試験媒体は
+  破棄し最新のみ残す。
+- 未確認：本人環境でNo.3とインターミッション入口が
+  改善するか、Androidでpoll停止が何tick起きているか、
+  watchdogが本人環境で発火していたか（再同期[493]と
+  IRQ fallbacksで次回判別できる）、同一BGM省略に
+  本人の入力経路が当たるか、実機。
+  push、mainマージ、Driveアップロードは行っていない。

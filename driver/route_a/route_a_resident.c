@@ -427,6 +427,25 @@ static uint32_t refilled_slots;
 static int irq_armed;
 static int irq_dead;
 static uint32_t irq_hits_track;
+/* TRIAL67 desync recovery: tick of the last IRQ hit (or of
+ * key-on).  One slot is 19.5 ticks at pitch 0x1000 and fewer
+ * when tick supply drops, one ring lap is 78; a 56-tick gap
+ * with no hit therefore means the armed boundary was crossed
+ * while every poll context was stopped and the 1-bit flag
+ * collapsed two or more boundaries into one (see
+ * ra_refill_desynced).  diag[493] counts re-syncs,
+ * diag[496] is the tick gap at the last one. */
+#define RA_IRQ_TIMEOUT_TICKS 56u
+static uint32_t last_irq_tick;
+static int resync_pending;
+/* Set when the IRQ flag fires after the watchdog had already
+ * declared it dead and tick-driven refill took over: the refill
+ * position may have raced ahead of the playhead (fast-forward
+ * loading runs guest ticks far faster than audio time, so the
+ * tick estimate can lap the ring before the first flag), and
+ * the stream re-syncs on that late hit instead of staying in
+ * fallback for the rest of the track. */
+static int irq_late;
 static uint32_t saved_irqa;
 static int irqa_saved;
 static volatile int busy;
@@ -727,6 +746,8 @@ static void io_key_on(void *ctx, uint16_t pitch)
     refilled_slots = 0;
     irq_dead = 0;
     irq_hits_track = 0;
+    irq_late = 0;
+    last_irq_tick = route_a_diag[D_TICKS];
     route_a_diag[D_IRQ_PENDING] = 0;
     irq_arm_next();
     ra_spu_key_on(&spu, voice_mask());
@@ -804,6 +825,7 @@ static void stop_stream(void)
     }
     active_owner = -1;
     active_track = -1;
+    resync_pending = 0;
     route_a_diag[D_ACTIVE_TRACK] = 0xffffffffu;
     route_a_diag[D_ACTIVE_OWNER] = 0xffffffffu;
 }
@@ -2268,6 +2290,19 @@ void ra_tick_impl(void)
  * thread spins or drives CD work. */
 static void service_refill(int from_tick)
 {
+    if (resync_pending && from_tick == 1 && player.playing &&
+        player.paused && voices_latched && ring_addr) {
+        /* A re-sync resume whose ring write was refused:
+         * retry it here, since the paused early return below
+         * would otherwise leave the stream keyed off. */
+        prefill_wait = 1;
+        if (sra_resume(&player, generation) == SRA_OK) {
+            resync_pending = 0;
+            apply_volume();
+        }
+        prefill_wait = 0;
+        return;
+    }
     if (!player.playing || player.paused || !voices_latched || !ring_addr)
         return;
     /* TRIAL58: re-assert pitch, volume and the PMON/NON/EON
@@ -2306,39 +2341,107 @@ static void service_refill(int from_tick)
         }
         route_a_diag[D_LSAX_RAW] = lsax;
         est_slots = 0;
-        if (from_tick) {
+        /* Only the audio tick (from_tick == 1) feeds the tick
+         * scheduler.  The CD-drive context passes 2, and the
+         * old truthy test fed it too, inflating the estimate
+         * roughly twofold (measured TRIAL66: schedticks 9132
+         * against 4701 ticks of No.3 playback, schedslots 468
+         * against ~268 real slots) -- which is what made the
+         * TRIAL66b estimate-driven catch-up refill far ahead
+         * of the loader frontier into an underrun storm. */
+        if (from_tick == 1) {
             est_slots = ra_tick_sched_update(&tick_sched);
             route_a_diag[D_SCHED_TICKS] = tick_sched.ticks;
             route_a_diag[D_SCHED_SLOTS] = tick_sched.slots_done;
         }
-        if (!irq_dead && irq_armed && ra_spu_irq_pending(&spu)) {
+        if (irq_armed && ra_spu_irq_pending(&spu)) {
             /* Playhead entered irq_next_slot: the previous slot
              * is complete.  Acknowledge and re-arm at the
              * following boundary BEFORE refilling, so the
              * refill transfer (which also traps the IRQ) never
-             * writes through the armed address. */
+             * writes through the armed address.  The flag is
+             * polled even in watchdog fallback: a late hit
+             * proves the flag path alive and triggers the
+             * re-sync below instead of leaving tick-driven
+             * refill in charge for the rest of the track. */
             ra_spu_irq_ack(&spu);
             route_a_diag[D_IRQ_HITS]++;
             irq_hits_track++;
+            last_irq_tick = route_a_diag[D_TICKS];
             pending_refills++;
             irq_next_slot = (irq_next_slot + 1u) % nslots;
             irq_arm_next();
+            if (irq_dead) {
+                irq_dead = 0;
+                irq_late = 1;
+            }
         }
-        if (from_tick && !irq_dead && irq_hits_track == 0 &&
-            tick_sched.slots_done > refilled_slots + pending_refills + 2u) {
-            /* Watchdog: the tick estimate is more than two slots
-             * ahead of IRQ-driven refills, so the IRQ flag path
-             * is presumed dead (enable semantics, native IRQ
-             * use, emulator difference).  Fall back to tick
-             * counting for the rest of the track -- the TRIAL04
-             * behaviour, which played the first loop correctly
-             * -- rather than repeating the ring. */
+        if (from_tick == 1 && !irq_dead && !fade_out_pending &&
+            (irq_late ||
+             ra_refill_desynced(route_a_diag[D_TICKS], last_irq_tick,
+                                irq_hits_track,
+                                RA_IRQ_TIMEOUT_TICKS))) {
+            /* The armed boundary was crossed while every poll
+             * context was stopped; the lost boundary count
+             * cannot be recovered from the 1-bit flag or the
+             * tick estimate, and refill would otherwise advance
+             * at most one slot per ring lap for the rest of the
+             * track (the boot-options No.3 / intermission-entry
+             * stutter shape).  Re-key from the last known played
+             * position: the ring is refilled from abs_played
+             * (all of it already copied once, so no loader
+             * frontier is crossed), key-on re-arms the IRQ at
+             * slot 1 and resets the refill counters, and
+             * playback continues cleanly after repeating the
+             * segment since abs_played.  diag[493] counts
+             * re-syncs, diag[496] is the tick gap that fired. */
+            route_a_diag[493]++;
+            route_a_diag[496] =
+                route_a_diag[D_TICKS] - last_irq_tick;
+            irq_late = 0;
+            prefill_wait = 1;
+            if (sra_pause(&player, generation) == SRA_OK &&
+                sra_resume(&player, generation) != SRA_OK)
+                resync_pending = 1;
+            prefill_wait = 0;
+            apply_volume();
+            route_a_diag[D_IRQ_PENDING] = pending_refills;
+            route_a_diag[D_UNDERRUNS] = player.underruns;
+            return;
+        }
+        if (from_tick == 1 && !irq_dead && irq_hits_track == 0 &&
+            tick_sched.slots_done > refilled_slots + pending_refills + 4u) {
+            /* No flag yet although the estimate is a ring lap
+             * ahead.  Before presuming the flag dead, re-assert
+             * the arm: native SPU work (archive/VAB transfer,
+             * card access) can clear the SPUCNT IRQ enable
+             * after key-on, and re-arming the same boundary is
+             * harmless while the playhead is still before it. */
+            irq_arm_next();
+        }
+        if (from_tick == 1 && !irq_dead && irq_hits_track == 0 &&
+            tick_sched.slots_done > refilled_slots + pending_refills + 16u) {
+            /* Watchdog: the tick estimate is more than sixteen
+             * slots ahead of IRQ-driven refills with no flag at
+             * all, so the IRQ flag path is presumed dead
+             * (enable semantics, native IRQ use, emulator
+             * difference).  The threshold is deliberately far
+             * beyond a ring lap: fast-forward loading runs
+             * guest ticks far faster than audio time, so during
+             * screen generation / card access the estimate can
+             * lap the ring several times before the first real
+             * boundary, and the old two-slot threshold would
+             * hand refill to tick counting -- racing it ahead
+             * of the playhead and the loader frontier -- for
+             * the rest of the track.  Fall back to tick
+             * counting (the TRIAL04 behaviour) rather than
+             * repeating the ring, but keep the IRQ armed: a
+             * late flag hit re-syncs via irq_late above. */
             irq_dead = 1;
             route_a_diag[D_IRQ_FALLBACKS]++;
-            irq_disarm();
             pending_refills += tick_sched.slots_done -
                                (refilled_slots + pending_refills);
-        } else if (irq_dead && from_tick) {
+        } else if (irq_dead && from_tick == 1) {
             pending_refills += est_slots;
         }
         if (pending_refills >= nslots) {

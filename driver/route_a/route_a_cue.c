@@ -125,6 +125,12 @@ unsigned ra_tick_sched_update(struct ra_tick_sched *s)
     return done;
 }
 
+int ra_refill_desynced(uint32_t now_tick, uint32_t last_hit_tick,
+                       uint32_t hits, uint32_t timeout_ticks)
+{
+    return hits > 0 && now_tick - last_hit_tick > timeout_ticks;
+}
+
 enum ra_watch_decision ra_watch_decide(uint32_t snap_size,
                                        uint32_t snap_hash,
                                        uint32_t cur_size,

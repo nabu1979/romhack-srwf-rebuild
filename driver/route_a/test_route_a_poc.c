@@ -434,6 +434,24 @@ static void test_tick_stream(void)
     CHECK(sra_stop(&p, gen) == SRA_OK);
 }
 
+static void test_desync(void)
+{
+    /* Healthy cadence: a hit every 19.5 ticks at pitch 0x1000
+     * (fewer when tick supply drops) never reaches the 56-tick
+     * timeout, which sits between one slot interval and one
+     * ring lap (78 ticks). */
+    CHECK(!ra_refill_desynced(1000, 981, 10, 56));
+    CHECK(!ra_refill_desynced(1000, 944, 10, 56));
+    /* A poll gap that collapsed two or more boundaries into
+     * the latched flag: the re-armed boundary is behind the
+     * playhead, so no hit arrives for up to a full lap. */
+    CHECK(ra_refill_desynced(1000, 943, 10, 56));
+    CHECK(ra_refill_desynced(1000, 900, 1, 56));
+    /* A flag that never fired is the watchdog fallback case,
+     * not a lost boundary, however long the gap. */
+    CHECK(!ra_refill_desynced(100000, 0, 0, 56));
+}
+
 int main(void)
 {
     test_spu();
@@ -441,6 +459,7 @@ int main(void)
     test_toggle();
     test_config_flags();
     test_sched();
+    test_desync();
     test_tick_stream();
     test_refine();
     if (failures) {

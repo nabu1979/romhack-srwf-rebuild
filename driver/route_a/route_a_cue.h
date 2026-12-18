@@ -155,6 +155,32 @@ void ra_tick_sched_init(struct ra_tick_sched *s, uint32_t slot_blocks,
  * says completed on this tick (0 or 1 at PoC geometry). */
 unsigned ra_tick_sched_update(struct ra_tick_sched *s);
 
+/* Ring-refill desync detection (TRIAL67).  Slot completion is
+ * sensed by polling the SPU IRQ flag, a single latched bit:
+ * if every poll context (audio tick, CD-drive entry, sync-read
+ * wait) is stopped while the playhead crosses two or more slot
+ * boundaries -- card access / screen generation with interrupts
+ * masked is the suspected case -- the missed boundaries collapse
+ * into the one latched flag, the re-armed boundary sits behind
+ * the playhead, and refill then advances at most one slot per
+ * ring lap while consumption is four: permanent stutter that no
+ * later poll can repair, because the count itself was lost.
+ * The tick estimate cannot restore the count either (ticks stop
+ * with the poll contexts, and the measured tick supply runs
+ * below nominal, so the estimate lags reality by a growing
+ * amount).  What can be detected is the symptom: a healthy
+ * stream hits the IRQ flag every slot (19.5 ticks at pitch
+ * 0x1000, fewer when tick supply drops), so no hit for
+ * timeout_ticks -- set well above one slot interval and below
+ * one ring lap -- means the armed boundary was passed unseen.
+ * The caller then re-syncs by re-keying the stream from the
+ * last known played position (a short repeat of the segment
+ * since then) instead of stuttering for the rest of the track.
+ * hits == 0 is excluded: a flag that never fired is the
+ * watchdog's dead-IRQ fallback case, not a lost boundary. */
+int ra_refill_desynced(uint32_t now_tick, uint32_t last_hit_tick,
+                       uint32_t hits, uint32_t timeout_ticks);
+
 /* Unidentified-Play watch (TRIAL10 switch diagnosis).  A track
  * change away from a playing stream can reach Play before the
  * new SEQ has landed in the buffer (buffer invalid or still the
