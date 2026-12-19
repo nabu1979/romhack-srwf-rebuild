@@ -26,7 +26,7 @@ PS1版『スーパーロボット大戦F』『スーパーロボット大戦F完
 
 自作コードとドキュメントのライセンスは未決定であり、このREADMEは利用許諾を与えるものではない。
 
-`private/`は秘密置き場ではない。過去工程のcheckpoint sourceが追跡済みで残っている履歴領域であり、新しいprivate入力・生成媒体・一時作業は`.gitignore`で追加対象から外す。既存checkpointの名前変更や移動は、参照と復元手順を壊すため行わない。
+ローカルの入力・生成媒体・一時作業は、`.gitignore`対象の `private/` に置く。過去工程のcheckpoint sourceは `checkpoints/` に追跡済みで残っている。
 
 ## 目的と確定要件
 
@@ -64,11 +64,11 @@ SS版の音色・編曲・テンポ・ループをPS1版ゲーム内で再現す
 
 主な復元入口：
 
-- [共通再構成チェックポイント33](private/astra_f_common_reconstruction_checkpoint33/)
-- [ネイティブ再構成チェックポイント106](private/astra_native_reconstruction_checkpoint106/)
-- [系統別の検証・未接続ヘルパー・復元範囲](private/astra_family_technical_checkpoint/README.md)
-- [DSP2診断・時計scout・容量監査の固定記録](private/astra_effect_clock_checkpoint/README.md)
-- [固定1760・RR0媒体01–05の有限寿命／復元可能source記録](private/astra_fixed1760_rr0_checkpoint/README.md)
+- [共通再構成チェックポイント33](checkpoints/astra_f_common_reconstruction_checkpoint33/)
+- [ネイティブ再構成チェックポイント106](checkpoints/astra_native_reconstruction_checkpoint106/)
+- [系統別の検証・未接続ヘルパー・復元範囲](checkpoints/astra_family_technical_checkpoint/README.md)
+- [DSP2診断・時計scout・容量監査の固定記録](checkpoints/astra_effect_clock_checkpoint/README.md)
+- [固定1760・RR0媒体01–05の有限寿命／復元可能source記録](checkpoints/astra_fixed1760_rr0_checkpoint/README.md)
 
 ## リポジトリ構成
 
@@ -81,7 +81,7 @@ SS版の音色・編曲・テンポ・ループをPS1版ゲーム内で再現す
 | `requirements/` | 解析・生成ツールのPython依存関係 |
 | `manifests/` | 入力・生成物・試験・配布物のサイズとSHA-256等の識別情報。配布場所は含めない |
 | `docs/` | 進捗、設計、検証、引継ぎ、履歴、決定台帳 |
-| `private/` | 追跡済みcheckpoint sourceの履歴領域。新しいprivate入力の置き場ではない |
+| `checkpoints/` | 過去工程のcheckpoint sourceの履歴領域（凍結参照） |
 
 ## 資料の入口
 
