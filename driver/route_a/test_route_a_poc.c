@@ -450,6 +450,17 @@ static void test_desync(void)
     /* A flag that never fired is the watchdog fallback case,
      * not a lost boundary, however long the gap. */
     CHECK(!ra_refill_desynced(100000, 0, 0, 56));
+    /* TRIAL68 advance: gap 57 ticks at measured 17 ticks/slot
+     * (tick supply below nominal) resumes 3 slots ahead, near
+     * the playhead, instead of repeating ~0.93s.  Nominal
+     * 19.5 ticks/slot also rounds to 3.  Cap is ring-1. */
+    CHECK(ra_resync_advance_slots(57, 17u * 16u, 3) == 3);
+    CHECK(ra_resync_advance_slots(57, 312u, 3) == 3);
+    CHECK(ra_resync_advance_slots(57, 28u * 16u, 3) == 2);
+    CHECK(ra_resync_advance_slots(200, 17u * 16u, 3) == 3);
+    CHECK(ra_resync_advance_slots(57, 0, 3) == 0);
+    CHECK(ra_resync_advance_slots(57, 17u * 16u, 0) == 0);
+    CHECK(ra_resync_advance_slots(0, 17u * 16u, 3) == 0);
 }
 
 int main(void)

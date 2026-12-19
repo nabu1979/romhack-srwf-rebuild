@@ -181,6 +181,28 @@ unsigned ra_tick_sched_update(struct ra_tick_sched *s);
 int ra_refill_desynced(uint32_t now_tick, uint32_t last_hit_tick,
                        uint32_t hits, uint32_t timeout_ticks);
 
+/* How far the re-sync resume position should advance past the
+ * last refill-completed slot (TRIAL68).  TRIAL67 resumed from
+ * abs_played itself, so every re-sync repeated the segment
+ * since the last counted boundary -- up to the 56-tick timeout
+ * (~0.93s) plus however long polling was stopped.  Once is a
+ * short repeat that beats permanent stutter (the No.3 /
+ * intermission-entry recovery), but in scenes where polling
+ * stops repeatedly -- battle animation with voice/SE loads,
+ * map generation at the title -- the repeats themselves are
+ * the instability.  The playhead kept moving during the gap,
+ * so resume near where it actually is: gap_ticks divided by
+ * the measured ticks-per-slot interval (x16 fixed point,
+ * tracked from healthy hit cadence by the caller), rounded,
+ * capped at max_slots (ring slots - 1, so the resume fill
+ * stays within source already copied once and never crosses
+ * the loader frontier).  If ticks froze while polling was
+ * stopped, the gap understates the stop and some repeat
+ * remains, but never more than TRIAL67.  Pure, host-tested. */
+unsigned ra_resync_advance_slots(uint32_t gap_ticks,
+                                 uint32_t interval_x16,
+                                 unsigned max_slots);
+
 /* Unidentified-Play watch (TRIAL10 switch diagnosis).  A track
  * change away from a playing stream can reach Play before the
  * new SEQ has landed in the buffer (buffer invalid or still the

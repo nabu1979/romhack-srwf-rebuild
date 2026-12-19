@@ -203,6 +203,17 @@ int sra_refine_played(struct sra_player *p, uint32_t generation,
     return SRA_OK;
 }
 
+int sra_advance_played(struct sra_player *p, uint32_t generation,
+                       uint32_t blocks)
+{
+    if (!p || p->generation != generation) return SRA_STALE;
+    if (!p->playing) return SRA_OK;
+    if ((uint64_t)blocks > p->abs_copied - p->abs_played)
+        return SRA_INVALID;
+    p->abs_played += blocks;
+    return SRA_OK;
+}
+
 int sra_resume(struct sra_player *p, uint32_t generation)
 {
     uint32_t slot, nslots;

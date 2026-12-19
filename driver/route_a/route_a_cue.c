@@ -131,6 +131,17 @@ int ra_refill_desynced(uint32_t now_tick, uint32_t last_hit_tick,
     return hits > 0 && now_tick - last_hit_tick > timeout_ticks;
 }
 
+unsigned ra_resync_advance_slots(uint32_t gap_ticks,
+                                 uint32_t interval_x16,
+                                 unsigned max_slots)
+{
+    uint32_t slots;
+    if (!interval_x16 || !max_slots) return 0;
+    slots = (gap_ticks * 16u + interval_x16 / 2u) / interval_x16;
+    if (slots > max_slots) slots = max_slots;
+    return (unsigned)slots;
+}
+
 enum ra_watch_decision ra_watch_decide(uint32_t snap_size,
                                        uint32_t snap_hash,
                                        uint32_t cur_size,

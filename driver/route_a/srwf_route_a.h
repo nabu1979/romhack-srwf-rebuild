@@ -94,6 +94,13 @@ int sra_pause(struct sra_player *, uint32_t generation);
  * abs_blocks must lie within [abs_played, abs_played+slot]. */
 int sra_refine_played(struct sra_player *, uint32_t generation,
                       uint64_t abs_blocks);
+/* Advance abs_played by whole blocks before a re-sync resume,
+ * so playback restarts near the estimated playhead instead of
+ * repeating from the last refill-completed slot.  Refused if
+ * it would pass abs_copied (source not yet copied once, so
+ * availability is unproven). */
+int sra_advance_played(struct sra_player *, uint32_t generation,
+                       uint32_t blocks);
 int sra_resume(struct sra_player *, uint32_t generation);
 int sra_stop(struct sra_player *, uint32_t generation);
 int sra_set_volume(struct sra_player *, uint32_t generation, uint16_t volume);

@@ -437,6 +437,17 @@ static uint32_t irq_hits_track;
  * diag[496] is the tick gap at the last one. */
 #define RA_IRQ_TIMEOUT_TICKS 56u
 static uint32_t last_irq_tick;
+/* TRIAL68: measured hit cadence, ticks per slot x16, EMA over
+ * healthy intervals (8..40 ticks).  Initialized at key-on to
+ * the nominal interval for the track pitch.  Used to advance
+ * the re-sync resume position toward the actual playhead
+ * (ra_resync_advance_slots) instead of repeating the whole
+ * segment since the last counted boundary every time polling
+ * stops -- in battle / map generation that repeat, not the
+ * lost boundary itself, is the audible instability.
+ * diag[497]=advance slots at last re-sync, diag[498]=interval
+ * ticks, diag[499]=hits on the track at last re-sync. */
+static uint32_t irq_interval_x16;
 static int resync_pending;
 /* Set when the IRQ flag fires after the watchdog had already
  * declared it dead and tick-driven refill took over: the refill
@@ -748,6 +759,15 @@ static void io_key_on(void *ctx, uint16_t pitch)
     irq_hits_track = 0;
     irq_late = 0;
     last_irq_tick = route_a_diag[D_TICKS];
+    /* Nominal ticks/slot x16: slot samples (512*28) at pitch,
+     * 60 ticks/s.  19.5 ticks at pitch 0x1000. */
+    /* 312 = 19.5 ticks x16 at pitch 0x1000, RA_SLOT_BLOCKS
+     * 512; scaled by pitch.  32-bit only: no __udivdi3 in the
+     * freestanding resident. */
+    irq_interval_x16 = pitch ? (312u * 4096u) / (uint32_t)pitch
+                             : 19u * 16u;
+    if (irq_interval_x16 < 8u * 16u) irq_interval_x16 = 8u * 16u;
+    if (irq_interval_x16 > 40u * 16u) irq_interval_x16 = 40u * 16u;
     route_a_diag[D_IRQ_PENDING] = 0;
     irq_arm_next();
     ra_spu_key_on(&spu, voice_mask());
@@ -2366,6 +2386,13 @@ static void service_refill(int from_tick)
              * refill in charge for the rest of the track. */
             ra_spu_irq_ack(&spu);
             route_a_diag[D_IRQ_HITS]++;
+            {
+                uint32_t interval =
+                    route_a_diag[D_TICKS] - last_irq_tick;
+                if (interval >= 8u && interval <= 40u)
+                    irq_interval_x16 =
+                        (irq_interval_x16 * 3u + interval * 16u) / 4u;
+            }
             irq_hits_track++;
             last_irq_tick = route_a_diag[D_TICKS];
             pending_refills++;
@@ -2398,6 +2425,28 @@ static void service_refill(int from_tick)
             route_a_diag[493]++;
             route_a_diag[496] =
                 route_a_diag[D_TICKS] - last_irq_tick;
+            route_a_diag[498] = irq_interval_x16 >> 4;
+            route_a_diag[499] = irq_hits_track;
+            route_a_diag[497] = 0;
+            if (!irq_late) {
+                /* Resume near the estimated playhead, not at
+                 * the last refill-completed slot: advancing by
+                 * gap/interval slots (capped at ring-1, and by
+                 * sra_advance_played at already-copied source)
+                 * turns the ~0.93s repeat into at most the
+                 * polling-stop duration.  irq_late resumes keep
+                 * abs_played as-is: tick-driven fallback may
+                 * already have inflated it past the playhead. */
+                unsigned adv = ra_resync_advance_slots(
+                    route_a_diag[496], irq_interval_x16,
+                    nslots - 1u);
+                while (adv > 0 &&
+                       sra_advance_played(
+                           &player, generation,
+                           adv * RA_SLOT_BLOCKS) != SRA_OK)
+                    adv--;
+                route_a_diag[497] = adv;
+            }
             irq_late = 0;
             prefill_wait = 1;
             if (sra_pause(&player, generation) == SRA_OK &&
