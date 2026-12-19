@@ -427,27 +427,25 @@ static uint32_t refilled_slots;
 static int irq_armed;
 static int irq_dead;
 static uint32_t irq_hits_track;
-/* TRIAL67 desync recovery: tick of the last IRQ hit (or of
- * key-on).  One slot is 19.5 ticks at pitch 0x1000 and fewer
- * when tick supply drops, one ring lap is 78; a 56-tick gap
- * with no hit therefore means the armed boundary was crossed
- * while every poll context was stopped and the 1-bit flag
- * collapsed two or more boundaries into one (see
- * ra_refill_desynced).  diag[493] counts re-syncs,
- * diag[496] is the tick gap at the last one. */
-#define RA_IRQ_TIMEOUT_TICKS 56u
+/* Desync recovery state.  TRIAL67 fired on a fixed 56-tick
+ * hit gap and TRIAL68 advanced the resume position by the
+ * gap; that recovered the boot-options No.3 / intermission
+ * entrance (true lost boundaries) but false-fired wherever
+ * the tick runs fast against audio time, turning each fire
+ * into a skip -- instability that moved scene to scene
+ * (dialogue idle, battle, map title).  TRIAL69 replaces the
+ * fixed threshold with the rate-invariant evidence machine
+ * in route_a_cue (ra_desync_*): a long interval only
+ * suspects, the next interval distinguishes a tick-rate
+ * change from collapsed boundaries, and thresholds scale
+ * with the measured cadence.  diag[493]=re-syncs,
+ * diag[496]=tick gap at last re-sync, diag[497]=advance
+ * slots, diag[498]=interval estimate ticks at re-sync,
+ * diag[499]=hits at re-sync, diag[500]=suspect entries,
+ * diag[501]=rate-change cancels, diag[502]=last suspect
+ * interval, diag[503]=current interval estimate ticks. */
 static uint32_t last_irq_tick;
-/* TRIAL68: measured hit cadence, ticks per slot x16, EMA over
- * healthy intervals (8..40 ticks).  Initialized at key-on to
- * the nominal interval for the track pitch.  Used to advance
- * the re-sync resume position toward the actual playhead
- * (ra_resync_advance_slots) instead of repeating the whole
- * segment since the last counted boundary every time polling
- * stops -- in battle / map generation that repeat, not the
- * lost boundary itself, is the audible instability.
- * diag[497]=advance slots at last re-sync, diag[498]=interval
- * ticks, diag[499]=hits on the track at last re-sync. */
-static uint32_t irq_interval_x16;
+static struct ra_desync desync;
 static int resync_pending;
 /* Set when the IRQ flag fires after the watchdog had already
  * declared it dead and tick-driven refill took over: the refill
@@ -764,10 +762,10 @@ static void io_key_on(void *ctx, uint16_t pitch)
     /* 312 = 19.5 ticks x16 at pitch 0x1000, RA_SLOT_BLOCKS
      * 512; scaled by pitch.  32-bit only: no __udivdi3 in the
      * freestanding resident. */
-    irq_interval_x16 = pitch ? (312u * 4096u) / (uint32_t)pitch
-                             : 19u * 16u;
-    if (irq_interval_x16 < 8u * 16u) irq_interval_x16 = 8u * 16u;
-    if (irq_interval_x16 > 40u * 16u) irq_interval_x16 = 40u * 16u;
+    ra_desync_init(&desync,
+                   pitch ? (312u * 4096u) / (uint32_t)pitch
+                         : 19u * 16u);
+    route_a_diag[503] = desync.interval_x16 >> 4;
     route_a_diag[D_IRQ_PENDING] = 0;
     irq_arm_next();
     ra_spu_key_on(&spu, voice_mask());
@@ -2202,7 +2200,20 @@ void ra_tick_impl(void)
         route_a_diag[239] = (uint32_t)fade_gain;
     }
     assert_reservation();
-    if (busy) return;
+    if (busy) {
+        /* TRIAL69: busy is held across long native calls in
+         * the Play/stop/load hooks, and the CD-drive entry
+         * also returns early while busy, so gating refill on
+         * busy stopped every poll context for the duration
+         * of those calls -- exactly the polling stop that
+         * collapses IRQ boundaries.  The tick still runs;
+         * let it poll/refill even while busy.  service_refill
+         * carries its own reentrancy guard, so a tick that
+         * interrupts a refill already in progress only asks
+         * for a re-poll instead of racing it. */
+        service_refill(1);
+        return;
+    }
     card = rd32(CARD_STATE);
     {
         int held = (card == 1u || card == 3u);
@@ -2308,7 +2319,24 @@ void ra_tick_impl(void)
  * scheduler; the other contexts run the IRQ-flag path only,
  * because the tick count does not advance while the main
  * thread spins or drives CD work. */
+static volatile int refill_active;
+static volatile int refill_repoll;
+static void service_refill_inner(int from_tick);
 static void service_refill(int from_tick)
+{
+    if (refill_active) {
+        refill_repoll = 1;
+        return;
+    }
+    refill_active = 1;
+    do {
+        refill_repoll = 0;
+        service_refill_inner(from_tick);
+    } while (refill_repoll);
+    refill_active = 0;
+}
+
+static void service_refill_inner(int from_tick)
 {
     if (resync_pending && from_tick == 1 && player.playing &&
         player.paused && voices_latched && ring_addr) {
@@ -2374,6 +2402,9 @@ static void service_refill(int from_tick)
             route_a_diag[D_SCHED_TICKS] = tick_sched.ticks;
             route_a_diag[D_SCHED_SLOTS] = tick_sched.slots_done;
         }
+        {
+            int resync_now = 0;
+            unsigned resync_adv = 0;
         if (irq_armed && ra_spu_irq_pending(&spu)) {
             /* Playhead entered irq_next_slot: the previous slot
              * is complete.  Acknowledge and re-arm at the
@@ -2389,9 +2420,31 @@ static void service_refill(int from_tick)
             {
                 uint32_t interval =
                     route_a_diag[D_TICKS] - last_irq_tick;
-                if (interval >= 8u && interval <= 40u)
-                    irq_interval_x16 =
-                        (irq_interval_x16 * 3u + interval * 16u) / 4u;
+                int state_before = desync.state;
+                enum ra_desync_action act =
+                    ra_desync_on_hit(&desync, interval,
+                                     irq_hits_track + 1u);
+                if (state_before == RA_DESYNC_NORMAL &&
+                    desync.state != RA_DESYNC_NORMAL)
+                    route_a_diag[500]++;
+                if (state_before == RA_DESYNC_CONFIRM &&
+                    desync.state == RA_DESYNC_NORMAL &&
+                    act == RA_DESYNC_NONE)
+                    route_a_diag[501]++;
+                route_a_diag[502] = desync.suspect_interval;
+                route_a_diag[503] = desync.interval_x16 >> 4;
+                if (act == RA_DESYNC_RESYNC && !irq_dead &&
+                    !fade_out_pending) {
+                    /* Lost boundaries confirmed by cadence:
+                     * advance past the slots the long interval
+                     * collapsed (suspect/estimate - 1 already
+                     * counted), capped at 3. */
+                    uint32_t est = desync.interval_x16 >> 4;
+                    resync_now = 1;
+                    resync_adv = est && desync.suspect_interval > est
+                        ? desync.suspect_interval / est - 1u : 0;
+                    if (resync_adv > 3u) resync_adv = 3u;
+                }
             }
             irq_hits_track++;
             last_irq_tick = route_a_diag[D_TICKS];
@@ -2404,42 +2457,43 @@ static void service_refill(int from_tick)
             }
         }
         if (from_tick == 1 && !irq_dead && !fade_out_pending &&
-            (irq_late ||
-             ra_refill_desynced(route_a_diag[D_TICKS], last_irq_tick,
-                                irq_hits_track,
-                                RA_IRQ_TIMEOUT_TICKS))) {
-            /* The armed boundary was crossed while every poll
-             * context was stopped; the lost boundary count
-             * cannot be recovered from the 1-bit flag or the
-             * tick estimate, and refill would otherwise advance
-             * at most one slot per ring lap for the rest of the
-             * track (the boot-options No.3 / intermission-entry
-             * stutter shape).  Re-key from the last known played
-             * position: the ring is refilled from abs_played
-             * (all of it already copied once, so no loader
-             * frontier is crossed), key-on re-arms the IRQ at
-             * slot 1 and resets the refill counters, and
-             * playback continues cleanly after repeating the
-             * segment since abs_played.  diag[493] counts
-             * re-syncs, diag[496] is the tick gap that fired. */
+            !resync_now) {
+            int state_before = desync.state;
+            uint32_t gap = route_a_diag[D_TICKS] - last_irq_tick;
+            enum ra_desync_action act =
+                ra_desync_on_gap(&desync, gap, irq_hits_track);
+            if (state_before == RA_DESYNC_NORMAL &&
+                desync.state != RA_DESYNC_NORMAL)
+                route_a_diag[500]++;
+            if (act == RA_DESYNC_RESYNC) {
+                resync_now = 1;
+                resync_adv = ra_resync_advance_slots(
+                    gap, desync.interval_x16, 3u);
+            }
+        }
+        if (from_tick == 1 && !irq_dead && !fade_out_pending &&
+            (irq_late || resync_now)) {
+            /* Lost boundaries confirmed by cadence evidence
+             * (or a late flag after watchdog fallback): the
+             * count cannot be recovered from the 1-bit flag,
+             * and refill would otherwise advance at most one
+             * slot per ring lap for the rest of the track.
+             * Re-key near the estimated playhead: advance
+             * abs_played by the collapsed slots (capped at 3,
+             * and by sra_advance_played at already-copied
+             * source), refill the ring from there, key-on
+             * re-arms the IRQ at slot 1.  irq_late resumes
+             * keep abs_played as-is: tick-driven fallback may
+             * already have inflated it past the playhead. */
             route_a_diag[493]++;
             route_a_diag[496] =
                 route_a_diag[D_TICKS] - last_irq_tick;
-            route_a_diag[498] = irq_interval_x16 >> 4;
+            route_a_diag[498] = desync.interval_x16 >> 4;
             route_a_diag[499] = irq_hits_track;
             route_a_diag[497] = 0;
             if (!irq_late) {
-                /* Resume near the estimated playhead, not at
-                 * the last refill-completed slot: advancing by
-                 * gap/interval slots (capped at ring-1, and by
-                 * sra_advance_played at already-copied source)
-                 * turns the ~0.93s repeat into at most the
-                 * polling-stop duration.  irq_late resumes keep
-                 * abs_played as-is: tick-driven fallback may
-                 * already have inflated it past the playhead. */
-                unsigned adv = ra_resync_advance_slots(
-                    route_a_diag[496], irq_interval_x16,
-                    nslots - 1u);
+                unsigned adv = resync_adv;
+                if (adv > nslots - 1u) adv = nslots - 1u;
                 while (adv > 0 &&
                        sra_advance_played(
                            &player, generation,
@@ -2458,6 +2512,7 @@ static void service_refill(int from_tick)
             route_a_diag[D_UNDERRUNS] = player.underruns;
             return;
         }
+        }
         if (from_tick == 1 && !irq_dead && irq_hits_track == 0 &&
             tick_sched.slots_done > refilled_slots + pending_refills + 4u) {
             /* No flag yet although the estimate is a ring lap
@@ -2469,8 +2524,8 @@ static void service_refill(int from_tick)
             irq_arm_next();
         }
         if (from_tick == 1 && !irq_dead && irq_hits_track == 0 &&
-            tick_sched.slots_done > refilled_slots + pending_refills + 16u) {
-            /* Watchdog: the tick estimate is more than sixteen
+            tick_sched.slots_done > refilled_slots + pending_refills + 32u) {
+            /* Watchdog: the tick estimate is more than 32
              * slots ahead of IRQ-driven refills with no flag at
              * all, so the IRQ flag path is presumed dead
              * (enable semantics, native IRQ use, emulator

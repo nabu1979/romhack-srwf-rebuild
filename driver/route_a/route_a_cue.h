@@ -181,6 +181,53 @@ unsigned ra_tick_sched_update(struct ra_tick_sched *s);
 int ra_refill_desynced(uint32_t now_tick, uint32_t last_hit_tick,
                        uint32_t hits, uint32_t timeout_ticks);
 
+/* Rate-invariant desync evidence (TRIAL69).  The TRIAL67 fixed
+ * 56-tick timeout assumed the audio tick runs at a nominal
+ * 60Hz against audio time in every scene.  It does not: tick
+ * supply varies by scene and emulator loading fast-forward,
+ * so the same threshold that recovered a true lost boundary
+ * at the boot options / intermission entrance false-fired in
+ * dialogue / battle / map-title scenes, and the TRIAL68
+ * advance turned each false fire into an audible skip
+ * forward ("fast-forward" / instability that moves scene to
+ * scene).  A long hit interval is ambiguous on its own: it
+ * is either several slots collapsed by a polling stop, or
+ * one slot measured with a faster tick.  The next interval
+ * disambiguates: a second long interval of similar length
+ * (bounded, so a ring-lap cadence cannot masquerade as a
+ * rate change) means the tick rate changed and the interval
+ * estimate adapts; a nominal or ring-lap interval after a
+ * long one confirms lost boundaries and only then re-syncs.
+ * No hit at all for threshold + window also re-syncs.
+ * Thresholds scale with the measured interval estimate, so
+ * detection is invariant to tick rate within the estimate
+ * clamp (8..60 ticks/slot, ~0.33x..3x nominal).  Pure,
+ * host-tested. */
+enum ra_desync_state {
+    RA_DESYNC_NORMAL = 0,
+    RA_DESYNC_SUSPECT, /* gap past threshold, no hit yet */
+    RA_DESYNC_CONFIRM  /* long interval seen, awaiting next */
+};
+enum ra_desync_action {
+    RA_DESYNC_NONE = 0,
+    RA_DESYNC_RESYNC
+};
+struct ra_desync {
+    int state;
+    uint32_t interval_x16;     /* measured ticks/slot x16 */
+    uint32_t suspect_interval; /* long interval under test */
+};
+void ra_desync_init(struct ra_desync *d, uint32_t nominal_x16);
+/* Feed one IRQ flag hit; interval_ticks is ticks since the
+ * previous hit (or key-on), hits includes this hit. */
+enum ra_desync_action ra_desync_on_hit(struct ra_desync *d,
+                                       uint32_t interval_ticks,
+                                       uint32_t hits);
+/* Feed the current gap since the last hit (tick context). */
+enum ra_desync_action ra_desync_on_gap(struct ra_desync *d,
+                                       uint32_t gap_ticks,
+                                       uint32_t hits);
+
 /* How far the re-sync resume position should advance past the
  * last refill-completed slot (TRIAL68).  TRIAL67 resumed from
  * abs_played itself, so every re-sync repeated the segment

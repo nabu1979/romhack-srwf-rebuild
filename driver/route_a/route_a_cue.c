@@ -131,6 +131,101 @@ int ra_refill_desynced(uint32_t now_tick, uint32_t last_hit_tick,
     return hits > 0 && now_tick - last_hit_tick > timeout_ticks;
 }
 
+#define RA_DESYNC_EST_MIN_X16 (8u * 16u)
+#define RA_DESYNC_EST_MAX_X16 (60u * 16u)
+#define RA_DESYNC_WINDOW_TICKS 90u
+
+static uint32_t ra_desync_threshold(const struct ra_desync *d)
+{
+    uint32_t scaled = (d->interval_x16 >> 4) * 3u;
+    return scaled > 56u ? scaled : 56u;
+}
+
+void ra_desync_init(struct ra_desync *d, uint32_t nominal_x16)
+{
+    d->state = RA_DESYNC_NORMAL;
+    d->suspect_interval = 0;
+    if (nominal_x16 < RA_DESYNC_EST_MIN_X16)
+        nominal_x16 = RA_DESYNC_EST_MIN_X16;
+    if (nominal_x16 > RA_DESYNC_EST_MAX_X16)
+        nominal_x16 = RA_DESYNC_EST_MAX_X16;
+    d->interval_x16 = nominal_x16;
+}
+
+enum ra_desync_action ra_desync_on_hit(struct ra_desync *d,
+                                       uint32_t interval_ticks,
+                                       uint32_t hits)
+{
+    uint32_t est = d->interval_x16 >> 4;
+    if (d->state == RA_DESYNC_CONFIRM) {
+        int rate_change =
+            interval_ticks > 2u * est &&
+            interval_ticks <= 60u &&
+            d->suspect_interval <= 60u &&
+            interval_ticks * 2u >= d->suspect_interval &&
+            d->suspect_interval * 2u >= interval_ticks;
+        d->state = RA_DESYNC_NORMAL;
+        if (rate_change) {
+            /* Two consecutive long intervals of similar
+             * length: the tick runs faster against audio
+             * time in this scene, no boundary was lost.
+             * Adopt the measured cadence outright. */
+            d->interval_x16 = interval_ticks * 16u;
+            if (d->interval_x16 < RA_DESYNC_EST_MIN_X16)
+                d->interval_x16 = RA_DESYNC_EST_MIN_X16;
+            if (d->interval_x16 > RA_DESYNC_EST_MAX_X16)
+                d->interval_x16 = RA_DESYNC_EST_MAX_X16;
+            d->suspect_interval = 0;
+            return RA_DESYNC_NONE;
+        }
+        /* Nominal or ring-lap cadence after a long interval:
+         * boundaries really were collapsed by a polling
+         * stop.  suspect_interval stays readable so the
+         * caller can advance past the lost slots. */
+        return RA_DESYNC_RESYNC;
+    }
+    if (d->state == RA_DESYNC_SUSPECT) {
+        d->suspect_interval = interval_ticks;
+        d->state = RA_DESYNC_CONFIRM;
+        return RA_DESYNC_NONE;
+    }
+    if (hits > 1u && interval_ticks > ra_desync_threshold(d)) {
+        /* The hit arrived before any gap check could run
+         * (polling resumed exactly on the boundary): same
+         * ambiguity, same confirmation by the next hit. */
+        d->suspect_interval = interval_ticks;
+        d->state = RA_DESYNC_CONFIRM;
+        return RA_DESYNC_NONE;
+    }
+    if (interval_ticks >= 4u && interval_ticks <= 480u) {
+        d->interval_x16 =
+            (d->interval_x16 * 3u + interval_ticks * 16u) / 4u;
+        if (d->interval_x16 < RA_DESYNC_EST_MIN_X16)
+            d->interval_x16 = RA_DESYNC_EST_MIN_X16;
+        if (d->interval_x16 > RA_DESYNC_EST_MAX_X16)
+            d->interval_x16 = RA_DESYNC_EST_MAX_X16;
+    }
+    return RA_DESYNC_NONE;
+}
+
+enum ra_desync_action ra_desync_on_gap(struct ra_desync *d,
+                                       uint32_t gap_ticks,
+                                       uint32_t hits)
+{
+    uint32_t threshold;
+    if (!hits) return RA_DESYNC_NONE;
+    threshold = ra_desync_threshold(d);
+    if (d->state == RA_DESYNC_NORMAL) {
+        if (gap_ticks > threshold) d->state = RA_DESYNC_SUSPECT;
+        return RA_DESYNC_NONE;
+    }
+    if (gap_ticks > threshold + RA_DESYNC_WINDOW_TICKS) {
+        d->state = RA_DESYNC_NORMAL;
+        return RA_DESYNC_RESYNC;
+    }
+    return RA_DESYNC_NONE;
+}
+
 unsigned ra_resync_advance_slots(uint32_t gap_ticks,
                                  uint32_t interval_x16,
                                  unsigned max_slots)

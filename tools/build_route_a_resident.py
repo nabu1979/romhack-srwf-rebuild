@@ -114,7 +114,7 @@ def main():
                         "config bit overrides it from the first "
                         "tick/Play sync, so this only affects a "
                         "Play before the config struct exists")
-    p.add_argument("--ring-blocks", type=int, default=2048)
+    p.add_argument("--ring-blocks", type=int, default=4096)
     p.add_argument("--slot-blocks", type=int, default=512)
     p.add_argument("--head-slots", type=int, default=16,
                    help="slot pairs resident before playback starts")

@@ -461,6 +461,57 @@ static void test_desync(void)
     CHECK(ra_resync_advance_slots(57, 0, 3) == 0);
     CHECK(ra_resync_advance_slots(57, 17u * 16u, 0) == 0);
     CHECK(ra_resync_advance_slots(0, 17u * 16u, 3) == 0);
+
+    /* TRIAL69 rate-invariant evidence. */
+    {
+        struct ra_desync d;
+        /* Healthy nominal cadence never suspects. */
+        ra_desync_init(&d, 312u);
+        CHECK(ra_desync_on_hit(&d, 20, 2) == RA_DESYNC_NONE);
+        CHECK(ra_desync_on_gap(&d, 40, 2) == RA_DESYNC_NONE);
+        CHECK(d.state == RA_DESYNC_NORMAL);
+        /* Fast tick (3x): first long interval only suspects,
+         * second similar long interval adapts the estimate
+         * and cancels -- no re-sync, no skip. */
+        ra_desync_init(&d, 312u);
+        CHECK(ra_desync_on_hit(&d, 58, 2) == RA_DESYNC_NONE);
+        CHECK(d.state == RA_DESYNC_CONFIRM);
+        CHECK(ra_desync_on_hit(&d, 59, 3) == RA_DESYNC_NONE);
+        CHECK(d.state == RA_DESYNC_NORMAL);
+        CHECK((d.interval_x16 >> 4) >= 58u);
+        CHECK(ra_desync_on_gap(&d, 58, 3) == RA_DESYNC_NONE);
+        CHECK(d.state == RA_DESYNC_NORMAL);
+        /* Polling stop: long interval, then nominal cadence
+         * confirms collapsed boundaries -> re-sync. */
+        ra_desync_init(&d, 312u);
+        CHECK(ra_desync_on_hit(&d, 200, 2) == RA_DESYNC_NONE);
+        CHECK(ra_desync_on_hit(&d, 20, 3) == RA_DESYNC_RESYNC);
+        CHECK(d.suspect_interval == 200u);
+        /* Polling stop with ring-lap cadence after (8-slot
+         * ring: 156 ticks) must not masquerade as a rate
+         * change. */
+        ra_desync_init(&d, 312u);
+        CHECK(ra_desync_on_gap(&d, 58, 5) == RA_DESYNC_NONE);
+        CHECK(d.state == RA_DESYNC_SUSPECT);
+        CHECK(ra_desync_on_hit(&d, 100, 6) == RA_DESYNC_NONE);
+        CHECK(d.state == RA_DESYNC_CONFIRM);
+        CHECK(ra_desync_on_hit(&d, 156, 7) == RA_DESYNC_RESYNC);
+        /* No hit at all past threshold + window re-syncs. */
+        ra_desync_init(&d, 312u);
+        CHECK(ra_desync_on_gap(&d, 58, 5) == RA_DESYNC_NONE);
+        CHECK(ra_desync_on_gap(&d, 100, 5) == RA_DESYNC_NONE);
+        CHECK(ra_desync_on_gap(&d, 200, 5) == RA_DESYNC_RESYNC);
+        /* Slow tick supply (interval below nominal) is
+         * healthy and pulls the estimate down. */
+        ra_desync_init(&d, 312u);
+        CHECK(ra_desync_on_hit(&d, 12, 2) == RA_DESYNC_NONE);
+        CHECK(ra_desync_on_hit(&d, 12, 3) == RA_DESYNC_NONE);
+        CHECK(d.state == RA_DESYNC_NORMAL);
+        /* No hits yet is the watchdog case, never suspect. */
+        ra_desync_init(&d, 312u);
+        CHECK(ra_desync_on_gap(&d, 10000, 0) == RA_DESYNC_NONE);
+        CHECK(d.state == RA_DESYNC_NORMAL);
+    }
 }
 
 int main(void)
