@@ -96,17 +96,17 @@ No.15は再起動後の1曲目なら再生できた。したがって、曲単�
 
 ### 保存済みソースを読む順序
 
-1. [共通再構成33](../private/astra_f_common_reconstruction_checkpoint33/files/srwf-recovery/private/reconstruction-v5/FROZEN_RECOVERY.md)
-2. [ネイティブ再構成106](../private/astra_native_reconstruction_checkpoint106/files/srwf-recovery/private/native-reconstruction-closure-work/RECOVERY_AND_TEST_PLAN.md)
-3. [系統別technical checkpoint](../private/astra_family_technical_checkpoint/README.md)
-4. [DSP2・clock checkpoint](../private/astra_effect_clock_checkpoint/README.md)
-5. [fixed1760・RR0 checkpoint](../private/astra_fixed1760_rr0_checkpoint/README.md)
+1. [共通再構成33](../checkpoints/astra_f_common_reconstruction_checkpoint33/files/srwf-recovery/private/reconstruction-v5/FROZEN_RECOVERY.md)
+2. [ネイティブ再構成106](../checkpoints/astra_native_reconstruction_checkpoint106/files/srwf-recovery/private/native-reconstruction-closure-work/RECOVERY_AND_TEST_PLAN.md)
+3. [系統別technical checkpoint](../checkpoints/astra_family_technical_checkpoint/README.md)
+4. [DSP2・clock checkpoint](../checkpoints/astra_effect_clock_checkpoint/README.md)
+5. [fixed1760・RR0 checkpoint](../checkpoints/astra_fixed1760_rr0_checkpoint/README.md)
 
 各README、`CHECKPOINT_MANIFEST.json`、`BASE_SOURCE_REFERENCES.json`、`SOURCE_TRANSFORMS.json`、`RESTORE_VALIDATION.json`が依存・入力hash・復元範囲を示す。依存順に新しい出力先へ復元し、各段階のhashを照合する。歴史資料内の「未承認／未公開」は保存時点の文言で、上記f7503ed7へ実際に保存されたソースの存在を否定するものではない。固定bundleの本文やhashを現状説明のために書き換えていない。
 
 復元スクリプトの完了は**自作ソースの復元**であり、ゲーム・音源素材・BIOS・toolchainの配置やPreview08再現の完了ではない。過去の絶対パスは元作業場の記録なので、新環境にそのまま存在するとは扱わない。
 
-[PS入力復元の識別記録](../private/astra_native_reconstruction_checkpoint106/files/srwf-recovery/private/reconstruction-v5/mapping-inventory/INPUT_RECOVERY.json)：
+[PS入力復元の識別記録](../checkpoints/astra_native_reconstruction_checkpoint106/files/srwf-recovery/private/reconstruction-v5/mapping-inventory/INPUT_RECOVERY.json)：
 - 元PS F CHD SHA-256：`4ec1cda36f4ae69394ca8e6a54ac759737bc059dd4d3432524afdc7caeda2937`
 - 元 `SLPS_017.27`：1,269,760 bytes、SHA-256 `8b02aae34321c7f4286d9ad9ca995d7ccddec49e6b4c842b8da56c5655d10d9d`
 - 元 `BGM.BIN`：13,831,376 bytes、SHA-256 `300343dea35f96a1787fcd37d2880bd4553698b0cdb33307e7087cef7581b5fb`
@@ -117,12 +117,12 @@ No.15は再起動後の1曲目なら再生できた。したがって、曲単�
 
 ### 切替問題で先に読む箇所
 
-- [MAIN queue gateの過去の因果記録](../private/astra_fixed1760_rr0_checkpoint/files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/DURABLE_STATUS.md)
-- [MAIN pump実装](../private/astra_fixed1760_rr0_checkpoint/files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/final/src/rr0_main_pump.c)
-- [Stopとquietの過去の切分け](../private/astra_fixed1760_rr0_checkpoint/files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/DURABLE_STATUS.md)
-- [media04の原因未確定境界](../private/astra_fixed1760_rr0_checkpoint/files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/CAUSAL_BOUNDARY.md)
-- [media05の有限結果](../private/astra_fixed1760_rr0_checkpoint/files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-05/05-no17-outcome.md)
-- [診断値の意味と適用媒体](../private/astra_fixed1760_rr0_checkpoint/files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/final/DIAGNOSTIC_PROTOCOL_DELTA.md)
+- [MAIN queue gateの過去の因果記録](../checkpoints/astra_fixed1760_rr0_checkpoint/files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/main-pump-03/queue-gate/DURABLE_STATUS.md)
+- [MAIN pump実装](../checkpoints/astra_fixed1760_rr0_checkpoint/files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/final/src/rr0_main_pump.c)
+- [Stopとquietの過去の切分け](../checkpoints/astra_fixed1760_rr0_checkpoint/files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/stop-failure-02/quiet-fix/DURABLE_STATUS.md)
+- [media04の原因未確定境界](../checkpoints/astra_fixed1760_rr0_checkpoint/files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/CAUSAL_BOUNDARY.md)
+- [media05の有限結果](../checkpoints/astra_fixed1760_rr0_checkpoint/files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/media-05/05-no17-outcome.md)
+- [診断値の意味と適用媒体](../checkpoints/astra_fixed1760_rr0_checkpoint/files/srwf-recovery/private/family-pack-work/rr0/resident-diagnostic/native-switch-04/final/DIAGNOSTIC_PROTOCOL_DELTA.md)
 
 保存済み実装では、deferred teardownやheld/seq_closedに応じて次のqueue処理を待たせる。元OpenHead失敗経路は単純な「次回再試行」ではなくqueueをpopするため、割当失敗だけ返す変更では解決しない可能性がある。Sound TestのStopはfadeであり、Close/freeとは異なる。これらは**調査の手掛かり**で、Preview08の原因や同じコードが実際に入っている証明ではない。旧媒体の診断アドレスは、対象版のリンクmapとの一致確認が必要。
 

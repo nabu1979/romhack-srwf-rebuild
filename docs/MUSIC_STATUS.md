@@ -175,10 +175,10 @@ media05では診断aggregateを追加し、登録9の初期RR0消費／自然解
 
 ## 固定された証拠と復元入口
 
-- [共通／ネイティブ再構成106](../private/astra_native_reconstruction_checkpoint106/files/srwf-recovery/private/native-reconstruction-closure-work/RECOVERY_AND_TEST_PLAN.md)
-- [5系統・RR0・LFO葉・scout v2・サウンドテスト案](../private/astra_family_technical_checkpoint/README.md)
-- [DSP2診断・時計scout v3/v4・容量監査](../private/astra_effect_clock_checkpoint/README.md)
-- [固定1760・RR0媒体01–05有限寿命・復元source](../private/astra_fixed1760_rr0_checkpoint/README.md)
+- [共通／ネイティブ再構成106](../checkpoints/astra_native_reconstruction_checkpoint106/files/srwf-recovery/private/native-reconstruction-closure-work/RECOVERY_AND_TEST_PLAN.md)
+- [5系統・RR0・LFO葉・scout v2・サウンドテスト案](../checkpoints/astra_family_technical_checkpoint/README.md)
+- [DSP2診断・時計scout v3/v4・容量監査](../checkpoints/astra_effect_clock_checkpoint/README.md)
+- [固定1760・RR0媒体01–05有限寿命・復元source](../checkpoints/astra_fixed1760_rr0_checkpoint/README.md)
 
 保存物は自作ソース、検査器、差分、入力／成果物のハッシュ、有限検証記録。原本・音声・生成媒体を含まない。復元してから別途承認された原本・ツールを配置し、本人環境で生成する。
 
