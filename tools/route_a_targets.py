@@ -7,7 +7,7 @@ manifests/route-a-f-addresses-20261220.json (static identification,
 2026-12-20) plus the Volume/Stop/Close call sites, which were
 identified by normalized instruction-context matching against the
 Final sites (unique 40/40 or 36+/40 matches; see
-docs/ROUTE_A_F_PORT.md).  Every hook carries a pinned preimage word;
+docs/F_STREAMING_PORT.md).  Every hook carries a pinned preimage word;
 the boot builder verifies each against the pinned EXE before
 patching, so a wrong address fails the build instead of the game.
 """

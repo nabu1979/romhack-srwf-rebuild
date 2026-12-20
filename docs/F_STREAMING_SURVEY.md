@@ -1,6 +1,6 @@
 # ストリーミング再生方式 F本編移植 現状調査（2026-12-20）
 
-完結編で完成した現行仕様（[ROUTE_A_STREAMING_POC.md](ROUTE_A_STREAMING_POC.md)
+完結編で完成した現行仕様（[STREAMING_PLAYBACK.md](STREAMING_PLAYBACK.md)
 §58まで、TRIAL69）をPS版F本編へ移植するための現状把握。実装・媒体作成は
 行っていない。調査と記録のみ。原作binary・配布場所はrepoに書かず、
 サイズ・SHA-256で識別する。凍結基準 `MOVIE_SAVE01_TRIAL01` は未変更
@@ -32,7 +32,7 @@ Preload ON。配布しない。実機成立は前提でない。
 ## 1. F原版の同定
 
 private作業領域の入力CHD 4点＋現行試験版のサイズ・SHA-256を再計算し、
-[ROUTE_A_STREAMING_POC.md](ROUTE_A_STREAMING_POC.md) §7の入力同定表と
+[STREAMING_PLAYBACK.md](STREAMING_PLAYBACK.md) §7の入力同定表と
 全件一致を確認した。
 
 | 入力 | CHDサイズ | SHA-256（先頭） | 照合先 |
@@ -159,7 +159,7 @@ PS版F `BGM.BIN`（13,831,376byte）を
   ため原作維持でよく、57曲目としてのストリーム追加はしない。
   結果として完結編と同じ原作再生になる。完結編で原作再生の
   ままだったのも同じ理由で仕様通りである。
-  順序の確認：完結編TRIAL63（[ROUTE_A_STREAMING_POC.md](ROUTE_A_STREAMING_POC.md)
+  順序の確認：完結編TRIAL63（[STREAMING_PLAYBACK.md](STREAMING_PLAYBACK.md)
   §52）では、タイトルBGM（マネージャbyte 49、状態0x81）再生中に
   residentがSYS読込み・展開を1回呼び、保存設定を反映する。
   ファンファーレはタイトル直前＝タイトルBGM開始より前なので、

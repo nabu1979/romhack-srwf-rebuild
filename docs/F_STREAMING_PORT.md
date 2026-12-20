@@ -1,7 +1,7 @@
 # ストリーミング再生方式 F本編移植 ビルダー対応・2曲PoC・56曲統合（2026-12-20）
 
-[ROUTE_A_F_SURVEY.md](ROUTE_A_F_SURVEY.md) の作業順序2〜4入口。
-仕様は完結編現行仕様そのまま（[ROUTE_A_STREAMING_POC.md](ROUTE_A_STREAMING_POC.md)
+[F_STREAMING_SURVEY.md](F_STREAMING_SURVEY.md) の作業順序2〜4入口。
+仕様は完結編現行仕様そのまま（[STREAMING_PLAYBACK.md](STREAMING_PLAYBACK.md)
 §58まで、TRIAL69）。前提はDuckStation、RAM 16MB、CD Read/Seek
 Maximum、Preload ON。配布しない。原作binary・配布場所はrepoに
 書かない。凍結基準 `MOVIE_SAVE01_TRIAL01` は未変更（所在未確認の
@@ -13,7 +13,7 @@ Maximum、Preload ON。配布しない。原作binary・配布場所はrepoに
 反映されておらず、タイトルからオプションに入ってSSへ変えても
 ファンファーレは既に過ぎている。SS設定が効いた状態で通る経路が
 ないためSS化しても鳴る機会がなく、結果として完結編と同じ原作
-再生になる（2026-12-20本人決定・訂正、[ROUTE_A_F_SURVEY.md](ROUTE_A_F_SURVEY.md) §3）。
+再生になる（2026-12-20本人決定・訂正、[F_STREAMING_SURVEY.md](F_STREAMING_SURVEY.md) §3）。
 
 ## 段階分け
 

@@ -16,7 +16,7 @@ entry (after the intro) decodes the same blocks with intro-end history,
 so its first block carries a bounded predictor transient instead.
 Measured on a synthetic periodic signal at 32 kHz this gave a seam step
 of 763 (source seam 723) versus 2292 for forcing filter 0 at the loop
-start; see docs/ROUTE_A_STREAMING_POC.md.  The track's first block uses
+start; see docs/STREAMING_PLAYBACK.md.  The track's first block uses
 filter 0 (no meaningful history exists yet).
 
 Loop boundaries are moved to the next 28-frame block boundary by taking

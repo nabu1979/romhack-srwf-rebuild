@@ -1,6 +1,6 @@
 # ストリーミング再生方式 F本編移植 アドレス特定（2026-12-20）
 
-[ROUTE_A_F_SURVEY.md](ROUTE_A_F_SURVEY.md) の作業順序1（アドレス特定）。
+[F_STREAMING_SURVEY.md](F_STREAMING_SURVEY.md) の作業順序1（アドレス特定）。
 PS版F EXE（`SLPS_017.27` 1,269,760byte／`8b02aae3…`）とPS版完結編EXE
 （`SLPS_019.24` 1,277,952byte／`94eda13d…`）の実物を照合した。
 媒体作成・実機（DuckStation）確認は行っていない。静的特定のみ。
@@ -35,7 +35,7 @@ PS版F EXE（`SLPS_017.27` 1,269,760byte／`8b02aae3…`）とPS版完結編EXE
   保存済みSS設定が効いておらず、オプションでSSへ変えても
   ファンファーレは既に過ぎている）で、結果として完結編と同じ
   原作再生になる。57曲目としてのストリーム追加はしない
-  （[ROUTE_A_F_SURVEY.md](ROUTE_A_F_SURVEY.md) §3）。
+  （[F_STREAMING_SURVEY.md](F_STREAMING_SURVEY.md) §3）。
 
 ## 1. CDキュー・ファイルID（最優先項目）
 

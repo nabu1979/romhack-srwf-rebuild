@@ -117,7 +117,7 @@ def song_bytes(rate, intro_us, loop_us):
     """Stereo ADPCM blob bytes incl. header, before sector rounding.
 
     Intro and loop are each aligned to a 28-frame block per channel so the
-    loop point lands on a block boundary (docs/ROUTE_A_STREAMING_POC.md).
+    loop point lands on a block boundary (docs/STREAMING_PLAYBACK.md).
     """
     def blocks(us):
         if us is None:
@@ -311,7 +311,7 @@ def main():
             if a.routes.is_relative_to(REPO) else str(a.routes),
             routes_manifest_sha256=sha256(a.routes.read_bytes()),
             unmapped_native_ps_archives=routes_doc["unmapped"],
-            capacity_basis="docs/ROUTE_A_STREAMING_POC.md and "
+            capacity_basis="docs/STREAMING_PLAYBACK.md and "
                            "tools/route_a_capacity.py: 360000-sector disc, "
                            "237150 original Final sectors, 1 MiB reserve, "
                            "2048-byte Form 1 sectors",
