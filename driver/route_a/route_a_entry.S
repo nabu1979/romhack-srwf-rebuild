@@ -1,7 +1,10 @@
-/* Route A PoC-A entry veneers and native-call boundaries (F Final).
+/* Route A entry veneers and native-call boundaries.
  * Native callers may enter with SP mod 8 == 4; establish an aligned
  * private frame, preserve GP/RA, restore exact incoming SP.
- * Native callees require fixed GP 0x80147684. */
+ * Native callees require the target's fixed GP.  All native
+ * addresses come from the generated route_a_config.h (RA_ADDR_*,
+ * tools/route_a_targets.py): Final by default, F with --target f. */
+#include "route_a_addresses.h"
 .set noreorder
 .set noat
 .text
@@ -61,9 +64,8 @@ ra_flush_wrapper:
  sw $a1,44($sp)
  sw $a2,48($sp)
  sw $a3,52($sp)
- lui $gp,0x8014
- ori $gp,$gp,0x7684
- jal 0x80102aec
+ li $gp,RA_ADDR_GP
+ jal RA_ADDR_NATIVE_FLUSH
  nop
  sw $v0,32($sp)
  sw $v1,36($sp)
@@ -94,9 +96,9 @@ ra_tick_tail:
  lw $gp,24($sp)
  lw $ra,28($sp)
  addiu $sp,$sp,32
- lui $at,0x8015
- sw $zero,0x3b84($at)
- j 0x800ff9dc
+ li $at,RA_ADDR_TICK_UNLOCK
+ sw $zero,0($at)
+ j RA_ADDR_TICK_RESUME
  nop
 .end ra_tick_tail
 
@@ -107,8 +109,7 @@ ra_tick_tail:
  addiu $sp,$sp,-32
  sw $gp,24($sp)
  sw $ra,28($sp)
- lui $gp,0x8014
- ori $gp,$gp,0x7684
+ li $gp,RA_ADDR_GP
  jal \target
  nop
  lw $gp,24($sp)
@@ -119,28 +120,28 @@ ra_tick_tail:
 .end \name
 .endm
 
-RA_NATIVE ra_native_leave, 0x801144e0
-RA_NATIVE ra_native_play, 0x800feccc
-RA_NATIVE ra_native_stop, 0x801006bc
-RA_NATIVE ra_native_close, 0x800fc0d8
-RA_NATIVE ra_native_pause, 0x800fec78
-RA_NATIVE ra_native_resume, 0x800fee88
-RA_NATIVE ra_native_crescendo, 0x800fc390
-RA_NATIVE ra_native_decrescendo, 0x800fc1cc
-RA_NATIVE ra_native_volume, 0x80100c2c
-RA_NATIVE ra_native_all_key_off, 0x80100fec
-RA_NATIVE ra_native_spu_malloc, 0x801069fc
-RA_NATIVE ra_native_spu_free, 0x801065dc
-RA_NATIVE ra_native_movie, 0x80068de4
-RA_NATIVE ra_native_save, 0x8006d460
+RA_NATIVE ra_native_leave, RA_ADDR_NATIVE_LEAVE
+RA_NATIVE ra_native_play, RA_ADDR_NATIVE_PLAY
+RA_NATIVE ra_native_stop, RA_ADDR_NATIVE_STOP
+RA_NATIVE ra_native_close, RA_ADDR_NATIVE_CLOSE
+RA_NATIVE ra_native_pause, RA_ADDR_NATIVE_PAUSE
+RA_NATIVE ra_native_resume, RA_ADDR_NATIVE_RESUME
+RA_NATIVE ra_native_crescendo, RA_ADDR_NATIVE_CRESCENDO
+RA_NATIVE ra_native_decrescendo, RA_ADDR_NATIVE_DECRESCENDO
+RA_NATIVE ra_native_volume, RA_ADDR_NATIVE_VOLUME
+RA_NATIVE ra_native_all_key_off, RA_ADDR_NATIVE_ALL_KEY_OFF
+RA_NATIVE ra_native_spu_malloc, RA_ADDR_NATIVE_SPU_MALLOC
+RA_NATIVE ra_native_spu_free, RA_ADDR_NATIVE_SPU_FREE
+RA_NATIVE ra_native_movie, RA_ADDR_NATIVE_MOVIE
+RA_NATIVE ra_native_save, RA_ADDR_NATIVE_SAVE
 /* SYS file load / expand VM handlers (section 52): load reads
  * the file selected by the state byte at *(0x80147900)+1 low
- * nibble (0 = BISLPS-01727SRWFSYS) into 0x801c0000 and
- * verifies the checksum; expand copies it into the game
- * state and re-syncs the manager mono byte from the config
- * flags via 0x800ce5fc(1). */
-RA_NATIVE ra_native_sys_load, 0x8006d29c
-RA_NATIVE ra_native_sys_expand, 0x8006d810
+ * nibble (0 = SYS) into 0x801c0000 and verifies the checksum.
+ * The boot path reads only the saved sound bit from that
+ * buffer; expand (whole game-state copy) is no longer called
+ * at the title, the wrapper stays for reference. */
+RA_NATIVE ra_native_sys_load, RA_ADDR_NATIVE_SYS_LOAD
+RA_NATIVE ra_native_sys_expand, RA_ADDR_NATIVE_SYS_EXPAND
 
 /* Directory entry 0x80058dc8 is jump-hooked; its displaced prologue
  * is addiu $sp,$sp,-64 / move $a2,$a0, body continues 0x80058dd0. */
@@ -150,8 +151,7 @@ ra_native_directory:
  addiu $sp,$sp,-32
  sw $gp,24($sp)
  sw $ra,28($sp)
- lui $gp,0x8014
- ori $gp,$gp,0x7684
+ li $gp,RA_ADDR_GP
  jal 1f
  nop
  lw $gp,24($sp)
@@ -162,7 +162,7 @@ ra_native_directory:
 1:
  addiu $sp,$sp,-64
  move $a2,$a0
- j 0x80058dd0
+ j RA_ADDR_DIRECTORY_RESUME
  nop
 .end ra_native_directory
 
@@ -178,7 +178,7 @@ ra_native_enter:
  xori $v0,$v0,0x401
  bne $v0,$zero,1f
  nop
- j 0x801144d0
+ j RA_ADDR_NATIVE_ENTER
  nop
 1:
  jr $ra
@@ -196,8 +196,7 @@ ra_native_cd_driver_step:
  addiu $sp,$sp,-32
  sw $gp,24($sp)
  sw $ra,28($sp)
- lui $gp,0x8014
- ori $gp,$gp,0x7684
+ li $gp,RA_ADDR_GP
  jal 1f
  nop
  lw $gp,24($sp)
@@ -207,14 +206,14 @@ ra_native_cd_driver_step:
  nop
 1:
  addiu $sp,$sp,-0x78
- j 0x8005c204
+ j RA_ADDR_CD_DRIVER_RESUME
  nop
 .end ra_native_cd_driver_step
 
-RA_NATIVE ra_native_cd_queue, 0x8005a828
-RA_NATIVE ra_native_cd_slot_done, 0x8005c520
+RA_NATIVE ra_native_cd_queue, RA_ADDR_NATIVE_CD_QUEUE
+RA_NATIVE ra_native_cd_slot_done, RA_ADDR_NATIVE_CD_SLOT_DONE
 /* BGM manager command enqueue (one command word in $a0). */
-RA_NATIVE ra_native_enqueue, 0x80056b0c
+RA_NATIVE ra_native_enqueue, RA_ADDR_NATIVE_ENQUEUE
 
 /* Sound-select / options generation entry hooks: jump hooks
  * displace the prologue addiu; the veneer records which screen
@@ -254,8 +253,8 @@ RA_NATIVE ra_native_enqueue, 0x80056b0c
 .end \name
 .endm
 
-RA_SCREEN_ENTER ra_sound_select_enter, ra_sound_select_enter_impl, 32, 0x800ba708
-RA_SCREEN_ENTER ra_options_enter, ra_options_enter_impl, 72, 0x800b9710
+RA_SCREEN_ENTER ra_sound_select_enter, ra_sound_select_enter_impl, 32, RA_ADDR_SOUND_SELECT_RESUME
+RA_SCREEN_ENTER ra_options_enter, ra_options_enter_impl, 72, RA_ADDR_OPTIONS_RESUME
 
 /* Pad input update wrapper: jump hook at 0x800560c0 displaces
  * addiu $sp,$sp,-24.  Call the native body as a subroutine,
@@ -294,7 +293,7 @@ ra_input_update:
  nop
 1:
  addiu $sp,$sp,-24
- j 0x800560c4
+ j RA_ADDR_INPUT_RESUME
  nop
 .end ra_input_update
 
@@ -331,7 +330,7 @@ ra_sync_read:
  nop
  addu $sp,$t0,$zero
  addiu $sp,$sp,-0x28
- j 0x8005a6b0
+ j RA_ADDR_SYNC_READ_RESUME
  nop
 .end ra_sync_read
 
@@ -357,6 +356,6 @@ ra_cd_driver:
  nop
  addu $sp,$t0,$zero
  addiu $sp,$sp,-0x78
- j 0x8005c204
+ j RA_ADDR_CD_DRIVER_RESUME
  nop
 .end ra_cd_driver

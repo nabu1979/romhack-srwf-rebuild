@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Build the Route A resident (F Final) into a private directory.
+"""Build the Route A resident into a private directory.
+
+Target is F Final by default; --target f builds for the F main
+game (addresses from tools/route_a_targets.py, F archive in
+start/end-pair form).
 
 Inputs are private: the native F_BGM.BIN archive (only SEQ
 size+FNV-1a per target entry are baked into the generated config;
@@ -14,8 +18,11 @@ bytes at that offset are exactly the track's RAS2.  The old
 one-file-per-track layout is gone: the native queue has only 8
 unused file IDs, so it cannot scale past 8 tracks.
 """
-import argparse, hashlib, json, os, re, struct, subprocess
+import argparse, hashlib, json, os, re, struct, subprocess, sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import route_a_targets
 
 # Same MIPS-I freestanding flags as the restored build_mips.py FLAGS
 # (private reconstruction-v5), with the clock-component cpu spelling.
@@ -35,12 +42,22 @@ def fnv1a(data):
     return h
 
 
-def archive_seq(archive, index):
+def archive_seq(archive, index, paired=False):
+    # Final: 80 boundary values (79 entries).  F: 80 start/end
+    # pairs (160 values, table 640 bytes).  Inner entry form
+    # (word0 = VH offset, SEQ at +8) is the same.
+    table = struct.unpack_from("<I", archive, 0)[0]
+    if table != (640 if paired else 320):
+        raise ValueError("archive table geometry")
     bounds = [i * 4 + struct.unpack_from("<I", archive, i * 4)[0]
-              for i in range(80)]
-    if bounds[0] != 320 or bounds[-1] != len(archive):
-        raise ValueError("archive boundary geometry")
-    entry = archive[bounds[index]:bounds[index + 1]]
+              for i in range(table // 4)]
+    if paired:
+        start, end = bounds[2 * index], bounds[2 * index + 1]
+    else:
+        if bounds[0] != 320 or bounds[-1] != len(archive):
+            raise ValueError("archive boundary geometry")
+        start, end = bounds[index], bounds[index + 1]
+    entry = archive[start:end]
     word0 = struct.unpack_from("<I", entry, 0)[0]
     seq = entry[8:word0]
     if len(seq) != word0 - 8 or not seq.startswith(b"pQES"):
@@ -85,6 +102,8 @@ def parse_ras(blob, name):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--target", choices=("final", "f"),
+                   default="final")
     p.add_argument("--zig", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--archive", type=Path, required=True,
@@ -134,10 +153,10 @@ def main():
         raise ValueError("voices")
     if a.ring_blocks % a.slot_blocks or a.slot_blocks > 1024:
         raise ValueError("ring/slot geometry")
+    target = route_a_targets.TARGETS[a.target]
     archive = a.archive.read_bytes()
-    if hashlib.sha256(archive).hexdigest() != \
-            "e052a1a0b93233246f36c387af52ea8d7820942123337ec1f4fcceeb6126361f":
-        raise ValueError("F_BGM.BIN identity")
+    if hashlib.sha256(archive).hexdigest() != target["archive_sha"]:
+        raise ValueError("BGM archive identity")
     repo = Path(__file__).resolve().parents[1]
     src = repo / "driver/route_a"
     a.out.mkdir(parents=True)
@@ -147,7 +166,7 @@ def main():
     for spec in a.track:
         index_s, _, path_s = spec.partition(":")
         index, blob = int(index_s), Path(path_s).read_bytes()
-        seq = archive_seq(archive, index)
+        seq = archive_seq(archive, index, target["archive_paired"])
         meta = parse_ras(blob, path_s)
         tracks.append(dict(kind=0, archive_index=index, seq_size=len(seq),
                            seq_fnv1a=fnv1a(seq),
@@ -173,7 +192,7 @@ def main():
         path_s, _, off_s = rest.rpartition(":")
         index, blob = int(index_s), Path(path_s).read_bytes()
         offset = int(off_s)
-        seq = archive_seq(archive, index)
+        seq = archive_seq(archive, index, target["archive_paired"])
         meta = parse_ras2(blob, path_s)
         if meta["slot_blocks"] != a.slot_blocks:
             raise ValueError(f"{path_s}: slot_blocks != resident slot")
@@ -221,20 +240,24 @@ def main():
                 f"container overlap: archive {a0} [{s0},{e0}) and "
                 f"archive {a1} at {s1}")
     # Battle-skip display assets ride in the payload after any
-    # RAS1 tracks.  Both are pinned by SHA-256: MAP_EFF.BIN from
-    # the original disc and the captured cache metadata the old
-    # final build used (manifests/final-display-runtime-20261105).
+    # RAS1 tracks.  Both are pinned by SHA-256 per target:
+    # MAP_EFF.BIN from the original disc and the captured cache
+    # metadata the old builds used.
     feature_assets = None
     if bool(a.map_script) != bool(a.map_meta):
         raise ValueError("--map-script and --map-meta go together")
     if a.map_script:
+        if not target["map_script_sha"]:
+            raise ValueError(
+                "battle-skip display assets are not ported to "
+                f"target {a.target} yet")
         script = a.map_script.read_bytes()
         meta = a.map_meta.read_bytes()
         if hashlib.sha256(script).hexdigest() != \
-                "790006603397ca0e963fcab5bbae4caca6573707c9389aef883b7bbc3fcc7534":
+                target["map_script_sha"]:
             raise ValueError("MAP_EFF.BIN identity")
         if len(meta) != 782 or hashlib.sha256(meta).hexdigest() != \
-                "35108aea52ca9ae99c2370d015049d341ebd58cd51b4329d6feca28071b01296":
+                target["map_meta_sha"]:
             raise ValueError("map-meta identity")
         payload += bytes((-len(payload)) % 16)
         script_off = len(payload)
@@ -284,6 +307,10 @@ def main():
             t["pitch"], t["file_id"], t["ss_record"]))
     cfg.append("};")
     fcfg = ["/* Generated by build_route_a_resident.py; private. */"]
+    fcfg += route_a_targets.feature_defines(a.target)
+    if a.target == "f":
+        fcfg.append("#define RA_SOUNDSELECT57 1")
+        cfg.append("#define RA_SOUNDSELECT57 1")
     if feature_assets:
         fcfg.append(f"#define RA_MAP_SCRIPT_OFFSET "
                     f"{feature_assets['script_offset']}u")
@@ -292,6 +319,9 @@ def main():
     (a.out / "route_a_features_config.h").write_text(
         "\n".join(fcfg) + "\n")
     cfg.append("#define RA_CONTAINER_FILE_ID 11u")
+    cfg.append('#include "route_a_addresses.h"')
+    (a.out / "route_a_addresses.h").write_text(
+        "\n".join(route_a_targets.address_defines(a.target)) + "\n")
     cfg.append('static const char ra_container_name[] = '
                '"\\\\RASALL.BIN";')
     (a.out / "route_a_config.h").write_text("\n".join(cfg) + "\n")
@@ -333,7 +363,8 @@ def main():
             symbols[parts[2]] = int(parts[0], 16)
     if symbols.get("__bss_end", 0) + len(payload) > cache_base:
         raise ValueError("resident code/BSS/payload exceeds cache floor")
-    report = dict(cache_base=hex(cache_base), cache_bytes=cache_bytes,
+    report = dict(target=a.target,
+                  cache_base=hex(cache_base), cache_bytes=cache_bytes,
                   head_slots=a.head_slots, chunk_slots=a.chunk_slots,
         elf_sha256=hashlib.sha256(elf.read_bytes()).hexdigest(),
         elf_bytes=elf.stat().st_size,

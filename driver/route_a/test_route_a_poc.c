@@ -288,7 +288,7 @@ static void test_refine(void)
     memset(chan_l, 0x11, sizeof chan_l);
     memset(chan_r, 0x22, sizeof chan_r);
     t.left = chan_l; t.right = chan_r;
-    t.intro_blocks = 8; t.total_blocks = 64; t.pitch = 0x1000;
+    t.intro_blocks = 8; t.total_blocks = 64; t.pitch = 0x1000; t.layout = 0;
     io.context = 0; io.spu_write = rec_write; io.key_on = rec_key;
     io.key_off = rec_off; io.set_volume = rec_vol;
     sra_init(&p, 32, 8);
@@ -392,7 +392,7 @@ static void test_tick_stream(void)
         l[i * 16 + 3] = r[i * 16 + 3] = (uint8_t)(i >> 8);
     }
     t.left = l; t.right = r;
-    t.intro_blocks = 1000; t.total_blocks = 5000; t.pitch = 0x1000;
+    t.intro_blocks = 1000; t.total_blocks = 5000; t.pitch = 0x1000; t.layout = 0;
     io.context = 0; io.spu_write = sim_write; io.key_on = rec_key;
     io.key_off = rec_off; io.set_volume = rec_vol;
     sra_init(&p, 2048, 512);
@@ -461,6 +461,65 @@ static void test_desync(void)
     CHECK(ra_resync_advance_slots(57, 0, 3) == 0);
     CHECK(ra_resync_advance_slots(57, 17u * 16u, 0) == 0);
     CHECK(ra_resync_advance_slots(0, 17u * 16u, 3) == 0);
+    /* Refill-ahead guard: at nominal 19.5 ticks/slot, no
+     * refill is allowed before the first boundary, one after
+     * it, and an extra hit a few ticks later still allows
+     * only one (the false hit cannot lap the playhead). */
+    CHECK(ra_refill_allowed_slots(0, 312u) == 0);
+    CHECK(ra_refill_allowed_slots(19, 312u) == 0);
+    CHECK(ra_refill_allowed_slots(20, 312u) == 1);
+    CHECK(ra_refill_allowed_slots(25, 312u) == 1);
+    CHECK(ra_refill_allowed_slots(39, 312u) == 2);
+    /* Fast tick (57 ticks/slot measured): one refill per
+     * measured interval, no nominal-rate overrun. */
+    CHECK(ra_refill_allowed_slots(56, 57u * 16u) == 0);
+    CHECK(ra_refill_allowed_slots(57, 57u * 16u) == 1);
+    CHECK(ra_refill_allowed_slots(114, 57u * 16u) == 2);
+    /* Slow tick (12 ticks/slot): allowance follows. */
+    CHECK(ra_refill_allowed_slots(12, 12u * 16u) == 1);
+    CHECK(ra_refill_allowed_slots(120, 12u * 16u) == 10);
+    CHECK(ra_refill_allowed_slots(120, 0) == 0xffffffffu);
+
+    /* Sensor-voice LSAX mapping: 64 slots of 128 bytes.
+     * Slot starts map to their index, mid-slot readbacks
+     * floor to the entered slot, and anything outside the
+     * sample is rejected so the caller can fall back. */
+    CHECK(ra_sensor_slot_index(0x46000, 0x46000, 128, 64) == 0);
+    CHECK(ra_sensor_slot_index(0x46080, 0x46000, 128, 64) == 1);
+    CHECK(ra_sensor_slot_index(0x460ff, 0x46000, 128, 64) == 1);
+    CHECK(ra_sensor_slot_index(0x46000 + 63 * 128, 0x46000,
+                               128, 64) == 63);
+    CHECK(ra_sensor_slot_index(0x46000 + 64 * 128, 0x46000,
+                               128, 64) == -1);
+    CHECK(ra_sensor_slot_index(0x45fff, 0x46000, 128, 64) == -1);
+    CHECK(ra_sensor_slot_index(0x46000, 0x46000, 0, 64) == -1);
+    CHECK(ra_sensor_slot_index(0x46000, 0x46000, 128, 0) == -1);
+
+    /* Sensor wrap fold: polls stalled past the 64-slot
+     * sample end (end+repeat) wrap LSAX to a small index;
+     * an index below the previous one folds one whole
+     * sample into the base so the completed bound never
+     * regresses.  Normal advance, no movement, the re-key
+     * threshold crossing (the caller resets its index on
+     * re-key, so that path never looks like a wrap) and
+     * invalid readbacks fold nothing. */
+    CHECK(ra_sensor_wrap_fold(59, 2, 64) == 64);
+    CHECK(ra_sensor_wrap_fold(59, 0, 64) == 64);
+    CHECK(ra_sensor_wrap_fold(1, 0, 64) == 64);
+    CHECK(ra_sensor_wrap_fold(59, 59, 64) == 0);
+    CHECK(ra_sensor_wrap_fold(0, 0, 64) == 0);
+    CHECK(ra_sensor_wrap_fold(10, 20, 64) == 0);
+    CHECK(ra_sensor_wrap_fold(59, 60, 64) == 0);
+    CHECK(ra_sensor_wrap_fold(59, 63, 64) == 0);
+    CHECK(ra_sensor_wrap_fold(59, -1, 64) == 0);
+    CHECK(ra_sensor_wrap_fold(59, 2, 0) == 0);
+    CHECK(ra_sensor_wrap_fold(64, 2, 64) == 0);
+    CHECK(ra_sensor_wrap_fold(59, 64, 64) == 0);
+    /* Completed bound across a wrap, composed the way the
+     * caller composes it (base + fold + index): monotonic
+     * where the naive base + index regressed by 57. */
+    CHECK(100 + ra_sensor_wrap_fold(59, 2, 64) + 2 == 166);
+    CHECK(100 + ra_sensor_wrap_fold(59, 59, 64) + 59 == 159);
 
     /* TRIAL69 rate-invariant evidence. */
     {

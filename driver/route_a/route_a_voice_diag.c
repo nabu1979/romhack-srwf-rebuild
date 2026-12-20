@@ -1,5 +1,5 @@
 /* Route A voice stop + Circle fast-forward + diagnostics
- * (F Final / SLPS_019.24), sections 43-45.
+ * (sections 43-45; both games, addresses via RA_ADDR_*).
  *
  * Alpha-3 style behaviour: voices always play at natural
  * speed.  Holding Circle during a battle animation runs
@@ -95,13 +95,32 @@ extern int ra_cd_hw_is_our_slot(int slot);
 struct RaSkipPhase { uint32_t phase; };
 extern volatile struct RaSkipPhase ra_skip_state;
 
-#define CD_HEADER 0x8014fec8u
-#define CD_SLOTS 0x80154618u
+#ifndef RA_VOICE_HOST_TEST
+#include "route_a_addresses.h"
+#else
+/* Host test mocks the Final addresses. */
+#define RA_ADDR_CD_HEADER 0x8014fec8u
+#define RA_ADDR_CD_SLOTS 0x80154618u
+#define RA_ADDR_MANAGER_WORD 0x80154834u
+#define RA_ADDR_VM_OPERAND 0x80147900u
+#define RA_ADDR_VM_DEPTH 0x80147920u
+#define RA_ADDR_VM_STACK 0x8014fe80u
+#define RA_ADDR_PAD_BASE 0x80153b58u
+#define RA_ADDR_NATIVE_CD_CMD 0x8010872cu
+#define RA_ADDR_NATIVE_CMD13 0x80058254u
+#define RA_ADDR_NATIVE_CMD14 0x80058388u
+#define RA_ADDR_NATIVE_VM_STEP 0x8006ad74u
+#define RA_ADDR_NATIVE_TASK_UPDATE 0x8005dc28u
+#define RA_ADDR_MERGE_LO 0x80011ba0u
+#define RA_ADDR_MERGE_HI 0x80011c25u
+#endif
+#define CD_HEADER RA_ADDR_CD_HEADER
+#define CD_SLOTS RA_ADDR_CD_SLOTS
 #define CD_SLOT_BYTES 0x24u
-#define MANAGER_WORD 0x80154834u
-#define VM_OPERAND 0x80147900u
-#define VM_DEPTH 0x80147920u
-#define VM_STACK 0x8014fe80u
+#define MANAGER_WORD RA_ADDR_MANAGER_WORD
+#define VM_OPERAND RA_ADDR_VM_OPERAND
+#define VM_DEPTH RA_ADDR_VM_DEPTH
+#define VM_STACK RA_ADDR_VM_STACK
 #define D_TICKS 7u
 
 #define VD_BASE 256u
@@ -147,8 +166,9 @@ static void cd_cmd(uint32_t cmd)
 #ifdef RA_VOICE_HOST_TEST
     r = ra_voice_test_cd_cmd(cmd);
 #else
-    r = ((uint32_t (*)(uint32_t, uint32_t, uint32_t))0x8010872cu)
-        (cmd, 0, 0);
+    if (!RA_ADDR_NATIVE_CD_CMD) return; /* F: sender unidentified */
+    r = ((uint32_t (*)(uint32_t, uint32_t, uint32_t))
+         RA_ADDR_NATIVE_CD_CMD)(cmd, 0, 0);
 #endif
     wr8(CD_HEADER + 0x31u, (uint8_t)r);
 }
@@ -262,14 +282,17 @@ static void trace_fill(uint32_t *e, unsigned kind, uint32_t index,
  * Slot classes: 1 = requested during the animation,
  * 2 = requested after the merge point (post-animation),
  * 0 = anything else. */
-#define PAD_PRESSED 0x80153b5au
-#define PAD_HELD 0x80153b5cu
-#define PAD_PRESSED2 0x80153b6au
-#define PAD_HELD2 0x80153b6cu
+#define PAD_PRESSED (RA_ADDR_PAD_BASE + 2u)
+#define PAD_HELD (RA_ADDR_PAD_BASE + 4u)
+#define PAD_PRESSED2 (RA_ADDR_PAD_BASE + 18u)
+#define PAD_HELD2 (RA_ADDR_PAD_BASE + 20u)
 #define CIRCLE_BIT 0x0020u
 #define CROSS_BIT 0x0040u
-#define MERGE_LO 0x80011ba0u
-#define MERGE_HI 0x80011c25u
+/* Merge-point operand range (RA_ADDR_MERGE_*): Final
+ * 0x80011ba0..0x80011c25; F is the same script range shifted
+ * -0x3b, like the gate/commit operands. */
+#define MERGE_LO RA_ADDR_MERGE_LO
+#define MERGE_HI RA_ADDR_MERGE_HI
 
 static int battle_active;
 static int ff_latch;
@@ -449,7 +472,7 @@ static int ff_held(void)
 void ra_ff_task_update(void)
 {
     unsigned extra;
-    call_native(0x8005dc28u);
+    call_native(RA_ADDR_NATIVE_TASK_UPDATE);
     if (!x_latch && x_held()) {
         x_latch = 1;
         route_a_diag[VD_FF + 10]++;
@@ -462,7 +485,7 @@ void ra_ff_task_update(void)
         if (!ff_held() || (!x_latch && operand_is_post()))
             break;
         if (x_latch && post_animation) route_a_diag[495]++;
-        call_native(0x8005dc28u);
+        call_native(RA_ADDR_NATIVE_TASK_UPDATE);
         route_a_diag[VD_FF + 8]++;
     }
 }
@@ -471,7 +494,7 @@ void ra_ff_vm_step(void)
     unsigned extra;
     frame_counter++;
     route_a_diag[VD_FF + 6] = frame_counter;
-    call_native(0x8006ad74u);
+    call_native(RA_ADDR_NATIVE_VM_STEP);
     if (!x_latch && x_held()) {
         x_latch = 1;
         route_a_diag[VD_FF + 10]++;
@@ -499,7 +522,7 @@ void ra_ff_vm_step(void)
         if (!battle_active || commit_seen ||
             (!x_latch && (post_animation || operand_is_post())))
             break;
-        call_native(0x8006ad74u);
+        call_native(RA_ADDR_NATIVE_VM_STEP);
         route_a_diag[VD_FF + 1]++;
     }
     voice_state_diag();
@@ -533,7 +556,7 @@ uint32_t ra_voice_cmd13(void)
     }
     if (battle_active && ff_latch)
         route_a_diag[VD_BASE + 22] += stop_voices(0, 16);
-    result = call_native(0x80058254u);
+    result = call_native(RA_ADDR_NATIVE_CMD13);
     for (i = 0; i < 8; i++) {
         if (slot_word(i, 4) == 2u && slot_word(i, 0) == 0x83u &&
             slot_word(i, 0x10u) == ((word >> 8) & 0xffffu) &&
@@ -576,7 +599,7 @@ uint32_t ra_voice_cmd14(void)
     e = trace_next();
     trace_fill(e, 14, 0, 0);
     {
-        uint32_t result = call_native(0x80058388u);
+        uint32_t result = call_native(RA_ADDR_NATIVE_CMD14);
         unsigned i;
         for (i = 0; i < 8; i++)
             if (slot_word(i, 0) == 0x80u)
