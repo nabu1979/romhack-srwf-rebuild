@@ -112,8 +112,13 @@ def _f_addr():
         manager_mono_byte=c["manager_mono_byte"],
         driver_mono_flag=c["driver_mono_flag"],
         soundtest_selection=c["soundtest_selection"],
-        # pad_held/pad_edge are base+4/base+2, as in Final.
-        pad_base=c["pad_held"] - 4,
+        # manifest pad_held/pad_edge are the battle pad words
+        # (base+20/base+18); the prologue pad words are
+        # base+4/base+2, as in Final.  Verified at runtime
+        # 2026-12-20: base+20 from the old derivation read a
+        # constant table (0xfffb), latching circle/cross FF
+        # in every F battle.
+        pad_base=c["pad_held"] - 20,
         cd_header=c["cd_queue_header"],
         cd_slots=c["cd_queue_slots"],
         file_name_table=c["file_name_table"],

@@ -86,6 +86,19 @@ class TargetsTest(unittest.TestCase):
             route_a_targets.TARGETS["final"]["addr"]["config_flags"],
             route_a_targets.TARGETS["f"]["addr"]["config_flags"])
 
+    def test_pad_base_layout(self):
+        # pad_base+4/+2 = prologue pad held/edge,
+        # pad_base+20/+18 = battle pad held/edge, both games.
+        # (F once derived base from the battle word, reading a
+        # constant table as circle/cross held.)
+        for name, idx in (("final", 0), ("f", 1)):
+            base = route_a_targets.TARGETS[name]["addr"]["pad_base"]
+            fc = route_a_targets.FEATURE_CONSTANTS
+            self.assertEqual(base + 4, fc["PROLOGUE_PAD_HELD"][idx], name)
+            self.assertEqual(base + 2, fc["PROLOGUE_PAD_EDGE"][idx], name)
+            self.assertEqual(base + 20, fc["PAD_HELD"][idx], name)
+            self.assertEqual(base + 18, fc["PAD_EDGE"][idx], name)
+
     def test_address_defines_cover_resident(self):
         for name in ("final", "f"):
             defines = "\n".join(route_a_targets.address_defines(name))
