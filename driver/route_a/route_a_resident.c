@@ -458,6 +458,32 @@ static int resync_pending;
  * the stream re-syncs on that late hit instead of staying in
  * fallback for the rest of the track. */
 static int irq_late;
+/* Sensor voice (see ra_sensor_slot_index): a third reserved
+ * voice plays a silent 64-slot sample (8 blocks/slot at
+ * pitch/64) keyed on with the pair; its LSAX readback is
+ * the completed-slot bound refill must not pass, replacing
+ * the tick guard whenever the sensor is alive.  The tick
+ * guard stays as fallback for allocation failure, a pitch
+ * not divisible by 64, or LSAX never advancing (watchdog).
+ * diag[507]=sensor completed slots this key-on,
+ * [508]=sensor deferrals, [509]=re-keys | dead<<16,
+ * [510]=sensor SPU address, [511]=index | voice<<8 |
+ * active<<16 | dead<<17. */
+#define RA_SENSOR_SLOTS 64u
+#define RA_SENSOR_BLOCKS_PER_SLOT 8u
+#define RA_SENSOR_BYTES \
+    (RA_SENSOR_SLOTS * RA_SENSOR_BLOCKS_PER_SLOT * 16u)
+#define RA_SENSOR_SLOT_BYTES (RA_SENSOR_BLOCKS_PER_SLOT * 16u)
+#define RA_SENSOR_REKEY_AT 60u
+static unsigned sensor_voice = 0xffu; /* until latched */
+static uint32_t sensor_addr; /* 0 = not allocated */
+static uint32_t sensor_base;
+static unsigned sensor_index;
+static uint32_t sensor_completed;
+static uint16_t sensor_pitch;
+static int sensor_active;
+static int sensor_dead;
+static uint32_t sensor_last_change_hits;
 static uint32_t saved_irqa;
 static int irqa_saved;
 static volatile int busy;
@@ -584,6 +610,14 @@ static uint32_t voice_mask(void)
     return (1u << voices[0]) | (1u << voices[1]);
 }
 
+/* Pair plus sensor: the set native code must not allocate,
+ * steal, key off or pitch-modulate. */
+static uint32_t reserved_mask(void)
+{
+    return voice_mask() |
+           (sensor_voice < 24u ? (1u << sensor_voice) : 0u);
+}
+
 static int valid_owner(int owner)
 {
     return owner >= 0 && owner < 5 &&
@@ -606,12 +640,23 @@ static void assert_reservation(void)
             voices[0] = count - 2u;
             voices[1] = count - 1u;
         }
+        /* Sensor takes the next voice below the pair (21 for
+         * the usual 22/23), the one native allocation reaches
+         * last. */
+        sensor_voice = voices[0] > 0u ? voices[0] - 1u
+                                      : voices[1] + 1u;
+        if (sensor_voice >= count ||
+            sensor_voice == voices[0] ||
+            sensor_voice == voices[1])
+            sensor_voice = count >= 3u ? count - 3u : 0xffu;
         voices_latched = 1;
         route_a_diag[D_VOICES] = voices[0] | (voices[1] << 8);
     }
-    *(volatile uint32_t *)RESERVED_MASK |= voice_mask();
-    for (i = 0; i < 2; i++) {
-        uint8_t *rec = (uint8_t *)(VOICE_RECORDS + voices[i] * 54u);
+    *(volatile uint32_t *)RESERVED_MASK |= reserved_mask();
+    for (i = 0; i < 3; i++) {
+        unsigned v = i < 2u ? voices[i] : sensor_voice;
+        if (v >= 24u) continue;
+        uint8_t *rec = (uint8_t *)(VOICE_RECORDS + v * 54u);
         rec[29] = 1;                    /* state: in use, not noise */
         wr16((uint32_t)rec + 6u, 0x7fffu); /* envelope field nonzero */
         wr16((uint32_t)rec + 16u, 0xffffu); /* owner/vab/program/key */
@@ -632,9 +677,9 @@ static void clear_shadow_bits(void)
     if (!voices_latched) return;
     for (i = 0; i < 4; i++) {
         wr16(shadows[i],
-             (uint16_t)(rd16(shadows[i]) & ~(uint16_t)voice_mask()));
+             (uint16_t)(rd16(shadows[i]) & ~(uint16_t)reserved_mask()));
         *(volatile uint8_t *)(shadows[i] + 2u) &=
-            (uint8_t)~(voice_mask() >> 16);
+            (uint8_t)~(reserved_mask() >> 16);
     }
 }
 
@@ -646,7 +691,7 @@ void ra_flush_fix_impl(void)
     if (!initialized) return;
     assert_reservation();
     clear_shadow_bits();
-    if (voices_latched) ra_spu_clear_masks(&spu, voice_mask());
+    if (voices_latched) ra_spu_clear_masks(&spu, reserved_mask());
     route_a_diag[D_FLUSH_FIXES]++;
 }
 
@@ -733,7 +778,7 @@ static void io_key_on(void *ctx, uint16_t pitch)
     (void)ctx;
     assert_reservation();
     clear_shadow_bits();
-    ra_spu_clear_masks(&spu, voice_mask());
+    ra_spu_clear_masks(&spu, reserved_mask());
     ra_spu_voice_setup(&spu, voices[0], ring_addr, pitch,
                        scaled(player_vol, master_l), 0);
     ra_spu_voice_setup(&spu, voices[1],
@@ -770,8 +815,33 @@ static void io_key_on(void *ctx, uint16_t pitch)
                          : 19u * 16u);
     route_a_diag[503] = desync.interval_x16 >> 4;
     route_a_diag[D_IRQ_PENDING] = 0;
+    /* Sensor voice: same key-on instant as the pair, pitch
+     * scaled so one sensor slot (8 blocks) lasts exactly one
+     * ring slot (512 blocks at track pitch).  Requires the
+     * pitch to divide by 64 (every catalog track is 0x1000,
+     * sensor pitch 0x40); otherwise the tick guard remains
+     * in charge.  Volume zero; LSAX is set by voice_setup
+     * and then only read back. */
+    sensor_active = 0;
+    sensor_dead = 0;
+    sensor_base = 0;
+    sensor_index = 0;
+    sensor_completed = 0;
+    sensor_last_change_hits = 0;
+    if (sensor_addr && sensor_voice < 24u && pitch &&
+        (pitch % 64u) == 0u) {
+        sensor_pitch = (uint16_t)(pitch / 64u);
+        ra_spu_voice_setup(&spu, sensor_voice, sensor_addr,
+                           sensor_pitch, 0, 0);
+        sensor_active = 1;
+    }
+    route_a_diag[507] = 0;
+    route_a_diag[510] = sensor_addr;
+    route_a_diag[511] = (sensor_voice << 8) |
+                        (sensor_active ? (1u << 16) : 0u);
     irq_arm_next();
-    ra_spu_key_on(&spu, voice_mask());
+    ra_spu_key_on(&spu, sensor_active ? reserved_mask()
+                                      : voice_mask());
 }
 
 static void io_key_off(void *ctx)
@@ -784,7 +854,10 @@ static void io_key_off(void *ctx)
      * pause/stop regardless of ADSR2. */
     ra_spu_voice_volume(&spu, voices[0], 0, 0);
     ra_spu_voice_volume(&spu, voices[1], 0, 0);
-    ra_spu_key_off(&spu, voice_mask());
+    if (sensor_voice < 24u)
+        ra_spu_voice_volume(&spu, sensor_voice, 0, 0);
+    sensor_active = 0;
+    ra_spu_key_off(&spu, reserved_mask());
 }
 
 static void io_set_volume(void *ctx, uint16_t left, uint16_t right)
@@ -861,6 +934,12 @@ static void stop_stream(void)
  * diag[94] counts releases. */
 static void free_ring(void)
 {
+    if (sensor_addr) {
+        ra_native_spu_free((int)sensor_addr);
+        sensor_addr = 0;
+        sensor_active = 0;
+        route_a_diag[510] = 0;
+    }
     if (!ring_addr) return;
     ra_native_spu_free((int)ring_addr);
     ring_addr = 0;
@@ -905,6 +984,52 @@ static int ensure_ring(void)
     return 0;
 }
 
+/* Allocate and write the silent sensor sample.  Failure is
+ * not fatal: the tick guard remains as fallback.  Freed
+ * together with the ring (free_ring) so the native VAB
+ * heap sees the same lifetime as the ring. */
+static int ensure_sensor(void)
+{
+    static uint8_t buf[1024];
+    int addr;
+    uint32_t block;
+    if (sensor_addr) return 0;
+    addr = ra_native_spu_malloc((int)RA_SENSOR_BYTES);
+    if (addr < 0x1010 || (addr & 15) ||
+        (uint32_t)addr + RA_SENSOR_BYTES > 512u * 1024u)
+        return -1;
+    for (block = 0;
+         block < RA_SENSOR_SLOTS * RA_SENSOR_BLOCKS_PER_SLOT;
+         block += sizeof buf / 16u) {
+        uint32_t i;
+        for (i = 0; i < sizeof buf; i++) buf[i] = 0;
+        for (i = 0; i < sizeof buf / 16u; i++) {
+            uint32_t b = block + i;
+            /* Loop-start at each slot boundary so LSAX
+             * tracks the entered slot; end+repeat on the
+             * last block as a safety net (the caller
+             * re-keys at slot 60, before the end). */
+            buf[i * 16u + 1u] =
+                (uint8_t)(((b % RA_SENSOR_BLOCKS_PER_SLOT) == 0
+                               ? 4u
+                               : 0u) |
+                          (b == RA_SENSOR_SLOTS *
+                                        RA_SENSOR_BLOCKS_PER_SLOT -
+                                    1u
+                               ? 3u
+                               : 0u));
+        }
+        if (ra_spu_write(&spu, (uint32_t)addr + block * 16u,
+                         buf, sizeof buf, 1) != 0) {
+            ra_native_spu_free(addr);
+            return -1;
+        }
+    }
+    sensor_addr = (uint32_t)addr;
+    route_a_diag[510] = sensor_addr;
+    return 0;
+}
+
 static void read_master_volume(void)
 {
     uint16_t vol_l = rd16(CONTROL + 0x144u);
@@ -927,6 +1052,7 @@ static int start_cached(int idx, int owner, uint32_t loaded_blocks)
     track.pitch = cfg->pitch;
     assert_reservation();
     if (!voices_latched || ensure_ring() != 0) return -1;
+    (void)ensure_sensor(); /* fallback: tick guard */
     read_master_volume();
     if (player.playing) stop_stream();
     prefill_wait = 1;
@@ -1341,14 +1467,23 @@ extern void ra_voice_diag_poll(void);
  * reached the title through the options screen, whose exit
  * lands on the title menu where the demo timer does not run
  * (original behaviour), so no SS demo path existed.  Read
- * the SYS file once at the title, through the native load /
- * expand handlers the script uses on options entry, so the
- * saved selection applies from the PRESS START screen and
- * the demo included -- the stereo/mono scope, moved to the
+ * the SYS file once at the title, through the native load
+ * handler the script uses on options entry, so the saved
+ * selection applies from the PRESS START screen and the
+ * demo included -- the stereo/mono scope, moved to the
  * first title BGM.  No SYS (or a corrupt one) leaves the
- * boot PS default untouched: expand runs only on a verified
- * load.  diag[242] attempts, [243] load rc, [244] expand
- * rc, [245] state byte before | after<<8, [246] flags word
+ * boot PS default untouched.
+ *
+ * Only the saved sound bit (config flags bit4) is applied,
+ * read straight from the load buffer.  The native expand
+ * handler copies the whole SYS payload (config struct, unit
+ * and pilot tables, scenario state) into the game state;
+ * running it at the title made "start" enter the saved
+ * deployment-selection screen instead of protagonist setup
+ * (F, 2026-12-20).  Options entry still runs the native
+ * load/expand as before.  diag[242] attempts, [243] load
+ * rc, [244] applied marker (0x6004) or reject reason,
+ * [245] state byte before | after<<8, [246] flags word
  * after. */
 static int boot_sys_done;
 static void maybe_boot_sys_load(void)
@@ -1387,13 +1522,27 @@ static void maybe_boot_sys_load(void)
         route_a_diag[243] |= (uint32_t)rc << 16;
     }
     if (rc == 0x6006) {
-        /* Expand rejects a zero operand byte when the SYS
-         * marker at buffer+0x2028 is 0xfe (measured rc
-         * 0x5002 with the bu00 operand); in script flow the
-         * operand has advanced by then.  Present a nonzero
-         * byte for the expand call only. */
-        *(volatile uint8_t *)(state_ptr + 1u) = 0x01u;
-        route_a_diag[244] = (uint32_t)ra_native_sys_expand();
+        /* Verified load: buffer 0x801c0000 holds the SYS
+         * file.  Apply the expand handler's marker rule
+         * (marker > 0xfe rejects) without expanding, then
+         * mirror only flags bit4 into the live config word
+         * and the manager mono byte (1 = SS selection);
+         * sync_source_toggle picks the flip up from there,
+         * including the title BGM re-request. */
+        uint8_t marker = rd8(0x801c0000u +
+                             RA_ADDR_SYS_MARKER_OFF);
+        if (marker > 0xfeu) {
+            route_a_diag[244] = 0x5002u;
+        } else {
+            uint32_t saved = rd32(0x801c0000u +
+                                  RA_ADDR_SYS_FLAGS_OFF);
+            uint32_t flags = rd32(CONFIG_FLAGS);
+            flags = (flags & ~0x10u) | (saved & 0x10u);
+            *(volatile uint32_t *)CONFIG_FLAGS = flags;
+            *(volatile uint8_t *)MANAGER_MONO_BYTE =
+                (saved & 0x10u) ? 0u : 1u;
+            route_a_diag[244] = 0x6004u;
+        }
     }
     *(volatile uint8_t *)(state_ptr + 1u) = state_byte;
     busy = 0;
@@ -1846,6 +1995,7 @@ void ra_play_impl(int owner, int mode, int loops)
             ring_addr = (uint32_t)addr;
             route_a_diag[D_RING_ADDR] = ring_addr;
         }
+        (void)ensure_sensor(); /* fallback: tick guard */
         if (vol_l <= 127u) master_l = vol_l;
         if (vol_r <= 127u) master_r = vol_r;
         route_a_diag[D_MASTER_VOL] = master_l | (master_r << 8);
@@ -2342,6 +2492,65 @@ static void service_refill(int from_tick)
     refill_active = 0;
 }
 
+/* Poll the sensor LSAX and refresh the completed-slot
+ * bound.  Re-keys the sensor before its sample ends,
+ * folding the entered index into the base; the re-key poll
+ * delay only makes the bound lag the playhead.  If polls
+ * stall past the sample end instead, LSAX wraps
+ * (end+repeat) and one sample is folded into the base so
+ * the bound never regresses.  Watchdog:
+ * if the index never advances while IRQ hits keep arriving
+ * (LSAX latch semantics, stolen voice), declare the sensor
+ * dead and let the tick guard take over rather than
+ * freezing refill.  A healthy sensor advances every slot,
+ * and extra-hit bursts advance hits at most a few slots
+ * ahead of the index, so the 16-hit window cannot
+ * false-fire on the doubling pattern itself. */
+static void sensor_poll(void)
+{
+    int idx;
+    if (!sensor_active || sensor_dead) return;
+    idx = ra_sensor_slot_index(ra_spu_repeat_addr(&spu,
+                                                  sensor_voice),
+                               sensor_addr,
+                               RA_SENSOR_SLOT_BYTES,
+                               RA_SENSOR_SLOTS);
+    if (idx >= 0 && (unsigned)idx != sensor_index) {
+        unsigned fold;
+        sensor_last_change_hits = irq_hits_track;
+        /* Wrap (see ra_sensor_wrap_fold): polls stalled past
+         * the sample end (end+repeat) while the re-key at
+         * slot 60 was still pending, so LSAX wrapped to a
+         * small index.  Fold one sample into the base first;
+         * without it the bound regresses by up to 64 slots
+         * and refill stalls behind it.  A wrapped index is
+         * always below the re-key threshold, so the re-key
+         * branch below is unaffected. */
+        fold = ra_sensor_wrap_fold(sensor_index, idx,
+                                   RA_SENSOR_SLOTS);
+        if (fold) sensor_base += fold;
+        if ((unsigned)idx >= RA_SENSOR_REKEY_AT) {
+            sensor_base += (unsigned)idx;
+            sensor_index = 0;
+            ra_spu_voice_setup(&spu, sensor_voice, sensor_addr,
+                               sensor_pitch, 0, 0);
+            ra_spu_key_on(&spu, 1u << sensor_voice);
+            route_a_diag[509]++;
+        } else {
+            sensor_index = (unsigned)idx;
+        }
+    }
+    sensor_completed = sensor_base + sensor_index;
+    route_a_diag[507] = sensor_completed;
+    route_a_diag[511] = sensor_index | (sensor_voice << 8) |
+                        (1u << 16);
+    if (irq_hits_track > sensor_last_change_hits + 16u) {
+        sensor_dead = 1;
+        route_a_diag[509] |= 1u << 16;
+        route_a_diag[511] |= 1u << 17;
+    }
+}
+
 static void service_refill_inner(int from_tick)
 {
     if (resync_pending && from_tick == 1 && player.playing &&
@@ -2369,10 +2578,15 @@ static void service_refill_inner(int from_tick)
      * while playing are the native vibrato/volume mechanism
      * itself; ADSR is deliberately not rewritten (envelope
      * counter perturbation). */
-    ra_spu_clear_masks(&spu, voice_mask());
+    ra_spu_clear_masks(&spu, reserved_mask());
     ra_spu_voice_pitch(&spu, voices[0], player.track.pitch);
     ra_spu_voice_pitch(&spu, voices[1], player.track.pitch);
+    if (sensor_active) {
+        ra_spu_voice_pitch(&spu, sensor_voice, sensor_pitch);
+        ra_spu_voice_volume(&spu, sensor_voice, 0, 0);
+    }
     apply_volume();
+    sensor_poll();
     {
         uint16_t vol_l = rd16(CONTROL + 0x144u);
         uint16_t vol_r = rd16(CONTROL + 0x146u);
@@ -2560,26 +2774,44 @@ static void service_refill_inner(int from_tick)
         }
         while (pending_refills > 0) {
             int rc;
-            /* Refill-ahead guard (see ra_refill_allowed_slots):
+            /* Sensor bound (see ra_sensor_slot_index): refill
+             * never passes the slots the sensor voice has
+             * completed, so an extra IRQ hit -- whatever
+             * voice read through the armed address, whatever
+             * the tick rate -- cannot make refill overwrite
+             * the playing slot.  diag[508] counts deferrals.
+             * Applies in watchdog fallback too: tick-driven
+             * pending is exactly what raced ahead there. */
+            if (sensor_active && !sensor_dead &&
+                refilled_slots >= sensor_completed) {
+                route_a_diag[508]++;
+                break;
+            }
+            /* Refill-ahead guard (see ra_refill_allowed_slots),
+             * fallback when the sensor is unavailable/dead:
              * extra IRQ hits must not let refill lap the
              * playhead and overwrite the playing slot with
              * source one ring lap ahead (F No.3 doubling).
              * diag[506] counts deferrals.  The watchdog
              * fallback is exempt: its pending count already
              * comes from the tick estimate itself. */
-            if (!irq_dead &&
+            if ((!sensor_active || sensor_dead) && !irq_dead &&
                 refilled_slots >= ra_refill_allowed_slots(
                                       tick_sched.ticks,
                                       /* Cap the interval at nominal:
                                        * a long measured interval can
-                                       * also mean hits were missed
-                                       * (F options/sound-test adopt
-                                       * 57 ticks/slot), and using it
-                                       * verbatim would block legit
-                                       * refill until pending laps
-                                       * the ring.  A genuinely fast
-                                       * tick then gets a looser
-                                       * guard, never a tighter one. */
+                                       * also mean hits were missed,
+                                       * and using it verbatim would
+                                       * block legit refill until
+                                       * pending laps the ring.  A
+                                       * genuinely fast tick then
+                                       * gets a looser guard, never a
+                                       * tighter one.  (The estimate
+                                       * is still contaminated by
+                                       * extra hits shortening it --
+                                       * 16 vs 19.5 nominal measured
+                                       * in F options -- which is why
+                                       * this is only the fallback.) */
                                       desync.interval_x16 >
                                               (player.track.pitch
                                                    ? (312u * 4096u) /

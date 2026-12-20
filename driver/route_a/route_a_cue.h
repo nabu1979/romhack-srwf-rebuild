@@ -271,6 +271,61 @@ unsigned ra_resync_advance_slots(uint32_t gap_ticks,
 uint32_t ra_refill_allowed_slots(uint32_t ticks,
                                  uint32_t interval_x16);
 
+/* Sensor-voice playhead bound.  The tick guard above is only
+ * as good as its interval estimate, and that estimate is
+ * measured from the very hits it is meant to police: extra
+ * hits shorten the measured interval (F options/sound-test
+ * estimate settled at 16 ticks/slot against 19.5 nominal),
+ * which raises the allowance by the same factor, and a
+ * slower tick supply in another environment lowers the
+ * measured interval further -- the guard then never binds
+ * and the doubling returns.  No tick-derived bound can
+ * separate "tick runs slow" from "hits are extra".
+ *
+ * Instead a third, muted voice plays a silent sample whose
+ * blocks carry loop-start flags at slot boundaries, at
+ * pitch = track pitch / 64 with 8 blocks per slot, keyed on
+ * together with the streaming pair.  Hardware copies the
+ * current block address into LSAX at each loop-start flag,
+ * so LSAX readback names the slot the sensor -- and, at the
+ * same pitch ratio, the playhead -- has entered.  Refill is
+ * capped at base + that index: completed slots by
+ * construction, independent of tick rate, hit cadence and
+ * which other voice read through the armed IRQ address.
+ * The sample is 64 slots; the caller re-keys the sensor
+ * before its end and folds the index into base, so the
+ * bound only ever lags the playhead by the re-key poll
+ * delay (safe direction in an 8-slot ring).
+ *
+ * ra_sensor_slot_index maps an LSAX readback to a slot
+ * index in [0, slots), or -1 when the readback is outside
+ * the sensor sample (latch semantics differ, allocation
+ * moved, voice stolen): the caller then keeps its last
+ * index and the watchdog falls back to the tick guard.
+ * Pure, host-tested. */
+int ra_sensor_slot_index(uint32_t lsax, uint32_t sensor_addr,
+                         uint32_t slot_bytes, uint32_t slots);
+
+/* Sensor sample wrap fold.  The caller re-keys at slot 60,
+ * but that relies on polls keeping up: if every poll context
+ * stalls for at least the remaining slots (about 1.3 s from
+ * slot 60, e.g. card access), the sensor reaches the sample
+ * end, whose last block is end+repeat, and LSAX wraps to a
+ * small index.  Read naively, the completed bound then
+ * regresses by up to the full sample length and refill
+ * stalls behind it (underrun direction) until the sensor
+ * climbs back.  An index smaller than the previous index is
+ * a wrap: the caller folds one whole sample (slots) into
+ * its base, so the bound stays monotonic.  A stall spanning
+ * a whole sample or more is indistinguishable from no wrap
+ * in LSAX alone and stays undetected.  The re-key path is
+ * not a wrap: it resets the caller's stored index to 0
+ * itself, so the next readback is never below it.  Returns
+ * the number of slots to fold into the base (slots on a
+ * wrap, else 0).  Pure, host-tested. */
+unsigned ra_sensor_wrap_fold(unsigned prev_index, int idx,
+                             uint32_t slots);
+
 /* Unidentified-Play watch (TRIAL10 switch diagnosis).  A track
  * change away from a playing stream can reach Play before the
  * new SEQ has landed in the buffer (buffer invalid or still the

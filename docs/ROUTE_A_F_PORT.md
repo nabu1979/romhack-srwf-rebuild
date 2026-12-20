@@ -488,7 +488,6 @@ diagのSS_ENABLED=1・EFFECTIVE_SS=1を確認した。プロローグ→主人�
 
 ### 未確認（残り検証続き時点）
 
-- 回避カーソル状態で□スキップが発動しないことが仕様かどうか。
 - 戦闘専用曲へ切り替わる場面でのSS再生（今回の戦闘はマップ曲継続）。
 - 会話→マップ遷移で曲冒頭が原作と一致するかの直接比較
   （無音窓とrepeat相関による間接確認まで）。
@@ -624,3 +623,344 @@ CD Read/Seek Maximum、Preload ON）、専用Wine prefix・新規run
 - 余分なIRQ hitの発生源の特定。
 - TRIAL06での戦闘・会話→マップ、タイトル往復、
   他曲長時間（No.1・反復選曲の範囲では異常なし）。
+
+## 残り検証続き3（2026-12-20）回避カーソルで□が発動しない件の判定
+
+判定は仕様（不具合ではない）。修正は入れていない。
+
+- 反撃プロンプトのメニューは kind 11、項目は
+  0=反撃開始／1=武器／2=回避／3=防御。
+  `RA_FEAT_ENEMY_MENU`（F `0x8014a3d3`、完結編
+  `0x801544eb`）は kind で引く選択位置配列の
+  kind 11 の要素であり、カーソル位置そのものである。
+  TRIAL04実機（DuckStation、RAM 16MB、CD Maximum、
+  Preload ON、専用prefix）で、回避へカーソルを
+  置いた状態は kind=11・menu=2・operand
+  `0x80011a4e`・depth 6 を実測した。この状態で
+  □を押しても発動しないのは前節の観測通りである。
+- □受付は pad edge の □ を ○ へ置換して原入力
+  処理を1回呼ぶ方式であり、○の意味はカーソル項目
+  ごとに違う。反撃開始（menu=0）では戦闘開始、
+  武器／回避／防御（menu≠0）ではその項目の選択に
+  なる。menu≠0 で受け付けると□が選択操作になり、
+  戦闘開始にはならず、pendingも次のプロンプトで
+  破棄される。`menu==0` 要求は「□＝反撃開始の
+  スキップ版」に限定するための条件であり、旧F実装
+  （`driver/skip/f_skip_probe.c`）・完結編実装とも
+  同じ条件・同じhost test（別項目では受付しない）
+  を持つ。F移植で生じた差ではない。
+- 回避／防御は、○で選択するとカーソルが反撃開始
+  （menu=0）へ戻り、命中率表示も更新される
+  （実測：回避選択で敵命中率100%→71%、自軍は
+  `---%`、分類byte `0x801453ed`=253）。その状態で
+  □を押すとスキップが成立する。TRIAL04で回避
+  選択後に□を押し、アニメーションへ遷移せず
+  マップ表示を経て次の反撃プロンプトへ進んだ
+  （ボスボロットHP 2730→2093、diag accepted=1、
+  bypassed=1、commits=1、display phase=7、
+  fault=0、prepared=1、mask=1、CD_ERRORS=0）。
+  表示側も回避（253）／防御（252）／反撃不能
+  （251）の結果flag正規化を持ち、旧Fでも防御・
+  回避MISSの選択後□が確認済みである
+  （[F_BATTLE_SKIP.md](F_BATTLE_SKIP.md)）。
+- host test `test_route_a_features` 合格
+  （menu≠0 の拒否を含む）。
+
+未確認：完結編実機で回避カーソル位置のmenu値
+そのものは今回測っていない（コード・定数・
+host testは両作同一条件であることまで）。
+武器項目（menu=1）で□が無効であることも
+同じ条件から従うが、実機では未確認。
+
+## 残り検証続き4（2026-12-20）カード／SYS問題の切り分けと修正
+
+検証はDuckStation（RAM 16MB、CD Read/Seek Maximum、
+Preload ON、専用Wine prefix・新規runディレクトリ）。
+対象媒体はTRIAL06と、修正を入れて組み直した
+TRIAL07（bin 740,821,200byte、SHA-256
+`89950091bd14c17a34d73561e97464ea2735d8f1f1fc70814938d61726621306`、
+CHD 486,079,765byte、SHA-256
+`f395973f19e4480ad8c8575d112dcecf2ce0091384dd1ac1fb29b8f629bcbfae`、
+diag `0x80211f48`、chdman verify成功。Drive未配置、
+push未実施）。
+
+### 「スタート」で出撃ユニット選択へ入る差異
+
+原因はタイトルでのSYS展開だった。SYS読込み
+ハンドラ（F `0x8006a728`）はoperand低ニブル0で
+SYSファイル（0x3e80byte）を `0x801c0000` へ読み
+checksumを検証する。展開ハンドラ（F `0x8006ab10`）
+はその全域をゲーム状態へ写す：設定構造体
+（buffer+0x208、0x10cbyte）、部隊・パイロット表
+（+0x5f8／+0xa98／+0x1098）、進行状態
+（+0x1f98、0x80byteを `0x80147678` へ）等である。
+タイトルで展開すると保存済み進行状態が残り、
+「スタート」が主人公設定ではなく出撃ユニット
+選択へ入る。原作F＋同じカードでは、直接
+「スタート」でも、オプション入場→退出→
+「スタート」でも、プロローグ→主人公設定へ進む
+ことを確認した（オプションのサウンド表示は
+ステレオ）。
+
+修正：タイトルでは展開せず、検証済み読込み
+bufferから保存音源bit（設定フラグbit4、Fは
+buffer+0x21c、完結編は+0x202c。markerは
++0x218／+0x2028で、0xffは展開ハンドラと同じく
+弾く）だけを実設定フラグ語とマネージャbyteへ
+反映する。オプション入場時の原作読込み・展開は
+従来通りである。完結編も同じ経路に変わるため、
+タイトル時点で反映されるのは音源選択だけに
+なる（他の保存設定はオプション経由が原作通り）。
+
+TRIAL07検証：
+
+- SS保存カード（DAT＋SYS）：タイトルSS再生
+  （SS_ENABLED=1、TARGET_PLAYS=4、設定フラグ
+  0x1c1、UNDERRUNS=0、CD_ERRORS=0）、
+  「スタート」→プロローグ→主人公設定→○決定・
+  確認→会話まで進行。カードは実行前後で不変。
+- SS保存SYSのみカード（下記修正版）：同上
+  （TARGET_PLAYS=4、load rc 0x6006）。
+- PS保存SYSのみカード（SYS設定bit4を立て
+  checksumを直したもの）：PS再生
+  （TARGET_PLAYS=0、NATIVE_PLAYS=6、設定フラグ
+  0x1d1）、主人公設定へ進行。従来の「PSカード」
+  はFのSYS設定位置（+0x21c）ではなく完結編位置
+  （+0x202c）のbitを反転していたため、Fでは
+  SSのままだった。
+- オプション往復（SS保存カード）：表示SS、
+  退出後「スタート」→プロローグ→主人公設定。
+  TARGET_PLAYS=6、UNDERRUNS=0、CD_ERRORS=0。
+- host test：`test_route_a_targets`（SYS配置
+  offsetの検査を追加）10件合格、
+  `test_route_a_poc` 合格。
+
+### SYSのみカードで読込みが失敗した件
+
+ゲーム側の不具合ではなく、検証カードの作りが
+原因だった。DATのdirectory frameをfree化／改名
+した際にframe末尾のXOR checksumを直しておらず、
+カードopenが失敗してload rc 0x5002になっていた。
+checksumを直したSYSのみカードでは、TRIAL06でも
+TRIAL07でもload rc 0x6006でSSが反映される
+（TRIAL06では展開も走るため出撃選択へ入る。
+DATの有無はSYS読込みに影響しない）。
+
+### 出撃ユニット選択で○が効かない件
+
+その画面は上記タイトル展開でのみ到達していた
+保存状態の画面であり、修正後は「スタート」から
+入らない。原作で同等場面へ到達できるか試したが、
+手元のカードでは到達できなかった：DATは完結編
+用で、F用に改名してもロード一覧は空（○無効は
+空スロットの挙動）、コンティニューは「マップ上で
+一度もセーブしていないのでコンティニュー
+できません」と表示される。正規のインターミッ
+ション／出撃選択で○が効くかどうかは、Fの
+DAT保存データがないため未確認である。
+
+### 未確認（カード／SYS時点）
+
+- 正規の出撃ユニット選択（インターミッション
+  経由）での○操作。FのDAT保存データが必要。
+- 完結編でのタイトル音源反映のみへの変更の
+  実機確認（offsetは展開ハンドラから特定し、
+  host testで固定したまで）。
+- カードへの保存（SYS／DAT）と再起動後反映の
+  往復、本人環境・実機。
+
+## 曲3ダブり再切り分けとセンサーvoice上限（2026-12-20）
+
+本人環境（Android DuckStation）ではTRIAL06でも曲3のダブりは
+直らなかった（症状形は前節の通り：13.0秒周期・約2秒汚染・
++2.601秒先の上書き）。前提から疑い直した記録。
+
+### guardが本人環境で効かない理由（構造）
+
+- tick guardの上限は `ticks / 測定interval` であり、intervalは
+  hit間隔そのものから測る。余分なhitはintervalを短く測らせる
+  ため、上限は余分hitの混入率そのもので緩む。TRIAL04/06の
+  最終diagでは interval推定16 tick/slot（公称19.5）まで
+  下がっており、この時点で上限は実完了数の1.22倍まで
+  許容する。汚染burstは40slotで約6slot＝先行6であり、
+  slot40時点の許容量（40×0.22≒8.8）以下なので、推定が
+  16まで下がった後はguardは一度もbindしない計算になる。
+  ローカルでdefer 149回・汚染消滅だったのは、推定がまだ
+  公称寄りの局面でbindしたためと整合する。
+- tick供給が公称より遅い環境（過去に本人のサウンドテストで
+  tick実効13%低下を実測）では、interval推定はさらに短く
+  測れ、上限はさらに緩む。つまり「tickが遅い」ことと
+  「hitが余分」なことはtick由来の上限では原理的に
+  区別できない。閾値調整では解決しない。
+
+### 余分hit発生源の候補
+
+- TRIAL04 savestateのvoice shadow（F `0x80150fc0+16v`）では、
+  原作voice 0–15のうち2・14（SSA `0x275f0`）、5（`0x43ba0`）、
+  8・11・12・13（`0x3a6f0`）のsample startがリング範囲
+  （L `0x25fc0`–`0x35fc0`、R `0x35fc0`–`0x45fc0`）の内側に
+  あった。全て音量0・管理recordのstate 0で、再生が終わっても
+  sample loopを読み続ける形（key-off後もSPU voiceは読み
+  位置が進む）と整合する。解放済みVAB領域へリングを確保した
+  ため、旧BGMの残留voiceがリング内を読み、armed addressと
+  一致した瞬間にIRQ flagを立てる候補になる。完結編で
+  起きなかったのは、VAB配置・リング確保アドレス・残留
+  voiceのsample配置の差で説明できる。
+- ただし「どのvoiceが、どの汚染窓でflagを立てたか」の
+  直接証拠は取れていない。発生源の特定は候補止まりであり、
+  修正は発生源に依存しない形にした。
+
+### 修正（TRIAL08）
+
+- 再生位置の取り方をhit/tickから外した。第3の予約voice
+  （pairの直下、通常21）を無音センサーとし、slot境界ごとに
+  loop-start flagを持つ無音sample（8 block/slot、
+  pitch=曲pitch/64、全曲pitch `0x1000`で正確に1slot/block×8）
+  をpairと同時にkey-onする。hardwareがloop-start通過時に
+  LSAXへ現在blockアドレスを書くため、LSAX読み戻しが
+  「センサーが進入したslot」＝完了slot数の上限になる。
+  refillはこの上限を超えない（diag[507]=完了slot、
+  [508]=defer回数、[509]=re-key回数/dead、[510]=センサー
+  アドレス、[511]=index/voice/状態）。sampleは64slot分で、
+  slot 60到達でre-keyしてbaseへ繰り入れる（re-keyのpoll
+  遅延は上限が再生位置より遅れる方向にしか働かない）。
+- センサーが確保できない・pitchが64で割れない・LSAXが
+  16hit進んでも動かない（watchdog）場合は従来のtick
+  guardへfallbackする。センサー確保はリングと同時に
+  行い、解放もリングと同時（VAB heapの寿命を変えない）。
+- 構造上の保証：上限は実再生と同一pitch比で進むSPU内の
+  別voiceの読み位置であり、tick速度・hitの真偽・余分hitの
+  発生源に依存しない。上限以下では、書き込み先slotは
+  再生中slotより前に完了したslotだけになる。
+- 純粋関数 `ra_sensor_slot_index` を追加しhost test追加。
+  併せて `test_route_a_poc` の未初期化 `layout`（-O0でのみ
+  失敗していた既存不具合）を初期化した。host test
+  `test_route_a_poc` は -O0/-O2とも合格。
+- TRIAL08媒体：bin 740,823,552byte、SHA-256
+  `bd95532954c6f3751ce18eeec4d8b7230c4bbc20af4305bca81ff788437ef325`、
+  CHD 486,624,754byte、SHA-256
+  `d9c527890ebab2a9a14b23a69a93829b98a6193d9e7711e403cfd0ba6587fbfd`、
+  diag `0x802125b8`、head 16／chunk 8、56曲、hook 56件、
+  機能アセットはTRIAL07と同一（script/meta SHA一致）、
+  chdman verify成功。Drive未配置、push未実施。
+  この媒体には未commitのTRIAL07修正（カード／SYS）も
+  含まれる（統合は親担当）。
+
+### TRIAL08検証（DuckStation、本人寄せ設定）
+
+設定はRAM 16MB、CD Read/Seek Maximum、Preload ON、
+VRAM 2MB、起動／カード／読み込み中早送りON（本人環境と
+同じ項目をローカルharnessで再現）、専用Wine prefix・
+新規runディレクトリ。
+
+- オプション長時間＋サウンドテストNo.1→No.3長時間
+  （TRIAL04と同一actions、title照合thresholdのみ厳格化）：
+  TARGET_PLAYS=3、UNDERRUNS=0、FAULTS=0。波形照合では
+  オプション区間120秒・サウンドテストNo.3区間104秒とも
+  残差比0.35超の窓は0件で、+2.601秒成分は検出され
+  なかった（TRIAL04では同型照合で汚染窓が検出された）。
+- センサーdiag（同run最終）：完了slot 303、defer 2,145回、
+  re-key 13回（累計）、dead化なし、センサーvoice 21、
+  アドレス `0x45fc0`（このrunのリング直後）。tick推定の
+  完了slot 273に対しセンサー303と差があるが、波形が
+  正常であることと合わせると、tick側が公称より約1割
+  遅れて数えている局面であり、センサー上限が再生位置を
+  追い越していないと判断する根拠になる。
+- tick guardのdefer（diag[506]）は0で、bindしたのは
+  センサー上限のみ。
+
+### 未確認（TRIAL08時点）
+
+- 本人環境（Android）で曲3のダブりが消えるか（最終判定）。
+  ローカルのtick/SPU追従とAndroidの実効速度差は残るため、
+  センサー上限がAndroid DuckStationでもLSAX読み戻し通り
+  進むかは本人環境での確認が要る。LSAXが進まない場合は
+  watchdogがtick guardへ落とすため、TRIAL06同等以下には
+  ならない設計だが、その場合ダブりは残る。
+- TRIAL08での戦闘・会話→マップ、タイトル往復、高速反復
+  切替（今回のrunはタイトル→オプション→サウンドテスト
+  の範囲）。
+- 完結編targetへの同修正の実機確認（コードは共通、
+  センサーvoice・pitch条件は同じ。Fで確認した範囲まで）。
+- 余分hit発生源の確定（上記候補のうち、どのvoiceが
+  どの窓でflagを立てたか）。
+
+## 曲3センサー方式の残存弱点修正（2026-12-20）
+
+### 弱点
+
+センサーsampleは64slot分で、slot 60到達時のre-keyで
+baseへ繰り入れる前提だった。全poll文脈が4slot分
+（約1.3秒）以上止まると、re-keyされないままセンサーは
+sample末端（end+repeat）へ達してLSAXが小さいindexへ
+巻き戻る。従来の `sensor_poll` はそのindexをそのまま
+現在位置として採用するため、`sensor_completed` が
+最大で約60slot後退し、refillがその分滞留する
+（ダブり方向ではなく補充滞留／underrun方向の故障）。
+カードアクセス等のpoll停止は実在する。
+
+### 修正（TRIAL09）
+
+- 純粋関数 `ra_sensor_wrap_fold(prev_index, idx, slots)`
+  を追加（`route_a_cue`）。`idx < prev_index` を周回と
+  判定し、baseへ1sample分（64slot）を折り込む量を返す。
+  re-key経路は呼び出し側がindexを0へ戻すため周回とは
+  見えず、re-key閾値（60）以上のidxも折り込まない。
+  `sensor_poll` はre-key判定の前にこのfoldをbaseへ
+  加える。diag配置は変えていない（周回回数の専用
+  カウンタはない）。
+- 残る限界：停止が1sample分（64slot、約21秒）以上に
+  及ぶと、LSAXだけでは周回回数を数えられず検出できない。
+- host test `test_route_a_poc` にfoldの境界条件
+  （周回・通常前進・不動・re-key閾値 crossing・無効
+  readback・合成した完了上限が単調であること）を追加し、
+  -O0／-O2とも合格。
+- TRIAL09媒体：bin 740,823,552byte、SHA-256
+  `20843164dfaefc7e3d4cf0fa111b0e5d0a5b7cac037eb529a510e8c198b66b44`、
+  CHD 486,624,837byte、SHA-256
+  `bf32f6152252768816c7d0e0c6037d3099d0ad1461b89f6e025030e3e0012969`、
+  diag `0x80212648`、head 16／chunk 8、56曲、hook 56件、
+  機能アセットはTRIAL08と同一（script/meta SHA一致）、
+  chdman verify成功。Drive未配置、push未実施。
+  この媒体には未commitのTRIAL07／TRIAL08修正も含まれる。
+  なお組み直しの途中、map meta指定なしでpayload 0の
+  媒体を2回作って破棄しており、最終媒体はmap meta
+  指定ありのものである。
+
+### TRIAL09検証（DuckStation、本人寄せ設定）
+
+設定はTRIAL08と同じ（RAM 16MB、CD Read/Seek Maximum、
+Preload ON、VRAM 2MB、起動／カード／読み込み中
+早送りON、専用Wine prefix・新規runディレクトリ）。
+
+- オプション長時間＋サウンドテストNo.1→No.3長時間
+  （TRIAL04と同一actions）：最終diagは
+  TARGET_PLAYS=5、UNDERRUNS=0、FAULTS=0、CD_ERRORS=0、
+  SS_ENABLED=1、tick guard defer（diag[506]）=0。
+- センサーdiag（同run最終state）：diag[507]=完了slot
+  106、[508]=defer 522回、[509]=re-key 8回でdead bit
+  なし、[511]=index 46・voice 21・activeでdead bit
+  なし。[510]は0だが、これはstate取得時点でリングが
+  解放済み（リングアドレスdiagも0）でセンサーも
+  解放された後の値であり、[511]は最終poll時点の
+  センサー状態を示す。センサーのdead化は起きていない。
+- 波形照合：TRIAL09 captureは、検証済みのTRIAL08
+  captureと一定offset 9.1907秒で波形相関1.0000、
+  0.25秒窓851件（250秒分）の残差比は全て0.35以下
+  （最大でも0.35に遠く及ばない水準）で一致した。
+  +2.601秒成分は検出されなかった。素材波形への直接の
+  位置合わせは今回のcaptureでは再現できなかったため、
+  照合相手はTRIAL08 captureである。
+
+### 未確認（TRIAL09時点）
+
+- poll停止を意図的に作る条件（カードアクセス／画面
+  生成の重なりで全poll文脈が4slot以上止まる状態）は
+  このharnessでは作れず、周回foldの実機での発動は
+  未確認である。foldの正しさはhost testの範囲。
+  長時間runで周回が実際に起きたかどうかも、diagに
+  周回カウンタがないため分からない。
+- 本人環境（Android）での曲3のダブり解消（最終判定）。
+- TRIAL09での戦闘・会話→マップ、タイトル往復、
+  高速反復切替。
+- 64slot以上のpoll停止（LSAXでは検出できない）。

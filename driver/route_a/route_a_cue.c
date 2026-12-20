@@ -244,6 +244,24 @@ uint32_t ra_refill_allowed_slots(uint32_t ticks,
     return (ticks * 16u) / interval_x16;
 }
 
+int ra_sensor_slot_index(uint32_t lsax, uint32_t sensor_addr,
+                         uint32_t slot_bytes, uint32_t slots)
+{
+    uint32_t off;
+    if (!slot_bytes || !slots || lsax < sensor_addr) return -1;
+    off = lsax - sensor_addr;
+    if (off >= slot_bytes * slots) return -1;
+    return (int)(off / slot_bytes);
+}
+
+unsigned ra_sensor_wrap_fold(unsigned prev_index, int idx,
+                             uint32_t slots)
+{
+    if (idx < 0 || !slots || prev_index >= slots) return 0;
+    if ((unsigned)idx >= slots) return 0;
+    return (unsigned)idx < prev_index ? (unsigned)slots : 0u;
+}
+
 enum ra_watch_decision ra_watch_decide(uint32_t snap_size,
                                        uint32_t snap_hash,
                                        uint32_t cur_size,

@@ -66,6 +66,11 @@ FINAL_ADDR = dict(
     native_save=0x8006D460,
     native_sys_load=0x8006D29C,
     native_sys_expand=0x8006D810,
+    # SYS file layout (expand handler 0x8006d810): marker byte
+    # and config flags word offsets in the 0x801c0000 load
+    # buffer.  F layout is shifted (expand 0x8006ab10).
+    sys_marker_off=0x2028,
+    sys_flags_off=0x202C,
     native_flush=0x80102AEC,
     native_cd_queue=0x8005A828,
     native_cd_slot_done=0x8005C520,
@@ -147,6 +152,8 @@ def _f_addr():
         native_save=c["save_handler"],
         native_sys_load=c["sys_load_handler"],
         native_sys_expand=c["sys_expand_handler"],
+        sys_marker_off=0x0218,
+        sys_flags_off=0x021C,
         native_flush=c["native_flush"],
         native_cd_queue=c["cd_queue_api"],
         native_cd_slot_done=c["cd_poll"],

@@ -136,10 +136,10 @@ RA_NATIVE ra_native_movie, RA_ADDR_NATIVE_MOVIE
 RA_NATIVE ra_native_save, RA_ADDR_NATIVE_SAVE
 /* SYS file load / expand VM handlers (section 52): load reads
  * the file selected by the state byte at *(0x80147900)+1 low
- * nibble (0 = BISLPS-01727SRWFSYS) into 0x801c0000 and
- * verifies the checksum; expand copies it into the game
- * state and re-syncs the manager mono byte from the config
- * flags via 0x800ce5fc(1). */
+ * nibble (0 = SYS) into 0x801c0000 and verifies the checksum.
+ * The boot path reads only the saved sound bit from that
+ * buffer; expand (whole game-state copy) is no longer called
+ * at the title, the wrapper stays for reference. */
 RA_NATIVE ra_native_sys_load, RA_ADDR_NATIVE_SYS_LOAD
 RA_NATIVE ra_native_sys_expand, RA_ADDR_NATIVE_SYS_EXPAND
 

@@ -86,6 +86,20 @@ class TargetsTest(unittest.TestCase):
             route_a_targets.TARGETS["final"]["addr"]["config_flags"],
             route_a_targets.TARGETS["f"]["addr"]["config_flags"])
 
+    def test_sys_layout_offsets(self):
+        # Expand handlers: Final copies config from buffer
+        # +0x2018 (flags +0x202c, marker +0x2028); F from
+        # +0x208 (flags +0x21c, marker +0x218).  The boot SYS
+        # path reads only the sound bit at these offsets.
+        final = route_a_targets.TARGETS["final"]["addr"]
+        f = route_a_targets.TARGETS["f"]["addr"]
+        self.assertEqual(
+            (final["sys_marker_off"], final["sys_flags_off"]),
+            (0x2028, 0x202C))
+        self.assertEqual(
+            (f["sys_marker_off"], f["sys_flags_off"]),
+            (0x0218, 0x021C))
+
     def test_pad_base_layout(self):
         # pad_base+4/+2 = prologue pad held/edge,
         # pad_base+20/+18 = battle pad held/edge, both games.
