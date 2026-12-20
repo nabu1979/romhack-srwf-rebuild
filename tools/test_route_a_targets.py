@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Host tests for Route A target definitions (Final / F)."""
+import re
 import struct
 import unittest
+from pathlib import Path
 
 import route_a_targets
 from build_route_a_resident import archive_seq
@@ -47,11 +49,31 @@ class TargetsTest(unittest.TestCase):
     def test_hook_counts(self):
         # Final: 36 core + 13 feature hooks (TRIAL69 set).
         self.assertEqual(len(route_a_targets.hooks_for("final")), 49)
-        # F stage 1: core only, within the loader's 40-patch cap
-        # including the automatic SetMem patch.
-        self.assertEqual(len(route_a_targets.hooks_for("f")), 36)
-        with self.assertRaises(ValueError):
-            route_a_targets.hooks_for("f", with_features=True)
+        # F: 36 core + 13 feature + 7 sound-test table patches.
+        self.assertEqual(len(route_a_targets.hooks_for("f")), 56)
+        self.assertEqual(
+            len(route_a_targets.hooks_for("f", with_features=False)),
+            36)
+
+    def test_feature_constants_match_c_defaults(self):
+        # route_a_features.c #ifndef defaults are the Final
+        # values (host test); they must not drift from the table.
+        src = (Path(__file__).resolve().parents[1] /
+               "driver/route_a/route_a_features.c").read_text()
+        defaults = dict(re.findall(
+            r"#define RA_FEAT_(\w+) 0x([0-9a-f]+)u", src))
+        for key, (final, _f) in \
+                route_a_targets.FEATURE_CONSTANTS.items():
+            self.assertIn(key, defaults)
+            self.assertEqual(int(defaults[key], 16), final, key)
+
+    def test_soundselect_hooks_f_only(self):
+        kinds = [h[3] for h in route_a_targets.hooks_for("f")]
+        self.assertEqual(kinds.count("hi"), 3)
+        self.assertEqual(kinds.count("lo"), 3)
+        final_kinds = [h[3] for h in
+                       route_a_targets.hooks_for("final")]
+        self.assertNotIn("hi", final_kinds)
 
     def test_hook_sites_unique(self):
         for name in ("final", "f"):

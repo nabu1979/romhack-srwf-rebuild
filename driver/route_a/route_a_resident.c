@@ -1726,6 +1726,9 @@ int ra_init_impl(void)
             }
         }
     }
+#ifdef RA_SOUNDSELECT57
+    { extern void ra_soundselect_init(void); ra_soundselect_init(); }
+#endif
     initialized = 1;
     route_a_diag[D_INIT] = 1;
     sample_text_word(D_TEXT_WORD_INIT);

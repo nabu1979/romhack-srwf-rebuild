@@ -1,5 +1,5 @@
 /* Route A voice stop + Circle fast-forward + diagnostics
- * (F Final / SLPS_019.24), sections 43-45.
+ * (sections 43-45; both games, addresses via RA_ADDR_*).
  *
  * Alpha-3 style behaviour: voices always play at natural
  * speed.  Holding Circle during a battle animation runs
@@ -111,6 +111,8 @@ extern volatile struct RaSkipPhase ra_skip_state;
 #define RA_ADDR_NATIVE_CMD14 0x80058388u
 #define RA_ADDR_NATIVE_VM_STEP 0x8006ad74u
 #define RA_ADDR_NATIVE_TASK_UPDATE 0x8005dc28u
+#define RA_ADDR_MERGE_LO 0x80011ba0u
+#define RA_ADDR_MERGE_HI 0x80011c25u
 #endif
 #define CD_HEADER RA_ADDR_CD_HEADER
 #define CD_SLOTS RA_ADDR_CD_SLOTS
@@ -286,8 +288,11 @@ static void trace_fill(uint32_t *e, unsigned kind, uint32_t index,
 #define PAD_HELD2 (RA_ADDR_PAD_BASE + 20u)
 #define CIRCLE_BIT 0x0020u
 #define CROSS_BIT 0x0040u
-#define MERGE_LO 0x80011ba0u
-#define MERGE_HI 0x80011c25u
+/* Merge-point operand range (RA_ADDR_MERGE_*): Final
+ * 0x80011ba0..0x80011c25; F is the same script range shifted
+ * -0x3b, like the gate/commit operands. */
+#define MERGE_LO RA_ADDR_MERGE_LO
+#define MERGE_HI RA_ADDR_MERGE_HI
 
 static int battle_active;
 static int ff_latch;

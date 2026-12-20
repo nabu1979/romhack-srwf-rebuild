@@ -74,6 +74,8 @@ FINAL_ADDR = dict(
     native_cmd13=0x80058254,
     native_cmd14=0x80058388,
     native_vm_step=0x8006AD74,
+    merge_lo=0x80011BA0,
+    merge_hi=0x80011C25,
     native_task_update=0x8005DC28,
     directory_resume=0x80058DD0,
     cd_driver_resume=0x8005C204,
@@ -144,10 +146,17 @@ def _f_addr():
         native_cd_queue=c["cd_queue_api"],
         native_cd_slot_done=c["cd_poll"],
         native_enqueue=c["manager_enqueue"],
-        # CD command sender (voice-stop path) not yet identified
-        # for F; 0 makes cd_cmd() a no-op.  That path is dormant
-        # until the voice/ff hooks are connected (later stage).
-        native_cd_cmd=0,
+        # CD command sender (voice-stop path): the F voice stop
+        # body 0x80057984 calls it at +0x68/+0x80, the same
+        # relative sites as Final's 0x8010872c calls in
+        # 0x8005a31c (Mute/Pause); library offset -0x4e24.
+        native_cd_cmd=0x80103908,
+        # Battle merge-point operand range: Final range shifted
+        # by -0x3b, the same shift as the gate/commit/commit-
+        # stack operands between the games; the script bytes
+        # match 125/133 (differences are embedded operands).
+        merge_lo=0x80011BA0 - 0x3B,
+        merge_hi=0x80011C25 - 0x3B,
         native_cmd13=c["manager_cmd13_voice_play"],
         native_cmd14=c["manager_cmd14_voice_stop"],
         native_vm_step=c["native_vm_step"],
@@ -160,6 +169,110 @@ def _f_addr():
         options_resume=c["options_generate"] + 4,
         tick_resume=c["tick_tail"] + 8,
     )
+
+
+# Battle-skip / portrait / prologue constants for
+# driver/route_a/route_a_features.c: name -> (Final, F).  Final
+# values are the TRIAL69 literals; F values are the old F build's
+# (driver/skip/f_skip_probe.c, f_skip_display.c, f_portrait.c,
+# f_prologue.c, verified there through BATTLE_SKIP06).  The
+# resident builder emits them as RA_FEAT_* defines; the C file
+# carries the Final values as #ifndef defaults for its host test,
+# and tools/test_route_a_targets.py checks the two agree.
+FEATURE_CONSTANTS = {
+    "VM_OPERAND": (0x80147900, 0x80145410),
+    "VM_DEPTH": (0x80147920, 0x80145418),
+    "VM_STACK": (0x8014FE80, 0x801479C8),
+    "COMMIT_STACK_VALUE": (0x80011BC6, 0x80011B8B),
+    "POOL": (0x801862E8, 0x801862E8),
+    "HEADER": (0x801514C8, 0x801468F0),
+    "SIGNAL": (0x801516CC, 0x80146AF4),
+    "QUEUE": (0x801516D0, 0x80146AF8),
+    "QCOUNT": (0x801518D0, 0x80146CF8),
+    "CALLBACK": (0x80159FDC, 0x80147844),
+    "CALLBACK_VALUE": (0x8005D524, 0x8005AE18),
+    # Display leases (address; sizes are in the C table).
+    # LEASE4 is VM_OPERAND in both games.
+    "LEASE0": (0x80154DE0, 0x8014E870),
+    "LEASE1": (0x80147954, 0x80145546),
+    "LEASE2": (0x801479F0, 0x8014554C),
+    "LEASE3": (0x80147840, 0x80145360),
+    "LEASE5": (0x8015585A, 0x8014FCDA),
+    "LEASE6": (0x80147934, 0x80145545),
+    "LEASE7": (0x801479B8, 0x80145548),
+    "LEASE8": (0x80147AA0, 0x80145554),
+    # MAP_EFF script ranges (HP bar / damage) as offsets.
+    "SCRIPT_HP_LO": (0x12DC, 0x12BA),
+    "SCRIPT_HP_HI": (0x1392, 0x1370),
+    "SCRIPT_DMG_LO": (0x1553, 0x1521),
+    "SCRIPT_DMG_HI": (0x15F5, 0x15C3),
+    "PREFLIGHT_PTR": (0x801476B8, 0x801451C0),
+    "PREFLIGHT_FLAG": (0x80155030, 0x8014F4B0),
+    "TABLE_PTR": (0x801476BC, 0x801451C4),
+    "UNITS_PTR": (0x801476C8, 0x801451D0),
+    "SPECIAL": (0x80147A35, 0x801453ED),
+    "SPECIAL_PRE": (0x80147A34, 0x801453EC),
+    "ACTORS": (0x80147980, 0x801453B0),
+    "SUBSTITUTE_FN": (0x80083758, 0x8008077C),
+    "RESULTS": (0x80147A90, 0x80145400),
+    "ENQUEUE_FN": (0x80060964, 0x8005E258),
+    "PALETTE_LOOKUP_FN": (0x8006130C, 0x8005EC00),
+    "PALETTE_WRITE_FN": (0x80060EFC, 0x8005E7F0),
+    # MISS descriptor passes: Final pass0 = color 230 at
+    # offset 0, pass1 = 231 at offset 1 (foreground first in
+    # OT order); F is the reverse pairing.
+    "MISS_C0": (230, 231),
+    "MISS_C1": (231, 230),
+    "MISS_O0": (0, 1),
+    "MISS_O1": (1, 0),
+    "POOL_INIT_FN": (0x80060540, 0x8005DE34),
+    "DISPLAY_START_FN": (0x8005C7DC, 0x8005A0D0),
+    "DRAW_SYNC_FN": (0x8010E49C, 0x80109678),
+    "DISPLAY_END_FN": (0x8005C800, 0x8005A0F4),
+    "PLAYER_NATIVE": (0x8006C68C, 0x80069BC4),
+    "PLAYER_OPERAND": (0x80011B0F, 0x80011AC3),
+    "PLAYER_PREFIX_MOVED": (0x80010FF3, 0x80010F58),
+    "PLAYER_PREFIX_STILL": (0x800110DB, 0x80011040),
+    "PROMPT_WORD": (0x801479F4, 0x80145498),
+    "PAD_HELD": (0x80153B6C, 0x8014564C),
+    "PAD_EDGE": (0x80153B6A, 0x8014564A),
+    "ENEMY_NATIVE": (0x8006B96C, 0x80068EA4),
+    "ENEMY_OPERAND": (0x80011A9A, 0x80011A4E),
+    "ENEMY_STACK_VALUE": (0x80017140, 0x800174AD),
+    "ENEMY_KIND": (0x80147AB4, 0x801454A2),
+    "ENEMY_MENU": (0x801544EB, 0x8014A3D3),
+    "CONDITION_NATIVE": (0x800C4B30, 0x800C1354),
+    "GATE_OPERAND": (0x80011B8E, 0x80011B53),
+    "GATE_CLEAR_WORD": (0x80154824, 0x8014771C),
+    "CALC_NATIVE": (0x800972AC, 0x800940D8),
+    "COMMIT_NATIVE": (0x8009897C, 0x800957A8),
+    "COMMIT_OPERAND": (0x80011C22, 0x80011BE7),
+    "PORTRAIT_REQUEST_RESUME": (0x80076104, 0x80073158),
+    "PORTRAIT_SHOW_FN": (0x80072D60, 0x8006FDB4),
+    "PORTRAIT_FLAGS": (0x80147974, 0x801454A8),
+    "PORTRAIT_FINISH_NATIVE": (0x8006CB58, 0x8006A090),
+    "PROLOGUE_NATIVE": (0x800F5754, 0x800F0BD0),
+    "PROLOGUE_PTR": (0x801479EC, 0x80145618),
+    "PROLOGUE_OPERAND": (0x80191F9E, 0x80191ABF),
+    "PROLOGUE_MARKER": (0x8016A651, 0x8016A40B),
+    "PROLOGUE_PAD_HELD": (0x80153B5C, 0x8014563C),
+    "PROLOGUE_PAD_EDGE": (0x80153B5A, 0x8014563A),
+    "PROLOGUE_SLOT_PTR": (0x801479E0, 0x80145614),
+    "PROLOGUE_FN1": (0x800F5C58, 0x800F104C),
+    "PROLOGUE_FN2": (0x800F5634, 0x800F0AB0),
+    "PROLOGUE_FN3": (0x800F4FE8, 0x800F0464),
+    "PROLOGUE_FN4": (0x800F53D8, 0x800F0854),
+}
+
+
+def feature_defines(target_name):
+    """RA_FEAT_* lines for the generated features config."""
+    idx = 0 if target_name == "final" else 1
+    lines = [f"/* Feature constants: {target_name} "
+             "(tools/route_a_targets.py). */"]
+    for key, values in FEATURE_CONSTANTS.items():
+        lines.append(f"#define RA_FEAT_{key} 0x{values[idx]:08x}u")
+    return lines
 
 
 # Hook sites: (address, preimage, symbol-or-replacement, kind).
@@ -219,10 +332,9 @@ def _core_hooks(t):
 def _feature_hooks(t):
     """Battle skip / portrait / prologue / voice / ff hooks.
 
-    Final only for now: the resident feature code
-    (route_a_features.c, voice battle window) still carries Final
-    native addresses and Final VM operand values, so connecting
-    these on F waits for that port (later stage).
+    The resident feature code resolves every native address and
+    VM operand value through FEATURE_CONSTANTS / RA_ADDR_*, so
+    the same hook set connects on both games.
     """
     s = t["sites"]
     return [
@@ -251,6 +363,40 @@ def _feature_hooks(t):
          "ra_ff_vm_step", "call"),
         (s["ff_task_update"], _jal(t["addr"]["native_task_update"]),
          "ra_ff_task_update", "call"),
+    ] + _soundselect_hooks(t)
+
+
+def _soundselect_hooks(t):
+    """F sound-test 57 items (56 tracks + fanfare).
+
+    The native 53-entry cue/label table at 0x8012ca74 is
+    replaced by a resident copy extended with the four cues the
+    native menu lacks (37/48/61 = archives 33/44/67, the three
+    converted tracks outside the native menu, and 78 = archive
+    68, the title fanfare, native playback by specification).
+    Unconverted archives 55/56/57 (cues 66/67/68) stay hidden,
+    as in the old F build's final 57-item form.  Three lui/addiu
+    pairs load the table address (the first loads table+1, the
+    label bytes); a label call is redirected so the extra
+    labels 240..246 resolve to authored "033".."068" strings.
+    Kinds hi/lo: replacement keeps the preimage opcode/register
+    and takes the immediate from symbol+addend (hi is the
+    sign-adjusted high half).  Final's menu already lists all
+    62 tracks, so it has no such hooks.
+    """
+    if t["name"] != "f":
+        return []
+    table = ("ra_soundselect_table", 0)
+    table1 = ("ra_soundselect_table", 1)
+    return [
+        (0x800E387C, 0x3C038013, table1, "hi"),
+        (0x800E3884, 0x2463CA75, table1, "lo"),
+        (0x800E3894, _jal(0x8006805C), "ra_soundselect_label",
+         "call"),
+        (0x800E3958, 0x3C038013, table, "hi"),
+        (0x800E395C, 0x2471CA74, table, "lo"),
+        (0x800E3A5C, 0x3C028013, table, "hi"),
+        (0x800E3A60, 0x2442CA74, table, "lo"),
     ]
 
 
@@ -352,12 +498,13 @@ TARGETS = {
             cnf_from=b"SLPS_017.27", boot_name=b"SRWFMOD.EXE",
             pvd_volume=b"SLPS_01727",
         ),
-        # Battle-skip display assets are not ported yet (F MAP_EFF
-        # script SHA differs and the cache metadata is Final's);
-        # the resident builder refuses them for F.
-        map_script_sha=None,
-        map_meta_sha=None,
-        features=False,
+        # Battle-skip display assets: F MAP_EFF.BIN from the
+        # original disc and the 782-byte cache metadata captured
+        # from the old F build's map state (SHA pinned in
+        # tools/build_f_skip_input_probe.py).
+        map_script_sha="7d3d06526bb6d72e379249f1818ff722dfb03f245b6888eb6cfd32d7a1355a80",
+        map_meta_sha="97cf3ed6c712958f6ec3ed1126f54d04b218e93f7cbd5b5baa8b285b8893ab7b",
+        features=True,
     ),
 }
 TARGETS["f"]["addr"] = _f_addr()
@@ -369,10 +516,6 @@ def hooks_for(target_name, with_features=None):
         with_features = t["features"]
     hooks = _core_hooks(t)
     if with_features:
-        if target_name != "final":
-            raise ValueError(
-                "feature hooks are not ported to F yet "
-                "(route_a_features.c still carries Final addresses)")
         hooks += _feature_hooks(t)
     return hooks
 

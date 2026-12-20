@@ -8,9 +8,9 @@ Target is F Final by default; --target f builds for the F main
 game.  Hook addresses/preimages live in tools/route_a_targets.py
 (F addresses from manifests/route-a-f-addresses-20261220.json);
 every preimage is verified against the pinned EXE before
-patching.  The F hook set is the core audio set only: battle
-skip / portrait / prologue / voice / ff hooks stay Final-only
-until the resident feature code is ported (later stage).
+patching.  Both targets connect the core audio set plus
+battle skip / portrait / prologue / voice / ff hooks; F adds
+the sound-test 57-item table patches (56 hooks + SetMem).
 """
 import argparse, hashlib, inspect, json, struct, subprocess, sys
 from pathlib import Path
@@ -49,9 +49,9 @@ def main():
     # The loader contract's original form is F (entry 0x800530e4,
     # size 0x135800, SetMem patch 0x800671b0, at most 40 patches
     # including the automatic SetMem patch).  Final adapts four
-    # scalars; F needs none for the core hook set (36 hooks +
-    # SetMem <= 40).  The patch-count cap is raised the same way
-    # only if a future F hook set exceeds it.
+    # scalars; F needs only the patch-count cap raised (56 hooks
+    # + SetMem = 57; the old F build raised it to 58 the same
+    # way, and the wrapper body check below bounds the result).
     if a.target == "final":
         loader.ORIGINAL_SHA = target["exe_sha"]
         loader.TARGET_NAME = target["exe_name"] + ";1"
@@ -69,7 +69,7 @@ def main():
         s = inspect.getsource(loader._scalar_contract)
         if s.count("1<=len(out)<=40") != 1:
             raise ValueError("loader adaptation")
-        s = s.replace("1<=len(out)<=40", "1<=len(out)<=55")
+        s = s.replace("1<=len(out)<=40", "1<=len(out)<=64")
         exec(compile(s, "<F scalar contract>", "exec"),
              loader.__dict__)
 
@@ -108,6 +108,17 @@ def main():
             replacement = 0
         elif kind == "word":
             replacement = sym
+        elif kind in ("hi", "lo"):
+            # lui/addiu immediate from symbol+addend, keeping
+            # the preimage opcode/register (sound-test table).
+            name, addend = sym
+            target = symbols.get(name)
+            if target is None:
+                raise ValueError("hook target " + str(sym))
+            dest = target + addend
+            imm = ((dest + 0x8000) >> 16) & 0xFFFF \
+                if kind == "hi" else dest & 0xFFFF
+            replacement = (pre & 0xFFFF0000) | imm
         else:
             target = symbols.get(sym)
             if target is None or not any(lo <= target < hi
