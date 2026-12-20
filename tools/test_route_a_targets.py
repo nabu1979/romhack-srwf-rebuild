@@ -55,6 +55,19 @@ class TargetsTest(unittest.TestCase):
             len(route_a_targets.hooks_for("f", with_features=False)),
             36)
 
+    def test_fastmem_hooks_f_only(self):
+        # F + fastmem: 56 + 4 veneer patches (jump + zeroed
+        # delay slot for each of memcpy/memset).
+        hooks = route_a_targets.hooks_for("f", with_fastmem=True)
+        self.assertEqual(len(hooks), 60)
+        addrs = [h[0] for h in hooks[-4:]]
+        self.assertEqual(addrs, [0x8010EC1C, 0x8010EC20,
+                                 0x8010EC2C, 0x8010EC30])
+        # Final never gains fastmem hooks.
+        self.assertEqual(
+            len(route_a_targets.hooks_for("final",
+                                          with_fastmem=True)), 49)
+
     def test_feature_constants_match_c_defaults(self):
         # route_a_features.c #ifndef defaults are the Final
         # values (host test); they must not drift from the table.

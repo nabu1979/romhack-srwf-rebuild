@@ -522,13 +522,38 @@ TARGETS = {
 TARGETS["f"]["addr"] = _f_addr()
 
 
-def hooks_for(target_name, with_features=None):
+def _fastmem_hooks(t):
+    """F-only fastmem: patch F's BIOS memcpy/memset veneers.
+
+    The veneers at 0x8010ec1c (memcpy, BIOS A0/42) and
+    0x8010ec2c (memset, BIOS A0/43) open with
+    addiu $t2,$zero,160 / jr $t2 / addiu $t1,$zero,service.
+    The old F build (tools/build_f_skip_input_probe.py) replaced
+    the first word with a jump to its word-based implementation
+    and zeroed the delay slot; the third word (service number)
+    stays but is unreachable.  Same patch here, targeting
+    driver/route_a/route_a_fastmem.c.  Final has no fastmem:
+    the experiment is F-only by the user's instruction.
+    """
+    if t["name"] != "f":
+        return []
+    return [
+        (0x8010EC1C, 0x240A00A0, "ra_fastmem_memcpy", "jump"),
+        (0x8010EC20, 0x01400008, None, "zero"),
+        (0x8010EC2C, 0x240A00A0, "ra_fastmem_memset", "jump"),
+        (0x8010EC30, 0x01400008, None, "zero"),
+    ]
+
+
+def hooks_for(target_name, with_features=None, with_fastmem=False):
     t = TARGETS[target_name]
     if with_features is None:
         with_features = t["features"]
     hooks = _core_hooks(t)
     if with_features:
         hooks += _feature_hooks(t)
+    if with_fastmem:
+        hooks += _fastmem_hooks(t)
     return hooks
 
 

@@ -144,9 +144,14 @@ def main():
     p.add_argument("--map-meta", type=Path, default=None,
                    help="private 782-byte cache metadata for "
                         "battle-skip display")
+    p.add_argument("--fastmem", action="store_true",
+                   help="F only: link route_a_fastmem.c (BIOS "
+                        "memcpy/memset veneer replacements)")
     a = p.parse_args()
     if a.out.exists() or "private" not in a.out.parts:
         raise ValueError("fresh private output required")
+    if a.fastmem and a.target != "f":
+        raise ValueError("fastmem is F-only")
     voices = [int(x) for x in a.voices.split(",")]
     if len(voices) != 2 or not all(0 <= v < 24 for v in voices) \
             or voices[0] == voices[1]:
@@ -331,12 +336,15 @@ def main():
     env = dict(os.environ, ZIG_GLOBAL_CACHE_DIR=str(a.out / "cache"),
                ZIG_LOCAL_CACHE_DIR=str(a.out / "local"))
     objects = []
-    for name in ("srwf_route_a.c", "route_a_spu.c", "route_a_cue.c",
-                 "route_a_cd.c", "route_a_cd_hw.c",
-                 "route_a_resident.c", "route_a_features.c",
-                 "route_a_voice_diag.c",
-                 "route_a_freestanding.c",
-                 "route_a_entry.S"):
+    sources = ["srwf_route_a.c", "route_a_spu.c", "route_a_cue.c",
+               "route_a_cd.c", "route_a_cd_hw.c",
+               "route_a_resident.c", "route_a_features.c",
+               "route_a_voice_diag.c",
+               "route_a_freestanding.c",
+               "route_a_entry.S"]
+    if a.fastmem:
+        sources.append("route_a_fastmem.c")
+    for name in sources:
         obj = a.out / (name + ".o")
         subprocess.run([str(a.zig), "cc", *FLAGS, "-I", str(src),
                         "-I", str(a.out), "-c", str(src / name),
@@ -363,7 +371,7 @@ def main():
             symbols[parts[2]] = int(parts[0], 16)
     if symbols.get("__bss_end", 0) + len(payload) > cache_base:
         raise ValueError("resident code/BSS/payload exceeds cache floor")
-    report = dict(target=a.target,
+    report = dict(target=a.target, fastmem=a.fastmem,
                   cache_base=hex(cache_base), cache_bytes=cache_bytes,
                   head_slots=a.head_slots, chunk_slots=a.chunk_slots,
         elf_sha256=hashlib.sha256(elf.read_bytes()).hexdigest(),

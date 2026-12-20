@@ -25,11 +25,17 @@ def main():
                    default="final")
     for k in ("workspace", "exe", "resident", "out"):
         p.add_argument("--" + k, type=Path, required=True)
+    p.add_argument("--fastmem", action="store_true",
+                   help="F only: patch the BIOS memcpy/memset "
+                        "veneers to the resident fastmem routines")
     a = p.parse_args()
     if a.out.exists() or "private" not in a.out.parts:
         raise ValueError("fresh private output")
+    if a.fastmem and a.target != "f":
+        raise ValueError("fastmem is F-only")
     target = route_a_targets.TARGETS[a.target]
-    hooks = route_a_targets.hooks_for(a.target)
+    hooks = route_a_targets.hooks_for(a.target,
+                                      with_fastmem=a.fastmem)
     exe = a.exe.read_bytes()
     if hashlib.sha256(exe).hexdigest() != target["exe_sha"]:
         raise ValueError("executable identity")
@@ -139,7 +145,8 @@ def main():
     (a.out / "FCORE.BIN").write_bytes(core)
     (a.out / "SRWFMOD.EXE").write_bytes(g["exe"])
     (a.out / "build.json").write_text(json.dumps(dict(
-        target=a.target, contract=c, wrapper_code_data_bytes=g["code_data_bytes"],
+        target=a.target, fastmem=a.fastmem,
+        contract=c, wrapper_code_data_bytes=g["code_data_bytes"],
         wrapper_sha256=hashlib.sha256(g["exe"]).hexdigest(),
         core_sha256=hashlib.sha256(core).hexdigest(),
         core_bytes=len(core), symbols=symbols,
