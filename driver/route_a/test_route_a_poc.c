@@ -461,6 +461,24 @@ static void test_desync(void)
     CHECK(ra_resync_advance_slots(57, 0, 3) == 0);
     CHECK(ra_resync_advance_slots(57, 17u * 16u, 0) == 0);
     CHECK(ra_resync_advance_slots(0, 17u * 16u, 3) == 0);
+    /* Refill-ahead guard: at nominal 19.5 ticks/slot, no
+     * refill is allowed before the first boundary, one after
+     * it, and an extra hit a few ticks later still allows
+     * only one (the false hit cannot lap the playhead). */
+    CHECK(ra_refill_allowed_slots(0, 312u) == 0);
+    CHECK(ra_refill_allowed_slots(19, 312u) == 0);
+    CHECK(ra_refill_allowed_slots(20, 312u) == 1);
+    CHECK(ra_refill_allowed_slots(25, 312u) == 1);
+    CHECK(ra_refill_allowed_slots(39, 312u) == 2);
+    /* Fast tick (57 ticks/slot measured): one refill per
+     * measured interval, no nominal-rate overrun. */
+    CHECK(ra_refill_allowed_slots(56, 57u * 16u) == 0);
+    CHECK(ra_refill_allowed_slots(57, 57u * 16u) == 1);
+    CHECK(ra_refill_allowed_slots(114, 57u * 16u) == 2);
+    /* Slow tick (12 ticks/slot): allowance follows. */
+    CHECK(ra_refill_allowed_slots(12, 12u * 16u) == 1);
+    CHECK(ra_refill_allowed_slots(120, 12u * 16u) == 10);
+    CHECK(ra_refill_allowed_slots(120, 0) == 0xffffffffu);
 
     /* TRIAL69 rate-invariant evidence. */
     {

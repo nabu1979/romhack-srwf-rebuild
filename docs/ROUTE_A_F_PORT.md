@@ -554,3 +554,73 @@ CD Read/Seek Maximum、Preload ON）、専用Wine prefix・新規run
   および改造版で「スタート」が出撃選択へ入る差異の原因。
 - SYSのみカードでタイトルSYS読込みが失敗する原因。
 - 主人公設定でボタンが効かなかった元の再現条件。
+
+## 曲3ダブりの切り分けと refill-ahead guard（2026-12-20）
+
+本人確認（TRIAL04）：曲3以外は正常、曲3はオプションでも
+サウンドテストでも同じ決まった箇所がダブって聞こえる。
+素材自体は聞き比べで正常と本人確認済み。
+
+### 切り分け結果
+
+- Fの56曲全ての素材スライスは完結編TRIAL69とbyte完全一致
+  （流用であり再変換ではない）。設定表の差はarchive 16・33の
+  SEQ識別（size/FNV）のみで、曲3（archive 46）の設定・
+  原作SEQ/VH/VB・再生パラメータは完結編と同一。変換・素材・
+  配置・設定表は原因ではない。
+- TRIAL04長時間capture（オプション＋サウンドテストNo.3、
+  専用Wine prefix）を素材デコード波形と位置合わせすると、
+  素材時刻9.3–11.1秒、22.3–24.1秒、35.3–37.1秒…と
+  13.0秒（40slot）周期で約2秒（6slot）の汚染区間がある。
+  汚染区間の波形は素材の現在位置ではなく
+  **+2.601秒（8slot＝リング1周）先の素材**と一致する
+  （小区間相関最大1.000）。つまり再生中のslotが、
+  リング1周先のsourceで上書きされてから再生され、
+  その区間が本来の位置でもう一度鳴る＝ダブり。
+  オプションでもサウンドテストでも同型で、経路依存ではない。
+- 仕組みは refill が再生位置を追い越すこと。slot完了検出は
+  SPU IRQ flag（voice識別なしの1bitラッチ）であり、
+  ストリーミング対以外のvoiceがarmed addressを読んだ場合の
+  hitも実slot完了と区別できない。余分なhitの分だけ
+  refillが先行し、再生中slotを上書きする。
+  余分なhitの発生源そのもの（どのvoiceか）は未特定。
+  完結編No.3 captureでは+2.601秒成分は見られなかった。
+
+### 修正
+
+- `ra_refill_allowed_slots(ticks, interval_x16)` を追加し、
+  refill回数が tick数／測定slot間隔 で決まる
+  「完了し得るslot数」を超えないよう defer する
+  （`route_a_cue`、host test追加、diag[506]=defer回数）。
+  測定間隔は公称値でcapする。Fのオプション／
+  サウンドテストでは間隔推定が57tick/slotへ寄る場面があり、
+  そのまま使うと正当なrefillまで止めてpendingが
+  リングを周回する（TRIAL05でFAULTS=10を実測し破棄）。
+  cap後は速いtick場面ではguardが緩くなる方向にだけ働く。
+- TRIAL06媒体：bin 740,821,200byte、SHA-256
+  `58e0e17f75fc25eb1df6e220ddb84fa34383b49565b753566eef07133dffd4e8`、
+  CHD 486,079,668byte、SHA-256
+  `b8888e72680d86a41dfb063097653b4f3bd4a9c118b11c5812794e23f4ef7537`、
+  diag `0x80211ef8`、head 16／chunk 8、56曲、hook 56件、
+  chdman verify成功。Drive未配置、push未実施。
+
+### TRIAL06検証（DuckStation、RAM 16MB、CD Maximum、専用prefix）
+
+- オプション長時間＋サウンドテストNo.1→No.3長時間
+  （TRIAL04と同一actions）：汚染区間の小区間相関が
+  素材9.25秒で0.698→0.976、10.0秒で0.911→0.985へ改善し、
+  +2.601秒成分は検出されなかった。diagは
+  TARGET_PLAYS=3、UNDERRUNS=0、FAULTS=0、CD_ERRORS=0、
+  guard defer 149回。
+- 高速反復actions（オプションSS/PS切替、サウンドテスト
+  No.3選曲反復、オプション再入場）：TARGET_PLAYS=7、
+  NATIVE_PLAYS=3、SS_ENABLED=1、UNDERRUNS=0、FAULTS=0、
+  CD_ERRORS=0。
+- host test `test_route_a_poc` 合格（guard境界条件含む）。
+
+### 未確認（曲3guard時点）
+
+- 本人環境で曲3のダブりが消えるか（最終判定）。
+- 余分なIRQ hitの発生源の特定。
+- TRIAL06での戦闘・会話→マップ、タイトル往復、
+  他曲長時間（No.1・反復選曲の範囲では異常なし）。

@@ -250,6 +250,27 @@ unsigned ra_resync_advance_slots(uint32_t gap_ticks,
                                  uint32_t interval_x16,
                                  unsigned max_slots);
 
+/* Refill-ahead guard.  The IRQ flag is a single latched bit
+ * with no voice identity: a hit that did not come from the
+ * streaming pair crossing the armed slot boundary (another
+ * voice reading through the armed SPU address is the
+ * suspected source) is indistinguishable from a real slot
+ * completion, and each such extra hit advances refill one
+ * slot ahead of the playhead.  Once refill laps the
+ * playhead it overwrites the slot currently playing with
+ * source one ring lap (8 slots, ~2.6s) in the future, which
+ * then plays again at its proper position -- a fixed-place
+ * doubling (F No.3, measured: 6-slot windows every 40 slots
+ * whose waveform matches source +2.601s).  The tick count
+ * bounds how many slots can really have completed since
+ * key-on: ticks / measured ticks-per-slot.  Refill must
+ * never pass that bound; extra pending refills are deferred
+ * until the tick estimate catches up, which leaves refill
+ * at most one slot behind the playhead (harmless in an
+ * 8-slot ring) instead of ahead of it.  Pure, host-tested. */
+uint32_t ra_refill_allowed_slots(uint32_t ticks,
+                                 uint32_t interval_x16);
+
 /* Unidentified-Play watch (TRIAL10 switch diagnosis).  A track
  * change away from a playing stream can reach Play before the
  * new SEQ has landed in the buffer (buffer invalid or still the

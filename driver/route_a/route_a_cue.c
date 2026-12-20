@@ -237,6 +237,13 @@ unsigned ra_resync_advance_slots(uint32_t gap_ticks,
     return (unsigned)slots;
 }
 
+uint32_t ra_refill_allowed_slots(uint32_t ticks,
+                                 uint32_t interval_x16)
+{
+    if (!interval_x16) return 0xffffffffu;
+    return (ticks * 16u) / interval_x16;
+}
+
 enum ra_watch_decision ra_watch_decide(uint32_t snap_size,
                                        uint32_t snap_hash,
                                        uint32_t cur_size,

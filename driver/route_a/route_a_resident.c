@@ -2559,7 +2559,41 @@ static void service_refill_inner(int from_tick)
             pending_refills = nslots - 1u;
         }
         while (pending_refills > 0) {
-            int rc = sra_on_slot_done(&player, generation);
+            int rc;
+            /* Refill-ahead guard (see ra_refill_allowed_slots):
+             * extra IRQ hits must not let refill lap the
+             * playhead and overwrite the playing slot with
+             * source one ring lap ahead (F No.3 doubling).
+             * diag[506] counts deferrals.  The watchdog
+             * fallback is exempt: its pending count already
+             * comes from the tick estimate itself. */
+            if (!irq_dead &&
+                refilled_slots >= ra_refill_allowed_slots(
+                                      tick_sched.ticks,
+                                      /* Cap the interval at nominal:
+                                       * a long measured interval can
+                                       * also mean hits were missed
+                                       * (F options/sound-test adopt
+                                       * 57 ticks/slot), and using it
+                                       * verbatim would block legit
+                                       * refill until pending laps
+                                       * the ring.  A genuinely fast
+                                       * tick then gets a looser
+                                       * guard, never a tighter one. */
+                                      desync.interval_x16 >
+                                              (player.track.pitch
+                                                   ? (312u * 4096u) /
+                                                         player.track.pitch
+                                                   : 312u)
+                                          ? (player.track.pitch
+                                                 ? (312u * 4096u) /
+                                                       player.track.pitch
+                                                 : 312u)
+                                          : desync.interval_x16)) {
+                route_a_diag[506]++;
+                break;
+            }
+            rc = sra_on_slot_done(&player, generation);
             if (rc == SRA_DEFERRED) break; /* retry next tick */
             if (rc != SRA_OK) { pending_refills = 0; break; }
             pending_refills--;
