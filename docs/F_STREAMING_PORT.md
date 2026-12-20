@@ -1004,3 +1004,77 @@ Preload ON、VRAM 2MB、起動／カード／読み込み中
 - 完結編targetへのセンサー方式の実機確認（コードは
   共通だが、完結編はTRIAL69の方式のまま完了している）。
 - 本人環境・実機での長時間連続プレイ。
+## Fのみfastmem試験（2026-12-21、TRIAL10）
+
+本人の指示（2026-12-21）で、Fだけにfastmem
+（BIOS memcpy／memset高速化）を適用した試験媒体を
+組んだ。完結編には適用していない。完成版の記録・基準
+（F TRIAL09）は上書きしていない。作業ブランチは
+`f-fastmem`。
+
+### 実装方式
+
+旧方式Fで実績のある `driver/skip/f_fastmem.c` を、
+意味論を変えずに現行residentへ移植した
+（`driver/route_a/route_a_fastmem.c`）。
+
+- FのEXEにあるBIOS veneer 2箇所をjumpへ差し替える。
+  memcpy veneer `0x8010ec1c`（BIOS A0/42）と
+  memset veneer `0x8010ec2c`（BIOS A0/43）で、
+  preimageは旧方式ビルドと完全一致を確認した。
+  差し替えは先頭wordをjump化し遅延slotを0にする形で、
+  旧方式と同じ。hookは4件追加（F合計60件）。
+- 高速経路はキャッシュ側の原作RAM（2MiB）内だけに
+  限定し、符号付き長さと戻り値の慣例はBIOSに合わせる。
+  範囲外（resident／拡張RAMを含む）はBIOSへfallback
+  するため、ストリーミング再生側の挙動は変わらない。
+- resident／boot両ビルダーの `--fastmem` 指定時のみ
+  有効で、targetがF以外では指定自体を拒否する。
+  既定ビルド（TRIAL09相当）のhook集合は従来と同一
+  （単体テストで確認）。
+- hostテスト（旧方式のテストを移植）で、重なり
+  コピー・アライメント・長さ0〜257・範囲外fallback
+  の一致を確認した。
+
+### 媒体
+
+`ROUTE_A_F_ALL56_TRIAL10`（private作業領域
+`work/f-fastmem/route_a_f_all56_trial10/media/`）
+
+- CHD 486,695,095byte、SHA-256
+  `6b6052df98a6d076b7bf893b3bfdffc3745722e56fdff13fa15a28d097938991`
+- bin 740,825,904byte、SHA-256
+  `d4cefbef8d8fc3aa0c9bcb4d985c614b37bd2604b3bae743290a685a3d35ce36`
+- diag `0x802129a8`、head 16／chunk 8、56曲、
+  hook 60件、表示素材入り、chdman verify成功。
+- TRIAL09との差分はfastmemのみ。他の変更は混ぜて
+  いない。
+
+### 検証（Wine DuckStation、本人寄せ設定）
+
+- 起動→タイトル→オプション→サウンドテスト
+  （SS保存カード）：TARGET_PLAYS=5、UNDERRUNS=0、
+  CD_ERRORS=0。サウンドテスト57項目を確認。
+  オプション往復・再入場も成立。
+- 曲3（オプションBGM／サウンドテスト）：新規再生
+  2回分を素材波形と照合し、+2.601秒成分（ダブり
+  の署名）は検出されなかった。ダブりの再発なし。
+- 新規開始→プロローグ（R1早送り PROLOGUE_EXTRA
+  =2265）→主人公設定→会話→マップ到達。顔画像
+  guard作動（要求34、保持20、転送14）。
+- マップ上のイベント会話→移動フェイズまで進行し、
+  画面表示・入力受付とも正常。□スキップは
+  受付カウンタ accepted=1 を確認した。
+- 全runでUNDERRUNS=0、CD_ERRORS=0。
+
+### 未確認
+
+- 戦闘アニメーションそのものの中での○早送り・
+  ×終了の frame 数比較（戦闘プロンプト到達までの
+  操作タイミングが検証用stateと合わず、今回は
+  会話→マップ移動までの確認に留めた）。
+- カード保存・ロード往復そのものの実行。
+- TRIAL09との同条件での速度差の定量比較
+  （速くなる場面の有無は未測定）。
+- MISS表示の目視、本人環境・実機。
+
