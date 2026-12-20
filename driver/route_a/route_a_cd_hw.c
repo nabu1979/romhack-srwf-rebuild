@@ -3,13 +3,14 @@
  * every address used here. */
 #include <stdint.h>
 #include "route_a_cd_hw.h"
+#include "route_a_addresses.h"
 
 extern int ra_native_cd_queue(int file_id, int offset, void *dst,
                               int size);
 extern int ra_native_cd_slot_done(int slot);
 
-#define CD_HEADER 0x8014fec8u
-#define CD_SLOTS 0x80154618u
+#define CD_HEADER RA_ADDR_CD_HEADER
+#define CD_SLOTS RA_ADDR_CD_SLOTS
 #define CD_SLOT_BYTES 0x24u
 
 volatile unsigned ra_cd_hw_diag[8];

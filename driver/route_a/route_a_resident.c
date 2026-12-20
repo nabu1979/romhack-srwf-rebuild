@@ -85,17 +85,20 @@ extern int ra_native_directory(int, int);
 extern void ra_native_enqueue(int);
 extern void ra_native_cd_driver_step(void);
 
+/* Native addresses come from the generated route_a_config.h
+ * (RA_ADDR_*, tools/route_a_targets.py): Final by default, F with
+ * --target f.  SEQ buffer is 0x801a0000 in both games. */
 #define SEQ_BASE 0x801a0000u
-#define SEQ_CTX_TABLE 0x8015b0f8u
-#define CONTROL 0x80154828u
-#define VOICE_RECORDS 0x801500b8u
-#define VOICE_COUNT 0x801545e8u
-#define RESERVED_MASK 0x8012f9fcu
-#define KON_SHADOW 0x8014f500u
-#define KOF_SHADOW 0x8015bc08u
-#define EON_SHADOW 0x8014f54au
-#define NON_SHADOW 0x8014fe7cu
-#define CARD_STATE 0x80147834u
+#define SEQ_CTX_TABLE RA_ADDR_SEQ_CTX_TABLE
+#define CONTROL RA_ADDR_CONTROL
+#define VOICE_RECORDS RA_ADDR_VOICE_RECORDS
+#define VOICE_COUNT RA_ADDR_VOICE_COUNT
+#define RESERVED_MASK RA_ADDR_RESERVED_MASK
+#define KON_SHADOW RA_ADDR_KON_SHADOW
+#define KOF_SHADOW RA_ADDR_KOF_SHADOW
+#define EON_SHADOW RA_ADDR_EON_SHADOW
+#define NON_SHADOW RA_ADDR_NON_SHADOW
+#define CARD_STATE RA_ADDR_CARD_STATE
 
 /* Diagnostics, readable in an emulator memory view. */
 enum {
@@ -199,7 +202,7 @@ static struct ra_source_toggle source_toggle;
  * issues -- has been seen; until then the PS default holds.
  * After that latch every value is trusted, including an
  * all-zero flags word from turning every config item off. */
-#define CONFIG_FLAGS 0x8019ba68u
+#define CONFIG_FLAGS RA_ADDR_CONFIG_FLAGS
 static int config_seen;
 /* Set when the config flips SS->PS while a stream is playing
  * or loading (options exit reloads the config word, resetting
@@ -240,8 +243,8 @@ static int cd_transition_hold;
  * in both SS and PS selections; diag[217] packs the current
  * pair and diag[218] latches any tick/play sample with the
  * driver flag set after the config struct exists. */
-#define MANAGER_MONO_BYTE 0x80154961u
-#define DRIVER_MONO_FLAG 0x8015190cu
+#define MANAGER_MONO_BYTE RA_ADDR_MANAGER_MONO_BYTE
+#define DRIVER_MONO_FLAG RA_ADDR_DRIVER_MONO_FLAG
 
 static uint32_t rd32(uint32_t addr) { return *(volatile uint32_t *)addr; }
 static uint16_t rd16(uint32_t addr) { return *(volatile uint16_t *)addr; }
@@ -319,7 +322,7 @@ static int st_active;
  * are entered from anywhere else (title included, where
  * resetting is acceptable per user decision).
  * diag[236] = saved index+1, [237] = restore writes. */
-#define ST_SELECTION 0x80154dbeu
+#define ST_SELECTION RA_ADDR_SOUNDTEST_SELECTION
 static int st_saved_selection = -1;
 static int st_restore_frames;
 static int st_inject_step;
@@ -383,7 +386,7 @@ void ra_input_inject_impl(void)
         bit = 0x0020u;
     else
         bit = 0x8000u;
-    pad = (volatile uint16_t *)0x80153b58u;
+    pad = (volatile uint16_t *)RA_ADDR_PAD_BASE;
     pad[1] |= bit; pad[2] |= bit; pad[3] |= bit;
     pad[9] |= bit; pad[10] |= bit; pad[11] |= bit;
     route_a_diag[237]++;
@@ -548,8 +551,8 @@ static void trace_sample(void)
     uint32_t flags = (watch_active ? 1u : 0u) |
                      (player.playing ? 2u : 0u) |
                      ((uint32_t)(pending_track + 1) << 2);
-    uint32_t b = (rd32(0x8014fec8u) & 0xffu) |
-                 ((rd32(0x8014fec8u + 4u) & 0xffu) << 8) |
+    uint32_t b = (rd32(RA_ADDR_CD_HEADER) & 0xffu) |
+                 ((rd32(RA_ADDR_CD_HEADER + 4u) & 0xffu) << 8) |
                  (((uint32_t)cd_loader.state & 0xffu) << 16) |
                  (((flags | (route_a_diag[D_PLAYS] << 4)) & 0xffu) << 24);
     uint32_t seq0 = rd32(SEQ_BASE);
@@ -1238,7 +1241,7 @@ static void drive_loader(void)
     route_a_diag[D_CD_CHUNKS] = cd_loader.chunks_issued;
     route_a_diag[D_CD_YIELDS] = cd_loader.yields;
     route_a_diag[D_CD_QUEUE] = ra_cd_hw_queue_state();
-    route_a_diag[D_CD_MODE] = rd32(0x8014fec8u + 0xcu);
+    route_a_diag[D_CD_MODE] = rd32(RA_ADDR_CD_HEADER + 0xcu);
     route_a_diag[D_CD_HEADER0] =
         (uint32_t)cd_loader.header[0] |
         ((uint32_t)cd_loader.header[1] << 8) |
@@ -1365,7 +1368,7 @@ static void maybe_boot_sys_load(void)
         rd8(CONTROL + 0x14bu) != 0x81u)
         return;
     boot_sys_done = 1;
-    state_ptr = rd32(0x80147900u);
+    state_ptr = rd32(RA_ADDR_VM_OPERAND);
     if (!state_ptr) return;
     state_byte = rd8(state_ptr + 1u);
     route_a_diag[242]++;
@@ -1713,9 +1716,9 @@ int ra_init_impl(void)
              * the container. */
             uint32_t id = RA_CONTAINER_FILE_ID;
             volatile uint32_t *name_slot =
-                (volatile uint32_t *)(0x801296bcu + id * 4u);
+                (volatile uint32_t *)(RA_ADDR_FILE_NAME_TABLE + id * 4u);
             volatile uint32_t *ram_slot =
-                (volatile uint32_t *)(0x8012963cu + id * 4u);
+                (volatile uint32_t *)(RA_ADDR_FILE_RAM_TABLE + id * 4u);
             if (*ram_slot == 0xffffffffu && *name_slot &&
                 *(const uint8_t *)*name_slot == 0) {
                 *name_slot = (uint32_t)ra_container_name;
